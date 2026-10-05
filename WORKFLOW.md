@@ -18,10 +18,12 @@ without the owner in the middle.
    A GitHub Action validates the file automatically on push (headers, ASCII,
    ID sequence, answers, sources). If the check fails, the error list tells
    you exactly what to fix.
-2. Muse picks it up: checks ASCII-only, verifies sources are official,
-   merges rows into `question-bank/` and `site/data/`, rebuilds, and pushes
-   to `main`. Cloudflare Pages deploys automatically.
-3. After a successful deploy, Muse moves the wave file from `incoming/` to
+2. A watcher picks it up automatically (every ~4 hours): pulls the repo,
+   validates the wave, merges rows into `question-bank/` and `site/data/`,
+   rebuilds the site, and pushes to `main` — Cloudflare Pages deploys it
+   live. The owner is notified of what went live. A wave that fails
+   validation is left in `incoming/` and reported, never published.
+3. After a successful deploy, the wave file is moved from `incoming/` to
    `question-bank/waves-archive/`.
 
 ## Rules for new questions
