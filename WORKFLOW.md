@@ -15,6 +15,9 @@ without the owner in the middle.
    Required columns (exact headers, this order):
    `ID, State, Topic, Question, Choice A, Choice B, Choice C, Choice D, Answer, Explanation, Source, Source URL, Source Type, Reviewed`
    Leave `Reviewed` empty.
+   A GitHub Action validates the file automatically on push (headers, ASCII,
+   ID sequence, answers, sources). If the check fails, the error list tells
+   you exactly what to fix.
 2. Muse picks it up: checks ASCII-only, verifies sources are official,
    merges rows into `question-bank/` and `site/data/`, rebuilds, and pushes
    to `main`. Cloudflare Pages deploys automatically.
