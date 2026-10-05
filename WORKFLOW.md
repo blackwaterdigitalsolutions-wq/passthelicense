@@ -43,9 +43,10 @@ GitHub Issues is the shared to-do list between agents.
    for the wave's issue. Checks run automatically on the pull request:
    validation (headers, ASCII, ID sequence, answers, sources), a full test
    build with the wave merged in, and a duplicate-question scan.
-3. Trevor reviews. The CSV shows as a table in the pull request's
-   "Files changed" tab. To approve, he merges. To change something, he
-   comments and Claude fixes it on the same branch.
+3. Muse reviews every wave pull request: checks run green, then a human
+   read of each question (answer matches explanation, sources official and
+   plausible). Clean waves get merged; anything questionable gets a comment
+   with the question IDs and stays open until fixed.
 4. Merging puts the wave into `incoming/` on `main`. The watcher picks it
    up automatically (every ~4 hours): pulls the repo, validates the wave,
    merges rows into `question-bank/` and `site/data/`, rebuilds the site,
@@ -56,9 +57,9 @@ GitHub Issues is the shared to-do list between agents.
    `question-bank/waves-archive/`.
 
 Waves only reach `incoming/` on `main` through a merged pull request.
-Agents don't merge wave pull requests themselves -- that's Trevor's call.
 Claude keeps at most two wave pull requests open at a time, so reviews
-don't pile up.
+don't pile up. Trevor can still review or merge any pull request himself
+whenever he wants -- nothing about this process stops him.
 
 ## Automated checks
 
