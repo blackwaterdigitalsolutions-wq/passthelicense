@@ -1,0 +1,711 @@
+#!/usr/bin/env python3
+"""
+Builds the static Pass the License site into dist/.
+
+Data: drop question CSVs into data/. Each file is classified by its columns:
+  - general bank: ID, Batch, Line, Section, Question, Choice A-D, Answer, Explanation
+  - state bank:   ID, State, Topic, Question, Choice A-D, Answer, Explanation, Source, Source URL, Source Type
+Rules (from claude/HANDOFF-question-data-for-site.md):
+  - LH_Question_Bank_Batch1.csv is an old duplicate and is never imported.
+  - State rows whose Source Type starts with "Secondary" are unverified and are hidden.
+  - New Line values and new State codes get filters and pages automatically.
+Run: python3 build.py
+"""
+import csv, json, os, re, shutil, html, datetime, glob, posixpath
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(ROOT, 'src')
+DATA = os.path.join(ROOT, 'data')
+DIST = os.path.join(ROOT, 'dist')
+SITE = 'https://passthelicense.com'
+CONTACT = 'hello@passthelicense.com'
+ADSENSE_CLIENT = 'ca-pub-8375256374217128'
+ADSENSE_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+                  f'?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>')
+TODAY = datetime.date.today()
+BW_LOGO = 'blackwater-logo.png'        # Blackwater logo for light backgrounds, in src/
+BW_LOGO_DARK = 'blackwater-logo-dark.png'  # version for dark mode
+SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
+STATE_SHARE_TEXT = 'about a quarter'
+SAMPLE_ID = 'L-073'  # question shown in the home page hero
+# Date shown at the top of each legal page. Change it only when that page's text changes.
+LEGAL_UPDATED = {'disclaimer.html': 'October 2, 2026', 'privacy.html': 'October 4, 2026', 'terms.html': 'October 2, 2026'}
+FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2']
+IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png']
+
+def e(s): return html.escape(str(s), quote=True)
+def ttl(main):
+    # Add the site name only when the whole title stays short enough to show in full in search results.
+    full = f'{main} | Pass the License'
+    return full if len(full) <= 62 else main
+def sentence(s): return s[:1].upper() + s[1:].lower()
+def slugify(s): return re.sub(r'[^a-z0-9]+', '-', s.lower().replace('ad&d', 'add').replace('&', 'and')).strip('-')
+
+# ---------------------------------------------------------------- exams
+# Which Lines make up each licensing exam, and the single-line page for each Line.
+EXAM_DEFS = [
+    {'slug': 'life-health', 'name': 'Life and Health', 'prefix': 'LH', 'lines': ['Life', 'Health'],
+     'desc': 'Combined life, accident and health producer exam.',
+     'line_pages': {'Life': ('life-insurance-practice-test', 'Life Insurance', 'Life insurance and annuities producer exam.'),
+                    'Health': ('health-insurance-practice-test', 'Health Insurance', 'Accident and health (sickness) producer exam.')}},
+    {'slug': 'property-casualty', 'name': 'Property and Casualty', 'prefix': 'PC', 'lines': ['Property', 'Casualty'],
+     'desc': 'Homeowners, auto, commercial lines, and general liability.',
+     'line_pages': {'Property': ('property-insurance-practice-test', 'Property Insurance', 'Property producer exam.'),
+                    'Casualty': ('casualty-insurance-practice-test', 'Casualty Insurance', 'Casualty producer exam.')}},
+]
+COMING_SOON = [('SIE', 'Securities Industry Essentials, the entry exam for securities careers.'),
+               ('Series 6', 'Investment company and variable contracts representative.'),
+               ('Series 7', 'General securities representative.'),
+               ('Series 63', 'Uniform securities agent state law exam.'),
+               ('Series 65 and 66', 'Investment adviser and combined state law exams.')]
+
+STATE_NAMES = {'AL':'Alabama','AK':'Alaska','AZ':'Arizona','AR':'Arkansas','CA':'California','CO':'Colorado','CT':'Connecticut','DE':'Delaware',
+ 'DC':'District of Columbia','FL':'Florida','GA':'Georgia','HI':'Hawaii','ID':'Idaho','IL':'Illinois','IN':'Indiana','IA':'Iowa','KS':'Kansas',
+ 'KY':'Kentucky','LA':'Louisiana','ME':'Maine','MD':'Maryland','MA':'Massachusetts','MI':'Michigan','MN':'Minnesota','MS':'Mississippi',
+ 'MO':'Missouri','MT':'Montana','NE':'Nebraska','NV':'Nevada','NH':'New Hampshire','NJ':'New Jersey','NM':'New Mexico','NY':'New York',
+ 'NC':'North Carolina','ND':'North Dakota','OH':'Ohio','OK':'Oklahoma','OR':'Oregon','PA':'Pennsylvania','RI':'Rhode Island',
+ 'SC':'South Carolina','SD':'South Dakota','TN':'Tennessee','TX':'Texas','UT':'Utah','VT':'Vermont','VA':'Virginia','WA':'Washington',
+ 'WV':'West Virginia','WI':'Wisconsin','WY':'Wyoming','PR':'Puerto Rico'}
+
+TOPIC_BLURB = {
+ ('Life','Insurance Basics'): "Risk, hazards, perils, types of insurers, agent authority, and how insurance is regulated. The vocabulary in this section shows up across the whole exam.",
+ ('Life','General Concepts'): "Contract law, insurable interest, agent authority, and what makes a risk insurable. These ideas show up all over the exam, so it pays to know them cold.",
+ ('Life','Policy Types'): "Term, whole life, universal, variable, and specialty policies. Know how premiums, death benefits, and cash values behave in each one.",
+ ('Life','Provisions, Options, and Riders'): "Grace period, incontestability, nonforfeiture and dividend options, settlement options, beneficiaries, and common riders. This is usually the heaviest section on the life exam.",
+ ('Life','Underwriting and Delivery'): "Field underwriting, consumer reports, the MIB, receipts, policy delivery, replacement, and unfair trade practices like twisting and rebating.",
+ ('Life','Annuities'): "Accumulation and payout, immediate vs. deferred, fixed, variable, and indexed annuities, suitability, taxation, and 1035 exchanges.",
+ ('Life','Taxes, Retirement, and Business Uses'): "Taxation of death benefits and cash values, MECs, IRAs and qualified plans, group term life, key person coverage, buy-sell agreements, and Social Security.",
+ ('Health','Plan Types and Basics'): "HMOs, PPOs, POS plans, major medical, HSAs, FSAs, dental, and cost containment. A foundation for everything else on the health exam.",
+ ('Health','Federal Health Laws'): "The Affordable Care Act, HIPAA, metal tiers, special enrollment, the employer mandate, and Medicare secondary payer rules.",
+ ('Health','Uniform Mandatory Provisions'): "The required provisions in every individual health policy: notice and proof of claim, grace periods, reinstatement, legal actions, and more. Expect number-heavy questions.",
+ ('Health','Optional Provisions'): "Change of occupation, relation of earnings to insurance, misstatement of age, illegal occupation, intoxicants, and the other optional provisions.",
+ ('Health','Renewability'): "Noncancellable, guaranteed renewable, conditionally renewable, optionally renewable, and cancellable policies, ranked from most to least protection.",
+ ('Health','Disability Income'): "Definitions of disability, elimination and benefit periods, presumptive, recurrent, residual, and partial benefits, riders, taxation, and business disability coverage.",
+ ('Health','Medical Expense and Continuation'): "Deductibles and coinsurance math, stop-loss, coordination of benefits, COBRA, and ACA dependent rules.",
+ ('Health','Group Insurance and AD&D'): "Master policies and certificates, participation requirements, METs, self-funding, conversion, experience rating, and AD&D principal and capital sums.",
+ ('Health','Medicare, Medicaid, and LTC'): "Medicare Parts A through D, enrollment periods, Medigap, Medicaid, and long-term care triggers, ADLs, partnership policies, and required LTC provisions.",
+}
+
+# ---------------------------------------------------------------- load data
+GEN, STATEQ, HIDDEN, SKIPPED = [], [], [], []
+for path in sorted(glob.glob(os.path.join(DATA, '*.csv'))):
+    name = os.path.basename(path)
+    if name in SKIP_FILES:
+        SKIPPED.append(name); continue
+    rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
+    if not rows: continue
+    cols = set(rows[0].keys())
+    prefix = name.split('_')[0].upper()
+    for r in rows:
+        r = {k: (v or '').strip() for k, v in r.items()}
+        if not r.get('ID') or r.get('Answer', '') not in ('A', 'B', 'C', 'D'): continue
+        q = {'id': r['ID'], 'q': r['Question'], 'c': [r['Choice A'], r['Choice B'], r['Choice C'], r['Choice D']],
+             'a': 'ABCD'.index(r['Answer']), 'e': r['Explanation']}
+        if 'State' in cols:
+            if r.get('Source Type', '').lower().startswith('secondary'):
+                HIDDEN.append(r['ID']); continue
+            exam = next((x['slug'] for x in EXAM_DEFS if x['prefix'] == prefix), 'life-health')
+            q.update({'st': r['State'].upper(), 'sec': r['Topic'], 'x': exam, 'src': r.get('Source', ''), 'url': r.get('Source URL', '')})
+            STATEQ.append(q)
+        elif 'Line' in cols:
+            q.update({'line': r['Line'], 'sec': r['Section']})
+            GEN.append(q)
+ids = [q['id'] for q in GEN + STATEQ]
+dupes = sorted({i for i in ids if ids.count(i) > 1})
+if dupes: raise SystemExit(f'Duplicate question IDs: {dupes[:10]}')
+
+LINES = []
+for q in GEN:
+    if q['line'] not in LINES: LINES.append(q['line'])
+
+# exams that have data; any Line not in a definition gets its own exam
+EXAMS = []
+for d in EXAM_DEFS:
+    present = [l for l in d['lines'] if l in LINES]
+    if present: EXAMS.append(dict(d, lines=present))
+for l in LINES:
+    if not any(l in x['lines'] for x in EXAMS):
+        s = slugify(l)
+        EXAMS.append({'slug': s, 'name': l, 'prefix': '', 'lines': [l], 'desc': f'{l} producer exam.', 'line_pages': {}})
+for x in EXAMS:
+    x['page'] = f"{x['slug']}-practice-test.html"
+    x['n'] = sum(q['line'] in x['lines'] for q in GEN)
+    x['states'] = sorted({q['st'] for q in STATEQ if q['x'] == x['slug']}, key=lambda c: STATE_NAMES.get(c, c))
+    x['lp'] = {}
+    if len(x['lines']) > 1:
+        for l in x['lines']:
+            slug, title, desc = x['line_pages'].get(l, (f'{slugify(l)}-insurance-practice-test', f'{l} Insurance', f'{l} producer exam.'))
+            x['lp'][l] = {'page': slug + '.html', 'title': title, 'desc': desc, 'n': sum(q['line'] == l for q in GEN)}
+
+TOPICS = []
+for q in GEN:
+    k = (q['line'], q['sec'])
+    t = next((t for t in TOPICS if t['key'] == k), None)
+    if not t:
+        t = {'key': k, 'line': k[0], 'sec': k[1], 'slug': f'{slugify(k[0])}-{slugify(k[1])}'.replace('-and-', '-'), 'n': 0}
+        TOPICS.append(t)
+    t['n'] += 1
+
+STATES = []  # one entry per (exam, state)
+for x in EXAMS:
+    for c in x['states']:
+        nm = STATE_NAMES.get(c, c)
+        qs = [q for q in STATEQ if q['st'] == c and q['x'] == x['slug']]
+        STATES.append({'code': c, 'name': nm, 'exam': x, 'qs': qs, 'n': len(qs),
+                       'page': f"states/{slugify(nm)}-{slugify(x['name'])}-practice-exam.html"})
+N_GEN, N_STATE = len(GEN), len(STATEQ)
+
+# ---------------------------------------------------------------- layout
+FONTS = ('<link rel="preload" href="/assets/fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>'
+         '<link rel="preload" href="/assets/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>')
+FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">'
+           '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
+MARK = ('<svg class="mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d2b6b"/>'
+        '<path d="M9.5 16.5l4.5 4.5 8.5-9" stroke="#ffe14d" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+NAV = [('index.html', 'Home'), ('states.html', 'States'), ('topics.html', 'Study topics'), ('about.html', 'About')]
+MAIN = EXAMS[0]
+
+def bw_credit(p, big=False, on_dark=False):
+    if os.path.exists(os.path.join(SRC, BW_LOGO)):
+        h = 40 if big else 22
+        img = lambda f: f'<img src="{p}assets/{f}" alt="Blackwater Digital Solutions" width="{round(h*5.2)}" height="{h}" style="height:{h}px;width:auto;vertical-align:middle">'
+        if on_dark: return img(BW_LOGO_DARK)
+        return f'<picture><source srcset="{p}assets/{BW_LOGO_DARK}" media="(prefers-color-scheme: dark)">{img(BW_LOGO)}</picture>'
+    return '<strong>Blackwater Digital Solutions</strong>'
+
+def page(path, title, desc, body, active='', schema=None, noindex=False):
+    p = '../' * path.count('/')
+    canon = SITE + '/' + ('' if path == 'index.html' else path[:-5])
+    nav = ''.join(f'<a href="{p}{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in NAV)
+    nav += f'<a class="cta" href="{p}{MAIN["page"]}">Practice now</a>'
+    ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
+    col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS)
+    col_states = ''.join(f'<a href="{p}{s["page"]}">{e(s["name"])}</a>' for s in sorted(STATES, key=lambda s: s['name']))
+    col_topics = ''.join(f'<a href="{p}topics.html#{slugify(l)}">{e(l)} topics</a>' for l in LINES)
+    qjs = f'<script src="{p}assets/questions.js"></script>\n' if ('data-quiz' in body or 'data-sample' in body) else ''
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+{'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">'}
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pass the License">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2b6b">
+{FAVICON}
+{FONTS}
+<link rel="stylesheet" href="{p}assets/site.css">
+{ld}
+{ADSENSE_SCRIPT}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{p}index.html" aria-label="Pass the License home">{MARK}Pass the License</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main">{nav}</nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fcols">
+      <div><h4>Practice tests</h4>{col_tests}<a href="{p}exams.html">All exams</a></div>
+      <div><h4>State exams</h4>{col_states}<a href="{p}states.html">All states</a></div>
+      <div><h4>Study</h4>{col_topics}<a href="{p}topics.html">All topics</a></div>
+      <div><h4>Site</h4>
+        <a href="{p}about.html">About</a>
+        <a href="{p}contact.html">Contact</a>
+        <a href="{p}disclaimer.html">Disclaimer</a>
+        <a href="{p}privacy.html">Privacy policy</a>
+        <a href="{p}terms.html">Terms of use</a></div>
+    </div>
+    <p class="fine">Pass the License is an independent study aid. It is not affiliated with or endorsed by Pearson VUE, PSI, Prometric, any state insurance department, or any insurer. Practice questions are original and are not taken from any real exam. <a href="{p}disclaimer.html">Read the full disclaimer</a>.</p>
+    <p class="fine">&copy; <span data-year>{TODAY.year}</span> Pass the License. A {bw_credit(p, on_dark=True)} site.</p>
+  </div>
+</footer>
+{qjs}<script src="{p}assets/quiz.js"></script>
+</body>
+</html>
+'''
+
+def crumbs(p, items):
+    out = [f'<a href="{p}index.html">Home</a>']
+    for href, label in items:
+        out.append(f'<a href="{p}{href}">{e(label)}</a>' if href else e(label))
+    return '<div class="crumbs">' + ' / '.join(out) + '</div>'
+
+def crumb_schema(items):
+    lst = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}]
+    for i, (href, label) in enumerate(items, 2):
+        lst.append({'@type': 'ListItem', 'position': i, 'name': label, 'item': SITE + '/' + href[:-5]})
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': lst}
+
+def faq_schema(faqs):
+    return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]}
+
+def faq_html(faqs):
+    return ''.join(f'<details class="faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)
+
+def topic_grid(p):
+    out = ''
+    for line in LINES:
+        out += f'<div class="tgroup" id="{slugify(line)}"><h3>{e(line)}</h3><div class="tlist">'
+        out += ''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{t["n"]} questions</span></a>' for t in TOPICS if t['line'] == line)
+        out += '</div></div>'
+    return out
+
+def state_grid(p, exam=None):
+    ss = sorted([s for s in STATES if not exam or s['exam'] is exam], key=lambda s: s['name'])
+    return '<div class="states">' + ''.join(
+        f'<a href="{p}{s["page"]}"><span class="code" aria-hidden="true">{s["code"]}</span><span class="nm">{e(s["name"])}</span>'
+        f'<span class="ct">{s["n"]} state questions</span></a>' for s in ss) + '</div>'
+
+def exam_cards(p, include_soon=True):
+    out = '<div class="exams">'
+    for x in EXAMS:
+        extra = f' Plus state law for {len(x["states"])} states.' if x['states'] else ''
+        out += (f'<a class="exam" href="{p}{x["page"]}"><span class="pill">Available</span><h3>{e(x["name"])}</h3>'
+                f'<p>{e(x["desc"])} {x["n"]} questions.{extra}</p><span class="go">Start practicing</span></a>')
+    if include_soon:
+        soon = [(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] + COMING_SOON
+        for name, d in soon:
+            out += f'<div class="exam dim"><span class="pill soon">Coming soon</span><h3>{e(name)}</h3><p>{e(d)}</p></div>'
+    return out + '</div>'
+
+def study_list(qs, show_source=False):
+    out = ''
+    for i, q in enumerate(qs, 1):
+        choices = ''.join(f'<li>{e(c)}</li>' for c in q['c'])
+        cite = (f'<div class="cite">Source: <a href="{e(q["url"])}" target="_blank" rel="nofollow noopener">{e(q["src"])}</a></div>'
+                if show_source and q.get('url') else '')
+        out += (f'<div class="sq"><p class="qt">{i}. {e(q["q"])}</p><ol>{choices}</ol>'
+                f'<details><summary>Show answer</summary><div><b>{"ABCD"[q["a"]]}. {e(q["c"][q["a"]])}</b><br>{e(q["e"])}{cite}</div></details></div>')
+    return out
+
+FILES = {}
+soon_names = [d['name'] for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] + [n for n, _ in COMING_SOON]
+
+# ---------------------------------------------------------------- home
+home_faqs = [
+    ("Is Pass the License really free?", "Yes. Every practice test and study page is free with no account or sign-up. The site is supported by ads."),
+    ("What score do I need to pass the insurance exam?", "Most states require about 70 percent to pass the producer exams. Aim for 80 percent or better on practice tests before you schedule the real exam."),
+    ("Does the practice exam include my state's laws?", f"State law questions are available for {len(MAIN['states'])} states so far, and more are being added. Pick your state and your practice exam will mix in state law questions at about the same share as the real test."),
+    ("How many questions are on the life and health exam?", "It depends on your state and testing provider. Combined life and health exams often have 100 to 150 scored questions. Check your state's candidate handbook for the exact count and time limit."),
+    ("Are these the actual exam questions?", "No. These are original practice questions written to match the concepts on the exam. Real exam questions are confidential, so be wary of anyone claiming to sell them."),
+]
+exams_block = (f'<section class="block"><h2>Exams</h2>{exam_cards("", include_soon=False)}<p class="note">Coming later: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>'
+               if len(EXAMS) > 1 else
+               f'<section class="block"><h2>More exams on the way</h2><p class="sub">Life and health is live now. Next up: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>')
+state_opts = ''.join(f'<option value="{s["page"]}">{e(s["name"])}</option>' for s in sorted(STATES, key=lambda s: s['name']))
+body = f'''
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Practice for your insurance license exam</h1>
+      <p class="lede">Exam-style questions with every answer explained, and your state's laws mixed in the way the real test does it. Free, no account.</p>
+      <form class="state-pick" data-state-pick>
+        <label for="hs">Which state are you testing in?</label>
+        <div class="row">
+          <select id="hs" required><option value="" disabled selected>Choose your state</option>{state_opts}<option value="{MAIN['page']}">My state isn't listed</option></select>
+          <button class="btn go" type="submit">Start practicing</button>
+        </div>
+      </form>
+      <p class="small">Or go straight to the <a href="{MAIN['page']}">general life and health practice test</a>.</p>
+    </div>
+    <div class="sample" data-sample="{SAMPLE_ID}" data-next="{MAIN['page']}"></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="ad-slot" data-ad="home-top"></div>
+
+  <section class="block">
+    <h2>State practice exams</h2>
+    <p class="sub">General questions plus that state's insurance laws, each one linked to the statute or regulation it comes from.</p>
+    {state_grid('')}
+    <p class="note">Testing somewhere else? More states are on the way. The general practice test covers what every state's exam has in common.</p>
+  </section>
+
+  <section class="block">
+    <h2>How to use it</h2>
+    <div class="steps">
+      <div><b>Learn one topic at a time</b>Use practice mode and read every explanation, even on the ones you get right.</div>
+      <div><b>Drill your state's laws</b>State law is roughly a quarter of the real exam, and it's mostly numbers you have to memorize.</div>
+      <div><b>Take full timed exams</b>Run 100 questions in exam mode. Scoring 80 percent or better a few times in a row is a good sign you're ready.</div>
+    </div>
+  </section>
+</div>
+<div class="band"><div class="wrap">
+  <section class="block">
+    <h2>Study by topic</h2>
+    <p class="sub">Every section of the life and health exam. Each topic has a short quiz and every question with its answer.</p>
+    {topic_grid('')}
+  </section>
+</div></div>
+<div class="wrap">
+  {exams_block}
+
+  <section class="block narrow">
+    <h2>Common questions</h2>
+    {faq_html(home_faqs)}
+  </section>
+</div>'''
+FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Tests'),
+    f'Free life and health insurance license practice tests. {N_GEN + N_STATE} exam-style questions with explanations, state law questions, timed exams, and study by topic.',
+    body, 'index.html', [
+        {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Pass the License', 'url': SITE + '/'},
+        {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/',
+         'parentOrganization': {'@type': 'Organization', 'name': 'Blackwater Digital Solutions'}},
+        faq_schema(home_faqs)])
+
+# ---------------------------------------------------------------- exam + line practice tests
+base_faqs = [
+    ("What is the difference between practice and exam mode?", "Practice mode shows the correct answer and an explanation right after each question. Exam mode is timed and holds your score until the end, like the real test, then breaks your score down by topic."),
+    ("Can I add my state's laws?", f"Yes. Choose your state in the setup and {STATE_SHARE_TEXT} of your test will be state law questions, similar to the real exam. Or use your state's page for state-specific study."),
+    ("What score should I aim for?", "Most states pass at about 70 percent. Consistently scoring 80 percent or higher on 100-question practice exams is a good sign you are ready."),
+    ("Are the questions in the same order every time?", "No. Questions and answer choices are shuffled on every attempt, so you learn the concept instead of memorizing a position."),
+]
+def test_page(fname, x, lines, label, h1, title, desc, intro):
+    tops = [t for t in TOPICS if t['line'] in lines]
+    tlinks = ''.join(f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{t["n"]} questions</span></a>' for t in tops)
+    states_block = (f'''<section class="block"><h2>Practice for your state</h2><p class="sub">State pages mix these questions with that state's insurance laws.</p>{state_grid('', x)}</section>''' if x['states'] else '')
+    body = f'''
+<div class="wrap">
+  <div class="page-head">
+    {crumbs('', [(None, label)])}
+    <h1>{e(h1)}</h1>
+    <p class="lede">{e(intro)}</p>
+  </div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(lines))}" data-title="Build your {e(label.lower())} test"></div>
+  <div class="ad-slot" data-ad="test-below"></div>
+  {states_block}
+  <section class="block">
+    <h2>Study one topic at a time</h2>
+    <p class="sub">Each topic page has every question with its answer, plus a quiz for just that section.</p>
+    <div class="tlist">{tlinks}</div>
+  </section>
+  <section class="block narrow">
+    <h2>About this practice test</h2>
+    {faq_html(base_faqs)}
+  </section>
+</div>'''
+    FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)]), faq_schema(base_faqs)])
+
+for x in EXAMS:
+    test_page(x['page'], x, x['lines'], x['name'], f"{sentence(x['name'])} insurance practice test",
+              ttl(f"Free {x['name']} Insurance Practice Test"),
+              f"Free {x['name'].lower()} insurance license practice test with {x['n']} exam-style questions and explanations, plus state law questions. Practice mode, timed exams, and score by topic.",
+              f"{x['n']} exam-style questions across every {x['name'].lower()} topic, each with an explanation. Add your state's law questions to practice the way the real exam is built.")
+    for l, v in x['lp'].items():
+        test_page(v['page'], x, [l], v['title'], f"{v['title'].lower().capitalize()} practice test",
+                  ttl(f"Free {v['title']} Exam Practice Test"),
+                  f"Free {v['title'].lower()} license practice test. {v['n']} exam-style questions with answers and explanations.",
+                  f"{v['n']} questions built for the {l.lower()} portion of your producer exam, each with an explanation.")
+
+# ---------------------------------------------------------------- topic pages
+for t in TOPICS:
+    fname = f"topics/{t['slug']}.html"
+    p = '../'
+    x = next(x for x in EXAMS if t['line'] in x['lines'])
+    qs = [q for q in GEN if q['line'] == t['line'] and q['sec'] == t['sec']]
+    same = [s for s in TOPICS if s['line'] == t['line']]
+    nxt = same[(same.index(t) + 1) % len(same)]
+    full = x['lp'][t['line']]['page'] if t['line'] in x['lp'] else x['page']
+    blurb = TOPIC_BLURB.get(t['key'], f"Practice questions on {t['sec'].lower()} for the {t['line'].lower()} exam, each with an answer and explanation.")
+    body = f'''
+<div class="wrap">
+  <div class="page-head">
+    {crumbs(p, [('topics.html', 'Study topics'), (None, t['sec'])])}
+    <h1>{e(t['sec'])}</h1>
+    <p class="lede">{e(blurb)}</p>
+  </div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(t['line'])}" data-sec="{e(t['sec'])}" data-title="Quiz yourself on {e(t['sec'].lower())}"></div>
+  <div class="ad-slot" data-ad="topic-mid"></div>
+  <section class="block narrow">
+    <h2>Study questions and answers</h2>
+    <p class="sub">Try each question first, then tap to check your answer.</p>
+    <div class="study">{study_list(qs)}</div>
+  </section>
+  <section class="block">
+    <div class="actions">
+      <a class="btn" href="{p}topics/{nxt['slug']}.html">Next topic: {e(nxt['sec'])}</a>
+      <a class="btn ghost" href="{p}{full}">Full {e(t['line'].lower())} practice test</a>
+    </div>
+  </section>
+</div>'''
+    FILES[fname] = page(fname, ttl(f"{t['sec']} Practice Questions | {t['line']} Exam"),
+        f"{t['n']} free {t['line'].lower()} insurance exam practice questions on {t['sec'].lower()}, with answers and explanations.",
+        body, 'topics.html', [crumb_schema([('topics.html', 'Study topics'), (fname, t['sec'])])])
+
+body = f'''
+<div class="wrap">
+  <div class="page-head">
+    {crumbs('', [(None, 'Study topics')])}
+    <h1>Study topics</h1>
+    <p class="lede">Every section of the exam. Each topic has a short quiz plus every question with its answer and explanation.</p>
+  </div>
+  <section class="block">{topic_grid('')}</section>
+  <section class="block"><h2>State law</h2><p class="sub">State-specific questions live on each state's page.</p>{state_grid('')}</section>
+</div>'''
+FILES['topics.html'] = page('topics.html', 'Insurance Exam Study Topics | Pass the License',
+    'Study every topic on the insurance licensing exam, with free practice questions, answers, and explanations.',
+    body, 'topics.html', [crumb_schema([('topics.html', 'Study topics')])])
+
+# ---------------------------------------------------------------- state pages
+for s in STATES:
+    fname, p, x, nm = s['page'], '../', s['exam'], s['name']
+    topics = []
+    for q in s['qs']:
+        if q['sec'] not in topics: topics.append(q['sec'])
+    sections = ''
+    for tp in topics:
+        tq = [q for q in s['qs'] if q['sec'] == tp]
+        sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{len(tq)} questions</span></summary>'
+                     f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
+    faqs = [
+        (f"How much of the {nm} {x['name'].lower()} exam is state law?", f"State law is usually around 20 to 30 percent of a state's producer exam. Check the {nm} candidate handbook from your testing provider for the exact content outline."),
+        (f"What does the {nm} state law section cover?", f"Common areas include licensing and continuing education, required policy provisions, replacement rules, and the guaranty association. This page covers: {', '.join(t.lower() for t in topics)}."),
+        ("Where do these state questions come from?", "Each state question is written from the state's statutes, regulations, or insurance department guidance, and the source is linked under the answer so you can read it yourself."),
+        ("Do I still need the general questions?", f"Yes. Most of the exam is general {x['name'].lower()} knowledge. The full exam option here mixes {x['n']} general questions with the {nm} state law questions."),
+    ]
+    body = f'''
+<div class="wrap">
+  <div class="page-head">
+    {crumbs(p, [('states.html', 'States'), (None, nm)])}
+    <h1>{e(nm)} {e(x['name'].lower())} practice exam</h1>
+    <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {x['n']} general questions plus {s['n']} {e(nm)} state law questions, each with an explanation.</p>
+  </div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}" data-title="Build your {e(nm)} practice exam"></div>
+  <div class="ad-slot" data-ad="state-mid"></div>
+  <section class="block narrow">
+    <h2>{e(nm)} state law questions</h2>
+    <p class="sub">Every {e(nm)} question with its answer, explanation, and the law it comes from.</p>
+    <div class="callout">State laws change. Always confirm details with the {e(nm)} insurance department and your exam's content outline.</div>
+    {sections}
+  </section>
+  <section class="block">
+    <h2>Keep studying</h2>
+    <p class="sub">The general topics make up most of the exam.</p>
+    <div class="tlist">{''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{e(t["line"])}</span></a>' for t in TOPICS if t['line'] in x['lines'])}</div>
+  </section>
+  <section class="block narrow">
+    <h2>{e(nm)} exam questions</h2>
+    {faq_html(faqs)}
+  </section>
+</div>'''
+    title = ttl(f"{nm} {x['name']} Practice Exam")
+    desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {x['n'] + s['n']} questions including {s['n']} {nm} state law questions with explanations and sources."
+    FILES[fname] = page(fname, title, desc, body, 'states.html',
+                        [crumb_schema([('states.html', 'States'), (fname, nm)]), faq_schema(faqs)])
+
+body = f'''
+<div class="wrap">
+  <div class="page-head">
+    {crumbs('', [(None, 'States')])}
+    <h1>State practice exams</h1>
+    <p class="lede">Each state page mixes general exam questions with that state's insurance laws, about the same mix as the real test. More states are being added.</p>
+  </div>
+  {''.join(f'<section class="block"><h2>{e(x["name"])}</h2>{state_grid("", x)}</section>' for x in EXAMS if x['states'])}
+  <section class="block narrow prose">
+    <h2>Don't see your state?</h2>
+    <p>Use the <a href="{MAIN['page']}">general practice test</a> for now. It covers the concepts on every state's exam. Want your state added sooner? Email <a href="mailto:{CONTACT}?subject=State%20request">{CONTACT}</a>.</p>
+  </section>
+</div>'''
+FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests | Pass the License',
+    'Free state-specific insurance licensing practice exams with state law questions, explanations, and sources.',
+    body, 'states.html', [crumb_schema([('states.html', 'States')])])
+
+# ---------------------------------------------------------------- exams
+body = f'''
+<div class="wrap">
+  <div class="page-head">
+    {crumbs('', [(None, 'All exams')])}
+    <h1>Licensing exams</h1>
+    <p class="lede">Free practice tests for insurance and securities licensing exams. More are on the way.</p>
+  </div>
+  <section class="block">{exam_cards('')}</section>
+  <section class="block narrow prose">
+    <h2>Want your exam next?</h2>
+    <p>Tell us which exam you are studying for and we will move it up the list. Email <a href="mailto:{CONTACT}?subject=Exam%20request">{CONTACT}</a>.</p>
+  </section>
+</div>'''
+FILES['exams.html'] = page('exams.html', 'Insurance and Securities Licensing Exam Practice Tests | Pass the License',
+    'Free practice tests for insurance and securities licensing exams, with more exams coming soon.',
+    body, '', [crumb_schema([('exams.html', 'All exams')])])
+
+# ---------------------------------------------------------------- about / contact
+body = f'''
+<div class="wrap narrow">
+  <div class="page-head">
+    {crumbs('', [(None, 'About')])}
+    <h1>About Pass the License</h1>
+  </div>
+  <div class="prose">
+    <p>Pass the License is a free place to study for insurance and securities licensing exams. Prep courses can cost hundreds of dollars, and a lot of free practice material online is thin, outdated, or missing explanations. We wanted something better that anyone can use.</p>
+    <h2>Built by someone who took the exams</h2>
+    <p>Pass the License was started by a licensed financial professional who holds life, health, property, casualty, and securities licenses. Every question has an explanation, because knowing why an answer is right is what gets you through the real test. State law questions link to the statute, regulation, or insurance department page they come from.</p>
+    <h2>How the site stays free</h2>
+    <p>Pass the License is supported by advertising. There are no accounts, paywalls, or upsells for the practice tests.</p>
+    <h2>Found a mistake?</h2>
+    <p>If an answer looks wrong or a question is unclear, use the report link under the explanation or email <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
+    <h2>Who runs the site</h2>
+    <p style="margin-bottom:10px">Pass the License is built and operated by</p>
+    <p>{bw_credit('', big=True)}</p>
+  </div>
+</div>'''
+FILES['about.html'] = page('about.html', 'About | Pass the License',
+    'Pass the License offers free insurance licensing exam practice tests and state law questions.',
+    body, 'about.html', [crumb_schema([('about.html', 'About')])])
+
+body = f'''
+<div class="wrap narrow">
+  <div class="page-head">
+    {crumbs('', [(None, 'Contact')])}
+    <h1>Contact</h1>
+    <p class="lede">Questions, corrections, or an exam or state you want us to add next.</p>
+  </div>
+  <div class="card prose">
+    <p><strong>Email:</strong> <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+    <p class="muted" style="margin:0">Reporting a question? Include the question ID shown in the report link so we can find it fast.</p>
+  </div>
+</div>'''
+FILES['contact.html'] = page('contact.html', 'Contact | Pass the License', 'Contact Pass the License with questions, corrections, or exam requests.',
+    body, '', [crumb_schema([('contact.html', 'Contact')])])
+
+# ---------------------------------------------------------------- legal
+upd = f"{TODAY.strftime('%B')} {TODAY.day}, {TODAY.year}"
+def legal(fname, label, title, desc, inner):
+    body = f'''
+<div class="wrap narrow">
+  <div class="page-head">
+    {crumbs('', [(None, label)])}
+    <h1>{e(label)}</h1>
+    <p class="muted">Last updated {LEGAL_UPDATED.get(fname, upd)}</p>
+  </div>
+  <div class="prose">{inner}</div>
+</div>'''
+    FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)])])
+
+legal('disclaimer.html', 'Disclaimer', 'Disclaimer | Pass the License', 'Pass the License is a study aid only and is not affiliated with any testing provider or regulator.', f'''
+    <h2>Study aid only</h2>
+    <p>Pass the License (passthelicense.com) is an independent study aid for people preparing for insurance and securities licensing exams. It is not a licensing course, and using it does not satisfy any state pre-licensing education requirement.</p>
+    <h2>Not affiliated</h2>
+    <p>Pass the License is not affiliated with, endorsed by, or sponsored by Pearson VUE, PSI, Prometric, FINRA, the NAIC, any state insurance department or regulator, or any insurance company. All trademarks belong to their owners.</p>
+    <h2>Original questions</h2>
+    <p>Every practice question on this site is original. None are taken from any real licensing exam, and real exam questions are confidential. Our questions are written to cover the same concepts, but the wording, format, and difficulty of the real exam will differ.</p>
+    <h2>No guarantee of passing</h2>
+    <p>We do not guarantee that you will pass any exam. Your results depend on your own preparation, and practice scores here do not predict your score on the real test.</p>
+    <h2>Accuracy and state law</h2>
+    <p>We work to keep the content accurate, but insurance laws, rules, and exam content outlines change and vary by state. State law questions cite their sources so you can check them. Always confirm details with your state's insurance department and the official candidate handbook for your exam.</p>
+    <h2>Not professional advice</h2>
+    <p>Nothing on this site is legal, tax, financial, or insurance advice.</p>
+    <p>Questions about this disclaimer: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>''')
+
+legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'How Pass the License handles information, cookies, and advertising.', f'''
+    <p>This policy explains what information passthelicense.com (the "Site") collects and how it is used. The Site is operated by Blackwater Digital Solutions.</p>
+    <h2>Information we collect</h2>
+    <p>You do not need an account to use the Site, and we do not ask for your name, email, or other personal details to take a practice test. Your quiz answers stay in your browser and are not sent to us.</p>
+    <p>To help you review, the Site remembers which questions you missed by saving their question numbers in your browser's local storage on your device. Nothing is sent to us. You can clear this list at any time with the Clear button on any practice test, or by clearing this site's data in your browser.</p>
+    <p>If you email us, we receive your email address and whatever you include in the message. We use it only to reply to you.</p>
+    <h2>Analytics and hosting</h2>
+    <p>Our hosting provider and any analytics tools we use may collect standard technical data such as your IP address, browser type, device type, pages visited, and referring site. We use this to keep the Site running and to understand which pages are useful. The Site's fonts are served from our own host, not a third-party font service.</p>
+    <h2>Advertising and cookies</h2>
+    <p>The Site may show ads served by third parties, including Google. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this Site or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this Site and other sites on the internet.</p>
+    <p>You can opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="nofollow">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info/choices</a>.</p>
+    <h2>Children</h2>
+    <p>The Site is intended for adults preparing for professional licensing exams. We do not knowingly collect personal information from children under 13.</p>
+    <h2>Your choices</h2>
+    <p>You can block or delete cookies in your browser settings. Depending on where you live, you may have rights to access or delete information about you. To make a request, email <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
+    <h2>Changes</h2>
+    <p>We may update this policy from time to time. The date at the top shows when it last changed.</p>''')
+
+legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'Terms of use for Pass the License.', f'''
+    <p>By using passthelicense.com (the "Site"), you agree to these terms and to our <a href="disclaimer.html">disclaimer</a>. The Site is operated by Blackwater Digital Solutions.</p>
+    <h2>Personal study use</h2>
+    <p>You may use the Site's questions, explanations, and pages for your own personal study.</p>
+    <h2>Content ownership</h2>
+    <p>The questions, explanations, and design of the Site are owned by Blackwater Digital Solutions. You may not copy, republish, scrape, or sell them without written permission.</p>
+    <h2>No warranty</h2>
+    <p>The Site is provided as is, without warranties of any kind, including accuracy, completeness, or fitness for a particular purpose.</p>
+    <h2>Limitation of liability</h2>
+    <p>To the fullest extent allowed by law, Blackwater Digital Solutions is not liable for any damages arising from your use of the Site.</p>
+    <h2>Changes</h2>
+    <p>We may update these terms from time to time. Continued use of the Site means you accept the current terms.</p>
+    <h2>Contact</h2>
+    <p>Questions about these terms: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>''')
+
+# ---------------------------------------------------------------- 404
+body = f'''
+<div class="wrap narrow notfound">
+  <h1>That page is not on the exam</h1>
+  <p class="lede">The link may be old or mistyped. Try one of these instead.</p>
+  <div class="actions"><a class="btn" href="{MAIN['page']}">Take a practice test</a><a class="btn ghost" href="states.html">Find your state</a></div>
+</div>'''
+FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
+
+# ---------------------------------------------------------------- clean links
+# Cloudflare Pages serves /states for states.html, and the sitemap and canonical tags use those clean URLs.
+# Rewrite every internal link to a root-relative clean URL so no click goes through a redirect.
+def clean_links(path, doc):
+    base = posixpath.dirname(path)
+    def fix(m):
+        attr, target, frag = m.group(1), m.group(2), m.group(3) or ''
+        full = posixpath.normpath(posixpath.join(base, target))
+        url = '/' if full == 'index' else '/' + full
+        return f'{attr}="{url}{frag}"'
+    doc = re.sub(r'(href|value|data-next)="(?!/|https?:|mailto:|#)([^"#]+)\.html(#[^"]*)?"', fix, doc)
+    def asset(m):
+        return f'{m.group(1)}="/' + posixpath.normpath(posixpath.join(base, m.group(2))) + '"'
+    return re.sub(r'(href|src|srcset)="(?!/|https?:|mailto:|#|data:)([^"]*assets/[^"]+)"', asset, doc)
+FILES = {f: clean_links(f, c) for f, c in FILES.items()}
+
+# ---------------------------------------------------------------- write
+if os.path.exists(DIST): shutil.rmtree(DIST)
+for d in ('assets', 'topics', 'states'): os.makedirs(os.path.join(DIST, d))
+for f, c in FILES.items():
+    if any(ord(ch) > 127 for ch in c):
+        bad = sorted({ch for ch in c if ord(ch) > 127})
+        raise SystemExit(f'Non-ASCII characters in {f}: {bad}')
+    open(os.path.join(DIST, f), 'w', encoding='ascii').write(c)
+shutil.copy(os.path.join(SRC, 'site.css'), os.path.join(DIST, 'assets', 'site.css'))
+shutil.copy(os.path.join(SRC, 'quiz.js'), os.path.join(DIST, 'assets', 'quiz.js'))
+os.makedirs(os.path.join(DIST, 'assets', 'fonts'))
+for f in FONT_FILES:
+    shutil.copy(os.path.join(SRC, 'fonts', f), os.path.join(DIST, 'assets', 'fonts', f))
+for f in IMG_FILES:
+    dest = os.path.join(DIST, 'assets', f) if f == 'og-image.png' else os.path.join(DIST, f)
+    shutil.copy(os.path.join(SRC, 'img', f), dest)
+for lg in (BW_LOGO, BW_LOGO_DARK):
+    if os.path.exists(os.path.join(SRC, lg)):
+        shutil.copy(os.path.join(SRC, lg), os.path.join(DIST, 'assets', lg))
+states_js = {c: STATE_NAMES.get(c, c) for c in sorted({q['st'] for q in STATEQ})}
+open(os.path.join(DIST, 'assets', 'questions.js'), 'w', encoding='ascii').write(
+    'window.STATES=' + json.dumps(states_js, ensure_ascii=True) + ';\n' +
+    'window.QUESTIONS=' + json.dumps(GEN + STATEQ, ensure_ascii=True, separators=(',', ':')) + ';\n')
+
+urls = [u for u in FILES if u != '404.html']
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+for u in urls:
+    sm += f'  <url><loc>{SITE}/{"" if u == "index.html" else u[:-5]}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n'
+open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
+open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+open(os.path.join(DIST, 'ads.txt'), 'w').write(f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
+
+print(f'Built {len(FILES)} pages')
+line_counts = ', '.join(f"{l} {sum(q['line'] == l for q in GEN)}" for l in LINES)
+print(f'General questions: {N_GEN} ({line_counts})')
+print(f'State questions live: {N_STATE} across {len(states_js)} states; hidden as unverified: {HIDDEN}')
+print(f'Skipped files: {SKIPPED or "none"}')

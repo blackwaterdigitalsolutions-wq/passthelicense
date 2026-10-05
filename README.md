@@ -1,0 +1,27 @@
+# Pass the License
+
+Free, ad-supported practice exam site for professional licensing exams.
+Live at **https://passthelicense.com** (Cloudflare Pages).
+
+## Layout
+
+- `site/build.py` — static site generator. Reads `site/data/*.csv` + `site/src/`, writes `site/dist/`.
+- `site/data/` — question CSVs the build reads (canonical for deploys).
+- `site/src/` — templates, CSS/JS, fonts, images.
+- `site/dist/` — built output (generated; not committed).
+- `question-bank/` — master copies of the question CSVs (kept in sync with `site/data/`).
+- `incoming/` — dropbox. New question waves from Claude go here as `.xlsx` or `.csv`. Muse validates, merges into the banks, rebuilds, and pushes.
+- `passthelicense-handoff.md` — background notes on the project.
+
+## Deploy
+
+Pushes to `main` auto-deploy via Cloudflare Pages (build command: `cd site && python3 build.py`, output: `site/dist`).
+
+## Content rules (standing)
+
+- Plain ASCII only in all question content.
+- Every state-law fact cited to an official source (statute/regulation URL in Source URL).
+- Original questions only.
+- Exact CSV headers must not change — `build.py` reads them literally.
+- Rows whose Source Type starts with `Secondary` stay hidden from the site.
+- Trevor (the owner) is the subject-matter reviewer.
