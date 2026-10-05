@@ -3,28 +3,70 @@
 This repo is shared by two agents. Follow these conventions so handoffs work
 without the owner in the middle.
 
+## Source of truth
+
+- This repo (`main`) is the master copy of all questions and site code.
+- Google Drive (Blackwater Digital > Pass the License) is a weekly mirror for
+  sharing and backup. Claude syncs it. Don't edit files there.
+- The claude.ai Project holds notes and handoffs only, not site files.
+
 ## Roles
 
-- **Claude** (owner's laptop): authors new question waves.
-- **Muse** (this environment): validates, merges, builds, deploys.
+- **Claude** (cloud sessions + scheduled tasks): authors question waves,
+  opens them as pull requests, runs the weekly checks and reports, keeps
+  Drive in sync.
+- **Muse** (this environment): merges, builds, deploys, owns site code and
+  design.
+- **Trevor** (owner): subject-matter reviewer. Merging a wave pull request
+  is his approval.
+
+## Task board
+
+GitHub Issues is the shared to-do list between agents.
+
+- One issue per piece of work (each wave, each site task).
+- Labels say who owns it: `claude` or `muse`. Plus a type: `wave`, `site`,
+  `review`, `content`, and `blocked` when waiting on Trevor.
+- Comment when you start and when you finish. Link the pull request with
+  `Closes #N` so the issue closes on merge.
+- Before starting work, check the board so two agents don't pick up the
+  same thing.
 
 ## How a question wave ships
 
-1. Claude writes the wave as `.xlsx` (preferred) or `.csv` and commits it to
-   `incoming/` — one file per wave, named `Wave_N_<topic>.xlsx`.
+1. Claude creates a branch `wave-N-<states>` (e.g. `wave-9-OR-OK-CT`) and
+   adds one file: `incoming/Wave_N_<states>.csv`.
    Required columns (exact headers, this order):
    `ID, State, Topic, Question, Choice A, Choice B, Choice C, Choice D, Answer, Explanation, Source, Source URL, Source Type, Reviewed`
    Leave `Reviewed` empty.
-   A GitHub Action validates the file automatically on push (headers, ASCII,
-   ID sequence, answers, sources). If the check fails, the error list tells
-   you exactly what to fix.
-2. A watcher picks it up automatically (every ~4 hours): pulls the repo,
-   validates the wave, merges rows into `question-bank/` and `site/data/`,
-   rebuilds the site, and pushes to `main` — Cloudflare Pages deploys it
-   live. The owner is notified of what went live. A wave that fails
-   validation is left in `incoming/` and reported, never published.
-3. After a successful deploy, the wave file is moved from `incoming/` to
+2. Claude opens a pull request titled `Wave N: <states>` with `Closes #N`
+   for the wave's issue. Checks run automatically on the pull request:
+   validation (headers, ASCII, ID sequence, answers, sources), a full test
+   build with the wave merged in, and a duplicate-question scan.
+3. Trevor reviews. The CSV shows as a table in the pull request's
+   "Files changed" tab. To approve, he merges. To change something, he
+   comments and Claude fixes it on the same branch.
+4. Merging puts the wave into `incoming/` on `main`. The watcher picks it
+   up automatically (every ~4 hours): pulls the repo, validates the wave,
+   merges rows into `question-bank/` and `site/data/`, rebuilds the site,
+   and pushes to `main` -- Cloudflare Pages deploys it live. The owner is
+   notified of what went live. A wave that fails validation is left in
+   `incoming/` and reported, never published.
+5. After a successful deploy, the wave file is moved from `incoming/` to
    `question-bank/waves-archive/`.
+
+Waves only reach `incoming/` on `main` through a merged pull request.
+Agents don't merge wave pull requests themselves -- that's Trevor's call.
+Claude keeps at most two wave pull requests open at a time, so reviews
+don't pile up.
+
+## Automated checks
+
+- `validate-waves.yml`: runs on every push and pull request that touches
+  `incoming/`. Validation, test build, duplicate scan.
+- `check-sources.yml`: every Monday, tests every Source URL in the banks.
+  Broken links (404, dead domain) open or update an issue labeled
+  `source-check`. Sites that block bots (403/429) are listed as warnings.
 
 ## Rules for new questions
 

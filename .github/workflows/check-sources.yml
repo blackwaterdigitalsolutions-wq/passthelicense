@@ -1,0 +1,38 @@
+name: Check source links
+
+on:
+  schedule:
+    - cron: '17 11 * * 1'   # Mondays, ~7am Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check every Source URL
+        id: run
+        run: |
+          set +e
+          python3 scripts/check_sources.py
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat source-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the source-check issue
+        if: steps.run.outputs.status == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create source-check --color FBCA04 --description "Broken source links" 2>/dev/null || true
+          n=$(gh issue list --label source-check --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file source-report.md
+          else
+            gh issue create --title "Broken source links" --label source-check --label claude --body-file source-report.md
+          fi

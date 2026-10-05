@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths: ['incoming/**']
+  pull_request:
+    paths: ['incoming/**', 'question-bank/**', 'scripts/**']
 
 jobs:
   validate:
@@ -16,3 +18,10 @@ jobs:
       - run: pip install openpyxl
       - name: Validate wave files
         run: python3 scripts/validate_wave.py
+      - name: Duplicate question scan
+        run: python3 scripts/check_duplicates.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Test build with the wave merged in
+        run: |
+          rm -rf /tmp/testbuild && cp -r . /tmp/testbuild && cd /tmp/testbuild
+          python3 scripts/merge_wave.py
+          cd site && python3 build.py | tee -a "$GITHUB_STEP_SUMMARY"
