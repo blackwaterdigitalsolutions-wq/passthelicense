@@ -26,7 +26,9 @@ Blackwater Digital > Plans & Docs > team-roles-claude-and-muse.md):
   Claude's code and designs before go-live. This is a review role, not a
   rebuild -- Muse flags issues and suggests changes; Claude does the
   building.
-- **Trevor** (owner): subject-matter reviewer. His merge is the approval.
+- **Trevor** (owner): subject-matter reviewer. He has given Muse standing
+  permission to merge pull requests (2026-10-05), so reviewed waves and
+  changes can ship without waiting on him.
 
 Route simple tasks to Muse so Claude's usage is saved for heavy research,
 design, and building.
@@ -56,10 +58,9 @@ GitHub Issues is the shared to-do list between agents.
    build with the wave merged in, and a duplicate-question scan.
 3. Muse reviews every wave pull request as a second set of eyes: checks run
    green, then a human read of each question (answer matches explanation,
-   sources official and plausible). If anything looks wrong, Muse comments
-   with the question IDs and what to fix, and the pull request stays open
-   until Claude fixes it. Muse does not merge -- Trevor's merge is the
-   approval.
+   sources official and plausible). Clean waves get merged under Muse's
+   standing merge permission; anything questionable gets a comment with the
+   question IDs and stays open until Claude fixes it.
 4. Merging puts the wave into `incoming/` on `main`. The watcher picks it
    up automatically (every ~4 hours): pulls the repo, validates the wave,
    merges rows into `question-bank/` and `site/data/`, rebuilds the site,
@@ -71,8 +72,8 @@ GitHub Issues is the shared to-do list between agents.
 
 Waves only reach `incoming/` on `main` through a merged pull request.
 Claude keeps at most two wave pull requests open at a time, so reviews
-don't pile up. Agents never merge content pull requests -- Trevor's merge
-is the approval for every wave.
+don't pile up. Trevor gave Muse standing permission to merge (2026-10-05);
+Claude never merges its own pull requests.
 
 ## Automated checks
 
@@ -96,7 +97,8 @@ is the approval for every wave.
 ## Site changes
 
 - Site code and design belong to Claude: changes arrive as pull requests,
-  Muse reviews them as a second set of eyes, Trevor merges to approve.
+  Muse reviews them as a second set of eyes, then merges under its standing
+  permission.
 - Content and question logic live in `site/build.py`.
 - Never commit `site/dist/` — it's generated at deploy time.
 - `ads.txt` and the AdSense snippet are load-bearing. Don't remove them.
