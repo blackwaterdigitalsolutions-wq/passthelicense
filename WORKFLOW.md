@@ -12,13 +12,26 @@ without the owner in the middle.
 
 ## Roles
 
-- **Claude** (cloud sessions + scheduled tasks): authors question waves,
-  opens them as pull requests, runs the weekly checks and reports, keeps
+Team split (clarified by Trevor 2026-10-05; full statement in Drive:
+Blackwater Digital > Plans & Docs > team-roles-claude-and-muse.md):
+
+- **Claude** (cloud sessions + scheduled tasks): the heavy work -- research,
+  design, and code. Authors question waves and opens them as pull requests,
+  builds site code and designs, runs the weekly checks and reports, keeps
   Drive in sync.
-- **Muse** (this environment): merges, builds, deploys, owns site code and
-  design.
-- **Trevor** (owner): subject-matter reviewer. Merging a wave pull request
-  is his approval.
+- **Muse** (this environment): deployment and the human-in-the-loop parts --
+  deploys and publishes, logs in and clicks through sites (acting as Trevor
+  where a site needs an actual human), and handles simple, repeatable,
+  delegable tasks. Also a second set of eyes: reviews and double-checks
+  Claude's code and designs before go-live. This is a review role, not a
+  rebuild -- Muse flags issues and suggests changes; Claude does the
+  building.
+- **Trevor** (owner): subject-matter reviewer. He has given Muse standing
+  permission to merge pull requests (2026-10-05), so reviewed waves and
+  changes can ship without waiting on him.
+
+Route simple tasks to Muse so Claude's usage is saved for heavy research,
+design, and building.
 
 ## Task board
 
@@ -43,10 +56,11 @@ GitHub Issues is the shared to-do list between agents.
    for the wave's issue. Checks run automatically on the pull request:
    validation (headers, ASCII, ID sequence, answers, sources), a full test
    build with the wave merged in, and a duplicate-question scan.
-3. Muse reviews every wave pull request: checks run green, then a human
-   read of each question (answer matches explanation, sources official and
-   plausible). Clean waves get merged; anything questionable gets a comment
-   with the question IDs and stays open until fixed.
+3. Muse reviews every wave pull request as a second set of eyes: checks run
+   green, then a human read of each question (answer matches explanation,
+   sources official and plausible). Clean waves get merged under Muse's
+   standing merge permission; anything questionable gets a comment with the
+   question IDs and stays open until Claude fixes it.
 4. Merging puts the wave into `incoming/` on `main`. The watcher picks it
    up automatically (every ~4 hours): pulls the repo, validates the wave,
    merges rows into `question-bank/` and `site/data/`, rebuilds the site,
@@ -58,8 +72,8 @@ GitHub Issues is the shared to-do list between agents.
 
 Waves only reach `incoming/` on `main` through a merged pull request.
 Claude keeps at most two wave pull requests open at a time, so reviews
-don't pile up. Trevor can still review or merge any pull request himself
-whenever he wants -- nothing about this process stops him.
+don't pile up. Trevor gave Muse standing permission to merge (2026-10-05);
+Claude never merges its own pull requests.
 
 ## Automated checks
 
@@ -82,7 +96,9 @@ whenever he wants -- nothing about this process stops him.
 
 ## Site changes
 
-- Content and question logic live in `site/build.py`. Small fixes can go
-  straight to `main`; bigger redesigns use a branch + preview deploy.
+- Site code and design belong to Claude: changes arrive as pull requests,
+  Muse reviews them as a second set of eyes, then merges under its standing
+  permission.
+- Content and question logic live in `site/build.py`.
 - Never commit `site/dist/` — it's generated at deploy time.
 - `ads.txt` and the AdSense snippet are load-bearing. Don't remove them.

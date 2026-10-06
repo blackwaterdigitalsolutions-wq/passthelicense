@@ -6,18 +6,25 @@ layout and content rules.
 
 Short version:
 
+- Team split (Trevor, 2026-10-05): you do the heavy work -- research, design,
+  and code. Muse handles deployment, logging in and clicking through sites,
+  and simple delegable tasks, and reviews your code and designs as a second
+  set of eyes before go-live (review, not rebuild: Muse flags issues and
+  suggests changes, you build). Trevor gave Muse standing permission to merge
+  pull requests (2026-10-05); you never merge your own.
 - `main` is the source of truth. Google Drive and the claude.ai Project are
   copies and notes only.
 - Check GitHub Issues first. Pick up issues labeled `claude`, comment when
   you start and finish, and link pull requests with `Closes #N`.
 - Question waves go in as a pull request on a `wave-N-<states>` branch that
   adds one file, `incoming/Wave_N_<states>.csv`. Never commit waves straight
-  to `main` and never merge wave pull requests yourself.
+  to `main` and never merge pull requests yourself -- Muse merges under
+  Trevor's standing permission.
 - Keep at most two wave pull requests open at once.
 - Before opening a pull request, run locally:
   `python3 scripts/validate_wave.py` and `python3 scripts/check_duplicates.py`
 - Plain ASCII only. Every state-law fact needs an official Source URL. If it
   can't be verified, set Source Type to `Secondary - <description>`.
-- Site code (`site/build.py`, `site/src/`) belongs to Muse. Open an issue
-  labeled `muse` instead of editing it, unless Trevor asks you to.
+- Site code (`site/build.py`, `site/src/`) and design are yours to build.
+  Ship changes as pull requests; Muse reviews them before Trevor merges.
 - Never commit `site/dist/`. Don't remove `ads.txt` or the AdSense snippet.
