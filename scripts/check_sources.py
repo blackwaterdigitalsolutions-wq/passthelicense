@@ -3,15 +3,17 @@
 
 Writes a Markdown report to source-report.md and prints a summary.
 
-  - BROKEN: 404/410, dead domain, or connection failure. These need fixing.
-  - BLOCKED: 401/403/429/503. Many state legislature sites block automated
-    requests, so these are warnings, not failures.
+  - BROKEN: 404/410 or a domain that no longer exists. These need fixing.
+  - BLOCKED: 401/403/429/503, or the site refused/dropped the connection or
+    timed out. Many state legislature sites block automated requests from
+    cloud servers, so these are warnings to spot-check, not failures.
   - OK: everything else that loads.
 
 Exit 1 if anything is BROKEN, else 0.
 Run from the repo root: python3 scripts/check_sources.py
 """
 import csv
+import socket
 import sys
 import urllib.error
 import urllib.request
@@ -49,8 +51,12 @@ def check(url):
         if e.code in BLOCKED_CODES:
             return url, 'BLOCKED', e.code
         return url, 'BROKEN', e.code
-    except Exception as e:  # DNS, timeout, TLS, reset
-        return url, 'BROKEN', type(e).__name__
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, socket.gaierror):  # domain doesn't resolve
+            return url, 'BROKEN', 'DNS failure'
+        return url, 'BLOCKED', f'no connection ({type(e.reason).__name__})'
+    except Exception as e:  # timeout, TLS, reset
+        return url, 'BLOCKED', f'no connection ({type(e).__name__})'
 
 
 def main():
