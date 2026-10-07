@@ -1,0 +1,217 @@
+{
+  "_about": "Licensing facts and FAQs for state pages. build.py reads this file. Every fact and FAQ needs an official source URL (state insurance department, statute, or the testing vendor's official candidate handbook). Set status to \"Secondary - <why>\" for anything not yet confirmed from an official source; those items stay hidden. Plain ASCII only.",
+  "states": {
+    "CA": {
+      "verified": "2026-10-07",
+      "dept": {"name": "California Department of Insurance", "url": "https://www.insurance.ca.gov/0200-industry/"},
+      "summary": "California tests through PSI, and its 60 percent pass mark is lower than the 70 percent many states use. Before the exam you need the 12-hour ethics and Insurance Code course, and every new agent is fingerprinted.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI. Schedule online or by phone at (833) 518-7456.", "source": "CDI, Examination Information", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/"},
+        {"label": "Exam length", "value": "Combined life and accident and health: 150 questions in 3 hours. Life or accident and health alone: 75 questions in 1.5 hours each.", "source": "CDI, Examinations: Time Limit and Number of Questions", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/ExamTimesandQuestion.cfm"},
+        {"label": "Passing score", "value": "60 percent", "source": "CDI, Examinations: Time Limit and Number of Questions", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/ExamTimesandQuestion.cfm"},
+        {"label": "Exam fee", "value": "$55", "source": "CDI, Licensing Fees", "url": "https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm"},
+        {"label": "PSI convenience fee", "value": "$43, charged by PSI on top of the exam fee", "source": "CDI, Examination Information", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/"},
+        {"label": "License filing fee", "value": "$188", "source": "CDI, Licensing Fees", "url": "https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm"},
+        {"label": "Pre-licensing education", "value": "12-hour course on ethics and the California Insurance Code, including 1 hour on insurance fraud", "source": "CDI, Prelicensing and Continuing Education", "url": "https://www.insurance.ca.gov/0200-industry/0030-seek-pre-lic/index.cfm"},
+        {"label": "Fingerprints", "value": "Required. PSI sites can take them.", "source": "CDI, Examination Information", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/"},
+        {"label": "Retakes", "value": "Reschedule through PSI and pay the exam fee again", "source": "CDI, Rescheduling and Retaking the Examination", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/rescheduling.cfm"},
+        {"label": "Continuing education", "value": "24 hours every 2-year license term, including 3 hours of ethics", "source": "CDI, Prelicensing and Continuing Education", "url": "https://www.insurance.ca.gov/0200-industry/0030-seek-pre-lic/index.cfm"}
+      ],
+      "faqs": [
+        {"q": "What score do I need to pass the California life and health exam?", "a": "60 percent. That is lower than the 70 percent many states use, but the combined exam is long: 150 questions in 3 hours.", "source": "CDI, Examinations: Time Limit and Number of Questions", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/ExamTimesandQuestion.cfm"},
+        {"q": "How much does it cost to get a California life and health license?", "a": "Plan on about $286 in state and testing fees: the $55 exam fee, PSI's $43 convenience fee, and the $188 license filing fee. Fingerprinting and your pre-licensing course cost extra.", "source": "CDI, Licensing Fees", "url": "https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm"},
+        {"q": "Do I need a pre-licensing course in California?", "a": "Yes. California requires a 12-hour course on ethics and the California Insurance Code, including one hour on insurance fraud.", "source": "CDI, Prelicensing and Continuing Education", "url": "https://www.insurance.ca.gov/0200-industry/0030-seek-pre-lic/index.cfm"},
+        {"q": "What happens if I fail the California exam?", "a": "Reschedule through PSI's online scheduling and pay the exam fee again. You can retest at a CDI exam site or a PSI test center.", "source": "CDI, Rescheduling and Retaking the Examination", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/rescheduling.cfm"}
+      ]
+    },
+    "TX": {
+      "verified": "2026-10-07",
+      "dept": {"name": "Texas Department of Insurance", "url": "https://www.tdi.texas.gov/agent/"},
+      "summary": "Texas has no pre-licensing course requirement for the general lines life, accident, and health license. You take one Pearson VUE exam with a general section and a Texas law section, get fingerprinted through IdentoGO, and apply within a year of passing.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "TDI, General lines license application", "url": "https://www.tdi.texas.gov/agent/general-life-apply.html"},
+        {"label": "Exam length", "value": "130 scored questions (100 general, 30 Texas law) plus 15 unscored pretest questions, in 150 minutes", "source": "Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf"},
+        {"label": "Exam fee", "value": "$49", "source": "Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf"},
+        {"label": "License fee", "value": "$50 for a resident agent license ($150 for a temporary license)", "source": "TDI, General lines license application", "url": "https://www.tdi.texas.gov/agent/general-life-apply.html"},
+        {"label": "Pre-licensing education", "value": "No course required for the general lines license", "source": "TDI, General lines license application", "url": "https://www.tdi.texas.gov/agent/general-life-apply.html"},
+        {"label": "Fingerprints", "value": "Required for most applicants, through IdentoGO", "source": "TDI, General lines license application", "url": "https://www.tdi.texas.gov/agent/general-life-apply.html"},
+        {"label": "Applying after the exam", "value": "Apply within 1 year of passing or retake the exam", "source": "TDI, General lines license application", "url": "https://www.tdi.texas.gov/agent/general-life-apply.html"},
+        {"label": "Retakes", "value": "You can schedule a new exam within one day. No limit on attempts.", "source": "Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, including 3 hours of ethics. At least half must be classroom or classroom equivalent.", "source": "TDI, Agent continuing education", "url": "https://tdi.texas.gov/agent/agcehome.html"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course to get a Texas life and health license?", "a": "No. TDI does not require a pre-licensing course for the general lines life, accident, and health license. Most people still use a study course or practice tests to prepare.", "source": "TDI, General lines license application", "url": "https://www.tdi.texas.gov/agent/general-life-apply.html"},
+        {"q": "How many questions are on the Texas life and health exam?", "a": "130 scored questions: 100 on general insurance knowledge and 30 on Texas law, plus 15 unscored pretest questions mixed in. You get 150 minutes.", "source": "Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf"},
+        {"q": "How soon can I retake the Texas exam if I fail?", "a": "You can schedule a new exam within one day, and there is no limit on attempts. You pay the $49 exam fee each time.", "source": "Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf"},
+        {"q": "How long do I have to apply after passing?", "a": "One year. If you do not submit your license application within a year of passing, you have to take the exam again.", "source": "TDI, General lines license application", "url": "https://www.tdi.texas.gov/agent/general-life-apply.html"}
+      ]
+    },
+    "FL": {
+      "verified": "2026-10-07",
+      "dept": {"name": "Florida Department of Financial Services", "url": "https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/qualifications"},
+      "summary": "Florida's 2-15 Health and Life (including Annuities and Variable Contracts) license requires 60 hours of approved pre-licensing study. The exam is taken in person at a Pearson VUE test center, and a passing score is good for one year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a physical test center only (no online proctoring for new reservations)", "source": "Florida DFS, Examinations", "url": "https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams"},
+        {"label": "Questions", "value": "150 scored questions plus 15 pretest questions on the 2-15 Health and Life exam", "source": "Pearson VUE, Florida Insurance Examination Content Outlines", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121003.pdf"},
+        {"label": "Time limit", "value": "2 hours, 45 minutes", "source": "Pearson VUE, Florida Insurance Candidate Handbook (Aug 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "Pearson VUE, Florida Insurance Candidate Handbook (Aug 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf"},
+        {"label": "Exam fee", "value": "$44, paid to the exam vendor", "source": "Florida DFS, Fees and Payment Methods", "url": "https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees"},
+        {"label": "Application fee", "value": "$50, plus a $5 license ID fee", "source": "Florida DFS, Fees and Payment Methods", "url": "https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees"},
+        {"label": "Fingerprints", "value": "Required. $49.50, paid to the fingerprinting vendor.", "source": "Florida DFS, Fees and Payment Methods", "url": "https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees"},
+        {"label": "Pre-licensing education", "value": "60-hour approved life and health course (including variable annuities), completed within 4 years of applying", "source": "Florida DFS, 2-15 Resident Health and Life license requirements", "url": "https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-15-resident-health-life-agent-license.pdf"},
+        {"label": "Retakes", "value": "Up to 5 attempts at the same exam in a 12-month period", "source": "Florida DFS, Examinations", "url": "https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams"},
+        {"label": "Score valid for", "value": "1 year from the date you pass", "source": "Florida DFS, Examinations", "url": "https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, due by the end of your birth month", "source": "Florida DFS, 2-15 Resident Health and Life license requirements", "url": "https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-15-resident-health-life-agent-license.pdf"}
+      ],
+      "faqs": [
+        {"q": "How many hours of pre-licensing do I need for the Florida 2-15 license?", "a": "60 hours in an approved life and health course that includes variable annuities. The course must be finished within four years of your application date.", "source": "Florida DFS, 2-15 Resident Health and Life license requirements", "url": "https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-15-resident-health-life-agent-license.pdf"},
+        {"q": "Can I take the Florida insurance exam online?", "a": "No. Florida candidates can only reserve a seat at a physical Pearson VUE test center. Online proctoring is not available for new reservations.", "source": "Florida DFS, Examinations", "url": "https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams"},
+        {"q": "How many times can I take the Florida exam?", "a": "Up to five attempts at the same exam within 12 months, paying the exam fee each time.", "source": "Florida DFS, Examinations", "url": "https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams"},
+        {"q": "What does it cost to get licensed in Florida?", "a": "The state lists $148.50 in core fees: the $50 application fee, the $5 license ID fee, the $44 exam fee, and $49.50 for fingerprints. Your pre-licensing course is separate.", "source": "Florida DFS, Fees and Payment Methods", "url": "https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees"}
+      ]
+    },
+    "NY": {
+      "verified": "2026-10-07",
+      "dept": {"name": "New York State Department of Financial Services", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers"},
+      "summary": "New York's combined life, accident, and health agent license takes 40 hours of pre-licensing education and a 150-question PSI exam. New York's continuing education rules also differ from most states: 15 credits per licensing period, with set hours on insurance law, ethics, and diversity.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, New York Insurance Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/7228"},
+        {"label": "Exam length", "value": "Combined life, accident and health: 150 questions in 2.5 hours. Life or accident and health alone: 100 questions in 2 hours.", "source": "PSI, New York Insurance Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/7228"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, New York Insurance Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/7228"},
+        {"label": "Exam fee", "value": "$40, forfeited if you do not test within 1 year", "source": "PSI, New York Insurance Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/7228"},
+        {"label": "License fee", "value": "$80", "source": "NY DFS, Life/A&H Agents and Broker Fee Schedules", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/fee_schedules/life"},
+        {"label": "Pre-licensing education", "value": "40 hours for life, accident and health combined. 20 hours for life only or accident and health only.", "source": "NY DFS, Agent and Broker Prelicensing Education", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/prelicensing_education"},
+        {"label": "Exam valid for", "value": "Apply within 2 years of the exam", "source": "NY DFS, Licensing Application Instructions (LA/LB)", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_la_lb_inst"},
+        {"label": "Retakes", "value": "No new appointment on the same day. Call PSI the next day; you may retest as soon as the following day.", "source": "PSI, New York Insurance Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/7228"},
+        {"label": "Continuing education", "value": "15 credits per licensing period, including 1 hour of insurance law, 1 hour of ethics, and 1 hour of diversity, inclusion, and elimination of bias", "source": "NY DFS, Continuing Education", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/continuing_education"}
+      ],
+      "faqs": [
+        {"q": "How many pre-licensing hours does New York require?", "a": "40 hours for the combined life, accident and health license, or 20 hours if you want only life or only accident and health.", "source": "NY DFS, Agent and Broker Prelicensing Education", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/prelicensing_education"},
+        {"q": "How long is the New York life and health exam?", "a": "The combined exam has 150 questions and a 2.5-hour time limit. You need 70 percent to pass.", "source": "PSI, New York Insurance Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/7228"},
+        {"q": "How long do I have to apply after passing the New York exam?", "a": "DFS needs passing exam results from within the last 2 years when you apply.", "source": "NY DFS, Licensing Application Instructions (LA/LB)", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_la_lb_inst"},
+        {"q": "How much continuing education do New York agents need?", "a": "15 credits each licensing period. At least one hour each must cover insurance law, ethics, and diversity, inclusion, and elimination of bias.", "source": "NY DFS, Continuing Education", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/continuing_education"}
+      ]
+    },
+    "PA": {
+      "verified": "2026-10-07",
+      "dept": {"name": "Pennsylvania Insurance Department", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees"},
+      "summary": "Pennsylvania tests life and accident and health as two separate PSI exams, each with its own fee. Fingerprinting comes last: you register with IdentoGO only after you pass and apply.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI. Schedule on the PID PSI site or at 1-888-818-5822.", "source": "PID, Initial Insurance Producer Licensing Process", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"},
+        {"label": "Exam fee", "value": "$45 per exam. Life and accident and health are separate exams.", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"},
+        {"label": "License fee", "value": "$55 for a Pennsylvania resident", "source": "PID, Initial Insurance Producer Licensing Process", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process"},
+        {"label": "Fingerprints", "value": "Required for new resident licenses, at an IdentoGO center. Register only after you pass the exam and apply.", "source": "PID, Initial Insurance Producer Licensing Process", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process"},
+        {"label": "Pre-licensing education", "value": "No longer required (SB 1241 of 2024)", "source": "PA General Assembly fiscal note, SB 1241", "url": "https://legis.state.pa.us/WU01/LI/BI/FN/2023/0/SB1241P1914.pdf", "status": "Secondary - fiscal note only; confirm against the enacted act or a PID page"},
+        {"label": "Retakes", "value": "No limit on attempts. You cannot retest the same day.", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"},
+        {"label": "Continuing education", "value": "At least 24 credit hours to maintain the license", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"}
+      ],
+      "faqs": [
+        {"q": "Is the Pennsylvania life and health exam one test or two?", "a": "Two. Life and accident and health are separate PSI exams, and each one costs $45.", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"},
+        {"q": "When do I get fingerprinted in Pennsylvania?", "a": "After you pass the exam and submit your license application. PID says not to book an IdentoGO appointment before then, because prints without a matching application are not accepted.", "source": "PID, Initial Insurance Producer Licensing Process", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process"},
+        {"q": "How many times can I retake the Pennsylvania exam?", "a": "As many as you need. There is no limit, but you cannot retest on the same day.", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"}
+      ]
+    },
+    "IL": {
+      "verified": "2026-10-07",
+      "dept": {"name": "Illinois Department of Insurance", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+      "summary": "Illinois splits each line into two Pearson VUE exams, a General exam and a State exam, and you must pass both within 90 days of each other. Pre-licensing is 20 hours per line, with part of it in a classroom.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE. Each line has a separate General exam and State exam.", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"label": "Exam fee", "value": "$92 per exam. Booking the General and State exams for the same line on one order gets a $92 discount.", "source": "IDOI, Producer Licensing Exam Changes FAQ", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/faqs-producer-licensing-exam-changes-pearsonvuetesting.html"},
+        {"label": "Pre-licensing education", "value": "20 hours per line of authority, with 7.5 of those hours in a classroom", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"label": "Test day", "value": "Bring proof that you finished pre-licensing. You cannot sit for the exam without it.", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"label": "Exam timing", "value": "Pass the General and State exams within 90 days of each other", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"label": "Continuing education", "value": "24 hours per renewal, including 3 hours of classroom or webinar ethics, done at least 10 business days before renewal", "source": "IDOI, How to Renew Your Resident Producer License", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/renew-resident-producer-license.html"}
+      ],
+      "faqs": [
+        {"q": "Why does Illinois have two exams for each line?", "a": "Illinois splits each line into a General exam and a State exam, registered separately with Pearson VUE. You must pass both within 90 days of each other.", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"q": "How much does the Illinois insurance exam cost?", "a": "Each exam is $92. If you book the General and State exams for the same line on one order, you get a $92 discount, so the pair costs the same as one exam.", "source": "IDOI, Producer Licensing Exam Changes FAQ", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/faqs-producer-licensing-exam-changes-pearsonvuetesting.html"},
+        {"q": "How many pre-licensing hours does Illinois require?", "a": "20 hours for each line of authority, so 40 hours for both life and accident and health. At least 7.5 hours of each 20 must be in a classroom.", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"}
+      ]
+    },
+    "OH": {
+      "verified": "2026-10-07",
+      "dept": {"name": "Ohio Department of Insurance", "url": "https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual"},
+      "summary": "Ohio's state application fee is only $10 per line, but you need 20 hours of pre-licensing for each line and a BCI and FBI background check. The combined exam is 150 questions through PSI.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Exam length", "value": "Life, accident and health (Series 11-35): 150 questions in 2.5 hours", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Exam fee", "value": "$49, good for 1 year from payment", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Application fee", "value": "$10 per line (life, accident and health)", "source": "ODI, Ohio License Fees - Application Fee Chart", "url": "https://insurance.ohio.gov/agents-and-agencies/ohio-license-fees-appliction-fee-chart"},
+        {"label": "Pre-licensing education", "value": "20 hours for life and 20 hours for accident and health. Certificates are valid 180 days and must be shown on test day.", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Background check", "value": "BCI and FBI check through a WebCheck vendor, required for all resident applicants. Combined fees are capped at $72.25.", "source": "ODI, Background Check", "url": "https://insurance.ohio.gov/agents-and-agencies/agent-education/background-check"},
+        {"label": "Retakes", "value": "No limit on attempts. You cannot book a new appointment the same day.", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Continuing education", "value": "24 credits every 2 years, including 3 ethics credits", "source": "ODI, Major Lines Resident Individual", "url": "https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual"}
+      ],
+      "faqs": [
+        {"q": "How long are Ohio pre-licensing certificates good for?", "a": "180 days from the date they are issued. You need valid certificates for both life and accident and health to sit for the combined exam, including any retakes.", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"q": "Does Ohio require a background check?", "a": "Yes. Every resident applicant needs a BCI and FBI criminal records check through a WebCheck vendor, with results sent straight to the Department of Insurance.", "source": "ODI, Background Check", "url": "https://insurance.ohio.gov/agents-and-agencies/agent-education/background-check"},
+        {"q": "What does the Ohio life and health license cost?", "a": "The state application fee is $10 per line, so $20 for life plus accident and health. Add the $49 PSI exam fee and up to $72.25 for the background check.", "source": "ODI, Ohio License Fees - Application Fee Chart", "url": "https://insurance.ohio.gov/agents-and-agencies/ohio-license-fees-appliction-fee-chart"}
+      ]
+    },
+    "GA": {
+      "verified": "2026-10-07",
+      "dept": {"name": "Georgia Office of Insurance and Safety Fire Commissioner", "url": "https://oci.georgia.gov/get-insurance-agent-license"},
+      "summary": "Georgia's pre-licensing is short at 8 hours per line, but its retake rules are strict: a 14-day wait after each of your first two failed attempts and 60 days after that. Exams are given by Pearson VUE.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Georgia OCI, Get a Resident Insurance Agent License", "url": "https://oci.georgia.gov/get-insurance-agent-license"},
+        {"label": "Exam length", "value": "Life or accident and sickness alone: 2 hours. Combined life, accident and sickness: 2.5 hours.", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Exam fee", "value": "$67", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Application fee", "value": "$120", "source": "Georgia OCI, Get a Resident Insurance Agent License", "url": "https://oci.georgia.gov/get-insurance-agent-license"},
+        {"label": "Pre-licensing education", "value": "8-hour course per line. The combined exam needs both 8-hour courses, taken within the last 12 months.", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Fingerprints", "value": "Required, submitted electronically through the GBI-approved vendor after you apply", "source": "Georgia OCI, Get a Resident Insurance Agent License", "url": "https://oci.georgia.gov/get-insurance-agent-license"},
+        {"label": "Retakes", "value": "Wait 14 days after your first and second failed attempts, then 60 days after each later attempt. No limit on attempts.", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, including 3 hours of ethics, due by the end of your birth month (20 hours after 20 years of service)", "source": "Georgia OCI, Continuing Education", "url": "https://oci.georgia.gov/agents-agency-licensing/agent-licensing-renewals/continuing-education"}
+      ],
+      "faqs": [
+        {"q": "How long do I have to wait to retake the Georgia insurance exam?", "a": "14 days after your first or second failed attempt. From the third attempt on, the wait is 60 days. There is no cap on attempts.", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"q": "How many pre-licensing hours does Georgia require?", "a": "An 8-hour course for each line. For the combined life, accident and sickness exam, you need both courses, completed within the past 12 months.", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"q": "What is the passing score in Georgia?", "a": "70 percent of the questions. The combined life, accident and sickness exam has a 2.5-hour time limit.", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"}
+      ]
+    },
+    "NC": {
+      "verified": "2026-10-07",
+      "dept": {"name": "North Carolina Department of Insurance", "url": "https://www.ncdoi.gov/licensees/agent-and-adjuster-licensing/become-insurance-agent/prelicensing"},
+      "summary": "Since October 1, 2025, North Carolina no longer requires pre-licensing education to be finished before the exam. Life and accident and health are separate Pearson VUE exams, and every license requirement must be finished within six months of applying.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"},
+        {"label": "Exam length", "value": "Life and accident and health are separate exams. Each is a two-part exam with 1 hour 15 minutes for both parts, scored together.", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"},
+        {"label": "Exam fee", "value": "$45 per attempt", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"},
+        {"label": "Pre-licensing education", "value": "No longer required before the exam, effective October 1, 2025", "source": "NCDOI, Pre-Licensing Education Information Packet (Oct 2025)", "url": "https://www.ncdoi.gov/documents/agent-services/ple-packet-october-2025/open"},
+        {"label": "Fingerprints", "value": "Required for a state and federal criminal history check", "source": "NCDOI, Resident Pre-Licensing Requirements and Exemptions Chart", "url": "https://www.ncdoi.gov/documents/agent-services/resident-prelicensing-requirements-and-exemptions-chart/open"},
+        {"label": "Application processing fee", "value": "$44 per NIPR application, plus the state license fee", "source": "NCDOI, Checklist for Obtaining a License (Oct 2025)", "url": "https://ncdoi.gov/documents/agent-services/licensing-checklist-new-resident/download?attachment="},
+        {"label": "Deadline", "value": "Finish all license requirements within 6 months of applying, or the fees are forfeited", "source": "NCDOI, Checklist for Obtaining a License (Oct 2025)", "url": "https://ncdoi.gov/documents/agent-services/licensing-checklist-new-resident/download?attachment="},
+        {"label": "Retakes", "value": "Wait 24 hours before scheduling a retake", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"}
+      ],
+      "faqs": [
+        {"q": "Do I need pre-licensing education before the North Carolina exam?", "a": "Not anymore. Starting October 1, 2025, NCDOI no longer requires pre-licensing education to be completed before you take the state licensing exam for life or accident and health.", "source": "NCDOI, Pre-Licensing Education Information Packet (Oct 2025)", "url": "https://www.ncdoi.gov/documents/agent-services/ple-packet-october-2025/open"},
+        {"q": "How long are the North Carolina life and health exams?", "a": "Life and accident and health are separate exams. Each one has two parts, and you get 1 hour 15 minutes to finish both. The two parts are scored together, not one at a time.", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"},
+        {"q": "How soon can I retake the North Carolina exam?", "a": "You must wait 24 hours before scheduling a retake, and each attempt costs $45.", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"}
+      ]
+    },
+    "MI": {
+      "verified": "2026-10-07",
+      "dept": {"name": "Michigan Department of Insurance and Financial Services", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"},
+      "summary": "Michigan's combined PSI exam has a 75 percent cut score, higher than the 70 percent many states use. Pre-licensing is a 20-hour course per line, and you have 180 days from applying to pass.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"label": "Exam length", "value": "Combined life, accident and health (16-80): 150 questions in 2.5 hours", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"label": "Passing score", "value": "75 percent", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"label": "Exam fee", "value": "$41", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"label": "License fee", "value": "$10, plus a $5 transaction fee", "source": "DIFS, How to Become Licensed as a Resident Producer", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"},
+        {"label": "Pre-licensing education", "value": "Approved 20-hour course per line, classroom or self-study. Each certificate is valid 12 months.", "source": "DIFS, How to Become Licensed as a Resident Producer", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"},
+        {"label": "Deadline", "value": "Pass the exam within 180 days of your application", "source": "DIFS, How to Become Licensed as a Resident Producer", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"},
+        {"label": "Retakes", "value": "You cannot book a new appointment on the same day you test", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"label": "Continuing education", "value": "24 credits every 2 years, including at least 3 in ethics", "source": "DIFS, Insurance Licensee Continuing Education FAQ", "url": "https://www.michigan.gov/difs/news-and-outreach/faq/insurance/ins-licensee-continuing-education"}
+      ],
+      "faqs": [
+        {"q": "What score do I need to pass the Michigan life and health exam?", "a": "75 percent on the combined life, accident and health exam, higher than the 70 percent many states use. PSI notes that cut scores can change.", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"q": "How many pre-licensing hours does Michigan require?", "a": "An approved 20-hour course for each line of authority, taken in a classroom or as self-study. Each certificate is good for 12 months.", "source": "DIFS, How to Become Licensed as a Resident Producer", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"},
+        {"q": "How long do I have to pass after applying in Michigan?", "a": "180 days. If you do not pass within that window, you need a new application and fee before you can reschedule.", "source": "DIFS, How to Become Licensed as a Resident Producer", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"}
+      ]
+    }
+  }
+}
