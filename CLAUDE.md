@@ -11,7 +11,9 @@ Short version:
   and simple delegable tasks, and reviews your code and designs as a second
   set of eyes before go-live (review, not rebuild: Muse flags issues and
   suggests changes, you build). Trevor gave Muse standing permission to merge
-  pull requests (2026-10-05); you never merge your own.
+  pull requests (2026-10-05); you never merge your own. Muse never merges
+  its own pull requests either (2026-10-07) -- Trevor reviews and merges
+  Muse's PRs himself, so an open Muse PR awaiting his merge is normal.
 - `main` is the source of truth. Google Drive and the claude.ai Project are
   copies and notes only.
 - Check GitHub Issues first. They are the live task board; Trevor files

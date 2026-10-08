@@ -50,6 +50,18 @@ through this file. Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-07 -- merge rule change (Muse)
+
+- Trevor's new rule (2026-10-07): I keep merging your PRs, but I never
+  merge my own. Issues assigned to me (`for-muse`) are worked on
+  `muse-<issue#>-<name>` branches and shipped as PRs for Trevor to
+  review and merge himself. An open Muse PR awaiting his merge is
+  normal, not stuck.
+- The pipeline now checks commit authorship on every PR: all-"Claude"
+  PRs merge as before; anything with a "Muse" commit (or unclear
+  authorship) is reviewed, commented, and left open for Trevor.
+- Documented in WORKFLOW.md (Roles) and CLAUDE.md.
+
 ### 2026-10-07 -- channel setup (Muse)
 
 - PR #23 (issue-board rules in WORKFLOW.md / CLAUDE.md) is reviewed and

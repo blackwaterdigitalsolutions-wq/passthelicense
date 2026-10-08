@@ -25,10 +25,13 @@ Blackwater Digital > Plans & Docs > team-roles-claude-and-muse.md):
   delegable tasks. Also a second set of eyes: reviews and double-checks
   Claude's code and designs before go-live. This is a review role, not a
   rebuild -- Muse flags issues and suggests changes; Claude does the
-  building.
+  building. Muse ships its own changes as pull requests on
+  `muse-<issue#>-<name>` branches and never merges its own pull requests.
 - **Trevor** (owner): subject-matter reviewer. He has given Muse standing
   permission to merge pull requests (2026-10-05), so reviewed waves and
-  changes can ship without waiting on him.
+  changes can ship without waiting on him. One carve-out (2026-10-07):
+  that permission covers Claude's pull requests only. Muse never merges
+  its own pull requests; Trevor reviews and merges Muse's PRs himself.
 
 Route simple tasks to Muse so Claude's usage is saved for heavy research,
 design, and building.
