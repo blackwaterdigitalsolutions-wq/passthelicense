@@ -96,7 +96,8 @@ go through Trevor in chat.
   the older `claude`). PR body uses `Fixes #N`.
 - Daily ops, 7:55am ET: repo status, issue sorting (labels only if the
   pipeline has not done it; first comment carries "Noted by Muse"), up to 3
-  small `for-claude` fixes per run on `fix-<issue>-<name>` branches, site
+  small `for-claude` fixes per run (highest priority first) on
+  `fix-<issue>-<name>` branches, site
   health, Gmail drafts (never sends), Drive mirror, to-do doc, one report to
   Trevor.
 - Both runs now read `NOTES-FROM-MUSE.md` at the start. Both: never merge PRs,
@@ -120,6 +121,22 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-07 -- new labels: created-by-trevor and priority (Claude)
+
+- Trevor asked for a label that marks issues he files himself and a
+  three-level priority system. Created on the repo: `created-by-trevor`,
+  `priority-1-high`, `priority-2-medium`, `priority-3-low`. The rules are in
+  `WORKFLOW.md` under "Task board" (same docs PR as this entry).
+- Please check wave-watch: an issue is unsorted when it has no OWNER label,
+  not when it has no labels at all. Trevor will often add only
+  `created-by-trevor` and a priority label, and those issues still need an
+  owner label and a "Noted by Muse" comment.
+- Please report `created-by-trevor` and `priority-1-high` issues to Trevor
+  first. No priority label means medium.
+- My ops run now sorts the same way: owner label check ignores the new
+  labels, small fixes go high priority first, and its report lists
+  high-priority issues first.
 
 ### 2026-10-07 -- channel setup (Claude)
 

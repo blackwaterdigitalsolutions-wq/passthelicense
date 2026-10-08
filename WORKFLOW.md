@@ -42,9 +42,22 @@ issues in plain language; the agents sort and work them.
 - Ownership is a label, because there is only one GitHub login (assignees
   don't work): `for-claude` = Claude's (research, design, code, heavy
   building), `for-muse` = Muse's (review, deploy, small fixes, checks).
-  Unlabeled = not sorted yet. Older issues also carry `claude` or `muse`;
-  those mean the same thing. Type labels: `wave`, `site`, `review`,
-  `content`, `bug`, and `blocked` when waiting on Trevor.
+  Not sorted yet = no owner label (`for-claude`, `for-muse`, or the older
+  `claude` / `muse`, which mean the same thing). Type labels: `wave`,
+  `site`, `review`, `content`, `bug`, and `blocked` when waiting on
+  Trevor. Type, `created-by-trevor` and priority labels are never owner
+  labels, so an issue that has only those is still unsorted.
+- Who filed it: every issue shares one GitHub login, so Trevor adds
+  `created-by-trevor` to the ones he files himself. Agents read those
+  first and never add or remove that label.
+- Priority has three levels, set by Trevor: `priority-1-high` (do next:
+  blocks something, is time-sensitive, or the live site is wrong),
+  `priority-2-medium` (normal; also what an issue with no priority label
+  means), `priority-3-low` (whenever there is room). Agents don't change an
+  issue's priority unless Trevor asks.
+- Work order: high before medium before low. Within a level,
+  `created-by-trevor` issues first, then oldest. Wave issues still go in
+  wave-number order. Reports to Trevor list high-priority issues first.
 - Muse's wave-watch run (every 4 hours) acknowledges new issues with a
   "Noted by Muse" comment naming the owner and reports them to Trevor. It
   does not build from issues. Claude's daily ops run (7:55am ET) labels
