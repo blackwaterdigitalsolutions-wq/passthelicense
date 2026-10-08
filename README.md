@@ -6,7 +6,7 @@ Live at **https://passthelicense.com** (Cloudflare Pages).
 ## Layout
 
 - `site/build.py` — static site generator. Reads `site/data/*.csv` + `site/src/`, writes `site/dist/`.
-- `site/data/` — question CSVs the build reads (canonical for deploys).
+- `site/data/` — question CSVs the build reads (canonical for deploys), plus `state_facts.json` (licensing facts and FAQs for state pages; every item needs an official source URL, and items with a `status` starting `Secondary` stay hidden).
 - `site/src/` — templates, CSS/JS, fonts, images.
 - `site/dist/` — built output (generated; not committed).
 - `question-bank/` — master copies of the question CSVs (kept in sync with `site/data/`).

@@ -13,6 +13,7 @@ Exit 1 if anything is BROKEN, else 0.
 Run from the repo root: python3 scripts/check_sources.py
 """
 import csv
+import json
 import socket
 import sys
 import urllib.error
@@ -39,6 +40,21 @@ def collect():
                             urls[u].append(r.get('ID', '?'))
         except FileNotFoundError:
             pass
+    # State page licensing facts and FAQs (site/data/state_facts.json)
+    try:
+        with open('site/data/state_facts.json', encoding='utf-8') as f:
+            for code, st in json.load(f)['states'].items():
+                items = st.get('facts', []) + st.get('faqs', [])
+                for i in items:
+                    if i.get('status', '').startswith('Secondary'):
+                        continue
+                    if i.get('url', '').startswith('http'):
+                        urls[i['url']].append(f"{code} facts: {i.get('label') or i.get('q')}")
+                dept = (st.get('dept') or {}).get('url', '')
+                if dept.startswith('http'):
+                    urls[dept].append(f'{code} facts: department link')
+    except FileNotFoundError:
+        pass
     return urls
 
 

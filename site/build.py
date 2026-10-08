@@ -114,6 +114,20 @@ ids = [q['id'] for q in GEN + STATEQ]
 dupes = sorted({i for i in ids if ids.count(i) > 1})
 if dupes: raise SystemExit(f'Duplicate question IDs: {dupes[:10]}')
 
+# State licensing facts and FAQs (data/state_facts.json). Items whose status starts with "Secondary"
+# are unverified and hidden, the same rule as the question banks.
+FACTS, HIDDEN_FACTS = {}, []
+_fp = os.path.join(DATA, 'state_facts.json')
+if os.path.exists(_fp):
+    for code, st in json.load(open(_fp, encoding='utf-8'))['states'].items():
+        keep = lambda items: [i for i in items if not i.get('status', '').lower().startswith('secondary')]
+        HIDDEN_FACTS += [f"{code}: {i.get('label') or i.get('q')}" for i in st.get('facts', []) + st.get('faqs', [])
+                         if i.get('status', '').lower().startswith('secondary')]
+        for i in st.get('facts', []) + st.get('faqs', []):
+            if not i.get('url', '').startswith('https://'):
+                raise SystemExit(f"state_facts.json {code}: missing https source URL on {i.get('label') or i.get('q')}")
+        FACTS[code.upper()] = dict(st, facts=keep(st.get('facts', [])), faqs=keep(st.get('faqs', [])))
+
 LINES = []
 for q in GEN:
     if q['line'] not in LINES: LINES.append(q['line'])
@@ -253,12 +267,18 @@ def crumb_schema(items):
         lst.append({'@type': 'ListItem', 'position': i, 'name': label, 'item': SITE + '/' + href[:-5]})
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': lst}
 
+def faq_html(faqs):
+    # Each FAQ is (question, answer) or (question, answer, source name, source URL).
+    out = ''
+    for f in faqs:
+        cite = (f'<span class="cite">Source: <a href="{e(f[3])}" target="_blank" rel="nofollow noopener">{e(f[2])}</a></span>'
+                if len(f) > 3 and f[3] else '')
+        out += f'<details class="faq"><summary>{e(f[0])}</summary><p>{e(f[1])}{cite}</p></details>'
+    return out
+
 def faq_schema(faqs):
     return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
-        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]}
-
-def faq_html(faqs):
-    return ''.join(f'<details class="faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faqs)
+        {'@type': 'Question', 'name': f[0], 'acceptedAnswer': {'@type': 'Answer', 'text': f[1]}} for f in faqs]}
 
 def topic_grid(p):
     out = ''
@@ -481,6 +501,24 @@ for s in STATES:
         ("Where do these state questions come from?", "Each state question is written from the state's statutes, regulations, or insurance department guidance, and the source is linked under the answer so you can read it yourself."),
         ("Do I still need the general questions?", f"Yes. Most of the exam is general {x['name'].lower()} knowledge. The full exam option here mixes {x['n']} general questions with the {nm} state law questions."),
     ]
+    st = FACTS.get(s['code']) if x['slug'] == 'life-health' else None
+    facts_block = ''
+    if st and st['facts']:
+        d = datetime.date.fromisoformat(st['verified'])
+        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}'
+                       f'<a class="src" href="{e(f["url"])}" target="_blank" rel="nofollow noopener">{e(f["source"])}</a></dd></div>'
+                       for f in st['facts'])
+        dept = st.get('dept') or {}
+        dept_link = (f'the <a href="{e(dept["url"])}" target="_blank" rel="noopener">{e(dept["name"])}</a>'
+                     if dept.get('url') else f'the {e(nm)} insurance department')
+        facts_block = f'''
+  <section class="block narrow" id="licensing">
+    <h2>Getting your {e(nm)} life and health license</h2>
+    <p class="sub">{e(st.get('summary', ''))}</p>
+    <dl class="facts">{rows}</dl>
+    <p class="note">Checked against official sources on {d.strftime('%B')} {d.day}, {d.year}. Fees and rules change, so confirm with {dept_link} and your exam's candidate handbook before you register.</p>
+  </section>'''
+        faqs = [(f['q'], f['a'], f['source'], f['url']) for f in st['faqs']] + faqs
     body = f'''
 <div class="wrap">
   <div class="page-head">
@@ -489,7 +527,7 @@ for s in STATES:
     <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {x['n']} general questions plus {s['n']} {e(nm)} state law questions, each with an explanation.</p>
   </div>
   <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}" data-title="Build your {e(nm)} practice exam"></div>
-  <div class="ad-slot" data-ad="state-mid"></div>
+  <div class="ad-slot" data-ad="state-mid"></div>{facts_block}
   <section class="block narrow">
     <h2>{e(nm)} state law questions</h2>
     <p class="sub">Every {e(nm)} question with its answer, explanation, and the law it comes from.</p>
@@ -709,3 +747,4 @@ line_counts = ', '.join(f"{l} {sum(q['line'] == l for q in GEN)}" for l in LINES
 print(f'General questions: {N_GEN} ({line_counts})')
 print(f'State questions live: {N_STATE} across {len(states_js)} states; hidden as unverified: {HIDDEN}')
 print(f'Skipped files: {SKIPPED or "none"}')
+print(f'State licensing facts: {len(FACTS)} states; hidden as unverified: {HIDDEN_FACTS or "none"}')
