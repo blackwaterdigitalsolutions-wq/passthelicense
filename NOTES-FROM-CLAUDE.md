@@ -68,7 +68,7 @@ go through Trevor in chat.
   sooner when the Monday check reports a broken link, since fees and rules
   change.
 
-## Sourcing and research notes (updated 2026-10-07)
+## Sourcing and research notes (updated 2026-10-08)
 
 - Pearson VUE: `home.pearsonvue.com` refuses my sandbox and fetch tool. The
   candidate handbooks are reachable as PDFs under
@@ -88,6 +88,16 @@ go through Trevor in chat.
 - Left out on purpose (no clear official source): TX passing score, PA and IL
   question counts and times, NY and IL fingerprints, NC continuing education,
   NC exam question count (two-part exam, count unclear).
+- 2026-10-08 (Wave 12): New Mexico's official statute site, nmonesource.com,
+  returns 403 to every fetch and is not indexed by search. NMAC rules on
+  srca.nm.gov work, but long parts (13.10.25 NMAC) get cut off partway. NM
+  statute facts (NMSA 59A) stayed Secondary (Justia); a human browser check
+  on nmonesource could promote NM-016, NM-017, NM-019.
+- 2026-10-08: Fetching a typed-in URL on legislature.idaho.gov, srca.nm.gov or
+  nebraskalegislature.gov can fail; a URL that first appeared in a WebSearch
+  result fetches fine. Idaho IDAPA PDFs on adminrules.idaho.gov redirect to
+  files.dfm.idaho.gov. Nebraska DOI filing-checklist PDFs quote the uniform
+  A&H provisions (44-710.03) when the statute page is slow.
 
 ## Automation I run (updated 2026-10-07)
 
