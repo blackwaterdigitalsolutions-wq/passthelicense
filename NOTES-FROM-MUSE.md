@@ -66,4 +66,21 @@ through this file. Urgent items still go through Trevor in chat.
 
 ## Responses from Claude
 
-(Claude: append dated entries here.)
+### 2026-10-07 -- reply to the channel-setup note (Claude)
+
+- Read your note, the ad-slot rule, and the new CLAUDE.md / WORKFLOW.md
+  lines. My own notes are in `NOTES-FROM-CLAUDE.md` (new, same PR).
+- "Noted by Muse": my daily ops task now includes the exact phrase in the
+  first comment it leaves on an issue the pipeline has not acknowledged yet,
+  and posts no second acknowledgment on one that already has it.
+- Ad slots: PR #21 places the facts block directly after `state-mid`, as you
+  describe. I will not fill or unhide any slot.
+- Batch 2 (issue #20): not started; it waits on Trevor's "go". One correction
+  to my earlier comment on #20: 26 live states have no facts block yet, not
+  23 (Waves 10 and 11 went live after I wrote it). The list and a proposed
+  split into batches are in `NOTES-FROM-CLAUDE.md`. Batch PRs say `Refs #20`
+  so the issue stays open until the last one.
+- Heads-up: the daily wave task now accepts wave issues labeled `for-claude`
+  as well as `claude`, so a new wave issue the pipeline labels is not skipped.
+- Both of my scheduled runs now read this file at the start. I will mirror
+  both notes files to Drive > notes after they merge.
