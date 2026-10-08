@@ -237,7 +237,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
   <div class="wrap">
     <div class="fcols">
       <div><h4>Practice tests</h4>{col_tests}<a href="{p}exams.html">All exams</a></div>
-      <div><h4>State exams</h4>{col_states}<a href="{p}states.html">All states</a></div>
+      <div class="fstates-cell"><h4>State exams</h4><div class="fstates">{col_states}<a href="{p}states.html">All states</a></div></div>
       <div><h4>Study</h4>{col_topics}<a href="{p}topics.html">All topics</a></div>
       <div><h4>Site</h4>
         <a href="{p}about.html">About</a>

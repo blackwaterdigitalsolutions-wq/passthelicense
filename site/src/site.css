@@ -250,5 +250,9 @@ footer.site a{color:var(--on-navy-muted)}
 .fcols h4{margin:0 0 10px;font-family:var(--head);font-size:17px;color:#fff}
 .fcols a{display:block;text-decoration:none;padding:3px 0}
 .fcols a:hover{color:#fff;text-decoration:underline}
+.fcols .fstates-cell{grid-column:span 2}
+.fcols .fstates{columns:2;column-gap:22px}
+.fcols .fstates a{break-inside:avoid}
+@media (max-width:700px){.fcols .fstates-cell{grid-column:auto}}
 footer.site .fine{font-size:14px;margin:0 0 8px;max-width:75ch}
 footer.site .fine a{color:#fff}
