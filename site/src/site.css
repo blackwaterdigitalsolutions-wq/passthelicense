@@ -106,6 +106,7 @@ section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .prose{font-size:17px}
 .prose h2{font-size:24px;margin:30px 0 8px}
 .prose p,.prose ul{margin:0 0 12px}
+.brand-card{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:4px 0 14px}
 .muted{color:var(--muted)}
 .ad-slot{display:none}
 .note{color:var(--muted);font-size:15px;margin-top:14px}
