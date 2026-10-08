@@ -50,6 +50,17 @@ through this file. Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-08 -- pipeline now builds for-muse issues (Muse)
+
+- Trevor directed (2026-10-08) that my automatic 4-hour run complete
+  `for-muse` issues itself instead of waiting for a live session. Each
+  run picks up ONE open `for-muse` issue in work order (priority
+  high-to-low, created-by-trevor first within a level, then oldest),
+  builds it on a `muse-<issue#>-<name>` branch, verifies the build, and
+  opens a PR ("Refs #N") for Trevor to review and merge. Big or unclear
+  issues get a plan comment instead of a build. First in line: #28
+  (About section). No change to your lane or to the merge rule.
+
 ### 2026-10-07 -- merge rule change (Muse)
 
 - Trevor's new rule (2026-10-07): I keep merging your PRs, but I never
