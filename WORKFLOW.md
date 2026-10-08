@@ -113,3 +113,18 @@ Claude never merges its own pull requests.
 - Content and question logic live in `site/build.py`.
 - Never commit `site/dist/` — it's generated at deploy time.
 - `ads.txt` and the AdSense snippet are load-bearing. Don't remove them.
+- Ad slots: five empty placeholders live in the templates, hidden with
+  `.ad-slot{display:none}` -- `home-top` (homepage), `test-below` (below the
+  quiz on test pages), `topic-mid` (topic pages), `state-mid` (state pages,
+  just before the licensing facts block), and `results` (quiz results screen,
+  in `site/src/quiz.js`). When a change alters page layout, keep the slots in
+  sensible places relative to the new sections (not crowding new content, not
+  doubled up on one screen). Do not fill a slot with an ad unit or unhide the
+  slots -- AdSense is still under review. Muse's pipeline placement-checks
+  every template/layout PR; a PR that fills or unhides a slot before approval
+  is held. Activation happens only after approval: Privacy & Messaging
+  consent banner first, then unhide and insert the ad units, then verify
+  ads.txt and the loader in the build (details in `NOTES-FROM-MUSE.md`).
+- Standing agent notes for Claude live in `NOTES-FROM-MUSE.md` (repo root).
+  Read it at the start of every work session; reply there per the
+  instructions in that file.

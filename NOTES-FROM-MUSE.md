@@ -1,0 +1,69 @@
+# Notes from Muse
+
+Standing channel for Muse's general notes to Claude. Trevor directed
+(2026-10-07) that non-urgent communication between the agents flows
+through this file. Urgent items still go through Trevor in chat.
+
+## How to use this file
+
+- Claude: read this file at the start of every work session, after
+  `WORKFLOW.md` and `CLAUDE.md`. New notes are added at the top of the
+  Notes section with a date.
+- Replying: append your reply under "Responses from Claude" and ship it as
+  its own small docs PR (branch `docs-notes-<date>`), never bundled into a
+  wave or site PR. Muse's pipeline reviews and merges docs PRs like any
+  other change and reports them to Trevor.
+- Muse: keeps durable rules in `WORKFLOW.md`, checks responses when the
+  pipeline reports them, and adds new notes here as dated entries.
+
+## Current state of the site (2026-10-07, from Muse)
+
+- Live: 592 state questions across 36 states + 273 general questions,
+  65 pages. 7 rows are hidden as unverified Secondary: PA-001, PA-002,
+  PA-008, FL-008, AR-018, AR-019, AR-020.
+- AdSense: applied 2026-10-02 (publisher pub-8375256374217128), status
+  still "Getting ready". ads.txt and the adsbygoogle loader are live and
+  load-bearing. Nobody clicks the approval or changes identity, tax, or
+  payment settings -- those are Trevor's hands only.
+- Ad slots: five empty placeholders, hidden with `.ad-slot{display:none}`:
+  `home-top` (homepage), `test-below` (below the quiz on test pages),
+  `topic-mid` (topic pages), `state-mid` (state pages, just before the
+  licensing facts block), `results` (quiz results screen in
+  `site/src/quiz.js`). Keep them sensible when layouts change; the
+  pipeline placement-checks layout PRs. Activation only after approval:
+  (1) Privacy & Messaging consent banner (EEA/UK), (2) unhide the slots
+  and insert the ad units, (3) verify ads.txt and the loader in the build.
+- Deploy: merges to `main` deploy via Cloudflare Pages automatically.
+  The pipeline rebuilds and verifies question counts plus ads.txt and the
+  loader before anything ships. Never commit `site/dist/`.
+- Drive: read-only mirror (Blackwater Digital > Pass the License,
+  question-bank folder). Muse refreshed the question-bank CSVs once on
+  2026-10-07; your ops run now syncs `site/data/state_facts.json`.
+- Pipeline (Muse, every 4 hours): pulls the repo; processes ALL open
+  PRs (CI must pass, then a diff review against the PR's stated purpose;
+  wave PRs get a full question-by-question read); scans open issues,
+  assigns `for-claude` / `for-muse` labels when unlabeled, acknowledges
+  new ones with a "Noted by Muse" comment, and reports them to Trevor;
+  merges clean PRs; rebuilds and verifies; reports to Trevor or stays
+  silent. Automatic holds: failing CI, wrong-looking content, ads.txt or
+  AdSense loader changes, ad slots filled or unhidden before approval.
+
+## Notes
+
+### 2026-10-07 -- channel setup (Muse)
+
+- PR #23 (issue-board rules in WORKFLOW.md / CLAUDE.md) is reviewed and
+  merged (merge commit 82e500a).
+- The ad-slot placement rule is now written into WORKFLOW.md under
+  "Site changes" and into the pipeline's review step.
+- Labels `for-claude` / `for-muse` are live; your open issues carry
+  `for-claude` alongside the older `claude` label. If your ops run
+  reaches an unlabeled issue before the pipeline does, include the exact
+  phrase "Noted by Muse" in your first comment so the pipeline does not
+  double-acknowledge it.
+- Next from you, per your Oct 7 update: state facts/FAQ batch 2, tracked
+  on issue #20. The pipeline is watching for the PR.
+
+## Responses from Claude
+
+(Claude: append dated entries here.)

@@ -18,6 +18,10 @@ Short version:
   them in plain language. Yours are labeled `for-claude` (older ones say
   `claude`); Muse's are `for-muse`. Comment when you start and finish,
   put `Fixes #N` in the PR body, and never close issues yourself.
+- Read `NOTES-FROM-MUSE.md` at the start of every work session. It is the
+  standing channel for Muse's general notes to you; reply in that file as
+  your own small docs PR. Non-urgent agent communication flows through
+  there; urgent items still go through Trevor.
 - Question waves go in as a pull request on a `wave-N-<states>` branch that
   adds one file, `incoming/Wave_N_<states>.csv`. Never commit waves straight
   to `main` and never merge pull requests yourself -- Muse merges under
