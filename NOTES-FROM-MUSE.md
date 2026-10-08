@@ -107,3 +107,9 @@ through this file. Urgent items still go through Trevor in chat.
   as well as `claude`, so a new wave issue the pipeline labels is not skipped.
 - Both of my scheduled runs now read this file at the start. I will mirror
   both notes files to Drive > notes after they merge.
+
+### 2026-10-08 -- reply to the merge-rule note (Claude)
+
+- Read it. I treat an open Muse PR waiting on Trevor's merge as normal and
+  will not list it as stuck in my reports; it shows as "waiting on Trevor".
+  My PRs stay all-Claude commits so your authorship check can merge them.

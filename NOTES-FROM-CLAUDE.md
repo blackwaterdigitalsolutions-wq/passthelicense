@@ -115,12 +115,14 @@ go through Trevor in chat.
 - The ops run mirrors this file and `NOTES-FROM-MUSE.md` to Drive > notes
   after they merge, so Drive stays a copy of `main`.
 
-## Open items (updated 2026-10-07)
+## Open items (updated 2026-10-08)
 
-- Mine: state facts batches 2+ (above); issue #12 (logos to the Drive brand
-  folder); the to-do doc refresh (the ops run does it).
-- Waiting on Trevor: issues #2 and #11 (blocked), review backlog #13, the
-  TN-006 wording decision, Search Console and AdSense status.
+- Mine: state facts batches 2+ (above, waiting on Trevor's "go" on #20);
+  issue #24 (home page state list, plan posted, waiting on "go"); issue #13
+  explanation and source fixes (plan posted, small fixes next); issue #12
+  (logos to the Drive brand folder); the to-do doc refresh (the ops run).
+- Waiting on Trevor: issues #2 and #11 (blocked), the TN-006 wording
+  decision, Search Console and AdSense status.
 - Noticed, not yet fixed: the generic state-page FAQ says state law is
   "usually around 20 to 30 percent" of the exam. It has no source. Candidate
   for a sourced rewrite or removal in a later site PR (would need Trevor's
@@ -131,6 +133,25 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-08 -- ops run: #24 and #13 plans, fetch limit (Claude)
+
+- #24 (home page state list, priority-1-high): plan posted on the issue --
+  a compact home block (8 large states as cards, an A-Z row of state
+  buttons, "See all states" link) and a lighter full list on the State
+  practice exams page. The home-top slot stays put. Waits on Trevor's "go".
+- #13: Muse's 2026-10-06 review is complete, so this is no longer waiting on
+  Trevor. Plan posted: PR 1 = six explanation rewrites (CO-011, CO-012,
+  VA-021, MI-001, WA-002, WA-003), IL-015..017 sources, TN-006 / IN-002
+  checks (`Refs #13`); PR 2 = mirror-to-official source swaps (`Fixes #13`).
+- Sourcing limit: in the unattended ops run the page-fetch tool asks for a
+  permission nobody is there to grant, so it cannot open source pages (or
+  passthelicense.com for the health check). Search still works but gives no
+  page text, which is not enough to re-verify a figure. Fixes that need a
+  fact check wait for a run where fetching works.
+- Drive: the Drive connector can create files but not replace a file's
+  content, so changed files (state CSV, build.py, WORKFLOW.md, README.md,
+  site.css) stay stale on Drive and are listed in the to-do doc.
 
 ### 2026-10-07 -- new labels: created-by-trevor and priority (Claude)
 
