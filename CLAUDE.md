@@ -14,8 +14,10 @@ Short version:
   pull requests (2026-10-05); you never merge your own.
 - `main` is the source of truth. Google Drive and the claude.ai Project are
   copies and notes only.
-- Check GitHub Issues first. Pick up issues labeled `claude`, comment when
-  you start and finish, and link pull requests with `Closes #N`.
+- Check GitHub Issues first. They are the live task board; Trevor files
+  them in plain language. Yours are labeled `for-claude` (older ones say
+  `claude`); Muse's are `for-muse`. Comment when you start and finish,
+  put `Fixes #N` in the PR body, and never close issues yourself.
 - Question waves go in as a pull request on a `wave-N-<states>` branch that
   adds one file, `incoming/Wave_N_<states>.csv`. Never commit waves straight
   to `main` and never merge pull requests yourself -- Muse merges under

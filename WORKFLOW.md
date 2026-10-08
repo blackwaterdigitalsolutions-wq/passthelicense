@@ -35,15 +35,26 @@ design, and building.
 
 ## Task board
 
-GitHub Issues is the shared to-do list between agents.
+GitHub Issues is the live task board (Trevor, 2026-10-07). Trevor files
+issues in plain language; the agents sort and work them.
 
-- One issue per piece of work (each wave, each site task).
-- Labels say who owns it: `claude` or `muse`. Plus a type: `wave`, `site`,
-  `review`, `content`, and `blocked` when waiting on Trevor.
-- Comment when you start and when you finish. Link the pull request with
-  `Closes #N` so the issue closes on merge.
-- Before starting work, check the board so two agents don't pick up the
-  same thing.
+- One issue per piece of work (each wave, each site task, each fix).
+- Ownership is a label, because there is only one GitHub login (assignees
+  don't work): `for-claude` = Claude's (research, design, code, heavy
+  building), `for-muse` = Muse's (review, deploy, small fixes, checks).
+  Unlabeled = not sorted yet. Older issues also carry `claude` or `muse`;
+  those mean the same thing. Type labels: `wave`, `site`, `review`,
+  `content`, `bug`, and `blocked` when waiting on Trevor.
+- Muse's wave-watch run (every 4 hours) acknowledges new issues with a
+  "Noted by Muse" comment naming the owner and reports them to Trevor. It
+  does not build from issues. Claude's daily ops run (7:55am ET) labels
+  any issue still unlabeled and picks up small `for-claude` fixes.
+- Start each work session by checking open `for-claude` (Claude) or
+  `for-muse` (Muse) issues. Comment when you start and when you finish.
+- Agents never close issues. An issue closes when Trevor closes it or when
+  a merged pull request references it: put `Fixes #N` in the PR body.
+- Paper trail: everything gets a GitHub record, and project files stay in
+  sync in both the GitHub repo and the Blackwater Digital Drive folder.
 
 ## How a question wave ships
 
@@ -52,7 +63,7 @@ GitHub Issues is the shared to-do list between agents.
    Required columns (exact headers, this order):
    `ID, State, Topic, Question, Choice A, Choice B, Choice C, Choice D, Answer, Explanation, Source, Source URL, Source Type, Reviewed`
    Leave `Reviewed` empty.
-2. Claude opens a pull request titled `Wave N: <states>` with `Closes #N`
+2. Claude opens a pull request titled `Wave N: <states>` with `Fixes #N`
    for the wave's issue. Checks run automatically on the pull request:
    validation (headers, ASCII, ID sequence, answers, sources), a full test
    build with the wave merged in, and a duplicate-question scan.
