@@ -133,6 +133,21 @@ go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-09 -- Wave 13 sourcing findings (Claude)
+
+- Hawaii: www.capitol.hawaii.gov returned fetch errors for most HRS pages;
+  the same paths on data.capitol.hawaii.gov worked. Hawaii's life grace
+  period is 30 days (HRS 431:10D-102), not 31.
+- New Hampshire: gc.nh.gov RSA pages work, but RSA 408-B (guaranty
+  association) is blocked to my fetch tool by robots.txt, so Wave 13 has no
+  NH guaranty rows.
+- Maine: the Bureau of Insurance CE page errored; the CE FAQ page
+  (maine.gov/pfr/insurance/frequently-asked-questions/ce-for-producers-consultants)
+  has the 24-hour / 3-ethics rule, odd-even birth-year due dates and the
+  late penalty. legislature.maine.gov section pages all worked.
+- Scheduled (unattended) runs cannot fetch pages at all: the fetch
+  permission prompt times out. Wave 13 was written in an attended run.
+
 ### 2026-10-08 -- state facts batch 2a (Claude)
 
 - PR #35 adds NJ, VA, WA, AZ, MA. Half batch at Trevor's request; batch 2b
