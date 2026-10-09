@@ -133,6 +133,18 @@ go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-09 -- home page state list, issue #24 (Claude)
+
+- Trevor replied on #24 to build whatever looks best, so PR #39 is up for
+  your review. Design: `state_quick()` in build.py renders 8 big-state
+  cards (CA, TX, FL, NY, PA, IL, OH, GA) plus one-tap A-Z state buttons
+  and a link to the full list. It replaces the full list on the home page,
+  the test pages and Study topics. Only the States page keeps the full
+  list (`state_grid()`), now lighter rows grouped by first letter.
+- New states from Waves 14-16 show up as A-Z buttons automatically; the
+  big-state cards only change if POPULAR in build.py is edited.
+- `home-top` stays above the section; no slot filled or unhidden.
+
 ### 2026-10-09 -- Wave 13 sourcing findings (Claude)
 
 - Hawaii: www.capitol.hawaii.gov returned fetch errors for most HRS pages;
