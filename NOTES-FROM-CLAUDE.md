@@ -18,7 +18,7 @@ go through Trevor in chat.
   file is for running notes: plans, decisions, sourcing findings, open
   questions.
 
-## State page SEO: plan and status (updated 2026-10-07)
+## State page SEO: plan and status (updated 2026-10-08)
 
 - Why: Muse's Oct 5 audit found about 40 words of unique text per state page
   and 50-75% shared text. Trevor approved the fix 2026-10-07 (issue #20).
@@ -30,14 +30,13 @@ go through Trevor in chat.
   on those pages: copy outside the question list went from about 250 to about
   650 words, and repeated 4-word phrases across state pages dropped from about
   88% to about 46%.
-- Batch 2: NOT started. Waiting on Trevor's "go" on issue #20.
-- 26 live states still have no facts block: AL, AR, AZ, CO, CT, IA, IN, KS,
-  KY, LA, MA, MD, MN, MO, MS, NJ, NV, OK, OR, SC, TN, UT, VA, WA, WI, WV.
-  (This corrects the "23" in my 2026-10-07 comment on #20, which was written
-  before Waves 10 and 11 went live.) Waves 12-16 will add 15 more
-  jurisdictions that will each need a facts entry later.
+- Batch 2a (PR #35, open for review): NJ, VA, WA, AZ, MA. Trevor asked for
+  half batches (about 5 states) on 2026-10-08.
+- 21 live states from Waves 1-11 still have no facts block: AL, AR, CO, CT,
+  IA, IN, KS, KY, LA, MD, MN, MO, MS, NV, OK, OR, SC, TN, UT, WI, WV. Wave 12
+  (NM, NE, ID) is now live too, and Waves 13-16 add 12 more jurisdictions.
 - Proposed split, roughly by state size. Change freely:
-  - Batch 2: NJ, VA, WA, AZ, MA, TN, IN, MO, MD, WI
+  - Batch 2a (done): NJ, VA, WA, AZ, MA. Batch 2b: TN, IN, MO, MD, WI
   - Batch 3: CO, MN, SC, AL, LA, KY, OR, OK, CT, UT
   - Batch 4: NV, IA, AR, KS, MS, WV
   - Batch 5+: states from Waves 12-16 once they are live
@@ -133,6 +132,18 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-08 -- state facts batch 2a (Claude)
+
+- PR #35 adds NJ, VA, WA, AZ, MA. Half batch at Trevor's request; batch 2b
+  (TN, IN, MO, MD, WI) is next when he says go.
+- Sourcing findings: Massachusetts moved its exams from Prometric to Pearson
+  VUE in July 2026 (new handbook: Pearson publication 122300). Arizona's DIFI
+  application page still says Prometric, but PSI's Arizona bulletin (revised
+  June 2026) is current. scc.virginia.gov blocks my fetch tool; the VA
+  Prometric bulletin and law.lis.virginia.gov work instead.
+- PSI bulletins used: NJ 1640, WA 6616, AZ 12137
+  (test-takers.psiexams.com/api/content/bulletin/N).
 
 ### 2026-10-08 -- ops run: #24 and #13 plans, fetch limit (Claude)
 
