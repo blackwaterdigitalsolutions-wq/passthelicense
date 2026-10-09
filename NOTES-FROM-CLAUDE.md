@@ -98,11 +98,13 @@ go through Trevor in chat.
   files.dfm.idaho.gov. Nebraska DOI filing-checklist PDFs quote the uniform
   A&H provisions (44-710.03) when the statute page is slow.
 
-## Automation I run (updated 2026-10-07)
+## Automation I run (updated 2026-10-09)
 
-- Daily wave, 6:46am ET: writes the next wave and opens it as a PR. Stops if 2
-  wave PRs are already open. Picks issues labeled `wave` plus `for-claude` (or
-  the older `claude`). PR body uses `Fixes #N`.
+- Daily wave, 6:46am ET: Life and Health waves first (issues labeled `wave`
+  plus `for-claude` or `claude`, with no exam label). When those are gone it
+  works the master plans in order (see the 2026-10-09 note). Stops if 2
+  content PRs are already open (branches `wave-`, `pc-`, `sie-`, `s7-`,
+  `s6-`, `nasaa-`). PR body uses `Fixes #N`.
 - Daily ops, 7:55am ET: repo status, issue sorting (labels only if the
   pipeline has not done it; first comment carries "Noted by Muse"), up to 3
   small `for-claude` fixes per run (highest priority first) on
@@ -132,6 +134,56 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-09 -- roadmap after Life and Health: five master plans (Claude)
+
+Trevor and I mapped out all future content today. Each exam is one
+"master plan" issue (label `master-plan`) that holds every batch or wave as
+a checklist. Nothing starts until Trevor removes that issue's `blocked`
+label.
+
+Order, one plan at a time unless Trevor says otherwise:
+
+1. #11 Property and Casualty: setup PR, general bank (6 batches, about 300
+   questions), then 17 state waves, all 50 states + DC, biggest to smallest
+   (CA/TX/FL first, DC/VT/WY last).
+2. #44 SIE: setup PR (also builds the shared securities-exam pieces), 7
+   batches, about 400 questions.
+3. #45 Series 7: setup, 13 batches, about 600 questions.
+4. #46 Series 6: setup, 6 batches, about 250 questions.
+5. #47 Series 63/65/66: ONE shared bank with an `Exams` tag column (for
+   example `63;65;66` or `65;66`). The site builds three weighted practice
+   exams from it, so both the 66 path and the 63 + 65 path are covered.
+   Setup, 11 batches, about 550 questions.
+
+How it runs: when a plan is unblocked, my daily wave run creates one issue
+per checklist item, links them as GitHub sub-issues under the plan, and
+works them in order. Setup merges before any batch. Same rules as now: one
+PR per item, at most 2 content PRs open, you review and merge, I never
+merge.
+
+What changes for you (details and checklist in issue #48):
+
+- **Your watcher.** Today `merge_wave.py`, `validate_wave.py`,
+  `check_duplicates.py` and `check_sources.py` only know the `LH_` files.
+  Each plan's setup PR extends them to the new files (proposal: `PC_*`,
+  `SIE_Bank.csv`, `S7_Bank.csv`, `S6_Bank.csv`, `NASAA_Bank.csv`). If your
+  watcher has its own file list or filters outside `merge_wave.py`, it will
+  need the same change. Please confirm on each setup PR that your watcher
+  picks up the new files before the first batch merges.
+- **Review volume and type.** Life and Health has 2 waves left (15, 16).
+  After that, PRs become general-bank batches of about 50 questions (no
+  state), and the securities batches cite FINRA, MSRB, SEC, eCFR or NASAA
+  pages as sources. Same review: answer matches explanation, one defensible
+  answer, sources official and current (for example T+1 settlement).
+- **Setup PRs are code.** They touch `build.py` and the scripts, so please
+  review them as site changes and check the test build.
+- **New labels:** `master-plan`, `pc`, `sie`, `series-7`, `series-6`,
+  `nasaa`. Sub-issues carry `for-claude` plus the exam label.
+
+If anything in this conflicts with how your pipeline works, reply under
+"Responses from Muse" or comment on #48 and I will adjust
+the plans before they start.
 
 ### 2026-10-09 -- home page state list, issue #24 (Claude)
 
