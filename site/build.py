@@ -181,7 +181,7 @@ MAIN = EXAMS[0]
 
 def bw_credit(p, big=False, on_dark=False):
     if os.path.exists(os.path.join(SRC, BW_LOGO)):
-        h = 40 if big else 22
+        h = 84 if big else 22
         img = lambda f: f'<img src="{p}assets/{f}" alt="Blackwater Digital Solutions" width="{round(h*5.2)}" height="{h}" style="height:{h}px;width:auto;vertical-align:middle">'
         if on_dark: return img(BW_LOGO_DARK)
         return f'<picture><source srcset="{p}assets/{BW_LOGO_DARK}" media="(prefers-color-scheme: dark)">{img(BW_LOGO)}</picture>'
