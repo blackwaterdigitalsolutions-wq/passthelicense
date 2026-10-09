@@ -288,11 +288,28 @@ def topic_grid(p):
         out += '</div></div>'
     return out
 
+POPULAR = ['CA', 'TX', 'FL', 'NY', 'PA', 'IL', 'OH', 'GA']  # largest states first
+
 def state_grid(p, exam=None):
+    """Full A-Z list (States page): light rows grouped by first letter."""
     ss = sorted([s for s in STATES if not exam or s['exam'] is exam], key=lambda s: s['name'])
-    return '<div class="states">' + ''.join(
-        f'<a href="{p}{s["page"]}"><span class="code" aria-hidden="true">{s["code"]}</span><span class="nm">{e(s["name"])}</span>'
-        f'<span class="ct">{s["n"]} state questions</span></a>' for s in ss) + '</div>'
+    out = ''
+    for letter in sorted({s['name'][0] for s in ss}):
+        rows = ''.join(f'<a href="{p}{s["page"]}"><span class="nm">{e(s["name"])}</span>'
+                       f'<span class="ct">{s["n"]} state questions</span></a>' for s in ss if s['name'][0] == letter)
+        out += f'<div class="sgroup"><h3>{letter}</h3>{rows}</div>'
+    return f'<div class="states">{out}</div>'
+
+def state_quick(p, exam=None):
+    """Compact picker (home, test and topic pages): big-state cards, then one-tap A-Z state buttons."""
+    ss = sorted([s for s in STATES if not exam or s['exam'] is exam], key=lambda s: s['name'])
+    by_code = {s['code']: s for s in ss}
+    pop = [by_code[c] for c in POPULAR if c in by_code]
+    cards = ''.join(f'<a href="{p}{s["page"]}"><b>{e(s["name"])}</b><span>{s["n"]} state questions</span></a>' for s in pop)
+    btns = ''.join(f'<a href="{p}{s["page"]}" title="{e(s["name"])}" aria-label="{e(s["name"])} practice exam">{s["code"]}</a>' for s in ss)
+    return (f'<div class="spop">{cards}</div>'
+            f'<p class="az-label">All {len(ss)} states, A-Z</p><div class="az">{btns}</div>'
+            f'<p class="note"><a href="{p}states.html">See every state with question counts</a></p>')
 
 def exam_cards(p, include_soon=True):
     out = '<div class="exams">'
@@ -355,7 +372,7 @@ body = f'''
   <section class="block">
     <h2>State practice exams</h2>
     <p class="sub">General questions plus that state's insurance laws, each one linked to the statute or regulation it comes from.</p>
-    {state_grid('')}
+    {state_quick('')}
     <p class="note">Testing somewhere else? More states are on the way. The general practice test covers what every state's exam has in common.</p>
   </section>
 
@@ -401,7 +418,7 @@ base_faqs = [
 def test_page(fname, x, lines, label, h1, title, desc, intro):
     tops = [t for t in TOPICS if t['line'] in lines]
     tlinks = ''.join(f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{t["n"]} questions</span></a>' for t in tops)
-    states_block = (f'''<section class="block"><h2>Practice for your state</h2><p class="sub">State pages mix these questions with that state's insurance laws.</p>{state_grid('', x)}</section>''' if x['states'] else '')
+    states_block = (f'''<section class="block"><h2>Practice for your state</h2><p class="sub">State pages mix these questions with that state's insurance laws.</p>{state_quick('', x)}</section>''' if x['states'] else '')
     body = f'''
 <div class="wrap">
   <div class="page-head">
@@ -478,7 +495,7 @@ body = f'''
     <p class="lede">Every section of the exam. Each topic has a short quiz plus every question with its answer and explanation.</p>
   </div>
   <section class="block">{topic_grid('')}</section>
-  <section class="block"><h2>State law</h2><p class="sub">State-specific questions live on each state's page.</p>{state_grid('')}</section>
+  <section class="block"><h2>State law</h2><p class="sub">State-specific questions live on each state's page.</p>{state_quick('')}</section>
 </div>'''
 FILES['topics.html'] = page('topics.html', 'Insurance Exam Study Topics | Pass the License',
     'Study every topic on the insurance licensing exam, with free practice questions, answers, and explanations.',
