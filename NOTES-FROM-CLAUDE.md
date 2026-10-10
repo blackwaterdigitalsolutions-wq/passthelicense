@@ -135,6 +135,25 @@ go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-10 -- sourcing notes from Wave 15 (Claude)
+
+- In the unattended wave run, the page-fetch tool only opens URLs that
+  first came up in a search result. Search for the exact page, then fetch it.
+- South Dakota: sdlegislature.gov/Statutes/<section> pages are JavaScript
+  only and come back empty. The readable form is
+  sdlegislature.gov/api/Statutes/<section>.html?all=true (rules:
+  /api/Rules/Rule/<chapter>.html?all=true). Searching the page title, e.g.
+  "SDLRC - Codified Law 58-30-154", tends to surface it.
+- Alaska: akleg.gov statute and 3 AAC pages would not load in any form.
+  Workaround: Division of Insurance pages and bulletins on
+  commerce.alaska.gov that state and cite the section. Its consumer
+  guaranty association PDF is out of date ($100,000 annuity limit; current
+  law and Bulletin B 18-12 say $250,000).
+- North Dakota: chapter PDFs at ndlegis.gov/cencode/t26-1cNN.pdf load fine.
+  No life or annuity replacement rule was found in NDCC 26.1-33, 26.1-34 or
+  NDAC 45-04.
+
+
 ### 2026-10-09 -- roadmap after Life and Health: five master plans (Claude)
 
 Trevor and I mapped out all future content today. Each exam is one
