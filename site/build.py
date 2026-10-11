@@ -46,10 +46,12 @@ def slugify(s): return re.sub(r'[^a-z0-9]+', '-', s.lower().replace('ad&d', 'add
 EXAM_DEFS = [
     {'slug': 'life-health', 'name': 'Life and Health', 'prefix': 'LH', 'lines': ['Life', 'Health'],
      'desc': 'Combined life, accident and health producer exam.',
+     'state_areas': 'licensing and continuing education, required policy provisions, replacement rules, and the guaranty association',
      'line_pages': {'Life': ('life-insurance-practice-test', 'Life Insurance', 'Life insurance and annuities producer exam.'),
                     'Health': ('health-insurance-practice-test', 'Health Insurance', 'Accident and health (sickness) producer exam.')}},
     {'slug': 'property-casualty', 'name': 'Property and Casualty', 'prefix': 'PC', 'lines': ['Property', 'Casualty'],
      'desc': 'Homeowners, auto, commercial lines, and general liability.',
+     'state_areas': 'licensing and continuing education, auto liability minimums, cancellation and nonrenewal notice rules, and the guaranty fund',
      'line_pages': {'Property': ('property-insurance-practice-test', 'Property Insurance', 'Property producer exam.'),
                     'Casualty': ('casualty-insurance-practice-test', 'Casualty Insurance', 'Casualty producer exam.')}},
 ]
@@ -140,7 +142,8 @@ for d in EXAM_DEFS:
 for l in LINES:
     if not any(l in x['lines'] for x in EXAMS):
         s = slugify(l)
-        EXAMS.append({'slug': s, 'name': l, 'prefix': '', 'lines': [l], 'desc': f'{l} producer exam.', 'line_pages': {}})
+        EXAMS.append({'slug': s, 'name': l, 'prefix': '', 'lines': [l], 'desc': f'{l} producer exam.', 'line_pages': {},
+                      'state_areas': 'licensing and continuing education and other state rules'})
 for x in EXAMS:
     x['page'] = f"{x['slug']}-practice-test.html"
     x['n'] = sum(q['line'] in x['lines'] for q in GEN)
@@ -194,7 +197,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     nav += f'<a class="cta" href="{p}{MAIN["page"]}">Practice now</a>'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
     col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS)
-    col_states = ''.join(f'<a href="{p}{s["page"]}">{e(s["name"])}</a>' for s in sorted(STATES, key=lambda s: s['name']))
+    # footer lists the main exam's state pages once each; the other exams' state pages are on states.html
+    col_states = ''.join(f'<a href="{p}{s["page"]}">{e(s["name"])}</a>' for s in sorted(STATES, key=lambda s: s['name']) if s['exam'] is MAIN)
     col_topics = ''.join(f'<a href="{p}topics.html#{slugify(l)}">{e(l)} topics</a>' for l in LINES)
     qjs = f'<script src="{p}assets/questions.js"></script>\n' if ('data-quiz' in body or 'data-sample' in body) else ''
     return f'''<!doctype html>
@@ -311,6 +315,14 @@ def state_quick(p, exam=None):
             f'<p class="az-label">All {len(ss)} states, A-Z</p><div class="az">{btns}</div>'
             f'<p class="note"><a href="{p}states.html">See every state with question counts</a></p>')
 
+def state_quick_all(p):
+    """State picker for pages that are not tied to one exam (home, Study topics):
+    one picker per exam that has state questions, so a state never shows twice."""
+    with_states = [x for x in EXAMS if x['states']]
+    if len(with_states) <= 1:
+        return state_quick(p, with_states[0] if with_states else None)
+    return ''.join(f'<h3>{e(x["name"])}</h3>{state_quick(p, x)}' for x in with_states)
+
 def exam_cards(p, include_soon=True):
     out = '<div class="exams">'
     for x in EXAMS:
@@ -347,7 +359,10 @@ home_faqs = [
 exams_block = (f'<section class="block"><h2>Exams</h2>{exam_cards("", include_soon=False)}<p class="note">Coming later: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>'
                if len(EXAMS) > 1 else
                f'<section class="block"><h2>More exams on the way</h2><p class="sub">Life and health is live now. Next up: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>')
-state_opts = ''.join(f'<option value="{s["page"]}">{e(s["name"])}</option>' for s in sorted(STATES, key=lambda s: s['name']))
+def _state_options(ss): return ''.join(f'<option value="{s["page"]}">{e(s["name"])}</option>' for s in sorted(ss, key=lambda s: s['name']))
+_with_states = [x for x in EXAMS if x['states']]
+state_opts = (_state_options(STATES) if len(_with_states) <= 1 else
+              ''.join(f'<optgroup label="{e(x["name"])}">{_state_options([s for s in STATES if s["exam"] is x])}</optgroup>' for x in _with_states))
 body = f'''
 <section class="hero">
   <div class="wrap hero-grid">
@@ -372,7 +387,7 @@ body = f'''
   <section class="block">
     <h2>State practice exams</h2>
     <p class="sub">General questions plus that state's insurance laws, each one linked to the statute or regulation it comes from.</p>
-    {state_quick('')}
+    {state_quick_all('')}
     <p class="note">Testing somewhere else? More states are on the way. The general practice test covers what every state's exam has in common.</p>
   </section>
 
@@ -388,7 +403,7 @@ body = f'''
 <div class="band"><div class="wrap">
   <section class="block">
     <h2>Study by topic</h2>
-    <p class="sub">Every section of the life and health exam. Each topic has a short quiz and every question with its answer.</p>
+    <p class="sub">Every section of {'the life and health exam' if len(EXAMS) == 1 else 'each exam'}. Each topic has a short quiz and every question with its answer.</p>
     {topic_grid('')}
   </section>
 </div></div>
@@ -401,7 +416,7 @@ body = f'''
   </section>
 </div>'''
 FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Tests'),
-    f'Free life and health insurance license practice tests. {N_GEN + N_STATE} exam-style questions with explanations, state law questions, timed exams, and study by topic.',
+    f'Free {", ".join(x["name"].lower() for x in EXAMS)} insurance license practice tests. {N_GEN + N_STATE} exam-style questions with explanations, state law questions, timed exams, and study by topic.',
     body, 'index.html', [
         {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Pass the License', 'url': SITE + '/'},
         {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/',
@@ -495,7 +510,7 @@ body = f'''
     <p class="lede">Every section of the exam. Each topic has a short quiz plus every question with its answer and explanation.</p>
   </div>
   <section class="block">{topic_grid('')}</section>
-  <section class="block"><h2>State law</h2><p class="sub">State-specific questions live on each state's page.</p>{state_quick('')}</section>
+  <section class="block"><h2>State law</h2><p class="sub">State-specific questions live on each state's page.</p>{state_quick_all('')}</section>
 </div>'''
 FILES['topics.html'] = page('topics.html', 'Insurance Exam Study Topics | Pass the License',
     'Study every topic on the insurance licensing exam, with free practice questions, answers, and explanations.',
@@ -514,7 +529,7 @@ for s in STATES:
                      f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
     faqs = [
         (f"How much of the {nm} {x['name'].lower()} exam is state law?", f"State law is usually around 20 to 30 percent of a state's producer exam. Check the {nm} candidate handbook from your testing provider for the exact content outline."),
-        (f"What does the {nm} state law section cover?", f"Common areas include licensing and continuing education, required policy provisions, replacement rules, and the guaranty association. This page covers: {', '.join(t.lower() for t in topics)}."),
+        (f"What does the {nm} state law section cover?", f"Common areas include {x['state_areas']}. This page covers: {', '.join(t.lower() for t in topics)}."),
         ("Where do these state questions come from?", "Each state question is written from the state's statutes, regulations, or insurance department guidance, and the source is linked under the answer so you can read it yourself."),
         ("Do I still need the general questions?", f"Yes. Most of the exam is general {x['name'].lower()} knowledge. The full exam option here mixes {x['n']} general questions with the {nm} state law questions."),
     ]

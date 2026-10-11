@@ -1,16 +1,28 @@
 #!/usr/bin/env python3
-"""Validate question wave files in incoming/ (run by GitHub Actions on push).
+"""Validate question files in incoming/ (run by GitHub Actions on pull requests).
 
-Checks every .xlsx/.csv under incoming/:
+Handles every exam in scripts/banks.py. The file name picks the exam
+(PC_... = Property and Casualty, anything else = Life and Health) and the
+header row picks the kind of file:
+
+State wave (e.g. Wave_16_VT-WY-DC.csv, PC_Wave_1_CA-TX-FL.csv):
+  ID, State, Topic, Question, Choice A-D, Answer, Explanation, Source,
+  Source URL, Source Type, Reviewed
+General-bank batch (e.g. PC_General_1.csv):
+  ID, Batch, Line, Section, Question, Choice A-D, Answer, Explanation, Reviewed
+
+Checks:
   1. Exact headers, in order
   2. ASCII-only content (no smart quotes, em dashes, etc.)
-  3. ID format ST-000 and per-state continuity against the question bank
+  3. ID format and per-state (or per-Line) continuity against the bank
   4. Answer is one of A/B/C/D
   5. No duplicate IDs (within the file or against the bank)
-  6. Source and Source URL present on every row
+  6. State waves: Source and Source URL present on every row
+     General batches: Line belongs to the exam, ID letter matches the Line,
+     Batch is a whole number (and matches N in a _General_N file name)
   7. Reviewed column left empty
 
-Exit 0 = all waves valid. Exit 1 = problems, details on stdout.
+Exit 0 = all files valid. Exit 1 = problems, details on stdout.
 """
 import csv
 import glob
@@ -18,11 +30,13 @@ import os
 import re
 import sys
 
-EXPECTED_HEADERS = ['ID', 'State', 'Topic', 'Question', 'Choice A', 'Choice B',
-                    'Choice C', 'Choice D', 'Answer', 'Explanation', 'Source',
-                    'Source URL', 'Source Type', 'Reviewed']
-ID_RE = re.compile(r'^([A-Z]{2})-(\d{3})$')
-BANK = 'question-bank/LH_State_Questions.csv'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import banks  # noqa: E402
+
+STATE_WAVE_HEADERS = banks.STATE_HEADERS + ['Reviewed']
+GENERAL_WAVE_HEADERS = banks.GENERAL_HEADERS + ['Reviewed']
+# Kept for older callers: the Life and Health state wave header.
+EXPECTED_HEADERS = STATE_WAVE_HEADERS
 errors = []
 
 
@@ -63,79 +77,144 @@ def read_wave(path):
     return header, rows
 
 
-def load_bank():
-    """Return (set_of_ids, dict state -> max_number)."""
+def kind_of(header):
+    """'state', 'general', or None from a file's header row."""
+    if header == STATE_WAVE_HEADERS:
+        return 'state'
+    if header == GENERAL_WAVE_HEADERS:
+        return 'general'
+    return None
+
+
+def load_bank(prefix='LH', kind='state'):
+    """Return (set_of_ids, dict key -> max_number) for one bank.
+    The key is the state code for state banks and the ID letter for general banks."""
     ids, maxn = set(), {}
-    if not os.path.exists(BANK):
+    path = banks.bank_paths(prefix, kind)[0]
+    rx = banks.EXAMS[prefix]['state_id'] if kind == 'state' else banks.GENERAL_ID
+    if not os.path.exists(path):
         return ids, maxn
-    with open(BANK, newline='', encoding='utf-8-sig') as f:
+    with open(path, newline='', encoding='utf-8-sig') as f:
         for row in csv.DictReader(f):
             qid = (row.get('ID') or '').strip()
             ids.add(qid)
-            m = ID_RE.match(qid)
+            m = rx.match(qid)
             if m:
-                st, n = m.group(1), int(m.group(2))
-                maxn[st] = max(maxn.get(st, 0), n)
+                k, n = m.group(1), int(m.group(2))
+                maxn[k] = max(maxn.get(k, 0), n)
     return ids, maxn
 
 
-def validate(path, bank_ids, bank_max):
+def all_ids():
+    """Every ID in every bank, so no ID is ever reused across exams."""
+    out = set()
+    for prefix, kind, _ in banks.all_banks():
+        out |= load_bank(prefix, kind)[0]
+    return out
+
+
+def check_common(path, tag, q, cols):
+    if q['Answer'].strip() not in ('A', 'B', 'C', 'D'):
+        err(path, f'{tag}: Answer must be A, B, C, or D')
+    for col in ('Question', 'Choice A', 'Choice B', 'Choice C', 'Choice D', 'Explanation'):
+        if not q[col].strip():
+            err(path, f'{tag}: "{col}" is empty')
+    for col in cols:
+        if not is_ascii(q[col]):
+            err(path, f'{tag}: "{col}" has non-ASCII characters')
+            break
+    if q['Reviewed'].strip():
+        err(path, f'{tag}: Reviewed column must be left empty')
+
+
+def validate(path, bank_ids=None, bank_max=None, used_ids=None):
+    """Validate one incoming file. bank_ids/bank_max are optional overrides
+    (older callers passed the Life and Health state bank); by default the
+    right bank is loaded from the file name and header. used_ids collects IDs
+    already claimed by earlier files in the same run."""
     header, rows = read_wave(path)
-    if header != EXPECTED_HEADERS:
-        err(path, f'headers must be exactly: {", ".join(EXPECTED_HEADERS)}')
+    kind = kind_of(header)
+    if kind is None:
+        err(path, 'headers must be exactly: ' + ', '.join(STATE_WAVE_HEADERS)
+            + '  (state wave)  OR  ' + ', '.join(GENERAL_WAVE_HEADERS) + '  (general-bank batch)')
         return
     if not rows:
         err(path, 'no question rows found')
         return
+    prefix = banks.exam_for_file(path)
+    exam = banks.EXAMS[prefix]
+    name = os.path.basename(path)
+    if kind == 'general' and '_General_' not in name:
+        err(path, f'general-bank batches must be named {prefix}_General_N.csv')
+    if kind == 'state' and '_General_' in name:
+        err(path, 'a _General_ file must use the general-bank headers')
+    if bank_ids is None or bank_max is None:
+        bank_ids, bank_max = load_bank(prefix, kind)
+    taken = all_ids() | set(bank_ids) | (used_ids if used_ids is not None else set())
     seen = set()
-    # expected next number per state, seeded from the bank
     nxt = dict(bank_max)
+    width = len(header)
+    m_batch = re.search(r'_General_(\d+)', name)
     for i, r in enumerate(rows, start=2):
         tag = f'row {i}'
-        if len(r) < len(EXPECTED_HEADERS):
-            err(path, f'{tag}: only {len(r)} columns, need {len(EXPECTED_HEADERS)}')
+        if len(r) < width:
+            err(path, f'{tag}: only {len(r)} columns, need {width}')
             continue
-        q = dict(zip(EXPECTED_HEADERS, r))
+        q = dict(zip(header, r))
         qid = q['ID'].strip()
-        m = ID_RE.match(qid)
-        if not m:
-            err(path, f'{tag}: bad ID "{qid}" (want like WA-020)')
-            continue
-        st, n = m.group(1), int(m.group(2))
-        if qid in seen or qid in bank_ids:
+        if kind == 'state':
+            m = exam['state_id'].match(qid)
+            if not m:
+                err(path, f'{tag}: bad ID "{qid}" (want like {exam["state_id_example"]})')
+                continue
+            key, n = m.group(1), int(m.group(2))
+            if q['State'].strip() != key:
+                err(path, f'{tag}: State "{q["State"].strip()}" does not match ID {qid}')
+            for col in ('Source', 'Source URL'):
+                if not q[col].strip():
+                    err(path, f'{tag}: "{col}" is empty')
+            want_fmt = lambda k, w: exam['state_id_fmt'].format(st=k, n=w)
+        else:
+            m = banks.GENERAL_ID.match(qid)
+            if not m:
+                err(path, f'{tag}: bad ID "{qid}" (want like {next(iter(exam["lines"].values()))}-001)')
+                continue
+            key, n = m.group(1), int(m.group(2))
+            line = q['Line'].strip()
+            if line not in exam['lines']:
+                err(path, f'{tag}: Line "{line}" is not a {exam["name"]} line '
+                          f'({", ".join(exam["lines"])})')
+            elif exam['lines'][line] != key:
+                err(path, f'{tag}: {qid} should start with {exam["lines"][line]}- for Line {line}')
+            if not q['Section'].strip():
+                err(path, f'{tag}: "Section" is empty')
+            b = q['Batch'].strip()
+            if not b.isdigit() or int(b) < 1:
+                err(path, f'{tag}: Batch must be a whole number')
+            elif m_batch and int(b) != int(m_batch.group(1)):
+                err(path, f'{tag}: Batch {b} does not match the file name ({m_batch.group(0)})')
+            want_fmt = lambda k, w: f'{k}-{w:03d}'
+        if qid in seen or qid in taken:
             err(path, f'{tag}: duplicate ID {qid}')
         seen.add(qid)
-        want = nxt.get(st, 0) + 1
+        want = nxt.get(key, 0) + 1
         if n != want:
-            err(path, f'{tag}: {qid} breaks sequence for {st} (next should be {st}-{want:03d})')
+            err(path, f'{tag}: {qid} breaks sequence (next should be {want_fmt(key, want)})')
         else:
-            nxt[st] = n
-        if q['State'].strip() != st:
-            err(path, f'{tag}: State "{q["State"].strip()}" does not match ID prefix {st}')
-        if q['Answer'].strip() not in ('A', 'B', 'C', 'D'):
-            err(path, f'{tag}: Answer must be A, B, C, or D')
-        for col in ('Question', 'Choice A', 'Choice B', 'Choice C', 'Choice D',
-                    'Explanation', 'Source', 'Source URL'):
-            if not q[col].strip():
-                err(path, f'{tag}: "{col}" is empty')
-        for col in ('ID', 'State', 'Topic', 'Question', 'Choice A', 'Choice B',
-                    'Choice C', 'Choice D', 'Answer', 'Explanation', 'Source',
-                    'Source URL', 'Source Type'):
-            if not is_ascii(q[col]):
-                err(path, f'{tag}: "{col}" has non-ASCII characters')
-                break
-        if q['Reviewed'].strip():
-            err(path, f'{tag}: Reviewed column must be left empty')
+            nxt[key] = n
+        check_common(path, tag, q, [c for c in header if c != 'Reviewed'])
+    if used_ids is not None:
+        used_ids |= seen
 
 
 def main():
     waves = sorted(glob.glob('incoming/*.xlsx') + glob.glob('incoming/*.csv'))
     if not waves:
-        print('No wave files in incoming/ — nothing to validate.')
+        print('No wave files in incoming/ -- nothing to validate.')
         return 0
-    bank_ids, bank_max = load_bank()
+    used = set()
     for w in waves:
-        validate(w, bank_ids, bank_max)
+        validate(w, used_ids=used)
     if errors:
         print(f'{len(errors)} problem(s) found:')
         for e in errors:
