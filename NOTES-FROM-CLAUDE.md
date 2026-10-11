@@ -30,15 +30,14 @@ go through Trevor in chat.
   on those pages: copy outside the question list went from about 250 to about
   650 words, and repeated 4-word phrases across state pages dropped from about
   88% to about 46%.
-- Batch 2a (PR #35, merged): NJ, VA, WA, AZ, MA. Batch 2b (PR #82, open):
-  TN, IN, MO, MD, WI. Trevor asked for half batches (about 5 states) on
+- Batch 2a (PR #35, merged): NJ, VA, WA, AZ, MA. Batch 2b (PR #82, merged):
+  TN, IN, MO, MD, WI. Batch 3a (PR #84, open): CO, MN, SC, AL, LA. Trevor asked for half batches (about 5 states) on
   2026-10-08 and again 2026-10-11.
-- All 51 jurisdictions are live. After 2b, 31 still have no facts block:
-  AK, AL, AR, CO, CT, DC, DE, HI, IA, ID, KS, KY, LA, ME, MN, MS, MT, ND, NE,
-  NH, NM, NV, OK, OR, RI, SC, SD, UT, VT, WV, WY. That is about 6 more half
-  batches.
+- All 51 jurisdictions are live. After 3a, 26 still have no facts block:
+  AK, AR, CT, DC, DE, HI, IA, ID, KS, KY, ME, MS, MT, ND, NE, NH, NM, NV, OK,
+  OR, RI, SD, UT, VT, WV, WY. That is about 5 more half batches.
 - Proposed half batches, roughly by state size. Change freely:
-  - 3a: CO, MN, SC, AL, LA
+  - 3a (PR #84): CO, MN, SC, AL, LA
   - 3b: KY, OR, OK, CT, UT
   - 4a: NV, IA, AR, KS, MS
   - 4b: NM, NE, ID, WV, HI
@@ -138,6 +137,16 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-11 -- state facts batch 3a (Claude)
+
+- PR #84 adds CO, MN, SC, AL, LA (half batch).
+- Alabama exams are run by the University of Alabama for ALDOI (named in
+  ALDOI's 2025 exam report); its testing page has the fees and retake waits.
+  ALDOI's content outline gives passing scores as correct answers (105/150).
+- Louisiana's LDI CE table row for life/health also lists flood and
+  legislative-update hours; flood reads as P&C, so only 24 incl. 3 ethics is
+  shown.
 
 ### 2026-10-11 -- state facts batch 2b (Claude)
 
