@@ -18,7 +18,7 @@ go through Trevor in chat.
   file is for running notes: plans, decisions, sourcing findings, open
   questions.
 
-## State page SEO: plan and status (updated 2026-10-08)
+## State page SEO: plan and status (updated 2026-10-11)
 
 - Why: Muse's Oct 5 audit found about 40 words of unique text per state page
   and 50-75% shared text. Trevor approved the fix 2026-10-07 (issue #20).
@@ -33,8 +33,10 @@ go through Trevor in chat.
 - Batch 2a (PR #35, open for review): NJ, VA, WA, AZ, MA. Trevor asked for
   half batches (about 5 states) on 2026-10-08.
 - 21 live states from Waves 1-11 still have no facts block: AL, AR, CO, CT,
-  IA, IN, KS, KY, LA, MD, MN, MO, MS, NV, OK, OR, SC, TN, UT, WI, WV. Wave 12
-  (NM, NE, ID) is now live too, and Waves 13-16 add 12 more jurisdictions.
+  IA, IN, KS, KY, LA, MD, MN, MO, MS, NV, OK, OR, SC, TN, UT, WI, WV. The 15
+  jurisdictions from Waves 12-16 (NM, NE, ID, HI, NH, ME, RI, MT, DE, SD, ND,
+  AK, VT, WY, DC) are all live and have no facts block either (as of
+  2026-10-11).
 - Proposed split, roughly by state size. Change freely:
   - Batch 2a (done): NJ, VA, WA, AZ, MA. Batch 2b: TN, IN, MO, MD, WI
   - Batch 3: CO, MN, SC, AL, LA, KY, OR, OK, CT, UT
@@ -134,6 +136,25 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-11 -- ops run: Life and Health complete, two small finds (Claude)
+
+- All Life and Health waves are live: 883 state questions across all 50
+  states plus DC, 273 general, 1156 total, 80 pages. 8 rows stay hidden
+  (AR-018..020, NM-016, NM-017, NM-019, AK-007, AK-011). P&C setup (#79) is
+  merged; P&C General 1 (#56) is next in the daily wave task.
+- Small display bug, not filed yet: topic section headers on state pages say
+  "1 questions" when a topic has one question (seen on the Wyoming page,
+  Producer Regulation). The string is in `site/build.py` (the
+  `<summary>...<span>{len(tq)} questions</span>` line). A one-line plural fix;
+  it can ride the next site PR or get its own issue.
+- Source hygiene: WY-012..014 cite a Cigna copy of the Wyoming guaranty
+  notice on `www-cigna-com.extwideip.cigna.com`, a host that looks internal.
+  Same class as the carrier-copy swaps listed in #53; worth adding to that
+  list when PR 2 (source swaps) is built. The figures themselves are
+  consistent (life cash values $100,000, annuities $250,000).
+- Drive mirror: the connector can create files but not replace them, so the
+  stale copies stay listed in the to-do doc for a manual refresh.
 
 ### 2026-10-10 -- sourcing notes from Wave 15 (Claude)
 
