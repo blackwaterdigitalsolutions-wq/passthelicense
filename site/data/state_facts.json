@@ -403,6 +403,101 @@
         {"q": "How long do I have to apply after passing the Wisconsin exam?", "a": "180 days.", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
         {"q": "Is there a limit on retakes in Wisconsin?", "a": "No. You can retake as often as needed, but not on the same day.", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"}
       ]
+    },
+    "CO": {
+      "verified": "2026-10-11",
+      "dept": {"name": "Colorado Division of Insurance", "url": "https://doi.colorado.gov/"},
+      "summary": "Colorado requires pre-licensing training before the life or accident and health exam, and the training is good for one year. Exams are given by Pearson VUE, and passing scores are valid for one year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Exam fee", "value": "$41 per licensing exam", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Exam format", "value": "Each exam has a general section (50 scored + 5 pretest questions) and a Colorado section (30 scored questions plus pretest questions)", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Pre-licensing education", "value": "Required. The training is valid for one year, so pass the exam within that year or retrain.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake. You cannot book it at the test center.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Score valid for", "value": "One year from the exam date. Your license application must reach Pearson within that year.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2 years after your first renewal, including 3 hours of ethics and at least 18 hours for your license type", "source": "Colorado DOI, Regulation 1-2-04: Continuing Education Requirements", "url": "https://doi.colorado.gov/sites/doi/files/documents/Regulations-1-2-04-Continuing-Education-Requirements-For-Licensed-Insurance-Producers-Including-Public-Adjusters.pdf"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course in Colorado?", "a": "Yes, for life and for accident and health. The training is good for one year, so you must pass the exam within that year or retrain.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"q": "How long is a Colorado exam score good for?", "a": "One year from the exam date. Apply for your license within that year.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"q": "What continuing education does a Colorado producer need?", "a": "24 hours every 2 years after your first renewal. At least 3 hours must be ethics and at least 18 must fit your license type.", "source": "Colorado DOI, Regulation 1-2-04: Continuing Education Requirements", "url": "https://doi.colorado.gov/sites/doi/files/documents/Regulations-1-2-04-Continuing-Education-Requirements-For-Licensed-Insurance-Producers-Including-Public-Adjusters.pdf"}
+      ]
+    },
+    "MN": {
+      "verified": "2026-10-11",
+      "dept": {"name": "Minnesota Department of Commerce", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"},
+      "summary": "Minnesota requires 20 hours of pre-licensing education per line before your first exam. The combined life, accident and health exam takes 3 hours, and a passing result is valid for three years.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Exam fee", "value": "$45 for the combined life, accident and health exam", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Exam length", "value": "Combined life, accident and health: 3 hours", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Pre-licensing education", "value": "20 hours per line of authority for first-time applicants", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Fingerprints", "value": "Required. Electronic fingerprinting at a PSI site costs $66.75.", "source": "Minnesota Commerce, Resident Producers", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"},
+        {"label": "Result valid for", "value": "Three years from the exam date", "source": "Minnesota Commerce, Resident Producers", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"},
+        {"label": "Continuing education", "value": "24 hours each licensing period, including 3 hours of ethics", "source": "Minnesota Statutes, Section 60K.56", "url": "https://www.revisor.mn.gov/statutes/cite/60K.56"}
+      ],
+      "faqs": [
+        {"q": "How many pre-licensing hours does Minnesota require?", "a": "20 hours per line of authority for first-time exam applicants: 20 for life and 20 for accident and health.", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"q": "How long is a Minnesota exam result valid?", "a": "Three years from the exam date.", "source": "Minnesota Commerce, Resident Producers", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"},
+        {"q": "What is the passing score in Minnesota?", "a": "70 percent. The combined life, accident and health exam allows 3 hours and costs $45.", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"}
+      ]
+    },
+    "SC": {
+      "verified": "2026-10-11",
+      "dept": {"name": "South Carolina Department of Insurance", "url": "https://doi.sc.gov/664/Producer-License"},
+      "summary": "South Carolina moved its exams to Pearson VUE in May 2023. The combined life, accident and health exam is 140 questions in 150 minutes, and you can take an exam up to six times in a year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE (since May 1, 2023)", "source": "South Carolina Department of Insurance, Producer License", "url": "https://doi.sc.gov/664/Producer-License"},
+        {"label": "Exam fee", "value": "$59 per exam", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"label": "Exam length", "value": "Combined life, accident and health: 140 questions, 150 minutes", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"label": "Passing score", "value": "70 on a scaled score", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake. Up to 6 attempts per exam in a one-year period.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"label": "Result valid for", "value": "One year. You can apply 48 hours after you pass.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"label": "Continuing education", "value": "24 hours to keep a resident license active", "source": "South Carolina Department of Insurance, Producer License", "url": "https://doi.sc.gov/664/Producer-License"}
+      ],
+      "faqs": [
+        {"q": "How many questions are on the South Carolina life and health exam?", "a": "The combined life, accident and health exam has 140 questions with a 150-minute limit. The fee is $59.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"q": "How many times can I take the South Carolina exam?", "a": "Up to six times per exam in a one-year period. Wait 24 hours after an attempt before booking the next.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"q": "When can I apply after passing in South Carolina?", "a": "48 hours after you pass. The passing result is valid for one year.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"}
+      ]
+    },
+    "AL": {
+      "verified": "2026-10-11",
+      "dept": {"name": "Alabama Department of Insurance", "url": "https://aldoi.gov/"},
+      "summary": "Alabama exams are given by the University of Alabama for the Department of Insurance, and a pre-licensing certificate is no longer required. The combined life and health exam is 150 questions in 180 minutes.",
+      "facts": [
+        {"label": "Exam provider", "value": "University of Alabama, as exam administrator for the Department of Insurance", "source": "Alabama DOI, 2025 Alabama Insurance Examination Report", "url": "https://aldoi.gov/PDF/Licensing/2025InsExamReport.pdf"},
+        {"label": "Exam fee", "value": "Single-line exam: $50. Combined exam: $75.", "source": "University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)", "url": "https://training.ua.edu/insurance-testing/"},
+        {"label": "Exam length", "value": "Combined life and health: 150 questions, 180 minutes. Life only: 125 questions, 150 minutes. Health only: 100 questions, 120 minutes.", "source": "Alabama DOI, Life and Health Producer Examination Content Outline", "url": "https://aldoi.gov/PDF/Licensing/LHOutline.pdf"},
+        {"label": "Passing score", "value": "Combined: 105 correct. Life only: 87 correct. Health only: 70 correct.", "source": "Alabama DOI, Life and Health Producer Examination Content Outline", "url": "https://aldoi.gov/PDF/Licensing/LHOutline.pdf"},
+        {"label": "Pre-licensing education", "value": "No longer required as of January 1, 2024", "source": "University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)", "url": "https://training.ua.edu/insurance-testing/"},
+        {"label": "Retakes", "value": "No wait after a first or third failed attempt. Wait 90 days after a second, and 180 days after a fourth.", "source": "University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)", "url": "https://training.ua.edu/insurance-testing/"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, including 3 hours of ethics", "source": "Alabama DOI, Continuing Education FAQ", "url": "https://aldoi.gov/ContinuingEd/FAQ.aspx"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course in Alabama?", "a": "No. As of January 1, 2024, Alabama no longer requires a pre-licensing certificate.", "source": "University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)", "url": "https://training.ua.edu/insurance-testing/"},
+        {"q": "How many questions do I need to get right on the Alabama life and health exam?", "a": "105 of 150 on the combined exam, which has a 180-minute limit.", "source": "Alabama DOI, Life and Health Producer Examination Content Outline", "url": "https://aldoi.gov/PDF/Licensing/LHOutline.pdf"},
+        {"q": "How long do I wait to retake the Alabama exam?", "a": "No wait after a first failed attempt, 90 days after a second, no wait after a third, and 180 days after a fourth. The waits expire 24 months after your last failed exam.", "source": "University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)", "url": "https://training.ua.edu/insurance-testing/"}
+      ]
+    },
+    "LA": {
+      "verified": "2026-10-11",
+      "dept": {"name": "Louisiana Department of Insurance", "url": "https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements"},
+      "summary": "Louisiana has no pre-licensing education requirement for life or health. Exams are given by PSI at test centers only, and the combined exam costs $58.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI, at test centers only (no remote testing)", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"label": "Exam fee", "value": "Life or health alone: $36. Combined life, health and accident: $58.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"label": "Retakes", "value": "No limit on attempts within one year. You cannot book a new exam on the same day.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"label": "Fingerprints", "value": "Required, by Livescan through IdentoGO", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"label": "Continuing education", "value": "24 hours, including 3 hours of ethics", "source": "Louisiana Department of Insurance, Continuing Education Requirements", "url": "https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course in Louisiana?", "a": "No. Louisiana has no pre-licensing requirement for the life or health exams.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"q": "How much does the Louisiana life and health exam cost?", "a": "$58 for the combined life, health and accident exam, or $36 for a single line.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"q": "Can I take the Louisiana exam online?", "a": "No. Remote testing ended in 2024, so exams are given only at PSI test centers.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"}
+      ]
     }
   }
 }
