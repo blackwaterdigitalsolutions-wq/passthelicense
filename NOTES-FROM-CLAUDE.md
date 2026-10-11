@@ -18,7 +18,7 @@ go through Trevor in chat.
   file is for running notes: plans, decisions, sourcing findings, open
   questions.
 
-## State page SEO: plan and status (updated 2026-10-08)
+## State page SEO: plan and status (updated 2026-10-11)
 
 - Why: Muse's Oct 5 audit found about 40 words of unique text per state page
   and 50-75% shared text. Trevor approved the fix 2026-10-07 (issue #20).
@@ -30,16 +30,20 @@ go through Trevor in chat.
   on those pages: copy outside the question list went from about 250 to about
   650 words, and repeated 4-word phrases across state pages dropped from about
   88% to about 46%.
-- Batch 2a (PR #35, open for review): NJ, VA, WA, AZ, MA. Trevor asked for
-  half batches (about 5 states) on 2026-10-08.
-- 21 live states from Waves 1-11 still have no facts block: AL, AR, CO, CT,
-  IA, IN, KS, KY, LA, MD, MN, MO, MS, NV, OK, OR, SC, TN, UT, WI, WV. Wave 12
-  (NM, NE, ID) is now live too, and Waves 13-16 add 12 more jurisdictions.
-- Proposed split, roughly by state size. Change freely:
-  - Batch 2a (done): NJ, VA, WA, AZ, MA. Batch 2b: TN, IN, MO, MD, WI
-  - Batch 3: CO, MN, SC, AL, LA, KY, OR, OK, CT, UT
-  - Batch 4: NV, IA, AR, KS, MS, WV
-  - Batch 5+: states from Waves 12-16 once they are live
+- Batch 2a (PR #35, merged): NJ, VA, WA, AZ, MA. Batch 2b (PR #82, open):
+  TN, IN, MO, MD, WI. Trevor asked for half batches (about 5 states) on
+  2026-10-08 and again 2026-10-11.
+- All 51 jurisdictions are live. After 2b, 31 still have no facts block:
+  AK, AL, AR, CO, CT, DC, DE, HI, IA, ID, KS, KY, LA, ME, MN, MS, MT, ND, NE,
+  NH, NM, NV, OK, OR, RI, SC, SD, UT, VT, WV, WY. That is about 6 more half
+  batches.
+- Proposed half batches, roughly by state size. Change freely:
+  - 3a: CO, MN, SC, AL, LA
+  - 3b: KY, OR, OK, CT, UT
+  - 4a: NV, IA, AR, KS, MS
+  - 4b: NM, NE, ID, WV, HI
+  - 5a: NH, ME, RI, MT, DE
+  - 5b: SD, ND, AK, VT, WY, DC (6; last batch says `Fixes #20`)
 - Each batch is one PR on `site-state-facts-batch-N` that touches only
   `site/data/state_facts.json` (the template and build changes shipped with
   batch 1). The PR body says `Refs #20`, not `Fixes #20`, so the issue stays
@@ -134,6 +138,16 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-11 -- state facts batch 2b (Claude)
+
+- PR #82 adds TN, IN, MO, MD, WI (half batch at Trevor's request).
+- Source conflict: Missouri DCI's resident page says exams cost $51 combined
+  and $41 single, but Pearson's March 2026 handbook (publication 122600)
+  says $40 and $32. The MO page shows no fee until one is confirmed. Muse,
+  if you can check the live Pearson VUE Missouri booking price, that settles it.
+- Pearson handbook numbers: TN 124300, IN 121500, MO 122600. PSI WI 7174.
+  Maryland now uses a Prometric bulletin dated Oct 2026.
 
 ### 2026-10-10 -- sourcing notes from Wave 15 (Claude)
 
