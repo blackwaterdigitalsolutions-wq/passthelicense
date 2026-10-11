@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Scan for duplicate and near-duplicate questions.
 
-Looks at the state bank plus any wave files in incoming/, and compares
-questions within the same state. Also scans the general bank.
+Looks at every bank in scripts/banks.py (Life and Health, Property and
+Casualty, ...) plus any files in incoming/. State questions are compared
+within the same exam and state (LH California and PC California are
+separate groups); general questions within the same exam's general bank.
 
   - Exact duplicates (same question text after normalizing case,
     punctuation and spacing) are errors: exit 1.
@@ -20,6 +22,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import banks  # noqa: E402
 import validate_wave  # noqa: E402
 
 NEAR = 0.90
@@ -33,22 +36,24 @@ def norm(text):
 def load_rows():
     """Return list of (group, id, question, where)."""
     out = []
-    for path, group_col in (('question-bank/LH_State_Questions.csv', 'State'),
-                            ('question-bank/LH_General_Bank.csv', None)):
+    for prefix, kind, path in banks.all_banks():
         if not os.path.exists(path):
             continue
         with open(path, newline='', encoding='utf-8-sig') as f:
             for r in csv.DictReader(f):
-                group = r.get(group_col, '') if group_col else 'GENERAL'
+                group = f"{prefix} {r.get('State', '') if kind == 'state' else 'GENERAL'}"
                 out.append((group, r.get('ID', ''), r.get('Question', ''), path))
     for path in sorted(glob.glob('incoming/*.csv') + glob.glob('incoming/*.xlsx')):
         header, rows = validate_wave.read_wave(path)
-        if 'Question' not in header:
+        if 'Question' not in header or 'ID' not in header:
             continue
-        qi, si, ii = header.index('Question'), header.index('State'), header.index('ID')
+        prefix = banks.exam_for_file(path)
+        qi, ii = header.index('Question'), header.index('ID')
+        si = header.index('State') if 'State' in header else None
         for r in rows:
-            if len(r) > max(qi, si, ii):
-                out.append((r[si], r[ii], r[qi], path))
+            if len(r) > max(qi, ii, si or 0):
+                group = f"{prefix} {r[si] if si is not None else 'GENERAL'}"
+                out.append((group, r[ii], r[qi], path))
     return out
 
 

@@ -14,6 +14,7 @@ Run from the repo root: python3 scripts/check_sources.py
 """
 import csv
 import json
+import os
 import socket
 import sys
 import urllib.error
@@ -21,7 +22,10 @@ import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-BANKS = ['question-bank/LH_State_Questions.csv', 'question-bank/LH_General_Bank.csv']
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import banks  # noqa: E402
+
+BANKS = [path for _, _, path in banks.all_banks()]  # every exam's state and general bank
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/126.0 Safari/537.36')
 BLOCKED_CODES = {401, 403, 405, 406, 429, 503}

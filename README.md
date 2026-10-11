@@ -9,8 +9,9 @@ Live at **https://passthelicense.com** (Cloudflare Pages).
 - `site/data/` — question CSVs the build reads (canonical for deploys), plus `state_facts.json` (licensing facts and FAQs for state pages; every item needs an official source URL, and items with a `status` starting `Secondary` stay hidden).
 - `site/src/` — templates, CSS/JS, fonts, images.
 - `site/dist/` — built output (generated; not committed).
-- `question-bank/` — master copies of the question CSVs (kept in sync with `site/data/`).
-- `incoming/` — dropbox. New question waves from Claude go here as `.xlsx` or `.csv`. Muse validates, merges into the banks, rebuilds, and pushes.
+- `question-bank/` — master copies of the question CSVs (kept in sync with `site/data/`): `LH_General_Bank.csv`, `LH_State_Questions.csv`, `PC_General_Bank.csv`, `PC_State_Questions.csv`.
+- `scripts/` — checks and the merger. `banks.py` lists every bank; `validate_wave.py`, `merge_wave.py`, `check_duplicates.py` and `check_sources.py` all read it.
+- `incoming/` — dropbox. New question waves from Claude go here as `.xlsx` or `.csv` (`Wave_N_<states>.csv` for Life and Health, `PC_General_N.csv` / `PC_Wave_N_<states>.csv` for Property and Casualty). Muse validates, merges into the banks, rebuilds, and pushes.
 - `passthelicense-handoff.md` — background notes on the project.
 
 ## Deploy

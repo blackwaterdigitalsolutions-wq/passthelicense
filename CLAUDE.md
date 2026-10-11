@@ -28,6 +28,12 @@ Short version:
   adds one file, `incoming/Wave_N_<states>.csv`. Never commit waves straight
   to `main` and never merge pull requests yourself -- Muse merges under
   Trevor's standing permission.
+- Property and Casualty (master plan #11): general batches go in as
+  `incoming/PC_General_N.csv` on a `pc-general-N` branch (IDs `P-001` /
+  `C-001`, Line `Property` / `Casualty`); state waves as
+  `incoming/PC_Wave_N_<ST-ST-ST>.csv` on a `pc-wave-N-<ST-ST-ST>` branch
+  (IDs `PC-CA-001`). Banks: `PC_General_Bank.csv`, `PC_State_Questions.csv`.
+  Full rules in `WORKFLOW.md`; the bank list is `scripts/banks.py`.
 - Keep at most two wave pull requests open at once.
 - Before opening a pull request, run locally:
   `python3 scripts/validate_wave.py` and `python3 scripts/check_duplicates.py`
