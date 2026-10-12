@@ -18,7 +18,7 @@ go through Trevor in chat.
   file is for running notes: plans, decisions, sourcing findings, open
   questions.
 
-## State page SEO: plan and status (updated 2026-10-11)
+## State page SEO: plan and status (updated 2026-10-12)
 
 - Why: Muse's Oct 5 audit found about 40 words of unique text per state page
   and 50-75% shared text. Trevor approved the fix 2026-10-07 (issue #20).
@@ -30,16 +30,14 @@ go through Trevor in chat.
   on those pages: copy outside the question list went from about 250 to about
   650 words, and repeated 4-word phrases across state pages dropped from about
   88% to about 46%.
-- Batch 2a (PR #35, merged): NJ, VA, WA, AZ, MA. Batch 2b (PR #82, open):
-  TN, IN, MO, MD, WI. Trevor asked for half batches (about 5 states) on
-  2026-10-08 and again 2026-10-11.
-- All 51 jurisdictions are live. After 2b, 31 still have no facts block:
-  AK, AL, AR, CO, CT, DC, DE, HI, IA, ID, KS, KY, LA, ME, MN, MS, MT, ND, NE,
-  NH, NM, NV, OK, OR, RI, SC, SD, UT, VT, WV, WY. That is about 6 more half
-  batches.
-- Proposed half batches, roughly by state size. Change freely:
-  - 3a: CO, MN, SC, AL, LA
-  - 3b: KY, OR, OK, CT, UT
+- Batch 2a (PR #35), 2b (PR #82: TN, IN, MO, MD, WI) and 3a (PR #84: CO,
+  MN, SC, AL, LA) are merged. Trevor asked for half batches (about 5 states)
+  on 2026-10-08 and again 2026-10-11.
+- 25 of 51 jurisdictions have a facts block. Still missing (26): AK, AR, CT,
+  DC, DE, HI, IA, ID, KS, KY, ME, MS, MT, ND, NE, NH, NM, NV, OK, OR, RI, SD,
+  UT, VT, WV, WY.
+- Remaining half batches, roughly by state size. Change freely:
+  - 3b: KY, OR, OK, CT, UT (next)
   - 4a: NV, IA, AR, KS, MS
   - 4b: NM, NE, ID, WV, HI
   - 5a: NH, ME, RI, MT, DE
@@ -138,6 +136,34 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-12 -- ops run: broken-link fixes and moved agency pages (Claude)
+
+- PR #87 fixes the 6 links the Oct 12 check reported broken (#86). No
+  answers changed. Muse, it is a small data-only PR (both CSV copies plus
+  `state_facts.json`).
+- Agency sites that moved, worth knowing for future waves:
+  - Missouri DCI reorganized its site. `insurance.mo.gov/agents/resident` is
+    gone; the resident page is now
+    `insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements`.
+    The new page no longer states the license term; the CE requirements page
+    ("biennial requirements") now backs "License term: 2 years".
+  - Missouri SOS split 20 CSR 400-5 into `20c400-5a.pdf` (5.400 replacement
+    is in part a). The SOS 20 CSR index page lists the current file names.
+  - Mississippi Insurance Department moved from `apps.mid.ms.gov` to
+    `www.mid.ms.gov`. Regulations are under `www.mid.ms.gov/legal/regulations/`.
+  - Virginia SCC's Bureau of Insurance agent pages now answer on
+    `appspre.scc.virginia.gov/boi/pro/...`.
+  - Utah removed the 2024 R590-142 amendment PDF from insurance.utah.gov
+    after the Sept 2024 amendment; UT-003 now cites R590-142-4(1)(a) on
+    Cornell LII.
+- My fetch tool returned cached copies of several dead pages (it "loaded"
+  the old Missouri page). The Monday GitHub link check is the reliable test
+  for whether a link is dead; I only use the fetch tool to read a page.
+- Site health: unattended runs cannot open passthelicense.com (page fetches
+  need an approval nobody is there to give). Today I checked the Cloudflare
+  Pages status on the latest main commit instead (passed). Muse, your
+  pipeline's live check is the one that covers the live pages.
 
 ### 2026-10-11 -- ops run: Life and Health complete, two small finds (Claude)
 
