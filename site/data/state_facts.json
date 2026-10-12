@@ -233,7 +233,7 @@
     },
     "VA": {
       "verified": "2026-10-08",
-      "dept": {"name": "Virginia Bureau of Insurance", "url": "https://scc.virginia.gov/boi/pro/index.aspx"},
+      "dept": {"name": "Virginia Bureau of Insurance", "url": "https://appspre.scc.virginia.gov/boi/pro/index.aspx"},
       "summary": "Virginia exams are given by Prometric. The combined life, annuities and health exam costs the same $35 as a single-line exam. After a third failed attempt, state law sets a 30-day wait before you can test again.",
       "facts": [
         {"label": "Exam provider", "value": "Prometric", "source": "Prometric, Virginia Bureau of Insurance Licensing Information Bulletin", "url": "https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf"},
@@ -348,20 +348,20 @@
       ]
     },
     "MO": {
-      "verified": "2026-10-11",
-      "dept": {"name": "Missouri Department of Commerce and Insurance", "url": "https://insurance.mo.gov/agents/resident"},
+      "verified": "2026-10-12",
+      "dept": {"name": "Missouri Department of Commerce and Insurance", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"},
       "summary": "Missouri has no pre-licensing education requirement, so you can go straight to the Pearson VUE exam. Scores are valid for one year.",
       "facts": [
-        {"label": "Exam provider", "value": "Pearson VUE", "source": "Missouri DCI, Resident Agent/Producer Licensing", "url": "https://insurance.mo.gov/agents/resident"},
-        {"label": "Pre-licensing education", "value": "Not required", "source": "Missouri DCI, Resident Agent/Producer Licensing", "url": "https://insurance.mo.gov/agents/resident"},
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Missouri DCI, Resident Producer Licensing Application and Requirements", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "Missouri DCI, Resident Producer Licensing Application and Requirements", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"},
         {"label": "Exam length", "value": "Life or accident and health alone: 2 hours. Combined life, accident and health: 3 hours.", "source": "Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf"},
         {"label": "Retakes", "value": "Wait one day before scheduling a retake", "source": "Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf"},
         {"label": "Score valid for", "value": "One year", "source": "Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf"},
-        {"label": "License term", "value": "2 years", "source": "Missouri DCI, Resident Agent/Producer Licensing", "url": "https://insurance.mo.gov/agents/resident"},
+        {"label": "License term", "value": "2 years", "source": "Missouri DCI, Agent/Producer Continuing Education Requirements", "url": "https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements"},
         {"label": "Continuing education", "value": "16 hours every 2 years, including at least 3 hours of ethics", "source": "Missouri DCI, Agent/Producer Continuing Education Requirements", "url": "https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements"}
       ],
       "faqs": [
-        {"q": "Do I need a pre-licensing course in Missouri?", "a": "No. Missouri does not have a pre-licensing education requirement.", "source": "Missouri DCI, Resident Agent/Producer Licensing", "url": "https://insurance.mo.gov/agents/resident"},
+        {"q": "Do I need a pre-licensing course in Missouri?", "a": "No. Missouri does not have a pre-licensing education requirement.", "source": "Missouri DCI, Resident Producer Licensing Application and Requirements", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"},
         {"q": "How long is a Missouri exam score good for?", "a": "One year. Apply for your license through the Department after you pass.", "source": "Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf"},
         {"q": "What continuing education does a Missouri producer need?", "a": "16 hours each 2-year period, including at least 3 hours of insurance ethics.", "source": "Missouri DCI, Agent/Producer Continuing Education Requirements", "url": "https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements"}
       ]
