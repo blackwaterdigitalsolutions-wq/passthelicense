@@ -4,6 +4,12 @@
 (function(){
   var L=['A','B','C','D'];
   var CONTACT='hello@passthelicense.com';
+  var EMAIL_ENDPOINT=(window.PTL_EMAIL_ENDPOINT||''); // set by build.py; empty = mailto fallback (issue #91)
+  var FEEDBACK_ENDPOINT=(window.PTL_FEEDBACK_ENDPOINT||'');
+  function postJSON(url,data){
+    return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(res){return res.json().catch(function(){return {};}).then(function(j){if(!res.ok)throw (j&&j.error)||'error';return j;});});
+  }
   var STATE_SHARE=0.25; // share of a mixed exam that comes from state law (real exams run about 20-30%)
   var STATES=window.STATES||{};
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -77,7 +83,15 @@
         '<div class="ad-slot" data-ad="results"></div>'+
         '<div class="card gap" data-r="brkcard"><h3 style="font-size:20px;margin-bottom:6px">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
         '<div class="actions gap"><button type="button" class="btn" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
+        '<div class="card gap" data-r="fbcard" hidden><h3 style="font-size:20px;margin-bottom:4px">How was this test?</h3>'+
+        '<div class="fb-row" data-r="fbbuttons"><button type="button" class="btn ghost" data-act="fb-good">Good</button>'+
+        '<button type="button" class="btn ghost" data-act="fb-bad">Needs work</button></div>'+
+        '<div data-r="fbform" hidden><label class="l" for="fb-note" style="display:block;font-size:15px;font-weight:700;margin:12px 0 6px">What could be better? (optional)</label>'+
+        '<textarea id="fb-note" class="fb-note" rows="3" maxlength="1000" placeholder="Tell us in a sentence or two"></textarea>'+
+        '<div class="actions" style="margin-top:10px"><button type="button" class="btn" data-act="fb-send">Send feedback</button></div></div>'+
+        '<p class="muted" data-r="fberr" role="status" hidden></p><p class="muted" data-r="fbthanks" role="status" hidden>Thanks for the feedback.</p></div>'+
         '<div class="card gap" data-r="revcard"><h3 style="font-size:20px;margin-bottom:4px">Review your misses</h3><div data-r="review"></div></div>'+
+
       '</div>';
 
     function $(sel){return root.querySelector(sel);}
@@ -116,6 +130,9 @@
       else if(act==='quit'){var n=run.qs.filter(function(x){return x.pick!==null;}).length;if(n&&!confirm('Quit this test? Your progress will be lost.'))return;clearInterval(timer);view('setup');}
       else if(act==='retry') start(shuffle(run.missed),'practice');
       else if(act==='again') view('setup');
+      else if(act==='fb-good') sendFeedback('good','');
+      else if(act==='fb-bad'){var f=r('fbform');if(f)f.hidden=false;var t=r('fbbuttons');if(t)t.hidden=true;}
+      else if(act==='fb-send'){var ta=$('#fb-note');sendFeedback('needs work',ta?(ta.value||'').trim():'');}
       else if(act==='saved') start(shuffle(savedPool()),'practice');
       else if(act==='clearsaved'){var ids=savedPool().map(function(q){return q.id;});saveMissed(loadMissed().filter(function(id){return ids.indexOf(id)<0;}));syncSaved();}
     });
@@ -206,7 +223,26 @@
         return '<div class="ritem"><div class="rq">'+esc(x.src.q)+'</div><div class="ra">Your answer: '+esc(x.choices[x.pick])+'</div><div class="rc">Correct: '+esc(x.choices[x.answer])+'</div><div class="re">'+esc(x.src.e)+'</div></div>';
       }).join('');
       run.missed=missed.map(function(x){return x.src;});
+      // feedback card (issue #91): subtle, one card, remembered on this device so it never nags
+      var seen=false; try{seen=!!localStorage.getItem('ptl-feedback');}catch(e){}
+      var fb=r('fbcard'); if(fb) fb.hidden=seen;
       view('results');
+    }
+    // Saves test feedback to /api/feedback. "Good" is one tap with no email app. Asks once per device.
+    function sendFeedback(rating,note){
+      var pct=null;
+      if(run&&run.qs.length) pct=Math.round(run.qs.filter(function(x){return x.pick===x.answer;}).length/run.qs.length*100);
+      var bf=r('fbform'),bb=r('fbbuttons'),th=r('fbthanks'),er=r('fberr');
+      function done(){try{localStorage.setItem('ptl-feedback','1');}catch(e){}
+        if(bf)bf.hidden=true;if(bb)bb.hidden=true;if(er)er.hidden=true;if(th)th.hidden=false;}
+      function mailtoLink(){var body='Page: '+location.pathname+'\nScore: '+(pct===null?'n/a':pct+'%')+'\nRating: '+rating+'\nNote: '+(note||'(none)');
+        return 'mailto:'+CONTACT+'?subject='+encodeURIComponent('Test feedback ('+rating+')')+'&body='+encodeURIComponent(body);}
+      function failed(){
+        if(rating==='good'){done();return;} // not worth bothering anyone over a thumbs up
+        if(er){er.innerHTML='That did not send. You can <a href="'+mailtoLink()+'">email it to us</a> instead.';er.hidden=false;}
+      }
+      if(!FEEDBACK_ENDPOINT){ if(rating==='good'){done();} else {location.href=mailtoLink();done();} return; }
+      postJSON(FEEDBACK_ENDPOINT,{rating:rating,note:note,page:location.pathname,score:pct}).then(done,failed);
     }
     var api={choose:choose,next:next,isOn:function(){return !$('[data-v="quiz"]').hidden;}};
     syncLine(); syncSaved();
@@ -244,6 +280,35 @@
   // home page: state picker sends you to that state's exam page
   document.querySelectorAll('[data-state-pick]').forEach(function(f){
     f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('select');if(s&&s.value)location.href=s.value;});
+  });
+
+  // footer newsletter signup (issue #91). Posts to EMAIL_ENDPOINT (/api/subscribe, saved in D1).
+  // If the save fails it offers an email link instead; with no endpoint set it opens a prefilled email.
+  document.querySelectorAll('[data-newsletter]').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var input=f.querySelector('input[type=email]'),box=f.parentElement;
+      var status=box?box.querySelector('[data-nl-status]'):null;
+      function say(msg){if(status){status.textContent=msg;status.hidden=false;}}
+      var addr=(input.value||'').trim();
+      if(!addr||addr.indexOf('@')<0||addr.indexOf(' ')>-1){say('Please enter a valid email address.');return;}
+      var hp=f.querySelector('input[name=website]'),btn=f.querySelector('button');
+      if(EMAIL_ENDPOINT){
+        say('Signing you up...'); if(btn) btn.disabled=true;
+        postJSON(EMAIL_ENDPOINT,{email:addr,page:location.pathname,website:hp?hp.value:''})
+          .then(function(){input.value='';say('You are on the list. Thanks for signing up.');})
+          .catch(function(err){
+            if(err==='invalid_email') say('Please enter a valid email address.');
+            else if(err==='slow_down') say('Too many tries. Please wait a bit and try again.');
+            else if(status){status.innerHTML='That did not go through. You can <a href="mailto:'+CONTACT+'?subject='+encodeURIComponent('Subscribe me to study tips')+'&body='+encodeURIComponent('Please add this address to the study tips list:\n'+addr)+'">email us to sign up</a> instead.';status.hidden=false;}
+          })
+          .then(function(){if(btn) btn.disabled=false;});
+      } else {
+        say('Opening your email app to finish signing up.');
+        location.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Subscribe me to study tips')+
+          '&body='+encodeURIComponent('Please add this address to the study tips list:\n'+addr);
+      }
+    });
   });
 
   var mb=document.querySelector('.menu-btn'),nav=document.querySelector('nav.main');

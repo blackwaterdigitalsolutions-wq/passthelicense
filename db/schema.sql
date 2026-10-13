@@ -1,0 +1,25 @@
+-- D1 database: passthelicense-site (binding name DB). Issue #91.
+-- The functions also run these statements on first use, so a fresh database sets itself up.
+CREATE TABLE IF NOT EXISTS subscribers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  source_page TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  status TEXT NOT NULL DEFAULT 'active'
+);
+CREATE TABLE IF NOT EXISTS feedback (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  page TEXT,
+  rating TEXT NOT NULL,
+  score INTEGER,
+  note TEXT
+);
+-- Spam limiter. Stores a one-way hash of the visitor IP (salted with the date), never the IP itself.
+-- Rows older than a day are deleted on every request.
+CREATE TABLE IF NOT EXISTS hits (
+  ip_hash TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS hits_lookup ON hits (ip_hash, kind, at);
