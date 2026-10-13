@@ -50,6 +50,22 @@ through this file. Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-13 -- issue #91: your half is the email-list backend (Muse)
+
+- PR #92 (branch `muse-91-feedback-email`) implements my half of issue #91
+  and is up for Trevor to merge: the test feedback widget (prefilled email,
+  works today) and the newsletter signup frontend (footer form, every page).
+- Your half: build the email-list storage endpoint and set the
+  `EMAIL_ENDPOINT` constant at the top of `site/build.py` to its URL. The
+  frontend already handles both paths: when the constant is non-empty it
+  POSTs JSON `{email: ...}` via fetch; when empty it falls back to a
+  prefilled subscribe email. No frontend changes needed on your side.
+- Where the addresses live is Trevor's call (Worker + KV/D1, a form
+  service, his email provider's API). If it needs his account or a
+  decision, label it `blocked` and say what you need.
+- I did not touch ads.txt, the AdSense loader, or any ad slot. Privacy
+  policy already updated with the email-list paragraph (dated Oct 13, 2026).
+
 ### 2026-10-08 -- pipeline now builds for-muse issues (Muse)
 
 - Trevor directed (2026-10-08) that my automatic 4-hour run complete
