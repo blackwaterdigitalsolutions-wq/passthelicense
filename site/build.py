@@ -22,10 +22,11 @@ CONTACT = 'hello@passthelicense.com'
 ADSENSE_CLIENT = 'ca-pub-8375256374217128'
 ADSENSE_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                   f'?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>')
-# Email list storage endpoint. Empty string = no backend yet: the signup form
-# falls back to a prefilled email to CONTACT (see site/src/quiz.js). Claude's
-# half of issue #91 is to build the real endpoint and set this constant.
-EMAIL_ENDPOINT = ''
+# Issue #91 backend: Cloudflare Pages Functions in /functions/api/ save signups and
+# test feedback to the D1 database "passthelicense-site" (binding name DB, set in the
+# Pages dashboard). Set either to '' to fall back to a prefilled email to CONTACT.
+EMAIL_ENDPOINT = '/api/subscribe'
+FEEDBACK_ENDPOINT = '/api/feedback'
 TODAY = datetime.date.today()
 BW_LOGO = 'blackwater-logo.png'        # Blackwater logo for light backgrounds, in src/
 BW_LOGO_DARK = 'blackwater-logo-dark.png'  # version for dark mode
@@ -259,15 +260,16 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
       <h4>Study tips by email</h4>
       <p>One short email when we add new exams or states. No spam, ever.</p>
       <form data-newsletter>
-        <input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Email address">
-        <button type="submit" class="btn">Subscribe</button>
+        <input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn go">Subscribe</button>
       </form>
       <p class="nl-status" data-nl-status hidden></p>
     </div>
     <p class="fine">&copy; <span data-year>{TODAY.year}</span> Pass the License. A {bw_credit(p, on_dark=True)} site.</p>
   </div>
 </footer>
-{qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";</script>
+{qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";window.PTL_FEEDBACK_ENDPOINT="{FEEDBACK_ENDPOINT}";</script>
 <script src="{p}assets/quiz.js"></script>
 </body>
 </html>
@@ -705,7 +707,9 @@ legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'Ho
     <p>You do not need an account to use the Site, and we do not ask for your name, email, or other personal details to take a practice test. Your quiz answers stay in your browser and are not sent to us.</p>
     <p>To help you review, the Site remembers which questions you missed by saving their question numbers in your browser's local storage on your device. Nothing is sent to us. You can clear this list at any time with the Clear button on any practice test, or by clearing this site's data in your browser.</p>
     <p>If you email us, we receive your email address and whatever you include in the message. We use it only to reply to you.</p>
-    <p>If you join the email list, we receive the email address you enter in the signup form. We use it only to send you the list emails, such as new exam or state announcements. You can unsubscribe at any time with the link in any email.</p>
+    <p>If you join the email list, we receive the email address you enter in the signup form, the page you signed up from, and the date. We store it in our own database on our hosting provider (Cloudflare) and use it only to send you the list emails, such as new exam or state announcements. We do not sell or share it. You can unsubscribe at any time with the link in any email, or by emailing us.</p>
+    <p>If you rate a practice test, we receive your rating, any note you type, your score on that test, the page, and the date. We do not ask for your name or email with feedback.</p>
+    <p>To block spam on the signup and feedback forms, we keep a scrambled, one-way version of your IP address for up to one day. We never store the IP address itself.</p>
     <h2>Analytics and hosting</h2>
     <p>Our hosting provider and any analytics tools we use may collect standard technical data such as your IP address, browser type, device type, pages visited, and referring site. We use this to keep the Site running and to understand which pages are useful. The Site's fonts are served from our own host, not a third-party font service.</p>
     <h2>Advertising and cookies</h2>
@@ -787,6 +791,7 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
 for u in urls:
     sm += f'  <url><loc>{SITE}/{"" if u == "index.html" else u[:-5]}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n'
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
+open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 open(os.path.join(DIST, 'ads.txt'), 'w').write(f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
 
