@@ -4,6 +4,7 @@
 (function(){
   var L=['A','B','C','D'];
   var CONTACT='hello@passthelicense.com';
+  var EMAIL_ENDPOINT=(window.PTL_EMAIL_ENDPOINT||''); // set by build.py; empty = mailto fallback (issue #91)
   var STATE_SHARE=0.25; // share of a mixed exam that comes from state law (real exams run about 20-30%)
   var STATES=window.STATES||{};
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -78,6 +79,13 @@
         '<div class="card gap" data-r="brkcard"><h3 style="font-size:20px;margin-bottom:6px">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
         '<div class="actions gap"><button type="button" class="btn" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
         '<div class="card gap" data-r="revcard"><h3 style="font-size:20px;margin-bottom:4px">Review your misses</h3><div data-r="review"></div></div>'+
+        '<div class="card gap" data-r="fbcard" hidden><h3 style="font-size:20px;margin-bottom:4px">How was this test?</h3>'+
+        '<div class="fb-row" data-r="fbbuttons"><button type="button" class="btn ghost" data-act="fb-good">Good</button>'+
+        '<button type="button" class="btn ghost" data-act="fb-bad">Needs work</button></div>'+
+        '<div data-r="fbform" hidden><label class="l" for="fb-note" style="display:block;font-size:15px;font-weight:700;margin:12px 0 6px">What could be better? (optional)</label>'+
+        '<textarea id="fb-note" class="fb-note" rows="3" maxlength="1000" placeholder="Tell us in a sentence or two"></textarea>'+
+        '<div class="actions" style="margin-top:10px"><button type="button" class="btn" data-act="fb-send">Send feedback</button></div></div>'+
+        '<p class="muted" data-r="fbthanks" hidden>Thanks, your feedback is on its way.</p></div>'+
       '</div>';
 
     function $(sel){return root.querySelector(sel);}
@@ -116,6 +124,9 @@
       else if(act==='quit'){var n=run.qs.filter(function(x){return x.pick!==null;}).length;if(n&&!confirm('Quit this test? Your progress will be lost.'))return;clearInterval(timer);view('setup');}
       else if(act==='retry') start(shuffle(run.missed),'practice');
       else if(act==='again') view('setup');
+      else if(act==='fb-good') sendFeedback('good','');
+      else if(act==='fb-bad'){var f=r('fbform');if(f)f.hidden=false;var t=r('fbbuttons');if(t)t.hidden=true;}
+      else if(act==='fb-send'){var ta=$('#fb-note');sendFeedback('needs work',ta?(ta.value||'').trim():'');}
       else if(act==='saved') start(shuffle(savedPool()),'practice');
       else if(act==='clearsaved'){var ids=savedPool().map(function(q){return q.id;});saveMissed(loadMissed().filter(function(id){return ids.indexOf(id)<0;}));syncSaved();}
     });
@@ -206,7 +217,21 @@
         return '<div class="ritem"><div class="rq">'+esc(x.src.q)+'</div><div class="ra">Your answer: '+esc(x.choices[x.pick])+'</div><div class="rc">Correct: '+esc(x.choices[x.answer])+'</div><div class="re">'+esc(x.src.e)+'</div></div>';
       }).join('');
       run.missed=missed.map(function(x){return x.src;});
+      // feedback card (issue #91): subtle, one card, remembered on this device so it never nags
+      var seen=false; try{seen=!!localStorage.getItem('ptl-feedback');}catch(e){}
+      var fb=r('fbcard'); if(fb) fb.hidden=seen;
       view('results');
+    }
+    // Sends test feedback by email (no backend needed). Remembered so it asks once per device.
+    function sendFeedback(rating,note){
+      try{localStorage.setItem('ptl-feedback','1');}catch(e){}
+      var th=r('fbthanks'); if(th) th.hidden=false;
+      var bf=r('fbform'); if(bf) bf.hidden=true;
+      var bb=r('fbbuttons'); if(bb) bb.hidden=true;
+      var pct='n/a';
+      if(run&&run.qs.length) pct=Math.round(run.qs.filter(function(x){return x.pick===x.answer;}).length/run.qs.length*100)+'%';
+      var body='Page: '+location.pathname+'\nScore: '+pct+'\nRating: '+rating+'\nNote: '+(note||'(none)');
+      location.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Test feedback ('+rating+')')+'&body='+encodeURIComponent(body);
     }
     var api={choose:choose,next:next,isOn:function(){return !$('[data-v="quiz"]').hidden;}};
     syncLine(); syncSaved();
@@ -244,6 +269,29 @@
   // home page: state picker sends you to that state's exam page
   document.querySelectorAll('[data-state-pick]').forEach(function(f){
     f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('select');if(s&&s.value)location.href=s.value;});
+  });
+
+  // footer newsletter signup (issue #91). Posts to EMAIL_ENDPOINT when Claude's
+  // backend half lands; until then it opens a prefilled email to CONTACT.
+  document.querySelectorAll('[data-newsletter]').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var input=f.querySelector('input[type=email]'),box=f.parentElement;
+      var status=box?box.querySelector('[data-nl-status]'):null;
+      function say(msg){if(status){status.textContent=msg;status.hidden=false;}}
+      var addr=(input.value||'').trim();
+      if(!addr||addr.indexOf('@')<0||addr.indexOf(' ')>-1){say('Please enter a valid email address.');return;}
+      if(EMAIL_ENDPOINT){
+        say('Subscribing...');
+        fetch(EMAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:addr})})
+          .then(function(res){if(!res.ok)throw new Error('bad status');input.value='';say('You are on the list. Welcome aboard.');})
+          .catch(function(){say('Something went wrong. Please try again later.');});
+      } else {
+        say('Opening your email app to finish subscribing.');
+        location.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Subscribe me to study tips')+
+          '&body='+encodeURIComponent('Please add this address to the study tips list:\n'+addr);
+      }
+    });
   });
 
   var mb=document.querySelector('.menu-btn'),nav=document.querySelector('nav.main');

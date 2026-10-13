@@ -22,6 +22,10 @@ CONTACT = 'hello@passthelicense.com'
 ADSENSE_CLIENT = 'ca-pub-8375256374217128'
 ADSENSE_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                   f'?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>')
+# Email list storage endpoint. Empty string = no backend yet: the signup form
+# falls back to a prefilled email to CONTACT (see site/src/quiz.js). Claude's
+# half of issue #91 is to build the real endpoint and set this constant.
+EMAIL_ENDPOINT = ''
 TODAY = datetime.date.today()
 BW_LOGO = 'blackwater-logo.png'        # Blackwater logo for light backgrounds, in src/
 BW_LOGO_DARK = 'blackwater-logo-dark.png'  # version for dark mode
@@ -29,7 +33,7 @@ SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
 STATE_SHARE_TEXT = 'about a quarter'
 SAMPLE_ID = 'L-073'  # question shown in the home page hero
 # Date shown at the top of each legal page. Change it only when that page's text changes.
-LEGAL_UPDATED = {'disclaimer.html': 'October 2, 2026', 'privacy.html': 'October 4, 2026', 'terms.html': 'October 2, 2026'}
+LEGAL_UPDATED = {'disclaimer.html': 'October 2, 2026', 'privacy.html': 'October 13, 2026', 'terms.html': 'October 2, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2']
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png']
 
@@ -251,10 +255,20 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         <a href="{p}terms.html">Terms of use</a></div>
     </div>
     <p class="fine">Pass the License is an independent study aid. It is not affiliated with or endorsed by Pearson VUE, PSI, Prometric, any state insurance department, or any insurer. Practice questions are original and are not taken from any real exam. <a href="{p}disclaimer.html">Read the full disclaimer</a>.</p>
+    <div class="newsletter">
+      <h4>Study tips by email</h4>
+      <p>One short email when we add new exams or states. No spam, ever.</p>
+      <form data-newsletter>
+        <input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Email address">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+      <p class="nl-status" data-nl-status hidden></p>
+    </div>
     <p class="fine">&copy; <span data-year>{TODAY.year}</span> Pass the License. A {bw_credit(p, on_dark=True)} site.</p>
   </div>
 </footer>
-{qjs}<script src="{p}assets/quiz.js"></script>
+{qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";</script>
+<script src="{p}assets/quiz.js"></script>
 </body>
 </html>
 '''
@@ -691,6 +705,7 @@ legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'Ho
     <p>You do not need an account to use the Site, and we do not ask for your name, email, or other personal details to take a practice test. Your quiz answers stay in your browser and are not sent to us.</p>
     <p>To help you review, the Site remembers which questions you missed by saving their question numbers in your browser's local storage on your device. Nothing is sent to us. You can clear this list at any time with the Clear button on any practice test, or by clearing this site's data in your browser.</p>
     <p>If you email us, we receive your email address and whatever you include in the message. We use it only to reply to you.</p>
+    <p>If you join the email list, we receive the email address you enter in the signup form. We use it only to send you the list emails, such as new exam or state announcements. You can unsubscribe at any time with the link in any email.</p>
     <h2>Analytics and hosting</h2>
     <p>Our hosting provider and any analytics tools we use may collect standard technical data such as your IP address, browser type, device type, pages visited, and referring site. We use this to keep the Site running and to understand which pages are useful. The Site's fonts are served from our own host, not a third-party font service.</p>
     <h2>Advertising and cookies</h2>
