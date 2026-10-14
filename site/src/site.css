@@ -252,6 +252,9 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .score{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .ring{--p:0;width:124px;height:124px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--wash) 0);display:grid;place-items:center;flex:none;border:2px solid var(--ink)}
 .ring div{width:96px;height:96px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-family:var(--head);font-size:30px;font-weight:800;border:2px solid var(--ink)}
+.pass-seal{display:block;margin:0 0 8px;line-height:0}
+.pass-seal[hidden]{display:none}
+.pass-seal .bg{fill:var(--mark)}
 .score h2{font-size:28px;margin-bottom:6px}
 .score p{margin:0;color:var(--muted)}
 table.brk{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
