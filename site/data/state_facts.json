@@ -867,6 +867,114 @@
         {"q": "If I fail part of the Delaware exam, what do I retake?", "a": "Only the part you failed, within one year of passing the first part. Otherwise you retake the whole exam.", "source": "Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"},
         {"q": "How much does the Delaware insurance exam cost?", "a": "$90.", "source": "Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"}
       ]
+    },
+    "SD": {
+      "verified": "2026-10-14",
+      "dept": {"name": "South Dakota Division of Insurance", "url": "https://dlr.sd.gov/insurance/"},
+      "summary": "South Dakota's combined life, accident and health exam has 145 questions and costs $95 through Pearson VUE. You need a 70 to pass and must apply within 180 days.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a test center or online (OnVUE)", "source": "Pearson VUE, South Dakota Insurance Licensing Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf"},
+        {"label": "Exam fee", "value": "Single exam: $85. Combined exam: $95. Both include a $10 state fee.", "source": "Pearson VUE, South Dakota Insurance Licensing Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf"},
+        {"label": "Exam format", "value": "Life or accident and health alone: 90 questions in 120 minutes. Combined life, accident and health: 145 questions in 150 minutes.", "source": "Pearson VUE, South Dakota Insurance Licensing Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf"},
+        {"label": "Passing score", "value": "70", "source": "Pearson VUE, South Dakota Insurance Licensing Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake", "source": "Pearson VUE, South Dakota Insurance Licensing Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf"},
+        {"label": "After you pass", "value": "Apply within 180 days", "source": "Pearson VUE, South Dakota Insurance Licensing Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf"},
+        {"label": "Continuing education", "value": "10 hours every 2 years before renewal, if you hold life and health only", "source": "South Dakota Division of Insurance, Continuing Education", "url": "https://dlr.sd.gov/insurance/producers/continuing_education.aspx"}
+      ],
+      "faqs": [
+        {"q": "How long do I have to apply after passing in South Dakota?", "a": "180 days after passing a major line exam. You can apply 48 hours after you pass.", "source": "Pearson VUE, South Dakota Insurance Licensing Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf"},
+        {"q": "How much does the South Dakota life and health exam cost?", "a": "$85 for a single exam or $95 for the combined exam, including a $10 state fee.", "source": "Pearson VUE, South Dakota Insurance Licensing Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf"},
+        {"q": "Can I take the South Dakota life and health exam online?", "a": "The accident and health and the combined exams are offered online through OnVUE. The life-only exam is offered only at test centers.", "source": "Pearson VUE, South Dakota Insurance Licensing Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf"}
+      ]
+    },
+    "ND": {
+      "verified": "2026-10-14",
+      "dept": {"name": "North Dakota Insurance and Securities Department", "url": "https://www.insurance.nd.gov/"},
+      "summary": "North Dakota's life and health exams are given by PSI at test centers and cost $67 each. A passing score is valid for one year, and you can retest as many times as you need.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI, at a test center. Remote exams ended April 24, 2026.", "source": "PSI, North Dakota Insurance and Securities Department Candidate Information Bulletin (Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
+        {"label": "Exam fee", "value": "$67 per exam", "source": "PSI, North Dakota Insurance and Securities Department Candidate Information Bulletin (Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
+        {"label": "Exam format", "value": "Life and accident and health are separate exams of 110 questions each. You need 77 correct (70 percent).", "source": "PSI, North Dakota Insurance and Securities Department Candidate Information Bulletin (Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
+        {"label": "Retakes", "value": "No limit on attempts, but you cannot book a new exam on the same day you test", "source": "PSI, North Dakota Insurance and Securities Department Candidate Information Bulletin (Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
+        {"label": "Score valid for", "value": "One year", "source": "PSI, North Dakota Insurance and Securities Department Candidate Information Bulletin (Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
+        {"label": "Fingerprints", "value": "Required for all resident applicants", "source": "PSI, North Dakota Insurance and Securities Department Candidate Information Bulletin (Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"}
+      ],
+      "faqs": [
+        {"q": "Can I take the North Dakota insurance exam online?", "a": "No. Remote proctored exams ended April 24, 2026. Exams are given in person at PSI test centers.", "source": "PSI, North Dakota Insurance and Securities Department Candidate Information Bulletin (Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
+        {"q": "How many times can I retake the North Dakota exam?", "a": "As many times as you need, but not twice on the same day.", "source": "PSI, North Dakota Insurance and Securities Department Candidate Information Bulletin (Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
+        {"q": "How long is a North Dakota passing score good for?", "a": "One year.", "source": "PSI, North Dakota Insurance and Securities Department Candidate Information Bulletin (Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"}
+      ]
+    },
+    "AK": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Alaska Division of Insurance", "url": "https://www.commerce.alaska.gov/web/ins/InsuranceProducer"},
+      "summary": "Alaska's life and health exams are given by Pearson VUE at a test center or online for $89. Exam results are valid for one year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a test center or online (OnVUE)", "source": "Pearson VUE, Alaska Insurance Licensing Candidate Handbook (Sep 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
+        {"label": "Exam fee", "value": "$89. Two allowed exams taken in one session also cost $89.", "source": "Pearson VUE, Alaska Insurance Licensing Candidate Handbook (Sep 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
+        {"label": "Exam format", "value": "Life and health are separate exams. Each has a general section of 60 questions (50 scored) in 1 hour 15 minutes and an Alaska section of 50 questions in 1 hour.", "source": "Pearson VUE, Alaska Insurance Licensing Candidate Handbook (Sep 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
+        {"label": "Retakes", "value": "Retake the whole exam (both parts). Online retakes: wait 7 days, then 14, then 30; after 4 online attempts, test at a center.", "source": "Pearson VUE, Alaska Insurance Licensing Candidate Handbook (Sep 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
+        {"label": "Score valid for", "value": "One year. Scores must be less than a year old when you apply.", "source": "Pearson VUE, Alaska Insurance Licensing Candidate Handbook (Sep 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
+        {"label": "Continuing education", "value": "24 credit hours to renew, including at least 3 hours of ethics", "source": "Pearson VUE, Alaska Insurance Licensing Candidate Handbook (Sep 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"}
+      ],
+      "faqs": [
+        {"q": "How long are Alaska exam results valid?", "a": "One year. Your score must be less than a year old when you apply for the license.", "source": "Pearson VUE, Alaska Insurance Licensing Candidate Handbook (Sep 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
+        {"q": "Can I take the Alaska insurance exam online?", "a": "Yes, through Pearson VUE OnVUE, with up to four online attempts per exam. After that you must test at a center.", "source": "Pearson VUE, Alaska Insurance Licensing Candidate Handbook (Sep 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
+        {"q": "Do I need fingerprints for an Alaska license?", "a": "Yes. Resident applicants submit a fingerprint card to the Division's Juneau office.", "source": "Alaska Division of Insurance, Insurance Producer", "url": "https://www.commerce.alaska.gov/web/ins/InsuranceProducer"}
+      ]
+    },
+    "VT": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Vermont Department of Financial Regulation", "url": "https://dfr.vermont.gov/"},
+      "summary": "Vermont's insurance exams are given by Prometric at a test center or remotely. After you pass, you can apply online through NIPR in 48 hours.",
+      "facts": [
+        {"label": "Exam provider", "value": "Prometric, at a test center or remotely (ProProctor)", "source": "Prometric, Vermont Licensing Information Bulletin (effective Mar 2026)", "url": "https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf"},
+        {"label": "After you pass", "value": "Apply online through NIPR 48 hours after passing", "source": "Prometric, Vermont Licensing Information Bulletin (effective Mar 2026)", "url": "https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2-year review period, including at least 3 hours of ethics", "source": "Vermont Department of Financial Regulation, Continuing Education Requirements for Insurance Producers", "url": "https://dfr.vermont.gov/node/527"}
+      ],
+      "faqs": [
+        {"q": "Can I take the Vermont insurance exam online?", "a": "Yes. Prometric offers remote testing through ProProctor, which needs a computer (not a tablet) with a camera, microphone and internet connection.", "source": "Prometric, Vermont Licensing Information Bulletin (effective Mar 2026)", "url": "https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf"},
+        {"q": "When can I apply after passing in Vermont?", "a": "Residents can apply online through NIPR 48 hours after passing.", "source": "Prometric, Vermont Licensing Information Bulletin (effective Mar 2026)", "url": "https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf"},
+        {"q": "How much continuing education does Vermont require?", "a": "24 hours every two-year review period, including at least 3 hours of ethics.", "source": "Vermont Department of Financial Regulation, Continuing Education Requirements for Insurance Producers", "url": "https://dfr.vermont.gov/node/527"}
+      ]
+    },
+    "WY": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Wyoming Department of Insurance", "url": "https://doi.wyo.gov/"},
+      "summary": "Wyoming's combined life and health exam has 150 questions in 2.5 hours and costs $113 through Pearson VUE. You need 70 percent to pass.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a test center or online (OnVUE)", "source": "Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf"},
+        {"label": "Exam fee", "value": "Single line: $96. Combined life and accident and health: $113.", "source": "Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf"},
+        {"label": "Exam format", "value": "Life or accident and health alone: 100 questions in 2 hours. Combined life and accident and health: 150 questions in 2.5 hours.", "source": "Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours. No partial passes: a failed combined exam is retaken in full. Online: 2 attempts per exam.", "source": "Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf"},
+        {"label": "After you pass", "value": "Complete the application within one year", "source": "Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf"},
+        {"label": "Continuing education", "value": "24 credit hours, including at least 3 in ethics", "source": "Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf"}
+      ],
+      "faqs": [
+        {"q": "If I fail part of the Wyoming combined exam, what do I retake?", "a": "The entire combined exam. Wyoming does not allow partial passes.", "source": "Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf"},
+        {"q": "How much does the Wyoming life and health exam cost?", "a": "Single line: $96. Combined life and accident and health: $113.", "source": "Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf"},
+        {"q": "Do I need fingerprints for a Wyoming license?", "a": "Yes. Submit fingerprints and the fee for the criminal history record check.", "source": "Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf"}
+      ]
+    },
+    "DC": {
+      "verified": "2026-10-14",
+      "dept": {"name": "DC Department of Insurance, Securities and Banking", "url": "https://disb.dc.gov/"},
+      "summary": "The District of Columbia's life and health exams are given by Pearson VUE, cost $75 each and allow 2 hours. Apply for your license within one year of passing.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Pearson VUE, District of Columbia Insurance Licensing Candidate Handbook (Sep 2022, rev Dec 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"},
+        {"label": "Exam fee", "value": "$75 per exam", "source": "Pearson VUE, District of Columbia Insurance Licensing Candidate Handbook (Sep 2022, rev Dec 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"},
+        {"label": "Exam length", "value": "Life and health are separate exams, 2 hours each", "source": "Pearson VUE, District of Columbia Insurance Licensing Candidate Handbook (Sep 2022, rev Dec 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"},
+        {"label": "Passing score", "value": "70", "source": "Pearson VUE, District of Columbia Insurance Licensing Candidate Handbook (Sep 2022, rev Dec 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake", "source": "Pearson VUE, District of Columbia Insurance Licensing Candidate Handbook (Sep 2022, rev Dec 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"},
+        {"label": "After you pass", "value": "Apply for your license within one year", "source": "Pearson VUE, District of Columbia Insurance Licensing Candidate Handbook (Sep 2022, rev Dec 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"},
+        {"label": "Continuing education", "value": "24 credit hours each license period, including at least 3 in ethics", "source": "DC Department of Insurance, Securities and Banking, Continuing Education FAQ", "url": "https://disb.dc.gov/sites/default/files/u74236/ce_frequently_asked_questions.pdf"}
+      ],
+      "faqs": [
+        {"q": "How much does the DC life and health exam cost?", "a": "$75 per exam. Each exam allows 2 hours.", "source": "Pearson VUE, District of Columbia Insurance Licensing Candidate Handbook (Sep 2022, rev Dec 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"},
+        {"q": "How long do I have to apply after passing in DC?", "a": "One year from passing the exam.", "source": "Pearson VUE, District of Columbia Insurance Licensing Candidate Handbook (Sep 2022, rev Dec 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"},
+        {"q": "How much continuing education does DC require?", "a": "24 credit hours each license period, including at least 3 in ethics, before the license expires.", "source": "DC Department of Insurance, Securities and Banking, Continuing Education FAQ", "url": "https://disb.dc.gov/sites/default/files/u74236/ce_frequently_asked_questions.pdf"}
+      ]
     }
   }
 }
