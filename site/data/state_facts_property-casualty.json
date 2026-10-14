@@ -187,6 +187,93 @@
         {"q": "How soon can I retake the Hawaii exam?", "a": "24 hours later at a test center. Online, wait two weeks for the first retest and four weeks before each later one.", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"},
         {"q": "How much does the Hawaii property and casualty exam cost?", "a": "$75, and you need a score of 70 to pass.", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"}
       ]
+    },
+    "NH": {
+      "verified": "2026-10-14",
+      "dept": {"name": "New Hampshire Insurance Department", "url": "https://insurance.nh.gov/producersadjusters/producer-licenses"},
+      "summary": "New Hampshire's property and casualty exam is one combined PSI exam that costs $72. No pre-licensing course is required.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, New Hampshire Insurance Department Candidate Information Bulletin (Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12119"},
+        {"label": "Exam fee", "value": "$72 for the property and casualty exam (one combined exam)", "source": "PSI, New Hampshire Insurance Department Candidate Information Bulletin (Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12119"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "PSI, New Hampshire Insurance Department Candidate Information Bulletin (Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12119"},
+        {"label": "Retakes", "value": "You cannot book a new exam on the same day you test", "source": "PSI, New Hampshire Insurance Department Candidate Information Bulletin (Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12119"},
+        {"label": "License expiration", "value": "The last day of your birth month", "source": "New Hampshire Insurance Department, Producer Licenses", "url": "https://insurance.nh.gov/producersadjusters/producer-licenses"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course for property and casualty in New Hampshire?", "a": "No. The Department does not require a pre-licensing study course.", "source": "PSI, New Hampshire Insurance Department Candidate Information Bulletin (Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12119"},
+        {"q": "Is there a separate property exam in New Hampshire?", "a": "No. Property and casualty is one combined producer exam (series 12-64). It costs $72.", "source": "PSI, New Hampshire Insurance Department Candidate Information Bulletin (Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12119"},
+        {"q": "How soon can I retake the New Hampshire exam?", "a": "Not on the same day. You cannot book a new exam on the same day you test.", "source": "PSI, New Hampshire Insurance Department Candidate Information Bulletin (Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12119"}
+      ]
+    },
+    "ME": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Maine Bureau of Insurance", "url": "https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information"},
+      "summary": "Maine's insurance exams are given by Pearson VUE at test centers; online exams ended in May 2025. Licensed producers complete 24 hours of continuing education every two years.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a test center. Online exam registrations ended May 10, 2025.", "source": "Maine Bureau of Insurance, Exam Information", "url": "https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information"},
+        {"label": "Retakes", "value": "Wait one day before scheduling a retake", "source": "Pearson VUE, Maine Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122000.pdf"},
+        {"label": "Continuing education", "value": "24 credit hours every 2 years, including at least 3 in ethics", "source": "Maine Bureau of Insurance, CE for Producers and Consultants FAQ", "url": "https://www.maine.gov/pfr/insurance/frequently-asked-questions/ce-for-producers-consultants"}
+      ],
+      "faqs": [
+        {"q": "Can I take the Maine insurance exam online?", "a": "No. Pearson VUE stopped accepting new registrations for online Maine insurance exams on May 10, 2025.", "source": "Maine Bureau of Insurance, Exam Information", "url": "https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information"},
+        {"q": "How soon can I retake the Maine exam?", "a": "You must wait one day before scheduling a retake.", "source": "Pearson VUE, Maine Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122000.pdf"},
+        {"q": "How much continuing education does Maine require?", "a": "24 credit hours each two-year cycle, including at least 3 in ethics. Credits are due the last day of your birth month.", "source": "Maine Bureau of Insurance, CE for Producers and Consultants FAQ", "url": "https://www.maine.gov/pfr/insurance/frequently-asked-questions/ce-for-producers-consultants"}
+      ]
+    },
+    "RI": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Rhode Island Department of Business Regulation, Insurance Division", "url": "https://dbr.ri.gov/insurance"},
+      "summary": "Rhode Island's property and casualty exams are given by Pearson VUE and cost $80 each, with the second exam free when booked back to back. You need a 70 to pass, and no pre-licensing course is required.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Pearson VUE, Rhode Island Department of Insurance Licensing Candidate Handbook (Feb 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf"},
+        {"label": "Exam fee", "value": "$80 per exam. Schedule two exams back to back and the second is free.", "source": "Pearson VUE, Rhode Island Department of Insurance Licensing Candidate Handbook (Feb 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf"},
+        {"label": "Exam format", "value": "Property: 50 general + 26 Rhode Island scored questions. Casualty: 50 general + 32 Rhode Island scored questions. Each adds 11 pretest questions and allows 1 hour 15 minutes for the general section and 45 minutes for the state section.", "source": "Pearson VUE, Rhode Island Department of Insurance Licensing Candidate Handbook (Feb 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf"},
+        {"label": "Passing score", "value": "70", "source": "Pearson VUE, Rhode Island Department of Insurance Licensing Candidate Handbook (Feb 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "Rhode Island Department of Business Regulation, Insurance General Exam Information", "url": "https://dbr.ri.gov/sites/g/files/xkgbur696/files/2022-04/INS_General_Exam_Info.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake", "source": "Pearson VUE, Rhode Island Department of Insurance Licensing Candidate Handbook (Feb 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course for property and casualty in Rhode Island?", "a": "No. Pre-licensing education is not required to get a license.", "source": "Rhode Island Department of Business Regulation, Insurance General Exam Information", "url": "https://dbr.ri.gov/sites/g/files/xkgbur696/files/2022-04/INS_General_Exam_Info.pdf"},
+        {"q": "How much does the Rhode Island exam cost?", "a": "$80 per exam. If you schedule two exams back to back, the second one is free.", "source": "Pearson VUE, Rhode Island Department of Insurance Licensing Candidate Handbook (Feb 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf"},
+        {"q": "Do I have to take property and casualty together in Rhode Island?", "a": "First-time property and casualty candidates must register for both the Property Producer and Casualty Producer exams. You can take both in one session.", "source": "Pearson VUE, Rhode Island Department of Insurance Licensing Candidate Handbook (Feb 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf"}
+      ]
+    },
+    "MT": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Montana Commissioner of Securities and Insurance", "url": "https://csimt.gov/insurance/licensing/"},
+      "summary": "Montana gives property and casualty as separate Pearson VUE exams, $65 each, at a test center or online. Apply for your license within one year of passing.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a test center or online (OnVUE)", "source": "Pearson VUE, Montana Insurance Licensing Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122700.pdf"},
+        {"label": "Exam fee", "value": "$65", "source": "Pearson VUE, Montana Insurance Licensing Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122700.pdf"},
+        {"label": "Exam format", "value": "Property: 50 general + 32 Montana scored questions, 1 hour 15 minutes plus 45 minutes. Casualty: 50 general + 37 Montana scored questions, 1 hour 15 minutes plus 1 hour. Each section adds 5 pretest questions.", "source": "Pearson VUE, Montana Insurance Licensing Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122700.pdf"},
+        {"label": "Passing score", "value": "75 (scaled)", "source": "Pearson VUE, Montana Insurance Licensing Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122700.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours and retake the whole exam (both parts). Online: 2 attempts per exam, then a test center.", "source": "Pearson VUE, Montana Insurance Licensing Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122700.pdf"},
+        {"label": "After you pass", "value": "Apply within one year of passing", "source": "Pearson VUE, Montana Insurance Licensing Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122700.pdf"},
+        {"label": "Continuing education", "value": "24 credit hours every 2 years, including at least 3 in ethics", "source": "Montana Commissioner of Securities and Insurance, Producer, Adjuster and Consultant Licensing", "url": "https://csimt.gov/insurance/licensing/"}
+      ],
+      "faqs": [
+        {"q": "Can I take the Montana insurance exam online?", "a": "Yes, through Pearson VUE OnVUE. You get two online attempts per exam; later attempts must be at a test center.", "source": "Pearson VUE, Montana Insurance Licensing Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122700.pdf"},
+        {"q": "If I fail one part of the Montana exam, what do I retake?", "a": "The entire exam, both parts. Wait 24 hours before booking.", "source": "Pearson VUE, Montana Insurance Licensing Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122700.pdf"},
+        {"q": "Do I need fingerprints for a Montana license?", "a": "Yes. All resident license applicants must be fingerprinted.", "source": "Pearson VUE, Montana Insurance Licensing Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122700.pdf"}
+      ]
+    },
+    "DE": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Delaware Department of Insurance", "url": "https://insurance.delaware.gov/"},
+      "summary": "Delaware's insurance exams are given by Pearson VUE for $90. No pre-licensing education is required, and if you fail one part you retake only that part.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf"},
+        {"label": "Exam fee", "value": "$90", "source": "Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours. Retake only the part you failed, but pass both parts within one year or retake the whole exam.", "source": "Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"},
+        {"label": "License renewal", "value": "Every 2 years, by February 28 of even-numbered years", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf"},
+        {"label": "Continuing education", "value": "24 credit hours each 2-year period, including 3 in ethics", "source": "Delaware Department of Insurance, Continuing Education FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/03/CE_FAQ.pdf"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course for property and casualty in Delaware?", "a": "No. Delaware does not require pre-licensing education for a resident or non-resident producer license.", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf"},
+        {"q": "If I fail part of the Delaware exam, what do I retake?", "a": "Only the part you failed, within one year of passing the first part. Otherwise you retake the whole exam.", "source": "Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"},
+        {"q": "How much does the Delaware insurance exam cost?", "a": "$90.", "source": "Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"}
+      ]
     }
   }
 }
