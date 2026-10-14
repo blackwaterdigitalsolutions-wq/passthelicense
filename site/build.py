@@ -121,19 +121,21 @@ ids = [q['id'] for q in GEN + STATEQ]
 dupes = sorted({i for i in ids if ids.count(i) > 1})
 if dupes: raise SystemExit(f'Duplicate question IDs: {dupes[:10]}')
 
-# State licensing facts and FAQs (data/state_facts.json). Items whose status starts with "Secondary"
-# are unverified and hidden, the same rule as the question banks.
+# State licensing facts and FAQs. data/state_facts.json is for the Life and Health exam; facts for
+# another exam go in data/state_facts_<exam slug>.json (for example state_facts_property-casualty.json)
+# with the same layout. Items whose status starts with "Secondary" are unverified and hidden, the same
+# rule as the question banks. FACTS is keyed by (exam slug, state code).
 FACTS, HIDDEN_FACTS = {}, []
-_fp = os.path.join(DATA, 'state_facts.json')
-if os.path.exists(_fp):
+for _fp in sorted(glob.glob(os.path.join(DATA, 'state_facts*.json'))):
+    _fx = os.path.basename(_fp)[len('state_facts'):-len('.json')].lstrip('_-') or 'life-health'
     for code, st in json.load(open(_fp, encoding='utf-8'))['states'].items():
         keep = lambda items: [i for i in items if not i.get('status', '').lower().startswith('secondary')]
         HIDDEN_FACTS += [f"{code}: {i.get('label') or i.get('q')}" for i in st.get('facts', []) + st.get('faqs', [])
                          if i.get('status', '').lower().startswith('secondary')]
         for i in st.get('facts', []) + st.get('faqs', []):
             if not i.get('url', '').startswith('https://'):
-                raise SystemExit(f"state_facts.json {code}: missing https source URL on {i.get('label') or i.get('q')}")
-        FACTS[code.upper()] = dict(st, facts=keep(st.get('facts', [])), faqs=keep(st.get('faqs', [])))
+                raise SystemExit(f"{os.path.basename(_fp)} {code}: missing https source URL on {i.get('label') or i.get('q')}")
+        FACTS[(_fx, code.upper())] = dict(st, facts=keep(st.get('facts', [])), faqs=keep(st.get('faqs', [])))
 
 LINES = []
 for q in GEN:
@@ -143,11 +145,11 @@ for q in GEN:
 EXAMS = []
 for d in EXAM_DEFS:
     present = [l for l in d['lines'] if l in LINES]
-    if present: EXAMS.append(dict(d, lines=present))
+    if present: EXAMS.append(dict(d, lines=present, all_lines=d['lines']))
 for l in LINES:
     if not any(l in x['lines'] for x in EXAMS):
         s = slugify(l)
-        EXAMS.append({'slug': s, 'name': l, 'prefix': '', 'lines': [l], 'desc': f'{l} producer exam.', 'line_pages': {},
+        EXAMS.append({'slug': s, 'name': l, 'prefix': '', 'lines': [l], 'all_lines': [l], 'desc': f'{l} producer exam.', 'line_pages': {},
                       'state_areas': 'licensing and continuing education and other state rules'})
 for x in EXAMS:
     x['page'] = f"{x['slug']}-practice-test.html"
@@ -175,6 +177,7 @@ for x in EXAMS:
         qs = [q for q in STATEQ if q['st'] == c and q['x'] == x['slug']]
         STATES.append({'code': c, 'name': nm, 'exam': x, 'qs': qs, 'n': len(qs),
                        'page': f"states/{slugify(nm)}-{slugify(x['name'])}-practice-exam.html"})
+STATE_PAGE = {(s['exam']['slug'], s['code']): s for s in STATES}
 N_GEN, N_STATE = len(GEN), len(STATEQ)
 
 # ---------------------------------------------------------------- layout
@@ -199,12 +202,15 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     p = '../' * path.count('/')
     canon = SITE + '/' + ('' if path == 'index.html' else path[:-5])
     nav = ''.join(f'<a href="{p}{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in NAV)
-    nav += f'<a class="cta" href="{p}{MAIN["page"]}">Practice now</a>'
+    # with more than one exam live, "Practice now" opens the exam list instead of assuming Life and Health
+    nav += f'<a class="cta" href="{p}{MAIN["page"] if len(EXAMS) == 1 else "exams.html"}">Practice now</a>'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
     col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS)
-    # footer lists the main exam's state pages once each; the other exams' state pages are on states.html
+    # footer lists the main exam's state pages once each; every other exam gets one link to its part of states.html
     col_states = ''.join(f'<a href="{p}{s["page"]}">{e(s["name"])}</a>' for s in sorted(STATES, key=lambda s: s['name']) if s['exam'] is MAIN)
-    col_topics = ''.join(f'<a href="{p}topics.html#{slugify(l)}">{e(l)} topics</a>' for l in LINES)
+    col_states += ''.join(f'<a href="{p}states.html#{x["slug"]}">{e(x["name"])} by state</a>' for x in EXAMS if x is not MAIN)
+    states_h = f'{e(MAIN["name"])} by state' if len(EXAMS) > 1 else 'State exams'
+    col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
     qjs = f'<script src="{p}assets/questions.js"></script>\n' if ('data-quiz' in body or 'data-sample' in body) else ''
     return f'''<!doctype html>
 <html lang="en">
@@ -246,7 +252,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
   <div class="wrap">
     <div class="fcols">
       <div><h4>Practice tests</h4>{col_tests}<a href="{p}exams.html">All exams</a></div>
-      <div class="fstates-cell"><h4>State exams</h4><div class="fstates">{col_states}<a href="{p}states.html">All states</a></div></div>
+      <div class="fstates-cell"><h4>{states_h}</h4><div class="fstates">{col_states}<a href="{p}states.html">All states</a></div></div>
       <div><h4>Study</h4>{col_topics}<a href="{p}topics.html">All topics</a></div>
       <div><h4>Site</h4>
         <a href="{p}about.html">About</a>
@@ -284,7 +290,7 @@ def crumbs(p, items):
 def crumb_schema(items):
     lst = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}]
     for i, (href, label) in enumerate(items, 2):
-        lst.append({'@type': 'ListItem', 'position': i, 'name': label, 'item': SITE + '/' + href[:-5]})
+        lst.append({'@type': 'ListItem', 'position': i, 'name': label, 'item': SITE + '/' + href.split('#')[0][:-5]})
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': lst}
 
 def faq_html(faqs):
@@ -300,13 +306,36 @@ def faq_schema(faqs):
     return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': f[0], 'acceptedAnswer': {'@type': 'Answer', 'text': f[1]}} for f in faqs]}
 
-def topic_grid(p):
+def topic_grid(p, x, h='h3'):
+    """One exam's topics, grouped by Line. A Line the exam is defined with but that has no questions yet
+    (for example Casualty before its bank is published) shows as coming soon."""
     out = ''
-    for line in LINES:
-        out += f'<div class="tgroup" id="{slugify(line)}"><h3>{e(line)}</h3><div class="tlist">'
-        out += ''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{t["n"]} questions</span></a>' for t in TOPICS if t['line'] == line)
-        out += '</div></div>'
+    for line in x['all_lines']:
+        ts = [t for t in TOPICS if t['line'] == line]
+        if ts:
+            out += f'<div class="tgroup" id="{slugify(line)}"><{h}>{e(line)}</{h}><div class="tlist">'
+            out += ''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{t["n"]} questions</span></a>' for t in ts)
+            out += '</div></div>'
+        else:
+            out += (f'<div class="tgroup" id="{slugify(line)}"><{h}>{e(line)} <span class="pill soon">Coming soon</span></{h}>'
+                    f'<p class="note">{e(line)} topics are being written now.</p></div>')
     return out
+
+def exam_jump(exams, label='Jump to an exam'):
+    """Jump links to the per-exam sections on the same page (ids are the exam slugs)."""
+    if len(exams) < 2: return ''
+    return f'<nav class="jump" aria-label="{e(label)}">' + ''.join(f'<a href="#{x["slug"]}">{e(x["name"])}</a>' for x in exams) + '</nav>'
+
+def state_soon(p, x, nm=''):
+    """Shown where an exam has no state law questions yet."""
+    where = f'{e(nm)} ' if nm else ''
+    return (f'<div class="soon-box"><span class="pill soon">Coming soon</span>'
+            f'<p>{where}{e(x["name"])} state law questions are being written now. Until they are ready, the '
+            f'<a href="{p}{x["page"]}">general {e(x["name"].lower())} practice test</a> covers what every state\'s exam has in common.</p></div>')
+
+def state_law(p, x):
+    """State picker for one exam, or the coming-soon note when it has no state questions yet."""
+    return state_quick(p, x) if x['states'] else state_soon(p, x)
 
 POPULAR = ['CA', 'TX', 'FL', 'NY', 'PA', 'IL', 'OH', 'GA']  # largest states first
 
@@ -329,20 +358,18 @@ def state_quick(p, exam=None):
     btns = ''.join(f'<a href="{p}{s["page"]}" title="{e(s["name"])}" aria-label="{e(s["name"])} practice exam">{s["code"]}</a>' for s in ss)
     return (f'<div class="spop">{cards}</div>'
             f'<p class="az-label">All {len(ss)} states, A-Z</p><div class="az">{btns}</div>'
-            f'<p class="note"><a href="{p}states.html">See every state with question counts</a></p>')
+            f'<p class="note"><a href="{p}states.html{"#" + exam["slug"] if exam else ""}">See every state with question counts</a></p>')
 
-def state_quick_all(p):
-    """State picker for pages that are not tied to one exam (home, Study topics):
-    one picker per exam that has state questions, so a state never shows twice."""
-    with_states = [x for x in EXAMS if x['states']]
-    if len(with_states) <= 1:
-        return state_quick(p, with_states[0] if with_states else None)
-    return ''.join(f'<h3>{e(x["name"])}</h3>{state_quick(p, x)}' for x in with_states)
+def state_law_all(p):
+    """State law for pages that are not tied to one exam (home): one labeled block per exam,
+    a picker where state questions exist and a coming-soon note where they do not."""
+    if len(EXAMS) == 1: return state_law(p, EXAMS[0])
+    return ''.join(f'<div class="xblock"><h3>{e(x["name"])}</h3>{state_law(p, x)}</div>' for x in EXAMS)
 
 def exam_cards(p, include_soon=True):
     out = '<div class="exams">'
     for x in EXAMS:
-        extra = f' Plus state law for {len(x["states"])} states.' if x['states'] else ''
+        extra = f' Plus state law for {len(x["states"])} states.' if x['states'] else ' State law questions coming soon.'
         out += (f'<a class="exam" href="{p}{x["page"]}"><span class="pill">Available</span><h3>{e(x["name"])}</h3>'
                 f'<p>{e(x["desc"])} {x["n"]} questions.{extra}</p><span class="go">Start practicing</span></a>')
     if include_soon:
@@ -365,46 +392,64 @@ FILES = {}
 soon_names = [d['name'] for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] + [n for n, _ in COMING_SOON]
 
 # ---------------------------------------------------------------- home
+def _and(names): return names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
+def _state_law_status(x):
+    return (f"{x['name']} state law questions are available for {len(x['states'])} states so far, and more are being added"
+            if x['states'] else f"{x['name']} state law questions are coming soon")
 home_faqs = [
     ("Is Pass the License really free?", "Yes. Every practice test and study page is free with no account or sign-up. The site is supported by ads."),
     ("What score do I need to pass the insurance exam?", "Most states require about 70 percent to pass the producer exams. Aim for 80 percent or better on practice tests before you schedule the real exam."),
-    ("Does the practice exam include my state's laws?", f"State law questions are available for {len(MAIN['states'])} states so far, and more are being added. Pick your state and your practice exam will mix in state law questions at about the same share as the real test."),
-    ("How many questions are on the life and health exam?", "It depends on your state and testing provider. Combined life and health exams often have 100 to 150 scored questions. Check your state's candidate handbook for the exact count and time limit."),
+    ("Does the practice exam include my state's laws?", '. '.join(_state_law_status(x) for x in EXAMS) +
+     ". Pick your exam and state, and your practice exam will mix in state law questions at about the same share as the real test."),
+    ("How many questions are on the insurance license exam?", "It depends on your state, the license, and the testing provider. Combined exams such as life and health or property and casualty often have 100 to 150 scored questions. Check your state's candidate handbook for the exact count and time limit."),
     ("Are these the actual exam questions?", "No. These are original practice questions written to match the concepts on the exam. Real exam questions are confidential, so be wary of anyone claiming to sell them."),
 ]
-exams_block = (f'<section class="block"><h2>Exams</h2>{exam_cards("", include_soon=False)}<p class="note">Coming later: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>'
+exams_block = (f'<section class="block"><h2>Choose your exam</h2>{exam_cards("", include_soon=False)}<p class="note">Coming later: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>'
                if len(EXAMS) > 1 else
-               f'<section class="block"><h2>More exams on the way</h2><p class="sub">Life and health is live now. Next up: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>')
-def _state_options(ss): return ''.join(f'<option value="{s["page"]}">{e(s["name"])}</option>' for s in sorted(ss, key=lambda s: s['name']))
-_with_states = [x for x in EXAMS if x['states']]
-state_opts = (_state_options(STATES) if len(_with_states) <= 1 else
-              ''.join(f'<optgroup label="{e(x["name"])}">{_state_options([s for s in STATES if s["exam"] is x])}</optgroup>' for x in _with_states))
+               f'<section class="block"><h2>More exams on the way</h2><p class="sub">{e(MAIN["name"])} is live now. Next up: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>')
+# Hero picker: choose the exam, then the state. quiz.js sends you to that exam's state page, or to the
+# exam's general test when that state (or that exam's state law) is not live yet. Routes are clean URLs.
+def _clean(page): return '/' + page[:-5]
+_routes = {x['slug']: {'name': x['name'], 'test': _clean(x['page']),
+                       'states': {s['code']: _clean(s['page']) for s in STATES if s['exam'] is x}} for x in EXAMS}
+_pick_codes = sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c, c))
+state_opts = ''.join(f'<option value="{c}">{e(STATE_NAMES.get(c, c))}</option>' for c in _pick_codes)
+exam_pick = ('<fieldset class="xpick"><legend>Which license?</legend><div class="opts">' +
+             ''.join(f'<label><input type="radio" name="exam" value="{x["slug"]}"{" checked" if x is MAIN else ""}><span>{e(x["name"])}</span></label>' for x in EXAMS) +
+             '</div></fieldset>') if len(EXAMS) > 1 else f'<input type="hidden" name="exam" value="{MAIN["slug"]}">'
+# the sample's "keep practicing" link goes to the exam the sample question belongs to
+_sample_exam = next((x for x in EXAMS for q in GEN if q['id'] == SAMPLE_ID and q['line'] in x['lines']), MAIN)
+general_links = (f'Or go straight to the <a href="{MAIN["page"]}">general {e(MAIN["name"].lower())} practice test</a>.' if len(EXAMS) == 1 else
+                 'Or go straight to a general practice test: ' + ' or '.join(f'<a href="{x["page"]}">{e(x["name"])}</a>' for x in EXAMS) + '.')
 body = f'''
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
       <h1>Practice for your insurance license exam</h1>
       <p class="lede">Exam-style questions with every answer explained, and your state's laws mixed in the way the real test does it. Free, no account.</p>
-      <form class="state-pick" data-state-pick>
+      <form class="state-pick" data-state-pick data-routes="{e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':')))}">
+        {exam_pick}
         <label for="hs">Which state are you testing in?</label>
         <div class="row">
-          <select id="hs" required><option value="" disabled selected>Choose your state</option>{state_opts}<option value="{MAIN['page']}">My state isn't listed</option></select>
+          <select id="hs" name="state" required><option value="" disabled selected>Choose your state</option>{state_opts}<option value="other">My state isn't listed</option></select>
           <button class="btn go" type="submit">Start practicing</button>
         </div>
+        <p class="pick-note" data-pick-note hidden></p>
       </form>
-      <p class="small">Or go straight to the <a href="{MAIN['page']}">general life and health practice test</a>.</p>
+      <p class="small">{general_links}</p>
     </div>
-    <div class="sample" data-sample="{SAMPLE_ID}" data-next="{MAIN['page']}"></div>
+    <div class="sample" data-sample="{SAMPLE_ID}" data-next="{_sample_exam['page']}"></div>
   </div>
 </section>
 <div class="wrap">
   <div class="ad-slot" data-ad="home-top"></div>
+  {exams_block}
 
   <section class="block">
     <h2>State practice exams</h2>
     <p class="sub">General questions plus that state's insurance laws, each one linked to the statute or regulation it comes from.</p>
-    {state_quick_all('')}
-    <p class="note">Testing somewhere else? More states are on the way. The general practice test covers what every state's exam has in common.</p>
+    {state_law_all('')}
+    <p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state's exam has in common.</p>
   </section>
 
   <section class="block">
@@ -419,20 +464,18 @@ body = f'''
 <div class="band"><div class="wrap">
   <section class="block">
     <h2>Study by topic</h2>
-    <p class="sub">Every section of {'the life and health exam' if len(EXAMS) == 1 else 'each exam'}. Each topic has a short quiz and every question with its answer.</p>
-    {topic_grid('')}
+    <p class="sub">Every section of {'the ' + MAIN['name'].lower() + ' exam' if len(EXAMS) == 1 else 'each exam'}. Each topic has a short quiz and every question with its answer.</p>
+    <div class="xcols">{''.join(f'<div class="xblock"><h3><a href="topics.html#{x["slug"]}">{e(x["name"])}</a></h3>{topic_grid("", x, "h4")}</div>' for x in EXAMS)}</div>
   </section>
 </div></div>
 <div class="wrap">
-  {exams_block}
-
   <section class="block narrow">
     <h2>Common questions</h2>
     {faq_html(home_faqs)}
   </section>
 </div>'''
 FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Tests'),
-    f'Free {", ".join(x["name"].lower() for x in EXAMS)} insurance license practice tests. {N_GEN + N_STATE} exam-style questions with explanations, state law questions, timed exams, and study by topic.',
+    f'Free insurance license practice tests: {", ".join(x["name"].lower() for x in EXAMS)}. {N_GEN + N_STATE} exam-style questions with explanations, state law questions, timed exams, and study by topic.',
     body, 'index.html', [
         {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Pass the License', 'url': SITE + '/'},
         {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/',
@@ -440,16 +483,20 @@ FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Te
         faq_schema(home_faqs)])
 
 # ---------------------------------------------------------------- exam + line practice tests
-base_faqs = [
+def test_faqs(x):
+    return [
     ("What is the difference between practice and exam mode?", "Practice mode shows the correct answer and an explanation right after each question. Exam mode is timed and holds your score until the end, like the real test, then breaks your score down by topic."),
-    ("Can I add my state's laws?", f"Yes. Choose your state in the setup and {STATE_SHARE_TEXT} of your test will be state law questions, similar to the real exam. Or use your state's page for state-specific study."),
+    ("Can I add my state's laws?", f"Yes. Choose your state in the setup and {STATE_SHARE_TEXT} of your test will be state law questions, similar to the real exam. Or use your state's page for state-specific study."
+     if x['states'] else f"Not yet. {x['name']} state law questions are being written now. Until they are ready, this test covers the general {x['name'].lower()} concepts that every state's exam has in common."),
     ("What score should I aim for?", "Most states pass at about 70 percent. Consistently scoring 80 percent or higher on 100-question practice exams is a good sign you are ready."),
     ("Are the questions in the same order every time?", "No. Questions and answer choices are shuffled on every attempt, so you learn the concept instead of memorizing a position."),
 ]
 def test_page(fname, x, lines, label, h1, title, desc, intro):
     tops = [t for t in TOPICS if t['line'] in lines]
     tlinks = ''.join(f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{t["n"]} questions</span></a>' for t in tops)
-    states_block = (f'''<section class="block"><h2>Practice for your state</h2><p class="sub">State pages mix these questions with that state's insurance laws.</p>{state_quick('', x)}</section>''' if x['states'] else '')
+    states_block = (f'''<section class="block"><h2>Practice for your state</h2><p class="sub">State pages mix these questions with that state's insurance laws.</p>{state_quick('', x)}</section>''' if x['states'] else
+                    f'''<section class="block"><h2>State law</h2>{state_soon('', x)}</section>''')
+    base_faqs = test_faqs(x)
     body = f'''
 <div class="wrap">
   <div class="page-head">
@@ -475,8 +522,9 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
 for x in EXAMS:
     test_page(x['page'], x, x['lines'], x['name'], f"{sentence(x['name'])} insurance practice test",
               ttl(f"Free {x['name']} Insurance Practice Test"),
-              f"Free {x['name'].lower()} insurance license practice test with {x['n']} exam-style questions and explanations, plus state law questions. Practice mode, timed exams, and score by topic.",
-              f"{x['n']} exam-style questions across every {x['name'].lower()} topic, each with an explanation. Add your state's law questions to practice the way the real exam is built.")
+              f"Free {x['name'].lower()} insurance license practice test with {x['n']} exam-style questions and explanations{', plus state law questions' if x['states'] else ''}. Practice mode, timed exams, and score by topic.",
+              f"{x['n']} exam-style questions across every {x['name'].lower()} topic, each with an explanation." +
+              (" Add your state's law questions to practice the way the real exam is built." if x['states'] else f" {x['name']} state law questions are coming soon."))
     for l, v in x['lp'].items():
         test_page(v['page'], x, [l], v['title'], f"{v['title'].lower().capitalize()} practice test",
                   ttl(f"Free {v['title']} Exam Practice Test"),
@@ -491,12 +539,12 @@ for t in TOPICS:
     qs = [q for q in GEN if q['line'] == t['line'] and q['sec'] == t['sec']]
     same = [s for s in TOPICS if s['line'] == t['line']]
     nxt = same[(same.index(t) + 1) % len(same)]
-    full = x['lp'][t['line']]['page'] if t['line'] in x['lp'] else x['page']
+    full, full_label = ((x['lp'][t['line']]['page'], t['line']) if t['line'] in x['lp'] else (x['page'], x['name']))
     blurb = TOPIC_BLURB.get(t['key'], f"Practice questions on {t['sec'].lower()} for the {t['line'].lower()} exam, each with an answer and explanation.")
     body = f'''
 <div class="wrap">
   <div class="page-head">
-    {crumbs(p, [('topics.html', 'Study topics'), (None, t['sec'])])}
+    {crumbs(p, [('topics.html', 'Study topics'), (f"topics.html#{x['slug']}", x['name']), (None, t['sec'])])}
     <h1>{e(t['sec'])}</h1>
     <p class="lede">{e(blurb)}</p>
   </div>
@@ -510,7 +558,7 @@ for t in TOPICS:
   <section class="block">
     <div class="actions">
       <a class="btn" href="{p}topics/{nxt['slug']}.html">Next topic: {e(nxt['sec'])}</a>
-      <a class="btn ghost" href="{p}{full}">Full {e(t['line'].lower())} practice test</a>
+      <a class="btn ghost" href="{p}{full}">Full {e(full_label.lower())} practice test</a>
     </div>
   </section>
 </div>'''
@@ -518,21 +566,49 @@ for t in TOPICS:
         f"{t['n']} free {t['line'].lower()} insurance exam practice questions on {t['sec'].lower()}, with answers and explanations.",
         body, 'topics.html', [crumb_schema([('topics.html', 'Study topics'), (fname, t['sec'])])])
 
+def exam_section(p, x):
+    """One exam's part of the Study topics page: its topics, then its state law."""
+    n_top = sum(t['line'] in x['lines'] for t in TOPICS)
+    return f'''
+  <section class="block exam-sec" id="{x['slug']}">
+    <h2>{e(x['name'])}</h2>
+    <p class="sub">{x['n']} questions across {n_top} topics. Or take the <a href="{p}{x['page']}">full {e(x['name'].lower())} practice test</a>.</p>
+    {topic_grid(p, x)}
+    <div class="tgroup"><h3>{e(x['name'])} state law</h3>
+    {'<p class="note">State law questions live on each state page, mixed with these general questions the way the real exam is built.</p>' if x['states'] else ''}
+    {state_law(p, x)}</div>
+  </section>'''
+
 body = f'''
 <div class="wrap">
   <div class="page-head">
     {crumbs('', [(None, 'Study topics')])}
     <h1>Study topics</h1>
-    <p class="lede">Every section of the exam. Each topic has a short quiz plus every question with its answer and explanation.</p>
+    <p class="lede">Every section of {'each exam' if len(EXAMS) > 1 else 'the exam'}. Each topic has a short quiz plus every question with its answer and explanation.</p>
+    {exam_jump(EXAMS)}
   </div>
-  <section class="block">{topic_grid('')}</section>
-  <section class="block"><h2>State law</h2><p class="sub">State-specific questions live on each state's page.</p>{state_quick_all('')}</section>
+  {''.join(exam_section('', x) for x in EXAMS)}
 </div>'''
 FILES['topics.html'] = page('topics.html', 'Insurance Exam Study Topics | Pass the License',
     'Study every topic on the insurance licensing exam, with free practice questions, answers, and explanations.',
     body, 'topics.html', [crumb_schema([('topics.html', 'Study topics')])])
 
 # ---------------------------------------------------------------- state pages
+def other_exams(p, s):
+    """On a state page, one line for each other exam: that state's page for it, or a coming-soon note
+    that points to the exam's general test until that state's questions are live."""
+    out = ''
+    for ox in EXAMS:
+        if ox is s['exam']: continue
+        twin = STATE_PAGE.get((ox['slug'], s['code']))
+        if twin:
+            msg = f'<a href="{p}{twin["page"]}">{e(s["name"])} {e(ox["name"].lower())} practice exam</a>'
+        else:
+            msg = (f'{e(s["name"])} {e(ox["name"].lower())} state law questions are coming soon. For now, use the '
+                   f'<a href="{p}{ox["page"]}">general {e(ox["name"].lower())} practice test</a>.')
+        out += f'<p class="xlink"><b>Studying for {e(ox["name"])}?</b> {msg}</p>'
+    return out
+
 for s in STATES:
     fname, p, x, nm = s['page'], '../', s['exam'], s['name']
     topics = []
@@ -549,7 +625,7 @@ for s in STATES:
         ("Where do these state questions come from?", "Each state question is written from the state's statutes, regulations, or insurance department guidance, and the source is linked under the answer so you can read it yourself."),
         ("Do I still need the general questions?", f"Yes. Most of the exam is general {x['name'].lower()} knowledge. The full exam option here mixes {x['n']} general questions with the {nm} state law questions."),
     ]
-    st = FACTS.get(s['code']) if x['slug'] == 'life-health' else None
+    st = FACTS.get((x['slug'], s['code']))
     facts_block = ''
     if st and st['facts']:
         d = datetime.date.fromisoformat(st['verified'])
@@ -561,7 +637,7 @@ for s in STATES:
                      if dept.get('url') else f'the {e(nm)} insurance department')
         facts_block = f'''
   <section class="block narrow" id="licensing">
-    <h2>Getting your {e(nm)} life and health license</h2>
+    <h2>Getting your {e(nm)} {e(x['name'].lower())} license</h2>
     <p class="sub">{e(st.get('summary', ''))}</p>
     <dl class="facts">{rows}</dl>
     <p class="note">Checked against official sources on {d.strftime('%B')} {d.day}, {d.year}. Fees and rules change, so confirm with {dept_link} and your exam's candidate handbook before you register.</p>
@@ -570,9 +646,10 @@ for s in STATES:
     body = f'''
 <div class="wrap">
   <div class="page-head">
-    {crumbs(p, [('states.html', 'States'), (None, nm)])}
+    {crumbs(p, [(f"states.html#{x['slug']}", 'States'), (None, nm)])}
     <h1>{e(nm)} {e(x['name'].lower())} practice exam</h1>
     <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {x['n']} general questions plus {s['n']} {e(nm)} state law questions, each with an explanation.</p>
+    {other_exams(p, s)}
   </div>
   <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}" data-title="Build your {e(nm)} practice exam"></div>
   <div class="ad-slot" data-ad="state-mid"></div>{facts_block}
@@ -597,17 +674,22 @@ for s in STATES:
     FILES[fname] = page(fname, title, desc, body, 'states.html',
                         [crumb_schema([('states.html', 'States'), (fname, nm)]), faq_schema(faqs)])
 
+general_links_short = (f'<a href="{MAIN["page"]}">practice test</a>' if len(EXAMS) == 1 else
+    'practice test for your exam (' + ' or '.join(f'<a href="{x["page"]}">{e(x["name"])}</a>' for x in EXAMS) + ')')
 body = f'''
 <div class="wrap">
   <div class="page-head">
     {crumbs('', [(None, 'States')])}
     <h1>State practice exams</h1>
     <p class="lede">Each state page mixes general exam questions with that state's insurance laws, about the same mix as the real test. More states are being added.</p>
+    {exam_jump(EXAMS)}
   </div>
-  {''.join(f'<section class="block"><h2>{e(x["name"])}</h2>{state_grid("", x)}</section>' for x in EXAMS if x['states'])}
+  {''.join(f'<section class="block exam-sec" id="{x["slug"]}"><h2>{e(x["name"])}</h2>' +
+           (f'<p class="sub">{len(x["states"])} states so far.</p>{state_grid("", x)}' if x['states'] else state_soon('', x)) +
+           '</section>' for x in EXAMS)}
   <section class="block narrow prose">
     <h2>Don't see your state?</h2>
-    <p>Use the <a href="{MAIN['page']}">general practice test</a> for now. It covers the concepts on every state's exam. Want your state added sooner? Email <a href="mailto:{CONTACT}?subject=State%20request">{CONTACT}</a>.</p>
+    <p>Use the general {general_links_short} for now. It covers the concepts on every state's exam. Want your state added sooner? Email <a href="mailto:{CONTACT}?subject=State%20request">{CONTACT}</a>.</p>
   </section>
 </div>'''
 FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests | Pass the License',
@@ -742,7 +824,7 @@ body = f'''
 <div class="wrap narrow notfound">
   <h1>That page is not on the exam</h1>
   <p class="lede">The link may be old or mistyped. Try one of these instead.</p>
-  <div class="actions"><a class="btn" href="{MAIN['page']}">Take a practice test</a><a class="btn ghost" href="states.html">Find your state</a></div>
+  <div class="actions"><a class="btn" href="{MAIN['page'] if len(EXAMS) == 1 else 'exams.html'}">Take a practice test</a><a class="btn ghost" href="states.html">Find your state</a></div>
 </div>'''
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 

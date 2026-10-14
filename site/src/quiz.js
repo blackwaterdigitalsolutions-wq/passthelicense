@@ -277,9 +277,26 @@
     });
   });
 
-  // home page: state picker sends you to that state's exam page
+  // home page: pick an exam and a state, go to that state's page for that exam. When that state (or that
+  // exam's state law) is not live yet, go to the exam's general test and say so under the form.
+  // data-routes (from build.py): {examSlug:{name,test,states:{code:url}}}
   document.querySelectorAll('[data-state-pick]').forEach(function(f){
-    f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('select');if(s&&s.value)location.href=s.value;});
+    var routes={};try{routes=JSON.parse(f.getAttribute('data-routes')||'{}');}catch(_){}
+    var sel=f.querySelector('select'),note=f.querySelector('[data-pick-note]');
+    function target(){
+      var r=f.querySelector('[name=exam]:checked')||f.querySelector('[name=exam]'),x=r&&routes[r.value];
+      if(!x||!sel||!sel.value)return null;
+      var url=x.states[sel.value];
+      return {url:url||x.test,soon:!url&&sel.value!=='other',x:x};
+    }
+    function update(){
+      if(!note)return;var t=target();
+      if(t&&t.soon){note.textContent=sel.options[sel.selectedIndex].text+' '+t.x.name.toLowerCase()+' state law is coming soon, so this starts the general '+t.x.name.toLowerCase()+' practice test.';note.hidden=false;}
+      else note.hidden=true;
+    }
+    f.addEventListener('change',update);
+    f.addEventListener('submit',function(e){e.preventDefault();var t=target();if(t)location.href=t.url;});
+    update();
   });
 
   // footer newsletter signup (issue #91). Posts to EMAIL_ENDPOINT (/api/subscribe, saved in D1).
