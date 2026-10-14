@@ -68,9 +68,13 @@ export async function onRequestPost({ request, env }) {
   // source of truth: a Buttondown failure must never break the signup.
   // Buttondown defaults to double opt-in, so the subscriber gets a
   // confirmation email. Skipped entirely when the key is not configured.
+  // TEMPORARY DEBUG (remove before merge): report the Buttondown API result
+  // when ?debug=1 is present. Never includes the key.
+  let bd = null;
+  const debug = new URL(request.url).searchParams.get("debug") === "1";
   if (env.BUTTONDOWN_API_KEY) {
     try {
-      await fetch("https://api.buttondown.com/v1/subscribers", {
+      const r = await fetch("https://api.buttondown.com/v1/subscribers", {
         method: "POST",
         headers: {
           "Authorization": "Token " + env.BUTTONDOWN_API_KEY,
@@ -78,12 +82,16 @@ export async function onRequestPost({ request, env }) {
         },
         body: JSON.stringify({ email_address: email }),
       });
+      const t = await r.text();
+      bd = { status: r.status, body: t.slice(0, 200) };
       // Response intentionally ignored: 201 = created, 400 = already
       // subscribed. Either way the signup itself already succeeded.
-    } catch (e) { /* newsletter sync must never break signup */ }
+    } catch (e) { bd = { status: "fetch_failed", body: String(e).slice(0, 200) }; }
+  } else {
+    bd = { status: "no_key", body: "BUTTONDOWN_API_KEY not set" };
   }
 
-  return reply(200, { ok: true });
+  return reply(200, debug ? { ok: true, bd } : { ok: true });
 }
 
 export async function onRequest() {
