@@ -1,3 +1,5 @@
+<img src="brand/pass-the-license/ptl-logo-horizontal.svg" alt="Pass the License" width="360">
+
 # Pass the License
 
 Free, ad-supported practice exam site for professional licensing exams.

@@ -38,7 +38,7 @@ LEGAL_UPDATED = {'disclaimer.html': 'October 2, 2026', 'privacy.html': 'October 
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2']
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
 # Pass the License logo files (Check Seal, brand/pass-the-license/), copied to /assets/
-BRAND_FILES = ['logo-footer.svg', 'logo-mark.svg', 'logo-512.png']
+BRAND_FILES = ['logo-footer.svg', 'logo-mark.svg', 'logo-512.png', 'logo-light.svg', 'logo-dark.svg']
 
 def e(s): return html.escape(str(s), quote=True)
 def ttl(main):
@@ -724,6 +724,7 @@ body = f'''
 <div class="wrap narrow">
   <div class="page-head">
     {crumbs('', [(None, 'About')])}
+    <picture class="about-logo"><source srcset="assets/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo-light.svg" alt="Pass the License, by Blackwater Digital Solutions" width="331" height="60"></picture>
     <h1>About Pass the License</h1>
   </div>
   <div class="prose">
