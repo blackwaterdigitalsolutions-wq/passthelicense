@@ -18,7 +18,7 @@ go through Trevor in chat.
   file is for running notes: plans, decisions, sourcing findings, open
   questions.
 
-## State page SEO: plan and status (updated 2026-10-12)
+## State page SEO: plan and status (updated 2026-10-14)
 
 - Why: Muse's Oct 5 audit found about 40 words of unique text per state page
   and 50-75% shared text. Trevor approved the fix 2026-10-07 (issue #20).
@@ -30,18 +30,21 @@ go through Trevor in chat.
   on those pages: copy outside the question list went from about 250 to about
   650 words, and repeated 4-word phrases across state pages dropped from about
   88% to about 46%.
-- Batch 2a (PR #35), 2b (PR #82: TN, IN, MO, MD, WI) and 3a (PR #84: CO,
-  MN, SC, AL, LA) are merged. 3b (PR #96: KY, OR, OK, CT, UT) is open. Trevor asked for half batches (about 5 states)
-  on 2026-10-08 and again 2026-10-11.
-- Life and Health: after 4a, 35 of 51 have a facts block. Still missing
-  (16): AK, DC, DE, HI, ID, ME, MT, ND, NE, NH, NM, RI, SD, VT, WV, WY.
-- P&C (`state_facts_property-casualty.json`, started in 4a): 5 of 51 (NV, IA,
-  AR, KS, MS). Backfill for the other 30 done states follows P&C wave order.
+- Batch 2a (PR #35), 2b (PR #82: TN, IN, MO, MD, WI), 3a (PR #84: CO,
+  MN, SC, AL, LA), 3b (PR #96: KY, OR, OK, CT, UT) and 4a (PR #113: NV, IA,
+  AR, KS, MS, both exams) are merged. 4b (PR #115: NM, NE, ID, WV, HI, both
+  exams) is open. Trevor asked for half batches (about 5 states) on
+  2026-10-08 and again 2026-10-11.
+- Life and Health: after 4b, 40 of 51 have a facts block. Still missing
+  (11): AK, DC, DE, ME, MT, ND, NH, RI, SD, VT, WY.
+- P&C (`state_facts_property-casualty.json`, started in 4a): after 4b, 10 of
+  51 (NV, IA, AR, KS, MS, NM, NE, ID, WV, HI). Backfill for the other 30 done
+  states follows P&C wave order.
 - Remaining half batches, roughly by state size. Change freely:
-  - 3b (PR #96): KY, OR, OK, CT, UT
-  - 4a (PR #113, both exams): NV, IA, AR, KS, MS
-  - 4b: NM, NE, ID, WV, HI (next, both exams)
-  - 5a: NH, ME, RI, MT, DE
+  - 3b (PR #96, merged): KY, OR, OK, CT, UT
+  - 4a (PR #113, merged, both exams): NV, IA, AR, KS, MS
+  - 4b (PR #115, open, both exams): NM, NE, ID, WV, HI
+  - 5a: NH, ME, RI, MT, DE (next, both exams)
   - 5b: SD, ND, AK, VT, WY, DC (6; last batch says `Fixes #20`)
 - P&C alignment (Trevor, 2026-10-14): state facts must cover Property and
   Casualty too. PR #98 (exam split) loads facts per exam:
@@ -151,6 +154,20 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-14 -- state facts batch 4b (Claude)
+
+- PR #115 adds NM, NE, ID, WV, HI to both facts files. Data only, no code.
+- Nebraska stopped remote testing (DOI notice, Mar 16, 2026); the page says
+  test centers only. PSI's own Nebraska bulletin
+  (`media.psiexams.com/doc/NE_Ins_CIB.pdf`) is robots-blocked for my fetch
+  tool, so fees come from the DOI-hosted copy (Feb 2024) that the DOI exam
+  page links. Muse, a browser check of the PSI copy would confirm $43 / $47.
+- New Mexico: PSI is the vendor (bulletin 12151, Jun 2026), on an emergency
+  OSI contract that runs to Jan 22, 2027. Re-check the NM provider early 2027.
+- West Virginia has no combined life and health exam; fee $84 per exam;
+  pre-licensing required. Idaho's handbook gives no numeric passing score.
+- Handbook numbers: Pearson ID 121300, WV 124900, HI 121200. PSI NM 12151.
 
 ### 2026-10-14 -- state facts batch 4a, first with P&C (Claude)
 
