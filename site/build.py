@@ -36,7 +36,9 @@ SAMPLE_ID = 'L-073'  # question shown in the home page hero
 # Date shown at the top of each legal page. Change it only when that page's text changes.
 LEGAL_UPDATED = {'disclaimer.html': 'October 2, 2026', 'privacy.html': 'October 13, 2026', 'terms.html': 'October 2, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2']
-IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png']
+IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
+# Pass the License logo files (Check Seal, brand/pass-the-license/), copied to /assets/
+BRAND_FILES = ['logo-footer.svg', 'logo-mark.svg', 'logo-512.png']
 
 def e(s): return html.escape(str(s), quote=True)
 def ttl(main):
@@ -184,9 +186,10 @@ N_GEN, N_STATE = len(GEN), len(STATEQ)
 FONTS = ('<link rel="preload" href="/assets/fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>'
          '<link rel="preload" href="/assets/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>')
 FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">'
-           '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
-MARK = ('<svg class="mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d2b6b"/>'
-        '<path d="M9.5 16.5l4.5 4.5 8.5-9" stroke="#ffe14d" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+           '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">')
+MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/>'
+        '<circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/>'
+        '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 NAV = [('index.html', 'Home'), ('states.html', 'States'), ('topics.html', 'Study topics'), ('about.html', 'About')]
 MAIN = EXAMS[0]
 
@@ -250,6 +253,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
 </main>
 <footer class="site">
   <div class="wrap">
+    <a class="fbrand" href="{p}index.html"><img src="{p}assets/logo-footer.svg" alt="Pass the License, by Blackwater Digital Solutions" width="344" height="60"></a>
     <div class="fcols">
       <div><h4>Practice tests</h4>{col_tests}<a href="{p}exams.html">All exams</a></div>
       <div class="fstates-cell"><h4>{states_h}</h4><div class="fstates">{col_states}<a href="{p}states.html">All states</a></div></div>
@@ -479,6 +483,7 @@ FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Te
     body, 'index.html', [
         {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Pass the License', 'url': SITE + '/'},
         {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/',
+         'logo': SITE + '/assets/logo-512.png',
          'parentOrganization': {'@type': 'Organization', 'name': 'Blackwater Digital Solutions'}},
         faq_schema(home_faqs)])
 
@@ -822,6 +827,7 @@ legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'Terms of
 # ---------------------------------------------------------------- 404
 body = f'''
 <div class="wrap narrow notfound">
+  <img class="nf-mark" src="/assets/logo-mark.svg" alt="" width="88" height="88">
   <h1>That page is not on the exam</h1>
   <p class="lede">The link may be old or mistyped. Try one of these instead.</p>
   <div class="actions"><a class="btn" href="{MAIN['page'] if len(EXAMS) == 1 else 'exams.html'}">Take a practice test</a><a class="btn ghost" href="states.html">Find your state</a></div>
@@ -860,6 +866,14 @@ for f in FONT_FILES:
 for f in IMG_FILES:
     dest = os.path.join(DIST, 'assets', f) if f == 'og-image.png' else os.path.join(DIST, f)
     shutil.copy(os.path.join(SRC, 'img', f), dest)
+for f in BRAND_FILES:
+    shutil.copy(os.path.join(SRC, 'img', f), os.path.join(DIST, 'assets', f))
+# web app manifest: name and icons for "Add to Home Screen" on phones
+open(os.path.join(DIST, 'site.webmanifest'), 'w').write(json.dumps({
+    'name': 'Pass the License', 'short_name': 'Pass the License', 'start_url': '/', 'display': 'browser',
+    'background_color': '#ffffff', 'theme_color': '#1d2b6b',
+    'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+              {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=2) + '\n')
 for lg in (BW_LOGO, BW_LOGO_DARK):
     if os.path.exists(os.path.join(SRC, lg)):
         shutil.copy(os.path.join(SRC, lg), os.path.join(DIST, 'assets', lg))
