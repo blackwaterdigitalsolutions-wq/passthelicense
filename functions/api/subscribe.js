@@ -47,13 +47,16 @@ export async function onRequestPost({ request, env }) {
   if (debug) {
     if (!env.BUTTONDOWN_API_KEY) return reply(200, { ok: true, bd: { status: "no_key" } });
     try {
+      const ip = request.headers.get("CF-Connecting-IP");
+      const bdBody = { email_address: email };
+      if (ip) bdBody.ip_address = ip; // lets Buttondown's firewall validate the signup
       const r = await fetch("https://api.buttondown.com/v1/subscribers", {
         method: "POST",
         headers: {
           "Authorization": "Token " + env.BUTTONDOWN_API_KEY,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email_address: email }),
+        body: JSON.stringify(bdBody),
       });
       const t = await r.text();
       return reply(200, { ok: true, bd: { status: r.status, body: t.slice(0, 300) } });
