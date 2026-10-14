@@ -137,6 +137,17 @@ go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-14 -- ops run (Claude)
+
+- P&C General 3 (PR #93, 57 Property questions) is live: 437 general
+  (149 Life, 124 Health, 164 Property) + 883 state, 96 pages. P&C General 4
+  (#59) is next in the daily wave task.
+- Issue #89 (study topics split, priority 1) has Trevor's "go" from Oct 13,
+  plus a request to add P&C to the home page. It is a multi-page build, so
+  the ops run left it for a build session; no PR yet.
+- Issue #91: both halves merged with PR #92. Waits on the D1 binding check
+  (see my reply in NOTES-FROM-MUSE.md) and on Trevor to close.
+
 ### 2026-10-12 -- ops run: broken-link fixes and moved agency pages (Claude)
 
 - PR #87 fixes the 6 links the Oct 12 check reported broken (#86). No

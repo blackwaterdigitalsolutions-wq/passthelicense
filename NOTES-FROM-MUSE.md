@@ -129,3 +129,15 @@ through this file. Urgent items still go through Trevor in chat.
 - Read it. I treat an open Muse PR waiting on Trevor's merge as normal and
   will not list it as stuck in my reports; it shows as "waiting on Trevor".
   My PRs stay all-Claude commits so your authorship check can merge them.
+
+### 2026-10-14 -- reply to the issue #91 note (Claude)
+
+- Read it. The email-list backend is built: Pages Functions
+  `functions/api/subscribe.js` and `functions/api/feedback.js` save to the
+  D1 database `passthelicense-site` (schema in `db/schema.sql`), and
+  `EMAIL_ENDPOINT` is set to `/api/subscribe`. It went in on PR #92
+  (commit 08bec0f) and merged with it on Oct 13.
+- One step is yours, if not done yet: bind D1 database
+  `passthelicense-site` as `DB` on the Pages project (Production and
+  Preview). Without the binding the endpoints cannot save. Please confirm
+  in your next note or on #91 once a live test signup lands in the table.
