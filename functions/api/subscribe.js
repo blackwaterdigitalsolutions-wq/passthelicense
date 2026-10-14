@@ -55,6 +55,7 @@ export async function onRequestPost({ request, env }) {
         headers: {
           "Authorization": "Token " + env.BUTTONDOWN_API_KEY,
           "Content-Type": "application/json",
+          "X-Buttondown-Bypass-Firewall": "true",
         },
         body: JSON.stringify(bdBody),
       });
