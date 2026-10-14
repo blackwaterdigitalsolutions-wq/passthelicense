@@ -1,0 +1,97 @@
+{
+  "_about": "Property and Casualty licensing facts and FAQs for state pages (state_facts.json holds Life and Health). build.py reads this file for the property-casualty exam. Same rules: every fact and FAQ needs an official source URL (state insurance department, statute, or the testing vendor's official candidate handbook). Set status to \"Secondary - <why>\" for anything not yet confirmed from an official source; those items stay hidden. Plain ASCII only.",
+  "states": {
+    "NV": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Nevada Division of Insurance", "url": "https://doi.nv.gov/"},
+      "summary": "Nevada's combined property and casualty exam allows 3 hours 35 minutes and costs $47 through Pearson VUE. After you pass, apply for your license within one year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a test center or online (OnVUE, 2 attempts per exam)", "source": "Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf"},
+        {"label": "Exam fee", "value": "Single line: $37. Combined property and casualty: $47.", "source": "Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf"},
+        {"label": "Exam format", "value": "General sections of 50 scored + 5 pretest questions per line, plus a Nevada section of 41 scored + 5 pretest questions. Combined exam: 3 hours 35 minutes.", "source": "Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf"},
+        {"label": "Passing score", "value": "70 on a scaled score", "source": "Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake at a test center", "source": "Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf"},
+        {"label": "Fingerprints", "value": "Submit fingerprints within 90 days of applying", "source": "Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf"},
+        {"label": "After you pass", "value": "Apply for your license online within one year", "source": "Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf"}
+      ],
+      "faqs": [
+        {"q": "How long is the Nevada property and casualty exam?", "a": "The combined exam allows 3 hours 35 minutes. Property alone is 2 hours and casualty alone is 2 hours 15 minutes.", "source": "Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf"},
+        {"q": "How much does the Nevada property and casualty exam cost?", "a": "$47 for the combined exam, or $37 for a single line.", "source": "Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf"},
+        {"q": "What score do I need to pass in Nevada?", "a": "70 on a scaled score, set by Nevada Administrative Code 683A.270.", "source": "Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf"}
+      ]
+    },
+    "IA": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Iowa Insurance Division", "url": "https://iid.iowa.gov/obtaining-a-new-license-or-authority"},
+      "summary": "Iowa gives property and casualty as separate 2-hour Pearson VUE exams, $44 each. After you pass, you have 90 days to complete your application.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Pearson VUE, Iowa Insurance Content Outlines (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf"},
+        {"label": "Exam fee", "value": "$44 per exam (property, or casualty)", "source": "Pearson VUE, Iowa Insurance Content Outlines (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf"},
+        {"label": "Exam format", "value": "Property: 50 general + 31 Iowa scored questions. Casualty: 50 general + 33 Iowa scored questions. Each adds 10 pretest questions and allows 2 hours.", "source": "Pearson VUE, Iowa Insurance Content Outlines (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake", "source": "Pearson VUE, Iowa Insurance Content Outlines (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf"},
+        {"label": "After you pass", "value": "Complete the application within 90 days", "source": "Pearson VUE, Iowa Insurance Content Outlines (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf"},
+        {"label": "Continuing education", "value": "36 credits each CE term, including 3 credits of ethics", "source": "Iowa Insurance Division, Summary of Resident Iowa Continuing Education", "url": "https://iid.iowa.gov/summary-resident-iowa-continuing-education"}
+      ],
+      "faqs": [
+        {"q": "How many questions are on the Iowa property exam?", "a": "81 scored questions (50 general and 31 on Iowa law) plus 10 unscored pretest questions, in 2 hours. The fee is $44.", "source": "Pearson VUE, Iowa Insurance Content Outlines (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf"},
+        {"q": "How long do I have to apply after passing in Iowa?", "a": "90 days from the exam.", "source": "Pearson VUE, Iowa Insurance Content Outlines (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf"},
+        {"q": "What continuing education does an Iowa producer need?", "a": "36 credits each CE term, including 3 credits of ethics.", "source": "Iowa Insurance Division, Summary of Resident Iowa Continuing Education", "url": "https://iid.iowa.gov/summary-resident-iowa-continuing-education"}
+      ]
+    },
+    "AR": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Arkansas Insurance Department", "url": "https://insurance.arkansas.gov/"},
+      "summary": "Arkansas gives property and casualty as one 3.5-hour PSI exam that cannot be combined with any other exam. You need a pre-licensing certificate for the line at every attempt.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
+        {"label": "Exam length", "value": "Property and casualty: 3.5 hours. It cannot be taken with any other exam.", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
+        {"label": "Pre-licensing education", "value": "Course completion certificate required for the line, shown at every attempt. Certificates are valid for 2 years.", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
+        {"label": "Exam fee", "value": "$50 per exam", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
+        {"label": "Application fee", "value": "$20 electronic resident application fee, paid to NIPR", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course for property and casualty in Arkansas?", "a": "Yes. You need a course completion certificate for the line and must show it every time you test. Certificates are valid for 2 years.", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
+        {"q": "How long is the Arkansas property and casualty exam?", "a": "3.5 hours. It is given on its own and cannot be combined with another exam.", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
+        {"q": "What score do I need to pass in Arkansas?", "a": "70 percent. The exam fee is $50.", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"}
+      ]
+    },
+    "KS": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Kansas Insurance Department", "url": "https://www.insurance.kansas.gov/licensing/producer-examinations"},
+      "summary": "Kansas has no pre-licensing education requirement, and exam scores are valid for two years. If you fail, wait at least 7 days before retaking the Pearson VUE exam.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Kansas Insurance Department, Producer Examinations", "url": "https://www.insurance.kansas.gov/licensing/producer-examinations"},
+        {"label": "Exam length", "value": "Combined property and casualty: 150 minutes. Single line: 90 minutes.", "source": "Pearson VUE, Kansas Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "Pearson VUE, Kansas Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "Kansas Insurance Department, Producer Examinations", "url": "https://www.insurance.kansas.gov/licensing/producer-examinations"},
+        {"label": "Retakes", "value": "Wait at least 7 calendar days after a failed attempt. No limit on attempts.", "source": "Pearson VUE, Kansas Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf"},
+        {"label": "Score valid for", "value": "Two years", "source": "Pearson VUE, Kansas Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf"},
+        {"label": "Continuing education", "value": "18 hours every 2 years for one or two major lines, including 3 hours of ethics", "source": "Kansas Insurance Department, Continuing Education", "url": "https://www.insurance.kansas.gov/licensing/continuing-education"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course for property and casualty in Kansas?", "a": "No. Kansas does not have a pre-licensing education requirement.", "source": "Kansas Insurance Department, Producer Examinations", "url": "https://www.insurance.kansas.gov/licensing/producer-examinations"},
+        {"q": "How long is a Kansas exam score good for?", "a": "Two years.", "source": "Pearson VUE, Kansas Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf"},
+        {"q": "How long is the Kansas property and casualty exam?", "a": "150 minutes for the combined exam, or 90 minutes for a single line. You need 70 percent to pass.", "source": "Pearson VUE, Kansas Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf"}
+      ]
+    },
+    "MS": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Mississippi Insurance Department", "url": "https://www.mid.ms.gov/"},
+      "summary": "Mississippi requires 20 hours of pre-licensing education per line, or 40 hours for property and casualty together. The passing score for property and casualty is 70 percent.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Mississippi Insurance Department, How to Get a Mississippi Resident Insurance License", "url": "https://apps.mid.ms.gov/licensing/pdf/how-to-getMsInsLic.pdf"},
+        {"label": "Exam length", "value": "Combined property and casualty: 150 minutes. Single line: 120 minutes.", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"},
+        {"label": "Pre-licensing education", "value": "20 hours per line, or 40 hours for the combined property and casualty exam", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"},
+        {"label": "Exam fee", "value": "$50 per exam, single or combined", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"},
+        {"label": "Retakes", "value": "Wait one day before scheduling a retake at a test center. Online (OnVUE), wait 14 days after a first failed attempt.", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"}
+      ],
+      "faqs": [
+        {"q": "What score do I need to pass the Mississippi property and casualty exam?", "a": "70 percent.", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"},
+        {"q": "How many pre-licensing hours does Mississippi require for property and casualty?", "a": "20 hours per line, or 40 hours for the combined property and casualty exam.", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"},
+        {"q": "How much is the Mississippi property and casualty exam?", "a": "$50 for the combined exam, which allows 150 minutes.", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"}
+      ]
+    }
+  }
+}
