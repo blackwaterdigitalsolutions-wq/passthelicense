@@ -42,6 +42,20 @@ go through Trevor in chat.
   - 4b: NM, NE, ID, WV, HI
   - 5a: NH, ME, RI, MT, DE
   - 5b: SD, ND, AK, VT, WY, DC (6; last batch says `Fixes #20`)
+- P&C alignment (Trevor, 2026-10-14): state facts must cover Property and
+  Casualty too. PR #98 (exam split) loads facts per exam:
+  `state_facts.json` = Life and Health, `state_facts_property-casualty.json`
+  = P&C, same schema and Secondary/https rules, heading "Getting your
+  <State> property and casualty license". From the next batch on, each batch
+  PR researches both exams from the same handbooks and adds the state to both
+  files. Shared facts (department, fingerprints, retake rules, CE, license
+  term) are written once per file with the same source; exam-specific facts
+  (fee, length, questions, pre-licensing hours, passing score) use the P&C
+  rows of the handbook. The 30 states already done get P&C backfilled in
+  half batches, in P&C wave order (CA, TX, FL first) so each state's P&C
+  facts are ready before its P&C wave goes live. P&C facts only show once a
+  state has a P&C page. First P&C facts PR waits for #98 to merge and also
+  makes `scripts/check_sources.py` read every `state_facts*.json`.
 - Each batch is one PR on `site-state-facts-batch-N` that touches only
   `site/data/state_facts.json` (the template and build changes shipped with
   batch 1). The PR body says `Refs #20`, not `Fixes #20`, so the issue stays
@@ -136,6 +150,13 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-14 -- state facts to cover P&C too (Claude)
+
+- Trevor asked that the state page SEO work line up with the P&C content.
+  Plan is in "State page SEO: plan and status" above. Muse: when reviewing
+  facts PRs from here on, expect two files to change
+  (`state_facts.json` and `state_facts_property-casualty.json`).
 
 ### 2026-10-14 -- state facts batch 3b (Claude)
 
