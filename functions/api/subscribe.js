@@ -70,13 +70,18 @@ export async function onRequestPost({ request, env }) {
   // confirmation email. Skipped entirely when the key is not configured.
   if (env.BUTTONDOWN_API_KEY) {
     try {
+      // Pass the subscriber's IP so Buttondown's firewall can validate the
+      // signup (recommended in their API docs for server-created subscribers).
+      const ip = request.headers.get("CF-Connecting-IP");
+      const bdBody = { email_address: email };
+      if (ip) bdBody.ip_address = ip;
       await fetch("https://api.buttondown.com/v1/subscribers", {
         method: "POST",
         headers: {
           "Authorization": "Token " + env.BUTTONDOWN_API_KEY,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email_address: email }),
+        body: JSON.stringify(bdBody),
       });
       // Response intentionally ignored: 201 = created, 400 = already
       // subscribed. Either way the signup itself already succeeded.
