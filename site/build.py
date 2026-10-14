@@ -209,10 +209,10 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     nav += f'<a class="cta" href="{p}{MAIN["page"] if len(EXAMS) == 1 else "exams.html"}">Practice now</a>'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
     col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS)
-    # footer lists the main exam's state pages once each; every other exam gets one link to its part of states.html
-    col_states = ''.join(f'<a href="{p}{s["page"]}">{e(s["name"])}</a>' for s in sorted(STATES, key=lambda s: s['name']) if s['exam'] is MAIN)
-    col_states += ''.join(f'<a href="{p}states.html#{x["slug"]}">{e(x["name"])} by state</a>' for x in EXAMS if x is not MAIN)
-    states_h = f'{e(MAIN["name"])} by state' if len(EXAMS) > 1 else 'State exams'
+    # footer links to each exam's state section instead of listing all 51 states (issue #111)
+    col_states = ''.join(f'<a href="{p}states.html#{x["slug"]}">{e(x["name"])} by state</a>' for x in EXAMS)
+    col_states += f'<a href="{p}states.html">All states</a>'
+    states_h = 'State exams'
     col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
     qjs = f'<script src="{p}assets/questions.js"></script>\n' if ('data-quiz' in body or 'data-sample' in body) else ''
     return f'''<!doctype html>
@@ -256,7 +256,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     <a class="fbrand" href="{p}index.html"><img src="{p}assets/logo-footer.svg" alt="Pass the License, by Blackwater Digital Solutions" width="344" height="60"></a>
     <div class="fcols">
       <div><h4>Practice tests</h4>{col_tests}<a href="{p}exams.html">All exams</a></div>
-      <div class="fstates-cell"><h4>{states_h}</h4><div class="fstates">{col_states}<a href="{p}states.html">All states</a></div></div>
+      <div><h4>{states_h}</h4>{col_states}</div>
       <div><h4>Study</h4>{col_topics}<a href="{p}topics.html">All topics</a></div>
       <div><h4>Site</h4>
         <a href="{p}about.html">About</a>
