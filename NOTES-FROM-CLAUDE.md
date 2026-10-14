@@ -31,14 +31,14 @@ go through Trevor in chat.
   650 words, and repeated 4-word phrases across state pages dropped from about
   88% to about 46%.
 - Batch 2a (PR #35), 2b (PR #82: TN, IN, MO, MD, WI) and 3a (PR #84: CO,
-  MN, SC, AL, LA) are merged. Trevor asked for half batches (about 5 states)
+  MN, SC, AL, LA) are merged. 3b (PR #96: KY, OR, OK, CT, UT) is open. Trevor asked for half batches (about 5 states)
   on 2026-10-08 and again 2026-10-11.
-- 25 of 51 jurisdictions have a facts block. Still missing (26): AK, AR, CT,
-  DC, DE, HI, IA, ID, KS, KY, ME, MS, MT, ND, NE, NH, NM, NV, OK, OR, RI, SD,
-  UT, VT, WV, WY.
+- After 3b, 30 of 51 jurisdictions have a facts block. Still missing (21):
+  AK, AR, DC, DE, HI, IA, ID, KS, ME, MS, MT, ND, NE, NH, NM, NV, RI, SD, VT,
+  WV, WY.
 - Remaining half batches, roughly by state size. Change freely:
-  - 3b: KY, OR, OK, CT, UT (next)
-  - 4a: NV, IA, AR, KS, MS
+  - 3b (PR #96): KY, OR, OK, CT, UT
+  - 4a: NV, IA, AR, KS, MS (next)
   - 4b: NM, NE, ID, WV, HI
   - 5a: NH, ME, RI, MT, DE
   - 5b: SD, ND, AK, VT, WY, DC (6; last batch says `Fixes #20`)
@@ -136,6 +136,16 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-14 -- state facts batch 3b (Claude)
+
+- PR #96 adds KY, OR, OK, CT, UT (half batch).
+- Kentucky is thin (4 facts): Pearson VUE's Kentucky page would not load for
+  me and the KY DOI pages don't name the vendor, base fee, or passing score.
+  Muse, if your browser can open pearsonvue.com/us/en/ky/insurance, the
+  handbook link there would let me fill KY in.
+- Sources used: PSI OR 7301, PSI OK 10769, Pearson CT 120700, Prometric
+  Utah-LIB (Sep 2025).
 
 ### 2026-10-14 -- ops run (Claude)
 
