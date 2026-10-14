@@ -498,6 +498,98 @@
         {"q": "How much does the Louisiana life and health exam cost?", "a": "$58 for the combined life, health and accident exam, or $36 for a single line.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
         {"q": "Can I take the Louisiana exam online?", "a": "No. Remote testing ended in 2024, so exams are given only at PSI test centers.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"}
       ]
+    },
+    "KY": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Kentucky Department of Insurance", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72"},
+      "summary": "Kentucky requires a 20-hour pre-licensing course for the lines you want before you can take the exam. If you fail, you can pay a $50 retake fee and reschedule through the Department's eServices.",
+      "facts": [
+        {"label": "Pre-licensing education", "value": "20-hour classroom or self-study course for the lines of authority you want", "source": "Kentucky DOI, Pre-Licensing and Continuing Education", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72"},
+        {"label": "Retakes", "value": "Pay the $50 retake fee and reschedule through eServices as soon as the next business day", "source": "Kentucky DOI, Testing Sites and Schedules", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2"},
+        {"label": "Missed appointments", "value": "Give 24 hours' notice to change an exam, or you may lose the $50 fee", "source": "Kentucky DOI, Testing Sites and Schedules", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2"},
+        {"label": "Continuing education", "value": "24 hours each 2-year CE period, including at least 3 hours of ethics", "source": "Kentucky DOI, Pre-Licensing and Continuing Education", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course in Kentucky?", "a": "Yes. Residents must complete a 20-hour classroom or self-study course for the lines they want before the exam.", "source": "Kentucky DOI, Pre-Licensing and Continuing Education", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72"},
+        {"q": "What happens if I fail the Kentucky insurance exam?", "a": "Pay the $50 retake fee and reschedule through the Department's eServices, as early as the next business day.", "source": "Kentucky DOI, Testing Sites and Schedules", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2"},
+        {"q": "What continuing education does a Kentucky agent need?", "a": "24 hours each 2-year period, including at least 3 hours of ethics.", "source": "Kentucky DOI, Pre-Licensing and Continuing Education", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72"}
+      ]
+    },
+    "OR": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Oregon Division of Financial Regulation", "url": "https://dfr.oregon.gov/business/licensing/training-ce/req/"},
+      "summary": "Oregon requires 20 hours of pre-licensing education per line before the exam, and the completion certificate is good for one year. Exams are given by PSI, where you can also be fingerprinted on exam day.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Exam fee", "value": "Life or health alone: $45. Combined life and health: $55.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Pre-licensing education", "value": "20 hours per line (life, health), finished before the exam. The certificate is valid for one year.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Retakes", "value": "Unlimited attempts within the one-year eligibility. Bring your certificate each time, and you cannot book the same day.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Fingerprints", "value": "Required for all applicants. You can be fingerprinted at a PSI Oregon site on exam day for $61.25.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Continuing education", "value": "24 hours each 2-year renewal cycle, including at least 3 hours of ethics", "source": "Oregon DFR, Continuing Education Requirements", "url": "https://dfr.oregon.gov/business/licensing/training-ce/req/"}
+      ],
+      "faqs": [
+        {"q": "How many pre-licensing hours does Oregon require?", "a": "20 hours for each line: 20 for life and 20 for health. Finish before the exam and bring the certificate, which is valid for one year.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"q": "How much does the Oregon life and health exam cost?", "a": "$55 for the combined exam, or $45 for life or health alone. Fingerprinting at PSI adds $61.25.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"q": "What continuing education does an Oregon producer need?", "a": "24 hours each 2-year renewal cycle, with at least 3 hours of ethics.", "source": "Oregon DFR, Continuing Education Requirements", "url": "https://dfr.oregon.gov/business/licensing/training-ce/req/"}
+      ]
+    },
+    "OK": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Oklahoma Insurance Department", "url": "https://www.oid.ok.gov/licensing-and-education/license-ce-requirements/"},
+      "summary": "Oklahoma has no pre-licensing education requirement for producers. The combined life, accident and health exam costs $38 through PSI, and there is no cap on retakes.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"label": "Exam fee", "value": "$38 for the life, accident and health exam", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"label": "Pre-licensing education", "value": "Not required for producer exams", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"label": "Retakes", "value": "No limit. You cannot book a new exam on the same day you tested.", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"label": "Continuing education", "value": "24 hours every 2 years: 3 hours of ethics, 2 hours of legislative update, and 19 general hours", "source": "Oklahoma Insurance Department, License CE Requirements", "url": "https://www.oid.ok.gov/licensing-and-education/license-ce-requirements/"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course in Oklahoma?", "a": "No. Oklahoma requires pre-licensing education only for bail bondsman candidates, not producers.", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"q": "How much does the Oklahoma life and health exam cost?", "a": "$38 for the life, accident and health exam. You need 70 percent to pass.", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"q": "What continuing education does an Oklahoma producer need?", "a": "24 hours every 2 years: 3 of ethics, 2 of legislative update, and 19 general.", "source": "Oklahoma Insurance Department, License CE Requirements", "url": "https://www.oid.ok.gov/licensing-and-education/license-ce-requirements/"}
+      ]
+    },
+    "CT": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Connecticut Insurance Department", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+      "summary": "Connecticut requires 20 hours of pre-licensing training for a single line or 40 hours for life and health together. The combined exam is 2.5 hours through Pearson VUE, and results are valid for one year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"label": "Exam fee", "value": "$105 for the combined life, accident and health exam", "source": "Pearson VUE, Connecticut Insurance Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf"},
+        {"label": "Exam length", "value": "Combined life, accident and health: 2.5 hours", "source": "Pearson VUE, Connecticut Insurance Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "Pearson VUE, Connecticut Insurance Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf"},
+        {"label": "Pre-licensing education", "value": "20 hours for a single line, 40 hours for multiple lines", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"label": "Retakes", "value": "No overall limit. Wait 24 hours before booking each retake.", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"label": "Result valid for", "value": "One year. Apply within that year or repeat the course and the exam.", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"label": "Continuing education", "value": "24 hours each compliance period, including 3 hours of laws, regulations and ethics", "source": "Connecticut Insurance Department, Continuing Education", "url": "https://portal.ct.gov/cid/knowledge-base/articles/continuing-education"}
+      ],
+      "faqs": [
+        {"q": "How many pre-licensing hours does Connecticut require?", "a": "20 hours for a single line, or 40 hours for multiple lines such as life and health together.", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"q": "How long is a Connecticut exam result valid?", "a": "One year. If you do not apply in that time, you must repeat the pre-licensing course and the exam.", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"q": "How much is the Connecticut life and health exam?", "a": "$105 for the combined life, accident and health exam, with a 2.5-hour time limit. You need 70 percent to pass.", "source": "Pearson VUE, Connecticut Insurance Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf"}
+      ]
+    },
+    "UT": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Utah Insurance Department", "url": "https://insurance.utah.gov/licensees/producers/ce"},
+      "summary": "Utah does not require a pre-licensing course, so you can go straight to the Prometric exam. After you pass, your application and fee must be in within 90 days.",
+      "facts": [
+        {"label": "Exam provider", "value": "Prometric", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Exam fee", "value": "Life or accident and health alone: $32. Combined life, accident and health: $44.", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Exam length", "value": "Life alone: 100 questions, 2 hours", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Fingerprints", "value": "Required for new resident licensees, by live scan at a Prometric test center in Utah ($6 processing fee)", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "After you pass", "value": "Submit your application and fee within 90 days", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Continuing education", "value": "24 hours, including 3 hours of ethics, before each license renewal", "source": "Utah Insurance Department, Continuing Education", "url": "https://insurance.utah.gov/licensees/producers/ce"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course in Utah?", "a": "No. Utah does not require a training course before the insurance exam.", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"q": "How long do I have to apply after passing in Utah?", "a": "90 days. Your application and fee must be submitted within 90 days of passing.", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"q": "How much does the Utah life and health exam cost?", "a": "$44 for the combined life, accident and health exam, or $32 for a single line.", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"}
+      ]
     }
   }
 }
