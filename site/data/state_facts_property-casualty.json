@@ -92,6 +92,101 @@
         {"q": "How many pre-licensing hours does Mississippi require for property and casualty?", "a": "20 hours per line, or 40 hours for the combined property and casualty exam.", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"},
         {"q": "How much is the Mississippi property and casualty exam?", "a": "$50 for the combined exam, which allows 150 minutes.", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"}
       ]
+    },
+    "NM": {
+      "verified": "2026-10-14",
+      "dept": {"name": "New Mexico Office of Superintendent of Insurance", "url": "https://www.osi.state.nm.us/"},
+      "summary": "New Mexico's property and casualty exams are given by PSI at a test center or online, and each costs $75. You need 70 percent to pass, and no pre-licensing course is required.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI, at a test center or online proctored", "source": "PSI, New Mexico OSI Insurance Candidate Information Bulletin (Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12151"},
+        {"label": "Exam fee", "value": "$75", "source": "PSI, New Mexico OSI Insurance Candidate Information Bulletin (Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12151"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, New Mexico OSI Insurance Candidate Information Bulletin (Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12151"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "PSI, New Mexico OSI Insurance Candidate Information Bulletin (Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12151"},
+        {"label": "Retakes", "value": "Up to 4 attempts per line of authority. After a fourth failed attempt, wait 6 months.", "source": "PSI, New Mexico OSI Insurance Candidate Information Bulletin (Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12151"},
+        {"label": "After you pass", "value": "OSI must receive your full application and license fees within one year", "source": "PSI, New Mexico OSI Insurance Candidate Information Bulletin (Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12151"},
+        {"label": "Continuing education", "value": "24 credit hours each 2-year compliance period, including at least 3 hours of ethics", "source": "13.4.7.9 NMAC (Continuing education, hours required)", "url": "https://www.srca.nm.gov/parts/title13/13.004.0007.html"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course for property and casualty in New Mexico?", "a": "No. OSI does not require a pre-licensing study course.", "source": "PSI, New Mexico OSI Insurance Candidate Information Bulletin (Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12151"},
+        {"q": "How many times can I take the New Mexico exam?", "a": "Up to four attempts per line of authority. After a fourth failed attempt there is a six-month waiting period.", "source": "PSI, New Mexico OSI Insurance Candidate Information Bulletin (Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12151"},
+        {"q": "How much does the New Mexico property and casualty exam cost?", "a": "$75. You need 70 percent correct to pass.", "source": "PSI, New Mexico OSI Insurance Candidate Information Bulletin (Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12151"}
+      ]
+    },
+    "NE": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Nebraska Department of Insurance", "url": "https://doi.nebraska.gov/node/1863"},
+      "summary": "Nebraska's combined property and casualty exam has 150 questions and costs $47 through PSI. Since March 2026 the exam is given only at test centers, not online.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "Nebraska Department of Insurance, Nebraska Insurance Licensing Exams", "url": "https://doi.nebraska.gov/node/1863"},
+        {"label": "Exam fee", "value": "Single line: $43. Combined property and casualty: $47.", "source": "Nebraska Department of Insurance, Insurance Licensing Examination Candidate Information Bulletin (PSI, Feb 2024)", "url": "https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf"},
+        {"label": "Passing score", "value": "70 percent: 70 of 100 questions on a single-line exam, or 105 of 150 on the combined exam", "source": "Nebraska Department of Insurance, Insurance Licensing Examination Candidate Information Bulletin (PSI, Feb 2024)", "url": "https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf"},
+        {"label": "Where you test", "value": "At a test center only. The Department stopped remote testing in March 2026.", "source": "Nebraska Department of Insurance, Notice on Suspension of Remote Testing Sites (Mar 2026)", "url": "https://doi.nebraska.gov/node/2253"},
+        {"label": "Retakes", "value": "No limit on attempts, but you cannot book a new exam on the same day you test", "source": "Nebraska Department of Insurance, Insurance Licensing Examination Candidate Information Bulletin (PSI, Feb 2024)", "url": "https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf"},
+        {"label": "After you pass", "value": "Submit your application and fees within one year", "source": "Nebraska Department of Insurance, Insurance Licensing Examination Candidate Information Bulletin (PSI, Feb 2024)", "url": "https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2 years: 21 approved hours plus 3 hours of ethics", "source": "Nebraska Department of Insurance, First Time License Process for Nebraska Residents", "url": "https://doi.nebraska.gov/node/71"}
+      ],
+      "faqs": [
+        {"q": "Can I take the Nebraska insurance exam online?", "a": "No. Since March 2026 the Department allows testing only at physical test centers.", "source": "Nebraska Department of Insurance, Notice on Suspension of Remote Testing Sites (Mar 2026)", "url": "https://doi.nebraska.gov/node/2253"},
+        {"q": "How many questions are on the Nebraska property and casualty exam?", "a": "150 on the combined exam, or 100 for a single line. You need 70 percent to pass.", "source": "Nebraska Department of Insurance, Insurance Licensing Examination Candidate Information Bulletin (PSI, Feb 2024)", "url": "https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf"},
+        {"q": "How many times can I retake the Nebraska exam?", "a": "There is no limit. You can test until you pass, but not twice on the same day.", "source": "Nebraska Department of Insurance, Insurance Licensing Examination Candidate Information Bulletin (PSI, Feb 2024)", "url": "https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf"}
+      ]
+    },
+    "ID": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Idaho Department of Insurance", "url": "https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/"},
+      "summary": "Idaho gives property and casualty as separate 105-minute Pearson VUE exams, $65 each. No pre-licensing course is required, and passing results are valid for 180 days.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a test center or online (OnVUE)", "source": "Pearson VUE, Idaho Insurance Licensing Candidate Handbook (Oct 2025, rev Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf"},
+        {"label": "Exam fee", "value": "$65 per exam", "source": "Pearson VUE, Idaho Insurance Licensing Candidate Handbook (Oct 2025, rev Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf"},
+        {"label": "Exam format", "value": "Property: 50 general + 18 Idaho scored questions, plus 12 pretest. Casualty: 50 general + 20 Idaho scored questions, plus 13 pretest. Each allows 105 minutes.", "source": "Pearson VUE, Idaho Insurance Licensing Candidate Handbook (Oct 2025, rev Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "Idaho Department of Insurance, Testing and Fingerprints", "url": "https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/"},
+        {"label": "Retakes", "value": "Wait 24 hours after your last attempt, then pay a new exam fee", "source": "Pearson VUE, Idaho Insurance Licensing Candidate Handbook (Oct 2025, rev Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf"},
+        {"label": "Score valid for", "value": "180 days", "source": "Pearson VUE, Idaho Insurance Licensing Candidate Handbook (Oct 2025, rev Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, including at least 3 hours of ethics", "source": "Idaho Department of Insurance, Continuing Education for Licensed Professionals", "url": "https://doi.idaho.gov/industry/licensing-services/continuing-education/ce-producer/"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course for property and casualty in Idaho?", "a": "No. Idaho does not require pre-licensing education.", "source": "Idaho Department of Insurance, Testing and Fingerprints", "url": "https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/"},
+        {"q": "How long are Idaho exam results valid?", "a": "180 days.", "source": "Pearson VUE, Idaho Insurance Licensing Candidate Handbook (Oct 2025, rev Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf"},
+        {"q": "Do I need fingerprints for an Idaho license?", "a": "Yes. Idaho requires all applicants for a resident license to submit fingerprints for a background check.", "source": "Idaho Department of Insurance, Testing and Fingerprints", "url": "https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/"}
+      ]
+    },
+    "WV": {
+      "verified": "2026-10-14",
+      "dept": {"name": "West Virginia Offices of the Insurance Commissioner", "url": "https://www.wvinsurance.gov/"},
+      "summary": "West Virginia requires an approved pre-licensing course before the exam. The combined Pearson VUE property and casualty exam has 150 questions in 210 minutes, and you need a 70 to pass.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Pearson VUE, West Virginia Insurance Candidate Handbook (Sep 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"},
+        {"label": "Exam fee", "value": "$84 per exam", "source": "Pearson VUE, West Virginia Insurance Candidate Handbook (Sep 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"},
+        {"label": "Exam format", "value": "Property and casualty: 90 questions in 120 minutes each, or 150 questions in 210 minutes as one combined exam. Passing score: 70.", "source": "Pearson VUE, West Virginia Insurance Candidate Handbook (Sep 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"},
+        {"label": "Pre-licensing education", "value": "Required. Bring your certificate of course completion to the test center.", "source": "Pearson VUE, West Virginia Insurance Candidate Handbook (Sep 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"},
+        {"label": "Retakes", "value": "Up to 8 attempts per line of authority. Wait 24 hours before booking again.", "source": "Pearson VUE, West Virginia Insurance Candidate Handbook (Sep 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"},
+        {"label": "After you pass", "value": "Get licensed within one year, or you must repeat pre-licensing and retake the exam", "source": "Pearson VUE, West Virginia Insurance Candidate Handbook (Sep 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"},
+        {"label": "Continuing education", "value": "24 hours each license period, including at least 3 hours of ethics", "source": "West Virginia Offices of the Insurance Commissioner, Continuing Education", "url": "https://www.wvinsurance.gov/Continuing-Education"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course for property and casualty in West Virginia?", "a": "Yes. You must complete an approved program of study and present the certificate of completion at the test center.", "source": "Pearson VUE, West Virginia Insurance Candidate Handbook (Sep 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"},
+        {"q": "How many times can I take the West Virginia exam?", "a": "Up to eight attempts for each line of authority, set by West Virginia Code 33-12-5. Wait 24 hours before booking a retake.", "source": "Pearson VUE, West Virginia Insurance Candidate Handbook (Sep 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"},
+        {"q": "Do I need fingerprints for a West Virginia license?", "a": "Yes. Applicants for a resident license submit fingerprints for a state and federal criminal background check.", "source": "Pearson VUE, West Virginia Insurance Candidate Handbook (Sep 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"}
+      ]
+    },
+    "HI": {
+      "verified": "2026-10-14",
+      "dept": {"name": "Hawaii Insurance Division", "url": "https://cca.hawaii.gov/ins/producers-exam_info/"},
+      "summary": "Hawaii's property and casualty exams are given by Pearson VUE at a test center or online, and each costs $75. You need a score of 70 to pass, and no specific pre-licensing program is required.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a test center or online (OnVUE)", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"},
+        {"label": "Exam fee", "value": "$75", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"},
+        {"label": "Exam length", "value": "Property: 75-minute general section plus a 45-minute Hawaii section. Casualty: 75-minute general section plus a 60-minute Hawaii section.", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"},
+        {"label": "Passing score", "value": "70", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"},
+        {"label": "Pre-licensing education", "value": "No specific program required", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"},
+        {"label": "Retakes", "value": "Test center: wait 24 hours after each failed attempt. Online: wait 2 weeks for the first retest, then 4 weeks before each one after that.", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"},
+        {"label": "Continuing education", "value": "Before each renewal: 21 credit hours in the class of insurance you hold, plus 3 in ethics or Hawaii insurance laws", "source": "Hawaii Insurance Division, Continuing Education FAQ", "url": "https://cca.hawaii.gov/ins/faqs/continuing-education-ce-faq/"}
+      ],
+      "faqs": [
+        {"q": "Can I take the Hawaii insurance exam online?", "a": "Yes, through Pearson VUE OnVUE, but exams cannot be combined online. At a test center you can take up to two exams in one session.", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"},
+        {"q": "How soon can I retake the Hawaii exam?", "a": "24 hours later at a test center. Online, wait two weeks for the first retest and four weeks before each later one.", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"},
+        {"q": "How much does the Hawaii property and casualty exam cost?", "a": "$75, and you need a score of 70 to pass.", "source": "Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf"}
+      ]
     }
   }
 }
