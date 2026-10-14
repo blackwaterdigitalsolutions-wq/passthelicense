@@ -65,11 +65,8 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) return reply(503, { ok: false, error: "not_configured" });
   if (!allowedOrigin(request)) return reply(403, { ok: false, error: "forbidden" });
 
-  let body;
-  try { body = await request.json(); } catch (e) { return reply(400, { ok: false, error: "bad_request" }); }
   if (body && body.website) return reply(200, { ok: true }); // honeypot: pretend it worked
 
-  const email = String((body && body.email) || "").trim().toLowerCase();
   if (email.length > 120 || !EMAIL_RE.test(email)) return reply(400, { ok: false, error: "invalid_email" });
   const page = String((body && body.page) || "").slice(0, 200);
 
