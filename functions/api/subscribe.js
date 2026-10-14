@@ -63,6 +63,26 @@ export async function onRequestPost({ request, env }) {
     env.DB.prepare("INSERT INTO subscribers (email, source_page) VALUES (?, ?) ON CONFLICT(email) DO UPDATE SET status = 'active'")
       .bind(email, page),
   ]);
+
+  // Sync the signup to the Buttondown newsletter (issue #91). D1 stays the
+  // source of truth: a Buttondown failure must never break the signup.
+  // Buttondown defaults to double opt-in, so the subscriber gets a
+  // confirmation email. Skipped entirely when the key is not configured.
+  if (env.BUTTONDOWN_API_KEY) {
+    try {
+      await fetch("https://api.buttondown.com/v1/subscribers", {
+        method: "POST",
+        headers: {
+          "Authorization": "Token " + env.BUTTONDOWN_API_KEY,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email_address: email }),
+      });
+      // Response intentionally ignored: 201 = created, 400 = already
+      // subscribed. Either way the signup itself already succeeded.
+    } catch (e) { /* newsletter sync must never break signup */ }
+  }
+
   return reply(200, { ok: true });
 }
 
