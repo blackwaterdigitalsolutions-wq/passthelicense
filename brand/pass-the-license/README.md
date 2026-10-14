@@ -22,3 +22,7 @@ Rules: keep yellow off white backgrounds (too little contrast); use the
 dark-bg version on navy; don't recolor or stretch the seal. The site's own
 favicon, header mark, app icon and share image already use this design and
 live in `site/src/img/` and `site/build.py`.
+
+`og-image.html` is the source for the share image (`site/src/img/og-image.png`, 1200x630):
+put the four fonts from `site/src/fonts/` next to it and screenshot it in a headless
+browser at 1200x630.
