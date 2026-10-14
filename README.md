@@ -6,7 +6,8 @@ Live at **https://passthelicense.com** (Cloudflare Pages).
 ## Layout
 
 - `site/build.py` — static site generator. Reads `site/data/*.csv` + `site/src/`, writes `site/dist/`.
-- `site/data/` — question CSVs the build reads (canonical for deploys), plus `state_facts.json` (licensing facts and FAQs for state pages; every item needs an official source URL, and items with a `status` starting `Secondary` stay hidden).
+- `site/data/` — question CSVs the build reads (canonical for deploys), plus `state_facts.json` (licensing facts and FAQs for state pages; every item needs an official source URL, and items with a `status` starting `Secondary` stay hidden). `state_facts.json` is for Life and Health; facts for another exam go in `state_facts_<exam slug>.json` (for example `state_facts_property-casualty.json`) with the same layout.
+- Exams are split everywhere by `EXAM_DEFS` in `site/build.py`: Study topics, States, the home page, and the footer get one section per exam. Rows added to `PC_State_Questions.csv` create Property and Casualty state pages on the next build, and every "coming soon" note and cross-link between a state's exams updates by itself.
 - `site/src/` — templates, CSS/JS, fonts, images.
 - `site/dist/` — built output (generated; not committed).
 - `question-bank/` — master copies of the question CSVs (kept in sync with `site/data/`): `LH_General_Bank.csv`, `LH_State_Questions.csv`, `PC_General_Bank.csv`, `PC_State_Questions.csv`.
