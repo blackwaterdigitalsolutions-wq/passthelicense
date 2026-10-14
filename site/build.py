@@ -34,7 +34,7 @@ SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
 STATE_SHARE_TEXT = 'about a quarter'
 SAMPLE_ID = 'L-073'  # question shown in the home page hero
 # Date shown at the top of each legal page. Change it only when that page's text changes.
-LEGAL_UPDATED = {'disclaimer.html': 'October 2, 2026', 'privacy.html': 'October 13, 2026', 'terms.html': 'October 2, 2026'}
+LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 14, 2026', 'terms.html': 'October 14, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2']
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
 # Pass the License logo files (Check Seal, brand/pass-the-license/), copied to /assets/
@@ -776,54 +776,88 @@ def legal(fname, label, title, desc, inner):
 
 legal('disclaimer.html', 'Disclaimer', 'Disclaimer | Pass the License', 'Pass the License is a study aid only and is not affiliated with any testing provider or regulator.', f'''
     <h2>Study aid only</h2>
-    <p>Pass the License (passthelicense.com) is an independent study aid for people preparing for insurance and securities licensing exams. It is not a licensing course, and using it does not satisfy any state pre-licensing education requirement.</p>
+    <p>Pass the License (passthelicense.com, the "Site") is an independent study aid for people preparing for insurance and securities licensing exams. It provides original practice questions, explanations, and study organization tools. It is not a school, a course provider, or a licensing authority.</p>
+    <h2>Not a pre-licensing course</h2>
+    <p>Using this Site does not satisfy any state pre-licensing education requirement, continuing education requirement, or any other regulatory training obligation. If your state requires pre-licensing education from an approved provider, you must complete it separately through a provider approved by your state's insurance department or regulator.</p>
     <h2>Not affiliated</h2>
-    <p>Pass the License is not affiliated with, endorsed by, or sponsored by Pearson VUE, PSI, Prometric, FINRA, the NAIC, any state insurance department or regulator, or any insurance company. All trademarks belong to their owners.</p>
+    <p>Pass the License is operated by Blackwater Digital Solutions and is not affiliated with, endorsed by, or sponsored by Pearson VUE, PSI Services, Prometric, FINRA, the NAIC, any state insurance department or securities regulator, or any insurance company or brokerage. All trademarks, service marks, and exam names belong to their respective owners and are used here only to describe the exams our study material covers.</p>
     <h2>Original questions</h2>
-    <p>Every practice question on this site is original. None are taken from any real licensing exam, and real exam questions are confidential. Our questions are written to cover the same concepts, but the wording, format, and difficulty of the real exam will differ.</p>
+    <p>Every practice question on this Site is original and written by our team. None are taken from any real licensing exam. Real exam questions are confidential and proprietary to the testing providers. Our questions are written to cover the same concepts found in published exam content outlines, but the wording, format, difficulty, and emphasis of the real exam will differ.</p>
     <h2>No guarantee of passing</h2>
-    <p>We do not guarantee that you will pass any exam. Your results depend on your own preparation, and practice scores here do not predict your score on the real test.</p>
+    <p>We do not guarantee that you will pass any exam, and we make no promise about any specific score or outcome. Practice scores on this Site do not predict your score on the real test. Your results depend on your own preparation, study habits, and familiarity with the official materials for your exam.</p>
     <h2>Accuracy and state law</h2>
-    <p>We work to keep the content accurate, but insurance laws, rules, and exam content outlines change and vary by state. State law questions cite their sources so you can check them. Always confirm details with your state's insurance department and the official candidate handbook for your exam.</p>
+    <p>We work to keep the content accurate and current, but insurance laws, regulations, and exam content outlines change frequently and vary by state. State law questions on this Site cite their sources so you can verify them. Always confirm important details with your state's insurance department, the official candidate handbook for your exam, and your pre-licensing education provider before relying on them.</p>
     <h2>Not professional advice</h2>
-    <p>Nothing on this site is legal, tax, financial, or insurance advice.</p>
+    <p>Nothing on this Site is legal, tax, financial, investment, or insurance advice, and nothing here creates an advisor-client or agent-client relationship. If you need advice about licensing requirements, compliance, or your specific situation, consult a qualified professional or your state regulator.</p>
+    <h2>Third-party links and advertising</h2>
+    <p>The Site may link to third-party websites and display third-party advertisements. We do not control and are not responsible for the content, accuracy, or practices of third-party sites or advertisers.</p>
     <p>Questions about this disclaimer: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>''')
 
 legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'How Pass the License handles information, cookies, and advertising.', f'''
-    <p>This policy explains what information passthelicense.com (the "Site") collects and how it is used. The Site is operated by Blackwater Digital Solutions.</p>
+    <p>This Privacy Policy explains what information passthelicense.com (the "Site") collects, how it is used, and the choices you have. The Site is operated by Blackwater Digital Solutions ("we," "us," or "our"). By using the Site, you agree to this policy.</p>
     <h2>Information we collect</h2>
-    <p>You do not need an account to use the Site, and we do not ask for your name, email, or other personal details to take a practice test. Your quiz answers stay in your browser and are not sent to us.</p>
-    <p>To help you review, the Site remembers which questions you missed by saving their question numbers in your browser's local storage on your device. Nothing is sent to us. You can clear this list at any time with the Clear button on any practice test, or by clearing this site's data in your browser.</p>
-    <p>If you email us, we receive your email address and whatever you include in the message. We use it only to reply to you.</p>
-    <p>If you join the email list, we receive the email address you enter in the signup form, the page you signed up from, and the date. We store it in our own database on our hosting provider (Cloudflare) and use it only to send you the list emails, such as new exam or state announcements. We do not sell or share it. You can unsubscribe at any time with the link in any email, or by emailing us.</p>
-    <p>If you rate a practice test, we receive your rating, any note you type, your score on that test, the page, and the date. We do not ask for your name or email with feedback.</p>
-    <p>To block spam on the signup and feedback forms, we keep a scrambled, one-way version of your IP address for up to one day. We never store the IP address itself.</p>
+    <h3>No account required</h3>
+    <p>You do not need an account to use the Site, and we do not ask for your name, email address, or other personal details to take a practice test. Your quiz answers are processed in your browser and are not sent to us.</p>
+    <h3>On-device storage</h3>
+    <p>To help you review, the Site remembers which questions you missed by saving their question numbers in your browser's local storage on your own device. This data never leaves your device and is never sent to us. You can clear it at any time with the Clear button on any practice test, or by clearing this site's data in your browser settings.</p>
+    <h3>Email correspondence</h3>
+    <p>If you email us, we receive your email address and whatever you include in the message. We use it only to read and reply to your message. Emailing us does not add you to any mailing list.</p>
+    <h3>Email list</h3>
+    <p>If you join our email list through the signup form, we collect the email address you enter, the page you signed up from, and the date of signup. We store this in our own database hosted by our hosting provider (Cloudflare, Inc.) and use it only to send you the emails you signed up for, such as announcements about new exams or states. Our list emails are delivered through Buttondown, our email service provider, which processes your email address to deliver them. We do not sell, rent, or share your email address with any other party. You can unsubscribe at any time using the link in any email, or by emailing us.</p>
+    <h3>Feedback and ratings</h3>
+    <p>If you rate a practice test or send feedback, we receive your rating, any note you type, your score on that test, the page you were on, and the date. We do not ask for your name or email address with feedback, and we use it only to improve the Site.</p>
+    <h3>Spam prevention</h3>
+    <p>To block spam and abuse on the signup and feedback forms, we keep a scrambled, one-way cryptographic hash of your IP address for up to 24 hours. We never store your actual IP address for this purpose, and the hash cannot be reversed to reveal it.</p>
+    <h2>How we use information</h2>
+    <p>We use the limited information we collect to operate and maintain the Site, respond to your messages, send the emails you signed up for, improve our study material, and protect the Site from spam and abuse. We do not sell your personal information, and we do not share it with third parties except the service providers described in this policy (hosting, email delivery, and advertising), who may only use it to provide their services to us.</p>
+    <h2>Cookies and similar technologies</h2>
+    <p>The Site and its third-party partners use cookies and similar technologies. Cookies are small text files stored on your device. We use them for basic site operation, and our advertising partners use them as described below. You can block or delete cookies in your browser settings; doing so may affect how some parts of the Site work.</p>
+    <h2>Advertising</h2>
+    <p>The Site displays advertisements served by third parties, including Google. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this Site or other websites. Google's use of advertising cookies, including the DoubleClick cookie, enables it and its partners to serve ads to you based on your visits to this Site and other sites on the internet.</p>
+    <p>You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="nofollow">Google Ads Settings</a>. You may also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info/choices</a>. If you are in the European Economic Area or the United Kingdom, you will be asked for consent before personalized ads and related cookies are used.</p>
     <h2>Analytics and hosting</h2>
-    <p>Our hosting provider and any analytics tools we use may collect standard technical data such as your IP address, browser type, device type, pages visited, and referring site. We use this to keep the Site running and to understand which pages are useful. The Site's fonts are served from our own host, not a third-party font service.</p>
-    <h2>Advertising and cookies</h2>
-    <p>The Site may show ads served by third parties, including Google. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this Site or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this Site and other sites on the internet.</p>
-    <p>You can opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="nofollow">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info/choices</a>.</p>
-    <h2>Children</h2>
-    <p>The Site is intended for adults preparing for professional licensing exams. We do not knowingly collect personal information from children under 13.</p>
-    <h2>Your choices</h2>
-    <p>You can block or delete cookies in your browser settings. Depending on where you live, you may have rights to access or delete information about you. To make a request, email <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
-    <h2>Changes</h2>
-    <p>We may update this policy from time to time. The date at the top shows when it last changed.</p>''')
+    <p>The Site is hosted by Cloudflare, Inc. Cloudflare and any analytics tools we use may collect standard technical data such as your IP address, browser type, device type, pages visited, and referring site. We use this information to keep the Site running, protect it from abuse, and understand which pages are useful. The Site's fonts are served from our own host, not from a third-party font service.</p>
+    <h2>Data retention</h2>
+    <p>We keep email list addresses until you unsubscribe. We keep correspondence for as long as needed to handle your request. Spam-prevention hashes are deleted after 24 hours. On-device storage stays on your device until you clear it.</p>
+    <h2>Data security</h2>
+    <p>We use reasonable administrative and technical measures to protect the information we hold. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
+    <h2>Children's privacy</h2>
+    <p>The Site is intended for adults preparing for professional licensing exams. We do not knowingly collect personal information from children under 13. If you believe a child has provided us personal information, contact us and we will delete it.</p>
+    <h2>Your privacy rights</h2>
+    <p>Depending on where you live, you may have the right to request access to, correction of, or deletion of personal information we hold about you, and to opt out of certain uses. To make a request, email <a href="mailto:{CONTACT}">{CONTACT}</a>. We will respond as required by applicable law.</p>
+    <h2>International visitors</h2>
+    <p>The Site is operated in the United States. If you visit from outside the United States, your information will be processed in the United States, where data protection laws may differ from those in your country.</p>
+    <h2>Changes to this policy</h2>
+    <p>We may update this policy from time to time. The "Last updated" date at the top of this page shows when it last changed. Continued use of the Site after changes means you accept the updated policy.</p>
+    <p>Questions about this policy: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>''')
 
 legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'Terms of use for Pass the License.', f'''
-    <p>By using passthelicense.com (the "Site"), you agree to these terms and to our <a href="disclaimer.html">disclaimer</a>. The Site is operated by Blackwater Digital Solutions.</p>
-    <h2>Personal study use</h2>
-    <p>You may use the Site's questions, explanations, and pages for your own personal study.</p>
-    <h2>Content ownership</h2>
-    <p>The questions, explanations, and design of the Site are owned by Blackwater Digital Solutions. You may not copy, republish, scrape, or sell them without written permission.</p>
+    <p>These Terms of Use ("Terms") govern your use of passthelicense.com (the "Site"). The Site is operated by Blackwater Digital Solutions ("we," "us," or "our"). By accessing or using the Site, you agree to these Terms and to our <a href="disclaimer.html">Disclaimer</a> and <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not use the Site.</p>
+    <h2>Personal, non-commercial use</h2>
+    <p>We grant you a limited, non-exclusive, non-transferable license to access the Site and use its questions, explanations, and pages for your own personal study. You may not use the Site for any commercial purpose without our prior written permission.</p>
+    <h2>Intellectual property</h2>
+    <p>The questions, explanations, text, design, graphics, logos, and arrangement of the Site are owned by Blackwater Digital Solutions and are protected by copyright and other intellectual property laws. You may not copy, reproduce, republish, scrape, frame, mirror, distribute, or sell any part of the Site without our prior written permission, except for the limited personal use described above. All trademarks and service marks on the Site belong to their respective owners.</p>
+    <h2>Prohibited conduct</h2>
+    <p>You agree not to: (a) use automated tools, bots, or scrapers to access or copy the Site; (b) attempt to gain unauthorized access to the Site or its systems; (c) interfere with the operation of the Site or any other user's use of it; (d) submit false, misleading, or abusive content through our forms; (e) use the Site in violation of any applicable law or regulation; or (f) misrepresent your affiliation with us.</p>
+    <h2>Feedback</h2>
+    <p>If you send us feedback, ratings, or suggestions, you grant us the right to use them to improve the Site without any obligation or compensation to you.</p>
+    <h2>Third-party content, links, and advertising</h2>
+    <p>The Site may contain links to third-party websites and display advertisements from third parties. We do not control, endorse, or assume responsibility for third-party content, sites, products, or services. Your dealings with advertisers or third parties are solely between you and them.</p>
     <h2>No warranty</h2>
-    <p>The Site is provided as is, without warranties of any kind, including accuracy, completeness, or fitness for a particular purpose.</p>
+    <p>The Site is provided "as is" and "as available," without warranties of any kind, whether express or implied, including warranties of accuracy, completeness, reliability, merchantability, fitness for a particular purpose, or non-infringement. We do not warrant that the Site will be uninterrupted, error-free, or free of harmful components, or that any exam outcome will result from using it.</p>
     <h2>Limitation of liability</h2>
-    <p>To the fullest extent allowed by law, Blackwater Digital Solutions is not liable for any damages arising from your use of the Site.</p>
-    <h2>Changes</h2>
-    <p>We may update these terms from time to time. Continued use of the Site means you accept the current terms.</p>
-    <h2>Contact</h2>
-    <p>Questions about these terms: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>''')
+    <p>To the fullest extent permitted by applicable law, Blackwater Digital Solutions and its owners, operators, and contributors will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of profits, data, or goodwill, arising from or related to your use of or inability to use the Site, even if advised of the possibility of such damages. To the fullest extent permitted by applicable law, our total liability for any claim arising from the Site will not exceed the amount you paid us to use it.</p>
+    <h2>Indemnification</h2>
+    <p>You agree to indemnify and hold harmless Blackwater Digital Solutions and its owners and operators from any claims, damages, losses, and expenses (including reasonable attorneys' fees) arising from your violation of these Terms or your misuse of the Site.</p>
+    <h2>Termination</h2>
+    <p>We may suspend or terminate your access to the Site at any time, for any reason, without notice. The provisions on intellectual property, warranty, liability, and indemnification survive termination.</p>
+    <h2>Governing law</h2>
+    <p>These Terms are governed by the laws of the State of West Virginia, without regard to its conflict-of-law principles. Any dispute arising from these Terms or the Site will be resolved in the state or federal courts located in West Virginia, and you consent to their jurisdiction.</p>
+    <h2>Changes to these terms</h2>
+    <p>We may update these Terms from time to time. The "Last updated" date at the top of this page shows when they last changed. Your continued use of the Site after changes means you accept the updated Terms.</p>
+    <h2>Severability</h2>
+    <p>If any provision of these Terms is found unenforceable, the remaining provisions continue in full force.</p>
+    <p>Questions about these Terms: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>''')
 
 # ---------------------------------------------------------------- 404
 body = f'''
