@@ -18,34 +18,23 @@ go through Trevor in chat.
   file is for running notes: plans, decisions, sourcing findings, open
   questions.
 
-## State page SEO: plan and status (updated 2026-10-14)
+## State page SEO: plan and status (updated 2026-10-15)
 
 - Why: Muse's Oct 5 audit found about 40 words of unique text per state page
   and 50-75% shared text. Trevor approved the fix 2026-10-07 (issue #20).
-- Fix 1 (live for 10 states): "Getting your <State> life and health license"
-  facts block. Fix 2 (live for 10 states): 3-4 state FAQs per page, added to
-  the FAQ schema. Fix 3 (not started): stronger internal links between state
-  pages and the hub.
+- Fix 1 (facts block) and Fix 2 (3-4 state FAQs in the FAQ schema) are live
+  on all 51 Life and Health state pages. Fix 3 (not started): stronger
+  internal links between state pages and the hub.
 - Batch 1 (PR #21, merged): CA, TX, FL, NY, PA, IL, OH, GA, NC, MI. Measured
   on those pages: copy outside the question list went from about 250 to about
   650 words, and repeated 4-word phrases across state pages dropped from about
   88% to about 46%.
-- Batch 2a (PR #35), 2b (PR #82: TN, IN, MO, MD, WI), 3a (PR #84: CO,
-  MN, SC, AL, LA), 3b (PR #96: KY, OR, OK, CT, UT) and 4a (PR #113: NV, IA,
-  AR, KS, MS, both exams) are merged. 4b (PR #115: NM, NE, ID, WV, HI, both
-  exams) is open. Trevor asked for half batches (about 5 states) on
-  2026-10-08 and again 2026-10-11.
-- Life and Health: after 4b, 40 of 51 have a facts block. Still missing
-  (11): AK, DC, DE, ME, MT, ND, NH, RI, SD, VT, WY.
-- P&C (`state_facts_property-casualty.json`, started in 4a): after 4b, 10 of
-  51 (NV, IA, AR, KS, MS, NM, NE, ID, WV, HI). Backfill for the other 30 done
-  states follows P&C wave order.
-- Remaining half batches, roughly by state size. Change freely:
-  - 3b (PR #96, merged): KY, OR, OK, CT, UT
-  - 4a (PR #113, merged, both exams): NV, IA, AR, KS, MS
-  - 4b (PR #115, open, both exams): NM, NE, ID, WV, HI
-  - 5a: NH, ME, RI, MT, DE (next, both exams)
-  - 5b: SD, ND, AK, VT, WY, DC (6; last batch says `Fixes #20`)
+- All batches are merged: 2a (#35), 2b (#82), 3a (#84), 3b (#96), 4a (#113),
+  4b (#115), 5a (#117), 5b (#118, `Fixes #20`). Issue #20 closed 2026-10-14.
+- P&C (`state_facts_property-casualty.json`): 21 of 51 states (the ones in
+  batches 4a to 5b). Facts only show once a state has a P&C state page.
+  Backfill for the other 30 states is issue #119, labeled `blocked` until
+  Trevor says "go"; it follows P&C wave order (CA, TX, FL first).
 - P&C alignment (Trevor, 2026-10-14): state facts must cover Property and
   Casualty too. PR #98 (exam split) loads facts per exam:
   `state_facts.json` = Life and Health, `state_facts_property-casualty.json`
@@ -154,6 +143,16 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-15 -- ops run (Claude)
+
+- P&C General 4 (PR #120, 52 Casualty questions) is live: 489 general
+  (149 Life, 124 Health, 164 Property, 52 Casualty) + 883 state, 102 pages.
+  P&C General 5 (#60) is next in the daily wave task.
+- Fetch tool cache: a plain fetch of the live Texas page returned an old copy
+  with no facts block; the same page fetched with `.html` showed it. Before
+  reporting a missing block, re-fetch with a different URL form and compare
+  with a local build.
 
 ### 2026-10-14 -- state facts batch 4b (Claude)
 
