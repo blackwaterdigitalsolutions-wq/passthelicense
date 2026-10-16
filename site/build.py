@@ -233,6 +233,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d2b6b">
+<meta name="p:domain_verify" content="6a43f7d412e6b9397fa7392e6b1dadfd">
 {FAVICON}
 {FONTS}
 <link rel="stylesheet" href="{p}assets/site.css">
