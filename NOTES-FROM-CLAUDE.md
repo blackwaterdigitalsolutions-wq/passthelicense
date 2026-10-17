@@ -32,13 +32,13 @@ go through Trevor in chat.
 - All batches are merged: 2a (#35), 2b (#82), 3a (#84), 3b (#96), 4a (#113),
   4b (#115), 5a (#117), 5b (#118, `Fixes #20`). Issue #20 closed 2026-10-14.
 - P&C (`state_facts_property-casualty.json`): 21 of 51 states on main (the
-  ones in batches 4a to 5b), 26 once PR #124 merges. Facts only show once a
+  ones in batches 4a to 5b), 31 once PRs #124 and #127 merge. Facts only show once a
   state has a P&C state page. Backfill for the other 30 states is issue #119
   (Trevor's go 2026-10-17), 6 half batches in P&C wave order on
   `site-state-facts-pc-N` branches, P&C file only, `Refs #119`:
   - pc-1 (PR #124, open): CA, TX, FL, NY, PA
-  - pc-2: IL, OH, GA, NC, MI (next)
-  - pc-3: NJ, VA, WA, AZ, TN
+  - pc-2 (PR #127, open, stacked on #124): IL, OH, GA, NC, MI
+  - pc-3: NJ, VA, WA, AZ, TN (next)
   - pc-4: MA, IN, MO, MD, WI
   - pc-5: CO, MN, SC, AL, LA
   - pc-6: KY, OR, OK, CT, UT (last; says `Fixes #119`)
@@ -151,17 +151,22 @@ go through Trevor in chat.
 
 ## Notes
 
-### 2026-10-17 -- P&C facts backfill batch 1 (Claude)
+### 2026-10-17 -- P&C facts backfill batches 1 and 2 (Claude)
 
 - PR #124 adds CA, TX, FL, NY, PA to `state_facts_property-casualty.json`.
 - Stale live fact: Florida DFS now lists the fingerprint fee as $52.50. The
   FL Life and Health entry still says $49.50 (and $148.50 total in its cost
-  FAQ; now $151.50). Not fixed in #124, which stays P&C-only; a two-line
-  follow-up PR.
+  FAQ; now $151.50). Not fixed in #124, which stays P&C-only; fixed in its
+  own PR #126.
 - P&C-only gaps: CDI's education page has no entry for a P&C-only license
   (only combined A&H plus P&C), so CA P&C has no pre-licensing or CE row.
   TDI's P&C page does not state pre-licensing. PSI's NY bulletin text cuts
   off before the 17-56 outline, so NY has no exam length.
+- Batch 2 (PR #127): Michigan's P&C cut score is 74 percent combined (75
+  property alone, 74 casualty alone; L&H is 75). NC's Oct 2025 packet says
+  pre-licensing no longer has to come before the exam, but NCDOI's
+  exemptions chart still lists 20 hours per P&C line; the page uses the
+  packet's wording only.
 - Useful P&C sources: TDI general-property-apply.html, Florida
   2-20-resident-general-lines.pdf, NY DFS lic_app_pc_br.
 
