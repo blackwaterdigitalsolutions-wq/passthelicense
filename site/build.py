@@ -300,7 +300,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     </div>
     <p class="fine">Pass the License is an independent study aid. It is not affiliated with or endorsed by Pearson VUE, PSI, Prometric, any state insurance department, or any insurer. Practice questions are original and are not taken from any real exam. <a href="{p}disclaimer.html">Read the full disclaimer</a>.</p>
     <div class="newsletter">
-      <h4>Study tips by email</h4>
+      <h4>Get updates by email</h4>
       <p>One short email when we add new exams or states. No spam, ever.</p>
       <form data-newsletter>
         <input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
