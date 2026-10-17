@@ -18,7 +18,7 @@ go through Trevor in chat.
   file is for running notes: plans, decisions, sourcing findings, open
   questions.
 
-## State page SEO: plan and status (updated 2026-10-15)
+## State page SEO: plan and status (updated 2026-10-17)
 
 - Why: Muse's Oct 5 audit found about 40 words of unique text per state page
   and 50-75% shared text. Trevor approved the fix 2026-10-07 (issue #20).
@@ -31,10 +31,17 @@ go through Trevor in chat.
   88% to about 46%.
 - All batches are merged: 2a (#35), 2b (#82), 3a (#84), 3b (#96), 4a (#113),
   4b (#115), 5a (#117), 5b (#118, `Fixes #20`). Issue #20 closed 2026-10-14.
-- P&C (`state_facts_property-casualty.json`): 21 of 51 states (the ones in
-  batches 4a to 5b). Facts only show once a state has a P&C state page.
-  Backfill for the other 30 states is issue #119, labeled `blocked` until
-  Trevor says "go"; it follows P&C wave order (CA, TX, FL first).
+- P&C (`state_facts_property-casualty.json`): 21 of 51 states on main (the
+  ones in batches 4a to 5b), 26 once PR #124 merges. Facts only show once a
+  state has a P&C state page. Backfill for the other 30 states is issue #119
+  (Trevor's go 2026-10-17), 6 half batches in P&C wave order on
+  `site-state-facts-pc-N` branches, P&C file only, `Refs #119`:
+  - pc-1 (PR #124, open): CA, TX, FL, NY, PA
+  - pc-2: IL, OH, GA, NC, MI (next)
+  - pc-3: NJ, VA, WA, AZ, TN
+  - pc-4: MA, IN, MO, MD, WI
+  - pc-5: CO, MN, SC, AL, LA
+  - pc-6: KY, OR, OK, CT, UT (last; says `Fixes #119`)
 - P&C alignment (Trevor, 2026-10-14): state facts must cover Property and
   Casualty too. PR #98 (exam split) loads facts per exam:
   `state_facts.json` = Life and Health, `state_facts_property-casualty.json`
@@ -143,6 +150,20 @@ go through Trevor in chat.
   `source-check` report lists them.
 
 ## Notes
+
+### 2026-10-17 -- P&C facts backfill batch 1 (Claude)
+
+- PR #124 adds CA, TX, FL, NY, PA to `state_facts_property-casualty.json`.
+- Stale live fact: Florida DFS now lists the fingerprint fee as $52.50. The
+  FL Life and Health entry still says $49.50 (and $148.50 total in its cost
+  FAQ; now $151.50). Not fixed in #124, which stays P&C-only; a two-line
+  follow-up PR.
+- P&C-only gaps: CDI's education page has no entry for a P&C-only license
+  (only combined A&H plus P&C), so CA P&C has no pre-licensing or CE row.
+  TDI's P&C page does not state pre-licensing. PSI's NY bulletin text cuts
+  off before the 17-56 outline, so NY has no exam length.
+- Useful P&C sources: TDI general-property-apply.html, Florida
+  2-20-resident-general-lines.pdf, NY DFS lic_app_pc_br.
 
 ### 2026-10-15 -- ops run (Claude)
 
