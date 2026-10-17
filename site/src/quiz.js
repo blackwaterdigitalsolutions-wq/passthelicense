@@ -209,10 +209,30 @@
       var ns=Math.min(s.length,Math.round(n*STATE_SHARE)), ng=Math.min(g.length,n-ns);
       return shuffle(g.slice(0,ng).concat(s.slice(0,ns)));
     }
+    // Numeric answer choices list smallest to largest, the way real exams do it (issue #144).
+    // Units convert to a common base; mixed or unparseable sets fall back to a shuffle.
+    function numVal(c){
+      var t=String(c).replace(/,/g,'');
+      var m=t.match(/\$?\s*(\d+(?:\.\d+)?)/);
+      if(!m) return null;
+      var v=parseFloat(m[1]), rest=t.slice(m.index+m[0].length).toLowerCase();
+      if(/^\s*\$/.test(c)) return {v:v,k:'$'};
+      if(/%|percent/.test(rest)) return {v:v,k:'%'};
+      var um=rest.match(/^\s*(second|minute|hour|day|week|month|year)/);
+      if(um) return {v:v*{second:1/86400,minute:1/1440,hour:1/24,day:1,week:7,month:30,year:365}[um[1]],k:'t'};
+      return {v:v,k:'#'};
+    }
+    function numericOrder(idx,choices){
+      var vals=choices.map(numVal);
+      if(vals.some(function(x){return !x;})) return shuffle(idx);
+      var k=vals[0].k;
+      if(!vals.every(function(x){return x.k===k;})) return shuffle(idx);
+      return idx.slice().sort(function(a,b){return vals[a].v-vals[b].v;});
+    }
     function prep(q){
       var idx=[0,1,2,3];
-      var ordered=q.c.every(function(c){return /^[\$\d]/.test(c);});
-      var order=ordered?idx:shuffle(idx);
+      var numeric=q.c.every(function(c){return /^[\$\d]/.test(c);});
+      var order=numeric?numericOrder(idx,q.c):shuffle(idx);
       return {src:q,order:order,choices:order.map(function(i){return q.c[i];}),answer:order.indexOf(q.a),pick:null,flag:false};
     }
     function start(list,mode){
