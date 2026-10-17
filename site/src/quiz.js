@@ -23,21 +23,20 @@
   var HKEY='ptl-history';
   function loadHist(){try{var a=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
   function saveHist(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(-20)));}catch(e){}}
-  function examName(slug){return {'life-and-health':'Life and Health','property-casualty':'Property and Casualty'}[slug]||String(slug||'').replace(/-/g,' ');}
-  function histFor(exam){return loadHist().filter(function(x){return x.exam===exam;}).slice(-5);}
+  function localDate(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function histFor(exam,minN){return loadHist().filter(function(x){return x.exam===exam&&(!minN||(x.n||0)>=minN);}).slice(-5);}
   function histHTML(exam){
     var hs=histFor(exam);
     if(!hs.length) return '';
-    var n=hs.length, good=hs.filter(function(x){return x.pct>=80;}).length;
+    var full=histFor(exam,50), n=full.length, good=full.filter(function(x){return x.pct>=80;}).length;
     var rows=hs.slice().reverse().map(function(x){
-      return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.st?(STATES[x.st]||x.st):'General')+'</td><td class="n">'+x.pct+'%</td></tr>';
+      return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.st?(STATES[x.st]||x.st):'General')+'</td><td class="n">'+x.pct+'%</td><td class="n muted">'+(x.n||'')+'</td></tr>';
     }).join('');
-    return '<h3 style="font-size:20px;margin-bottom:6px">Your last '+n+' exam'+(n===1?'':'s')+'</h3>'+
-      '<p class="muted">'+good+' of your last '+n+' exam'+(n===1?' was':'s were')+' 80% or better.</p>'+
-      '<table class="brk"><thead><tr><th>Date</th><th>State</th><th class="n">Score</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    var ready=n?'<p class="muted">'+good+' of your last '+n+' full exam'+(n===1?' was':'s were')+' 80% or better.</p>':'';
+    return '<h3 style="font-size:20px;margin-bottom:6px">Your last '+hs.length+' exam'+(hs.length===1?'':'s')+'</h3>'+ready+
+      '<table class="brk"><thead><tr><th>Date</th><th>State</th><th class="n">Score</th><th class="n">Qs</th></tr></thead><tbody>'+rows+'</tbody></table>'+
       '<button type="button" class="linkbtn" data-act="clearhist">Clear history</button>';
   }
-  function syncHist(){var ex=root.getAttribute('data-exam');['hist','histcard'].forEach(function(k){var el=r(k);if(!el)return;var html=histHTML(ex);el.innerHTML=html;el.hidden=!html;});}
   function loadMissed(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
   function saveMissed(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(-500)));}catch(e){}}
   function record(id,ok){var m=loadMissed(),i=m.indexOf(id);if(ok){if(i>-1)m.splice(i,1);}else if(i<0)m.push(id);saveMissed(m);}
@@ -119,8 +118,8 @@
         '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle"></h2><p data-r="rsub"></p></div></div></div>'+
         '<div class="ad-slot" data-ad="results"></div>'+
         '<div class="card gap" data-r="brkcard"><h3 style="font-size:20px;margin-bottom:6px">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
-        '<div class="card gap" data-r="histcard" hidden></div>'+
         '<div class="actions gap"><button type="button" class="btn" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
+        '<div class="card gap" data-r="histcard" hidden></div>'+
         '<div class="card gap" data-r="fbcard" hidden><h3 style="font-size:20px;margin-bottom:4px">How was this test?</h3>'+
         '<div class="fb-row" data-r="fbbuttons"><button type="button" class="btn ghost" data-act="fb-good">Good</button>'+
         '<button type="button" class="btn ghost" data-act="fb-bad">Needs work</button></div>'+
@@ -134,6 +133,7 @@
 
     function $(sel){return root.querySelector(sel);}
     function r(name){return $('[data-r="'+name+'"]');}
+    function syncHist(){var ex=root.getAttribute('data-exam');['hist','histcard'].forEach(function(k){var el=r(k);if(!el)return;var html=histHTML(ex);el.innerHTML=html;el.hidden=!html;});}
     function view(v){
       if(v==='setup'){syncSaved();syncResume();syncHist();}
       ['setup','quiz','results'].forEach(function(x){$('[data-v="'+x+'"]').hidden=x!==v;});
@@ -339,7 +339,7 @@
       if(run.mode==='exam') run.qs.forEach(function(x){if(x.pick!==null)record(x.src.id,x.pick===x.answer);});
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
       var pct=Math.round(correct/n*100),pass=pct>=70;
-      if(run.mode==='exam'){var _h=loadHist();_h.push({d:new Date().toISOString().slice(0,10),exam:root.getAttribute('data-exam'),st:fixedState||'',pct:pct});saveHist(_h);}
+      if(run.mode==='exam'&&!fixedSec){var _h=loadHist();_h.push({d:localDate(),exam:root.getAttribute('data-exam'),st:opts.state||'',pct:pct,n:n});saveHist(_h);}
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',pass?'var(--ok)':'var(--bad)');
       r('pct').textContent=pct+'%';
       var seal=r('seal'); if(seal) seal.hidden=!pass; // Pass the License seal on a passing score
