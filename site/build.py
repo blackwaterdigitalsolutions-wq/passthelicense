@@ -1008,7 +1008,7 @@ for lg in (BW_LOGO, BW_LOGO_DARK):
     if os.path.exists(os.path.join(SRC, lg)):
         shutil.copy(os.path.join(SRC, lg), os.path.join(DIST, 'assets', lg))
 states_js = {c: STATE_NAMES.get(c, c) for c in sorted({q['st'] for q in STATEQ})}
-topic_urls = {f"{t['line']} / {t['sec']}": f"/topics/{t['slug']}.html" for t in TOPICS}
+topic_urls = {f"{t['line']} / {t['sec']}": f"/topics/{t['slug']}" for t in TOPICS}
 def _qfile(name, qs):
     open(os.path.join(DIST, 'assets', name), 'w', encoding='ascii').write(
         'window.QUESTIONS=(window.QUESTIONS||[]).concat(' +
