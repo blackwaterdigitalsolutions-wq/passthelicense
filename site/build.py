@@ -206,7 +206,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     canon = SITE + '/' + ('' if path == 'index.html' else path[:-5])
     nav = ''.join(f'<a href="{p}{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in NAV)
     # with more than one exam live, "Practice now" opens the exam list instead of assuming Life and Health
-    nav += f'<a class="cta" href="{p}{MAIN["page"] if len(EXAMS) == 1 else "exams.html"}">Practice now</a>'
+    nav += f'<a class="cta" href="{p}{MAIN["page"] if len(EXAMS) == 1 else "#start"}">Practice now</a>'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
     col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS)
     # footer links to each exam's state section instead of listing all 51 states (issue #111)
@@ -432,7 +432,7 @@ body = f'''
     <div>
       <h1>Practice for your insurance license exam</h1>
       <p class="lede">Exam-style questions with every answer explained, and your state's laws mixed in the way the real test does it. Free, no account.</p>
-      <form class="state-pick" data-state-pick data-routes="{e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':')))}">
+      <form class="state-pick" id="start" data-state-pick data-routes="{e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':')))}">
         {exam_pick}
         <label for="hs">Which state are you testing in?</label>
         <div class="row">
