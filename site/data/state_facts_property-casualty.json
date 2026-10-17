@@ -691,6 +691,102 @@
         {"q": "How soon can I retake the Tennessee exam?", "a": "10 days after a first failed attempt, and 30 days after each later attempt.", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"},
         {"q": "How many questions are on the Tennessee property exam?", "a": "50 scored general questions and 18 scored Tennessee questions, plus 9 pretest questions, in 1 hour 45 minutes. The casualty exam has the same format.", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"}
       ]
+    },
+    "MA": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Massachusetts Division of Insurance", "url": "https://www.mass.gov/info-details/insurance-examinations-and-continuing-education"},
+      "summary": "Massachusetts gives property and casualty as separate Pearson VUE exams, $37 each, taken in person only. Each has 50 general and 30 Massachusetts scored questions, and you need a 70 to pass.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, in person at a test center (no remote testing)", "source": "Massachusetts DOI, Insurance Examinations and Continuing Education", "url": "https://www.mass.gov/info-details/insurance-examinations-and-continuing-education"},
+        {"label": "Exam fee", "value": "$37 per exam (property, or casualty)", "source": "Pearson VUE, Massachusetts Division of Insurance Candidate Handbook (Jun 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf"},
+        {"label": "Exam format", "value": "Each exam has a general section (50 scored + 5 pretest questions) and a Massachusetts section (30 scored + 5 pretest questions)", "source": "Pearson VUE, Massachusetts Division of Insurance Candidate Handbook (Jun 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf"},
+        {"label": "Passing score", "value": "70 on a scaled score", "source": "Pearson VUE, Massachusetts Division of Insurance Candidate Handbook (Jun 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf"},
+        {"label": "Retakes", "value": "Reapply and pay a new exam fee after a failed attempt", "source": "Pearson VUE, Massachusetts Division of Insurance Candidate Handbook (Jun 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf"},
+        {"label": "Continuing education", "value": "60 credits, including 3 ethics, for your first renewal. Then 45 credits, including 3 ethics, every 3 years.", "source": "Massachusetts DOI, Insurance Examinations and Continuing Education", "url": "https://www.mass.gov/info-details/insurance-examinations-and-continuing-education"}
+      ],
+      "faqs": [
+        {"q": "Can I take the Massachusetts insurance exam online?", "a": "No. Exams must be taken in person at a Pearson VUE test center. Remote testing is not available.", "source": "Massachusetts DOI, Insurance Examinations and Continuing Education", "url": "https://www.mass.gov/info-details/insurance-examinations-and-continuing-education"},
+        {"q": "How many questions are on the Massachusetts property exam?", "a": "50 scored general questions and 30 scored Massachusetts questions, plus 10 pretest questions. The casualty exam has the same format.", "source": "Pearson VUE, Massachusetts Division of Insurance Candidate Handbook (Jun 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf"},
+        {"q": "How much continuing education does Massachusetts require?", "a": "60 credits including 3 in ethics for your first renewal, then 45 credits including 3 in ethics every three years.", "source": "Massachusetts DOI, Insurance Examinations and Continuing Education", "url": "https://www.mass.gov/info-details/insurance-examinations-and-continuing-education"}
+      ]
+    },
+    "IN": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Indiana Department of Insurance", "url": "https://www.in.gov/idoi/2482.htm"},
+      "summary": "Indiana's property and casualty exam has 150 questions in 180 minutes and costs $69 through Pearson VUE. A pre-licensing course is required, and you must test within 6 months of finishing it.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Indiana Department of Insurance, Preparing for a Licensing Exam", "url": "https://www.in.gov/idoi/2482.htm"},
+        {"label": "Exam fee", "value": "$69", "source": "Pearson VUE, Indiana Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf"},
+        {"label": "Exam length", "value": "Property and casualty: 150 questions, 180 minutes", "source": "Pearson VUE, Indiana Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "Pearson VUE, Indiana Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf"},
+        {"label": "Pre-licensing education", "value": "Required. Test within 6 months of the course completion date on your certificate.", "source": "Pearson VUE, Indiana Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf"},
+        {"label": "Retakes", "value": "Wait 48 hours before retaking an exam", "source": "Pearson VUE, Indiana Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, due by the last day of your birth month. The 3 ethics hours apply only if you are also licensed for life or accident and health.", "source": "Indiana Department of Insurance, CE Requirements by License Type", "url": "https://www.in.gov/idoi/enforcement/continuing-education-ce-requirements-by-license-typeline-of-authority"}
+      ],
+      "faqs": [
+        {"q": "How long is the Indiana property and casualty exam?", "a": "150 questions with 180 minutes of seat time. You need 70 percent to pass.", "source": "Pearson VUE, Indiana Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf"},
+        {"q": "How long do I have to test after my Indiana pre-licensing course?", "a": "Six months from the course completion date on your certificate.", "source": "Pearson VUE, Indiana Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf"},
+        {"q": "How soon can I retake the Indiana exam?", "a": "Wait 48 hours before retaking.", "source": "Pearson VUE, Indiana Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf"}
+      ]
+    },
+    "MO": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Missouri Department of Commerce and Insurance", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"},
+      "summary": "Missouri does not require pre-licensing courses. The combined Pearson VUE property and casualty exam takes 3 hours and costs $40, and scores are valid for one year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Missouri DCI, Resident Producer Licensing Application and Requirements", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "Missouri DCI, Resident Producer Licensing Application and Requirements", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"},
+        {"label": "Exam fee", "value": "Property or casualty alone: $32. Combined property and casualty: $40.", "source": "Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf"},
+        {"label": "Exam length", "value": "Property or casualty alone: 2 hours. Combined property and casualty: 3 hours.", "source": "Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf"},
+        {"label": "Retakes", "value": "Wait one day before scheduling a retake", "source": "Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf"},
+        {"label": "Score valid for", "value": "One year", "source": "Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf"},
+        {"label": "Application fee", "value": "$100", "source": "Missouri DCI, Resident Producer Licensing Application and Requirements", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"},
+        {"label": "Continuing education", "value": "16 hours every 2 years, including at least 3 hours of ethics", "source": "Missouri DCI, Agent/Producer Continuing Education Requirements", "url": "https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course for property and casualty in Missouri?", "a": "No. Missouri does not require pre-licensing courses.", "source": "Missouri DCI, Resident Producer Licensing Application and Requirements", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"},
+        {"q": "How much does the Missouri property and casualty exam cost?", "a": "$40 for the combined 3-hour exam, or $32 for property or casualty alone.", "source": "Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf"},
+        {"q": "How long is a Missouri exam score good for?", "a": "One year.", "source": "Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf"}
+      ]
+    },
+    "MD": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Maryland Insurance Administration", "url": "https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx"},
+      "summary": "Maryland's combined property and casualty exam has 120 scored questions in 2.5 hours and costs $65 through Prometric. Continuing education includes 2 hours on flood.",
+      "facts": [
+        {"label": "Exam provider", "value": "Prometric", "source": "Maryland Insurance Administration, Producer Initial and Renewal Licenses", "url": "https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx"},
+        {"label": "Exam fee", "value": "$65 for property, casualty, or the combined exam", "source": "Prometric, Maryland Insurance Administration Licensing Information Bulletin (Oct 2026)", "url": "https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf"},
+        {"label": "Exam length", "value": "Combined property and casualty (2032): 120 scored questions plus 10 unscored, in 2.5 hours", "source": "Prometric, Maryland Property and Casualty Producer - Combo (2032) Content Outline", "url": "https://www.prometric.com/files/mia/2032_property_and_casualty_producer_combo_9.21.21.pdf"},
+        {"label": "Retakes", "value": "Wait 4 days before retaking the same exam", "source": "Prometric, Maryland Insurance Administration Licensing Information Bulletin (Oct 2026)", "url": "https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf"},
+        {"label": "License fee", "value": "$54", "source": "Maryland Insurance Administration, Producer Initial and Renewal Licenses", "url": "https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx"},
+        {"label": "License term", "value": "2 years, expiring on the last day of your birth month", "source": "Maryland Insurance Administration, Producer Initial and Renewal Licenses", "url": "https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx"},
+        {"label": "Continuing education", "value": "24 hours per renewal: 21 property and casualty plus 3 ethics, with 2 hours on flood counted in the property and casualty hours", "source": "Maryland Insurance Administration, Producer Continuing Education Credit Requirements", "url": "https://insurance.maryland.gov/Producer/Documents/licensing-docs/Producer-Continuing-Education-Credit-Requirements.pdf"}
+      ],
+      "faqs": [
+        {"q": "How long is the Maryland property and casualty exam?", "a": "The combined exam has 120 scored questions plus 10 unscored, with a 2.5-hour time limit. It costs $65.", "source": "Prometric, Maryland Property and Casualty Producer - Combo (2032) Content Outline", "url": "https://www.prometric.com/files/mia/2032_property_and_casualty_producer_combo_9.21.21.pdf"},
+        {"q": "How soon can I retake the Maryland exam?", "a": "Wait four days before retaking the same exam.", "source": "Prometric, Maryland Insurance Administration Licensing Information Bulletin (Oct 2026)", "url": "https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf"},
+        {"q": "Does Maryland require flood training for property and casualty agents?", "a": "Yes, as part of continuing education: 2 hours in a flood course, counted inside the 21 property and casualty hours.", "source": "Maryland Insurance Administration, Producer Continuing Education Credit Requirements", "url": "https://insurance.maryland.gov/Producer/Documents/licensing-docs/Producer-Continuing-Education-Credit-Requirements.pdf"}
+      ]
+    },
+    "WI": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Wisconsin Office of the Commissioner of Insurance", "url": "https://oci.wi.gov/Pages/Agents/ApplyForALicense.aspx"},
+      "summary": "Wisconsin gives property and casualty as separate $75 PSI exams, and each line needs 20 hours of pre-licensing first. You need 70 percent to pass and must apply within 180 days.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
+        {"label": "Exam fee", "value": "$75 per exam (property, or casualty)", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
+        {"label": "Pre-licensing education", "value": "20 hours per line (property, casualty). The certificate is valid for one year.", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
+        {"label": "Retakes", "value": "No limit on attempts. You cannot book a new exam on the same day.", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
+        {"label": "Fingerprints", "value": "Required, through Fieldprint ($34.75). Fingerprint results are valid for 180 days.", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
+        {"label": "After you pass", "value": "Apply for your license within 180 days", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, including 3 hours of ethics. Agents selling federal flood policies need a 3-hour flood course.", "source": "Wisconsin OCI, Agent Continuing Education Requirements", "url": "https://oci.wi.gov/Pages/Agents/ContinuingEducation.aspx"}
+      ],
+      "faqs": [
+        {"q": "How many pre-licensing hours does Wisconsin require for property and casualty?", "a": "20 hours for each line. The certificate is good for one year from the date it is issued.", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
+        {"q": "Can I sell auto and homeowners with just one Wisconsin license?", "a": "You need either both the property and casualty authorities or the personal lines authority.", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
+        {"q": "How long do I have to apply after passing in Wisconsin?", "a": "180 days.", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"}
+      ]
     }
   }
 }
