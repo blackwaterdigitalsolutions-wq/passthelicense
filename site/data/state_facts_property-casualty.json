@@ -592,6 +592,105 @@
         {"q": "How many questions are on the Michigan property and casualty exam?", "a": "The combined exam has 150 questions in 2.5 hours. Property or casualty alone is 100 questions in 2 hours.", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
         {"q": "How long do I have to pass after applying in Michigan?", "a": "180 days. If you do not pass within that window, you submit a new application and fee and reschedule.", "source": "DIFS, How to Become Licensed as a Resident Producer", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"}
       ]
+    },
+    "NJ": {
+      "verified": "2026-10-17",
+      "dept": {"name": "New Jersey Department of Banking and Insurance", "url": "https://www.nj.gov/dobi/inslic.htm"},
+      "summary": "New Jersey requires 40 hours of pre-licensing for property and casualty combined, or 20 hours per line. PSI gives the exam at a test center or online with remote proctoring, and it costs $38.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI, at a test center or online with remote proctoring", "source": "New Jersey DOBI, Insurance Producer Licensing FAQs", "url": "https://www.nj.gov/dobi/insliced/prodfaqs.htm"},
+        {"label": "Exam fee", "value": "$38", "source": "PSI, New Jersey Insurance Producer Candidate Information Bulletin (updated Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/1640"},
+        {"label": "Pre-licensing education", "value": "Property: 20 hours. Casualty: 20 hours. Property and casualty combined: 40 hours. Personal lines: 20 hours.", "source": "New Jersey DOBI, Insurance Producer Licensing FAQs", "url": "https://www.nj.gov/dobi/insliced/prodfaqs.htm"},
+        {"label": "License fee", "value": "$150 for a 2-year license per major line", "source": "New Jersey DOBI, Insurance Producer Licensing FAQs", "url": "https://www.nj.gov/dobi/insliced/prodfaqs.htm"},
+        {"label": "Retakes", "value": "You cannot book a new exam on the same day you take one", "source": "PSI, New Jersey Insurance Producer Candidate Information Bulletin (updated Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/1640"},
+        {"label": "Continuing education", "value": "24 credits every 2 years, including 3 credits of ethics", "source": "New Jersey DOBI, Insurance Producer Licensing FAQs", "url": "https://www.nj.gov/dobi/insliced/prodfaqs.htm"}
+      ],
+      "faqs": [
+        {"q": "How many pre-licensing hours does New Jersey require for property and casualty?", "a": "40 hours for property and casualty combined, or 20 hours each for property, casualty, or personal lines alone.", "source": "New Jersey DOBI, Insurance Producer Licensing FAQs", "url": "https://www.nj.gov/dobi/insliced/prodfaqs.htm"},
+        {"q": "Can I take the New Jersey insurance exam online?", "a": "Yes. PSI offers the producer exams remotely or in person at a PSI test center.", "source": "New Jersey DOBI, Insurance Producer Licensing FAQs", "url": "https://www.nj.gov/dobi/insliced/prodfaqs.htm"},
+        {"q": "How soon can I retake the New Jersey exam?", "a": "Not on the same day. You can call the next day and may retest as soon as the day after, depending on space.", "source": "PSI, New Jersey Insurance Producer Candidate Information Bulletin (updated Sep 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/1640"}
+      ]
+    },
+    "VA": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Virginia Bureau of Insurance", "url": "https://appspre.scc.virginia.gov/boi/pro/index.aspx"},
+      "summary": "Virginia's property and casualty exam (11-03) has 135 scored questions in 2.5 hours and costs $35 through Prometric. The property and casualty license includes personal lines, so you do not apply for both.",
+      "facts": [
+        {"label": "Exam provider", "value": "Prometric", "source": "Prometric, Virginia Bureau of Insurance Licensing Information Bulletin (Dec 2024)", "url": "https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf"},
+        {"label": "Exam fee", "value": "$35", "source": "Prometric, Virginia Bureau of Insurance Licensing Information Bulletin (Dec 2024)", "url": "https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf"},
+        {"label": "Exam length", "value": "Property and casualty (11-03): 135 scored questions plus 10 pretest questions, in 2.5 hours", "source": "Prometric, Virginia Property and Casualty (11-03) Content Outline", "url": "https://www.prometric.com/files/virginia/1103-Property-and-Casualty-Insurance.pdf"},
+        {"label": "Personal lines", "value": "Included in the property and casualty license, so do not apply for both", "source": "Prometric, Virginia Bureau of Insurance Licensing Information Bulletin (Dec 2024)", "url": "https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake. After a third failed attempt, wait 30 calendar days.", "source": "Prometric, Virginia Bureau of Insurance Licensing Information Bulletin (Dec 2024)", "url": "https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf"},
+        {"label": "Fingerprints", "value": "Must be no older than 90 days when used with an application", "source": "Prometric, Virginia Bureau of Insurance Licensing Information Bulletin (Dec 2024)", "url": "https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf"},
+        {"label": "Result valid for", "value": "183 calendar days for your license application", "source": "Prometric, Virginia Bureau of Insurance Licensing Information Bulletin (Dec 2024)", "url": "https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf"},
+        {"label": "Continuing education", "value": "16 hours every 2 years for property and casualty only, including 3 in ethics. Agents licensed in more than one category: 24 hours, with at least 8 in each.", "source": "Code of Virginia, Section 38.2-1866", "url": "https://law.lis.virginia.gov/vacode/title38.2/chapter18/section38.2-1866/"}
+      ],
+      "faqs": [
+        {"q": "How long is the Virginia property and casualty exam?", "a": "Series 11-03 has 135 scored questions plus 10 pretest questions, with a 2.5-hour time limit. It costs $35.", "source": "Prometric, Virginia Property and Casualty (11-03) Content Outline", "url": "https://www.prometric.com/files/virginia/1103-Property-and-Casualty-Insurance.pdf"},
+        {"q": "Do I need a separate personal lines license in Virginia?", "a": "No. Property and casualty includes personal lines, so do not apply for both.", "source": "Prometric, Virginia Bureau of Insurance Licensing Information Bulletin (Dec 2024)", "url": "https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf"},
+        {"q": "How much continuing education does a Virginia property and casualty agent need?", "a": "16 hours every two years, including 3 hours of ethics, if property and casualty is your only license category.", "source": "Code of Virginia, Section 38.2-1866", "url": "https://law.lis.virginia.gov/vacode/title38.2/chapter18/section38.2-1866/"}
+      ]
+    },
+    "WA": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Washington Office of the Insurance Commissioner", "url": "https://www.insurance.wa.gov/producer-full-and-limited-lines"},
+      "summary": "Washington's combined property and casualty exam has 150 questions in 195 minutes and costs $55 through PSI. Pre-licensing education is required, and you have 180 days after passing to finish your application.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI, at a test center or by remote proctoring", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"},
+        {"label": "Exam fee", "value": "Property or casualty alone: $38. Combined property and casualty: $55.", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"},
+        {"label": "Exam length", "value": "Property or casualty alone: 100 questions, 150 minutes. Combined: 150 questions, 195 minutes.", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"},
+        {"label": "Pre-licensing education", "value": "Required before you take a full-line producer exam", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"},
+        {"label": "Retakes", "value": "No limit on attempts. You cannot book a new exam on the same day you test.", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"},
+        {"label": "Fingerprints", "value": "Required for residents, taken after you pass, not before the exam", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"},
+        {"label": "After you pass", "value": "Submit all application requirements within 180 days or you must retake the exam", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"},
+        {"label": "Continuing education", "value": "24 credit hours per renewal, including 3 hours of ethics", "source": "Washington OIC, Continuing Education Requirements", "url": "https://www.insurance.wa.gov/continuing-education-ce-requirements"}
+      ],
+      "faqs": [
+        {"q": "How long is the Washington property and casualty exam?", "a": "The combined exam has 150 questions in 195 minutes. Property or casualty alone is 100 questions in 150 minutes.", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"},
+        {"q": "Do I get fingerprinted before the Washington exam?", "a": "No. Residents submit fingerprints after passing, as part of the license application.", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"},
+        {"q": "How long do I have to apply after passing in Washington?", "a": "180 days. If you do not submit everything in that time, you must retake the exam.", "source": "PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6616"}
+      ]
+    },
+    "AZ": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Arizona Department of Insurance and Financial Institutions", "url": "https://difi.az.gov/producers"},
+      "summary": "Arizona's combined property and casualty exam costs $59 through PSI, and you need 70 percent to pass. You get 4 attempts in 12 months, and producers complete 48 hours of continuing education per license period.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Arizona Insurance Candidate Information Bulletin (rev. Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12137"},
+        {"label": "Exam fee", "value": "Combined property and casualty: $59. Property alone: $50. Casualty alone: $42.", "source": "PSI, Arizona Insurance Candidate Information Bulletin (rev. Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12137"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Arizona Insurance Candidate Information Bulletin (rev. Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12137"},
+        {"label": "Retakes", "value": "Up to 4 attempts per exam in a 12-month period. After a fourth failed attempt, wait one year.", "source": "PSI, Arizona Insurance Candidate Information Bulletin (rev. Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12137"},
+        {"label": "License fee", "value": "$120 per license class", "source": "PSI, Arizona Insurance Candidate Information Bulletin (rev. Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12137"},
+        {"label": "Fingerprints", "value": "Required for Arizona residents and nonresidents moving to Arizona", "source": "PSI, Arizona Insurance Candidate Information Bulletin (rev. Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12137"},
+        {"label": "After you pass", "value": "The department must receive your full application and fees within one year", "source": "PSI, Arizona Insurance Candidate Information Bulletin (rev. Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12137"},
+        {"label": "Continuing education", "value": "48 credit hours per license period, including 6 hours of ethics", "source": "Arizona Revised Statutes, Section 20-2902", "url": "https://www.azleg.gov/ars/20/02902.htm"}
+      ],
+      "faqs": [
+        {"q": "How much does the Arizona property and casualty exam cost?", "a": "$59 for the combined exam. Property alone is $50 and casualty alone is $42.", "source": "PSI, Arizona Insurance Candidate Information Bulletin (rev. Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12137"},
+        {"q": "How many times can I take the Arizona exam?", "a": "Up to 4 attempts in a 12-month period. After a fourth failure, you wait one year before retaking that exam.", "source": "PSI, Arizona Insurance Candidate Information Bulletin (rev. Jun 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/12137"},
+        {"q": "How much continuing education does Arizona require?", "a": "48 credit hours each license period, including 6 hours of ethics.", "source": "Arizona Revised Statutes, Section 20-2902", "url": "https://www.azleg.gov/ars/20/02902.htm"}
+      ]
+    },
+    "TN": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Tennessee Department of Commerce and Insurance", "url": "https://www.tn.gov/commerce/insurance.html"},
+      "summary": "Tennessee gives property and casualty as separate Pearson VUE exams, $55 each with 1 hour 45 minutes per exam. You can take each one online once; retakes are at a test center.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a test center or online (OnVUE)", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"},
+        {"label": "Exam fee", "value": "$55 per exam (property, or casualty)", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"},
+        {"label": "Exam format", "value": "Each exam has a general section (50 scored + 5 pretest questions) and a Tennessee section (18 scored + 4 pretest questions), with 1 hour 45 minutes per exam", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"},
+        {"label": "Passing score", "value": "70 on a scaled score", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"},
+        {"label": "Online testing", "value": "One OnVUE attempt per exam line. Any retake must be at a test center.", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"},
+        {"label": "Retakes", "value": "Wait 10 days after a first failed attempt and 30 days after each later attempt", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"},
+        {"label": "Fingerprints", "value": "Required after you pass, through IdentoGO", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, including 3 hours of ethics", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"}
+      ],
+      "faqs": [
+        {"q": "Can I take the Tennessee property and casualty exam online?", "a": "Yes, once per exam line through OnVUE. If you need a retake, it must be at a physical test center.", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"},
+        {"q": "How soon can I retake the Tennessee exam?", "a": "10 days after a first failed attempt, and 30 days after each later attempt.", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"},
+        {"q": "How many questions are on the Tennessee property exam?", "a": "50 scored general questions and 18 scored Tennessee questions, plus 9 pretest questions, in 1 hour 45 minutes. The casualty exam has the same format.", "source": "Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf"}
+      ]
     }
   }
 }
