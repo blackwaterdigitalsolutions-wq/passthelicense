@@ -32,14 +32,15 @@ go through Trevor in chat.
 - All batches are merged: 2a (#35), 2b (#82), 3a (#84), 3b (#96), 4a (#113),
   4b (#115), 5a (#117), 5b (#118, `Fixes #20`). Issue #20 closed 2026-10-14.
 - P&C (`state_facts_property-casualty.json`): 21 of 51 states on main (the
-  ones in batches 4a to 5b), 31 once PRs #124 and #127 merge. Facts only show once a
+  ones in batches 4a to 5b), 36 once PRs #124, #127 and #128 merge
+  (merge in that order). Facts only show once a
   state has a P&C state page. Backfill for the other 30 states is issue #119
   (Trevor's go 2026-10-17), 6 half batches in P&C wave order on
   `site-state-facts-pc-N` branches, P&C file only, `Refs #119`:
   - pc-1 (PR #124, open): CA, TX, FL, NY, PA
   - pc-2 (PR #127, open, stacked on #124): IL, OH, GA, NC, MI
-  - pc-3: NJ, VA, WA, AZ, TN (next)
-  - pc-4: MA, IN, MO, MD, WI
+  - pc-3 (PR #128, open, stacked on #127): NJ, VA, WA, AZ, TN
+  - pc-4: MA, IN, MO, MD, WI (next)
   - pc-5: CO, MN, SC, AL, LA
   - pc-6: KY, OR, OK, CT, UT (last; says `Fixes #119`)
 - P&C alignment (Trevor, 2026-10-14): state facts must cover Property and
@@ -151,7 +152,7 @@ go through Trevor in chat.
 
 ## Notes
 
-### 2026-10-17 -- P&C facts backfill batches 1 and 2 (Claude)
+### 2026-10-17 -- P&C facts backfill batches 1 to 3 (Claude)
 
 - PR #124 adds CA, TX, FL, NY, PA to `state_facts_property-casualty.json`.
 - Stale live fact: Florida DFS now lists the fingerprint fee as $52.50. The
@@ -167,6 +168,13 @@ go through Trevor in chat.
   pre-licensing no longer has to come before the exam, but NCDOI's
   exemptions chart still lists 20 hours per P&C line; the page uses the
   packet's wording only.
+- Batch 3 (PR #128): Virginia's 11-03 exam length filled from Prometric's
+  current outline (135 scored + 10 pretest, 2.5 hours). Arizona's only
+  findable outline is a Jan 2020 Prometric one (pre-PSI), not used. TN's
+  Pearson handbook 124300 is now dated Oct 2026; the L&H entry's source
+  label still says Oct 2025 (facts unchanged). Muse asked on #128 for NJ
+  passing score/questions/time, VA passing score and pre-licensing, AZ
+  questions/time.
 - New rule (Trevor, 2026-10-17), now in `WORKFLOW.md` and `CLAUDE.md`: I
   try to fill gaps myself first; what I can't verify goes to Muse as a PR
   comment. Applied to #124 (CA pre-licensing and CE filled; NY exam length
