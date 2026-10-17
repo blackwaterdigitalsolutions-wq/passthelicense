@@ -139,6 +139,29 @@ for _fp in sorted(glob.glob(os.path.join(DATA, 'state_facts*.json'))):
                 raise SystemExit(f"{os.path.basename(_fp)} {code}: missing https source URL on {i.get('label') or i.get('q')}")
         FACTS[(_fx, code.upper())] = dict(st, facts=keep(st.get('facts', [])), faqs=keep(st.get('faqs', [])))
 
+# The state page FAQ "How much of the exam is state law?" uses the state's own numbers when the
+# licensing facts give an exact split (issue #133); otherwise the generic line.
+def state_law_share(x_slug, code, nm):
+    st = FACTS.get((x_slug, code))
+    if st:
+        for f in st.get('facts', []):
+            if f.get('label') == 'Exam length':
+                v = f.get('value', '')
+                m = re.search(r'\(\s*(\d+)\s+general\s*,\s*(\d+)\s+[\w ]*?law\s*\)', v, re.I)
+                if m:
+                    total, state_n = int(m.group(1)) + int(m.group(2)), int(m.group(2))
+                    pct = round(100 * state_n / total)
+                    return (f"About {pct} percent: {state_n} of the {total} scored questions cover {nm} law. "
+                            f"Check the {nm} candidate handbook from your testing provider for the exact content outline.")
+                m = re.search(r'(\d+)-minute general section plus a (\d+)-minute (\w+) section', v, re.I)
+                if m:
+                    gen, state_m = int(m.group(1)), int(m.group(2))
+                    pct = round(100 * state_m / (gen + state_m))
+                    return (f"About {pct} percent of exam time: a {state_m}-minute {nm} section alongside the {gen}-minute general section. "
+                            f"Check the {nm} candidate handbook from your testing provider for the exact content outline.")
+    return (f"State law is usually around 20 to 30 percent of a state's producer exam. "
+            f"Check the {nm} candidate handbook from your testing provider for the exact content outline.")
+
 # Exam mode's countdown runs at the real exam's pace when a state's "Exam length" fact gives a question
 # count and a time limit (seconds per question; unscored pretest items count, since they are timed too).
 # Anything that doesn't parse cleanly falls back to quiz.js's default pace.
@@ -670,8 +693,8 @@ for s in STATES:
         sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{len(tq)} questions</span></summary>'
                      f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
     faqs = [
-        (f"How much of the {nm} {x['name'].lower()} exam is state law?", f"State law is usually around 20 to 30 percent of a state's producer exam. Check the {nm} candidate handbook from your testing provider for the exact content outline."),
-        (f"What does the {nm} state law section cover?", f"Common areas include {x['state_areas']}. This page covers: {', '.join(t.lower() for t in topics)}."),
+        (f"How much of the {nm} {x['name'].lower()} exam is state law?", state_law_share(x['slug'], s['code'], nm)),
+        (f"What does the {nm} state law section cover?", f"Common areas include {x['state_areas']}. This page covers: {', '.join(topics)}."),
         ("Where do these state questions come from?", "Each state question is written from the state's statutes, regulations, or insurance department guidance, and the source is linked under the answer so you can read it yourself."),
         ("Do I still need the general questions?", f"Yes. Most of the exam is general {x['name'].lower()} knowledge. The full exam option here mixes {x['n']} general questions with the {nm} state law questions."),
     ]
