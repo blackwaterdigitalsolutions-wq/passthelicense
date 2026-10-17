@@ -256,6 +256,29 @@ def bw_credit(p, big=False, on_dark=False):
         return f'<picture><source srcset="{p}assets/{BW_LOGO_DARK}" media="(prefers-color-scheme: dark)">{img(BW_LOGO)}</picture>'
     return '<strong>Blackwater Digital Solutions</strong>'
 
+def _quiz_scripts(body):
+    """Question-data <script> tags for a page (issue #145). The bank is split at build time:
+    q-meta.js (states + topic URLs), q-<exam>.js (general bank), q-state-<CODE>.js (state law).
+    Every file appends to window.QUESTIONS, so quiz.js reads it unchanged. Pages with a fixed
+    state get that state's file; the exam test pages load state files on demand in quiz.js.
+    The home page inlines its one sample question and loads no question files."""
+    m = re.search(r'data-sample="([^"]+)"', body)
+    if m and 'data-quiz' not in body:
+        sq = next((q for q in GEN if q['id'] == m.group(1)), None)
+        if sq:
+            return '<script>window.SAMPLE_QUESTION=' + json.dumps(sq, ensure_ascii=True) + ';</script>\n'
+        return ''
+    m = re.search(r'data-exam="([^"]+)"', body)
+    if not m:
+        return ''
+    tags = ('<script src="/assets/q-meta.js"></script>\n'
+            f'<script src="/assets/q-{m.group(1)}.js"></script>\n')
+    ms = re.search(r'data-state="([A-Z]{2})"', body)
+    if ms:
+        tags += f'<script src="/assets/q-state-{ms.group(1)}.js"></script>\n'
+    return tags
+
+
 def page(path, title, desc, body, active='', schema=None, noindex=False):
     p = '../' * path.count('/')
     canon = SITE + '/' + ('' if path == 'index.html' else path[:-5])
@@ -269,7 +292,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     col_states += f'<a href="{p}states.html">All states</a>'
     states_h = 'State exams'
     col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
-    qjs = f'<script src="{p}assets/questions.js"></script>\n' if ('data-quiz' in body or 'data-sample' in body) else ''
+    qjs = _quiz_scripts(body) if ('data-quiz' in body or 'data-sample' in body) else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -577,7 +600,7 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
     <h1>{e(h1)}</h1>
     <p class="lede">{e(intro)}</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(lines))}" data-title="Build your {e(label.lower())} test"></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(lines))}" data-states="{','.join(x['states'])}" data-title="Build your {e(label.lower())} test"></div>
   <div class="ad-slot" data-ad="test-below"></div>
   {states_block}
   <section class="block">
@@ -985,9 +1008,21 @@ for lg in (BW_LOGO, BW_LOGO_DARK):
     if os.path.exists(os.path.join(SRC, lg)):
         shutil.copy(os.path.join(SRC, lg), os.path.join(DIST, 'assets', lg))
 states_js = {c: STATE_NAMES.get(c, c) for c in sorted({q['st'] for q in STATEQ})}
-open(os.path.join(DIST, 'assets', 'questions.js'), 'w', encoding='ascii').write(
+topic_urls = {f"{t['line']} / {t['sec']}": f"/topics/{t['slug']}.html" for t in TOPICS}
+def _qfile(name, qs):
+    open(os.path.join(DIST, 'assets', name), 'w', encoding='ascii').write(
+        'window.QUESTIONS=(window.QUESTIONS||[]).concat(' +
+        json.dumps(qs, ensure_ascii=True, separators=(',', ':')) + ');\n')
+open(os.path.join(DIST, 'assets', 'q-meta.js'), 'w', encoding='ascii').write(
     'window.STATES=' + json.dumps(states_js, ensure_ascii=True) + ';\n' +
-    'window.QUESTIONS=' + json.dumps(GEN + STATEQ, ensure_ascii=True, separators=(',', ':')) + ';\n')
+    'window.TOPIC_URLS=' + json.dumps(topic_urls, ensure_ascii=True, separators=(',', ':')) + ';\n')
+for _xd in EXAM_DEFS:
+    _qfile(f"q-{_xd['slug']}.js", [q for q in GEN if q['line'] in _xd['lines']])
+_sq_by_state = {}
+for q in STATEQ:
+    _sq_by_state.setdefault(q['st'], []).append(q)
+for _code in sorted(_sq_by_state):
+    _qfile(f'q-state-{_code}.js', _sq_by_state[_code])
 
 urls = [u for u in FILES if u != '404.html']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
