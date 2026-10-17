@@ -487,6 +487,111 @@
         {"q": "When do I get fingerprinted in Pennsylvania?", "a": "After you pass the exam and submit your license application. PID says not to book an IdentoGO appointment before then.", "source": "PID, Initial Insurance Producer Licensing Process", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process"},
         {"q": "How many times can I retake the Pennsylvania exam?", "a": "As many as you need. There is no limit, but you cannot retest on the same day.", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"}
       ]
+    },
+    "IL": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Illinois Department of Insurance", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+      "summary": "Illinois splits each line into a General exam and a State exam through Pearson VUE, so property and casualty mean four exams in all. Each line needs 20 hours of pre-licensing, 7.5 of them in a classroom.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE. Each line has a separate General exam and State exam.", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"label": "Exam length", "value": "Property: 75-minute General exam plus 50-minute State exam. Casualty: 75-minute General exam plus 55-minute State exam.", "source": "Pearson VUE, Illinois Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121400.pdf"},
+        {"label": "Questions", "value": "Property: 50 General + 30 Illinois scored questions. Casualty: 50 General + 37 Illinois scored questions. Each exam adds 5 pretest questions.", "source": "Pearson VUE, Illinois Insurance Content Outlines (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121402.pdf"},
+        {"label": "Passing score", "value": "70 (scaled)", "source": "Pearson VUE, Illinois Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121400.pdf"},
+        {"label": "Exam fee", "value": "$92 per exam. Booking the General and State exams for the same line on one order gets a $92 discount.", "source": "IDOI, Producer Licensing Exam Changes FAQ", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/faqs-producer-licensing-exam-changes-pearsonvuetesting.html"},
+        {"label": "Pre-licensing education", "value": "20 hours per line of authority, with 7.5 of those hours in a classroom", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"label": "Test day", "value": "Bring proof that you finished pre-licensing. You cannot sit for the exam without it.", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"label": "Exam timing", "value": "Pass the General and State exams within 90 days of each other", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake at a test center", "source": "Pearson VUE, Illinois Insurance Candidate Handbook (Aug 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121400.pdf"},
+        {"label": "Continuing education", "value": "24 hours per renewal, including 3 hours of classroom or webinar ethics, done at least 10 business days before renewal", "source": "IDOI, How to Renew Your Resident Producer License", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/renew-resident-producer-license.html"}
+      ],
+      "faqs": [
+        {"q": "How many exams do I take for property and casualty in Illinois?", "a": "Each line of authority has a General exam and a State exam, so property and casualty together means four exams. The General and State exams for a line must be passed within 90 days of each other.", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"q": "How much does the Illinois insurance exam cost?", "a": "$92 per exam. If you book the General and State exams for the same line on one order, you get a $92 discount.", "source": "IDOI, Producer Licensing Exam Changes FAQ", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/faqs-producer-licensing-exam-changes-pearsonvuetesting.html"},
+        {"q": "How many pre-licensing hours does Illinois require?", "a": "20 hours for each line of authority, and 7.5 of those hours must be in a classroom setting. Bring your proof of completion to the test center.", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"}
+      ]
+    },
+    "OH": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Ohio Department of Insurance", "url": "https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual"},
+      "summary": "Ohio's property and casualty exam (Series 11-36) has 150 questions in 2.5 hours through PSI, and you need 70 percent to pass. You need 20 hours of pre-licensing for each line first.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Exam length", "value": "Property and casualty (Series 11-36): 150 questions in 2.5 hours", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Exam fee", "value": "$49", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Application fee", "value": "$10 per line (property, casualty)", "source": "ODI, Ohio License Fees - Application Fee Chart", "url": "https://insurance.ohio.gov/agents-and-agencies/ohio-license-fees-appliction-fee-chart"},
+        {"label": "Pre-licensing education", "value": "20 hours for property and 20 hours for casualty. Certificates are valid 180 days.", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Background check", "value": "BCI and FBI check through a WebCheck vendor, required for all resident applicants. Combined fees are capped at $72.25.", "source": "ODI, Background Check", "url": "https://insurance.ohio.gov/agents-and-agencies/agent-education/background-check"},
+        {"label": "Retakes", "value": "No limit on attempts. You cannot book a new appointment the same day.", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"label": "Continuing education", "value": "24 credits every 2 years, including 3 ethics credits", "source": "ODI, Major Lines Resident Individual", "url": "https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual"}
+      ],
+      "faqs": [
+        {"q": "How long is the Ohio property and casualty exam?", "a": "Series 11-36 has 150 questions and a 2.5-hour time limit. You need 70 percent to pass.", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"q": "How long are Ohio pre-licensing certificates good for?", "a": "180 calendar days from the date they are issued, so plan to test within that window.", "source": "PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI", "url": "https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf"},
+        {"q": "Does Ohio require a background check?", "a": "Yes. All resident applicants need a BCI and FBI background check through a WebCheck vendor. The combined fees are capped at $72.25.", "source": "ODI, Background Check", "url": "https://insurance.ohio.gov/agents-and-agencies/agent-education/background-check"}
+      ]
+    },
+    "GA": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Georgia Office of Insurance and Safety Fire Commissioner", "url": "https://oci.georgia.gov/get-insurance-agent-license"},
+      "summary": "Georgia's combined property and casualty exam allows 2.5 hours and costs $67 through Pearson VUE. You need an 8-hour course for each line within the last 12 months, and 70 percent to pass.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Exam length", "value": "Property or casualty alone: 2 hours. Combined property and casualty: 2.5 hours.", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Exam fee", "value": "$67", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Application fee", "value": "$120", "source": "Georgia OCI, Get a Resident Insurance Agent License", "url": "https://oci.georgia.gov/get-insurance-agent-license"},
+        {"label": "Pre-licensing education", "value": "8-hour property course and 8-hour casualty course, taken within the last 12 months", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Fingerprints", "value": "Required, submitted electronically for a criminal background check", "source": "Georgia OCI, Get a Resident Insurance Agent License", "url": "https://oci.georgia.gov/get-insurance-agent-license"},
+        {"label": "Retakes", "value": "Wait 14 days after your first and second failed attempts, then 60 days after each later attempt", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, including 3 hours of ethics, due by the end of your birth month (20 hours after 20 years of service)", "source": "Georgia OCI, Continuing Education", "url": "https://oci.georgia.gov/agents-agency-licensing/agent-licensing-renewals/continuing-education"}
+      ],
+      "faqs": [
+        {"q": "How long do I have to wait to retake the Georgia insurance exam?", "a": "14 days after your first and second failed attempts. After the third attempt and any later ones, the wait is 60 days.", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"q": "How many pre-licensing hours does Georgia require for property and casualty?", "a": "An 8-hour property course and an 8-hour casualty course, both taken within the last 12 months.", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"},
+        {"q": "What is the passing score in Georgia?", "a": "70 percent. The combined property and casualty exam allows 2.5 hours.", "source": "Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf"}
+      ]
+    },
+    "NC": {
+      "verified": "2026-10-17",
+      "dept": {"name": "North Carolina Department of Insurance", "url": "https://www.ncdoi.gov/licensees/agent-and-adjuster-licensing/become-insurance-agent/prelicensing"},
+      "summary": "North Carolina gives property and casualty as separate two-part Pearson VUE exams, $45 per attempt. Since October 2025, pre-licensing education no longer has to come before the exam.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"},
+        {"label": "Exam length", "value": "Property and casualty are separate exams. Each is a two-part exam with 1 hour 15 minutes for both parts.", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"},
+        {"label": "Exam fee", "value": "$45 per attempt", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"},
+        {"label": "Pre-licensing education", "value": "No longer required before the exam, effective October 1, 2025", "source": "NCDOI, Pre-Licensing Education Information Packet (Oct 2025)", "url": "https://www.ncdoi.gov/documents/agent-services/ple-packet-october-2025/open"},
+        {"label": "Fingerprints", "value": "Required for a state and federal criminal history check, with a $38 fee to NCDOI", "source": "NCDOI, Resident Pre-Licensing Requirements and Exemptions Chart", "url": "https://www.ncdoi.gov/documents/agent-services/resident-prelicensing-requirements-and-exemptions-chart/open"},
+        {"label": "Application processing fee", "value": "$44 per NIPR application, plus the state license fee", "source": "NCDOI, Checklist for Obtaining a License (Oct 2025)", "url": "https://ncdoi.gov/documents/agent-services/licensing-checklist-new-resident/download?attachment="},
+        {"label": "Deadline", "value": "Finish all license requirements within 6 months of applying, or the fees are forfeited", "source": "NCDOI, Checklist for Obtaining a License (Oct 2025)", "url": "https://ncdoi.gov/documents/agent-services/licensing-checklist-new-resident/download?attachment="},
+        {"label": "Retakes", "value": "Wait 24 hours before scheduling a retake", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"}
+      ],
+      "faqs": [
+        {"q": "Do I need pre-licensing education before the North Carolina property and casualty exam?", "a": "Not before the exam. Since October 1, 2025, pre-licensing no longer has to be completed before you take the state exam.", "source": "NCDOI, Pre-Licensing Education Information Packet (Oct 2025)", "url": "https://www.ncdoi.gov/documents/agent-services/ple-packet-october-2025/open"},
+        {"q": "How long are the North Carolina property and casualty exams?", "a": "Property and casualty are separate two-part exams. Each allows 1 hour 15 minutes for both parts.", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"},
+        {"q": "How soon can I retake the North Carolina exam?", "a": "Wait 24 hours before scheduling a retake. Each attempt costs $45.", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"}
+      ]
+    },
+    "MI": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Michigan Department of Insurance and Financial Services", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"},
+      "summary": "Michigan's combined property and casualty exam has 150 questions in 2.5 hours and costs $41 through PSI. The cut score is 74 percent, and you must pass within 180 days of applying.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"label": "Exam length", "value": "Combined property and casualty (16-81): 150 questions in 2.5 hours. Property or casualty alone: 100 questions in 2 hours.", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"label": "Passing score", "value": "Combined property and casualty: 74 percent. Property alone: 75 percent. Casualty alone: 74 percent.", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"label": "Exam fee", "value": "$41", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"label": "License fee", "value": "$10, plus a $5 transaction fee", "source": "DIFS, How to Become Licensed as a Resident Producer", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"},
+        {"label": "Pre-licensing education", "value": "Approved 20-hour classroom course or approved self-study course. The certificate is valid 12 months.", "source": "DIFS, How to Become Licensed as a Resident Producer", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"},
+        {"label": "Deadline", "value": "Pass the exam within 180 days of your application", "source": "DIFS, How to Become Licensed as a Resident Producer", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"},
+        {"label": "Retakes", "value": "You cannot book a new appointment on the same day you test", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"label": "Continuing education", "value": "24 credits every 2 years, including at least 3 in ethics", "source": "DIFS, Insurance Licensee Continuing Education FAQ", "url": "https://www.michigan.gov/difs/news-and-outreach/faq/insurance/ins-licensee-continuing-education"}
+      ],
+      "faqs": [
+        {"q": "What score do I need to pass the Michigan property and casualty exam?", "a": "74 percent on the combined property and casualty exam. Property alone needs 75 percent and casualty alone needs 74 percent.", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"q": "How many questions are on the Michigan property and casualty exam?", "a": "The combined exam has 150 questions in 2.5 hours. Property or casualty alone is 100 questions in 2 hours.", "source": "PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/2736"},
+        {"q": "How long do I have to pass after applying in Michigan?", "a": "180 days. If you do not pass within that window, you submit a new application and fee and reschedule.", "source": "DIFS, How to Become Licensed as a Resident Producer", "url": "https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer"}
+      ]
     }
   }
 }
