@@ -249,7 +249,7 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .explain .report{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
 .qnav{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
 .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
-@media (max-width:600px){.hint{display:none}}
+@media (max-width:600px),(hover:none){.hint{display:none}}
 .score{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .ring{--p:0;width:124px;height:124px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--wash) 0);display:grid;place-items:center;flex:none;border:2px solid var(--ink)}
 .ring div{width:96px;height:96px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-family:var(--head);font-size:30px;font-weight:800;border:2px solid var(--ink)}
