@@ -694,7 +694,7 @@ for s in STATES:
                      f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
     faqs = [
         (f"How much of the {nm} {x['name'].lower()} exam is state law?", state_law_share(x['slug'], s['code'], nm)),
-        (f"What does the {nm} state law section cover?", f"Common areas include {x['state_areas']}. This page covers: {', '.join(e(t) for t in topics)}."),
+        (f"What does the {nm} state law section cover?", f"Common areas include {x['state_areas']}. This page covers: {', '.join(topics)}."),
         ("Where do these state questions come from?", "Each state question is written from the state's statutes, regulations, or insurance department guidance, and the source is linked under the answer so you can read it yourself."),
         ("Do I still need the general questions?", f"Yes. Most of the exam is general {x['name'].lower()} knowledge. The full exam option here mixes {x['n']} general questions with the {nm} state law questions."),
     ]
