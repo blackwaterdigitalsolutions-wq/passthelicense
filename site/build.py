@@ -655,9 +655,9 @@ for s in STATES:
     {crumbs(p, [(f"states.html#{x['slug']}", 'States'), (None, nm)])}
     <h1>{e(nm)} {e(x['name'].lower())} practice exam</h1>
     <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {x['n']} general questions plus {s['n']} {e(nm)} state law questions, each with an explanation.</p>
-    {other_exams(p, s)}
   </div>
   <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}" data-title="Build your {e(nm)} practice exam"></div>
+  {other_exams(p, s)}
   <div class="ad-slot" data-ad="state-mid"></div>{facts_block}
   <section class="block narrow">
     <h2>{e(nm)} state law questions</h2>
