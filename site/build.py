@@ -34,7 +34,7 @@ SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
 STATE_SHARE_TEXT = 'about a quarter'
 SAMPLE_ID = 'L-073'  # question shown in the home page hero
 # Date shown at the top of each legal page. Change it only when that page's text changes.
-LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 14, 2026', 'terms.html': 'October 14, 2026'}
+LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 17, 2026', 'terms.html': 'October 14, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2']
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
 # Pass the License logo files (Check Seal, brand/pass-the-license/), copied to /assets/
@@ -138,6 +138,30 @@ for _fp in sorted(glob.glob(os.path.join(DATA, 'state_facts*.json'))):
             if not i.get('url', '').startswith('https://'):
                 raise SystemExit(f"{os.path.basename(_fp)} {code}: missing https source URL on {i.get('label') or i.get('q')}")
         FACTS[(_fx, code.upper())] = dict(st, facts=keep(st.get('facts', [])), faqs=keep(st.get('faqs', [])))
+
+# Exam mode's countdown runs at the real exam's pace when a state's "Exam length" fact gives a question
+# count and a time limit (seconds per question; unscored pretest items count, since they are timed too).
+# Anything that doesn't parse cleanly falls back to quiz.js's default pace.
+_WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4}
+def exam_pace(text):
+    t = text.lower().replace(',', '')
+    if 'combined' in t: t = t[t.index('combined'):]  # the combined exam is the one most people take
+    m = re.search(r'(\d+)\s+(?:scored\s+|total\s+|multiple-choice\s+|exam\s+)?(?:questions|items)', t)
+    if not m: return None
+    q = int(m.group(1))
+    extra = re.search(r'(?:plus|and)\s+(\d+)\s+(?:unscored|pretest|non-scored|experimental)', t[m.end():m.end() + 120])
+    if extra: q += int(extra.group(1))
+    rest = t[m.start():]
+    h = re.search(r'(\d+(?:\.\d+)?|one|two|three|four)\s*(?:hours?|hrs?)(?:\s*(?:and\s*)?(\d+)\s*min)?', rest)
+    mn = re.search(r'(\d+)\s*min', rest)
+    if h and (not mn or h.start() <= mn.start()):
+        v = h.group(1); secs = float(_WORDS.get(v, v)) * 3600 + (int(h.group(2)) * 60 if h.group(2) else 0)
+    elif mn: secs = int(mn.group(1)) * 60
+    else: return None
+    pace = round(secs / q)
+    return pace if 30 <= pace <= 180 else None
+PACE = {k: exam_pace(f['value']) for k, st in FACTS.items() for f in st['facts'] if f.get('label') == 'Exam length'}
+PACE = {k: v for k, v in PACE.items() if v}
 
 LINES = []
 for q in GEN:
@@ -676,7 +700,7 @@ for s in STATES:
     <h1>{e(nm)} {e(x['name'].lower())} practice exam</h1>
     <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {x['n']} general questions plus {s['n']} {e(nm)} state law questions, each with an explanation.</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}" data-title="Build your {e(nm)} practice exam"></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{f' data-pace="{PACE[(x["slug"], s["code"])]}"' if (x["slug"], s["code"]) in PACE else ''} data-title="Build your {e(nm)} practice exam"></div>
   {other_exams(p, s)}
   <div class="ad-slot" data-ad="state-mid"></div>{facts_block}
   <section class="block narrow">
@@ -824,7 +848,7 @@ legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'Ho
     <h3>No account required</h3>
     <p>You do not need an account to use the Site, and we do not ask for your name, email address, or other personal details to take a practice test. Your quiz answers are processed in your browser and are not sent to us.</p>
     <h3>On-device storage</h3>
-    <p>To help you review, the Site remembers which questions you missed by saving their question numbers in your browser's local storage on your own device. This data never leaves your device and is never sent to us. You can clear it at any time with the Clear button on any practice test, or by clearing this site's data in your browser settings.</p>
+    <p>To help you study, the Site saves a few things in your browser's local storage on your own device: the question numbers of questions you missed, so you can review them later; a test you have not finished, including your answers and the time used, so you can resume it; and whether you have already rated a test, so we do not ask again. This data never leaves your device and is never sent to us. You can clear missed questions with the Clear button and a saved test with the Discard button on any practice test, or clear all of it by clearing this site's data in your browser settings. A saved test is removed when you finish it and expires after 30 days.</p>
     <h3>Email correspondence</h3>
     <p>If you email us, we receive your email address and whatever you include in the message. We use it only to read and reply to your message. Emailing us does not add you to any mailing list.</p>
     <h3>Email list</h3>
