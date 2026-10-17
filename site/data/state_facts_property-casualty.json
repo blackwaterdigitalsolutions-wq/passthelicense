@@ -787,6 +787,102 @@
         {"q": "Can I sell auto and homeowners with just one Wisconsin license?", "a": "You need either both the property and casualty authorities or the personal lines authority.", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"},
         {"q": "How long do I have to apply after passing in Wisconsin?", "a": "180 days.", "source": "PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7174"}
       ]
+    },
+    "CO": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Colorado Division of Insurance", "url": "https://doi.colorado.gov/"},
+      "summary": "Colorado requires 50 hours of pre-licensing for property and casualty, including 3 hours of ethics. The Pearson VUE exam costs $41, and passing scores are valid for one year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Exam fee", "value": "$41 per licensing exam", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Exam format", "value": "Property: 50 general + 25 Colorado scored questions. Casualty: 50 general + 31 Colorado scored questions. Each section adds 5 pretest questions.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Pre-licensing education", "value": "50 hours for property, casualty, combined property and casualty, or personal lines, including 3 hours of ethics. The training is valid for one year.", "source": "Colorado DOI, Regulation 1-2-05: Insurance Producer Prelicensing Education Requirements", "url": "https://doi.colorado.gov/sites/doi/files/documents/Regulation-1-2-05-Insurance-Producer-Prelicensing-Education-Requirements-For-Residents.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake. You cannot book it at the test center.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Score valid for", "value": "One year from the exam date. Your license application must reach Pearson within that year.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2 years after your first renewal, including 3 hours of ethics and 3 hours on homeowners coverage for property or personal lines producers", "source": "Colorado DOI, Regulation 1-2-04: Continuing Education Requirements", "url": "https://doi.colorado.gov/sites/doi/files/documents/Regulations-1-2-04-Continuing-Education-Requirements-For-Licensed-Insurance-Producers-Including-Public-Adjusters.pdf"}
+      ],
+      "faqs": [
+        {"q": "How many pre-licensing hours does Colorado require for property and casualty?", "a": "50 hours, including 3 hours of insurance ethics. If you add another line, the ethics hours only need to be taken once.", "source": "Colorado DOI, Regulation 1-2-05: Insurance Producer Prelicensing Education Requirements", "url": "https://doi.colorado.gov/sites/doi/files/documents/Regulation-1-2-05-Insurance-Producer-Prelicensing-Education-Requirements-For-Residents.pdf"},
+        {"q": "How long is a Colorado passing score good for?", "a": "One year from the exam date. Your license application must reach Pearson within that year.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"q": "What continuing education do Colorado property agents need?", "a": "24 hours every two years after the first renewal, including 3 hours of ethics and 3 hours on homeowners insurance coverage.", "source": "Colorado DOI, Regulation 1-2-04: Continuing Education Requirements", "url": "https://doi.colorado.gov/sites/doi/files/documents/Regulations-1-2-04-Continuing-Education-Requirements-For-Licensed-Insurance-Producers-Including-Public-Adjusters.pdf"}
+      ]
+    },
+    "MN": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Minnesota Department of Commerce", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"},
+      "summary": "Minnesota's combined property and casualty exam allows 3 hours and costs $45 through PSI. You need 20 hours of pre-licensing per line, and exam results are good for three years.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Exam fee", "value": "$45 for property, casualty, or the combined exam", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Exam length", "value": "Property or casualty alone: 2 hours. Combined property and casualty: 3 hours.", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Pre-licensing education", "value": "20 hours per line of authority for first-time applicants", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Fingerprints", "value": "Required. Electronic fingerprinting at a PSI site costs $66.75.", "source": "Minnesota Commerce, Resident Producers", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"},
+        {"label": "Result valid for", "value": "Three years from the exam date", "source": "Minnesota Commerce, Resident Producers", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"},
+        {"label": "Retakes", "value": "You cannot book a new exam on the same day you test", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"label": "Continuing education", "value": "24 hours each licensing period, including 3 hours of ethics", "source": "Minnesota Statutes, Section 60K.56", "url": "https://www.revisor.mn.gov/statutes/cite/60K.56"}
+      ],
+      "faqs": [
+        {"q": "How long is the Minnesota property and casualty exam?", "a": "The combined exam allows 3 hours. Property or casualty alone allows 2 hours. Each costs $45.", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
+        {"q": "How long are Minnesota exam results valid?", "a": "Three years from the exam date.", "source": "Minnesota Commerce, Resident Producers", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"},
+        {"q": "What if I take the Minnesota exam before finishing pre-licensing?", "a": "The results will not count, even if you pass. Finish the 20 hours per line first.", "source": "Minnesota Commerce, Resident Producers", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"}
+      ]
+    },
+    "SC": {
+      "verified": "2026-10-17",
+      "dept": {"name": "South Carolina Department of Insurance", "url": "https://doi.sc.gov/664/Producer-License"},
+      "summary": "South Carolina's combined property, casualty, surety and marine exam has 140 questions in 165 minutes and costs $59 through Pearson VUE. You get up to 6 attempts per exam in a year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE (since May 1, 2023)", "source": "South Carolina Department of Insurance, Producer License", "url": "https://doi.sc.gov/664/Producer-License"},
+        {"label": "Exam fee", "value": "$59 per exam", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"label": "Exam length", "value": "Combined property, casualty, surety and marine: 140 questions, 165 minutes. Property or casualty alone: 80 questions, 120 minutes.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"label": "Passing score", "value": "70 on a scaled score", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake. Up to 6 attempts per exam in a one-year period.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"label": "Result valid for", "value": "One year. You can apply 48 hours after you pass.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"label": "Continuing education", "value": "24 hours to keep a resident license active", "source": "South Carolina Department of Insurance, Producer License", "url": "https://doi.sc.gov/664/Producer-License"}
+      ],
+      "faqs": [
+        {"q": "How long is the South Carolina property and casualty exam?", "a": "The combined property, casualty, surety and marine exam has 140 questions in 165 minutes. Property or casualty alone is 80 questions in 120 minutes.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"q": "How many times can I take the South Carolina exam?", "a": "Up to six times per exam in a one-year period, waiting 24 hours between attempts.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"},
+        {"q": "When can I apply after passing in South Carolina?", "a": "48 hours after you pass. Passing results are valid for one year.", "source": "Pearson VUE, South Carolina Insurance Licensing Candidate Handbook", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf"}
+      ]
+    },
+    "AL": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Alabama Department of Insurance", "url": "https://aldoi.gov/"},
+      "summary": "Alabama's combined property and casualty exam has 150 questions in 180 minutes, and you need 105 correct to pass. The University of Alabama gives the exams, and pre-licensing is no longer required.",
+      "facts": [
+        {"label": "Exam provider", "value": "University of Alabama, as exam administrator for the Department of Insurance", "source": "Alabama DOI, 2025 Alabama Insurance Examination Report", "url": "https://aldoi.gov/PDF/Licensing/2025InsExamReport.pdf"},
+        {"label": "Exam fee", "value": "Single-line exam: $50. Combined property and casualty: $75.", "source": "University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)", "url": "https://training.ua.edu/insurance-testing/"},
+        {"label": "Exam length", "value": "Combined property and casualty: 150 questions, 180 minutes. Property only: 100 questions, 120 minutes. Casualty only: 125 questions, 150 minutes.", "source": "Alabama DOI, Property and Casualty Producer Examination Content Outline", "url": "https://aldoi.gov/PDF/Licensing/PCOutline.pdf"},
+        {"label": "Passing score", "value": "Combined: 105 correct. Property only: 70 correct. Casualty only: 87 correct.", "source": "Alabama DOI, Property and Casualty Producer Examination Content Outline", "url": "https://aldoi.gov/PDF/Licensing/PCOutline.pdf"},
+        {"label": "Pre-licensing education", "value": "No longer required as of January 1, 2024", "source": "University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)", "url": "https://training.ua.edu/insurance-testing/"},
+        {"label": "Retakes", "value": "No wait after a first or third failed attempt. Wait 90 days after a second, and 180 days after a fourth.", "source": "University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)", "url": "https://training.ua.edu/insurance-testing/"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, including 3 hours of ethics", "source": "Alabama DOI, Continuing Education FAQ", "url": "https://aldoi.gov/ContinuingEd/FAQ.aspx"}
+      ],
+      "faqs": [
+        {"q": "How many questions do I need right to pass the Alabama property and casualty exam?", "a": "105 out of 150 on the combined exam. Property alone needs 70 of 100, and casualty alone needs 87 of 125.", "source": "Alabama DOI, Property and Casualty Producer Examination Content Outline", "url": "https://aldoi.gov/PDF/Licensing/PCOutline.pdf"},
+        {"q": "Do I need a pre-licensing course in Alabama?", "a": "No. As of January 1, 2024, Alabama no longer requires a pre-licensing certificate.", "source": "University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)", "url": "https://training.ua.edu/insurance-testing/"},
+        {"q": "How long do I wait to retake the Alabama exam?", "a": "No wait after a first or third failed attempt, 90 days after a second, and 180 days after a fourth.", "source": "University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)", "url": "https://training.ua.edu/insurance-testing/"}
+      ]
+    },
+    "LA": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Louisiana Department of Insurance", "url": "https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements"},
+      "summary": "Louisiana's combined property and casualty exam costs $58 through PSI at a test center, with no pre-licensing requirement. Continuing education includes 3 hours on flood.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI, at test centers only (no remote testing)", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"label": "Exam fee", "value": "Property or casualty alone: $36. Combined property and casualty: $58.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"label": "Retakes", "value": "No limit on attempts within one year. You cannot book a new exam on the same day.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"label": "Fingerprints", "value": "Required for property, casualty and personal lines producer licenses", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"label": "Continuing education", "value": "24 hours, including 3 hours of ethics and 3 hours of flood. Starting with July 2027 renewals, 2 hours of legislative updates are also required.", "source": "Louisiana Department of Insurance, Continuing Education Requirements", "url": "https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements"}
+      ],
+      "faqs": [
+        {"q": "How much does the Louisiana property and casualty exam cost?", "a": "$58 for the combined exam, or $36 for property or casualty alone.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"q": "Can I take the Louisiana insurance exam online?", "a": "No. Since July 8, 2024, exams are given only at PSI testing locations.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
+        {"q": "What continuing education do Louisiana property and casualty producers need?", "a": "24 hours, including 3 hours of ethics and 3 hours of flood. From July 2027 renewals, 2 of the hours must be legislative updates in insurance law.", "source": "Louisiana Department of Insurance, Continuing Education Requirements", "url": "https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements"}
+      ]
     }
   }
 }
