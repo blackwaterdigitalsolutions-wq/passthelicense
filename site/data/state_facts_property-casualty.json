@@ -382,6 +382,109 @@
         {"q": "How long do I have to apply after passing in DC?", "a": "One year from passing the exam.", "source": "Pearson VUE, District of Columbia Insurance Licensing Candidate Handbook (Sep 2022, rev Dec 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"},
         {"q": "How much continuing education does DC require?", "a": "24 credit hours each license period, including at least 3 in ethics, before the license expires.", "source": "DC Department of Insurance, Securities and Banking, Continuing Education FAQ", "url": "https://disb.dc.gov/sites/default/files/u74236/ce_frequently_asked_questions.pdf"}
       ]
+    },
+    "CA": {
+      "verified": "2026-10-17",
+      "dept": {"name": "California Department of Insurance", "url": "https://www.insurance.ca.gov/0200-industry/"},
+      "summary": "California's combined property and casualty exam has 150 questions in 3 hours, and you need 60 percent to pass. PSI runs the exams, and every new agent is fingerprinted.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI. Schedule online or by phone at (833) 518-7456.", "source": "CDI, Examination Information", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/"},
+        {"label": "Exam length", "value": "Combined property and casualty: 150 questions in 3 hours. Property or casualty alone: 75 questions in 1.5 hours each.", "source": "CDI, Examinations: Time Limit and Number of Questions", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/ExamTimesandQuestion.cfm"},
+        {"label": "Passing score", "value": "60 percent", "source": "CDI, Examinations: Time Limit and Number of Questions", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/ExamTimesandQuestion.cfm"},
+        {"label": "Exam fee", "value": "$55", "source": "CDI, Licensing Fees", "url": "https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm"},
+        {"label": "PSI convenience fee", "value": "$43, charged by PSI on top of the exam fee", "source": "CDI, Examination Information", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/"},
+        {"label": "License filing fee", "value": "$188 for a property and casualty broker-agent", "source": "CDI, Licensing Fees", "url": "https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm"},
+        {"label": "Fingerprints", "value": "Required. PSI sites can take them.", "source": "CDI, Examination Information", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/"},
+        {"label": "Retakes", "value": "Reschedule through PSI and pay the exam fee again", "source": "CDI, Rescheduling and Retaking the Examination", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/rescheduling.cfm"}
+      ],
+      "faqs": [
+        {"q": "What score do I need to pass the California property and casualty exam?", "a": "60 percent. The combined exam has 150 questions and a 3-hour time limit.", "source": "CDI, Examinations: Time Limit and Number of Questions", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/ExamTimesandQuestion.cfm"},
+        {"q": "How much does it cost to get a California property and casualty license?", "a": "Plan on about $286 in state and testing fees: the $55 exam fee, PSI's $43 convenience fee, and the $188 license filing fee. Fingerprinting and any course cost extra.", "source": "CDI, Licensing Fees", "url": "https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm"},
+        {"q": "Can I take property and casualty as separate exams in California?", "a": "Yes. Property and casualty are each 75 questions in 1.5 hours, or you can take the combined 150-question exam in 3 hours.", "source": "CDI, Examinations: Time Limit and Number of Questions", "url": "https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/ExamTimesandQuestion.cfm"}
+      ]
+    },
+    "TX": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Texas Department of Insurance", "url": "https://www.tdi.texas.gov/agent/general-property-apply.html"},
+      "summary": "Texas gives the general lines property and casualty license one Pearson VUE exam with a general section and a Texas law section. You get fingerprinted through IdentoGO and apply within a year of passing.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "TDI, General lines - property and casualty", "url": "https://www.tdi.texas.gov/agent/general-property-apply.html"},
+        {"label": "Exam length", "value": "130 scored questions (100 general, 30 Texas law) plus 15 unscored pretest questions, in 150 minutes", "source": "Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf"},
+        {"label": "Exam fee", "value": "$49", "source": "Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf"},
+        {"label": "License fee", "value": "$50 for a resident agent license ($150 for a temporary license)", "source": "TDI, General lines - property and casualty", "url": "https://www.tdi.texas.gov/agent/general-property-apply.html"},
+        {"label": "Fingerprints", "value": "Required for most applicants, through IdentoGO", "source": "TDI, General lines - property and casualty", "url": "https://www.tdi.texas.gov/agent/general-property-apply.html"},
+        {"label": "Applying after the exam", "value": "Apply within 1 year of passing or retake the exam", "source": "TDI, General lines - property and casualty", "url": "https://www.tdi.texas.gov/agent/general-property-apply.html"},
+        {"label": "Retakes", "value": "You can schedule a new exam within one day. No limit on attempts.", "source": "Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, including 3 hours of ethics. At least half must be classroom or classroom equivalent.", "source": "TDI, Agent continuing education", "url": "https://tdi.texas.gov/agent/agcehome.html"}
+      ],
+      "faqs": [
+        {"q": "How many questions are on the Texas property and casualty exam?", "a": "130 scored questions: 100 on general insurance knowledge and 30 on Texas law, plus 15 unscored pretest questions mixed in. You get 150 minutes.", "source": "Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf"},
+        {"q": "How soon can I retake the Texas exam if I fail?", "a": "You can schedule a new exam within one day, and there is no limit on attempts. You pay the $49 exam fee each time.", "source": "Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf"},
+        {"q": "How long do I have to apply after passing?", "a": "One year. If you do not submit your license application within a year of passing, you have to take the exam again.", "source": "TDI, General lines - property and casualty", "url": "https://www.tdi.texas.gov/agent/general-property-apply.html"}
+      ]
+    },
+    "FL": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Florida Department of Financial Services", "url": "https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/qualifications"},
+      "summary": "Florida's 2-20 General Lines license takes a 200-hour approved property and casualty course. The exam is 160 scored questions in 3 hours at a Pearson VUE test center, and a passing score is good for one year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE, at a physical test center only (no online proctoring for new reservations)", "source": "Florida DFS, Examinations", "url": "https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams"},
+        {"label": "Questions", "value": "160 scored questions plus 15 pretest questions on the General Lines exam", "source": "Pearson VUE, Florida Insurance Examination Content Outlines", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121003.pdf"},
+        {"label": "Time limit", "value": "3 hours", "source": "Pearson VUE, Florida Insurance Candidate Handbook (Aug 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "Pearson VUE, Florida Insurance Candidate Handbook (Aug 2024)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf"},
+        {"label": "Exam fee", "value": "$44, paid to the exam vendor", "source": "Florida DFS, Fees and Payment Methods", "url": "https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees"},
+        {"label": "Application fee", "value": "$50, plus a $5 license ID fee", "source": "Florida DFS, Fees and Payment Methods", "url": "https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees"},
+        {"label": "Fingerprints", "value": "Required. $52.50, paid to the fingerprinting vendor.", "source": "Florida DFS, Fees and Payment Methods", "url": "https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees"},
+        {"label": "Pre-licensing education", "value": "200-hour approved property and casualty course, completed within 4 years of applying", "source": "Florida DFS, 2-20 Resident General Lines license requirements", "url": "https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-20-resident-general-lines.pdf"},
+        {"label": "Retakes", "value": "Up to 5 attempts at the same exam in a 12-month period", "source": "Florida DFS, Examinations", "url": "https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams"},
+        {"label": "Score valid for", "value": "1 year from the date you pass", "source": "Florida DFS, Examinations", "url": "https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams"},
+        {"label": "Continuing education", "value": "24 hours every 2 years, due by the end of your birth month", "source": "Florida DFS, 2-20 Resident General Lines license requirements", "url": "https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-20-resident-general-lines.pdf"}
+      ],
+      "faqs": [
+        {"q": "How many hours of pre-licensing do I need for the Florida 2-20 license?", "a": "200 hours in an approved property and casualty course, finished within four years of your application date. Some work experience and designations qualify instead.", "source": "Florida DFS, 2-20 Resident General Lines license requirements", "url": "https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-20-resident-general-lines.pdf"},
+        {"q": "How many questions are on the Florida 2-20 exam?", "a": "160 scored questions plus 15 unscored pretest questions. You get 3 hours and need 70 percent to pass.", "source": "Pearson VUE, Florida Insurance Examination Content Outlines", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121003.pdf"},
+        {"q": "Can I take the Florida insurance exam online?", "a": "No. Florida candidates can only reserve a seat at a physical Pearson VUE test center. Online proctoring is not available for new reservations.", "source": "Florida DFS, Examinations", "url": "https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams"},
+        {"q": "How many times can I take the Florida exam?", "a": "Up to five attempts at the same exam within 12 months, paying the exam fee each time.", "source": "Florida DFS, Examinations", "url": "https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams"}
+      ]
+    },
+    "NY": {
+      "verified": "2026-10-17",
+      "dept": {"name": "New York State Department of Financial Services", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_pc_br"},
+      "summary": "New York's property and casualty agent or broker license takes 90 hours of pre-licensing education and a PSI exam passed within 2 years of applying. You need 70 percent to pass.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, New York Insurance Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/7228"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, New York Insurance Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/7228"},
+        {"label": "Exam fee", "value": "$40, forfeited if you do not test within 1 year", "source": "PSI, New York Insurance Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/7228"},
+        {"label": "License fee", "value": "$80 for a New York resident", "source": "NY DFS, Licensing Application: Property and Casualty Agent or Broker", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_pc_br"},
+        {"label": "Pre-licensing education", "value": "90 hours for property and casualty agent or broker. 40 hours for personal lines.", "source": "NY DFS, Agent and Broker Prelicensing Education", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/prelicensing_education"},
+        {"label": "Exam valid for", "value": "Pass the exam within 2 years of applying for the license", "source": "NY DFS, Licensing Application: Property and Casualty Agent or Broker", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_pc_br"},
+        {"label": "Retakes", "value": "No new appointment on the same day. Call PSI the next day; you may retest as soon as the following day.", "source": "PSI, New York Insurance Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/7228"},
+        {"label": "Continuing education", "value": "15 credits per licensing period, including at least 1 hour of flood insurance for property and casualty licensees", "source": "NY DFS, Continuing Education", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/continuing_education"}
+      ],
+      "faqs": [
+        {"q": "How many pre-licensing hours does New York require for property and casualty?", "a": "90 hours for a property and casualty agent or broker license, or 40 hours for personal lines.", "source": "NY DFS, Agent and Broker Prelicensing Education", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/prelicensing_education"},
+        {"q": "How long do I have to apply after passing the New York exam?", "a": "You must have passed the PSI exam within 2 years of applying for the license.", "source": "NY DFS, Licensing Application: Property and Casualty Agent or Broker", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_pc_br"},
+        {"q": "How much continuing education do New York property and casualty agents need?", "a": "15 credits each licensing period, including at least one hour of flood insurance.", "source": "NY DFS, Continuing Education", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/continuing_education"}
+      ]
+    },
+    "PA": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Pennsylvania Insurance Department", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees"},
+      "summary": "Pennsylvania offers a combined PSI property and casualty exam for $55, or property and casualty as separate $45 exams. Fingerprinting comes last: you register with IdentoGO only after you pass and apply.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI. Schedule on the PID PSI site or at 1-888-818-5822.", "source": "PID, Initial Insurance Producer Licensing Process", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process"},
+        {"label": "Exam fee", "value": "Combined property and casualty: $55. Property and allied lines, or casualty and allied lines, alone: $45 each.", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"},
+        {"label": "License fee", "value": "$55 for a Pennsylvania resident", "source": "PID, Initial Insurance Producer Licensing Process", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process"},
+        {"label": "Fingerprints", "value": "Required for new resident licenses, at an IdentoGO center. Register only after you pass the exam and apply.", "source": "PID, Initial Insurance Producer Licensing Process", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process"},
+        {"label": "Retakes", "value": "No limit on attempts. You cannot retest the same day.", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"},
+        {"label": "Continuing education", "value": "At least 24 credit hours each 2-year licensing cycle", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"}
+      ],
+      "faqs": [
+        {"q": "Is the Pennsylvania property and casualty exam one test or two?", "a": "Either. PSI offers a combined property and casualty exam for $55, or property and casualty as separate exams for $45 each.", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"},
+        {"q": "When do I get fingerprinted in Pennsylvania?", "a": "After you pass the exam and submit your license application. PID says not to book an IdentoGO appointment before then.", "source": "PID, Initial Insurance Producer Licensing Process", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process"},
+        {"q": "How many times can I retake the Pennsylvania exam?", "a": "As many as you need. There is no limit, but you cannot retest on the same day.", "source": "PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7286"}
+      ]
     }
   }
 }
