@@ -346,3 +346,4 @@ footer.site .fine a{color:#fff}
 .cell.flag::after{content:"";position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:var(--hl);border:2px solid var(--paper)}
 .cell.cur{outline:3px solid var(--link);outline-offset:2px}
 .warn{color:var(--bad);font-weight:700;font-size:15px;margin:0 0 12px}
+.loaderr{margin:12px 0 0}

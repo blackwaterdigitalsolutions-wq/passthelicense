@@ -117,6 +117,7 @@
       h+=seg('count','Questions',[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
     }
     h+='<button type="button" class="btn block" data-act="start">Start '+(fixedSec?'practicing':'test')+'</button>'+
+       '<p class="warn loaderr" data-r="loaderr" role="alert" hidden></p>'+
        '<div class="saved" data-r="saved" hidden></div><div class="histbox" data-r="hist" hidden></div></div>';
 
     root.innerHTML=h+
@@ -188,6 +189,10 @@
     function clearRun(){try{localStorage.removeItem(RUNKEY);}catch(e){}}
     // a saved test, rebuilt from question IDs; anything stale (over 30 days, or a question that has
     // since changed or left the bank) is dropped rather than resumed wrong
+    // state question IDs carry the state code: TX-001 (Life and Health), PC-TX-001 (Property and Casualty)
+    function idState(id){var m=/^(?:PC-)?([A-Z]{2})-\d+$/.exec(id||'');return m?m[1]:'';}
+    // Returns the saved run, null, or {pending:code} when it needs a state file that isn't loaded yet.
+    // A save is only cleared when its questions are really gone, never because a file failed to load.
     function loadRun(){
       var d=null; try{d=JSON.parse(localStorage.getItem(RUNKEY)||'null');}catch(e){}
       if(!d) return null;
@@ -195,14 +200,28 @@
       var qs=[];
       for(var i=0;i<d.qs.length;i++){
         var a=d.qs[i],q=BYID[a[0]];
+        if(!q){var sc=idState(a[0]);if(sc&&!stateLoaded(sc)&&!_resumeTried[sc])return {pending:sc};}
         if(!q||!a[1]||a[1].length!==q.c.length){clearRun();return null;}
         qs.push({src:q,order:a[1],choices:a[1].map(function(j){return q.c[j];}),answer:a[1].indexOf(q.a),pick:a[2]===null||a[2]===undefined?null:a[2],flag:!!a[3]});
       }
       return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0};
     }
+    var _resumeTried={};  // state files already loaded for a saved run, so a missing question isn't retried forever
     function syncResume(){
       var box=r('resume'); if(!box) return;
-      var s=loadRun(); box.hidden=!s;
+      var s=loadRun();
+      if(s&&s.pending){
+        var code=s.pending;
+        ensureState(code,function(err){
+          if(!err){_resumeTried[code]=true;syncResume();return;}
+          box.hidden=false;
+          box.innerHTML='<p><b>You have a test in progress.</b> We couldn\'t load the '+esc(STATES[code]||code)+' questions it needs. Check your connection and try again.</p>'+
+            '<div class="actions"><button type="button" class="btn" data-act="resume-retry">Try again</button>'+
+            '<button type="button" class="linkbtn" data-act="discard">Discard it</button></div>';
+        });
+        return;
+      }
+      box.hidden=!s;
       if(!s){box.innerHTML='';return;}
       var done=s.qs.filter(function(x){return x.pick!==null;}).length;
       box.innerHTML='<p><b>You have a test in progress.</b> '+done+' of '+s.qs.length+' answered, '+s.mode+' mode'+
@@ -211,8 +230,10 @@
         '<button type="button" class="linkbtn" data-act="discard">Discard it</button></div>';
     }
     function say(msg){var l=r('live');if(l)l.textContent=msg;}
+    // a visible message under the Start button (the live region above sits in the hidden quiz view)
+    function loadErr(code){var el=r('loaderr');if(!el)return;el.textContent=code?"Couldn't load "+(STATES[code]||code)+" questions. Check your connection and try again.":'';el.hidden=!code;}
 
-    root.addEventListener('change',function(e){if(e.target.getAttribute('data-key')==='state'){opts.state=e.target.value;ensureState(opts.state,function(){});}});
+    root.addEventListener('change',function(e){if(e.target.getAttribute('data-key')==='state'){opts.state=e.target.value;loadErr('');ensureState(opts.state,function(){});}});
     root.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b||!root.contains(b)) return;
       if(b.hasAttribute('data-go')){run.i=+b.getAttribute('data-go');saveRun();showGrid(false);return;}
@@ -221,29 +242,25 @@
       if(b.hasAttribute('data-k')){choose(+b.getAttribute('data-k'));return;}
       var act=b.getAttribute('data-act');
       if(act==='start'){
-        var _st=opts.state;
+        var _st=opts.state; loadErr('');
         if(_st&&!stateLoaded(_st)){
           b.disabled=true; var _lbl=b.textContent; b.textContent='Loading '+(STATES[_st]||_st)+' questions...';
           ensureState(_st,function(err){
             b.disabled=false; b.textContent=_lbl;
-            if(err){say("Couldn't load "+(STATES[err]||err)+" questions. Check your connection and try again.");return;}
+            if(err){loadErr(err);b.focus();return;}
             start(build(),opts.mode);
           });
-        } else {
-          ensureState(_st,function(err){
-            if(err){say("Couldn't load "+(STATES[err]||err)+" questions. Check your connection and try again.");return;}
-            start(build(),opts.mode);
-          });
-        }
+        } else start(build(),opts.mode);
       }
       else if(act==='clearhist'){try{localStorage.removeItem(HKEY);}catch(e){} syncHist();}
+      else if(act==='resume-retry') syncResume();
       else if(act==='next') next();
       else if(act==='prev'){if(run.i>0){run.i--;saveRun();render();}}
       else if(act==='quit'){if(run.qs.some(function(x){return x.pick!==null;}))showLeave(true);else{clearRun();clearInterval(timer);view('setup');}}
       else if(act==='leave-save'){saveRun();clearInterval(timer);view('setup');}
       else if(act==='leave-discard'){clearRun();clearInterval(timer);view('setup');}
       else if(act==='leave-cancel') showLeave(false);
-      else if(act==='resume'){var sv=loadRun();if(sv)begin(sv);}
+      else if(act==='resume'){var sv=loadRun();if(sv&&!sv.pending)begin(sv);else syncResume();}
       else if(act==='discard'){clearRun();syncResume();}
       else if(act==='flag') toggleFlag();
       else if(act==='grid') showGrid(true);
@@ -451,11 +468,7 @@
     window.addEventListener('pagehide',stash);
     document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')stash();});
     syncLine(); syncSaved();
-    (function(){
-      var _ss=''; try{var _d=JSON.parse(localStorage.getItem(RUNKEY)||'null');_ss=_d&&_d.st;}catch(e){}
-      if(_ss&&!stateLoaded(_ss)) ensureState(_ss,function(){syncResume();});
-      else syncResume();
-    })();
+    syncResume(); // loads a saved run's state file first when it needs one
     return api;
   }
 
