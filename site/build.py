@@ -562,7 +562,7 @@ def test_faqs(x):
     ("Can I add my state's laws?", f"Yes. Choose your state in the setup and {STATE_SHARE_TEXT} of your test will be state law questions, similar to the real exam. Or use your state's page for state-specific study."
      if x['states'] else f"Not yet. {x['name']} state law questions are being written now. Until they are ready, this test covers the general {x['name'].lower()} concepts that every state's exam has in common."),
     ("What score should I aim for?", "Most states pass at about 70 percent. Consistently scoring 80 percent or higher on 100-question practice exams is a good sign you are ready."),
-    ("Are the questions in the same order every time?", "No. Questions and answer choices are shuffled on every attempt, so you learn the concept instead of memorizing a position."),
+    ("Are the questions in the same order every time?", "No. Questions are shuffled on every attempt, so you learn the concept instead of memorizing a position. Answer choices are shuffled too, except choices that are numbers or dollar amounts, which are listed smallest to largest the way real exams do it."),
 ]
 def test_page(fname, x, lines, label, h1, title, desc, intro):
     tops = [t for t in TOPICS if t['line'] in lines]
