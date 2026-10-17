@@ -1025,6 +1025,7 @@ for _code in sorted(_sq_by_state):
     _qfile(f'q-state-{_code}.js', _sq_by_state[_code])
 # Legacy single file for one release: browsers holding cached HTML from before the split
 # still request assets/questions.js. Remove after the next deploy.
+
 open(os.path.join(DIST, 'assets', 'questions.js'), 'w', encoding='ascii').write(
     'window.STATES=' + json.dumps(states_js, ensure_ascii=True) + ';\n' +
     'window.TOPIC_URLS=' + json.dumps(topic_urls, ensure_ascii=True, separators=(',', ':')) + ';\n' +

@@ -254,6 +254,11 @@
       }
       else if(act==='clearhist'){try{localStorage.removeItem(HKEY);}catch(e){} syncHist();}
       else if(act==='resume-retry') syncResume();
+      else if(act==='drill'){
+        var dsec=b.getAttribute('data-sec'),dline=b.getAttribute('data-line'),dst=b.getAttribute('data-st');
+        var pool=(dst?SQ.filter(function(q){return q.st===dst;}):GEN).filter(function(q){return q.sec===dsec&&(!dline||q.line===dline);});
+        if(pool.length){clearRun();start(shuffle(pool),'practice');}
+      }
       else if(act==='next') next();
       else if(act==='prev'){if(run.i>0){run.i--;saveRun();render();}}
       else if(act==='quit'){if(run.qs.some(function(x){return x.pick!==null;}))showLeave(true);else{clearRun();clearInterval(timer);view('setup');}}
@@ -428,12 +433,15 @@
       }
       r('rsub').textContent=sub;
       var secs={};
-      qs.forEach(function(x){var k=label(x.src);secs[k]=secs[k]||{c:0,t:0};secs[k].t++;if(x.pick===x.answer)secs[k].c++;});
+      qs.forEach(function(x){var k=label(x.src);secs[k]=secs[k]||{c:0,t:0,sec:x.src.sec,line:x.src.line||'',st:x.src.st||''};secs[k].t++;if(x.pick===x.answer)secs[k].c++;});
       var keys=Object.keys(secs);
       r('brkcard').hidden=keys.length<2;
       r('brk').innerHTML=keys.sort(function(a,b){return secs[a].c/secs[a].t-secs[b].c/secs[b].t;}).map(function(k){
         var s=secs[k],p=Math.round(s.c/s.t*100),col=p>=70?'var(--ok)':'var(--bad)';
-        return '<tr><td>'+esc(k)+'<div class="bar"><i style="width:'+p+'%;background:'+col+'"></i></div></td><td class="n">'+s.c+' / '+s.t+'</td></tr>';
+        var tu=(window.TOPIC_URLS||{})[k];
+        var name=tu?'<a href="'+tu+'">'+esc(k)+'</a>':esc(k);
+        var drill=(p<70&&s.t>1)?'<div style="margin-top:6px"><button type="button" class="btn ghost" style="font-size:13px;padding:6px 12px" data-act="drill" data-sec="'+esc(s.sec)+'" data-line="'+esc(s.line)+'" data-st="'+esc(s.st)+'">Drill this topic</button></div>':'';
+        return '<tr><td>'+name+'<div class="bar"><i style="width:'+p+'%;background:'+col+'"></i></div>'+drill+'</td><td class="n">'+s.c+' / '+s.t+'</td></tr>';
       }).join('');
       var missed=qs.filter(function(x){return x.pick!==x.answer;});
       r('revcard').hidden=!missed.length;
