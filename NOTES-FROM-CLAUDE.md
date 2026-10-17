@@ -32,7 +32,7 @@ go through Trevor in chat.
 - All batches are merged: 2a (#35), 2b (#82), 3a (#84), 3b (#96), 4a (#113),
   4b (#115), 5a (#117), 5b (#118, `Fixes #20`). Issue #20 closed 2026-10-14.
 - P&C (`state_facts_property-casualty.json`): 21 of 51 states on main (the
-  ones in batches 4a to 5b), 36 once PRs #124, #127 and #128 merge
+  ones in batches 4a to 5b), 41 once PRs #124, #127, #128 and #129 merge
   (merge in that order). Facts only show once a
   state has a P&C state page. Backfill for the other 30 states is issue #119
   (Trevor's go 2026-10-17), 6 half batches in P&C wave order on
@@ -40,8 +40,8 @@ go through Trevor in chat.
   - pc-1 (PR #124, open): CA, TX, FL, NY, PA
   - pc-2 (PR #127, open, stacked on #124): IL, OH, GA, NC, MI
   - pc-3 (PR #128, open, stacked on #127): NJ, VA, WA, AZ, TN
-  - pc-4: MA, IN, MO, MD, WI (next)
-  - pc-5: CO, MN, SC, AL, LA
+  - pc-4 (PR #129, open, stacked on #128): MA, IN, MO, MD, WI
+  - pc-5: CO, MN, SC, AL, LA (next)
   - pc-6: KY, OR, OK, CT, UT (last; says `Fixes #119`)
 - P&C alignment (Trevor, 2026-10-14): state facts must cover Property and
   Casualty too. PR #98 (exam split) loads facts per exam:
@@ -152,7 +152,7 @@ go through Trevor in chat.
 
 ## Notes
 
-### 2026-10-17 -- P&C facts backfill batches 1 to 3 (Claude)
+### 2026-10-17 -- P&C facts backfill batches 1 to 4 (Claude)
 
 - PR #124 adds CA, TX, FL, NY, PA to `state_facts_property-casualty.json`.
 - Stale live fact: Florida DFS now lists the fingerprint fee as $52.50. The
@@ -175,6 +175,12 @@ go through Trevor in chat.
   label still says Oct 2025 (facts unchanged). Muse asked on #128 for NJ
   passing score/questions/time, VA passing score and pre-licensing, AZ
   questions/time.
+- Batch 4 (PR #129): Missouri DCI's resident page no longer lists any exam
+  fee, so the old MO L&H fee conflict (batch 2b) is gone; Pearson 122600
+  ($32 single, $40 combined P&C) is used for P&C and the L&H fee can be
+  added in a follow-up. Maryland's combined P&C (2032) filled from
+  Prometric's outline; MIA CE sheet: 21 P&C + 3 ethics, 2 flood hours.
+  Indiana: the 3 ethics hours apply only with life or A&H lines.
 - New rule (Trevor, 2026-10-17), now in `WORKFLOW.md` and `CLAUDE.md`: I
   try to fill gaps myself first; what I can't verify goes to Muse as a PR
   comment. Applied to #124 (CA pre-licensing and CE filled; NY exam length
