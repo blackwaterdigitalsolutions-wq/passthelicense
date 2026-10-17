@@ -33,8 +33,15 @@
     var title=root.getAttribute('data-title')||'Build your test';
     var GEN=ALL.filter(function(q){return !q.st&&(!lines.length||lines.indexOf(q.line)>-1)&&(!fixedSec||q.sec===fixedSec);});
     var stateCodes=Object.keys(STATES).filter(function(c){return SQ.some(function(q){return q.st===c;});}).sort(function(a,b){return STATES[a]<STATES[b]?-1:1;});
-    var opts={line:'all',mode:'practice',count:fixedSec?'all':'25',state:fixedState,content:'mix'};
+    var opts={line:'all',mode:'practice',count:fixedSec?'all':'25',state:fixedState,content:'mix',timer:'on'};
     var run=null,timer=null;
+    // Exam mode counts down at the real exam's pace when build.py found one for this state (data-pace,
+    // seconds per question); otherwise about 72 seconds a question, which is 2 hours for 100.
+    var PACE=+root.getAttribute('data-pace')||72;
+    var BYID={}; ALL.forEach(function(q){BYID[q.id]=q;});
+    // A test in progress is saved on this device as you go (issue #135), one slot per quiz on a page,
+    // so Quit, a refresh, or a closed tab can pick up where it left off. The clock pauses while away.
+    var RUNKEY='ptl-run:'+location.pathname+((mount.k=(mount.k||0)+1)>1?'#'+mount.k:'');
 
     function genPool(){return GEN.filter(function(q){return opts.line==='all'||q.line===opts.line;});}
     function statePool(){return opts.state?SQ.filter(function(q){return q.st===opts.state;}):[];}
@@ -45,10 +52,11 @@
         list.map(function(it){return '<button type="button" data-val="'+esc(it[0])+'" aria-pressed="'+(String(opts[key])===it[0])+'">'+esc(it[1])+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</button>';}).join('')+'</div></div>';
     }
     var presentLines=lines.filter(function(l){return lineCount(l)>0;});
-    var h='<div class="card setup" data-v="setup"><h2>'+esc(title)+'</h2>';
+    var h='<div class="card setup" data-v="setup"><h2>'+esc(title)+'</h2><div class="resume" data-r="resume" hidden></div>';
+    var timerSeg='<div data-wrap="timer" hidden>'+seg('timer','Timer',[['on','Timed',(root.getAttribute('data-pace')?'Real exam pace':'About 72 sec a question')],['off','Untimed','No clock']])+'</div>';
     if(fixedSec){
       h+='<p class="sub">'+GEN.length+' questions on this topic. Practice mode shows the answer and explanation after each question.</p>';
-      h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Scored at the end']]);
+      h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Scored at the end']])+timerSeg;
     } else {
       h+='<p class="sub">Pick what to study and how you want to be quizzed.</p>';
       if(fixedState){
@@ -64,7 +72,7 @@
         h+='<div class="field"><label class="l" for="st-'+(mount.n=(mount.n||0)+1)+'">Add state law questions</label><select class="select" id="st-'+mount.n+'" data-key="state"><option value="">None, general questions only</option>'+
           stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted" style="display:block;margin-top:6px;font-size:12px">State law is about a quarter of a mixed exam, similar to the real test.</small></div>';
       }
-      h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']]);
+      h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
       h+=seg('count','Questions',[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
     }
     h+='<button type="button" class="btn block" data-act="start">Start '+(fixedSec?'practicing':'test')+'</button>'+
@@ -72,11 +80,21 @@
 
     root.innerHTML=h+
       '<div data-v="quiz" hidden>'+
-        '<div class="qbar"><span data-r="count"></span><span data-r="timer" hidden></span><button type="button" class="quit" data-act="quit">Quit</button></div>'+
+        '<div class="qbar"><span data-r="count"></span><span class="timer" data-r="timer" hidden></span><button type="button" class="quit" data-act="quit">Quit</button></div>'+
+        '<p class="sr-only" data-r="live" aria-live="assertive"></p>'+
         '<div class="progress" aria-hidden="true"><i data-r="prog"></i></div>'+
-        '<div class="card"><div class="qsec" data-r="sec"></div><p class="qtext" data-r="text"></p><div class="choices" data-r="choices"></div><div class="explain" data-r="explain" role="status" hidden></div></div>'+
-        '<div class="qnav"><button type="button" class="btn ghost" data-act="prev">Back</button><button type="button" class="btn" data-act="next">Next</button></div>'+
-        '<div class="hint">Keyboard: A to D to answer, Enter for next</div>'+
+        '<div class="card leave" data-r="leave" hidden><h3>Leave this test?</h3><p>Your answers are saved on this device, so you can pick up where you left off.</p>'+
+          '<div class="actions"><button type="button" class="btn" data-act="leave-save">Save and leave</button><button type="button" class="btn ghost" data-act="leave-discard">Discard test</button><button type="button" class="linkbtn" data-act="leave-cancel">Keep going</button></div></div>'+
+        '<div class="card qgrid" data-r="gridpane" hidden><h2>Review your test</h2><p class="sub" data-r="gridsum"></p>'+
+          '<div class="legend" aria-hidden="true"><span><i class="a"></i>Answered</span><span><i></i>Unanswered</span><span><i class="f"></i>Flagged</span></div>'+
+          '<div class="cells" data-r="cells"></div><p class="warn" data-r="gridwarn" hidden></p>'+
+          '<div class="actions"><button type="button" class="btn" data-act="submit">Submit exam</button><button type="button" class="btn ghost" data-act="backq">Back to question</button></div></div>'+
+        '<div data-r="qpane">'+
+          '<div class="card"><div class="qsec" data-r="sec"></div><p class="qtext" data-r="text"></p><div class="choices" data-r="choices"></div><div class="explain" data-r="explain" role="status" hidden></div></div>'+
+          '<div class="qtools" data-r="tools" hidden><button type="button" class="flagbtn" data-act="flag" aria-pressed="false">Flag for review</button><button type="button" class="linkbtn" data-act="grid">See all questions</button></div>'+
+          '<div class="qnav"><button type="button" class="btn ghost" data-act="prev">Back</button><button type="button" class="btn" data-act="next">Next</button></div>'+
+          '<div class="hint" data-r="hint">Keyboard: A to D to answer, Enter for next</div>'+
+        '</div>'+
       '</div>'+
       '<div data-v="results" hidden>'+
         '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle"></h2><p data-r="rsub"></p></div></div></div>'+
@@ -97,7 +115,7 @@
     function $(sel){return root.querySelector(sel);}
     function r(name){return $('[data-r="'+name+'"]');}
     function view(v){
-      if(v==='setup') syncSaved();
+      if(v==='setup'){syncSaved();syncResume();}
       ['setup','quiz','results'].forEach(function(x){$('[data-v="'+x+'"]').hidden=x!==v;});
       active=v==='quiz'?api:(active===api?null:active);
       var top=root.getBoundingClientRect().top; if(top<0||top>window.innerHeight*0.5) root.scrollIntoView({block:'start'});
@@ -115,19 +133,63 @@
         '<div class="actions"><button type="button" class="btn ghost" data-act="saved">Review my misses</button>'+
         '<button type="button" class="linkbtn" data-act="clearsaved">Clear list</button></div>':'';
     }
-    function syncLine(){var w=$('[data-wrap="line"]');if(w)w.hidden=(opts.content==='state');}
+    function syncLine(){var w=$('[data-wrap="line"]');if(w)w.hidden=(opts.content==='state');var t=$('[data-wrap="timer"]');if(t)t.hidden=(opts.mode!=='exam');}
+
+    function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=('0'+s%60).slice(-2);return h?h+':'+('0'+m).slice(-2)+':'+x:m+':'+x;}
+    function elapsed(){return run?Date.now()-run.t0:0;}
+    function saveRun(){
+      if(!run||run.done) return;
+      try{localStorage.setItem(RUNKEY,JSON.stringify({v:1,mode:run.mode,i:run.i,el:elapsed(),lim:run.lim,at:Date.now(),
+        qs:run.qs.map(function(x){return [x.src.id,x.order,x.pick,x.flag?1:0];})}));}catch(e){}
+    }
+    function clearRun(){try{localStorage.removeItem(RUNKEY);}catch(e){}}
+    // a saved test, rebuilt from question IDs; anything stale (over 30 days, or a question that has
+    // since changed or left the bank) is dropped rather than resumed wrong
+    function loadRun(){
+      var d=null; try{d=JSON.parse(localStorage.getItem(RUNKEY)||'null');}catch(e){}
+      if(!d) return null;
+      if(d.v!==1||!d.qs||!d.qs.length||Date.now()-(d.at||0)>30*864e5){clearRun();return null;}
+      var qs=[];
+      for(var i=0;i<d.qs.length;i++){
+        var a=d.qs[i],q=BYID[a[0]];
+        if(!q||!a[1]||a[1].length!==q.c.length){clearRun();return null;}
+        qs.push({src:q,order:a[1],choices:a[1].map(function(j){return q.c[j];}),answer:a[1].indexOf(q.a),pick:a[2]===null||a[2]===undefined?null:a[2],flag:!!a[3]});
+      }
+      return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0};
+    }
+    function syncResume(){
+      var box=r('resume'); if(!box) return;
+      var s=loadRun(); box.hidden=!s;
+      if(!s){box.innerHTML='';return;}
+      var done=s.qs.filter(function(x){return x.pick!==null;}).length;
+      box.innerHTML='<p><b>You have a test in progress.</b> '+done+' of '+s.qs.length+' answered, '+s.mode+' mode'+
+        (s.lim?', '+fmt(s.lim-Math.floor(s.el/1000))+' left on the clock':'')+'. Starting a new test replaces it.</p>'+
+        '<div class="actions"><button type="button" class="btn" data-act="resume">Resume test</button>'+
+        '<button type="button" class="linkbtn" data-act="discard">Discard it</button></div>';
+    }
+    function say(msg){var l=r('live');if(l)l.textContent=msg;}
 
     root.addEventListener('change',function(e){if(e.target.getAttribute('data-key')==='state')opts.state=e.target.value;});
     root.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b||!root.contains(b)) return;
+      if(b.hasAttribute('data-go')){run.i=+b.getAttribute('data-go');saveRun();showGrid(false);return;}
       var s=b.closest('.seg');
       if(s){s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});opts[s.getAttribute('data-key')]=b.getAttribute('data-val');syncLine();return;}
       if(b.hasAttribute('data-k')){choose(+b.getAttribute('data-k'));return;}
       var act=b.getAttribute('data-act');
       if(act==='start') start(build(),opts.mode);
       else if(act==='next') next();
-      else if(act==='prev'){if(run.i>0){run.i--;render();}}
-      else if(act==='quit'){var n=run.qs.filter(function(x){return x.pick!==null;}).length;if(n&&!confirm('Quit this test? Your progress will be lost.'))return;clearInterval(timer);view('setup');}
+      else if(act==='prev'){if(run.i>0){run.i--;saveRun();render();}}
+      else if(act==='quit'){if(run.qs.some(function(x){return x.pick!==null;}))showLeave(true);else{clearRun();clearInterval(timer);view('setup');}}
+      else if(act==='leave-save'){saveRun();clearInterval(timer);view('setup');}
+      else if(act==='leave-discard'){clearRun();clearInterval(timer);view('setup');}
+      else if(act==='leave-cancel') showLeave(false);
+      else if(act==='resume'){var sv=loadRun();if(sv)begin(sv);}
+      else if(act==='discard'){clearRun();syncResume();}
+      else if(act==='flag') toggleFlag();
+      else if(act==='grid') showGrid(true);
+      else if(act==='backq') showGrid(false);
+      else if(act==='submit') finish(false);
       else if(act==='retry') start(shuffle(run.missed),'practice');
       else if(act==='again') view('setup');
       else if(act==='fb-good') sendFeedback('good','');
@@ -151,18 +213,63 @@
       var idx=[0,1,2,3];
       var ordered=q.c.every(function(c){return /^[\$\d]/.test(c);});
       var order=ordered?idx:shuffle(idx);
-      return {src:q,choices:order.map(function(i){return q.c[i];}),answer:order.indexOf(q.a),pick:null};
+      return {src:q,order:order,choices:order.map(function(i){return q.c[i];}),answer:order.indexOf(q.a),pick:null,flag:false};
     }
     function start(list,mode){
       if(!list.length) return;
-      run={qs:list.map(prep),i:0,mode:mode,t0:Date.now()};
+      var lim=(mode==='exam'&&opts.timer!=='off')?list.length*PACE:0;
+      begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0});
+    }
+    // runs a fresh or resumed test; a resumed one restarts the clock from the time already used
+    function begin(st){
+      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,grid:false,warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
       clearInterval(timer);
-      r('timer').hidden=mode!=='exam';
-      if(mode==='exam'){tick();timer=setInterval(tick,1000);}
-      view('quiz');render();
+      var exam=run.mode==='exam',t=r('timer');
+      t.hidden=!exam; t.classList.toggle('low',run.warned);
+      r('tools').hidden=!exam;
+      r('hint').textContent='Keyboard: A to D to answer, Enter for next'+(exam?', F to flag':'');
+      r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
+      if(exam){tick();timer=setInterval(tick,1000);}
+      saveRun(); view('quiz'); render();
       if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
     }
-    function tick(){var s=Math.floor((Date.now()-run.t0)/1000);r('timer').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+    function tick(){
+      if(!run||run.done) return;
+      var s=Math.floor(elapsed()/1000),t=r('timer');
+      if(run.lim){
+        var left=run.lim-s;
+        if(left<=0){t.textContent='0:00 left';finish(true);return;}
+        t.textContent=fmt(left)+' left';
+        if(left<=300&&!run.warned){run.warned=true;t.classList.add('low');say('5 minutes left on the clock');}
+      } else t.textContent=fmt(s);
+      if(s%10===0) saveRun();
+    }
+    function showLeave(on){
+      r('leave').hidden=!on; r('qpane').hidden=on||run.grid; r('gridpane').hidden=on||!run.grid;
+      if(on){var b=$('[data-act="leave-save"]');if(b)b.focus();}
+    }
+    function toggleFlag(){
+      if(!run||run.mode!=='exam'||run.grid) return;
+      var it=run.qs[run.i]; it.flag=!it.flag; saveRun(); render();
+    }
+    // exam mode's question grid: jump anywhere, see what's unanswered or flagged, then submit
+    function showGrid(on){
+      run.grid=on; r('leave').hidden=true; r('qpane').hidden=on; r('gridpane').hidden=!on;
+      if(on) renderGrid(); else render();
+      if(root.getBoundingClientRect().top<0) root.scrollIntoView({block:'start'});
+      if(on){var c=$('.cell.cur')||$('[data-act="submit"]');if(c)c.focus();}
+    }
+    function renderGrid(){
+      var qs=run.qs,ans=0,fl=0;
+      r('cells').innerHTML=qs.map(function(x,k){
+        var a=x.pick!==null; if(a)ans++; if(x.flag)fl++;
+        return '<button type="button" class="cell'+(a?' answered':'')+(x.flag?' flag':'')+(k===run.i?' cur':'')+'" data-go="'+k+'" aria-label="Question '+(k+1)+', '+(a?'answered':'unanswered')+(x.flag?', flagged':'')+'">'+(k+1)+'</button>';
+      }).join('');
+      var un=qs.length-ans,w=r('gridwarn');
+      r('gridsum').textContent=ans+' answered, '+un+' unanswered, '+fl+' flagged. Tap a number to go back to it.';
+      w.hidden=!un; w.textContent=un?(un===1?'1 unanswered question counts':un+' unanswered questions count')+' as wrong.':'';
+      $('[data-act="submit"]').textContent=un?'Submit with '+un+' unanswered':'Submit exam';
+    }
     function render(){
       var it=run.qs[run.i],q=it.src,n=run.qs.length;
       var shown=run.mode==='practice'&&it.pick!==null;
@@ -185,20 +292,29 @@
           '<a class="report" href="mailto:'+CONTACT+'?subject='+encodeURIComponent('Question '+q.id)+'">Report a problem with this question</a>';
         ex.hidden=false;
       } else ex.hidden=true;
-      var prev=$('[data-act="prev"]'),nx=$('[data-act="next"]');
+      var prev=$('[data-act="prev"]'),nx=$('[data-act="next"]'),fb=$('[data-act="flag"]');
       prev.style.visibility=run.i===0?'hidden':'visible';
       var last=run.i===n-1;
-      nx.textContent=last?(run.mode==='exam'?'Finish and score':'See results'):'Next';
-      nx.disabled=it.pick===null;
+      nx.textContent=last?(run.mode==='exam'?'Review and submit':'See results'):'Next';
+      nx.disabled=it.pick===null&&run.mode!=='exam'; // exam mode lets you skip and come back, like the real test
+      if(fb){fb.setAttribute('aria-pressed',it.flag?'true':'false');fb.textContent=it.flag?'Flagged for review':'Flag for review';}
     }
     function choose(k){
+      if(!run||run.grid||!r('leave').hidden) return;
       var it=run.qs[run.i];if(run.mode==='practice'&&it.pick!==null)return;
       it.pick=k; if(run.mode==='practice') record(it.src.id,k===it.answer);
-      render();
+      saveRun(); render();
     }
-    function next(){var it=run.qs[run.i];if(it.pick===null)return;if(run.i<run.qs.length-1){run.i++;render();if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});}else finish();}
-    function finish(){
-      clearInterval(timer);
+    function next(){
+      if(!run||run.grid||!r('leave').hidden) return;
+      var it=run.qs[run.i];if(it.pick===null&&run.mode!=='exam')return;
+      if(run.i<run.qs.length-1){run.i++;saveRun();render();if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});}
+      else if(run.mode==='exam') showGrid(true);
+      else finish(false);
+    }
+    function finish(timeup){
+      clearInterval(timer); run.done=true; clearRun();
+      r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
       if(run.mode==='exam') run.qs.forEach(function(x){if(x.pick!==null)record(x.src.id,x.pick===x.answer);});
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
       var pct=Math.round(correct/n*100),pass=pct>=70;
@@ -207,7 +323,10 @@
       var seal=r('seal'); if(seal) seal.hidden=!pass; // Pass the License seal on a passing score
       r('rtitle').textContent=pct>=80?'Exam ready on this set':pass?'Passing, keep building':'Not passing yet';
       var sub=correct+' of '+n+' correct. Most state exams pass at about 70%.';
-      if(run.mode==='exam'){var s=Math.floor((Date.now()-run.t0)/1000);sub+=' Time: '+Math.floor(s/60)+'m '+(s%60)+'s.';}
+      if(run.mode==='exam'){
+        var s=Math.floor(elapsed()/1000); if(run.lim) s=Math.min(s,run.lim);
+        sub=(timeup?'Time ran out. ':'')+sub+' Time: '+Math.floor(s/60)+'m '+(s%60)+'s'+(run.lim?' of '+Math.floor(run.lim/60)+'m'+(run.lim%60?' '+run.lim%60+'s':''):'')+'.';
+      }
       r('rsub').textContent=sub;
       var secs={};
       qs.forEach(function(x){var k=label(x.src);secs[k]=secs[k]||{c:0,t:0};secs[k].t++;if(x.pick===x.answer)secs[k].c++;});
@@ -221,7 +340,7 @@
       r('revcard').hidden=!missed.length;
       $('[data-act="retry"]').hidden=!missed.length;
       r('review').innerHTML=missed.map(function(x){
-        return '<div class="ritem"><div class="rq">'+esc(x.src.q)+'</div><div class="ra">Your answer: '+esc(x.choices[x.pick])+'</div><div class="rc">Correct: '+esc(x.choices[x.answer])+'</div><div class="re">'+esc(x.src.e)+'</div></div>';
+        return '<div class="ritem"><div class="rq">'+esc(x.src.q)+'</div><div class="ra">Your answer: '+(x.pick===null?'No answer':esc(x.choices[x.pick]))+'</div><div class="rc">Correct: '+esc(x.choices[x.answer])+'</div><div class="re">'+esc(x.src.e)+'</div></div>';
       }).join('');
       run.missed=missed.map(function(x){return x.src;});
       // feedback card (issue #91): subtle, one card, remembered on this device so it never nags
@@ -245,8 +364,11 @@
       if(!FEEDBACK_ENDPOINT){ if(rating==='good'){done();} else {location.href=mailtoLink();done();} return; }
       postJSON(FEEDBACK_ENDPOINT,{rating:rating,note:note,page:location.pathname,score:pct}).then(done,failed);
     }
-    var api={choose:choose,next:next,isOn:function(){return !$('[data-v="quiz"]').hidden;}};
-    syncLine(); syncSaved();
+    var api={choose:choose,next:next,flag:toggleFlag,isOn:function(){return !$('[data-v="quiz"]').hidden;}};
+    function stash(){if(run&&!run.done&&api.isOn())saveRun();}
+    window.addEventListener('pagehide',stash);
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')stash();});
+    syncLine(); syncSaved(); syncResume();
     return api;
   }
 
@@ -255,6 +377,7 @@
     var t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT')) return;
     var k=L.indexOf(e.key.toUpperCase()); if(k<0) k=['1','2','3','4'].indexOf(e.key);
     if(k>-1){active.choose(k);e.preventDefault();}
+    else if(e.key==='f'||e.key==='F'){active.flag();e.preventDefault();}
     else if(e.key==='Enter'&&!(t&&t.tagName==='BUTTON'&&t.offsetParent!==null)){active.next();e.preventDefault();}
   });
 
