@@ -180,6 +180,14 @@ for x in EXAMS:
         STATES.append({'code': c, 'name': nm, 'exam': x, 'qs': qs, 'n': len(qs),
                        'page': f"states/{slugify(nm)}-{slugify(x['name'])}-practice-exam.html"})
 STATE_PAGE = {(s['exam']['slug'], s['code']): s for s in STATES}
+
+# Coverage wording follows the data: an exam with every jurisdiction says so, one still filling in
+# says "N states so far", and the "not listed / more coming" notes show only while something is missing.
+JURISDICTIONS = [c for c in STATE_NAMES if c != 'PR']  # 50 states plus DC
+def complete(x): return set(JURISDICTIONS) <= set(x['states'])
+def states_phrase(x): return 'all 50 states plus DC' if complete(x) else f"{len(x['states'])} states"
+ALL_LISTED = set(JURISDICTIONS) <= {s['code'] for s in STATES}  # every state has at least one exam's state law
+INCOMPLETE = [x for x in EXAMS if not complete(x)]
 N_GEN, N_STATE = len(GEN), len(STATEQ)
 
 # ---------------------------------------------------------------- layout
@@ -338,9 +346,9 @@ def state_soon(p, x, nm=''):
             f'<p>{where}{e(x["name"])} state law questions are being written now. Until they are ready, the '
             f'<a href="{p}{x["page"]}">general {e(x["name"].lower())} practice test</a> covers what every state\'s exam has in common.</p></div>')
 
-def state_law(p, x):
+def state_law(p, x, az=True):
     """State picker for one exam, or the coming-soon note when it has no state questions yet."""
-    return state_quick(p, x) if x['states'] else state_soon(p, x)
+    return state_quick(p, x, az) if x['states'] else state_soon(p, x)
 
 POPULAR = ['CA', 'TX', 'FL', 'NY', 'PA', 'IL', 'OH', 'GA']  # largest states first
 
@@ -354,27 +362,32 @@ def state_grid(p, exam=None):
         out += f'<div class="sgroup"><h3>{letter}</h3>{rows}</div>'
     return f'<div class="states">{out}</div>'
 
-def state_quick(p, exam=None):
-    """Compact picker (home, test and topic pages): big-state cards, then one-tap A-Z state buttons."""
+def state_quick(p, exam=None, az=True):
+    """Compact picker (test and topic pages): big-state cards, then one-tap A-Z state buttons.
+    az=False (home) keeps only the big-state cards and a link to the full list, to keep the page short."""
     ss = sorted([s for s in STATES if not exam or s['exam'] is exam], key=lambda s: s['name'])
     by_code = {s['code']: s for s in ss}
     pop = [by_code[c] for c in POPULAR if c in by_code]
     cards = ''.join(f'<a href="{p}{s["page"]}"><b>{e(s["name"])}</b><span>{s["n"]} state questions</span></a>' for s in pop)
     btns = ''.join(f'<a href="{p}{s["page"]}" title="{e(s["name"])}" aria-label="{e(s["name"])} practice exam">{s["code"]}</a>' for s in ss)
+    if not az:
+        label = 'all 50 states plus DC' if exam and complete(exam) else f'all {len(ss)} states'
+        return (f'<div class="spop">{cards}</div>'
+                f'<p class="note"><a href="{p}states.html{"#" + exam["slug"] if exam else ""}">See {label}</a></p>')
     return (f'<div class="spop">{cards}</div>'
-            f'<p class="az-label">All {len(ss)} states, A-Z</p><div class="az">{btns}</div>'
+            f'<p class="az-label">{"All 50 states plus DC" if exam and complete(exam) else f"{len(ss)} states"}, A-Z</p><div class="az">{btns}</div>'
             f'<p class="note"><a href="{p}states.html{"#" + exam["slug"] if exam else ""}">See every state with question counts</a></p>')
 
 def state_law_all(p):
     """State law for pages that are not tied to one exam (home): one labeled block per exam,
     a picker where state questions exist and a coming-soon note where they do not."""
-    if len(EXAMS) == 1: return state_law(p, EXAMS[0])
-    return ''.join(f'<div class="xblock"><h3>{e(x["name"])}</h3>{state_law(p, x)}</div>' for x in EXAMS)
+    if len(EXAMS) == 1: return state_law(p, EXAMS[0], az=False)
+    return ''.join(f'<div class="xblock"><h3>{e(x["name"])}</h3>{state_law(p, x, az=False)}</div>' for x in EXAMS)
 
 def exam_cards(p, include_soon=True):
     out = '<div class="exams">'
     for x in EXAMS:
-        extra = f' Plus state law for {len(x["states"])} states.' if x['states'] else ' State law questions coming soon.'
+        extra = f' Plus state law for {states_phrase(x)}.' if x['states'] else ' State law questions coming soon.'
         out += (f'<a class="exam" href="{p}{x["page"]}"><span class="pill">Available</span><h3>{e(x["name"])}</h3>'
                 f'<p>{e(x["desc"])} {x["n"]} questions.{extra}</p><span class="go">Start practicing</span></a>')
     if include_soon:
@@ -399,6 +412,7 @@ soon_names = [d['name'] for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x 
 # ---------------------------------------------------------------- home
 def _and(names): return names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
 def _state_law_status(x):
+    if complete(x): return f"{x['name']} state law questions are available for all 50 states plus DC"
     return (f"{x['name']} state law questions are available for {len(x['states'])} states so far, and more are being added"
             if x['states'] else f"{x['name']} state law questions are coming soon")
 home_faqs = [
@@ -409,6 +423,11 @@ home_faqs = [
     ("How many questions are on the insurance license exam?", "It depends on your state, the license, and the testing provider. Combined exams such as life and health or property and casualty often have 100 to 150 scored questions. Check your state's candidate handbook for the exact count and time limit."),
     ("Are these the actual exam questions?", "No. These are original practice questions written to match the concepts on the exam. Real exam questions are confidential, so be wary of anyone claiming to sell them."),
 ]
+# Home page study links: one card per Line (Life, Health, Property, Casualty) instead of every topic,
+# pointing at that Line's section of the topics page. Topic pages stay linked from topics.html.
+home_topic_links = ''.join(
+    f'<a href="topics.html#{slugify(line)}">{e(line)}<span>{len(ts)} topics, {sum(t["n"] for t in ts)} questions</span></a>'
+    for x in EXAMS for line in x['all_lines'] for ts in [[t for t in TOPICS if t['line'] == line]] if ts)
 exams_block = (f'<section class="block"><h2>Choose your exam</h2>{exam_cards("", include_soon=False)}<p class="note">Coming later: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>'
                if len(EXAMS) > 1 else
                f'<section class="block"><h2>More exams on the way</h2><p class="sub">{e(MAIN["name"])} is live now. Next up: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>')
@@ -436,7 +455,7 @@ body = f'''
         {exam_pick}
         <label for="hs">Which state are you testing in?</label>
         <div class="row">
-          <select id="hs" name="state" required><option value="" disabled selected>Choose your state</option>{state_opts}<option value="other">My state isn't listed</option></select>
+          <select id="hs" name="state" required><option value="" disabled selected>Choose your state</option>{state_opts}{'' if ALL_LISTED else '<option value="other">My state is not listed</option>'}</select>
           <button class="btn go" type="submit">Start practicing</button>
         </div>
         <p class="pick-note" data-pick-note hidden></p>
@@ -454,7 +473,7 @@ body = f'''
     <h2>State practice exams</h2>
     <p class="sub">General questions plus that state's insurance laws, each one linked to the statute or regulation it comes from.</p>
     {state_law_all('')}
-    <p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state's exam has in common.</p>
+    {'' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>'}
   </section>
 
   <section class="block">
@@ -470,7 +489,8 @@ body = f'''
   <section class="block">
     <h2>Study by topic</h2>
     <p class="sub">Every section of {'the ' + MAIN['name'].lower() + ' exam' if len(EXAMS) == 1 else 'each exam'}. Each topic has a short quiz and every question with its answer.</p>
-    <div class="xcols">{''.join(f'<div class="xblock"><h3><a href="topics.html#{x["slug"]}">{e(x["name"])}</a></h3>{topic_grid("", x, "h4")}</div>' for x in EXAMS)}</div>
+    <div class="tlist">{home_topic_links}</div>
+    <p class="note"><a href="topics.html">See every topic</a></p>
   </section>
 </div></div>
 <div class="wrap">
@@ -682,21 +702,25 @@ for s in STATES:
 
 general_links_short = (f'<a href="{MAIN["page"]}">practice test</a>' if len(EXAMS) == 1 else
     'practice test for your exam (' + ' or '.join(f'<a href="{x["page"]}">{e(x["name"])}</a>' for x in EXAMS) + ')')
+# "More states are being added" names only the exams still filling in; the "Don't see your state?"
+# box shows only while some jurisdiction has no state law page for any exam.
+states_adding = (' ' + _and([x['name'] for x in INCOMPLETE]) + ' state law questions are being added.') if INCOMPLETE else ''
+not_listed = ('' if ALL_LISTED else f'''<section class="block narrow prose">
+    <h2>Don't see your state?</h2>
+    <p>Use the general {general_links_short} for now. It covers the concepts on every state's exam. Want your state added sooner? Email <a href="mailto:{CONTACT}?subject=State%20request">{CONTACT}</a>.</p>
+  </section>''')
 body = f'''
 <div class="wrap">
   <div class="page-head">
     {crumbs('', [(None, 'States')])}
     <h1>State practice exams</h1>
-    <p class="lede">Each state page mixes general exam questions with that state's insurance laws, about the same mix as the real test. More states are being added.</p>
+    <p class="lede">Each state page mixes general exam questions with that state's insurance laws, about the same mix as the real test.{states_adding}</p>
     {exam_jump(EXAMS)}
   </div>
   {''.join(f'<section class="block exam-sec" id="{x["slug"]}"><h2>{e(x["name"])}</h2>' +
-           (f'<p class="sub">{len(x["states"])} states so far.</p>{state_grid("", x)}' if x['states'] else state_soon('', x)) +
+           (f'<p class="sub">{"All 50 states plus DC." if complete(x) else str(len(x["states"])) + " states so far."}</p>{state_grid("", x)}' if x['states'] else state_soon('', x)) +
            '</section>' for x in EXAMS)}
-  <section class="block narrow prose">
-    <h2>Don't see your state?</h2>
-    <p>Use the general {general_links_short} for now. It covers the concepts on every state's exam. Want your state added sooner? Email <a href="mailto:{CONTACT}?subject=State%20request">{CONTACT}</a>.</p>
-  </section>
+  {not_listed}
 </div>'''
 FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests | Pass the License',
     'Free state-specific insurance licensing practice exams with state law questions, explanations, and sources.',
