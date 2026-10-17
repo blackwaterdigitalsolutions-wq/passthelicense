@@ -216,9 +216,11 @@
       var m=t.match(/\$?\s*(\d+(?:\.\d+)?)/);
       if(!m) return null;
       var v=parseFloat(m[1]), rest=t.slice(m.index+m[0].length).toLowerCase();
+      var mag=rest.match(/^\s*(thousand|million|billion)\b/);
+      if(mag) v*= {thousand:1e3,million:1e6,billion:1e9}[mag[1]];
       if(/^\s*\$/.test(c)) return {v:v,k:'$'};
       if(/%|percent/.test(rest)) return {v:v,k:'%'};
-      var um=rest.match(/^\s*(second|minute|hour|day|week|month|year)/);
+      var um=rest.match(/^\s*(?:calendar\s+)?(second|minute|hour|day|week|month|year)/);
       if(um) return {v:v*{second:1/86400,minute:1/1440,hour:1/24,day:1,week:7,month:30,year:365}[um[1]],k:'t'};
       return {v:v,k:'#'};
     }
@@ -227,7 +229,7 @@
       if(vals.some(function(x){return !x;})) return shuffle(idx);
       var k=vals[0].k;
       if(!vals.every(function(x){return x.k===k;})) return shuffle(idx);
-      return idx.slice().sort(function(a,b){return vals[a].v-vals[b].v;});
+      return shuffle(idx).sort(function(a,b){return vals[a].v-vals[b].v;});
     }
     function prep(q){
       var idx=[0,1,2,3];
