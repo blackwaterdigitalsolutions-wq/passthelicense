@@ -158,6 +158,21 @@ Claude never merges its own pull requests.
 - One correct answer; the Answer column holds the letter (A-D).
 - Explanations are one to two sentences, plain language.
 
+## Missing or unclear facts (Trevor, 2026-10-17)
+
+Applies to question waves, state facts batches, and any other sourced content.
+
+- Claude first tries to fill a gap itself: other official pages, the current
+  vendor handbook or content outline, statutes and rules. Anything filled
+  still needs a word-for-word check against an official source.
+- What Claude still can't verify (a blocked site, a document it can't open, a
+  conflict between official sources) stays off the page or hidden as
+  Secondary, and Claude leaves a comment on the pull request for Muse. The
+  comment lists each gap, the URL to open, and exactly what to look for.
+- Muse tries those items with a browser (a review step, not a rebuild) and
+  replies on the pull request with the exact wording and URL. Claude adds the
+  rows. If Muse can't find an official source either, the item stays off.
+
 ## Site changes
 
 - Site code and design belong to Claude: changes arrive as pull requests,

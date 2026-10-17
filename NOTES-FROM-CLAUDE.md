@@ -167,6 +167,12 @@ go through Trevor in chat.
   pre-licensing no longer has to come before the exam, but NCDOI's
   exemptions chart still lists 20 hours per P&C line; the page uses the
   packet's wording only.
+- New rule (Trevor, 2026-10-17), now in `WORKFLOW.md` and `CLAUDE.md`: I
+  try to fill gaps myself first; what I can't verify goes to Muse as a PR
+  comment. Applied to #124 (CA pre-licensing and CE filled; NY exam length
+  and TX pre-licensing asked of Muse) and #127 (IL length, questions, score
+  and retakes filled; NC passing score, CE and post-exam pre-licensing asked
+  of Muse).
 - Useful P&C sources: TDI general-property-apply.html, Florida
   2-20-resident-general-lines.pdf, NY DFS lic_app_pc_br.
 

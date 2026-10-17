@@ -39,6 +39,10 @@ Short version:
   `python3 scripts/validate_wave.py` and `python3 scripts/check_duplicates.py`
 - Plain ASCII only. Every state-law fact needs an official Source URL. If it
   can't be verified, set Source Type to `Secondary - <description>`.
+- Missing or unclear facts (Trevor, 2026-10-17): try to fill them yourself
+  from official sources first. Whatever you still can't verify stays off,
+  and you leave a PR comment for Muse listing each gap, the URL, and what to
+  look for. Details in `WORKFLOW.md`.
 - Site code (`site/build.py`, `site/src/`) and design are yours to build.
   Ship changes as pull requests; Muse reviews them before Trevor merges.
 - Never commit `site/dist/`. Don't remove `ads.txt` or the AdSense snippet.
