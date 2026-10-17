@@ -883,6 +883,98 @@
         {"q": "Can I take the Louisiana insurance exam online?", "a": "No. Since July 8, 2024, exams are given only at PSI testing locations.", "source": "PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/4088"},
         {"q": "What continuing education do Louisiana property and casualty producers need?", "a": "24 hours, including 3 hours of ethics and 3 hours of flood. From July 2027 renewals, 2 of the hours must be legislative updates in insurance law.", "source": "Louisiana Department of Insurance, Continuing Education Requirements", "url": "https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements"}
       ]
+    },
+    "KY": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Kentucky Department of Insurance", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72"},
+      "summary": "Kentucky requires a 20-hour pre-licensing course for the lines you want. You schedule the exam through the Department's eServices after your application is processed.",
+      "facts": [
+        {"label": "Pre-licensing education", "value": "20-hour classroom or self-study course for the lines of authority you want", "source": "Kentucky DOI, Pre-Licensing and Continuing Education", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72"},
+        {"label": "Exam scheduling", "value": "Scheduled through the Department's eServices after your application is processed", "source": "Kentucky DOI, Testing Sites and Schedules", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2"},
+        {"label": "Retakes", "value": "Pay the $50 retake fee and reschedule through eServices as soon as the next business day", "source": "Kentucky DOI, Testing Sites and Schedules", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2"},
+        {"label": "Missed appointments", "value": "If you do not show up for a scheduled exam, you may lose the $50 fee", "source": "Kentucky DOI, Testing Sites and Schedules", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2"},
+        {"label": "Continuing education", "value": "24 hours, including at least 3 hours of ethics", "source": "Kentucky DOI, Pre-Licensing and Continuing Education", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72"}
+      ],
+      "faqs": [
+        {"q": "Do I need a pre-licensing course for property and casualty in Kentucky?", "a": "Yes. Complete a 20-hour classroom or self-study course for the lines of authority you are applying for.", "source": "Kentucky DOI, Pre-Licensing and Continuing Education", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72"},
+        {"q": "How do I schedule the Kentucky insurance exam?", "a": "Through the Department's eServices, after the Department processes your license application.", "source": "Kentucky DOI, Testing Sites and Schedules", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2"},
+        {"q": "What if I fail the Kentucky exam?", "a": "Pay the $50 retake fee and reschedule through eServices, as soon as the next business day.", "source": "Kentucky DOI, Testing Sites and Schedules", "url": "https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2"}
+      ]
+    },
+    "OR": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Oregon Division of Financial Regulation", "url": "https://dfr.oregon.gov/business/licensing/training-ce/req/"},
+      "summary": "Oregon's combined property and casualty exam costs $55 through PSI, and you need 20 hours of pre-licensing per line before the exam. You need 70 percent to pass.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Exam fee", "value": "Property or casualty alone: $45. Combined property and casualty: $55.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Pre-licensing education", "value": "20 hours per line (property, casualty), finished before the exam. The certificate is valid for one year.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Retakes", "value": "Unlimited attempts within the one-year certificate period. Bring your certificate each time, and you cannot book the same day.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Fingerprints", "value": "You can be fingerprinted at a PSI Oregon site on exam day for $61.25", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"label": "Continuing education", "value": "24 hours each 2-year renewal cycle, including at least 3 hours of ethics", "source": "Oregon DFR, Continuing Education Requirements", "url": "https://dfr.oregon.gov/business/licensing/training-ce/req/"}
+      ],
+      "faqs": [
+        {"q": "How many pre-licensing hours does Oregon require for property and casualty?", "a": "20 hours for property and 20 hours for casualty, finished before the exam. The certificate expires one year from the day it is issued.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"q": "How much does the Oregon property and casualty exam cost?", "a": "$55 for the combined exam, or $45 for property or casualty alone.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"},
+        {"q": "How many times can I retake the Oregon exam?", "a": "As many as you need within the one-year certificate period. After that, you retake the pre-licensing course.", "source": "PSI, Oregon Insurance Licensing Candidate Information Bulletin (Aug 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/7301"}
+      ]
+    },
+    "OK": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Oklahoma Insurance Department", "url": "https://www.oid.ok.gov/licensing-and-education/license-ce-requirements/"},
+      "summary": "Oklahoma's property and casualty exams cost $38 each through PSI, and you can test as many times as you need. Continuing education includes 2 hours of legislative update.",
+      "facts": [
+        {"label": "Exam provider", "value": "PSI", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (Jul 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"label": "Exam fee", "value": "$38 for property, casualty, combined property and casualty, or personal lines", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (Jul 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"label": "Passing score", "value": "70 percent", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (Jul 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"label": "Retakes", "value": "No limit. You cannot book a new exam on the same day you tested.", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (Jul 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"label": "Continuing education", "value": "24 hours every 2 years: 3 hours of ethics, 2 hours of legislative update, and 19 general hours", "source": "Oklahoma Insurance Department, License CE Requirements", "url": "https://www.oid.ok.gov/licensing-and-education/license-ce-requirements/"}
+      ],
+      "faqs": [
+        {"q": "How much does the Oklahoma property and casualty exam cost?", "a": "$38, whether you take property, casualty, the combined exam, or personal lines.", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (Jul 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"q": "How many times can I retake the Oklahoma exam?", "a": "As many as you need, but not twice on the same day.", "source": "PSI, Oklahoma Insurance Department Candidate Information Bulletin (Jul 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10769"},
+        {"q": "What continuing education do Oklahoma producers need?", "a": "24 hours every two years: 3 hours of ethics, 2 hours of legislative update, and 19 general hours.", "source": "Oklahoma Insurance Department, License CE Requirements", "url": "https://www.oid.ok.gov/licensing-and-education/license-ce-requirements/"}
+      ]
+    },
+    "CT": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Connecticut Insurance Department", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+      "summary": "Connecticut's combined property and casualty exam allows 2.5 hours and costs $105 through Pearson VUE. It needs 40 hours of pre-licensing, and results are valid for one year.",
+      "facts": [
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"label": "Exam fee", "value": "Combined property and casualty: $105. Property or casualty alone: $65.", "source": "Pearson VUE, Connecticut Insurance Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf"},
+        {"label": "Exam length", "value": "Combined property and casualty: 2.5 hours. Property or casualty alone: 2 hours.", "source": "Pearson VUE, Connecticut Insurance Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf"},
+        {"label": "Passing score", "value": "70 percent", "source": "Pearson VUE, Connecticut Insurance Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf"},
+        {"label": "Pre-licensing education", "value": "40 hours for property and casualty combined. 20 hours for property or casualty alone.", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"label": "Retakes", "value": "No overall limit. Wait 24 hours before booking each retake.", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"label": "Result valid for", "value": "One year", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"label": "Continuing education", "value": "24 hours each compliance period, including 3 hours of laws, regulations and ethics", "source": "Connecticut Insurance Department, Continuing Education", "url": "https://portal.ct.gov/cid/knowledge-base/articles/continuing-education"}
+      ],
+      "faqs": [
+        {"q": "How many pre-licensing hours does Connecticut require for property and casualty?", "a": "40 hours for the combined property and casualty license, or 20 hours for property or casualty alone.", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"},
+        {"q": "How much does the Connecticut property and casualty exam cost?", "a": "$105 for the combined 2.5-hour exam, or $65 for property or casualty alone.", "source": "Pearson VUE, Connecticut Insurance Candidate Handbook (Mar 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf"},
+        {"q": "How long are Connecticut exam results valid?", "a": "One year.", "source": "Connecticut Insurance Department, Exam/Testing and Pre-Licensing", "url": "https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing"}
+      ]
+    },
+    "UT": {
+      "verified": "2026-10-17",
+      "dept": {"name": "Utah Insurance Department", "url": "https://insurance.utah.gov/licensees/producers/ce"},
+      "summary": "Utah's combined property and casualty exam has 150 questions in 2.5 hours and costs $44 through Prometric. No pre-licensing course is required, and you have 90 days after passing to apply.",
+      "facts": [
+        {"label": "Exam provider", "value": "Prometric", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Exam fee", "value": "Combined property and casualty: $44. Property or casualty alone: $32.", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Exam length", "value": "Combined property and casualty: 150 questions, 2.5 hours. Property or casualty alone: 100 questions, 2 hours.", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Fingerprints", "value": "Required for new resident licensees, by live scan at a Prometric test center in Utah ($6 processing fee)", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "After you pass", "value": "Submit your application and fee within 90 days", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Continuing education", "value": "24 hours, including 3 hours of ethics and 12 classroom or classroom-equivalent hours, before each license renewal", "source": "Utah Insurance Department, Continuing Education", "url": "https://insurance.utah.gov/licensees/producers/ce"}
+      ],
+      "faqs": [
+        {"q": "How long is the Utah property and casualty exam?", "a": "The combined exam has 150 questions with a 2.5-hour time limit. Property or casualty alone is 100 questions in 2 hours.", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"q": "Do I need a pre-licensing course in Utah?", "a": "No. Utah does not require a training course before the insurance exam.", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"q": "How long do I have to apply after passing in Utah?", "a": "90 days. After that, you must retake the exam before a license can be issued.", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"}
+      ]
     }
   }
 }
