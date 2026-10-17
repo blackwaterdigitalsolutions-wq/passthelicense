@@ -421,7 +421,8 @@
       if(run.mode==='exam') run.qs.forEach(function(x){if(x.pick!==null)record(x.src.id,x.pick===x.answer);});
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
       var pct=Math.round(correct/n*100),pass=pct>=70;
-      if(run.mode==='exam'&&!fixedSec){var _h=loadHist();_h.push({d:localDate(),exam:root.getAttribute('data-exam'),st:opts.state||'',pct:pct,n:n});saveHist(_h);}
+      // history records the state whose law was actually in the test, so "General only" on a state page logs as General
+      if(run.mode==='exam'&&!fixedSec){var _sq=qs.filter(function(x){return x.src.st;})[0];var _h=loadHist();_h.push({d:localDate(),exam:root.getAttribute('data-exam'),st:_sq?_sq.src.st:'',pct:pct,n:n});saveHist(_h);}
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',pass?'var(--ok)':'var(--bad)');
       r('pct').textContent=pct+'%';
       var seal=r('seal'); if(seal) seal.hidden=!pass; // Pass the License seal on a passing score
