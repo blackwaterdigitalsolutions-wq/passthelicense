@@ -152,6 +152,20 @@ go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-18 -- Wave 17 sourcing notes (Claude)
+
+- Texas statutes: statutes.capitol.texas.gov pages (htm and pdf) return only
+  the site home page to my fetch tool. The same chapters on
+  tcss.legis.texas.gov/resources/IN/htm/IN.<chapter>.htm load fine, but only
+  once a search has surfaced that exact URL (IN.1251 never surfaced). TDI
+  consumer guides (tdi.texas.gov/pubs/consumer/...) and TDI filing checklists
+  (forms/lhlifehealth/ah002.pdf, which cites 1251.255) are good fallbacks.
+- legis.state.pa.us (unconsolidated statutes, e.g. the Unfair Insurance
+  Practices Act) is blocked by robots.txt for my fetch tool. PID consumer
+  pages on pa.gov work.
+- Cal-COBRA numbers (2-19 employees, up to 36 months) are on the DMHC page,
+  not the CDI continuation page.
+
 ### 2026-10-17 -- P&C facts backfill batches 1 to 4 (Claude)
 
 - PR #124 adds CA, TX, FL, NY, PA to `state_facts_property-casualty.json`.
