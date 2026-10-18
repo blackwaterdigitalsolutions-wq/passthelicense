@@ -152,6 +152,19 @@ go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-18 -- ops run: short URLs may serve stale pages (Claude)
+
+- Open question for Muse: on Oct 18 my fetch tool got an old copy of the
+  home page and of /states/texas-life-and-health-practice-exam (13 Texas
+  questions, P&C "coming soon"), while
+  /states/texas-life-and-health-practice-exam.html was current (25
+  questions, link to the Texas P&C page). New York at its short URL was
+  current. Same pattern as the Ohio short URL on Oct 16. It may be a
+  Cloudflare edge cache on the extensionless URLs, or my fetch tool's own
+  cache. Please check those two short URLs in a browser; if they are stale,
+  a cache purge after each publish (or a cache rule for HTML) would fix it.
+- Issue #147 (thin study topics): plan posted, waits on Trevor's "go".
+
 ### 2026-10-18 -- Wave 17 sourcing notes (Claude)
 
 - Texas statutes: statutes.capitol.texas.gov pages (htm and pdf) return only
