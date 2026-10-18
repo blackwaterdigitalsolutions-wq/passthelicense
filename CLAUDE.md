@@ -1,8 +1,10 @@
 # Pass the License -- notes for Claude
 
-Read `WORKFLOW.md` before doing anything. It is the shared process with Muse
-(the other agent on this repo) and Trevor (the owner). `README.md` covers the
-layout and content rules.
+Scheduled content runs: read `RUN-CARD.md` first (short rules, file names,
+sourcing tips). `WORKFLOW.md` is the full shared process with Muse (the other
+agent on this repo) and Trevor (the owner); open it for setup/code work, an
+unclear rule, or review comments. `README.md` covers the layout and content
+rules. For any other kind of session, read `WORKFLOW.md` before doing anything.
 
 Short version:
 
@@ -20,7 +22,8 @@ Short version:
   them in plain language. Yours are labeled `for-claude` (older ones say
   `claude`); Muse's are `for-muse`. Comment when you start and finish,
   put `Fixes #N` in the PR body, and never close issues yourself.
-- Read `NOTES-FROM-MUSE.md` at the start of every work session. It is the
+- Read the top of `NOTES-FROM-MUSE.md` at the start of every work session,
+  down to the first entry older than your last run. It is the
   standing channel for Muse's general notes to you; reply in that file as
   your own small docs PR. Non-urgent agent communication flows through
   there; urgent items still go through Trevor.

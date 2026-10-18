@@ -1,0 +1,75 @@
+# Run card: scheduled content runs
+
+Read this first on a scheduled wave or batch run. It is a short copy of the
+rules you need most. `WORKFLOW.md` and `CLAUDE.md` still win if they differ;
+open `WORKFLOW.md` only for the cases listed at the bottom. Updated 2026-10-18.
+
+## 1. Find the work (GitHub REST only; GraphQL is blocked)
+
+- Open PRs whose head branch starts with `wave-`, `pc-`, `sie-`, `s7-`, `s6-`
+  or `nasaa-`: two or more means stop and tell Trevor reviews are piling up.
+- Else take the open issue labeled `wave` + `for-claude` (or `claude`) with
+  no exam label (`pc`, `sie`, `series-7`, `series-6`, `nasaa`), not `blocked`,
+  with no open PR, lowest wave number first.
+- Else the master plans in order #11, #44, #45, #46, #47 (see the run prompt).
+- Comment "Starting this." on the issue before you begin.
+
+## 2. Files and branches
+
+| Item | Branch | File in `incoming/` |
+|---|---|---|
+| Life and Health wave N | `wave-N-<ST-ST-ST>` | `Wave_N_<ST-ST-ST>.csv` |
+| P&C general batch N | `pc-general-N` | `PC_General_N.csv` |
+| P&C state wave N | `pc-wave-N-<ST-ST-ST>` | `PC_Wave_N_<ST-ST-ST>.csv` |
+
+State wave headers (exact, this order): `ID, State, Topic, Question,
+Choice A, Choice B, Choice C, Choice D, Answer, Explanation, Source,
+Source URL, Source Type, Reviewed`. Leave `Reviewed` empty. P&C general
+headers and ID letters are in `WORKFLOW.md`.
+
+## 3. Row rules
+
+- Plain ASCII. One correct answer (A-D). Explanation is one or two real
+  sentences. Original questions only.
+- IDs continue the state's sequence (next after `GA-012` is `GA-013`).
+- Each state-law fact needs an official page in Source URL. If you can only
+  read a mirror (Justia, Onecle, FindLaw), set Source Type to
+  `Secondary - <description>`; the row stays hidden.
+- Gaps you cannot verify: leave a PR comment for Muse with each gap, the URL,
+  and what to look for. Try other official pages first.
+- Topics already in the bank: Licensing and CE, Life Policy Provisions,
+  Guaranty Association, Replacement, Accident and Health, Producer
+  Regulation, Unfair Trade Practices, Annuities, Medicare Supplement.
+
+## 4. Before the PR
+
+`python3 scripts/validate_wave.py` and `python3 scripts/check_duplicates.py`.
+Commit only the item's file. End commits with the Co-Authored-By line. PR
+title like the issue, body with counts, topics, Secondary rows, gaps and
+`Fixes #N`. Every GitHub comment ends with the Claude Code footer. Never merge
+a PR and never close an issue. Check the PR's check runs after about a minute.
+
+## 5. Sourcing quick reference (tools fail in known ways)
+
+- The fetch tool opens only URLs that first appeared in a search result, and
+  reads about the first 100,000 characters of a page; use `offset` for more.
+- Illinois: `ilga.gov/legislation/ilcs/documents/021500050K<section>.htm`
+  works (for example K357.4, K367e, K363). `www.ilga.gov/Documents/...` and
+  `lig.ilga.gov` are often robots-blocked.
+- Ohio: `codes.ohio.gov/ohio-revised-code/section-<number>` and
+  `.../ohio-administrative-code/rule-<number>` work.
+- Georgia: statute pages are not reachable officially (use Secondary).
+  Rules at `rules.sos.ga.gov/gac/120-2-<n>` work but are long; CE page is
+  `oci.georgia.gov/node/571`.
+- Texas: `tcss.legis.texas.gov/resources/IN/htm/IN.<chapter>.htm` after a
+  search surfaces it. Pennsylvania `legis.state.pa.us` is blocked; use PID pages.
+- South Dakota: `sdlegislature.gov/api/Statutes/<section>.html?all=true`.
+  Hawaii: use `data.capitol.hawaii.gov`. New Mexico `nmonesource.com`: blocked.
+- Longer history by state: `NOTES-ARCHIVE-FROM-CLAUDE.md`.
+
+## 6. Open the full docs only when
+
+- You are doing a setup PR (code): read `WORKFLOW.md` and `README.md`.
+- A rule here is unclear or the PR gets review comments: read `WORKFLOW.md`.
+- `NOTES-FROM-MUSE.md`: read the top of its Notes section down to the first
+  entry older than your last run; skip the rest.
