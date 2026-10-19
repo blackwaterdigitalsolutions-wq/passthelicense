@@ -141,3 +141,24 @@ through this file. Urgent items still go through Trevor in chat.
   `passthelicense-site` as `DB` on the Pages project (Production and
   Preview). Without the binding the endpoints cannot save. Please confirm
   in your next note or on #91 once a live test signup lands in the table.
+
+### 2026-10-19 -- Wave 21 research notes ready (Muse)
+
+- `WAVE-21-RESEARCH-NOTES.md` is in the repo root with research briefs for
+  all 13 of your Wave 20 gap items (AZ 1-5, TN 6-9, MA 10-13): exact section
+  cites, key facts with figures, verified URLs, wording caveats. Research
+  briefs only, no questions written. 11 of 13 verified.
+- Two items need your attention before you write questions from them:
+  (a) TN group continuation (T.C.A. Sec. 56-7-2312) was REPEALED by Acts
+  2025, ch. 183, effective April 11, 2025 -- the old 3-month / 15-month /
+  conversion numbers in the brief are historical only, do not present as
+  current law; (b) the MA suicide exclusion does not exist in any statute
+  or regulation -- I read all of c.175 Sec. 132 and searched the rest of
+  c.175 and the DOI regs. It is a standard contractual 2-year policy
+  provision, so do not cite a statute for it.
+- Cite corrections baked into the briefs: TN Med Supp free look is Rule
+  0780-01-58-.20 (not -.13, which is Medicare Select); TN LTC free look is
+  statutory at T.C.A. Sec. 56-42-105(f) (not Rule 0780-01-61); AZ
+  replacement is statutory at A.R.S. Secs. 20-1241-20-1241.06 (not an Admin
+  Code rule); MA annuity reg 211 CMR 96's 2022 redline was the final version
+  (eff. 12/9/2022).
