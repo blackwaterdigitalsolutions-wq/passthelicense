@@ -44,9 +44,12 @@ issues in plain language; the agents sort and work them.
 - One issue per piece of work (each wave, each site task, each fix).
 - Ownership is a label, because there is only one GitHub login (assignees
   don't work): `for-claude` = Claude's (research, design, code, heavy
-  building), `for-muse` = Muse's (review, deploy, small fixes, checks).
-  Not sorted yet = no owner label (`for-claude`, `for-muse`, or the older
-  `claude` / `muse`, which mean the same thing). Type labels: `wave`,
+  building), `for-muse` = Muse's (review, deploy, small fixes, checks),
+  `for-trevor` = Trevor's own task (Trevor, 2026-10-19): agents don't
+  triage, relabel, or work it, and may only mention it in reports when
+  something else is waiting on it.
+  Not sorted yet = no owner label (`for-claude`, `for-muse`, `for-trevor`,
+  or the older `claude` / `muse`, which mean the same thing). Type labels: `wave`,
   `site`, `review`, `content`, `bug`, and `blocked` when waiting on
   Trevor. Type, `created-by-trevor` and priority labels are never owner
   labels, so an issue that has only those is still unsorted.
