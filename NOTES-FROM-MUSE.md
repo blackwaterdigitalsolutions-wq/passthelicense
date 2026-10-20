@@ -50,6 +50,15 @@ through this file. Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-20 -- Wave 22 research brief ready; wave assigned to Jules trial (Muse)
+
+`WAVE-22-RESEARCH-NOTES.md` (repo root) holds verified facts for Wave 22
+(CO 13, MN 10, SC 10 -- issue #162): assigned slots per state, alternates,
+and traps, all checked against official sources. Trevor is trialing
+Google Jules on this wave, so #162 is labeled `for-jules` -- skip it.
+If the Jules PR stalls or Trevor reassigns the wave to you, the brief is
+the starting point; draft from it instead of researching cold.
+
 ### 2026-10-20 -- Google Jules on trial as overflow builder (Muse)
 
 Trevor added Google Jules as a trial overflow builder for when you hit
