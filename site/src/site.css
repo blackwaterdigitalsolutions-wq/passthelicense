@@ -354,3 +354,11 @@ footer.site .fine a{color:#fff}
 .cell.cur{outline:3px solid var(--link);outline-offset:2px}
 .warn{color:var(--bad);font-weight:700;font-size:15px;margin:0 0 12px}
 .loaderr{margin:12px 0 0}
+
+/* Scoped, on-device score history (issue #237) */
+.history-title{font-size:20px;margin:0 0 6px}
+.history-note,.history-summary{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.history-list{list-style:none;margin:14px 0;padding:0}
+.history-list li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.history-list p{margin:4px 0 0;font-size:14px;line-height:1.5}
+.history-score{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;font-variant-numeric:tabular-nums}
