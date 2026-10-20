@@ -1,7 +1,7 @@
 # Agent workflow — Pass the License
 
 This repo is shared by three building/reviewing agents (Claude, OpenAI
-Codex, and Muse) plus Google Jules as trial overflow. Follow these
+Codex, and Muse) plus Google Jules in the security lane. Follow these
 conventions so handoffs work without the owner in the middle.
 
 ## Source of truth
@@ -45,10 +45,13 @@ Blackwater Digital > Plans & Docs > team-roles-claude-and-muse.md):
   2026-10-20 to Codex's pull requests when Trevor promoted Codex.
   Muse never merges its own pull requests; Trevor reviews and merges
   Muse's PRs himself.
-- **Google Jules** (trial, added 2026-10-20): overflow builder for when
-  Claude is capped. Works GitHub issues labeled `for-jules` and opens pull
-  requests. Trevor reviews and merges Jules' pull requests himself during
-  the trial. See "Google Jules (trial)" below.
+- **Google Jules** (team member since 2026-10-20; trial the same day):
+  security lane. Runs the scheduled Sentinel security screens (daily
+  4:30 AM) and opens small security pull requests. Muse reviews and
+  merges Jules' clean security PRs under Trevor's standing permission
+  (extended 2026-10-20). For now Jules runs security features only --
+  no question waves or content work unless Trevor expands the lane.
+  See "Google Jules" below.
 
 Route simple tasks to Muse so Claude's usage is saved for heavy research,
 design, and building.
@@ -65,7 +68,7 @@ issues in plain language; the agents sort and work them.
   research, code, question waves; Claude and Muse skip these issues
   except for review), `for-muse` = Muse's (review, deploy, small
   fixes, checks),
-  `for-jules` = Google Jules' queue (trial, 2026-10-20; Claude and Muse
+  `for-jules` = Google Jules' queue (security work; Claude and Muse
   skip these issues),
   `for-trevor` = Trevor's own task (Trevor, 2026-10-19): agents don't
   triage, relabel, or work it, and may only mention it in reports when
@@ -240,19 +243,22 @@ Applies to question waves, state facts batches, and any other sourced content.
   to the team live in `NOTES-FROM-CODEX.md`, used per the instructions
   in that file.
 
-## Google Jules (trial)
+## Google Jules
 
-Added by Trevor 2026-10-20. Jules (Google's cloud coding agent) is on
-trial as an overflow builder for when Claude hits its usage limits. It
-runs entirely in Google's cloud against this GitHub repo -- no local
-machine involved -- and delivers work as pull requests, same as Claude.
+Added on trial by Trevor 2026-10-20 as an overflow builder;
+**promoted to full team member the same day**, in a security-only
+lane for now. Jules (Google's cloud coding agent) runs entirely in
+Google's cloud against this GitHub repo -- no local machine involved
+-- and delivers work as pull requests. Its standing work is the
+scheduled Sentinel security screens (below); question-wave drafting
+stays brief-fed and only when Trevor assigns it.
 
 ### Setup (Trevor, one time)
 
 1. Go to jules.google.com and sign in with a personal Google account.
 2. Connect GitHub and install the Jules GitHub app on this repo
    (`blackwaterdigitalsolutions-wq/passthelicense`).
-3. Free tier is enough for the trial: 15 tasks per day, 3 at a time.
+3. Free tier: 15 tasks per day, 3 at a time.
 
 ### Assigning work
 
@@ -267,9 +273,9 @@ machine involved -- and delivers work as pull requests, same as Claude.
   against `main` -- same result.
 - Claude and Muse do not work `for-jules` issues. If a `for-jules` task
   stalls or fails, Trevor reassigns it by changing the label.
-- Good trial tasks: the same work Claude does -- a question wave, a
-  small site fix -- assigned by issue, with Jules doing its own research
-  under the rules below. Muse's review is the quality gate, same as for
+- Jules' standing work is the scheduled security screens (below).
+  Other tasks (e.g. brief-fed wave drafting) are assigned by Trevor
+  case by case. Muse's review is the quality gate, same as for
   Claude's PRs.
 
 ### Rules Jules works under (include in every task brief)
@@ -286,8 +292,8 @@ machine involved -- and delivers work as pull requests, same as Claude.
 - Never edit `ads.txt` or the AdSense loader snippet. Ad slots stay
   empty, hidden placeholders; don't fill or unhide them.
 - Never commit `site/dist/`.
-- Pull request body says `Refs #N` for the issue (not `Fixes` -- Trevor
-  closes issues during the trial). Jules never merges its own pull
+- Pull request body says `Refs #N` for the issue (not `Fixes` -- Jules' PRs do not
+  close issues). Jules never merges its own pull
   requests.
 
 ### Scheduled security screens (Trevor, 2026-10-20)
@@ -296,31 +302,35 @@ machine involved -- and delivers work as pull requests, same as Claude.
   in the Jules UI: **daily at 4:30 AM**. Each run scans the repo for
   security hardening gaps and may open a small pull request
   (Sentinel-titled, e.g. PR #225, PR #229).
-- Muse reviews every scheduled-screen PR as it lands (full diff,
-  local build check, AdSense guard) and reports the verdict to
-  Trevor. Trevor merges them himself under the trial terms below.
+- Muse's scheduled wave-watch checks include these PRs: each one
+  gets a full review (diff, local build check, AdSense guard), a
+  verdict comment on the PR, and -- once all is good -- **Muse
+  merges it** under Trevor's standing permission (extended to Jules'
+  security PRs 2026-10-20) and reports the merge to Trevor.
   A run that finds nothing actionable may open no PR -- that is
   normal, not a failure.
 
-### Review and merge (trial terms)
+### Review and merge
 
 - Muse's wave-watch reviews Jules pull requests with the same checks
-  as Claude's: CI green, every question read (answer matches
-  explanation, sources official and plausible), AdSense guard, ad-slot
-  placement check on layout changes. Problems get a comment with the
-  question IDs, same as any other PR.
-- During the trial, **Trevor reviews and merges Jules' pull requests
-  himself.** Muse's standing merge permission covers Claude-authored
-  PRs only; Jules PRs wait for Trevor like Muse's own do.
+  as Claude's: CI green, diff read against the PR's stated purpose,
+  AdSense guard, ad-slot placement check on layout changes. Problems
+  get a comment with the specifics, same as any other PR.
+- **Muse merges Jules' clean security PRs** (Trevor, 2026-10-20 --
+  the trial's Trevor-merges rule is retired for the security lane).
+  Jules never merges its own pull requests. A Jules PR outside the
+  security lane (none scheduled) is reviewed and commented but held
+  for Trevor.
 - After a wave PR merges, the normal pipeline applies: the watcher runs
   `scripts/merge_wave.py`, rebuilds, and publishes.
 
-### Trial evaluation
+### Promotion record
 
-After the first two or three Jules pull requests, Trevor decides:
-promote Jules into the regular rotation (and whether Muse may merge
-its clean PRs), keep it as manual-merge overflow, or drop it. Until he
-says otherwise, the trial terms above stand.
+Trial evaluation happened 2026-10-20 after five Jules PRs: drafting
+strong, cold research weak (that lane stays with Claude/Codex),
+security work its best output. Trevor promoted Jules to team member
+with the security lane as its standing assignment; expanding the
+lane is Trevor's call.
 
 ## OpenAI Codex
 
