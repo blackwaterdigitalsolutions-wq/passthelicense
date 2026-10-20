@@ -223,9 +223,14 @@ machine involved -- and delivers work as pull requests, same as Claude.
 ### Assigning work
 
 - One issue per task, same as everything else on the board. Label the
-  issue `for-jules` and post a comment with the task brief, or start the
-  task from the Jules web UI against `main` and link the issue in the
-  prompt.
+  issue `for-jules` (our owner label: Claude and Muse skip it) and add
+  the task brief as a comment on the issue.
+- The actual summon is Jules' own label: adding the label `jules` to an
+  issue starts a Jules task on it automatically (requires the Jules
+  GitHub App installed on this repo). Jules treats the issue body as
+  its task spec, comments on the issue, and links its pull request
+  there when done. Tasks can also be started from the Jules web UI
+  against `main` -- same result.
 - Claude and Muse do not work `for-jules` issues. If a `for-jules` task
   stalls or fails, Trevor reassigns it by changing the label.
 - Good trial tasks: one question wave drafted from a research brief in
