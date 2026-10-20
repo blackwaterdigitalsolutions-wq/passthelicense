@@ -22,6 +22,18 @@ CONTACT = 'hello@passthelicense.com'
 ADSENSE_CLIENT = 'ca-pub-8375256374217128'
 ADSENSE_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                   f'?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>')
+# Google Analytics 4 (issue #213; property created 2026-10-20 under the
+# Blackwater Digital Solutions Google account). Cloudflare Web Analytics
+# stays on as well -- Trevor's call, 2026-10-20.
+GA_MEASUREMENT_ID = 'G-2CVVR2BTSH'
+GA_SCRIPT = ('<!-- Google tag (gtag.js) -->\n'
+             f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>\n'
+             '<script>\n'
+             'window.dataLayer = window.dataLayer || [];\n'
+             'function gtag(){dataLayer.push(arguments);}\n'
+             "gtag('js', new Date());\n"
+             f"gtag('config', '{GA_MEASUREMENT_ID}');\n"
+             '</script>')
 # Issue #91 backend: Cloudflare Pages Functions in /functions/api/ save signups and
 # test feedback to the D1 database "passthelicense-site" (binding name DB, set in the
 # Pages dashboard). Set either to '' to fall back to a prefilled email to CONTACT.
@@ -317,6 +329,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
 <link rel="stylesheet" href="{p}assets/site.css">
 {ld}
 {ADSENSE_SCRIPT}
+{GA_SCRIPT}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
