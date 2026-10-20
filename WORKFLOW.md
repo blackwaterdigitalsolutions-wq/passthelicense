@@ -290,6 +290,18 @@ machine involved -- and delivers work as pull requests, same as Claude.
   closes issues during the trial). Jules never merges its own pull
   requests.
 
+### Scheduled security screens (Trevor, 2026-10-20)
+
+- Trevor set Jules' "Sentinel" security screen to run on a schedule
+  in the Jules UI: **daily at 4:30 AM**. Each run scans the repo for
+  security hardening gaps and may open a small pull request
+  (Sentinel-titled, e.g. PR #225, PR #229).
+- Muse reviews every scheduled-screen PR as it lands (full diff,
+  local build check, AdSense guard) and reports the verdict to
+  Trevor. Trevor merges them himself under the trial terms below.
+  A run that finds nothing actionable may open no PR -- that is
+  normal, not a failure.
+
 ### Review and merge (trial terms)
 
 - Muse's wave-watch reviews Jules pull requests with the same checks
