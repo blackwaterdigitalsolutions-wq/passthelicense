@@ -99,6 +99,57 @@
   function saveMissed(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(-500)));}catch(e){}}
   function record(id,ok){var m=loadMissed(),i=m.indexOf(id);if(ok){if(i>-1)m.splice(i,1);}else if(i<0)m.push(id);saveMissed(m);}
 
+  /* results-copy:start (pure helpers; scripts/test_results_copy.cjs runs this block as written)
+     Issue #233: a score describes the set that was taken, never readiness or a pass/fail verdict.
+     Three things stay separate on the results screen: the score on this set, our own study target,
+     and an official passing score (shown only when verified data exists for this state and license). */
+  var STUDY_TARGET=80;  // our own benchmark for longer practice tests, never presented as an official score
+  var BUILDING_FROM=60; // below this the headline suggests more review
+  var BROAD_MIN=25;     // fewer questions than this is a short set
+  var WEAK_TOPIC=70;    // topic rows below this are flagged to revisit and offer a drill; a study cue, not a pass mark
+  function resultTone(pct){return pct>=STUDY_TARGET?'strong':pct>=BUILDING_FROM?'building':'review';}
+  function resultNoun(kind,fixedSec){
+    if(kind==='retry') return 'retry set';
+    if(kind==='drill') return 'topic drill';
+    if(kind==='saved') return 'review set';
+    return fixedSec?'topic quiz':'practice set';
+  }
+  // Only a set built on the setup screen, not tied to one topic, and not short can be read as a broad measure.
+  // A run saved before this field existed has no kind, so it stays neutral.
+  function isBroadSet(kind,fixedSec,n){return kind==='built'&&!fixedSec&&n>=BROAD_MIN;}
+  function plural(n,w){return n+' '+w+(n===1?'':'s');}
+  // What was actually measured: counts of general questions by line and of state law questions by state.
+  function scopeText(items,states){
+    var g={},s={},parts=[],hasG=false,hasS=false;
+    items.forEach(function(q){if(q.st){s[q.st]=(s[q.st]||0)+1;hasS=true;}else{g[q.line]=(g[q.line]||0)+1;hasG=true;}});
+    Object.keys(g).sort().forEach(function(l){parts.push(plural(g[l],'general '+l+' question'));});
+    Object.keys(s).sort().forEach(function(c){parts.push(plural(s[c],((states&&states[c])||c)+' law question'));});
+    var out='Measured: '+parts.join(', ')+'.';
+    if(!hasS) out+=' No state law questions were included.';
+    else if(!hasG) out+=' No general questions were included.';
+    return out;
+  }
+  // o: {pct,correct,n,unanswered,kind,fixedSec,items,states,official:{pct,name}|null,scopeOk}
+  // scopeOk means the set mixed general and state law questions across every line of this exam.
+  function describeResult(o){
+    var tone=resultTone(o.pct),noun=resultNoun(o.kind,o.fixedSec),broad=isBroadSet(o.kind,o.fixedSec,o.n);
+    var comparable=!!(broad&&o.official&&o.scopeOk);
+    var sub=o.correct+' of '+o.n+' correct on this '+noun+'.';
+    if(o.unanswered>0) sub+=' '+o.unanswered+' unanswered '+(o.unanswered===1?'question counts':'questions count')+' as wrong.';
+    var target=broad?
+      'Our study target is '+STUDY_TARGET+'% or higher on longer practice tests. It is our own benchmark, not an official passing score.':
+      'This set shows how you did on these questions, not whether you are ready for the exam. Our own study target is '+STUDY_TARGET+'% or higher on longer practice tests.';
+    var official;
+    if(!o.official) official='Passing scores differ by state and license. Check your exam provider\'s candidate handbook for the official requirement.';
+    else if(!comparable) official='Official '+o.official.name+' passing score: '+o.official.pct+'%. Short, narrow, and review sets are not comparable to the full exam, so your score is not compared to it.';
+    else official='Official '+o.official.name+' passing score: '+o.official.pct+'%. Your '+o.pct+'% on this set is '+(o.pct>=o.official.pct?'at or above':'below')+' that mark. A practice set does not predict a real exam result.';
+    return {tone:tone,noun:noun,broad:broad,comparable:comparable,
+      headline:{strong:'Strong score on this ',building:'Building momentum on this ',review:'More review will help on this '}[tone]+noun,
+      color:{strong:'var(--ok)',building:'var(--link)',review:'var(--muted)'}[tone],
+      seal:tone==='strong',sub:sub,scope:scopeText(o.items||[],o.states),target:target,official:official};
+  }
+  /* results-copy:end */
+
   function mount(root){
     var ALL=window.QUESTIONS||[];
     var lines=(root.getAttribute('data-lines')||'').split(',').filter(Boolean);
@@ -195,7 +246,7 @@
         '</div>'+
       '</div>'+
       '<div data-v="results" hidden>'+
-        '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle"></h2><p data-r="rsub"></p></div></div></div>'+
+        '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle"></h2><p data-r="rsub"></p><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></div></div></div>'+
         '<div class="ad-slot" data-ad="results"></div>'+
         '<div class="card gap" data-r="brkcard"><h3 style="font-size:20px;margin-bottom:6px">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
         '<div class="actions gap"><button type="button" class="btn" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
@@ -239,7 +290,7 @@
     function elapsed(){return run?Date.now()-run.t0:0;}
     function saveRun(){
       if(!run||run.done) return;
-      try{localStorage.setItem(RUNKEY,JSON.stringify({v:1,mode:run.mode,i:run.i,el:elapsed(),lim:run.lim,at:Date.now(),st:opts.state||'',history:run.history,
+      try{localStorage.setItem(RUNKEY,JSON.stringify({v:1,mode:run.mode,i:run.i,el:elapsed(),lim:run.lim,at:Date.now(),st:opts.state||'',history:run.history,kind:run.kind||'',
         qs:run.qs.map(function(x){return [x.src.id,x.order,x.pick,x.flag?1:0];})}));}catch(e){}
     }
     function clearRun(){try{localStorage.removeItem(RUNKEY);}catch(e){}}
@@ -262,7 +313,8 @@
       }
       var history=d.history;
       if(!histKey(history)||histKey(history)!==histKey(historyScope(qs.map(function(x){return x.src;}),exam,history.lines,d.lim||0)))history=null;
-      return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0,history:history};
+      var kind=['built','drill','retry','saved'].indexOf(d.kind)>-1?d.kind:''; // older saves have no kind and stay neutral
+      return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0,history:history,kind:kind};
     }
     var _resumeTried={};  // state files already loaded for a saved run, so a missing question isn't retried forever
     function syncResume(){
@@ -306,16 +358,16 @@
           ensureState(_st,function(err){
             b.disabled=false; b.textContent=_lbl;
             if(err){loadErr(err);b.focus();return;}
-            start(build(),opts.mode);
+            start(build(),opts.mode,'built');
           });
-        } else start(build(),opts.mode);
+        } else start(build(),opts.mode,'built');
       }
       else if(act==='clearhist'){if(clearHist())syncHist();else b.textContent='Could not clear history. Try again.';}
       else if(act==='resume-retry') syncResume();
       else if(act==='drill'){
         var dsec=b.getAttribute('data-sec'),dline=b.getAttribute('data-line'),dst=b.getAttribute('data-st');
         var pool=(dst?SQ.filter(function(q){return q.st===dst;}):GEN).filter(function(q){return q.sec===dsec&&(!dline||q.line===dline);});
-        if(pool.length){clearRun();start(shuffle(pool),'practice');}
+        if(pool.length){clearRun();start(shuffle(pool),'practice','drill');}
       }
       else if(act==='next') next();
       else if(act==='prev'){if(run.i>0){run.i--;saveRun();render();}}
@@ -329,12 +381,12 @@
       else if(act==='grid') showGrid(true);
       else if(act==='backq') showGrid(false);
       else if(act==='submit') finish(false);
-      else if(act==='retry') start(shuffle(run.missed),'practice');
+      else if(act==='retry') start(shuffle(run.missed),'practice','retry');
       else if(act==='again') view('setup');
       else if(act==='fb-good') sendFeedback('good','');
       else if(act==='fb-bad'){var f=r('fbform');if(f)f.hidden=false;var t=r('fbbuttons');if(t)t.hidden=true;}
       else if(act==='fb-send'){var ta=$('#fb-note');sendFeedback('needs work',ta?(ta.value||'').trim():'');}
-      else if(act==='saved') start(shuffle(savedPool()),'practice');
+      else if(act==='saved') start(shuffle(savedPool()),'practice','saved');
       else if(act==='clearsaved'){var ids=savedPool().map(function(q){return q.id;});saveMissed(loadMissed().filter(function(id){return ids.indexOf(id)<0;}));syncSaved();}
     });
 
@@ -376,15 +428,17 @@
       var order=numeric?numericOrder(idx,q.c):shuffle(idx);
       return {src:q,order:order,choices:order.map(function(i){return q.c[i];}),answer:order.indexOf(q.a),pick:null,flag:false};
     }
-    function start(list,mode){
+    // kind says how the set came about (built on the setup screen, a topic drill, a retry of misses, or saved
+    // misses), so the results screen describes what was measured instead of calling every set an exam.
+    function start(list,mode,kind){
       if(!list.length) return;
       var lim=(mode==='exam'&&opts.timer!=='off')?list.length*PACE:0;
       var selected=opts.content==='state'?lines:(opts.line==='all'?presentLines:[opts.line]);
-      begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0,history:historyScope(list,exam,selected,lim)});
+      begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0,history:historyScope(list,exam,selected,lim),kind:kind||''});
     }
     // runs a fresh or resumed test; a resumed one restarts the clock from the time already used
     function begin(st){
-      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,history:st.history||null,grid:false,warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
+      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,history:st.history||null,kind:st.kind||'',grid:false,warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
       clearInterval(timer);
       var exam=run.mode==='exam',t=r('timer');
       t.hidden=!exam; t.classList.toggle('low',run.warned);
@@ -479,32 +533,49 @@
       r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
       if(run.mode==='exam') run.qs.forEach(function(x){if(x.pick!==null)record(x.src.id,x.pick===x.answer);});
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
-      var pct=Math.round(correct/n*100),pass=pct>=70;
+      var pct=Math.round(correct/n*100);
       // Scope is captured at start and survives resume, rather than using today's setup selections.
       if(run.mode==='exam'&&!fixedSec){
         var entry=histKey(run.history)?Object.assign({},run.history):{exam:exam,st:(qs.filter(function(x){return x.src.st;})[0]||{src:{}}).src.st||''};
         Object.assign(entry,{d:localDate(),pct:pct,n:n});
         var history=loadHist();history.push(entry);saveHist(history);
       }
-      var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',pass?'var(--ok)':'var(--bad)');
+      // An official passing score is shown only when build.py found one unambiguous percentage for this
+      // state and license. Everything else gets a neutral score with our own labeled study target.
+      var offPct=+root.getAttribute('data-pass-pct')||0;
+      var official=(fixedState&&offPct)?{pct:offPct,name:(STATES[fixedState]||fixedState)+' '+(root.getAttribute('data-pass-lic')||'license'),
+        src:root.getAttribute('data-pass-src')||'',url:root.getAttribute('data-pass-url')||''}:null;
+      var hs=run.history; // scope captured at start, so a resumed test is described by what it actually contained
+      var res=describeResult({pct:pct,correct:correct,n:n,unanswered:qs.filter(function(x){return x.pick===null;}).length,
+        kind:run.kind||'',fixedSec:!!fixedSec,items:qs.map(function(x){return x.src;}),states:STATES,official:official,
+        scopeOk:!!(hs&&hs.content==='mixed'&&Array.isArray(hs.lines)&&hs.lines.length===presentLines.length)});
+      var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',res.color);
       r('pct').textContent=pct+'%';
-      var seal=r('seal'); if(seal) seal.hidden=!pass; // Pass the License seal on a passing score
-      r('rtitle').textContent=pct>=80?'Exam ready on this set':pass?'Passing, keep building':'Not passing yet';
-      var sub=correct+' of '+n+' correct. Most state exams pass at about 70%.';
+      var seal=r('seal'); if(seal) seal.hidden=!res.seal; // the seal marks the same "strong score on this set" as the headline
+      r('rtitle').textContent=res.headline;
+      var sub=res.sub;
       if(run.mode==='exam'){
         var s=Math.floor(elapsed()/1000); if(run.lim) s=Math.min(s,run.lim);
         sub=(timeup?'Time ran out. ':'')+sub+' Time: '+Math.floor(s/60)+'m '+(s%60)+'s'+(run.lim?' of '+Math.floor(run.lim/60)+'m'+(run.lim%60?' '+run.lim%60+'s':''):'')+'.';
       }
       r('rsub').textContent=sub;
+      r('rscope').textContent=res.scope;
+      r('rtarget').textContent=res.target;
+      var ro=r('rofficial'); ro.textContent=res.official;
+      if(official&&official.src&&/^https:\/\//.test(official.url)){
+        var a=document.createElement('a');a.href=official.url;a.target='_blank';a.rel='nofollow noopener';a.textContent=official.src;
+        ro.appendChild(document.createTextNode(' Source: '));ro.appendChild(a);
+      }
       var secs={};
       qs.forEach(function(x){var k=label(x.src);secs[k]=secs[k]||{c:0,t:0,sec:x.src.sec,line:x.src.line||'',st:x.src.st||''};secs[k].t++;if(x.pick===x.answer)secs[k].c++;});
       var keys=Object.keys(secs);
       r('brkcard').hidden=keys.length<2;
       r('brk').innerHTML=keys.sort(function(a,b){return secs[a].c/secs[a].t-secs[b].c/secs[b].t;}).map(function(k){
-        var s=secs[k],p=Math.round(s.c/s.t*100),col=p>=70?'var(--ok)':'var(--bad)';
+        // 70 here is a study cue for which topics to revisit, not a pass mark (issue #233)
+        var s=secs[k],p=Math.round(s.c/s.t*100),col=p>=WEAK_TOPIC?'var(--ok)':'var(--bad)';
         var tu=(window.TOPIC_URLS||{})[k];
         var name=tu?'<a href="'+tu+'">'+esc(k)+'</a>':esc(k);
-        var drill=(p<70&&s.t>1)?'<div style="margin-top:6px"><button type="button" class="btn ghost" style="font-size:13px;padding:6px 12px" data-act="drill" data-sec="'+esc(s.sec)+'" data-line="'+esc(s.line)+'" data-st="'+esc(s.st)+'">Drill this topic</button></div>':'';
+        var drill=(p<WEAK_TOPIC&&s.t>1)?'<div style="margin-top:6px"><button type="button" class="btn ghost" style="font-size:13px;padding:6px 12px" data-act="drill" data-sec="'+esc(s.sec)+'" data-line="'+esc(s.line)+'" data-st="'+esc(s.st)+'">Drill this topic</button></div>':'';
         return '<tr><td>'+name+'<div class="bar"><i style="width:'+p+'%;background:'+col+'"></i></div>'+drill+'</td><td class="n">'+s.c+' / '+s.t+'</td></tr>';
       }).join('');
       var missed=qs.filter(function(x){return x.pick!==x.answer;});

@@ -1,0 +1,72 @@
+// Issue #233: results screen in a real browser. Build first, serve site/dist on 127.0.0.1:8765.
+// Optional: PTL_TEST_ORIGIN, PTL_TEST_BROWSER_PATH, PTL_TEST_SCREENSHOT_DIR.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
+assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Run only against a local build.');
+const shots=process.env.PTL_TEST_SCREENSHOT_DIR;if(shots)fs.mkdirSync(shots,{recursive:true});
+const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH,headless:true,args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
+  const page=await browser.newPage({viewport:{width:375,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&!/ERR_FAILED/.test(m.text())&&errors.push(m.text()));
+  await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+  const go=async p=>{await page.goto(origin+p);await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('[data-act=start]').waitFor();};
+  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();
+  const text=async()=>{const t={};for(const k of ['rtitle','rsub','rscope','rtarget','rofficial'])t[k]=(await page.locator('[data-r='+k+']').innerText()).trim();t.all=Object.values(t).join(' | ');t.pct=await page.locator('[data-r=pct]').innerText().catch(()=>'');return t;};
+  const submit=async()=>{await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();await page.locator('[data-v=results]').waitFor({state:'visible'});};
+  // Answer every question correctly by reading the bank from the page's own data when possible; otherwise leave unanswered.
+  const shot=async n=>{if(shots)await page.screenshot({path:shots+'/'+n+'.png',fullPage:true});};
+  // 1. short practice set, nothing answered: 0 correct, all unanswered counted wrong
+  await go('/life-health-practice-test.html');
+  await seg('mode','exam');await seg('count','10');await seg('line','Life');await seg('timer','off');
+  await page.locator('[data-act=start]').click();await submit();
+  let t=await text();
+  assert.match(t.rsub,/0 of 10 correct on this practice set\. 10 unanswered questions count as wrong\./,t.all);
+  assert.match(t.rtitle,/More review will help on this practice set/,t.all);
+  assert.ok(!bad.test(t.all),t.all);assert.match(t.rtarget,/not whether you are ready/,t.all);
+  assert.match(t.rscope,/general Life questions\. No state law questions were included\./,t.all);
+  assert.match(t.rofficial,/Passing scores differ by state and license/,t.all);
+  assert.equal(await page.locator('[data-r=seal]').isVisible().catch(()=>false),false);
+  await shot('short-practice-set-unanswered');
+  // 2. missed-question retry from that attempt
+  if(await page.locator('[data-act=retry]').isVisible()){
+    await page.locator('[data-act=retry]').click();
+    for(let i=0;i<10&&!(await page.locator('[data-v=results]').isVisible());i++){
+      const c=page.locator('.choice').first();if(await c.isVisible())await c.click();
+      await page.locator('[data-act=next]').click();}
+    await page.locator('[data-v=results]').waitFor({state:'visible'});t=await text();
+    assert.match(t.rtitle,/retry set/,t.all);assert.ok(!bad.test(t.all),t.all);assert.match(t.rtarget,/not whether you are ready/,t.all);
+    await shot('missed-question-retry');
+  }
+  // 3. California full mix at length: official 60% shown, never 70%
+  await go('/states/california-life-and-health-practice-exam.html');
+  assert.equal(await page.locator('[data-quiz]').getAttribute('data-pass-pct'),'60');
+  await seg('mode','exam');await seg('count','100');await seg('timer','off');
+  await page.locator('[data-act=start]').click();await submit();t=await text();
+  assert.match(t.rofficial,/Official California life and health passing score: 60%\./,t.all);
+  assert.match(t.rofficial,/Your 0% on this set is below that mark\. A practice set does not predict a real exam result\./,t.all);
+  assert.ok(!/70/.test(t.rofficial)&&!bad.test(t.all),t.all);
+  assert.match(t.rtarget,/study target is 80%.*not an official passing score/,t.all);
+  await shot('california-full-mix');
+  // 4. California narrow scope (state law only): official shown but not compared
+  await page.locator('[data-act=again]').click();await seg('content','state');await seg('mode','exam');await seg('count','10');await seg('timer','off');
+  await page.locator('[data-act=start]').click();await submit();t=await text();
+  assert.match(t.rofficial,/60%\. Short, narrow, and review sets are not comparable/,t.all);
+  assert.ok(!/below that mark|at or above/.test(t.rofficial),t.all);
+  assert.match(t.rscope,/California law questions?\. No general questions were included\./,t.all);
+  await shot('california-state-only');
+  // 5. state with no verified single-percentage requirement: neutral fallback
+  await go('/states/alabama-life-and-health-practice-exam.html');
+  assert.equal(await page.locator('[data-quiz]').getAttribute('data-pass-pct'),null);
+  await seg('mode','exam');await seg('count','100');await seg('timer','off');
+  await page.locator('[data-act=start]').click();await submit();t=await text();
+  assert.match(t.rofficial,/Passing scores differ by state and license/,t.all);assert.ok(!bad.test(t.all),t.all);
+  await shot('unknown-threshold');
+  // 6. layout at 320 and 1280: no horizontal overflow on results
+  for(const w of [320,1280]){await page.setViewportSize({width:w,height:900});
+    const d=await page.evaluate(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth}));assert.ok(d.s<=d.c,JSON.stringify(d)+' at '+w);}
+  assert.deepEqual(errors,[],errors.join('\n'));
+  await browser.close();console.log('results browser checks passed');
+})().catch(e=>{console.error(e);process.exit(1);});

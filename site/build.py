@@ -198,6 +198,27 @@ def exam_pace(text):
 PACE = {k: exam_pace(f['value']) for k, st in FACTS.items() for f in st['facts'] if f.get('label') == 'Exam length'}
 PACE = {k: v for k, v in PACE.items() if v}
 
+# The quiz results screen shows an official passing score only when a state's "Passing score" fact states
+# exactly one plain percentage (issue #233). Scaled scores, bare numbers, raw question counts and per-exam
+# splits return None, and the quiz then shows a neutral score instead of guessing.
+def official_pass_pct(text):
+    t = (text or '').strip()
+    pcts = re.findall(r'(\d{1,3}(?:\.\d+)?)\s*(?:percent|%)', t, re.I)
+    if len(pcts) != 1 or not re.match(r'\d{1,3}(?:\.\d+)?\s*(?:percent|%)', t, re.I):
+        return None
+    if re.search(r'scaled|alone|only', t, re.I):
+        return None
+    v = float(pcts[0])
+    return int(v) if v == int(v) and 50 <= v <= 95 else None
+# keyed like FACTS: (exam slug, state code) -> (percent, source name, source URL); a fact is already
+# license-specific because each exam has its own state facts file.
+PASS = {}
+for _k, _st in FACTS.items():
+    for _f in _st['facts']:
+        if _f.get('label') == 'Passing score':
+            _p = official_pass_pct(_f.get('value', ''))
+            if _p: PASS[_k] = (_p, _f.get('source', ''), _f.get('url', ''))
+
 LINES = []
 for q in GEN:
     if q['line'] not in LINES: LINES.append(q['line'])
@@ -502,7 +523,7 @@ def _state_law_status(x):
             if x['states'] else f"{x['name']} state law questions are coming soon")
 home_faqs = [
     ("Is Pass the License really free?", "Yes. Every practice test and study page is free with no account or sign-up. The site is supported by ads."),
-    ("What score do I need to pass the insurance exam?", "Most states require about 70 percent to pass the producer exams. Aim for 80 percent or better on practice tests before you schedule the real exam."),
+    ("What score do I need to pass the insurance exam?", "The passing score differs by state and license, and some states report it as a scaled score instead of a percentage. Check your state's page or your exam provider's candidate handbook for the official requirement. Separately, we suggest aiming for 80 percent or better on longer practice tests. That is our own study target, not an official score, and it does not guarantee a result on the real exam."),
     ("Does the practice exam include my state's laws?", '. '.join(_state_law_status(x) for x in EXAMS) +
      ". Pick your exam and state, and your practice exam will mix in state law questions at about the same share as the real test."),
     ("How many questions are on the insurance license exam?", "It depends on your state, the license, and the testing provider. Combined exams such as life and health or property and casualty often have 100 to 150 scored questions. Check your state's candidate handbook for the exact count and time limit."),
@@ -599,7 +620,7 @@ def test_faqs(x):
     ("What is the difference between practice and exam mode?", "Practice mode shows the correct answer and an explanation right after each question. Exam mode is timed and holds your score until the end, like the real test, then breaks your score down by topic."),
     ("Can I add my state's laws?", f"Yes. Choose your state in the setup and {STATE_SHARE_TEXT} of your test will be state law questions, similar to the real exam. Or use your state's page for state-specific study."
      if x['states'] else f"Not yet. {x['name']} state law questions are being written now. Until they are ready, this test covers the general {x['name'].lower()} concepts that every state's exam has in common."),
-    ("What score should I aim for?", "Most states pass at about 70 percent. Consistently scoring 80 percent or higher on 100-question practice exams is a good sign you are ready."),
+    ("What score should I aim for?", "Passing scores differ by state and license, so check your state's page for the official score. As a study target, we suggest consistently scoring 80 percent or higher on longer practice exams. That is our own benchmark, and no practice score guarantees a result on the real exam."),
     ("Are the questions in the same order every time?", "No. Questions are shuffled on every attempt, so you learn the concept instead of memorizing a position. Answer choices are shuffled too, except choices that are numbers or dollar amounts, which are listed smallest to largest the way real exams do it."),
 ]
 def test_page(fname, x, lines, label, h1, title, desc, intro):
@@ -777,7 +798,7 @@ for s in STATES:
     <h1>{e(nm)} {e(x['name'].lower())} practice exam</h1>
     <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {x['n']} general questions plus {s['n']} {e(nm)} state law questions, each with an explanation.</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{f' data-pace="{PACE[(x["slug"], s["code"])]}"' if (x["slug"], s["code"]) in PACE else ''} data-title="Build your {e(nm)} practice exam"></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{f' data-pace="{PACE[(x["slug"], s["code"])]}"' if (x["slug"], s["code"]) in PACE else ''}{(lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))} data-title="Build your {e(nm)} practice exam"></div>
   {other_exams(p, s)}
   <div class="ad-slot" data-ad="state-mid"></div>{facts_block}
   <section class="block narrow">
