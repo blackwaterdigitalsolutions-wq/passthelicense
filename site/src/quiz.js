@@ -21,22 +21,78 @@
 
   // Missed questions are remembered on this device only (browser local storage), so people can review them on a later visit.
   var KEY='ptl-missed';
-  // Exam history is kept on this device only (issue #137): date, exam, state, score.
+  // History v2 (issue #237) stays on-device. Compare the same selected lines,
+  // actual general/state counts, total size and timer limit, never just an exam family.
   var HKEY='ptl-history';
-  function loadHist(){try{var a=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty']};
+  function loadHist(){try{var a=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&typeof x.exam==='string'&&typeof x.d==='string'&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}).slice(-20):[];}catch(e){return [];}}
   function saveHist(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(-20)));}catch(e){}}
+  function clearHist(){try{localStorage.removeItem(HKEY);return true;}catch(e){return false;}}
   function localDate(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-  function histFor(exam,minN){return loadHist().filter(function(x){return x.exam===exam&&(!minN||(x.n||0)>=minN);}).slice(-5);}
+  function historyScope(qs,exam,lines,limit){
+    var counts={};
+    qs.forEach(function(q){var k=q.st?'state:'+q.st:'general:'+q.line;counts[k]=(counts[k]||0)+1;});
+    var mix=Object.keys(counts).sort().map(function(k){return [k,counts[k]];});
+    var states=mix.filter(function(x){return x[0].indexOf('state:')===0;});
+    var general=mix.length>states.length;
+    return {v:2,exam:exam,lines:(HISTORY_LINES[exam]||[]).filter(function(l){return lines.indexOf(l)>-1;}),
+      st:states.length===1?states[0][0].slice(6):'',content:states.length?(general?'mixed':'state'):'general',
+      mix:mix,n:qs.length,timed:limit>0,limit:limit};
+  }
+  // Missing/invalid metadata stays unspecified, including legacy history and old saved runs.
+  function histKey(x){
+    var allowed=x&&HISTORY_LINES[x.exam];
+    if(!allowed||x.v!==2||!Array.isArray(x.lines)||!x.lines.length||x.lines.length>allowed.length||
+      x.lines.some(function(l,i){return allowed.indexOf(l)<0||x.lines.indexOf(l)!==i;})||
+      !Number.isInteger(x.n)||x.n<1||!Array.isArray(x.mix)||!x.mix.length||
+      typeof x.timed!=='boolean'||!Number.isFinite(x.limit)||x.limit<0||x.timed!==(x.limit>0))return '';
+    var total=0,seen={},hasState=false,hasGeneral=false;
+    for(var i=0;i<x.mix.length;i++){
+      var item=x.mix[i];
+      if(!Array.isArray(item)||item.length!==2||typeof item[0]!=='string'||seen[item[0]]||
+        !Number.isInteger(item[1])||item[1]<1)return '';
+      seen[item[0]]=true;total+=item[1];
+      if(/^state:[A-Z]{2}$/.test(item[0]))hasState=true;
+      else if(item[0].indexOf('general:')===0&&x.lines.indexOf(item[0].slice(8))>-1)hasGeneral=true;
+      else return '';
+    }
+    if(total!==x.n||x.content!==(hasState?(hasGeneral?'mixed':'state'):'general'))return '';
+    return JSON.stringify([x.exam,allowed.filter(function(l){return x.lines.indexOf(l)>-1;}),x.content,
+      x.mix.slice().sort(function(a,b){return a[0]<b[0]?-1:1;}),x.n,x.timed,x.limit]);
+  }
+  function histFor(exam){return loadHist().filter(function(x){return x.exam===exam;}).slice(-5);}
+  function histScopeLabel(x){
+    var names=x.lines.length===1?x.lines[0]+' only':x.lines.join(' + ');
+    return names+' / '+({'general':'General only','mixed':'General + state law','state':'State law only'}[x.content]);
+  }
+  function histMixLabel(x){
+    return x.mix.map(function(it){var key=it[0],name=key.indexOf('state:')===0?(STATES[key.slice(6)]||key.slice(6))+' law':key.slice(8);return it[1]+' '+name;}).join(', ');
+  }
+  function histTimerLabel(x){
+    var seconds=Math.round(x.limit),m=Math.floor(seconds/60),s=seconds%60;
+    return x.timed?'Timed ('+m+' min'+(s?' '+s+' sec':'')+' limit)':'Untimed';
+  }
   function histHTML(exam){
     var hs=histFor(exam);
     if(!hs.length) return '';
-    var full=histFor(exam,50), n=full.length, good=full.filter(function(x){return x.pct>=80;}).length;
+    var latest=hs[hs.length-1],key=histKey(latest),summary='';
+    var matching=key?loadHist().filter(function(x){return histKey(x)===key;}).slice(-5):[];
+    if(matching.length>1){
+      var average=Math.round(matching.reduce(function(n,x){return n+x.pct;},0)/matching.length);
+      summary='<p class="history-summary">Average '+average+'% across '+matching.length+' matching attempts: '+esc(histScopeLabel(latest))+
+        '; '+esc(histMixLabel(latest))+'; '+latest.n+' questions; '+esc(histTimerLabel(latest))+'.</p>';
+    }
     var rows=hs.slice().reverse().map(function(x){
-      return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.st?(STATES[x.st]||x.st):'General')+'</td><td class="n">'+x.pct+'%</td><td class="n muted">'+(x.n||'')+'</td></tr>';
+      var known=!!histKey(x),count=Number.isInteger(x.n)&&x.n>0?x.n+' questions':'Question count not recorded';
+      var scope=known?histScopeLabel(x):'Older/unspecified attempt';
+      var details=known?histMixLabel(x)+' / '+count+' / '+histTimerLabel(x):
+        (x.st?(STATES[x.st]||x.st)+' (recorded state) / ':'')+count+' / Lines, content mix and timing not recorded';
+      return '<li><div class="history-score"><span>'+esc(x.d)+'</span><strong>'+esc(x.pct)+'%</strong></div>'+
+        '<p><b>'+esc(scope)+'</b></p><p class="muted">'+esc(details)+'</p></li>';
     }).join('');
-    var ready=n?'<p class="muted">'+good+' of your last '+n+' full exam'+(n===1?' was':'s were')+' 80% or better.</p>':'';
-    return '<h3 style="font-size:20px;margin-bottom:6px">Your last '+hs.length+' exam'+(hs.length===1?'':'s')+'</h3>'+ready+
-      '<table class="brk"><thead><tr><th>Date</th><th>State</th><th class="n">Score</th><th class="n">Qs</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    return '<h3 class="history-title">Recent scores on this device</h3>'+summary+
+      '<p class="muted history-note">Comparisons require the same lines, state and question mix, question count, and timer settings. Older/unspecified attempts are not compared. Scores describe these practice sets.</p>'+
+      '<ol class="history-list">'+rows+'</ol>'+
       '<button type="button" class="linkbtn" data-act="clearhist">Clear history</button>';
   }
   function loadMissed(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
@@ -183,7 +239,7 @@
     function elapsed(){return run?Date.now()-run.t0:0;}
     function saveRun(){
       if(!run||run.done) return;
-      try{localStorage.setItem(RUNKEY,JSON.stringify({v:1,mode:run.mode,i:run.i,el:elapsed(),lim:run.lim,at:Date.now(),st:opts.state||'',
+      try{localStorage.setItem(RUNKEY,JSON.stringify({v:1,mode:run.mode,i:run.i,el:elapsed(),lim:run.lim,at:Date.now(),st:opts.state||'',history:run.history,
         qs:run.qs.map(function(x){return [x.src.id,x.order,x.pick,x.flag?1:0];})}));}catch(e){}
     }
     function clearRun(){try{localStorage.removeItem(RUNKEY);}catch(e){}}
@@ -204,7 +260,9 @@
         if(!q||!a[1]||a[1].length!==q.c.length){clearRun();return null;}
         qs.push({src:q,order:a[1],choices:a[1].map(function(j){return q.c[j];}),answer:a[1].indexOf(q.a),pick:a[2]===null||a[2]===undefined?null:a[2],flag:!!a[3]});
       }
-      return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0};
+      var history=d.history;
+      if(!histKey(history)||histKey(history)!==histKey(historyScope(qs.map(function(x){return x.src;}),exam,history.lines,d.lim||0)))history=null;
+      return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0,history:history};
     }
     var _resumeTried={};  // state files already loaded for a saved run, so a missing question isn't retried forever
     function syncResume(){
@@ -252,7 +310,7 @@
           });
         } else start(build(),opts.mode);
       }
-      else if(act==='clearhist'){try{localStorage.removeItem(HKEY);}catch(e){} syncHist();}
+      else if(act==='clearhist'){if(clearHist())syncHist();else b.textContent='Could not clear history. Try again.';}
       else if(act==='resume-retry') syncResume();
       else if(act==='drill'){
         var dsec=b.getAttribute('data-sec'),dline=b.getAttribute('data-line'),dst=b.getAttribute('data-st');
@@ -321,11 +379,12 @@
     function start(list,mode){
       if(!list.length) return;
       var lim=(mode==='exam'&&opts.timer!=='off')?list.length*PACE:0;
-      begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0});
+      var selected=opts.content==='state'?lines:(opts.line==='all'?presentLines:[opts.line]);
+      begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0,history:historyScope(list,exam,selected,lim)});
     }
     // runs a fresh or resumed test; a resumed one restarts the clock from the time already used
     function begin(st){
-      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,grid:false,warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
+      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,history:st.history||null,grid:false,warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
       clearInterval(timer);
       var exam=run.mode==='exam',t=r('timer');
       t.hidden=!exam; t.classList.toggle('low',run.warned);
@@ -421,8 +480,12 @@
       if(run.mode==='exam') run.qs.forEach(function(x){if(x.pick!==null)record(x.src.id,x.pick===x.answer);});
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
       var pct=Math.round(correct/n*100),pass=pct>=70;
-      // history records the state whose law was actually in the test, so "General only" on a state page logs as General
-      if(run.mode==='exam'&&!fixedSec){var _sq=qs.filter(function(x){return x.src.st;})[0];var _h=loadHist();_h.push({d:localDate(),exam:root.getAttribute('data-exam'),st:_sq?_sq.src.st:'',pct:pct,n:n});saveHist(_h);}
+      // Scope is captured at start and survives resume, rather than using today's setup selections.
+      if(run.mode==='exam'&&!fixedSec){
+        var entry=histKey(run.history)?Object.assign({},run.history):{exam:exam,st:(qs.filter(function(x){return x.src.st;})[0]||{src:{}}).src.st||''};
+        Object.assign(entry,{d:localDate(),pct:pct,n:n});
+        var history=loadHist();history.push(entry);saveHist(history);
+      }
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',pass?'var(--ok)':'var(--bad)');
       r('pct').textContent=pct+'%';
       var seal=r('seal'); if(seal) seal.hidden=!pass; // Pass the License seal on a passing score
@@ -476,7 +539,7 @@
     function stash(){if(run&&!run.done&&api.isOn())saveRun();}
     window.addEventListener('pagehide',stash);
     document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')stash();});
-    syncLine(); syncSaved();
+    syncLine(); syncSaved(); syncHist();
     syncResume(); // loads a saved run's state file first when it needs one
     return api;
   }
