@@ -1023,14 +1023,6 @@ for q in STATEQ:
     _sq_by_state.setdefault(q['st'], []).append(q)
 for _code in sorted(_sq_by_state):
     _qfile(f'q-state-{_code}.js', _sq_by_state[_code])
-# Legacy single file for one release: browsers holding cached HTML from before the split
-# still request assets/questions.js. Remove after the next deploy.
-
-open(os.path.join(DIST, 'assets', 'questions.js'), 'w', encoding='ascii').write(
-    'window.STATES=' + json.dumps(states_js, ensure_ascii=True) + ';\n' +
-    'window.TOPIC_URLS=' + json.dumps(topic_urls, ensure_ascii=True, separators=(',', ':')) + ';\n' +
-    'window.QUESTIONS=' + json.dumps(GEN + STATEQ, ensure_ascii=True, separators=(',', ':')) + ';\n')
-
 urls = [u for u in FILES if u != '404.html']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
