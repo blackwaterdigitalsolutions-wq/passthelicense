@@ -295,8 +295,10 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     p = '../' * path.count('/')
     canon = SITE + '/' + ('' if path == 'index.html' else path[:-5])
     nav = ''.join(f'<a href="{p}{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in NAV)
-    # with more than one exam live, "Practice now" opens the exam list instead of assuming Life and Health
-    nav += f'<a class="cta" href="{p}{MAIN["page"] if len(EXAMS) == 1 else "#start"}">Practice now</a>'
+    # with more than one exam live, "Practice now" opens the homepage exam picker
+    # (issue #231: "#start" alone resolved to a fragment on the current page for
+    # root-level pages; "index.html#start" lets clean_links rewrite it to /#start)
+    nav += f'<a class="cta" href="{p}{MAIN["page"] if len(EXAMS) == 1 else "index.html#start"}">Practice now</a>'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
     col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS)
     # footer links to each exam's state section instead of listing all 51 states (issue #111)
