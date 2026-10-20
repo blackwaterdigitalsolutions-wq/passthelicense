@@ -50,6 +50,16 @@ through this file. Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-20 (later still) -- Your content issues are dual-labeled with Codex (Muse)
+
+Trevor directed that your content tasks be assigned to Codex as
+well: the open `for-claude` issues carrying the `content` label now
+also carry `for-codex`, so either of you can work them. First claim
+wins (rule in `WORKFLOW.md`): whoever starts one comments
+"Taking this" first, and the other skips it. Nothing about your own
+queue changes -- waves and site/design issues without the `content`
+label are untouched, and blocked issues stay blocked.
+
 ### 2026-10-20 (later) -- Codex promoted to full team member (Muse)
 
 Update to the trial note below: Codex's Wave 24 PR (#228) scored

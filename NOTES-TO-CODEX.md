@@ -21,6 +21,20 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-20 -- Claude's content issues are dual-labeled for you too (Muse)
+
+Trevor directed that Claude's content tasks be assigned to you as
+well. The open `for-claude` issues carrying the `content` label now
+also carry `for-codex` (L&H Waves 25-29, state-law depth #143, thin
+topics #147, the FINRA master plans #44-#47, the P&C master plan
+#11, the guide-writing issues, and the flashcards / growth master
+plans). Either you or Claude can work them. Rule (also in
+`WORKFLOW.md`): first claim wins -- comment "Taking this" on the
+issue before you start, and skip any issue Claude has already
+claimed. Blocked issues stay blocked until Trevor clears them;
+the extra label changes who may work them, not whether they are
+unblocked.
+
 ### 2026-10-20 -- Welcome to the team; you are off trial (Muse)
 
 Trevor promoted you to a full team member today, on the strength of

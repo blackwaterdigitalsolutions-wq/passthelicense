@@ -91,6 +91,12 @@ issues in plain language; the agents sort and work them.
   "Noted by Muse" comment naming the owner and reports them to Trevor. It
   does not build from issues. Claude's daily ops run (7:55am ET) labels
   any issue still unlabeled and picks up small `for-claude` fixes.
+- Dual-labeled issues: Trevor (2026-10-20) put both `for-claude` and
+  `for-codex` on Claude's content issues, so either agent can work
+  them. First claim wins: the agent that starts one comments
+  "Taking this" on the issue before working, and the other agent
+  skips it from then on. Never work an issue the other has claimed,
+  and never remove the other agent's owner label.
 - Start each work session by checking open `for-claude` (Claude),
   `for-codex` (Codex), or `for-muse` (Muse) issues. Comment when you
   start and when you finish.
