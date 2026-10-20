@@ -34,7 +34,7 @@
     var mix=Object.keys(counts).sort().map(function(k){return [k,counts[k]];});
     var states=mix.filter(function(x){return x[0].indexOf('state:')===0;});
     var general=mix.length>states.length;
-    return {v:2,exam:exam,lines:(HISTORY_LINES[exam]||[]).filter(function(l){return lines.indexOf(l)>-1;}),
+    return {v:2,selection:1,exam:exam,lines:(HISTORY_LINES[exam]||[]).filter(function(l){return lines.indexOf(l)>-1;}),
       st:states.length===1?states[0][0].slice(6):'',content:states.length?(general?'mixed':'state'):'general',
       mix:mix,n:qs.length,timed:limit>0,limit:limit};
   }
@@ -56,6 +56,7 @@
       else return '';
     }
     if(total!==x.n||x.content!==(hasState?(hasGeneral?'mixed':'state'):'general'))return '';
+    if(hasState&&x.lines.length===1&&x.selection!==1)return ''; // pre-fix state pools were not line-safe
     return JSON.stringify([x.exam,allowed.filter(function(l){return x.lines.indexOf(l)>-1;}),x.content,
       x.mix.slice().sort(function(a,b){return a[0]<b[0]?-1:1;}),x.n,x.timed,x.limit]);
   }
@@ -149,9 +150,35 @@
   }
   /* results-copy:end */
 
+  /* applicability:start */
+  // Missing metadata is allowed only for a full combined exam family.
+  function appliesTo(q,selected,family){
+    if(!q.st)return selected.indexOf(q.line)>-1;
+    if(family.every(function(l){return selected.indexOf(l)>-1;}))return true;
+    return Array.isArray(q.lines)&&q.lines.some(function(l){return selected.indexOf(l)>-1;});
+  }
+  function selectSet(g,s,content,count){
+    var n=count==='all'?Infinity:+count;
+    if(content==='state')return s.slice(0,n);
+    if(content==='general'||!s.length)return g.slice(0,n);
+    if(n===Infinity)return g.concat(s);
+    var ns=Math.min(s.length,Math.round(n*STATE_SHARE)),ng=Math.min(g.length,n-ns);
+    ns=Math.min(s.length,n-ng); // fill a short general pool from eligible state questions only
+    return g.slice(0,ng).concat(s.slice(0,ns));
+  }
+  function resumeScope(d,questions,family){
+    var candidate=d.scope||(d.history&&d.history.lines);
+    var scope=Array.isArray(candidate)&&candidate.length&&candidate.every(function(l,i){return family.indexOf(l)>-1&&candidate.indexOf(l)===i;})?candidate:null;
+    // Keep original order, answers and timing, but never relabel an old/mismatched set as single-line.
+    if(scope&&questions.every(function(q){return appliesTo(q,scope,family);}))return {scope:scope,note:d.scopeNote||''};
+    return {scope:family.slice(),note:'Original saved set: may include '+family.join(' and ')+' material. Resume keeps its original questions; start a new test for the current line filter.'};
+  }
+  /* applicability:end */
+
   function mount(root){
     var ALL=window.QUESTIONS||[];
     var lines=(root.getAttribute('data-lines')||'').split(',').filter(Boolean);
+    var family=(HISTORY_LINES[root.getAttribute('data-exam')]||lines).slice();
     var fixedState=root.getAttribute('data-state')||'';
     var fixedSec=root.getAttribute('data-sec')||null;
     var exam=root.getAttribute('data-exam')||'';
@@ -191,8 +218,9 @@
     // so Quit, a refresh, or a closed tab can pick up where it left off. The clock pauses while away.
     var RUNKEY='ptl-run:'+location.pathname+((mount.k=(mount.k||0)+1)>1?'#'+mount.k:'');
 
-    function genPool(){return GEN.filter(function(q){return opts.line==='all'||q.line===opts.line;});}
-    function statePool(){return opts.state?SQ.filter(function(q){return q.st===opts.state;}):[];}
+    function selectedLines(){return opts.line==='all'?lines.slice():[opts.line];}
+    function genPool(){return GEN.filter(function(q){return appliesTo(q,selectedLines(),family);});}
+    function statePool(){return opts.state?SQ.filter(function(q){return q.st===opts.state&&appliesTo(q,selectedLines(),family);}):[];}
     function lineCount(l){return GEN.filter(function(q){return l==='all'||q.line===l;}).length;}
 
     function seg(key,lbl,list){
@@ -212,8 +240,8 @@
         h+=seg('content','Questions from',[['mix','Full exam','General + '+sn+' law'],['state',sn+' law only',sc+' questions'],['general','General only',GEN.length+' questions']]);
       }
       if(presentLines.length>1){
-        var ll=[['all',presentLines.join(' and '),lineCount('all')+' questions']];
-        presentLines.forEach(function(l){ll.push([l,l+' only',lineCount(l)+' questions']);});
+        var ll=[['all',presentLines.join(' and '),lineCount('all')+' general questions']];
+        presentLines.forEach(function(l){ll.push([l,l+' only',lineCount(l)+' general questions']);});
         h+='<div data-wrap="line">'+seg('line','Exam',ll)+'</div>';
       }
       if(!fixedState&&stateCodes.length){
@@ -224,12 +252,14 @@
       h+=seg('count','Questions',[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
     }
     h+='<button type="button" class="btn block" data-act="start">Start '+(fixedSec?'practicing':'test')+'</button>'+
+       '<p class="fine" data-r="availability" role="status"></p>'+
        '<p class="warn loaderr" data-r="loaderr" role="alert" hidden></p>'+
        '<div class="saved" data-r="saved" hidden></div><div class="histbox" data-r="hist" hidden></div></div>';
 
     root.innerHTML=h+
       '<div data-v="quiz" hidden>'+
         '<div class="qbar"><span data-r="count" id="'+qid+'-position"></span><span class="timer" data-r="timer" hidden></span><button type="button" class="quit" data-act="quit">Quit</button></div>'+
+        '<p class="fine" data-r="scope-note" hidden></p>'+
         '<p class="sr-only" data-r="live" aria-live="assertive"></p>'+
         '<div class="progress" aria-hidden="true"><i data-r="prog"></i></div>'+
         '<div class="card leave" data-r="leave" hidden><h3>Leave this test?</h3><p>Your answers are saved on this device, so you can pick up where you left off.</p>'+
@@ -277,7 +307,7 @@
     // questions on this page that are in the saved missed list
     function savedPool(){
       var m=loadMissed(); if(!m.length) return [];
-      var pool=fixedSec?GEN:GEN.concat(fixedState?SQ.filter(function(q){return q.st===fixedState;}):SQ);
+      var pool=fixedSec?genPool():(opts.content==='state'?[]:genPool()).concat(opts.content==='general'?[]:statePool());
       return pool.filter(function(q){return m.indexOf(q.id)>-1;});
     }
     function syncSaved(){
@@ -287,13 +317,34 @@
         '<div class="actions"><button type="button" class="btn ghost" data-act="saved">Review my misses</button>'+
         '<button type="button" class="linkbtn" data-act="clearsaved">Clear list</button></div>':'';
     }
-    function syncLine(){var w=$('[data-wrap="line"]');if(w)w.hidden=(opts.content==='state');var t=$('[data-wrap="timer"]');if(t)t.hidden=(opts.mode!=='exam');}
+    function syncLine(){var t=$('[data-wrap="timer"]');if(t)t.hidden=(opts.mode!=='exam');syncAvailability();syncSaved();}
+    function syncAvailability(){
+      var g=genPool(),s=fixedSec?[]:statePool(),pending=opts.state&&!stateLoaded(opts.state);
+      var content=fixedSec?'general':opts.content,n=selectSet(g,s,content,opts.count).length;
+      var msg=selectedLines().join(' and ')+': '+g.length+' general and '+s.length+' eligible state questions.';
+      if(pending)msg+=' Loading state coverage...';
+      else if(opts.state&&selectedLines().length<family.length){
+        var total=SQ.filter(function(q){return q.st===opts.state;}).length;
+        var unknown=SQ.filter(function(q){return q.st===opts.state&&(!q.lines||!q.lines.length);}).length;
+        msg+=' '+unknown+' of '+total+' state questions await line review and are available only in the combined test.';
+        if(!s.length)msg+=' State law is unavailable for this line; mixed tests contain general questions only.';
+      }
+      if(!pending){
+        msg+=' This set: '+n+' questions.';
+        if(opts.count!=='all'&&n<+opts.count)msg+=' Fewer than the requested '+opts.count+' are available; the set uses only eligible questions.';
+        if(!n)msg+=' Choose another line or question source to start.';
+      }
+      r('availability').textContent=msg;
+      $('[data-act="start"]').disabled=!pending&&!n;
+      var c=$('.seg[data-key="content"] [data-val="state"] small');if(c)c.textContent=s.length+' eligible questions';
+      c=$('.seg[data-key="content"] [data-val="general"] small');if(c)c.textContent=g.length+' questions';
+    }
 
     function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=('0'+s%60).slice(-2);return h?h+':'+('0'+m).slice(-2)+':'+x:m+':'+x;}
     function elapsed(){return run?Date.now()-run.t0:0;}
     function saveRun(){
       if(!run||run.done) return;
-      try{localStorage.setItem(RUNKEY,JSON.stringify({v:1,mode:run.mode,i:run.i,el:elapsed(),lim:run.lim,at:Date.now(),st:opts.state||'',history:run.history,kind:run.kind||'',
+      try{localStorage.setItem(RUNKEY,JSON.stringify({v:1,mode:run.mode,i:run.i,el:elapsed(),lim:run.lim,at:Date.now(),st:opts.state||'',history:run.history,kind:run.kind||'',scope:run.scope,scopeNote:run.scopeNote||'',
         qs:run.qs.map(function(x){return [x.src.id,x.order,x.pick,x.flag?1:0];})}));}catch(e){}
     }
     function clearRun(){try{localStorage.removeItem(RUNKEY);}catch(e){}}
@@ -316,8 +367,10 @@
       }
       var history=d.history;
       if(!histKey(history)||histKey(history)!==histKey(historyScope(qs.map(function(x){return x.src;}),exam,history.lines,d.lim||0)))history=null;
+      var resolved=resumeScope(d,qs.map(function(x){return x.src;}),family);
+      if(history&&histKey(history)!==histKey(historyScope(qs.map(function(x){return x.src;}),exam,resolved.scope,d.lim||0)))history=null;
       var kind=['built','drill','retry','saved'].indexOf(d.kind)>-1?d.kind:''; // older saves have no kind and stay neutral
-      return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0,history:history,kind:kind};
+      return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0,history:history,kind:kind,scope:resolved.scope,scopeNote:resolved.note};
     }
     var _resumeTried={};  // state files already loaded for a saved run, so a missing question isn't retried forever
     function syncResume(){
@@ -337,8 +390,9 @@
       box.hidden=!s;
       if(!s){box.innerHTML='';return;}
       var done=s.qs.filter(function(x){return x.pick!==null;}).length;
-      box.innerHTML='<p><b>You have a test in progress.</b> '+done+' of '+s.qs.length+' answered, '+s.mode+' mode'+
+      box.innerHTML='<p><b>You have a test in progress.</b> '+done+' of '+s.qs.length+' answered, '+esc(s.scope.join(' and '))+' scope, '+s.mode+' mode'+
         (s.lim?', '+fmt(s.lim-Math.floor(s.el/1000))+' left on the clock':'')+'. Starting a new test replaces it.</p>'+
+        (s.scopeNote?'<p class="warn">'+esc(s.scopeNote)+'</p>':'')+
         '<div class="actions"><button type="button" class="btn" data-act="resume">Resume test</button>'+
         '<button type="button" class="linkbtn" data-act="discard">Discard it</button></div>';
     }
@@ -346,7 +400,7 @@
     // a visible message under the Start button (the live region above sits in the hidden quiz view)
     function loadErr(code){var el=r('loaderr');if(!el)return;el.textContent=code?"Couldn't load "+(STATES[code]||code)+" questions. Check your connection and try again.":'';el.hidden=!code;}
 
-    root.addEventListener('change',function(e){if(e.target.getAttribute('data-key')==='state'){opts.state=e.target.value;loadErr('');ensureState(opts.state,function(){});}});
+    root.addEventListener('change',function(e){if(e.target.getAttribute('data-key')==='state'){opts.state=e.target.value;loadErr('');syncAvailability();ensureState(opts.state,function(err){if(err)loadErr(err);syncAvailability();syncSaved();});}});
     root.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b||!root.contains(b)) return;
       if(b.hasAttribute('data-go')){run.i=+b.getAttribute('data-go');saveRun();showGrid(false);return;}
@@ -361,6 +415,7 @@
           ensureState(_st,function(err){
             b.disabled=false; b.textContent=_lbl;
             if(err){loadErr(err);b.focus();return;}
+            syncAvailability();syncSaved();
             start(build(),opts.mode,'built');
           });
         } else start(build(),opts.mode,'built');
@@ -369,8 +424,8 @@
       else if(act==='resume-retry') syncResume();
       else if(act==='drill'){
         var dsec=b.getAttribute('data-sec'),dline=b.getAttribute('data-line'),dst=b.getAttribute('data-st');
-        var pool=(dst?SQ.filter(function(q){return q.st===dst;}):GEN).filter(function(q){return q.sec===dsec&&(!dline||q.line===dline);});
-        if(pool.length){clearRun();start(shuffle(pool),'practice','drill');}
+        var pool=(dst?SQ.filter(function(q){return q.st===dst;}):GEN).filter(function(q){return q.sec===dsec&&(!dline||q.line===dline)&&appliesTo(q,run.scope,family);});
+        if(pool.length){clearRun();start(shuffle(pool),'practice','drill',run.scope,run.scopeNote);}
       }
       else if(act==='next') next();
       else if(act==='prev'){if(run.i>0){run.i--;saveRun();render(true);}}
@@ -384,7 +439,7 @@
       else if(act==='grid') showGrid(true);
       else if(act==='backq') showGrid(false);
       else if(act==='submit') finish(false);
-      else if(act==='retry') start(shuffle(run.missed),'practice','retry');
+      else if(act==='retry') start(shuffle(run.missed),'practice','retry',run.scope,run.scopeNote);
       else if(act==='again') view('setup');
       else if(act==='fb-good') sendFeedback('good','');
       else if(act==='fb-bad'){var f=r('fbform');if(f)f.hidden=false;var t=r('fbbuttons');if(t)t.hidden=true;focus($('#fb-note'));}
@@ -395,13 +450,7 @@
 
     // pick the questions for a test
     function build(){
-      var g=shuffle(genPool()), s=shuffle(statePool()), all=opts.count==='all', n=all?Infinity:+opts.count;
-      if(fixedSec) return g;
-      if(opts.content==='state') return s.slice(0,n);
-      if(opts.content==='general'||!s.length) return g.slice(0,n);
-      if(all) return shuffle(g.concat(s));
-      var ns=Math.min(s.length,Math.round(n*STATE_SHARE)), ng=Math.min(g.length,n-ns);
-      return shuffle(g.slice(0,ng).concat(s.slice(0,ns)));
+      return shuffle(selectSet(shuffle(genPool()),shuffle(statePool()),fixedSec?'general':opts.content,opts.count));
     }
     // Numeric answer choices list smallest to largest, the way real exams do it (issue #144).
     // Units convert to a common base; mixed or unparseable sets fall back to a shuffle.
@@ -433,16 +482,17 @@
     }
     // kind says how the set came about (built on the setup screen, a topic drill, a retry of misses, or saved
     // misses), so the results screen describes what was measured instead of calling every set an exam.
-    function start(list,mode,kind){
+    function start(list,mode,kind,scope,note){
       if(!list.length) return;
       var lim=(mode==='exam'&&opts.timer!=='off')?list.length*PACE:0;
-      var selected=opts.content==='state'?lines:(opts.line==='all'?presentLines:[opts.line]);
-      begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0,history:historyScope(list,exam,selected,lim),kind:kind||''});
+      var selected=scope||selectedLines();
+      begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0,history:historyScope(list,exam,selected,lim),kind:kind||'',scope:selected,scopeNote:note||''});
     }
     // runs a fresh or resumed test; a resumed one restarts the clock from the time already used
     function begin(st){
-      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,history:st.history||null,kind:st.kind||'',grid:false,warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
+      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,history:st.history||null,kind:st.kind||'',scope:st.scope,scopeNote:st.scopeNote||'',grid:false,warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
       clearInterval(timer);
+      r('scope-note').hidden=!run.scopeNote;r('scope-note').textContent=run.scopeNote;
       var exam=run.mode==='exam',t=r('timer');
       t.hidden=!exam; t.classList.toggle('low',run.warned);
       r('tools').hidden=!exam;
@@ -577,7 +627,7 @@
         sub=(timeup?'Time ran out. ':'')+sub+' Time: '+Math.floor(s/60)+'m '+(s%60)+'s'+(run.lim?' of '+Math.floor(run.lim/60)+'m'+(run.lim%60?' '+run.lim%60+'s':''):'')+'.';
       }
       r('rsub').textContent=sub;
-      r('rscope').textContent=res.scope;
+      r('rscope').textContent=res.scope+' License scope: '+run.scope.join(' and ')+'.'+(run.scopeNote?' '+run.scopeNote:'');
       r('rtarget').textContent=res.target;
       var ro=r('rofficial'); ro.textContent=res.official;
       if(official&&official.src&&/^https:\/\//.test(official.url)){

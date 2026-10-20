@@ -1,0 +1,57 @@
+{
+  "CA-003": {
+    "lines": [
+      "Life",
+      "Health"
+    ],
+    "basis": "CDI reprints Insurance Code 1749.3(c): CE age/tenure exemption is a licensee rule, including the life-only and accident/health licensees described in this section.",
+    "url": "https://www.insurance.ca.gov/0200-industry/0200-prod-licensing/0400-other-info/0800-questions-answers/education/continuing-ed/sections.cfm",
+    "reviewed": "2026-10-20",
+    "fingerprint": "273e118f3d0d504ff5debbaafd05d0b293bcfcd80da4f2b99917615bbba9409c"
+  },
+  "CA-011": {
+    "lines": [
+      "Life"
+    ],
+    "basis": "Insurance Code 10113.71 and 10113.72, enacted text sections 1 and 2: life policy grace period and lapse/designee notices, not health policies.",
+    "url": "https://www.leginfo.ca.gov/pub/11-12/bill/asm/ab_1701-1750/ab_1747_bill_20120914_chaptered.html",
+    "reviewed": "2026-10-20",
+    "fingerprint": "7a22ca16f019664fb894188ce618edfdba439bc430146192a51d73a5c65c828e"
+  },
+  "CA-012": {
+    "lines": [
+      "Life"
+    ],
+    "basis": "Insurance Code 10113.71 and 10113.72, enacted text sections 1 and 2: life policy grace period and lapse/designee notices, not health policies.",
+    "url": "https://www.leginfo.ca.gov/pub/11-12/bill/asm/ab_1701-1750/ab_1747_bill_20120914_chaptered.html",
+    "reviewed": "2026-10-20",
+    "fingerprint": "7999300fd6c507a7e7db1bf3519b067cae12e245747d6e6f79b9a23c0a8b8fbc"
+  },
+  "CA-013": {
+    "lines": [
+      "Life"
+    ],
+    "basis": "Insurance Code 10113.71 and 10113.72, enacted text sections 1 and 2: life policy grace period and lapse/designee notices, not health policies.",
+    "url": "https://www.leginfo.ca.gov/pub/11-12/bill/asm/ab_1701-1750/ab_1747_bill_20120914_chaptered.html",
+    "reviewed": "2026-10-20",
+    "fingerprint": "73677576ba599a9df0187a5b4620af74f5caba62f6a9d1026a03a3df497134bc"
+  },
+  "CA-014": {
+    "lines": [
+      "Life"
+    ],
+    "basis": "Insurance Code 10113.71 and 10113.72, enacted text sections 1 and 2: life policy grace period and lapse/designee notices, not health policies.",
+    "url": "https://www.leginfo.ca.gov/pub/11-12/bill/asm/ab_1701-1750/ab_1747_bill_20120914_chaptered.html",
+    "reviewed": "2026-10-20",
+    "fingerprint": "d4ee42347b152676e817e4bd280e3bc4f458f4439344bd3d43cc0fa55c8bbc59"
+  },
+  "CA-025": {
+    "lines": [
+      "Health"
+    ],
+    "basis": "DMHC, What is Cal-COBRA: continuation of a group health plan for employers with 2 to 19 employees, up to 36 months.",
+    "url": "https://www.dmhc.ca.gov/HealthCareinCalifornia/TypesofPlans/KeepYourHealthCoverage(COBRA).aspx",
+    "reviewed": "2026-10-20",
+    "fingerprint": "72498d0aaded6eecdcf3af26aee599548e5b27a930fe8e2d5a2a145c2447970e"
+  }
+}
