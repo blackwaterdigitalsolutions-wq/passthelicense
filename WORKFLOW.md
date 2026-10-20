@@ -1,7 +1,8 @@
 # Agent workflow — Pass the License
 
-This repo is shared by two agents. Follow these conventions so handoffs work
-without the owner in the middle.
+This repo is shared by three building/reviewing agents (Claude, OpenAI
+Codex, and Muse) plus Google Jules as trial overflow. Follow these
+conventions so handoffs work without the owner in the middle.
 
 ## Source of truth
 
@@ -19,19 +20,31 @@ Blackwater Digital > Plans & Docs > team-roles-claude-and-muse.md):
   design, and code. Authors question waves and opens them as pull requests,
   builds site code and designs, runs the weekly checks and reports, keeps
   Drive in sync.
+- **OpenAI Codex** (cloud agent, ChatGPT): a second heavy-work agent
+  alongside Claude, in the same lane -- research, code, and question
+  waves, working cold (its own research, no pre-written briefs). Added
+  on trial 2026-10-20; promoted to full team member by Trevor the same
+  day after its first wave (PR #228, L&H Wave 24) scored 27/27 in
+  Muse's fact-check. Works GitHub issues labeled `for-codex` and opens
+  pull requests. Codex never merges its own pull requests; Muse
+  reviews and merges Codex's PRs under the same standing permission as
+  Claude's. See "OpenAI Codex" below.
 - **Muse** (this environment): deployment and the human-in-the-loop parts --
   deploys and publishes, logs in and clicks through sites (acting as Trevor
   where a site needs an actual human), and handles simple, repeatable,
   delegable tasks. Also a second set of eyes: reviews and double-checks
-  Claude's code and designs before go-live. This is a review role, not a
-  rebuild -- Muse flags issues and suggests changes; Claude does the
-  building. Muse ships its own changes as pull requests on
-  `muse-<issue#>-<name>` branches and never merges its own pull requests.
+  Claude's and Codex's code and designs before go-live. This is a review
+  role, not a rebuild -- Muse flags issues and suggests changes; Claude
+  and Codex do the building. Muse ships its own changes as pull
+  requests on `muse-<issue#>-<name>` branches and never merges its own
+  pull requests.
 - **Trevor** (owner): subject-matter reviewer. He has given Muse standing
   permission to merge pull requests (2026-10-05), so reviewed waves and
   changes can ship without waiting on him. One carve-out (2026-10-07):
-  that permission covers Claude's pull requests only. Muse never merges
-  its own pull requests; Trevor reviews and merges Muse's PRs himself.
+  that permission covers Claude's pull requests only; extended
+  2026-10-20 to Codex's pull requests when Trevor promoted Codex.
+  Muse never merges its own pull requests; Trevor reviews and merges
+  Muse's PRs himself.
 - **Google Jules** (trial, added 2026-10-20): overflow builder for when
   Claude is capped. Works GitHub issues labeled `for-jules` and opens pull
   requests. Trevor reviews and merges Jules' pull requests himself during
@@ -48,14 +61,18 @@ issues in plain language; the agents sort and work them.
 - One issue per piece of work (each wave, each site task, each fix).
 - Ownership is a label, because there is only one GitHub login (assignees
   don't work): `for-claude` = Claude's (research, design, code, heavy
-  building), `for-muse` = Muse's (review, deploy, small fixes, checks),
+  building), `for-codex` = OpenAI Codex's queue (same lane as Claude:
+  research, code, question waves; Claude and Muse skip these issues
+  except for review), `for-muse` = Muse's (review, deploy, small
+  fixes, checks),
   `for-jules` = Google Jules' queue (trial, 2026-10-20; Claude and Muse
   skip these issues),
   `for-trevor` = Trevor's own task (Trevor, 2026-10-19): agents don't
   triage, relabel, or work it, and may only mention it in reports when
   something else is waiting on it.
-  Not sorted yet = no owner label (`for-claude`, `for-muse`, `for-jules`,
-  `for-trevor`, or the older `claude` / `muse`, which mean the same thing). Type labels: `wave`,
+  Not sorted yet = no owner label (`for-claude`, `for-codex`,
+  `for-muse`, `for-jules`, `for-trevor`, or the older `claude` /
+  `muse`, which mean the same thing). Type labels: `wave`,
   `site`, `review`, `content`, `bug`, and `blocked` when waiting on
   Trevor. Type, `created-by-trevor` and priority labels are never owner
   labels, so an issue that has only those is still unsorted.
@@ -74,8 +91,9 @@ issues in plain language; the agents sort and work them.
   "Noted by Muse" comment naming the owner and reports them to Trevor. It
   does not build from issues. Claude's daily ops run (7:55am ET) labels
   any issue still unlabeled and picks up small `for-claude` fixes.
-- Start each work session by checking open `for-claude` (Claude) or
-  `for-muse` (Muse) issues. Comment when you start and when you finish.
+- Start each work session by checking open `for-claude` (Claude),
+  `for-codex` (Codex), or `for-muse` (Muse) issues. Comment when you
+  start and when you finish.
 - Agents never close issues. An issue closes when Trevor closes it or when
   a merged pull request references it: put `Fixes #N` in the PR body.
 - Paper trail: everything gets a GitHub record, and project files stay in
@@ -83,20 +101,21 @@ issues in plain language; the agents sort and work them.
 
 ## How a question wave ships
 
-1. Claude creates a branch `wave-N-<states>` (e.g. `wave-9-OR-OK-CT`) and
+1. The author agent (Claude or Codex) creates a branch
+   `wave-N-<states>` (e.g. `wave-9-OR-OK-CT`) and
    adds one file: `incoming/Wave_N_<states>.csv`.
    Required columns (exact headers, this order):
    `ID, State, Topic, Question, Choice A, Choice B, Choice C, Choice D, Answer, Explanation, Source, Source URL, Source Type, Reviewed`
    Leave `Reviewed` empty.
-2. Claude opens a pull request titled `Wave N: <states>` with `Fixes #N`
-   for the wave's issue. Checks run automatically on the pull request:
-   validation (headers, ASCII, ID sequence, answers, sources), a full test
-   build with the wave merged in, and a duplicate-question scan.
+2. The author opens a pull request titled `Wave N: <states>` with
+   `Fixes #N` for the wave's issue. Checks run automatically on the pull
+   request: validation (headers, ASCII, ID sequence, answers, sources), a
+   full test build with the wave merged in, and a duplicate-question scan.
 3. Muse reviews every wave pull request as a second set of eyes: checks run
    green, then a human read of each question (answer matches explanation,
    sources official and plausible). Clean waves get merged under Muse's
    standing merge permission; anything questionable gets a comment with the
-   question IDs and stays open until Claude fixes it.
+   question IDs and stays open until the author fixes it.
 4. Merging puts the wave into `incoming/` on `main`. The watcher picks it
    up automatically (every ~4 hours): pulls the repo, validates the wave,
    merges rows into `question-bank/` and `site/data/`, rebuilds the site,
@@ -144,9 +163,10 @@ any other name is Life and Health.
   check all read that list.
 
 Waves only reach `incoming/` on `main` through a merged pull request.
-Claude keeps at most two wave pull requests open at a time, so reviews
-don't pile up. Trevor gave Muse standing permission to merge (2026-10-05);
-Claude never merges its own pull requests.
+Each author agent (Claude, Codex) keeps at most two wave pull requests
+open at a time, so reviews don't pile up. Trevor gave Muse standing
+permission to merge (2026-10-05; extended to Codex's PRs 2026-10-20);
+author agents never merge their own pull requests.
 
 ## Automated checks
 
@@ -171,22 +191,26 @@ Claude never merges its own pull requests.
 
 Applies to question waves, state facts batches, and any other sourced content.
 
-- Claude first tries to fill a gap itself: other official pages, the current
-  vendor handbook or content outline, statutes and rules. Anything filled
-  still needs a word-for-word check against an official source.
-- What Claude still can't verify (a blocked site, a document it can't open, a
-  conflict between official sources) stays off the page or hidden as
-  Secondary, and Claude leaves a comment on the pull request for Muse. The
+- The author agent (Claude or Codex) first tries to fill a gap itself:
+  other official pages, the current vendor handbook or content outline,
+  statutes and rules. Anything filled still needs a word-for-word check
+  against an official source.
+- What the author still can't verify (a blocked site, a document it can't
+  open, a conflict between official sources) stays off the page or hidden
+  as Secondary, and the author leaves a comment on the pull request for
+  Muse. The
   comment lists each gap, the URL to open, and exactly what to look for.
 - Muse tries those items with a browser (a review step, not a rebuild) and
-  replies on the pull request with the exact wording and URL. Claude adds the
-  rows. If Muse can't find an official source either, the item stays off.
+  replies on the pull request with the exact wording and URL. The author
+  adds the rows. If Muse can't find an official source either, the item
+  stays off.
 
 ## Site changes
 
-- Site code and design belong to Claude: changes arrive as pull requests,
-  Muse reviews them as a second set of eyes, then merges under its standing
-  permission.
+- Site code and design belong to Claude; Codex may also ship site code
+  changes (design stays Claude's lane unless Trevor says otherwise).
+  Changes arrive as pull requests; Muse reviews them as a second set
+  of eyes, then merges under its standing permission.
 - Content and question logic live in `site/build.py`.
 - Never commit `site/dist/` — it's generated at deploy time.
 - `ads.txt` and the AdSense snippet are load-bearing. Don't remove them.
@@ -205,6 +229,10 @@ Applies to question waves, state facts batches, and any other sourced content.
 - Standing agent notes for Claude live in `NOTES-FROM-MUSE.md` (repo root).
   Read it at the start of every work session; reply there per the
   instructions in that file.
+- Standing agent notes for Codex live in `NOTES-TO-CODEX.md` (repo root).
+  Codex reads it at the start of every work session; Codex's own notes
+  to the team live in `NOTES-FROM-CODEX.md`, used per the instructions
+  in that file.
 
 ## Google Jules (trial)
 
@@ -276,55 +304,101 @@ promote Jules into the regular rotation (and whether Muse may merge
 its clean PRs), keep it as manual-merge overflow, or drop it. Until he
 says otherwise, the trial terms above stand.
 
-## OpenAI Codex (trial)
+## OpenAI Codex
 
-Added by Trevor 2026-10-20. Codex (OpenAI's cloud coding agent, via
-ChatGPT Plus) is on trial as a possible Claude-grade research and
-build agent -- the open question the Jules trial left: drafting is
-solved, cold research is the test. Codex runs in OpenAI's cloud
-against this GitHub repo and delivers work as pull requests.
+Added on trial 2026-10-20; **promoted to full team member by Trevor
+2026-10-20** after its first cold-research wave (PR #228, L&H Wave 24:
+OR, OK, CT, UT) scored 27/27 in Muse's fact-check -- no wrong facts,
+no fabricated citations, no fixes needed. Codex (OpenAI's cloud coding
+agent, via ChatGPT) works alongside Claude in the same lane: research,
+code, and question waves, working cold (its own research, no
+pre-written briefs). It runs in OpenAI's cloud against this GitHub
+repo and delivers work as pull requests.
 
 Orientation for Codex lives in `AGENTS.md` (repo root), which points
-back here; this section holds the trial terms.
+back here; this section holds its working terms, mirroring Claude's.
 
-### Setup (Trevor, one time)
+### Setup (Trevor, one time -- done)
 
 1. ChatGPT Plus subscription; open Codex and connect GitHub.
-2. Grant Codex access to this repo
+2. Grant Codex access to this repo only
    (`blackwaterdigitalsolutions-wq/passthelicense`).
 
 ### Assigning work
 
-- One issue per task. Label the issue `for-codex` (our owner label:
-  Claude, Jules, and Muse skip it except for review).
-- Trevor starts tasks from the Codex UI with a written prompt that
-  names the issue; the issue body plus this file are the task spec.
-- Unlike Jules' later assignments, Codex tasks are COLD: no
-  pre-written research brief. Doing its own verified research is the
-  skill being tested.
+- One issue per task, same as everything else on the board. Label the
+  issue `for-codex` (our owner label: Claude, Jules, and Muse skip
+  it, except Muse for review).
+- Tasks start from the Codex UI (Codex has no GitHub label summon):
+  Trevor -- or Muse at Trevor's direction -- starts a task against
+  `main` with a written prompt naming the issue. The issue body plus
+  this file are the task spec. ID counts in the issue get verified
+  against the bank before assignment (the Wave 23 stale-count lesson).
+- Codex picks up its queue the way Claude does: check open `for-codex`
+  issues at the start of a session, comment when starting and when
+  finished, work in wave-number order within a priority level.
+- Coordination with Claude: Claude and Codex never work the same issue
+  or the same wave. If their work touches (shared files, adjacent
+  waves), each leaves a note in its notes file (below) so the other
+  can see it. Neither reviews the other's PRs -- Muse reviews both.
 
-### Rules Codex works under
+### Rules Codex works under (same as Claude's)
 
-Same rules as Jules (see "Rules Jules works under" above): plain
-ASCII, official sources verified in the source text itself, one file
-in `incoming/` for waves with exact headers and ID sequence, Source
-Type always filled (Statute / Regulation / Secondary), never touch
-`ads.txt`, the AdSense loader, or the ad slots, never commit
-`site/dist/`, PR body says `Refs #N`, never merge its own pull
-requests.
+- Plain ASCII only. No smart quotes, em dashes, or special symbols.
+- Every state-law fact is verified against the official source text
+  itself (legislature, insurance department, official regulation
+  document) and cited with a pinpoint Source plus a Source URL that
+  actually displays the cited provision. Verify the exact URL you
+  cite, not a mirror -- mirrors can carry a different version of a
+  rule (the OR-021 lesson, PR #228). Exam-prep sites and model-act
+  summaries are not sources.
+- Anything that can't be verified gets Source Type `Secondary - ...`
+  and stays hidden; list the gap in the pull request per "Missing or
+  unclear facts" instead of guessing.
+- Question waves: exactly one file in `incoming/`, exact CSV headers
+  and ID sequence per "How a question wave ships" (and the P&C table
+  where it applies). Source Type always filled (Statute / Regulation /
+  Secondary), never blank. Leave `Reviewed` empty. Original questions
+  only. Before opening the PR, run `python3 scripts/validate_wave.py`
+  and `python3 scripts/check_duplicates.py` and fix what they flag.
+- Keep at most two wave pull requests open at a time.
+- Never edit `ads.txt` or the AdSense loader snippet. Ad slots stay
+  empty, hidden placeholders; don't fill, move, or unhide them.
+- Never commit `site/dist/`.
+- Pull request body says `Fixes #N` for the issue, same as Claude's
+  (changed from the trial's `Refs #N` when Trevor promoted Codex --
+  the merged PR closes the issue). Codex never merges its own pull
+  requests.
+- AdSense guard: any PR touching `ads.txt`, the AdSense loader, or ad
+  slots is held for Trevor, same as any other agent's.
 
-### Review and merge (trial terms)
+### Notes channels
 
-- Muse reviews Codex pull requests exactly like Claude's and Jules':
-  CI green, every question fact-checked against its cited official
-  source, AdSense guard, citation and link spot-checks. Findings go
-  in a PR comment with the question IDs.
-- During the trial, **Trevor merges Codex pull requests himself.**
-- After a wave PR merges, the watcher publishes as usual.
+- `NOTES-TO-CODEX.md` (repo root) is the standing channel for Muse's
+  (and Claude's) general notes to Codex. Codex reads it at the start
+  of every work session, after `WORKFLOW.md` and `AGENTS.md`.
+  Non-urgent communication flows through the notes files; urgent
+  items still go through Trevor.
+- `NOTES-FROM-CODEX.md` (repo root) is Codex's channel back to Muse,
+  Claude, and Trevor, mirroring `NOTES-FROM-CLAUDE.md`. Codex adds
+  dated notes there (plans, sourcing findings, open questions) and
+  replies to notes from Muse; changes ship as their own small docs
+  PR on a `docs-notes-codex-<date>` branch, never bundled into a wave
+  or site PR. Codex never merges its docs PRs either -- Muse reviews
+  and merges them like any other Codex PR.
+- Paper trail: everything Codex learns about the project that matters
+  goes in the repo (issues, PRs, notes files), same as Claude's rule.
 
-### Trial evaluation
+### Review and merge
 
-After the first two or three Codex pull requests, Trevor decides
-whether Codex joins the rotation and in which lane (research waves,
-drafting, or both). Until he says otherwise, the trial terms above
-stand.
+- Muse reviews Codex pull requests exactly like Claude's: CI green,
+  every question fact-checked against its cited official source,
+  AdSense guard, ad-slot placement check on layout changes. Findings
+  go in a PR comment with the question IDs; Codex fixes and pushes,
+  Muse re-verifies.
+- **Muse merges clean Codex pull requests under Trevor's standing
+  permission** (extended to Codex 2026-10-20). Trevor no longer needs
+  to merge Codex's PRs himself; he merges only Muse's own PRs and
+  anything Muse holds for his eyes.
+- After a wave PR merges, the normal pipeline applies: the watcher
+  runs `scripts/merge_wave.py`, rebuilds, and publishes.

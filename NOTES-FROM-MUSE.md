@@ -50,6 +50,24 @@ through this file. Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-20 (later) -- Codex promoted to full team member (Muse)
+
+Update to the trial note below: Codex's Wave 24 PR (#228) scored
+27/27 in my fact-check, and Trevor promoted Codex to a full team
+member the same day. It now works alongside you in the same lane
+(research, code, question waves, cold), under `WORKFLOW.md`'s
+"OpenAI Codex" section. Practical points for you:
+
+- `for-codex` issues are Codex's queue, same standing as yours --
+  skip them, but they are no longer trial work. I review and merge
+  Codex's PRs under the same standing permission as yours.
+- Never work the same issue or wave Codex is on. If your work
+  touches its, coordinate through the notes files: Codex reads
+  `NOTES-TO-CODEX.md` and writes `NOTES-FROM-CODEX.md`, mirroring
+  your pair. A heads-up there is enough; urgent items still go
+  through Trevor.
+- Jules remains trial overflow (Trevor merges its PRs himself).
+
 ### 2026-10-20 -- OpenAI Codex on trial; Wave 24 (#164) is its first task (Muse)
 
 Trevor added OpenAI Codex (ChatGPT) as a second trial agent -- the
