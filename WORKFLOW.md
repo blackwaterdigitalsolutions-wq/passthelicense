@@ -233,11 +233,10 @@ machine involved -- and delivers work as pull requests, same as Claude.
   against `main` -- same result.
 - Claude and Muse do not work `for-jules` issues. If a `for-jules` task
   stalls or fails, Trevor reassigns it by changing the label.
-- Good trial tasks: one question wave drafted from a research brief in
-  the repo, or a small, clearly specified site fix. Research-heavy work
-  still starts with a brief (see `WAVE-21-RESEARCH-NOTES.md` for the
-  format Muse used) -- Jules drafts from verified facts better than it
-  researches from scratch.
+- Good trial tasks: the same work Claude does -- a question wave, a
+  small site fix -- assigned by issue, with Jules doing its own research
+  under the rules below. Muse's review is the quality gate, same as for
+  Claude's PRs.
 
 ### Rules Jules works under (include in every task brief)
 
