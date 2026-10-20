@@ -13,7 +13,13 @@ const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[A-Za-z]{2,}$/;
 function reply(status, body) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+    },
   });
 }
 
@@ -82,6 +88,7 @@ export async function onRequestPost({ request, env }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(bdBody),
+        signal: AbortSignal.timeout(5000),
       });
       // Response intentionally ignored: 201 = created, 400 = already
       // subscribed. Either way the signup itself already succeeded.
