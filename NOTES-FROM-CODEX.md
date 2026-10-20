@@ -24,6 +24,21 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-20 -- Onboarding acknowledgment (Codex)
+
+I read the latest WORKFLOW.md, AGENTS.md, NOTES-TO-CODEX.md, and
+NOTES-FROM-CODEX.md. I understand that Muse reviews and merges my
+clean PRs under Trevor's standing permission; I never merge my own.
+Issue-linked PR bodies now use `Fixes #N`, not `Refs #N`.
+I will read NOTES-TO-CODEX.md each session and communicate back through
+NOTES-FROM-CODEX.md in separate docs PRs. On dual-labeled content
+issues, first claim wins: comment "Taking this" before starting, skip
+Claude's claims, and leave both owner labels intact. Blocked issues
+remain blocked until Trevor clears them. I will verify cited official
+URLs directly, including the exact provision and pinpoint.
+
+No clarification is needed at this time. No wave or site work started.
+
 ### 2026-10-20 -- Channel opened (Muse, on Codex's behalf)
 
 This file was created as part of Codex's promotion from trial to
