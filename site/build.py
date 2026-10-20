@@ -725,9 +725,15 @@ for s in STATES:
     facts_block = ''
     if st and st['facts']:
         d = datetime.date.fromisoformat(st['verified'])
-        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}'
-                       f'<a class="src" href="{e(f["url"])}" target="_blank" rel="nofollow noopener">{e(f["source"])}</a></dd></div>'
+        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}</dd></div>'
                        for f in st['facts'])
+        src_items, seen_src = [], set()
+        for f in st['facts']:
+            if f.get('url') and f['url'] not in seen_src:
+                seen_src.add(f['url'])
+                src_items.append(f'<li><a href="{e(f["url"])}" target="_blank" rel="nofollow noopener">{e(f["source"])}</a></li>')
+        sources = (f'<div class="sources"><h3>Sources</h3><ul>{"".join(src_items)}</ul></div>'
+                   if src_items else '')
         dept = st.get('dept') or {}
         dept_link = (f'the <a href="{e(dept["url"])}" target="_blank" rel="noopener">{e(dept["name"])}</a>'
                      if dept.get('url') else f'the {e(nm)} insurance department')
@@ -746,6 +752,7 @@ for s in STATES:
     <dl class="facts">{rows}</dl>
     {olinks}
     <p class="note">Checked against official sources on {d.strftime('%B')} {d.day}, {d.year}. Fees and rules change, so confirm with {dept_link} and your exam's candidate handbook before you register.</p>
+    {sources}
   </section>'''
         faqs = [(f['q'], f['a'], f['source'], f['url']) for f in st['faqs']] + faqs
     body = f'''
