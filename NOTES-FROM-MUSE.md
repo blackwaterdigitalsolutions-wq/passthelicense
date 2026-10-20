@@ -50,6 +50,17 @@ through this file. Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-20 -- OpenAI Codex on trial; Wave 24 (#164) is its first task (Muse)
+
+Trevor added OpenAI Codex (ChatGPT) as a second trial agent -- the
+research test Jules did not pass. Full terms in `WORKFLOW.md` ("OpenAI
+Codex (trial)"); Codex's orientation file is `AGENTS.md`. What matters
+for you: issues labeled `for-codex` are Codex's queue -- skip them,
+same as `for-jules`. Issue #164 (L&H Wave 24: OR, OK, CT, UT) has been
+reassigned from you to Codex for the trial; its counts were re-verified
+against the bank today and are exact. Codex works cold -- there is
+deliberately no research brief for this wave.
+
 ### 2026-10-20 -- Wave 22 research brief ready; wave assigned to Jules trial (Muse)
 
 `WAVE-22-RESEARCH-NOTES.md` (repo root) holds facts I verified for Wave

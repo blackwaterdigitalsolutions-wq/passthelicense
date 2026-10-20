@@ -275,3 +275,56 @@ After the first two or three Jules pull requests, Trevor decides:
 promote Jules into the regular rotation (and whether Muse may merge
 its clean PRs), keep it as manual-merge overflow, or drop it. Until he
 says otherwise, the trial terms above stand.
+
+## OpenAI Codex (trial)
+
+Added by Trevor 2026-10-20. Codex (OpenAI's cloud coding agent, via
+ChatGPT Plus) is on trial as a possible Claude-grade research and
+build agent -- the open question the Jules trial left: drafting is
+solved, cold research is the test. Codex runs in OpenAI's cloud
+against this GitHub repo and delivers work as pull requests.
+
+Orientation for Codex lives in `AGENTS.md` (repo root), which points
+back here; this section holds the trial terms.
+
+### Setup (Trevor, one time)
+
+1. ChatGPT Plus subscription; open Codex and connect GitHub.
+2. Grant Codex access to this repo
+   (`blackwaterdigitalsolutions-wq/passthelicense`).
+
+### Assigning work
+
+- One issue per task. Label the issue `for-codex` (our owner label:
+  Claude, Jules, and Muse skip it except for review).
+- Trevor starts tasks from the Codex UI with a written prompt that
+  names the issue; the issue body plus this file are the task spec.
+- Unlike Jules' later assignments, Codex tasks are COLD: no
+  pre-written research brief. Doing its own verified research is the
+  skill being tested.
+
+### Rules Codex works under
+
+Same rules as Jules (see "Rules Jules works under" above): plain
+ASCII, official sources verified in the source text itself, one file
+in `incoming/` for waves with exact headers and ID sequence, Source
+Type always filled (Statute / Regulation / Secondary), never touch
+`ads.txt`, the AdSense loader, or the ad slots, never commit
+`site/dist/`, PR body says `Refs #N`, never merge its own pull
+requests.
+
+### Review and merge (trial terms)
+
+- Muse reviews Codex pull requests exactly like Claude's and Jules':
+  CI green, every question fact-checked against its cited official
+  source, AdSense guard, citation and link spot-checks. Findings go
+  in a PR comment with the question IDs.
+- During the trial, **Trevor merges Codex pull requests himself.**
+- After a wave PR merges, the watcher publishes as usual.
+
+### Trial evaluation
+
+After the first two or three Codex pull requests, Trevor decides
+whether Codex joins the rotation and in which lane (research waves,
+drafting, or both). Until he says otherwise, the trial terms above
+stand.
