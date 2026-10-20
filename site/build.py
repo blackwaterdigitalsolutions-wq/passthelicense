@@ -12,6 +12,7 @@ Rules (from claude/HANDOFF-question-data-for-site.md):
 Run: python3 build.py
 """
 import csv, json, os, re, shutil, html, datetime, glob, posixpath
+from state_applicability import validate as validate_applicability
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
@@ -109,6 +110,8 @@ TOPIC_BLURB = {
 
 # ---------------------------------------------------------------- load data
 GEN, STATEQ, HIDDEN, SKIPPED = [], [], [], []
+APPLICABILITY = json.load(open(os.path.join(DATA, 'state_applicability.json'), encoding='utf-8'))
+STATE_ROWS = {}
 for path in sorted(glob.glob(os.path.join(DATA, '*.csv'))):
     name = os.path.basename(path)
     if name in SKIP_FILES:
@@ -123,14 +126,17 @@ for path in sorted(glob.glob(os.path.join(DATA, '*.csv'))):
         q = {'id': r['ID'], 'q': r['Question'], 'c': [r['Choice A'], r['Choice B'], r['Choice C'], r['Choice D']],
              'a': 'ABCD'.index(r['Answer']), 'e': r['Explanation']}
         if 'State' in cols:
+            STATE_ROWS[r['ID']] = r
             if r.get('Source Type', '').lower().startswith('secondary'):
                 HIDDEN.append(r['ID']); continue
             exam = next((x['slug'] for x in EXAM_DEFS if x['prefix'] == prefix), 'life-health')
             q.update({'st': r['State'].upper(), 'sec': r['Topic'], 'x': exam, 'src': r.get('Source', ''), 'url': r.get('Source URL', '')})
+            q['lines'] = APPLICABILITY.get(r['ID'], {}).get('lines', [])
             STATEQ.append(q)
         elif 'Line' in cols:
             q.update({'line': r['Line'], 'sec': r['Section']})
             GEN.append(q)
+validate_applicability(APPLICABILITY, STATE_ROWS, {x['prefix']: x['lines'] for x in EXAM_DEFS})
 ids = [q['id'] for q in GEN + STATEQ]
 dupes = sorted({i for i in ids if ids.count(i) > 1})
 if dupes: raise SystemExit(f'Duplicate question IDs: {dupes[:10]}')
@@ -1099,6 +1105,7 @@ open(os.path.join(DIST, '_headers'), 'w').write(headers_content)
 
 print(f'Built {len(FILES)} pages')
 line_counts = ', '.join(f"{l} {sum(q['line'] == l for q in GEN)}" for l in LINES)
+print(f'State applicability reviewed: {sum(bool(q["lines"]) for q in STATEQ)}/{len(STATEQ)}; unclassified state questions are combined-exam only')
 print(f'General questions: {N_GEN} ({line_counts})')
 print(f'State questions live: {N_STATE} across {len(states_js)} states; hidden as unverified: {HIDDEN}')
 print(f'Skipped files: {SKIPPED or "none"}')

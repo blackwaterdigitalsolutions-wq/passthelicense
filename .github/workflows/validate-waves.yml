@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['incoming/**']
   pull_request:
-    paths: ['incoming/**', 'question-bank/**', 'scripts/**']
+    paths: ['incoming/**', 'question-bank/**', 'scripts/**', 'site/**', '.github/workflows/validate-waves.yml']
 
 jobs:
   validate:
@@ -15,6 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: pip install openpyxl
       - name: Validate wave files
         run: python3 scripts/validate_wave.py
@@ -25,3 +28,11 @@ jobs:
           rm -rf /tmp/testbuild && cp -r . /tmp/testbuild && cd /tmp/testbuild
           python3 scripts/merge_wave.py
           cd site && python3 build.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Selection, history and result fixtures
+        working-directory: /tmp/testbuild
+        run: |
+          python3 scripts/test_applicability.py
+          python3 scripts/test_official_pass.py
+          node scripts/test_applicability.cjs
+          node scripts/test_history.cjs
+          node scripts/test_results_copy.cjs
