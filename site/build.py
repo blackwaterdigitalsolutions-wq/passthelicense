@@ -731,11 +731,20 @@ for s in STATES:
         dept = st.get('dept') or {}
         dept_link = (f'the <a href="{e(dept["url"])}" target="_blank" rel="noopener">{e(dept["name"])}</a>'
                      if dept.get('url') else f'the {e(nm)} insurance department')
+        prov = next((f for f in st['facts'] if f.get('label') == 'Exam provider' and f.get('url')), None)
+        link_items = []
+        if dept.get('url') and dept.get('name'):
+            link_items.append(f'<li><a href="{e(dept["url"])}" target="_blank" rel="noopener">{e(dept["name"])}</a> - official state insurance department</li>')
+        if prov:
+            link_items.append(f'<li><a href="{e(prov["url"])}" target="_blank" rel="nofollow noopener">{e(prov["source"])}</a> - exam provider information</li>')
+        olinks = (f'<div class="olinks"><h3>Official links</h3><ul>{"".join(link_items)}</ul></div>'
+                  if link_items else '')
         facts_block = f'''
   <section class="block narrow" id="licensing">
     <h2>Getting your {e(nm)} {e(x['name'].lower())} license</h2>
     <p class="sub">{e(st.get('summary', ''))}</p>
     <dl class="facts">{rows}</dl>
+    {olinks}
     <p class="note">Checked against official sources on {d.strftime('%B')} {d.day}, {d.year}. Fees and rules change, so confirm with {dept_link} and your exam's candidate handbook before you register.</p>
   </section>'''
         faqs = [(f['q'], f['a'], f['source'], f['url']) for f in st['faqs']] + faqs
