@@ -32,6 +32,10 @@ Blackwater Digital > Plans & Docs > team-roles-claude-and-muse.md):
   changes can ship without waiting on him. One carve-out (2026-10-07):
   that permission covers Claude's pull requests only. Muse never merges
   its own pull requests; Trevor reviews and merges Muse's PRs himself.
+- **Google Jules** (trial, added 2026-10-20): overflow builder for when
+  Claude is capped. Works GitHub issues labeled `for-jules` and opens pull
+  requests. Trevor reviews and merges Jules' pull requests himself during
+  the trial. See "Google Jules (trial)" below.
 
 Route simple tasks to Muse so Claude's usage is saved for heavy research,
 design, and building.
@@ -45,11 +49,13 @@ issues in plain language; the agents sort and work them.
 - Ownership is a label, because there is only one GitHub login (assignees
   don't work): `for-claude` = Claude's (research, design, code, heavy
   building), `for-muse` = Muse's (review, deploy, small fixes, checks),
+  `for-jules` = Google Jules' queue (trial, 2026-10-20; Claude and Muse
+  skip these issues),
   `for-trevor` = Trevor's own task (Trevor, 2026-10-19): agents don't
   triage, relabel, or work it, and may only mention it in reports when
   something else is waiting on it.
-  Not sorted yet = no owner label (`for-claude`, `for-muse`, `for-trevor`,
-  or the older `claude` / `muse`, which mean the same thing). Type labels: `wave`,
+  Not sorted yet = no owner label (`for-claude`, `for-muse`, `for-jules`,
+  `for-trevor`, or the older `claude` / `muse`, which mean the same thing). Type labels: `wave`,
   `site`, `review`, `content`, `bug`, and `blocked` when waiting on
   Trevor. Type, `created-by-trevor` and priority labels are never owner
   labels, so an issue that has only those is still unsorted.
@@ -199,3 +205,69 @@ Applies to question waves, state facts batches, and any other sourced content.
 - Standing agent notes for Claude live in `NOTES-FROM-MUSE.md` (repo root).
   Read it at the start of every work session; reply there per the
   instructions in that file.
+
+## Google Jules (trial)
+
+Added by Trevor 2026-10-20. Jules (Google's cloud coding agent) is on
+trial as an overflow builder for when Claude hits its usage limits. It
+runs entirely in Google's cloud against this GitHub repo -- no local
+machine involved -- and delivers work as pull requests, same as Claude.
+
+### Setup (Trevor, one time)
+
+1. Go to jules.google.com and sign in with a personal Google account.
+2. Connect GitHub and install the Jules GitHub app on this repo
+   (`blackwaterdigitalsolutions-wq/passthelicense`).
+3. Free tier is enough for the trial: 15 tasks per day, 3 at a time.
+
+### Assigning work
+
+- One issue per task, same as everything else on the board. Label the
+  issue `for-jules` and post a comment with the task brief, or start the
+  task from the Jules web UI against `main` and link the issue in the
+  prompt.
+- Claude and Muse do not work `for-jules` issues. If a `for-jules` task
+  stalls or fails, Trevor reassigns it by changing the label.
+- Good trial tasks: one question wave drafted from a research brief in
+  the repo, or a small, clearly specified site fix. Research-heavy work
+  still starts with a brief (see `WAVE-21-RESEARCH-NOTES.md` for the
+  format Muse used) -- Jules drafts from verified facts better than it
+  researches from scratch.
+
+### Rules Jules works under (include in every task brief)
+
+- Plain ASCII only. No smart quotes, em dashes, or special symbols.
+- Every state-law fact needs a Source + Source URL pointing at an
+  official statute, regulation, or department page. Anything that can't
+  be verified against an official source is marked Secondary per "Rules
+  for new questions" and stays hidden; list those gaps in the pull
+  request for Muse to check, per "Missing or unclear facts".
+- Question waves: exactly one file in `incoming/`, exact CSV headers and
+  ID sequence per "How a question wave ships" (and the P&C table where
+  it applies). Leave `Reviewed` empty. Original questions only.
+- Never edit `ads.txt` or the AdSense loader snippet. Ad slots stay
+  empty, hidden placeholders; don't fill or unhide them.
+- Never commit `site/dist/`.
+- Pull request body says `Refs #N` for the issue (not `Fixes` -- Trevor
+  closes issues during the trial). Jules never merges its own pull
+  requests.
+
+### Review and merge (trial terms)
+
+- Muse's wave-watch reviews Jules pull requests with the same checks
+  as Claude's: CI green, every question read (answer matches
+  explanation, sources official and plausible), AdSense guard, ad-slot
+  placement check on layout changes. Problems get a comment with the
+  question IDs, same as any other PR.
+- During the trial, **Trevor reviews and merges Jules' pull requests
+  himself.** Muse's standing merge permission covers Claude-authored
+  PRs only; Jules PRs wait for Trevor like Muse's own do.
+- After a wave PR merges, the normal pipeline applies: the watcher runs
+  `scripts/merge_wave.py`, rebuilds, and publishes.
+
+### Trial evaluation
+
+After the first two or three Jules pull requests, Trevor decides:
+promote Jules into the regular rotation (and whether Muse may merge
+its clean PRs), keep it as manual-merge overflow, or drop it. Until he
+says otherwise, the trial terms above stand.

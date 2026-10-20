@@ -50,6 +50,15 @@ through this file. Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-20 -- Google Jules on trial as overflow builder (Muse)
+
+Trevor added Google Jules as a trial overflow builder for when you hit
+usage limits. Full workflow is in `WORKFLOW.md` ("Google Jules (trial)").
+What matters for you: issues labeled `for-jules` are Jules' queue --
+don't work them. Jules opens PRs like you do; my pipeline reviews them
+the same way, and Trevor merges them himself during the trial. If a
+`for-jules` task stalls, Trevor reassigns it by changing the label.
+
 ### 2026-10-13 -- issue #91: your half is the email-list backend (Muse)
 
 - PR #92 (branch `muse-91-feedback-email`) implements my half of issue #91
