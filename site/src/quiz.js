@@ -17,7 +17,6 @@
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function label(q){return q.st?(STATES[q.st]||q.st)+' law / '+q.sec:q.line+' / '+q.sec;}
-  var active=null;
 
   // Missed questions are remembered on this device only (browser local storage), so people can review them on a later visit.
   var KEY='ptl-missed';
@@ -183,6 +182,7 @@
       :Object.keys(STATES).filter(function(c){return SQ.some(function(q){return q.st===c;});}).sort(function(a,b){return STATES[a]<STATES[b]?-1:1;});
     var opts={line:'all',mode:'practice',count:fixedSec?'all':'25',state:fixedState,content:'mix',timer:'on'};
     var run=null,timer=null;
+    var qid='quiz-question-'+(mount.uid=(mount.uid||0)+1),renderedQuestion=null,leaveFocus=null;
     // Exam mode counts down at the real exam's pace when build.py found one for this state (data-pace,
     // seconds per question); otherwise about 72 seconds a question, which is 2 hours for 100.
     var PACE=+root.getAttribute('data-pace')||72;
@@ -229,7 +229,7 @@
 
     root.innerHTML=h+
       '<div data-v="quiz" hidden>'+
-        '<div class="qbar"><span data-r="count"></span><span class="timer" data-r="timer" hidden></span><button type="button" class="quit" data-act="quit">Quit</button></div>'+
+        '<div class="qbar"><span data-r="count" id="'+qid+'-position"></span><span class="timer" data-r="timer" hidden></span><button type="button" class="quit" data-act="quit">Quit</button></div>'+
         '<p class="sr-only" data-r="live" aria-live="assertive"></p>'+
         '<div class="progress" aria-hidden="true"><i data-r="prog"></i></div>'+
         '<div class="card leave" data-r="leave" hidden><h3>Leave this test?</h3><p>Your answers are saved on this device, so you can pick up where you left off.</p>'+
@@ -239,14 +239,14 @@
           '<div class="cells" data-r="cells"></div><p class="warn" data-r="gridwarn" hidden></p>'+
           '<div class="actions"><button type="button" class="btn" data-act="submit">Submit exam</button><button type="button" class="btn ghost" data-act="backq">Back to question</button></div></div>'+
         '<div data-r="qpane">'+
-          '<div class="card"><div class="qsec" data-r="sec"></div><p class="qtext" data-r="text"></p><div class="choices" data-r="choices"></div><div class="explain" data-r="explain" role="status" hidden></div></div>'+
+          '<div class="card"><div class="qsec" data-r="sec" id="'+qid+'-topic"></div><p class="qtext" data-r="text" id="'+qid+'" role="heading" aria-level="2" tabindex="-1" aria-describedby="'+qid+'-position '+qid+'-topic"></p><div class="choices" data-r="choices" role="radiogroup" aria-labelledby="'+qid+'" aria-describedby="'+qid+'-help"></div><div class="explain" data-r="explain" role="status" hidden></div></div>'+
           '<div class="qtools" data-r="tools" hidden><button type="button" class="flagbtn" data-act="flag" aria-pressed="false">Flag for review</button><button type="button" class="linkbtn" data-act="grid">See all questions</button></div>'+
           '<div class="qnav"><button type="button" class="btn ghost" data-act="prev">Back</button><button type="button" class="btn" data-act="next">Next</button></div>'+
-          '<div class="hint" data-r="hint">Keyboard: A to D to answer, Enter for next</div>'+
+          '<div class="hint" data-r="hint" id="'+qid+'-help"></div>'+
         '</div>'+
       '</div>'+
       '<div data-v="results" hidden>'+
-        '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle"></h2><p data-r="rsub"></p><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></div></div></div>'+
+        '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></div></div></div>'+
         '<div class="ad-slot" data-ad="results"></div>'+
         '<div class="card gap" data-r="brkcard"><h3 style="font-size:20px;margin-bottom:6px">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
         '<div class="actions gap"><button type="button" class="btn" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
@@ -264,12 +264,15 @@
 
     function $(sel){return root.querySelector(sel);}
     function r(name){return $('[data-r="'+name+'"]');}
+    function focus(el){if(el&&!el.closest('[hidden]'))el.focus();}
+    function focusQuestion(){focus(r('text'));}
     function syncHist(){var ex=root.getAttribute('data-exam');['hist','histcard'].forEach(function(k){var el=r(k);if(!el)return;var html=histHTML(ex);el.innerHTML=html;el.hidden=!html;});}
     function view(v){
       if(v==='setup'){syncSaved();syncResume();syncHist();}
       ['setup','quiz','results'].forEach(function(x){$('[data-v="'+x+'"]').hidden=x!==v;});
-      active=v==='quiz'?api:(active===api?null:active);
       var top=root.getBoundingClientRect().top; if(top<0||top>window.innerHeight*0.5) root.scrollIntoView({block:'start'});
+      if(v==='setup')focus($('[data-act="resume"]')||$('[data-act="start"]'));
+      else if(v==='results')focus(r('rtitle'));
     }
     // questions on this page that are in the saved missed list
     function savedPool(){
@@ -362,7 +365,7 @@
           });
         } else start(build(),opts.mode,'built');
       }
-      else if(act==='clearhist'){if(clearHist())syncHist();else b.textContent='Could not clear history. Try again.';}
+      else if(act==='clearhist'){if(clearHist()){syncHist();focus(run&&run.done?r('rtitle'):$('[data-act="start"]'));}else b.textContent='Could not clear history. Try again.';}
       else if(act==='resume-retry') syncResume();
       else if(act==='drill'){
         var dsec=b.getAttribute('data-sec'),dline=b.getAttribute('data-line'),dst=b.getAttribute('data-st');
@@ -370,13 +373,13 @@
         if(pool.length){clearRun();start(shuffle(pool),'practice','drill');}
       }
       else if(act==='next') next();
-      else if(act==='prev'){if(run.i>0){run.i--;saveRun();render();}}
+      else if(act==='prev'){if(run.i>0){run.i--;saveRun();render(true);}}
       else if(act==='quit'){if(run.qs.some(function(x){return x.pick!==null;}))showLeave(true);else{clearRun();clearInterval(timer);view('setup');}}
       else if(act==='leave-save'){saveRun();clearInterval(timer);view('setup');}
       else if(act==='leave-discard'){clearRun();clearInterval(timer);view('setup');}
       else if(act==='leave-cancel') showLeave(false);
       else if(act==='resume'){var sv=loadRun();if(sv&&!sv.pending)begin(sv);else syncResume();}
-      else if(act==='discard'){clearRun();syncResume();}
+      else if(act==='discard'){clearRun();syncResume();focus($('[data-act="start"]'));}
       else if(act==='flag') toggleFlag();
       else if(act==='grid') showGrid(true);
       else if(act==='backq') showGrid(false);
@@ -384,10 +387,10 @@
       else if(act==='retry') start(shuffle(run.missed),'practice','retry');
       else if(act==='again') view('setup');
       else if(act==='fb-good') sendFeedback('good','');
-      else if(act==='fb-bad'){var f=r('fbform');if(f)f.hidden=false;var t=r('fbbuttons');if(t)t.hidden=true;}
+      else if(act==='fb-bad'){var f=r('fbform');if(f)f.hidden=false;var t=r('fbbuttons');if(t)t.hidden=true;focus($('#fb-note'));}
       else if(act==='fb-send'){var ta=$('#fb-note');sendFeedback('needs work',ta?(ta.value||'').trim():'');}
       else if(act==='saved') start(shuffle(savedPool()),'practice','saved');
-      else if(act==='clearsaved'){var ids=savedPool().map(function(q){return q.id;});saveMissed(loadMissed().filter(function(id){return ids.indexOf(id)<0;}));syncSaved();}
+      else if(act==='clearsaved'){var ids=savedPool().map(function(q){return q.id;});saveMissed(loadMissed().filter(function(id){return ids.indexOf(id)<0;}));syncSaved();focus($('[data-act="start"]'));}
     });
 
     // pick the questions for a test
@@ -443,11 +446,10 @@
       var exam=run.mode==='exam',t=r('timer');
       t.hidden=!exam; t.classList.toggle('low',run.warned);
       r('tools').hidden=!exam;
-      r('hint').textContent='Keyboard: A to D to answer, Enter for next'+(exam?', F to flag':'');
+      r('hint').textContent='Choose one answer. Tab enters or leaves the answers; arrow keys move and select. A-D or 1-4 answer only while the question or an answer has focus'+(exam?'; F flags for review':'')+'. Enter on the question moves next; Enter or Space on a control activates it.';
       r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
-      if(exam){tick();timer=setInterval(tick,1000);}
-      saveRun(); view('quiz'); render();
-      if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+      if(exam){tick();if(run.done)return;timer=setInterval(tick,1000);}
+      saveRun(); view('quiz'); render(true);
     }
     function tick(){
       if(!run||run.done) return;
@@ -461,17 +463,22 @@
       if(s%10===0) saveRun();
     }
     function showLeave(on){
+      if(on)leaveFocus=document.activeElement;
       r('leave').hidden=!on; r('qpane').hidden=on||run.grid; r('gridpane').hidden=on||!run.grid;
       if(on){var b=$('[data-act="leave-save"]');if(b)b.focus();}
+      else if(leaveFocus&&leaveFocus.isConnected&&!leaveFocus.closest('[hidden]'))focus(leaveFocus);
+      else if(run.grid)focus($('.cell.cur'));
+      else focusQuestion();
     }
     function toggleFlag(){
-      if(!run||run.mode!=='exam'||run.grid) return;
+      if(!run||run.done||run.mode!=='exam'||run.grid||!r('leave').hidden) return;
       var it=run.qs[run.i]; it.flag=!it.flag; saveRun(); render();
+      if(document.activeElement!==$('[data-act="flag"]'))say('Question '+(run.i+1)+(it.flag?' flagged for review.':' flag removed.'));
     }
     // exam mode's question grid: jump anywhere, see what's unanswered or flagged, then submit
     function showGrid(on){
       run.grid=on; r('leave').hidden=true; r('qpane').hidden=on; r('gridpane').hidden=!on;
-      if(on) renderGrid(); else render();
+      if(on) renderGrid(); else render(true);
       if(root.getBoundingClientRect().top<0) root.scrollIntoView({block:'start'});
       if(on){var c=$('.cell.cur')||$('[data-act="submit"]');if(c)c.focus();}
     }
@@ -479,26 +486,35 @@
       var qs=run.qs,ans=0,fl=0;
       r('cells').innerHTML=qs.map(function(x,k){
         var a=x.pick!==null; if(a)ans++; if(x.flag)fl++;
-        return '<button type="button" class="cell'+(a?' answered':'')+(x.flag?' flag':'')+(k===run.i?' cur':'')+'" data-go="'+k+'" aria-label="Question '+(k+1)+', '+(a?'answered':'unanswered')+(x.flag?', flagged':'')+'">'+(k+1)+'</button>';
+        return '<button type="button" class="cell'+(a?' answered':'')+(x.flag?' flag':'')+(k===run.i?' cur':'')+'" data-go="'+k+'"'+(k===run.i?' aria-current="step"':'')+' aria-label="Question '+(k+1)+', '+(a?'answered':'unanswered')+(x.flag?', flagged':'')+'">'+(k+1)+'</button>';
       }).join('');
       var un=qs.length-ans,w=r('gridwarn');
       r('gridsum').textContent=ans+' answered, '+un+' unanswered, '+fl+' flagged. Tap a number to go back to it.';
       w.hidden=!un; w.textContent=un?(un===1?'1 unanswered question counts':un+' unanswered questions count')+' as wrong.':'';
       $('[data-act="submit"]').textContent=un?'Submit with '+un+' unanswered':'Submit exam';
     }
-    function render(){
+    function render(moveFocus){
       var it=run.qs[run.i],q=it.src,n=run.qs.length;
       var shown=run.mode==='practice'&&it.pick!==null;
-      r('count').textContent='Question '+(run.i+1)+' of '+n;
+      if(renderedQuestion!==it){
+        r('count').textContent='Question '+(run.i+1)+' of '+n;
+        r('sec').textContent=label(q);
+        r('text').textContent=q.q;
+        r('choices').innerHTML=it.choices.map(function(c,k){
+          return '<button type="button" role="radio" class="choice" data-k="'+k+'"><span class="k">'+L[k]+'</span><span>'+esc(c)+'</span></button>';
+        }).join('');
+        renderedQuestion=it;
+      }
       r('prog').style.width=((run.i+(it.pick!==null?1:0))/n*100)+'%';
-      r('sec').textContent=label(q);
-      r('text').textContent=q.q;
-      r('choices').innerHTML=it.choices.map(function(c,k){
+      r('choices').querySelectorAll('[data-k]').forEach(function(button,k){
         var cls='choice';
         if(shown){if(k===it.answer)cls+=' right';else if(k===it.pick)cls+=' wrong';}
         else if(k===it.pick)cls+=' picked';
-        return '<button type="button" class="'+cls+'" data-k="'+k+'"'+(shown?' disabled':'')+'><span class="k">'+L[k]+'</span><span>'+esc(c)+'</span></button>';
-      }).join('');
+        button.className=cls;
+        button.setAttribute('aria-checked',k===it.pick?'true':'false');
+        button.setAttribute('aria-disabled',shown?'true':'false');
+        button.tabIndex=k===(it.pick===null?0:it.pick)?0:-1;
+      });
       var ex=r('explain');
       if(shown){
         var ok=it.pick===it.answer;
@@ -514,17 +530,19 @@
       nx.textContent=last?(run.mode==='exam'?'Review and submit':'See results'):'Next';
       nx.disabled=it.pick===null&&run.mode!=='exam'; // exam mode lets you skip and come back, like the real test
       if(fb){fb.setAttribute('aria-pressed',it.flag?'true':'false');fb.textContent=it.flag?'Flagged for review':'Flag for review';}
+      if(moveFocus)focusQuestion();
     }
-    function choose(k){
-      if(!run||run.grid||!r('leave').hidden) return;
+    function choose(k,moveFocus){
+      if(!run||run.done||run.grid||!r('leave').hidden) return;
       var it=run.qs[run.i];if(run.mode==='practice'&&it.pick!==null)return;
       it.pick=k; if(run.mode==='practice') record(it.src.id,k===it.answer);
       saveRun(); render();
+      if(moveFocus)focus($('[data-k="'+k+'"]'));
     }
     function next(){
       if(!run||run.grid||!r('leave').hidden) return;
       var it=run.qs[run.i];if(it.pick===null&&run.mode!=='exam')return;
-      if(run.i<run.qs.length-1){run.i++;saveRun();render();if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});}
+      if(run.i<run.qs.length-1){run.i++;saveRun();render(true);if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});}
       else if(run.mode==='exam') showGrid(true);
       else finish(false);
     }
@@ -607,6 +625,25 @@
       postJSON(FEEDBACK_ENDPOINT,{rating:rating,note:note,page:location.pathname,score:pct}).then(done,failed);
     }
     var api={choose:choose,next:next,flag:toggleFlag,isOn:function(){return !$('[data-v="quiz"]').hidden;}};
+    // Character shortcuts belong only to the focused question/answer component.
+    // Links, editing, other controls, the grid and the leave panel keep their native keys.
+    root.addEventListener('keydown',function(e){
+      if(!api.isOn()||!run||run.done||run.grid||!r('leave').hidden||e.defaultPrevented||
+        e.isComposing||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+      var t=e.target,radio=t&&t.closest('[role="radio"][data-k]'),heading=t===r('text');
+      if(!t||t.isContentEditable||(!heading&&(!radio||!r('choices').contains(radio))))return;
+      if(radio&&['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(e.key)>-1){
+        e.preventDefault();
+        if(run.mode==='practice'&&run.qs[run.i].pick!==null)return;
+        choose((+radio.getAttribute('data-k')+(e.key==='ArrowLeft'||e.key==='ArrowUp'?3:1))%4,true);
+        return;
+      }
+      var key=e.key.toUpperCase(),k=L.indexOf(key);
+      if(k<0)k=['1','2','3','4'].indexOf(e.key);
+      if(k>-1){choose(k,true);e.preventDefault();}
+      else if(key==='F'&&run.mode==='exam'){toggleFlag();e.preventDefault();}
+      else if(e.key==='Enter'&&heading){next();e.preventDefault();}
+    });
     function stash(){if(run&&!run.done&&api.isOn())saveRun();}
     window.addEventListener('pagehide',stash);
     document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')stash();});
@@ -614,15 +651,6 @@
     syncResume(); // loads a saved run's state file first when it needs one
     return api;
   }
-
-  document.addEventListener('keydown',function(e){
-    if(!active||!active.isOn()||e.metaKey||e.ctrlKey||e.altKey) return;
-    var t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT')) return;
-    var k=L.indexOf(e.key.toUpperCase()); if(k<0) k=['1','2','3','4'].indexOf(e.key);
-    if(k>-1){active.choose(k);e.preventDefault();}
-    else if(e.key==='f'||e.key==='F'){active.flag();e.preventDefault();}
-    else if(e.key==='Enter'&&!(t&&t.tagName==='BUTTON'&&t.offsetParent!==null)){active.next();e.preventDefault();}
-  });
 
   document.querySelectorAll('[data-quiz]').forEach(mount);
 
