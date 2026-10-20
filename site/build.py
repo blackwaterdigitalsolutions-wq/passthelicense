@@ -1047,7 +1047,14 @@ open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
 open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 open(os.path.join(DIST, 'ads.txt'), 'w').write(f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
-headers_content = "/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n"
+headers_content = (
+    "/*\n"
+    "  X-Content-Type-Options: nosniff\n"
+    "  X-Frame-Options: DENY\n"
+    "  Referrer-Policy: strict-origin-when-cross-origin\n"
+    "  Permissions-Policy: geolocation=(), microphone=(), camera=()\n"
+    "  Cross-Origin-Opener-Policy: same-origin\n"
+)
 open(os.path.join(DIST, '_headers'), 'w').write(headers_content)
 
 print(f'Built {len(FILES)} pages')
