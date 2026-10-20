@@ -46,7 +46,7 @@ SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
 STATE_SHARE_TEXT = 'about a quarter'
 SAMPLE_ID = 'L-073'  # question shown in the home page hero
 # Date shown at the top of each legal page. Change it only when that page's text changes.
-LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 17, 2026', 'terms.html': 'October 14, 2026'}
+LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 20, 2026', 'terms.html': 'October 14, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2']
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
 # Pass the License logo files (Check Seal, brand/pass-the-license/), copied to /assets/
@@ -933,14 +933,18 @@ legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'Ho
     <h3>Spam prevention</h3>
     <p>To block spam and abuse on the signup and feedback forms, we keep a scrambled, one-way cryptographic hash of your IP address for up to 24 hours. We never store your actual IP address for this purpose, and the hash cannot be reversed to reveal it.</p>
     <h2>How we use information</h2>
-    <p>We use the limited information we collect to operate and maintain the Site, respond to your messages, send the emails you signed up for, improve our study material, and protect the Site from spam and abuse. We do not sell your personal information, and we do not share it with third parties except the service providers described in this policy (hosting, email delivery, and advertising), who may only use it to provide their services to us.</p>
+    <p>We use the limited information we collect to operate and maintain the Site, respond to your messages, send the emails you signed up for, improve our study material, and protect the Site from spam and abuse. We do not sell your personal information, and we do not share it with third parties except the service providers described in this policy (hosting, email delivery, analytics, and advertising), who may only use it to provide their services to us.</p>
     <h2>Cookies and similar technologies</h2>
-    <p>The Site and its third-party partners use cookies and similar technologies. Cookies are small text files stored on your device. We use them for basic site operation, and our advertising partners use them as described below. You can block or delete cookies in your browser settings; doing so may affect how some parts of the Site work.</p>
+    <p>The Site and its third-party partners use cookies and similar technologies. Cookies are small text files stored on your device. We use them for basic site operation, and Google Analytics and our advertising partners use them as described below. You can block or delete cookies in your browser settings; doing so may affect how some parts of the Site work.</p>
     <h2>Advertising</h2>
     <p>The Site displays advertisements served by third parties, including Google. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this Site or other websites. Google's use of advertising cookies, including the DoubleClick cookie, enables it and its partners to serve ads to you based on your visits to this Site and other sites on the internet.</p>
     <p>You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="nofollow">Google Ads Settings</a>. You may also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info/choices</a>. If you are in the European Economic Area or the United Kingdom, you will be asked for consent before personalized ads and related cookies are used.</p>
     <h2>Analytics and hosting</h2>
-    <p>The Site is hosted by Cloudflare, Inc. Cloudflare and any analytics tools we use may collect standard technical data such as your IP address, browser type, device type, pages visited, and referring site. We use this information to keep the Site running, protect it from abuse, and understand which pages are useful. The Site's fonts are served from our own host, not from a third-party font service.</p>
+    <h3>Cloudflare hosting and Web Analytics</h3>
+    <p>The Site is hosted by Cloudflare, Inc., which may process technical data such as your IP address to deliver the Site and protect it from abuse. We also use Cloudflare Web Analytics to measure page visits and site performance. Cloudflare Web Analytics does not use cookies. The Site's fonts are served from our own host, not from a third-party font service.</p>
+    <h3>Google Analytics (GA4)</h3>
+    <p>We also use Google Analytics 4 (GA4), provided by Google, to understand how visitors use the Site and measure which guides and pages perform well. GA4 collects usage and page data, such as pages visited, referring sites, and interactions with the Site, along with device and browser information. It uses cookies to distinguish visitors and visits, and this information is sent to Google for analytics processing.</p>
+    <p>You can opt out of Google Analytics by installing the <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow">Google Analytics opt-out browser add-on</a> in a supported browser. You can also block or delete cookies in your browser settings to limit cookie-based measurement. The add-on applies to Google Analytics; it does not stop Cloudflare Web Analytics or other services described in this policy. For more about Google's handling of data, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses information from sites that use its services</a>.</p>
     <h2>Data retention</h2>
     <p>We keep email list addresses until you unsubscribe. We keep correspondence for as long as needed to handle your request. Spam-prevention hashes are deleted after 24 hours. On-device storage stays on your device until you clear it.</p>
     <h2>Data security</h2>
