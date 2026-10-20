@@ -154,7 +154,7 @@ a.exam:hover{background:var(--wash)}
 /* topic lists: ruled index, not cards */
 .tgroup{margin-bottom:26px}
 .tgroup h3{font-size:19px;margin:0 0 6px}
-.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px;border-top:2px solid var(--ink)}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px;border-top:2px solid var(--ink)}
 .tlist a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
 .tlist a:hover{text-decoration:underline;text-decoration-color:var(--hl-2);text-decoration-thickness:4px;text-underline-offset:4px}
 .tgroup h4{font-family:var(--head);font-size:17px;font-weight:700;margin:0 0 6px}
