@@ -59,7 +59,9 @@ back here; this section holds its working terms, mirroring Claude's.
   Secondary), never blank. Leave `Reviewed` empty. Original questions
   only. Before opening the PR, run `python3 scripts/validate_wave.py`
   and `python3 scripts/check_duplicates.py` and fix what they flag.
-- Keep at most two wave pull requests open at a time.
+- Keep at most two wave pull requests open at a time. Before opening
+  one, run `python3 scripts/status.py --guard`; if it stops you, log
+  the skip and end the run.
 - Never edit `ads.txt` or the AdSense loader snippet. Ad slots stay
   empty, hidden placeholders; don't fill, move, or unhide them.
 - Never commit `site/dist/`.

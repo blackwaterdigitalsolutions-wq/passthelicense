@@ -4,6 +4,7 @@
     python3 scripts/status.py                 # last 24 hours
     python3 scripts/status.py --hours 72      # e.g. Monday, to cover the weekend
     python3 scripts/status.py --build         # also run the site build and print its summary
+    python3 scripts/status.py --guard         # wave pre-check: exit 1 when 2+ content PRs are open
 
 Prints, in plain text:
   - open pull requests: number, title, branch, days open, check result, who it waits on
@@ -53,6 +54,17 @@ def checks(sha):
     return "FAILED: " + ", ".join(bad) if bad else "green"
 
 
+CONTENT_LIMIT = 2
+
+
+def content_pr_numbers(prs):
+    return [p["number"] for p in prs if p["head"]["ref"].startswith(CONTENT_PREFIXES)]
+
+
+def over_limit(count, limit=CONTENT_LIMIT):
+    return count >= limit
+
+
 def waits_on(pr):
     # Rule of thumb from WORKFLOW.md: Muse reviews/merges Claude and Codex PRs;
     # Trevor merges Muse's PRs (Muse never merges its own).
@@ -66,11 +78,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=24)
     ap.add_argument("--build", action="store_true")
+    ap.add_argument("--guard", action="store_true",
+                    help="wave pre-check only: exit 1 when the content PR limit is reached")
     a = ap.parse_args()
     now = dt.datetime.now(dt.timezone.utc)
     since = now - dt.timedelta(hours=a.hours)
 
     prs = api("pulls?state=open&per_page=100")
+    if a.guard:
+        nums = content_pr_numbers(prs)
+        if over_limit(len(nums)):
+            print(f"STOP: {len(nums)} content PRs open (limit {CONTENT_LIMIT}): "
+                  + ", ".join(f"#{n}" for n in nums))
+            print("Do not open another content PR. Log the skip and end the run.")
+            sys.exit(1)
+        print(f"OK: {len(nums)} content PR(s) open (limit {CONTENT_LIMIT}).")
+        sys.exit(0)
     print(f"OPEN PULL REQUESTS ({len(prs)})")
     content = 0
     for p in prs:
@@ -80,7 +103,8 @@ def main():
         print(f"  #{p['number']} {p['title']} [{p['head']['ref']}] {age}d, "
               f"checks {checks(p['head']['sha'])}, waits on {waits_on(p)}"
               + (" (draft)" if p.get("draft") else ""))
-    print(f"  content PRs open: {content} (limit 2)")
+    print(f"  content PRs open: {content} (limit {CONTENT_LIMIT})"
+          + (" -- LIMIT REACHED: do not open another content PR" if over_limit(content) else ""))
 
     issues = [i for i in api("issues?state=open&per_page=100") if "pull_request" not in i]
     print(f"\nOPEN ISSUES ({len(issues)})")
