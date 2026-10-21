@@ -210,9 +210,14 @@
     var opts={line:'all',mode:'practice',count:fixedSec?'all':'25',state:fixedState,content:'mix',timer:'on'};
     var run=null,timer=null;
     var qid='quiz-question-'+(mount.uid=(mount.uid||0)+1),renderedQuestion=null,leaveFocus=null;
-    // Exam mode counts down at the real exam's pace when build.py found one for this state (data-pace,
-    // seconds per question); otherwise about 72 seconds a question, which is 2 hours for 100.
-    var PACE=+root.getAttribute('data-pace')||72;
+    // Build data ties sourced exam timing to a state and license scope. Missing or
+    // ambiguous scope uses a labeled generic practice allowance.
+    var PACES={};try{PACES=JSON.parse(root.getAttribute('data-paces')||'{}');}catch(e){}
+    function paceInfo(){
+      var scope=selectedLines().length===family.length?'combined':selectedLines()[0];
+      var n=opts.state&&PACES[opts.state]&&PACES[opts.state][scope];
+      return {seconds:n||72,known:!!n};
+    }
     var BYID={}; ALL.forEach(function(q){BYID[q.id]=q;});
     // A test in progress is saved on this device as you go (issue #135), one slot per quiz on a page,
     // so Quit, a refresh, or a closed tab can pick up where it left off. The clock pauses while away.
@@ -229,7 +234,7 @@
     }
     var presentLines=lines.filter(function(l){return lineCount(l)>0;});
     var h='<div class="card setup" data-v="setup"><h2>'+esc(title)+'</h2><div class="resume" data-r="resume" hidden></div>';
-    var timerSeg='<div data-wrap="timer" hidden>'+seg('timer','Timer',[['on','Timed',(root.getAttribute('data-pace')?'Real exam pace':'About 72 sec a question')],['off','Untimed','No clock']])+'</div>';
+    var timerSeg='<div data-wrap="timer" hidden>'+seg('timer','Timer',[['on','Timed','Generic practice pace (72 sec/question)'],['off','Untimed','No clock']])+'</div>';
     if(fixedSec){
       h+='<p class="sub">'+GEN.length+' questions on this topic. Practice mode shows the answer and explanation after each question.</p>';
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Scored at the end']])+timerSeg;
@@ -327,6 +332,8 @@
     function selectedPool(g,s,count){return selectSet(g,s,fixedSec?'general':opts.content,count||opts.count);}
     function syncAvailability(){
       var g=genPool(),s=fixedSec?[]:statePool(),pending=opts.state&&!stateLoaded(opts.state);
+      var pace=paceInfo(),paceLabel=$('.seg[data-key="timer"] [data-val="on"] small');
+      if(paceLabel)paceLabel.textContent=pace.known?'State exam pace ('+pace.seconds+' sec/question)':'Generic practice pace (72 sec/question)';
       var failed=pending&&!r('loaderr').hidden,set=pending?[]:selectedPool(g,s),n=set.length;
       var msg=selectedLines().join(' and ')+': '+g.length+' general and '+s.length+' eligible state questions.';
       if(pending)msg+=failed?' State coverage could not load. Retry Start or choose another state.':' Loading state coverage...';
@@ -346,7 +353,7 @@
       var state=set.filter(function(q){return !!q.st;}).length,general=n-state;
       var mix=general+' general'+(opts.state?', '+state+' '+(STATES[opts.state]||opts.state)+' law':'');
       var timing=opts.mode==='practice'?'Practice mode: answers as you go, no countdown.':
-        opts.timer==='off'?'Exam mode: untimed.':'Exam mode: timed, '+fmt(n*PACE)+' time allowance'+(root.getAttribute('data-pace')?'':' (generic practice pace)')+'.';
+        opts.timer==='off'?'Exam mode: untimed.':'Exam mode: timed, '+fmt(n*pace.seconds)+' time allowance'+(pace.known?' (state exam pace)':' (generic practice pace)')+'.';
       summary.textContent=(n?'This set: '+n+' questions ('+mix+'). '+timing:
         'No eligible '+(opts.content==='state'&&opts.state?(STATES[opts.state]||opts.state)+' law ':'')+'questions for this selection. Choose another line or question source.')+
         (n&&opts.count!=='all'&&n<+opts.count?' Requested '+opts.count+'; only '+n+' eligible, so Start uses '+n+'.':'')+
@@ -501,7 +508,7 @@
     // misses), so the results screen describes what was measured instead of calling every set an exam.
     function start(list,mode,kind,scope,note){
       if(!list.length) return;
-      var lim=(mode==='exam'&&opts.timer!=='off')?list.length*PACE:0;
+      var lim=(mode==='exam'&&opts.timer!=='off')?list.length*paceInfo().seconds:0;
       var selected=scope||selectedLines();
       begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0,history:historyScope(list,exam,selected,lim),kind:kind||'',scope:selected,scopeNote:note||''});
     }
