@@ -67,6 +67,7 @@ nav.main a.cta:hover{background:var(--hl-2)}
 .btn.go{background:var(--hl);color:#141b3d;border-color:#141b3d;box-shadow:3px 3px 0 #141b3d}
 .btn.go:hover{background:var(--hl-2);color:#141b3d}
 .btn.go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141b3d}
+.btn.sm{font-size:13px;padding:6px 12px}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
 .btn.block{width:100%}
@@ -276,6 +277,14 @@ table.brk th{font-size:14px;color:var(--muted);font-weight:700;border-bottom:2px
 table.brk .n{text-align:right;white-space:nowrap}
 .bar{height:6px;border-radius:99px;background:var(--wash);overflow:hidden;margin-top:5px}
 .bar i{display:block;height:100%}
+.bar i.ok{background:var(--ok)}
+.bar i.bad{background:var(--bad)}
+.drill{margin-top:6px}
+.mix-note{display:block;margin-top:6px;font-size:12px}
+h3.h-gap{margin-bottom:6px}
+h3.h-gap.tight{margin-bottom:4px}
+label.l.fb-label{display:block;font-size:15px;font-weight:700;margin:12px 0 6px}
+.actions.fb-actions{margin-top:10px}
 .ritem{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
 .ritem .rq{font-weight:700;margin-bottom:6px}
 .ritem .ra{color:var(--bad)} .ritem .rc{color:var(--ok)}

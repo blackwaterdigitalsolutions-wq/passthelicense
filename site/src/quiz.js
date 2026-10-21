@@ -288,7 +288,7 @@
       }
       if(!fixedState&&stateCodes.length){
         h+='<div class="field"><label class="l" for="st-'+(mount.n=(mount.n||0)+1)+'">Add state law questions</label><select class="select" id="st-'+mount.n+'" data-key="state"><option value="">None, general questions only</option>'+
-          stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted" style="display:block;margin-top:6px;font-size:12px">Mixed sets aim for about a quarter state law where eligible questions allow. See your actual mix below.</small></div>';
+          stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted mix-note">Mixed sets aim for about a quarter state law where eligible questions allow. See your actual mix below.</small></div>';
       }
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
       h+=seg('count','Questions',[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
@@ -322,17 +322,17 @@
       '<div data-v="results" hidden>'+
         '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></div></div></div>'+
         '<div class="ad-slot" data-ad="results"></div>'+
-        '<div class="card gap" data-r="brkcard"><h3 style="font-size:20px;margin-bottom:6px">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
+        '<div class="card gap" data-r="brkcard"><h3 class="h-gap">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
         '<div class="actions gap"><button type="button" class="btn" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
         '<div class="card gap" data-r="histcard" hidden></div>'+
-        '<div class="card gap" data-r="fbcard" hidden><h3 style="font-size:20px;margin-bottom:4px">How was this test?</h3>'+
+        '<div class="card gap" data-r="fbcard" hidden><h3 class="h-gap tight">How was this test?</h3>'+
         '<div class="fb-row" data-r="fbbuttons"><button type="button" class="btn ghost" data-act="fb-good">Good</button>'+
         '<button type="button" class="btn ghost" data-act="fb-bad">Needs work</button></div>'+
-        '<div data-r="fbform" hidden><label class="l" for="fb-note" style="display:block;font-size:15px;font-weight:700;margin:12px 0 6px">What could be better? (optional)</label>'+
+        '<div data-r="fbform" hidden><label class="l fb-label" for="fb-note">What could be better? (optional)</label>'+
         '<textarea id="fb-note" class="fb-note" rows="3" maxlength="1000" placeholder="Tell us in a sentence or two"></textarea>'+
-        '<div class="actions" style="margin-top:10px"><button type="button" class="btn" data-act="fb-send">Send feedback</button></div></div>'+
+        '<div class="actions fb-actions"><button type="button" class="btn" data-act="fb-send">Send feedback</button></div></div>'+
         '<p class="muted" data-r="fberr" role="status" hidden></p><p class="muted" data-r="fbthanks" role="status" hidden>Thanks for the feedback.</p></div>'+
-        '<div class="card gap" data-r="revcard"><h3 style="font-size:20px;margin-bottom:6px">Review your answers</h3>'+
+        '<div class="card gap" data-r="revcard"><h3 class="h-gap">Review your answers</h3>'+
         '<div class="review-views seg" role="group" aria-label="Answer review view">'+
           '<button type="button" data-review="missed" aria-pressed="false" aria-controls="'+qid+'-review-list"></button>'+
           '<button type="button" data-review="all" aria-pressed="false" aria-controls="'+qid+'-review-list"></button></div>'+
@@ -730,12 +730,14 @@
       r('brkcard').hidden=keys.length<2;
       r('brk').innerHTML=keys.sort(function(a,b){return secs[a].c/secs[a].t-secs[b].c/secs[b].t;}).map(function(k){
         // 70 here is a study cue for which topics to revisit, not a pass mark (issue #233)
-        var s=secs[k],p=Math.round(s.c/s.t*100),col=p>=WEAK_TOPIC?'var(--ok)':'var(--bad)';
+        var s=secs[k],p=Math.round(s.c/s.t*100),col=p>=WEAK_TOPIC?'ok':'bad';
         var tu=(window.TOPIC_URLS||{})[k];
         var name=tu?'<a href="'+tu+'">'+esc(k)+'</a>':esc(k);
-        var drill=(p<WEAK_TOPIC&&s.t>1)?'<div style="margin-top:6px"><button type="button" class="btn ghost" style="font-size:13px;padding:6px 12px" data-act="drill" data-sec="'+esc(s.sec)+'" data-line="'+esc(s.line)+'" data-st="'+esc(s.st)+'">Drill this topic</button></div>':'';
-        return '<tr><td>'+name+'<div class="bar"><i style="width:'+p+'%;background:'+col+'"></i></div>'+drill+'</td><td class="n">'+s.c+' / '+s.t+'</td></tr>';
+        var drill=(p<WEAK_TOPIC&&s.t>1)?'<div class="drill"><button type="button" class="btn ghost sm" data-act="drill" data-sec="'+esc(s.sec)+'" data-line="'+esc(s.line)+'" data-st="'+esc(s.st)+'">Drill this topic</button></div>':'';
+        return '<tr><td>'+name+'<div class="bar"><i class="'+col+'" data-w="'+p+'"></i></div>'+drill+'</td><td class="n">'+s.c+' / '+s.t+'</td></tr>';
       }).join('');
+      // widths are set through the style object (not a style attribute) so a strict style-src still allows them
+      [].forEach.call(r('brk').querySelectorAll('.bar i[data-w]'),function(i){i.style.width=i.getAttribute('data-w')+'%';});
       var missed=qs.filter(function(x){return x.pick!==x.answer;});
       $('[data-act="retry"]').hidden=!missed.length;
       run.missed=missed.map(function(x){return x.src;});
