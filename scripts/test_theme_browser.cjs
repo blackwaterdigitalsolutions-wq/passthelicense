@@ -1,0 +1,79 @@
+// Build and serve site/dist at localhost:8765, then run with Playwright.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
+assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
+
+function luminance(rgb){
+  const c=rgb.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255)
+    .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  return c[0]*.2126+c[1]*.7152+c[2]*.0722;
+}
+function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return (x[0]+.05)/(x[1]+.05);}
+
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
+  const page=await browser.newPage({colorScheme:'light',viewport:{width:320,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  await page.addInitScript(()=>{
+    if(!sessionStorage.getItem('theme-seeded')){
+      localStorage.setItem('ptl-theme','dark');sessionStorage.setItem('theme-seeded','1');
+    }
+  });
+  await page.goto(origin+'/index.html');
+  const state=()=>page.evaluate(()=>({choice:document.querySelector('#theme-choice').value,
+    theme:document.documentElement.getAttribute('data-theme'),bg:getComputedStyle(document.body).backgroundColor,
+    ink:getComputedStyle(document.body).color,link:getComputedStyle(document.querySelector('main a')).color}));
+  let s=await state();
+  assert.equal(s.choice,'dark');assert.equal(s.theme,'dark');
+  assert.ok(ratio(s.ink,s.bg)>=4.5);
+  assert.ok(ratio(s.link,s.bg)>=4.5);
+  await page.locator('[data-sample] .choice').first().waitFor();
+  const wrong=await page.evaluate(()=>(window.SAMPLE_QUESTION.a+1)%4);
+  await page.locator('[data-sample] [data-k="'+wrong+'"]').click();
+  for(const kind of ['right','wrong']){
+    const bubble=await page.locator('[data-sample] .choice.'+kind+' .k').evaluate(el=>{
+      const style=getComputedStyle(el);return {fg:style.color,bg:style.backgroundColor};
+    });
+    assert.ok(ratio(bubble.fg,bubble.bg)>=4.5,kind+' answer contrast in manual dark');
+  }
+  assert.equal(await page.evaluate(()=>{
+    const script=document.querySelector('script[src$="/theme.js"]');
+    const css=document.querySelector('link[href$="/site.css"]');
+    return !!(script.compareDocumentPosition(css)&Node.DOCUMENT_POSITION_FOLLOWING);
+  }),true,'theme script runs before stylesheet and first paint');
+  // A native select can be changed from the keyboard and saves the choice.
+  await page.locator('.menu-btn').focus();await page.keyboard.press('Enter');
+  await page.locator('#theme-choice').focus();
+  await page.keyboard.press('Home');await page.keyboard.press('ArrowDown');
+  s=await state();assert.equal(s.choice,'light');assert.equal(s.theme,'light');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('ptl-theme')),'light');
+  await page.reload();s=await state();assert.equal(s.theme,'light');
+  assert.ok(ratio(s.ink,s.bg)>=4.5);assert.ok(ratio(s.link,s.bg)>=4.5);
+  await page.emulateMedia({colorScheme:'dark'});
+  assert.equal((await state()).theme,'light','Manual light overrides a dark OS');
+  await page.emulateMedia({colorScheme:'light'});
+  await page.locator('.menu-btn').click();
+  await page.locator('#theme-choice').selectOption('system');
+  assert.equal((await state()).theme,'light');
+  await page.emulateMedia({colorScheme:'dark'});
+  assert.equal((await state()).theme,'dark','System tracks an OS theme change');
+  await page.emulateMedia({colorScheme:'light'});
+  assert.equal((await state()).theme,'light');
+
+  // The About logo follows the manual choice, even when the OS has the opposite choice.
+  await page.goto(origin+'/about.html');
+  await page.locator('.menu-btn').click();
+  await page.locator('#theme-choice').selectOption('dark');
+  assert.equal(await page.locator('.about-logo .for-dark').evaluate(el=>getComputedStyle(el).display),'inline');
+  assert.equal(await page.locator('.about-logo .for-light').evaluate(el=>getComputedStyle(el).display),'none');
+  await page.setViewportSize({width:1280,height:900});
+  await page.reload();assert.equal((await state()).theme,'dark');
+  await page.locator('#theme-choice').selectOption('light');
+  assert.equal(await page.locator('.about-logo .for-dark').evaluate(el=>getComputedStyle(el).display),'none');
+  assert.equal(await page.locator('.about-logo .for-light').evaluate(el=>getComputedStyle(el).display),'block');
+  assert.deepEqual(errors,[]);
+  await browser.close();
+  console.log('Theme choice, persistence, system changes, keyboard selection, contrast, and logos passed.');
+})().catch(e=>{console.error(e);process.exit(1);});
