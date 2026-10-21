@@ -53,6 +53,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   await p.route('**/assets/q-state-CA.js',r=>r.abort());
   await p.goto(origin+'/states/california-life-and-health-practice-exam.html');
   await p.locator('[data-act=start]').click();
+  await p.locator('[data-r=loaderr]').waitFor({state:'visible'});
   assert.match(await p.locator('[data-r=loaderr]').innerText(),/try again/);
   await p.unroute('**/assets/q-state-CA.js');
   await p.goto(origin+path);
