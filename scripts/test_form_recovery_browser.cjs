@@ -71,6 +71,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   });
   const email=p.locator('[data-newsletter] input[type=email]'),nl=p.locator('[data-nl-status]');
   await email.fill('learner@example.com');await p.locator('[data-newsletter] button').click();
+  await nl.filter({hasText:/valid email/}).waitFor(); // wait for the mocked 400 reply; "Signing you up..." shows first
   assert.match(await nl.innerText(),/valid email/);assert.equal(await email.inputValue(),'learner@example.com');
   newsletterMode='limit';await p.locator('[data-newsletter] button').click();await nl.filter({hasText:/Too many tries/}).waitFor();
   newsletterMode='fail';await p.locator('[data-newsletter] button').click();await nl.filter({hasText:/unavailable/}).waitFor();
