@@ -1,0 +1,43 @@
+name: Browser regressions
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/test_*', '.github/workflows/browser-regressions.yml']
+  pull_request:
+    paths: ['site/**', 'scripts/test_*', '.github/workflows/browser-regressions.yml']
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Build site
+        run: python3 site/build.py
+      - name: Start local site
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site/dist > /tmp/ptl-browser-server.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8765/index.html > /dev/null; then exit 0; fi
+            sleep 0.2
+          done
+          cat /tmp/ptl-browser-server.log
+          exit 1
+      - name: Run browser regressions
+        run: |
+          set -euo pipefail
+          for test in scripts/test_*_browser.cjs scripts/test_quiz_accessibility.cjs scripts/test_focus_contrast.cjs; do
+            echo "Running $test"
+            node "$test"
+          done

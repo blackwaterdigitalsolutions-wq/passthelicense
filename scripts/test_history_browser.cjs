@@ -9,7 +9,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Run only
 const screenshotDir=process.env.PTL_TEST_SCREENSHOT_DIR;
 if(screenshotDir)fs.mkdirSync(screenshotDir,{recursive:true});
 (async()=>{
-  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH,headless:true,args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
+  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
   const page=await browser.newPage({viewport:{width:375,height:812}});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));

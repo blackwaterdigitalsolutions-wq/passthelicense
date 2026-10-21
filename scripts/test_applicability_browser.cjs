@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
 (async()=>{
-  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH,args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
+  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
   const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   // P&C has no published state bank yet: append explicitly synthetic state fixtures to its local asset.
   const fixtures=[['PC-CA-901',['Property']],['PC-CA-902',['Casualty']],['PC-CA-903',['Property','Casualty']],['PC-CA-904',[]]].map(([id,lines])=>({id,lines,st:'CA',x:'property-casualty',sec:'Fixture',q:'Synthetic '+id,c:['A','B','C','D'],a:0,e:'Fixture only'}));
