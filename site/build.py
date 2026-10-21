@@ -434,7 +434,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="btn go">Subscribe</button>
       </form>
-      <p class="nl-status" data-nl-status hidden></p>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite" hidden></p>
     </div>
     <p class="fine">&copy; <span data-year>{TODAY.year}</span> Pass the License. A {bw_credit(p, on_dark=True)} site.</p>
   </div>
@@ -682,7 +682,7 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
     <h1>{e(h1)}</h1>
     <p class="lede">{e(intro)}</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(lines))}" data-states="{','.join(x['states'])}"{pace_attr(x)} data-title="Build your {e(label.lower())} test"><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(lines))}" data-states="{','.join(x['states'])}"{pace_attr(x)} data-title="Build your {e(label.lower())} test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
   <div class="ad-slot" data-ad="test-below"></div>
   {states_block}
   <section class="block">
@@ -726,7 +726,7 @@ for t in TOPICS:
     <h1>{e(t['sec'])}</h1>
     <p class="lede">{e(blurb)}</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(t['line'])}" data-sec="{e(t['sec'])}" data-title="Quiz yourself on {e(t['sec'].lower())}"><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(t['line'])}" data-sec="{e(t['sec'])}" data-title="Quiz yourself on {e(t['sec'].lower())}"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
   <div class="ad-slot" data-ad="topic-mid"></div>
   <section class="block narrow">
     <h2>Study questions and answers</h2>
@@ -844,7 +844,7 @@ for s in STATES:
     <h1>{e(nm)} {e(x['name'].lower())} practice exam</h1>
     <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {plural(x['n'], 'general question')} plus {plural(s['n'], e(nm) + ' state law question')}, each with an explanation.</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{pace_attr(x)}{(lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))} data-title="Build your {e(nm)} practice exam"><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{pace_attr(x)}{(lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))} data-title="Build your {e(nm)} practice exam"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
   {other_exams(p, s)}
   <div class="ad-slot" data-ad="state-mid"></div>{facts_block}
   <section class="block narrow">
@@ -997,8 +997,8 @@ legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'Ho
     <p>If you email us, we receive your email address and whatever you include in the message. We use it only to read and reply to your message. Emailing us does not add you to any mailing list.</p>
     <h3>Email list</h3>
     <p>If you join our email list through the signup form, we collect the email address you enter, the page you signed up from, and the date of signup. We store this in our own database hosted by our hosting provider (Cloudflare, Inc.) and use it only to send you the emails you signed up for, such as announcements about new exams or states. Our list emails are delivered through Buttondown, our email service provider, which processes your email address to deliver them. We do not sell, rent, or share your email address with any other party. You can unsubscribe at any time using the link in any email, or by emailing us.</p>
-    <h3>Feedback and ratings</h3>
-    <p>If you rate a practice test or send feedback, we receive your rating, any note you type, your score on that test, the page you were on, and the date. We do not ask for your name or email address with feedback, and we use it only to improve the Site.</p>
+    <h3>Feedback, ratings, and question reports</h3>
+    <p>If you rate a practice test or report a question, we receive your rating or report, any note you type, the question ID for a report, your score for test feedback, the page you were on, and the date. We do not ask for your name or email address with these forms, and we use the information to improve the Site. Question reports are stored in the same feedback database.</p>
     <h3>Spam prevention</h3>
     <p>To block spam and abuse on the signup and feedback forms, we keep a scrambled, one-way cryptographic hash of your IP address for up to 24 hours. We never store your actual IP address for this purpose, and the hash cannot be reversed to reveal it.</p>
     <h2>How we use information</h2>
