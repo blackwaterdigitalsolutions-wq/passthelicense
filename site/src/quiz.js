@@ -10,7 +10,7 @@
   var FEEDBACK_ENDPOINT=(window.PTL_FEEDBACK_ENDPOINT||'');
   function postJSON(url,data){
     return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-      .then(function(res){return res.json().catch(function(){return {};}).then(function(j){if(!res.ok)throw (j&&j.error)||'error';return j;});});
+      .then(function(res){return res.json().catch(function(){return {};}).then(function(j){if(!res.ok)throw (j&&j.error)||'server_error';return j;});});
   }
   var STATE_SHARE=0.25; // share of a mixed exam that comes from state law (real exams run about 20-30%)
   var STATES=window.STATES||{};
@@ -233,6 +233,10 @@
     var SQ=ALL.filter(function(q){return q.st&&(!exam||q.x===exam);});
     var title=root.getAttribute('data-title')||'Build your test';
     var GEN=ALL.filter(function(q){return !q.st&&(!lines.length||lines.indexOf(q.line)>-1)&&(!fixedSec||q.sec===fixedSec);});
+    if(!GEN.length){
+      root.innerHTML='<div class="card" role="alert"><h2>Practice test unavailable</h2><p>The questions could not load. Check your connection and <a href="">reload this page</a> to try again. You can still use the study material below.</p></div>';
+      return null;
+    }
     // After an on-demand state file loads, rebuild the pools from the grown window.QUESTIONS.
     function refreshPools(){
       ALL=window.QUESTIONS||[];
@@ -248,7 +252,7 @@
       _stateLoading[code]=[cb];
       var el=document.createElement('script');
       el.src='/assets/q-state-'+code+'.js';
-      el.onload=function(){refreshPools();var cbs=_stateLoading[code];delete _stateLoading[code];cbs.forEach(function(f){f(null);});};
+      el.onload=function(){refreshPools();var cbs=_stateLoading[code];delete _stateLoading[code];cbs.forEach(function(f){f(stateLoaded(code)?null:code);});};
       el.onerror=function(){var cbs=_stateLoading[code];delete _stateLoading[code];cbs.forEach(function(f){f(code);});};
       document.head.appendChild(el);
     }
@@ -256,7 +260,7 @@
     var stateCodes=attrStates.length?attrStates.slice().sort(function(a,b){return (STATES[a]||a)<(STATES[b]||b)?-1:1;})
       :Object.keys(STATES).filter(function(c){return SQ.some(function(q){return q.st===c;});}).sort(function(a,b){return STATES[a]<STATES[b]?-1:1;});
     var opts={line:'all',mode:'practice',count:fixedSec?'all':'25',state:fixedState,content:'mix',timer:'on'};
-    var run=null,timer=null;
+    var run=null,timer=null,reportReturn=null,reportID='';
     var qid='quiz-question-'+(mount.uid=(mount.uid||0)+1),renderedQuestion=null,leaveFocus=null;
     // Build data ties sourced exam timing to a state and license scope. Missing or
     // ambiguous scope uses a labeled generic practice allowance.
@@ -307,7 +311,7 @@
     h+='<p class="setup-summary" data-r="setup-summary" role="status" aria-live="polite"></p>'+
        '<button type="button" class="btn block" data-act="start">Start '+(fixedSec?'practicing':'test')+'</button>'+
        '<p class="fine" data-r="availability"></p>'+
-       '<p class="warn loaderr" data-r="loaderr" role="alert" hidden></p>'+
+       '<p class="warn loaderr" data-r="loaderr" role="alert" tabindex="-1" hidden></p>'+
        '<div class="saved" data-r="saved" hidden></div><div class="histbox" data-r="hist" hidden></div></div>';
 
     root.innerHTML=h+
@@ -343,15 +347,22 @@
         '<div data-r="fbform" hidden><label class="l fb-label" for="fb-note">What could be better? (optional)</label>'+
         '<textarea id="fb-note" class="fb-note" rows="3" maxlength="1000" placeholder="Tell us in a sentence or two"></textarea>'+
         '<div class="actions fb-actions"><button type="button" class="btn" data-act="fb-send">Send feedback</button></div></div>'+
-        '<p class="muted" data-r="fberr" role="status" hidden></p><p class="muted" data-r="fbthanks" role="status" hidden>Thanks for the feedback.</p></div>'+
+        '<p class="muted" data-r="fberr" role="alert" hidden></p><p class="muted" data-r="fbthanks" role="status" hidden>Thanks for the feedback.</p></div>'+
         '<div class="card gap" data-r="revcard"><h3 class="h-gap">Review your answers</h3>'+
         '<div class="review-views seg" role="group" aria-label="Answer review view">'+
           '<button type="button" data-review="missed" aria-pressed="false" aria-controls="'+qid+'-review-list"></button>'+
           '<button type="button" data-review="all" aria-pressed="false" aria-controls="'+qid+'-review-list"></button></div>'+
         '<p class="review-summary muted" data-r="review-summary" role="status"></p>'+
         '<ol class="review-list" id="'+qid+'-review-list" data-r="review"></ol></div>'+
-
-      '</div>';
+      '</div>'+
+      '<div class="card gap report-form" data-r="report" hidden><h3>Report a question</h3>'+
+        '<p>Question ID: <strong data-r="report-id"></strong></p>'+
+        '<label class="l" for="'+qid+'-report-note">What needs a look?</label>'+
+        '<textarea id="'+qid+'-report-note" class="fb-note" data-r="report-note" rows="4" maxlength="900" required></textarea>'+
+        '<div class="actions"><button type="button" class="btn" data-act="report-send">Send report</button>'+
+        '<button type="button" class="btn ghost" data-act="report-close">Close</button></div>'+
+        '<p data-r="report-status" role="status" aria-live="polite"></p>'+
+        '<p class="fine">You can also <a data-r="report-mail" href="mailto:'+CONTACT+'">email this report</a>.</p></div>';
 
     function $(sel){return root.querySelector(sel);}
     function r(name){return $('[data-r="'+name+'"]');}
@@ -359,6 +370,7 @@
     function focusQuestion(){focus(r('text'));}
     function syncHist(){var ex=root.getAttribute('data-exam');['hist','histcard'].forEach(function(k){var el=r(k);if(!el)return;var html=histHTML(ex);el.innerHTML=html;el.hidden=!html;});}
     function view(v){
+      r('report').hidden=true;
       if(v==='setup'){syncSaved();syncResume();syncHist();}
       ['setup','quiz','results'].forEach(function(x){$('[data-v="'+x+'"]').hidden=x!==v;});
       var top=root.getBoundingClientRect().top; if(top<0||top>window.innerHeight*0.5) root.scrollIntoView({block:'start'});
@@ -484,6 +496,7 @@
         if(run&&run.done){run.reviewView=b.getAttribute('data-review');renderReview();}
         return;
       }
+      if(b.hasAttribute('data-report')){openReport(b.getAttribute('data-report'));return;}
       var s=b.closest('.seg');
       if(s){s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});opts[s.getAttribute('data-key')]=b.getAttribute('data-val');syncLine();return;}
       if(b.hasAttribute('data-k')){choose(+b.getAttribute('data-k'));return;}
@@ -525,6 +538,8 @@
       else if(act==='fb-good') sendFeedback('good','');
       else if(act==='fb-bad'){var f=r('fbform');if(f)f.hidden=false;var t=r('fbbuttons');if(t)t.hidden=true;focus($('#fb-note'));}
       else if(act==='fb-send'){var ta=$('#fb-note');sendFeedback('needs work',ta?(ta.value||'').trim():'');}
+      else if(act==='report-send') sendReport();
+      else if(act==='report-close'){r('report').hidden=true;focus(reportReturn);}
       else if(act==='saved') start(shuffle(savedPool()),'practice','saved');
       else if(act==='clearsaved'){var ids=savedPool().map(function(q){return q.id;});saveMissed(loadMissed().filter(function(id){return ids.indexOf(id)<0;}));syncSaved();focus($('[data-act="start"]'));}
     });
@@ -564,7 +579,7 @@
     // kind says how the set came about (built on the setup screen, a topic drill, a retry of misses, or saved
     // misses), so the results screen describes what was measured instead of calling every set an exam.
     function start(list,mode,kind,scope,note){
-      if(!list.length) return;
+      if(!list.length){var el=r('loaderr');el.textContent='No questions are available for this selection. Choose another option or reload this page.';el.hidden=false;focus(el);return;}
       var lim=(mode==='exam'&&opts.timer!=='off')?list.length*paceInfo().seconds:0;
       var selected=scope||selectedLines();
       begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0,history:historyScope(list,exam,selected,lim),kind:kind||'',scope:selected,scopeNote:note||''});
@@ -655,7 +670,7 @@
         ex.className='explain '+(ok?'ok':'no');
         ex.innerHTML='<b>'+(ok?'Correct':'Not quite. The answer is '+L[it.answer]+'.')+'</b>'+esc(q.e)+
           (q.url?'<span class="source">Source: <a href="'+esc(q.url)+'" target="_blank" rel="nofollow noopener">'+esc(q.src)+'</a></span>':'')+
-          '<a class="report" href="mailto:'+CONTACT+'?subject='+encodeURIComponent('Question '+q.id)+'">Report a problem with this question</a>';
+          '<button type="button" class="report linkbtn" data-report="'+esc(q.id)+'">Report a problem with this question ('+esc(q.id)+')</button>';
         ex.hidden=false;
       } else ex.hidden=true;
       var prev=$('[data-act="prev"]'),nx=$('[data-act="next"]'),fb=$('[data-act="flag"]');
@@ -696,7 +711,7 @@
           '<div class="rc">Correct answer: '+L[x.answer]+'. '+esc(x.choices[x.answer])+'</div>'+
           '<p class="re">'+esc(q.e)+'</p>'+
           (q.url?'<p class="cite">Source: <a href="'+esc(q.url)+'" target="_blank" rel="nofollow noopener">'+esc(q.src||'Official source')+'</a></p>':'')+
-          '<a class="report" href="mailto:'+CONTACT+'?subject='+encodeURIComponent('Question '+q.id)+'">Report a problem with this question ('+esc(q.id)+')</a></li>';
+          '<button type="button" class="report linkbtn" data-report="'+esc(q.id)+'">Report a problem with this question ('+esc(q.id)+')</button></li>';
       }).join('');
     }
     function finish(timeup){
@@ -776,22 +791,57 @@
         try{navigator.clipboard.writeText(line).then(function(){box.hidden=true;st.textContent='Copied: '+line;},fallback);}catch(e){fallback();}
       }else fallback();
     }
-    // Saves test feedback to /api/feedback. "Good" is one tap with no email app. Asks once per device.
+    // Delivery is acknowledged only after the server confirms a successful save.
     function sendFeedback(rating,note){
       var pct=null;
       if(run&&run.qs.length) pct=Math.round(run.qs.filter(function(x){return x.pick===x.answer;}).length/run.qs.length*100);
-      var bf=r('fbform'),bb=r('fbbuttons'),th=r('fbthanks'),er=r('fberr');
+      var bf=r('fbform'),bb=r('fbbuttons'),th=r('fbthanks'),er=r('fberr'),buttons=r('fbcard').querySelectorAll('button');
+      if(er)er.hidden=true;
+      buttons.forEach(function(b){b.disabled=true;});
       function done(){try{localStorage.setItem('ptl-feedback','1');}catch(e){}
         if(bf)bf.hidden=true;if(bb)bb.hidden=true;if(er)er.hidden=true;if(th)th.hidden=false;}
-      function mailtoLink(){var body='Page: '+location.pathname+'\nScore: '+(pct===null?'n/a':pct+'%')+'\nRating: '+rating+'\nNote: '+(note||'(none)');
-        return 'mailto:'+CONTACT+'?subject='+encodeURIComponent('Test feedback ('+rating+')')+'&body='+encodeURIComponent(body);}
-      function failed(){
-        if(rating==='good'){done();return;} // not worth bothering anyone over a thumbs up
-        if(er){er.innerHTML='That did not send. You can <a href="'+mailtoLink()+'">email it to us</a> instead.';er.hidden=false;}
+      function failed(err){
+        buttons.forEach(function(b){b.disabled=false;});
+        if(!er)return;
+        var msg=err==='slow_down'?'Too many submissions. Wait a bit and try again.':
+          err==='bad_rating'||err==='bad_request'?'The feedback was not accepted. Please try again.':
+          'Feedback could not be delivered. Check your connection and try again.';
+        er.textContent=msg+' ';
+        var link=document.createElement('a');
+        link.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Test feedback ('+rating+')')+
+          '&body='+encodeURIComponent('Page: '+location.pathname+'\nScore: '+(pct===null?'n/a':pct+'%')+'\nRating: '+rating+'\nNote: '+(note||'(none)'));
+        link.textContent='Email it instead';er.appendChild(link);er.hidden=false;
       }
-      if(!FEEDBACK_ENDPOINT){ if(rating==='good'){done();} else {location.href=mailtoLink();done();} return; }
+      if(!FEEDBACK_ENDPOINT){failed('not_configured');return;}
       postJSON(FEEDBACK_ENDPOINT,{rating:rating,note:note,page:location.pathname,score:pct}).then(done,failed);
     }
+    function reportMail(){
+      var note=r('report-note').value.trim(),link=r('report-mail');
+      link.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Question '+reportID)+
+        '&body='+encodeURIComponent('Question ID: '+reportID+'\nPage: '+location.pathname+'\nReport: '+note);
+    }
+    function openReport(id){
+      // The ID comes from the question currently shown or the completed run.
+      if(!run||!run.qs.some(function(x){return x.src.id===id;}))return;
+      reportReturn=document.activeElement;reportID=id;
+      var box=r('report'),note=r('report-note'),status=r('report-status');
+      r('report-id').textContent=id;note.value='';status.textContent='';
+      box.hidden=false;reportMail();box.scrollIntoView({block:'nearest'});focus(note);
+    }
+    function sendReport(){
+      var note=r('report-note'),status=r('report-status'),button=$('[data-act="report-send"]'),value=note.value.trim();
+      if(!value){status.textContent='Describe the problem before sending.';focus(note);return;}
+      reportMail();
+      if(!FEEDBACK_ENDPOINT){status.textContent='Reporting is unavailable right now. Try again later or use the email link below.';return;}
+      button.disabled=true;status.textContent='Sending report...';
+      postJSON(FEEDBACK_ENDPOINT,{rating:'question report',question_id:reportID,note:value,page:location.pathname})
+        .then(function(){status.textContent='Report received for question '+reportID+'. Thank you.';note.value='';button.disabled=false;},
+          function(err){status.textContent=err==='slow_down'?'Too many reports. Wait a bit and try again, or use the email link below.':
+            err==='bad_request'||err==='bad_report'?'Check the question ID and report text, then try again.':
+            'The report was not delivered. Check your connection and try again, or use the email link below.';
+            button.disabled=false;});
+    }
+    root.addEventListener('input',function(e){if(e.target===r('report-note'))reportMail();});
     var api={choose:choose,next:next,flag:toggleFlag,isOn:function(){return !$('[data-v="quiz"]').hidden;}};
     // Character shortcuts belong only to the focused question/answer component.
     // Links, editing, other controls, the grid and the leave panel keep their native keys.
@@ -881,7 +931,8 @@
           .catch(function(err){
             if(err==='invalid_email') say('Please enter a valid email address.');
             else if(err==='slow_down') say('Too many tries. Please wait a bit and try again.');
-            else if(status){status.innerHTML='That did not go through. You can <a href="mailto:'+CONTACT+'?subject='+encodeURIComponent('Subscribe me to study tips')+'&body='+encodeURIComponent('Please add this address to the study tips list:\n'+addr)+'">email us to sign up</a> instead.';status.hidden=false;}
+            else if(status){status.textContent=err==='not_configured'||err==='db_not_ready'||err==='server_error'?'Signup is unavailable right now. Try again later, or ':'Could not reach signup. Check your connection and try again, or ';
+              var link=document.createElement('a');link.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Subscribe me to study tips')+'&body='+encodeURIComponent('Please add this address to the study tips list:\n'+addr);link.textContent='email us to sign up';status.appendChild(link);status.appendChild(document.createTextNode('.'));status.hidden=false;}
           })
           .then(function(){if(btn) btn.disabled=false;});
       } else {
