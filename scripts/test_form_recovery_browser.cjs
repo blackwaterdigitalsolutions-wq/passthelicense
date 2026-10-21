@@ -17,9 +17,9 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   }
   let response=await api({rating:'question report',question_id:'L-073',note:'Check this answer',page:'/life-health-practice-test.html'});
   assert.equal(response.status,200);assert.equal(stored[0][1],'question report');
-  assert.match(stored[0][3],/^Question ID: L-073\\nCheck this answer$/);
+  assert.match(stored[0][3],/^Question ID: L-073\nCheck this answer$/);
   response=await api({rating:'question report',question_id:'PC-WA-014',note:'Check P&C source'});
-  assert.equal(response.status,200);assert.match(stored[1][3],/^Question ID: PC-WA-014\\n/);
+  assert.equal(response.status,200);assert.match(stored[1][3],/^Question ID: PC-WA-014\n/);
   response=await api({rating:'question report',question_id:'bad id',note:'Check this answer'});
   assert.equal(response.status,400);assert.equal(stored.length,2);
   response=await api({rating:'question report',question_id:'L-073',note:'  '});
