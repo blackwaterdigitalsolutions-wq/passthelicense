@@ -572,6 +572,7 @@ body = f'''
         </div>
         <p class="pick-note" data-pick-note hidden></p>
       </form>
+      <div class="resume home-resume" data-continue hidden role="status" aria-live="polite"></div>
       <p class="small">{general_links}</p>
     </div>
     <div class="sample" data-sample="{SAMPLE_ID}" data-next="{_sample_exam['page']}"></div>
@@ -1085,6 +1086,27 @@ for q in STATEQ:
     _sq_by_state.setdefault(q['st'], []).append(q)
 for _code in sorted(_sq_by_state):
     _qfile(f'q-state-{_code}.js', _sq_by_state[_code])
+# Small, non-personal index loaded on the homepage only when a saved attempt exists.
+# It lets the continuation shortcut reject removed questions without loading question banks.
+resume_routes = {}
+def _resume_route(path, exam, label, state=''):
+    for url in ('/' + path, '/' + path.removesuffix('.html')):
+        resume_routes[url] = [exam, label, state]
+for x in EXAMS:
+    _resume_route(x['page'], x['slug'], x['name'] + ' general test')
+    for line, lp in x['lp'].items():
+        _resume_route(lp['page'], x['slug'], lp['title'] + ' test')
+    for s in STATES:
+        if s['exam'] is x:
+            _resume_route(s['page'], x['slug'], s['name'] + ' ' + x['name'] + ' practice exam', s['code'])
+    for t in TOPICS:
+        if t['line'] in x['lines']:
+            _resume_route('topics/' + t['slug'] + '.html', x['slug'], t['line'] + ' / ' + t['sec'])
+resume_ids = {q['id']: [q['x'] if q.get('st') else next(x['slug'] for x in EXAMS if q['line'] in x['lines']), len(q['c']), q.get('st', '')]
+              for q in GEN + STATEQ}
+open(os.path.join(DIST, 'assets', 'q-resume-index.js'), 'w', encoding='ascii').write(
+    'window.PTL_RESUME_INDEX=' + json.dumps({'routes': resume_routes, 'ids': resume_ids, 'states': states_js},
+                                             ensure_ascii=True, separators=(',', ':')) + ';\n')
 urls = [u for u in FILES if u != '404.html']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
