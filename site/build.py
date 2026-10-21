@@ -1100,6 +1100,7 @@ headers_content = (
     "  Referrer-Policy: strict-origin-when-cross-origin\n"
     "  Permissions-Policy: geolocation=(), microphone=(), camera=()\n"
     "  Cross-Origin-Opener-Policy: same-origin\n"
+    "  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.buttondown.com https://www.google-analytics.com;\n"
 )
 open(os.path.join(DIST, '_headers'), 'w').write(headers_content)
 
