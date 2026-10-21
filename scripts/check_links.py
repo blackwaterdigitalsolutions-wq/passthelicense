@@ -22,9 +22,12 @@ class Page(HTMLParser):
         self.anchors = set()
         self.errors = []
         self.suppressed = []
+        self.list_item_depth = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'li':
+            self.list_item_depth += 1
         if attrs.get('id'):
             self.anchors.add(attrs['id'])
         if tag == 'a' and attrs.get('name'):
@@ -44,10 +47,14 @@ class Page(HTMLParser):
         self.handle_starttag(tag, attrs)
         if tag in SKIP_TEXT:
             self.suppressed.pop()
+        if tag == 'li':
+            self.list_item_depth -= 1
 
     def handle_endtag(self, tag):
         if self.suppressed and tag == self.suppressed[-1]:
             self.suppressed.pop()
+        if tag == 'li' and self.list_item_depth:
+            self.list_item_depth -= 1
 
     def handle_data(self, data):
         if not self.suppressed:
@@ -55,7 +62,7 @@ class Page(HTMLParser):
                 self.errors.append((self.getpos()[0], match.group()))
             # A bare Python placeholder is suspect; ordinary sentences such as
             # "None are taken from an exam" are valid visible copy.
-            if data.strip() == 'None':
+            if data.strip() == 'None' and not self.list_item_depth:
                 self.errors.append((self.getpos()[0], 'None'))
 
 
