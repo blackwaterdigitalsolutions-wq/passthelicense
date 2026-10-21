@@ -2,11 +2,6 @@
 // Saves an email address to the D1 database bound as DB (issue #91).
 // "website" is a hidden honeypot field: real people leave it empty, bots fill it.
 
-const SCHEMA = [
-  "CREATE TABLE IF NOT EXISTS subscribers (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE COLLATE NOCASE, source_page TEXT, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')), status TEXT NOT NULL DEFAULT 'active')",
-  "CREATE TABLE IF NOT EXISTS hits (ip_hash TEXT NOT NULL, kind TEXT NOT NULL, at INTEGER NOT NULL)",
-  "CREATE INDEX IF NOT EXISTS hits_lookup ON hits (ip_hash, kind, at)",
-];
 const LIMIT_PER_HOUR = 5;
 const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[A-Za-z]{2,}$/;
 
@@ -24,6 +19,12 @@ function reply(status, body) {
       "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
     },
   });
+}
+
+// Tables come from db/schema.sql (applied once to the production D1). If they are
+// missing, answer 503 with a clear error instead of re-creating them on every request.
+function dbNotReady(e) {
+  return /no such table/i.test(String((e && e.message) || e));
 }
 
 function allowedOrigin(request) {
@@ -58,20 +59,24 @@ export async function onRequestPost({ request, env }) {
   if (email.length > 120 || !EMAIL_RE.test(email)) return reply(400, { ok: false, error: "invalid_email" });
   const page = String((body && body.page) || "").slice(0, 200);
 
-  await env.DB.batch(SCHEMA.map(s => env.DB.prepare(s)));
-  const now = Math.floor(Date.now() / 1000);
-  const hash = await ipHash(request);
-  await env.DB.prepare("DELETE FROM hits WHERE at < ?").bind(now - 86400).run();
-  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM hits WHERE ip_hash = ? AND kind = 'subscribe' AND at > ?")
-    .bind(hash, now - 3600).first();
-  if (recent && recent.n >= LIMIT_PER_HOUR) return reply(429, { ok: false, error: "slow_down" });
+  try {
+    const now = Math.floor(Date.now() / 1000);
+    const hash = await ipHash(request);
+    await env.DB.prepare("DELETE FROM hits WHERE at < ?").bind(now - 86400).run();
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM hits WHERE ip_hash = ? AND kind = 'subscribe' AND at > ?")
+      .bind(hash, now - 3600).first();
+    if (recent && recent.n >= LIMIT_PER_HOUR) return reply(429, { ok: false, error: "slow_down" });
 
-  await env.DB.batch([
-    env.DB.prepare("INSERT INTO hits (ip_hash, kind, at) VALUES (?, 'subscribe', ?)").bind(hash, now),
-    // Signing up again with the same address re-activates it instead of making a duplicate.
-    env.DB.prepare("INSERT INTO subscribers (email, source_page) VALUES (?, ?) ON CONFLICT(email) DO UPDATE SET status = 'active'")
-      .bind(email, page),
-  ]);
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO hits (ip_hash, kind, at) VALUES (?, 'subscribe', ?)").bind(hash, now),
+      // Signing up again with the same address re-activates it instead of making a duplicate.
+      env.DB.prepare("INSERT INTO subscribers (email, source_page) VALUES (?, ?) ON CONFLICT(email) DO UPDATE SET status = 'active'")
+        .bind(email, page),
+    ]);
+  } catch (e) {
+    if (dbNotReady(e)) return reply(503, { ok: false, error: "db_not_ready" });
+    throw e;
+  }
 
   // Sync the signup to the Buttondown newsletter (issue #91). D1 stays the
   // source of truth: a Buttondown failure must never break the signup.

@@ -1,5 +1,6 @@
 -- D1 database: passthelicense-site (binding name DB). Issue #91.
--- The functions also run these statements on first use, so a fresh database sets itself up.
+-- Apply this file once to the production D1 (issue #287). The functions no longer create tables per request;
+-- if a table is missing they answer 503 {"error":"db_not_ready"} until this is applied.
 CREATE TABLE IF NOT EXISTS subscribers (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   email TEXT NOT NULL UNIQUE COLLATE NOCASE,

@@ -25,7 +25,7 @@ Pushes to `main` auto-deploy via Cloudflare Pages (build command: `cd site && py
 
 - `functions/api/subscribe.js` and `functions/api/feedback.js` are Cloudflare Pages Functions. They deploy with the site and only run on `/api/*` (`build.py` writes `site/dist/_routes.json`).
 - They save to the D1 database `passthelicense-site`. The Pages project needs a D1 binding named `DB` pointing to it (Settings > Bindings, for both Production and Preview). Without the binding the forms show an email-us link instead.
-- Tables: `subscribers`, `feedback`, and `hits` (spam limiter; one-way IP hash, deleted after a day). Schema: `db/schema.sql`. The functions also create the tables on first use.
+- Tables: `subscribers`, `feedback`, and `hits` (spam limiter; one-way IP hash, deleted after a day). Schema: `db/schema.sql`. Apply the schema once to the production D1; the functions do not create tables, and answer 503 `db_not_ready` if a table is missing.
 - To read or export: Cloudflare dashboard > Storage and databases > D1 > `passthelicense-site` > Console, e.g. `SELECT email, created_at FROM subscribers WHERE status = 'active';`
 - Before the first send, import the list into an email service that adds unsubscribe links and your mailing address (required by CAN-SPAM).
 
