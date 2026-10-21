@@ -103,7 +103,7 @@ vm.runInContext(source.slice(source.indexOf('    function idState('),source.inde
 const pool=qs('Life',5).map(q=>({...q,c:['A','B','C','D'],a:0}));
 ctx.BYID=Object.fromEntries(pool.map(q=>[q.id,q]));
 ctx.exam='life-health';ctx.RUNKEY='ptl-run:/life-health-practice-test';
-ctx.opts={state:'NY'};ctx.elapsed=()=>1000;ctx._resumeTried={};ctx.stateLoaded=()=>true;
+ctx.opts={state:'NY'};ctx.elapsed=()=>1000;ctx._resumeTried={};ctx.fixedSec=null;ctx.stateLoaded=()=>true;
 ctx.r=name=>({hidden:true,textContent:''});
 ctx.run={done:false,mode:'exam',i:0,lim:360,savedState:'NY',history:copy(ctx.historyScope(pool,'life-health',['Life'],360)),
   qs:pool.map(q=>({src:q,order:[0,1,2,3],pick:0,flag:false}))};
