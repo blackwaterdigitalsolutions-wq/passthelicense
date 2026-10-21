@@ -23,6 +23,7 @@ class CheckLinksTests(unittest.TestCase):
             '<a href="/next#topic">Read</a><a href="https://example.com/">External</a>'
             '<link href="/assets/site.css" rel="stylesheet">'
             '<img src="/assets/logo.svg" alt="Logo"><p>None are copied from exams.</p>'
+            '<ol><li>None</li></ol>'
             '<script>const x = "undefined";</script>', encoding='utf-8')
 
     def test_valid_local_links_assets_and_external_exemption(self):
