@@ -288,7 +288,12 @@
         '<textarea id="fb-note" class="fb-note" rows="3" maxlength="1000" placeholder="Tell us in a sentence or two"></textarea>'+
         '<div class="actions" style="margin-top:10px"><button type="button" class="btn" data-act="fb-send">Send feedback</button></div></div>'+
         '<p class="muted" data-r="fberr" role="status" hidden></p><p class="muted" data-r="fbthanks" role="status" hidden>Thanks for the feedback.</p></div>'+
-        '<div class="card gap" data-r="revcard"><h3 style="font-size:20px;margin-bottom:4px">Review your misses</h3><div data-r="review"></div></div>'+
+        '<div class="card gap" data-r="revcard"><h3 style="font-size:20px;margin-bottom:6px">Review your answers</h3>'+
+        '<div class="review-views seg" role="group" aria-label="Answer review view">'+
+          '<button type="button" data-review="missed" aria-pressed="false" aria-controls="'+qid+'-review-list"></button>'+
+          '<button type="button" data-review="all" aria-pressed="false" aria-controls="'+qid+'-review-list"></button></div>'+
+        '<p class="review-summary muted" data-r="review-summary" role="status"></p>'+
+        '<ol class="review-list" id="'+qid+'-review-list" data-r="review"></ol></div>'+
 
       '</div>';
 
@@ -404,6 +409,10 @@
     root.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b||!root.contains(b)) return;
       if(b.hasAttribute('data-go')){run.i=+b.getAttribute('data-go');saveRun();showGrid(false);return;}
+      if(b.hasAttribute('data-review')){
+        if(run&&run.done){run.reviewView=b.getAttribute('data-review');renderReview();}
+        return;
+      }
       var s=b.closest('.seg');
       if(s){s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});opts[s.getAttribute('data-key')]=b.getAttribute('data-val');syncLine();return;}
       if(b.hasAttribute('data-k')){choose(+b.getAttribute('data-k'));return;}
@@ -596,6 +605,25 @@
       else if(run.mode==='exam') showGrid(true);
       else finish(false);
     }
+    function renderReview(){
+      var qs=run.qs,missed=qs.filter(function(x){return x.pick!==x.answer;});
+      var showAll=run.reviewView==='all',items=showAll?qs:missed;
+      root.querySelectorAll('[data-review]').forEach(function(b){
+        var kind=b.getAttribute('data-review');
+        b.textContent=(kind==='all'?'All questions ('+qs.length+')':'Missed questions ('+missed.length+')');
+        b.setAttribute('aria-pressed',kind===run.reviewView?'true':'false');
+      });
+      r('review-summary').textContent='Showing '+items.length+' of '+qs.length+' questions'+(showAll?' in the order you took them.':' you missed or left unanswered.');
+      r('review').innerHTML=items.map(function(x){
+        var q=x.src,position=qs.indexOf(x)+1;
+        return '<li class="ritem" value="'+position+'"><h4 class="rq">Question '+position+': '+esc(q.q)+'</h4>'+
+          '<div class="ra'+(x.pick===x.answer?' correct':'')+'">Your answer: '+(x.pick===null?'No answer':L[x.pick]+'. '+esc(x.choices[x.pick]))+'</div>'+
+          '<div class="rc">Correct answer: '+L[x.answer]+'. '+esc(x.choices[x.answer])+'</div>'+
+          '<p class="re">'+esc(q.e)+'</p>'+
+          (q.url?'<p class="cite">Source: <a href="'+esc(q.url)+'" target="_blank" rel="nofollow noopener">'+esc(q.src||'Official source')+'</a></p>':'')+
+          '<a class="report" href="mailto:'+CONTACT+'?subject='+encodeURIComponent('Question '+q.id)+'">Report a problem with this question ('+esc(q.id)+')</a></li>';
+      }).join('');
+    }
     function finish(timeup){
       clearInterval(timer); run.done=true; clearRun();
       r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
@@ -647,12 +675,10 @@
         return '<tr><td>'+name+'<div class="bar"><i style="width:'+p+'%;background:'+col+'"></i></div>'+drill+'</td><td class="n">'+s.c+' / '+s.t+'</td></tr>';
       }).join('');
       var missed=qs.filter(function(x){return x.pick!==x.answer;});
-      r('revcard').hidden=!missed.length;
       $('[data-act="retry"]').hidden=!missed.length;
-      r('review').innerHTML=missed.map(function(x){
-        return '<div class="ritem"><div class="rq">'+esc(x.src.q)+'</div><div class="ra">Your answer: '+(x.pick===null?'No answer':esc(x.choices[x.pick]))+'</div><div class="rc">Correct: '+esc(x.choices[x.answer])+'</div><div class="re">'+esc(x.src.e)+'</div></div>';
-      }).join('');
       run.missed=missed.map(function(x){return x.src;});
+      run.reviewView=missed.length?'missed':'all';
+      renderReview();
       // feedback card (issue #91): subtle, one card, remembered on this device so it never nags
       var seen=false; try{seen=!!localStorage.getItem('ptl-feedback');}catch(e){}
       var fb=r('fbcard'); if(fb) fb.hidden=seen;
