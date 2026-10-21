@@ -180,20 +180,21 @@ def state_law_share(x_slug, code, nm):
     return (f"State law is usually around 20 to 30 percent of a state's producer exam. "
             f"Check the {nm} candidate handbook from your testing provider for the exact content outline.")
 
-# Exam mode's countdown runs at the real exam's pace when a state's "Exam length" fact gives a question
-# count and a time limit (seconds per question; unscored pretest items count, since they are timed too).
-# Anything that doesn't parse cleanly falls back to quiz.js's default pace.
+# Derive seconds per question only from a verified Exam length fact that names the
+# matching license scope. A combined exam's allowance does not describe a single line.
 _WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4}
 def exam_pace(text):
     t = text.lower().replace(',', '')
-    if 'combined' in t: t = t[t.index('combined'):]  # the combined exam is the one most people take
     m = re.search(r'(\d+)\s+(?:scored\s+|total\s+|multiple-choice\s+|exam\s+)?(?:questions|items)', t)
+    if not m: m = re.search(r'(\d+)\s+(?:scored\s+)?plus\s+\d+\s+(?:unscored|pretest)', t)
     if not m: return None
     q = int(m.group(1))
     extra = re.search(r'(?:plus|and)\s+(\d+)\s+(?:unscored|pretest|non-scored|experimental)', t[m.end():m.end() + 120])
+    if not extra and 'plus' in m.group(0):
+        extra = re.search(r'plus\s+(\d+)\s+(?:unscored|pretest)', m.group(0))
     if extra: q += int(extra.group(1))
     rest = t[m.start():]
-    h = re.search(r'(\d+(?:\.\d+)?|one|two|three|four)\s*(?:hours?|hrs?)(?:\s*(?:and\s*)?(\d+)\s*min)?', rest)
+    h = re.search(r'(\d+(?:\.\d+)?|one|two|three|four)\s*-?\s*(?:hours?|hrs?)(?:\s*(?:and\s*)?(\d+)\s*min)?', rest)
     mn = re.search(r'(\d+)\s*min', rest)
     if h and (not mn or h.start() <= mn.start()):
         v = h.group(1); secs = float(_WORDS.get(v, v)) * 3600 + (int(h.group(2)) * 60 if h.group(2) else 0)
@@ -201,8 +202,42 @@ def exam_pace(text):
     else: return None
     pace = round(secs / q)
     return pace if 30 <= pace <= 180 else None
-PACE = {k: exam_pace(f['value']) for k, st in FACTS.items() for f in st['facts'] if f.get('label') == 'Exam length'}
-PACE = {k: v for k, v in PACE.items() if v}
+
+def exam_paces(text, lines):
+    found = {}
+    for piece in re.split(r'\.\s+(?=[A-Z])', text):
+        t = piece.lower()
+        pace = exam_pace(piece)
+        if not pace: continue
+        if 'combined' in t:
+            scopes = ['combined']
+        else:
+            a, b = lines
+            has_a = a.lower() in t
+            has_b = b.lower() in t or (b == 'Health' and ('accident' in t or 'disability' in t))
+            if has_a and has_b:
+                scopes = lines if ' or ' in t and ('alone' in t or 'only' in t) else ['combined']
+            elif has_a or has_b:
+                scopes = [a if has_a else b]
+            else:
+                scopes = []  # The fact does not identify which exam the time belongs to.
+        for scope in scopes:
+            if scope in found and found[scope] != pace: found[scope] = None
+            elif scope not in found: found[scope] = pace
+    return {scope: pace for scope, pace in found.items() if pace}
+
+PACE = {}
+for (slug, code), st in FACTS.items():
+    lines = next(x['lines'] for x in EXAM_DEFS if x['slug'] == slug)
+    for fact in st['facts']:
+        if fact.get('label') == 'Exam length':
+            for scope, pace in exam_paces(fact['value'], lines).items():
+                PACE[(slug, code, scope)] = pace
+
+def pace_attr(x):
+    by_state = {code: {scope: pace for (slug, c, scope), pace in PACE.items() if slug == x['slug'] and c == code}
+                for code in x['states']}
+    return f' data-paces="{e(json.dumps(by_state, separators=(",", ":")))}"'
 
 # The quiz results screen shows an official passing score only when a state's "Passing score" fact states
 # exactly one plain percentage (issue #233). Scaled scores, bare numbers, raw question counts and per-exam
@@ -642,7 +677,7 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
     <h1>{e(h1)}</h1>
     <p class="lede">{e(intro)}</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(lines))}" data-states="{','.join(x['states'])}" data-title="Build your {e(label.lower())} test"></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(lines))}" data-states="{','.join(x['states'])}"{pace_attr(x)} data-title="Build your {e(label.lower())} test"></div>
   <div class="ad-slot" data-ad="test-below"></div>
   {states_block}
   <section class="block">
@@ -804,7 +839,7 @@ for s in STATES:
     <h1>{e(nm)} {e(x['name'].lower())} practice exam</h1>
     <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {x['n']} general questions plus {s['n']} {e(nm)} state law questions, each with an explanation.</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{f' data-pace="{PACE[(x["slug"], s["code"])]}"' if (x["slug"], s["code"]) in PACE else ''}{(lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))} data-title="Build your {e(nm)} practice exam"></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{pace_attr(x)}{(lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))} data-title="Build your {e(nm)} practice exam"></div>
   {other_exams(p, s)}
   <div class="ad-slot" data-ad="state-mid"></div>{facts_block}
   <section class="block narrow">

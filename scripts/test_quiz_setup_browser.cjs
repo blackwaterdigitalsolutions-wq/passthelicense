@@ -28,7 +28,9 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     assert.equal(q.filter(x=>x[0].startsWith('PC-NY-')||x[0].startsWith('NY-')).length,state,pre);
     assert.equal(n-state,general,pre);
     if(run.mode==='exam'&&run.lim){
-      const seconds=n*(+(await page.locator('[data-quiz]').getAttribute('data-pace'))||72);
+      const paces=JSON.parse((await page.locator('[data-quiz]').getAttribute('data-paces'))||'{}');
+      const code=await page.locator('[data-key=state]').count()?await page.locator('[data-key=state]').inputValue():await page.locator('[data-quiz]').getAttribute('data-state');
+      const seconds=n*((paces[code]||{}).combined||72);
       assert.equal(run.lim,seconds);
       assert.ok(pre.includes('timed'),pre);
       const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=('0'+seconds%60).slice(-2);
