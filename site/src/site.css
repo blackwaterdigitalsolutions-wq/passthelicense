@@ -326,6 +326,7 @@ footer.site .fine a{color:#fff}
 .newsletter .nl-status a{color:#fff}
 .newsletter .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .fb-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.share-box{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;margin-top:10px}
 .fb-note{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;margin-top:10px;resize:vertical}
 
 /* one section per exam (issue #89): jump links, per-exam blocks, cross-exam links, coming-soon notes */
