@@ -42,11 +42,9 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   assert.match(await page.locator('[data-quiz]').innerText(),/questions could not load/);
   await page.unroute('**/assets/q-life-health.js');
   // JavaScript disabled: an explanation appears in the page HTML.
-  await page.context().close();
   const off=await browser.newContext({javaScriptEnabled:false});
   const nojs=await off.newPage();await nojs.goto(origin+path);
   assert.match(await nojs.locator('[data-quiz]').innerText(),/Turn on JavaScript to take the practice test/);
-  await off.close();
   const ctx=await browser.newContext({viewport:{width:375,height:850}});
   const p=await ctx.newPage();
   p.on('pageerror',e=>errors.push(e.message));
