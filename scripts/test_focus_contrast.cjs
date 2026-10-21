@@ -17,7 +17,7 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
 (async()=>{
   const report=[];
   for(const theme of ['light','dark'])for(const width of [320,1280]){
-    const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH,headless:true,args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
+    const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
     const page=await browser.newPage({colorScheme:theme,viewport:{width,height:900}});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
@@ -48,6 +48,10 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     };
     const bubbles=async(label)=>{
       for(const state of ['right','wrong']){
+        await page.waitForFunction(state=>{
+          const el=document.querySelector('.choice.'+state+' .k');
+          return el&&getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)';
+        },state);
         const s=await page.locator('.choice.'+state+' .k').first().evaluate(el=>{
           const c=getComputedStyle(el);return {fg:c.color,bg:c.backgroundColor};
         });
