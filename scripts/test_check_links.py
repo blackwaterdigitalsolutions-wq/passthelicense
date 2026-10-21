@@ -36,7 +36,7 @@ class CheckLinksTests(unittest.TestCase):
     def test_missing_anchor_asset_and_visible_typos_fail(self):
         (self.dist / 'index.html').write_text(
             '<a href="next.html#absent">Wrong anchor</a><img src="/assets/missing.png">'
-            '<p>1 questions, 1 topics, undefined</p><span>None</span>', encoding='utf-8')
+            '<p>1 questions, 1 topics, undefined</p><p>None</p>', encoding='utf-8')
         problems = '\n'.join(check(self.dist))
         for expected in ('missing anchor', 'missing.png', '1 questions', '1 topics',
                          'undefined', 'None'):
