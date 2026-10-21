@@ -42,7 +42,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   // State page: line filter remains available for state-only mode; counts and actual size agree.
   await go('/states/california-life-and-health-practice-exam.html');await seg('content','state');await seg('line','Life');
   assert.equal(await root.locator('[data-wrap=line]').isVisible(),true);
-  assert.match(await availability.innerText(),/This set: 5 questions.*Fewer than the requested 25/);
+  assert.match(await root.locator('[data-r=setup-summary]').innerText(),/This set: 5 questions.*Requested 25; only 5 eligible/);
   assert.equal(await root.locator('.seg[data-key=content] [data-val=state] small').innerText(),'5 eligible questions');
   await seg('mode','exam');await start();const original=await saved();
   await page.reload();await root.locator('[data-act=resume]').click();

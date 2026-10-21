@@ -17,6 +17,18 @@ for(const family of [['Life','Health'],['Property','Casualty']]){
   assert.equal(ctx.selectSet(g,[],'mix','10').length,2);
   assert.equal(ctx.selectSet(g,[shared],'mix','all').length,3);
   assert.equal(ctx.selectSet(Array(20).fill(g[0]),Array(20).fill(sa),'mix','10').filter(q=>q.st).length,3);
+  const thinGeneral=Array.from({length:17},(_,i)=>({id:'g'+i}));
+  const thinState=Array.from({length:2},(_,i)=>({id:'s'+i,st:'CA'}));
+  for(const requested of ['10','25','50','100','all']){
+    const set=ctx.selectSet(thinGeneral,thinState,'mix',requested);
+    const expected=requested==='10'?10:19;
+    assert.equal(set.length,expected,'Available total for '+requested);
+    assert.equal(set.filter(q=>q.st).length,requested==='10'?2:2,'Actual state share for '+requested);
+    assert.equal(ctx.selectSet(thinGeneral,thinState,'state',requested).length,2);
+    assert.equal(ctx.selectSet(thinGeneral,thinState,'general',requested).length,Math.min(+requested||Infinity,17));
+  }
+  assert.equal(ctx.selectSet([],thinState,'mix','25').length,2,'Empty general pool uses only eligible state law');
+  assert.equal(ctx.selectSet(thinGeneral,[],'state','100').length,0,'Empty state-only set cannot start');
   const d={scope:[a]},valid=ctx.resumeScope(d,[g[0],sa,shared],family);
   assert.deepEqual(copy(valid),{scope:[a],note:''});
   assert.deepEqual(copy(ctx.resumeScope(d,[sb],family).scope),family,'Changed applicability preserves original set with broader disclosure');
