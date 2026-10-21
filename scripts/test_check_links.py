@@ -23,6 +23,7 @@ class CheckLinksTests(unittest.TestCase):
             '<a href="/next#topic">Read</a><a href="https://example.com/">External</a>'
             '<link href="/assets/site.css" rel="stylesheet">'
             '<img src="/assets/logo.svg" alt="Logo"><p>None are copied from exams.</p>'
+            '<ol><li>None</li></ol>'
             '<script>const x = "undefined";</script>', encoding='utf-8')
 
     def test_valid_local_links_assets_and_external_exemption(self):
@@ -35,7 +36,7 @@ class CheckLinksTests(unittest.TestCase):
     def test_missing_anchor_asset_and_visible_typos_fail(self):
         (self.dist / 'index.html').write_text(
             '<a href="next.html#absent">Wrong anchor</a><img src="/assets/missing.png">'
-            '<p>1 questions, 1 topics, undefined</p><span>None</span>', encoding='utf-8')
+            '<p>1 questions, 1 topics, undefined</p><p>None</p>', encoding='utf-8')
         problems = '\n'.join(check(self.dist))
         for expected in ('missing anchor', 'missing.png', '1 questions', '1 topics',
                          'undefined', 'None'):
