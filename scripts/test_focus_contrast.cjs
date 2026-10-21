@@ -48,6 +48,10 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     };
     const bubbles=async(label)=>{
       for(const state of ['right','wrong']){
+        await page.waitForFunction(state=>{
+          const el=document.querySelector('.choice.'+state+' .k');
+          return el&&getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)';
+        },state);
         const s=await page.locator('.choice.'+state+' .k').first().evaluate(el=>{
           const c=getComputedStyle(el);return {fg:c.color,bg:c.backgroundColor};
         });
