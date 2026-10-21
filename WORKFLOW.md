@@ -186,7 +186,17 @@ Applies to question waves, state facts batches, and any other sourced content.
   changes (design stays Claude's lane unless Trevor says otherwise).
   Changes arrive as pull requests; Muse reviews them as a second set
   of eyes, then merges under its standing permission.
-- Content and question logic live in `site/build.py`.
+- Layout of the site code (issue #300): `site/build.py` is the orchestrator
+  (data loading, page helpers, sitemap, CSP, file output). Page templates live
+  in `site/templates/` (`page.html` is the shared layout, one file per page
+  body). Long copy lives in `site/content/`: `about.html`, `legal/*.html`, and
+  JSON data for exam definitions (`exams.json`), `state_names.json`,
+  `topic_blurbs.json` and FAQ text (`faqs.json`). Templates and content use
+  `{name}` placeholders that `build.py` fills in one pass; a missing name
+  fails the build. Wording changes go in those files, not in `build.py`.
+  Question and state-fact logic (exam pace, passing score, state law share)
+  stays in `build.py`. `site/lastmod.py` counts `templates/` and `content/`
+  as template inputs for sitemap lastmod.
 - Never commit `site/dist/` — it's generated at deploy time.
 - `ads.txt` and the AdSense snippet are load-bearing. Don't remove them.
 - Ad slots: five empty placeholders live in the templates, hidden with

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+{robots_or_canonical}
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pass the License">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{SITE}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d2b6b">
+<meta name="p:domain_verify" content="6a43f7d412e6b9397fa7392e6b1dadfd">
+{FAVICON}
+{FONTS}
+<script src="{p}assets/theme.js"></script>
+<link rel="stylesheet" href="{p}assets/site.css">
+{ld}
+{ADSENSE_SCRIPT}
+{GA_SCRIPT}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{p}index.html" aria-label="Pass the License home">{MARK}Pass the License</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main">{nav}<label class="theme-control" for="theme-choice">Theme <select id="theme-choice" autocomplete="off"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site">
+  <div class="wrap">
+    <a class="fbrand" href="{p}index.html"><img src="{p}assets/logo-footer.svg" alt="Pass the License, by Blackwater Digital Solutions" width="344" height="60"></a>
+    <div class="fcols">
+      <div><h4>Practice tests</h4>{col_tests}<a href="{p}exams.html">All exams</a></div>
+      <div><h4>{states_h}</h4>{col_states}</div>
+      <div><h4>Study</h4>{col_topics}<a href="{p}topics.html">All topics</a></div>
+      <div><h4>Site</h4>
+        <a href="{p}about.html">About</a>
+        <a href="{p}contact.html">Contact</a>
+        <a href="{p}disclaimer.html">Disclaimer</a>
+        <a href="{p}privacy.html">Privacy policy</a>
+        <a href="{p}terms.html">Terms of use</a></div>
+    </div>
+    <p class="fine">Pass the License is an independent study aid. It is not affiliated with or endorsed by Pearson VUE, PSI, Prometric, any state insurance department, or any insurer. Practice questions are original and are not taken from any real exam. <a href="{p}disclaimer.html">Read the full disclaimer</a>.</p>
+    <div class="newsletter">
+      <h4>Get updates by email</h4>
+      <p>One short email when we add new exams or states. No spam, ever.</p>
+      <form data-newsletter>
+        <input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn go">Subscribe</button>
+      </form>
+      <p class="nl-status" data-nl-status role="status" aria-live="polite" hidden></p>
+    </div>
+    <p class="fine">&copy; <span data-year>{year}</span> Pass the License. A {bw_credit_footer} site.</p>
+  </div>
+</footer>
+{qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";window.PTL_FEEDBACK_ENDPOINT="{FEEDBACK_ENDPOINT}";</script>
+<script src="{p}assets/quiz.js"></script>
+</body>
+</html>
+

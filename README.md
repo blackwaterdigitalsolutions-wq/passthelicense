@@ -7,10 +7,12 @@ Live at **https://passthelicense.com** (Cloudflare Pages).
 
 ## Layout
 
-- `site/build.py` — static site generator. Reads `site/data/*.csv` + `site/src/`, writes `site/dist/`.
+- `site/build.py` -- static site generator and orchestrator (data loading, page helpers, sitemap, CSP, file output). Reads `site/data/*.csv`, `site/templates/`, `site/content/` and `site/src/`, writes `site/dist/`.
+- `site/templates/` -- page templates (`page.html` is the shared layout; `home.html`, `test.html`, `topic.html`, `state.html` and so on are page bodies). `{name}` marks a placeholder that `build.py` fills; anything else in braces is not allowed.
+- `site/content/` -- copy and text data: `about.html`, `legal/*.html` (disclaimer, privacy, terms), and JSON for exam definitions (`exams.json`), state names, topic blurbs and FAQ text (`faqs.json`). Edit these for wording changes instead of `build.py`. Plain ASCII only.
 - `site/data/` — question CSVs the build reads (canonical for deploys), plus `state_facts.json` (licensing facts and FAQs for state pages; every item needs an official source URL, and items with a `status` starting `Secondary` stay hidden). `state_facts.json` is for Life and Health; facts for another exam go in `state_facts_<exam slug>.json` (for example `state_facts_property-casualty.json`) with the same layout.
-- Exams are split everywhere by `EXAM_DEFS` in `site/build.py`: Study topics, States, the home page, and the footer get one section per exam. Rows added to `PC_State_Questions.csv` create Property and Casualty state pages on the next build, and every "coming soon" note and cross-link between a state's exams updates by itself.
-- `site/src/` — templates, CSS/JS, fonts, images.
+- Exams are split everywhere by `EXAM_DEFS` (loaded from `site/content/exams.json`): Study topics, States, the home page, and the footer get one section per exam. Rows added to `PC_State_Questions.csv` create Property and Casualty state pages on the next build, and every "coming soon" note and cross-link between a state's exams updates by itself.
+- `site/src/` — CSS/JS, fonts, images.
 - `site/dist/` — built output (generated; not committed).
 - `question-bank/` — master copies of the question CSVs (kept in sync with `site/data/`): `LH_General_Bank.csv`, `LH_State_Questions.csv`, `PC_General_Bank.csv`, `PC_State_Questions.csv`.
 - `scripts/` — checks and the merger. `banks.py` lists every bank; `validate_wave.py`, `merge_wave.py`, `check_duplicates.py` and `check_sources.py` all read it.

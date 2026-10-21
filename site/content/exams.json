@@ -1,0 +1,72 @@
+{
+ "exam_defs": [
+  {
+   "slug": "life-health",
+   "name": "Life and Health",
+   "prefix": "LH",
+   "lines": [
+    "Life",
+    "Health"
+   ],
+   "desc": "Combined life, accident and health producer exam.",
+   "state_areas": "licensing and continuing education, required policy provisions, replacement rules, and the guaranty association",
+   "line_pages": {
+    "Life": [
+     "life-insurance-practice-test",
+     "Life Insurance",
+     "Life insurance and annuities producer exam."
+    ],
+    "Health": [
+     "health-insurance-practice-test",
+     "Health Insurance",
+     "Accident and health (sickness) producer exam."
+    ]
+   }
+  },
+  {
+   "slug": "property-casualty",
+   "name": "Property and Casualty",
+   "prefix": "PC",
+   "lines": [
+    "Property",
+    "Casualty"
+   ],
+   "desc": "Homeowners, auto, commercial lines, and general liability.",
+   "state_areas": "licensing and continuing education, auto liability minimums, cancellation and nonrenewal notice rules, and the guaranty fund",
+   "line_pages": {
+    "Property": [
+     "property-insurance-practice-test",
+     "Property Insurance",
+     "Property producer exam."
+    ],
+    "Casualty": [
+     "casualty-insurance-practice-test",
+     "Casualty Insurance",
+     "Casualty producer exam."
+    ]
+   }
+  }
+ ],
+ "coming_soon": [
+  [
+   "SIE",
+   "Securities Industry Essentials, the entry exam for securities careers."
+  ],
+  [
+   "Series 6",
+   "Investment company and variable contracts representative."
+  ],
+  [
+   "Series 7",
+   "General securities representative."
+  ],
+  [
+   "Series 63",
+   "Uniform securities agent state law exam."
+  ],
+  [
+   "Series 65 and 66",
+   "Investment adviser and combined state law exams."
+  ]
+ ]
+}

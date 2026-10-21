@@ -3,7 +3,7 @@ Per-page sitemap lastmod dates, taken from git history (issue #280).
 
 A page's lastmod is the newest commit date among the inputs that page is
 built from: its question rows in the bank CSVs, its state's block in the
-state facts JSON, and the templates (build.py, src/). Unchanged pages keep the
+state facts JSON, and the templates (build.py, templates/, content/, src/). Unchanged pages keep the
 same date from one build to the next.
 
 Dates come from `git blame`, so a row counts as changed only when a commit
@@ -48,7 +48,7 @@ class LastMod:
                 self._load_rows(path, rel(path))
             for path in sorted(glob.glob(os.path.join(data_dir, 'state_facts*.json'))):
                 self._load_facts(path, rel(path))
-            tpl = [rel(os.path.join(site_dir, n)) for n in ('build.py', 'src', 'state_applicability.py', 'lastmod.py')]
+            tpl = [rel(os.path.join(site_dir, n)) for n in ('build.py', 'src', 'templates', 'content', 'state_applicability.py', 'lastmod.py')]
             # `git log` times for tracked template files; a dirty working tree counts as today.
             ts = _git(self.root, 'log', '-1', '--format=%ct', '--', *tpl).strip()
             dirty = _git(self.root, 'status', '--porcelain', '--', *tpl).strip()
