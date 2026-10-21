@@ -689,7 +689,7 @@
     function finish(timeup){
       clearInterval(timer); run.done=true; clearRun();
       r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
-      if(run.mode==='exam') run.qs.forEach(function(x){if(x.pick!==null)record(x.src.id,x.pick===x.answer);});
+      if(run.mode==='exam') run.qs.forEach(function(x){record(x.src.id,x.pick===x.answer);});
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
       var pct=Math.round(correct/n*100);
       // Scope is captured at start and survives resume, rather than using today's setup selections.
