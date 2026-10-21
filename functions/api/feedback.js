@@ -1,8 +1,8 @@
-// POST /api/feedback  {rating: "good" | "needs work", note, page, score, website}
+// POST /api/feedback  {rating: "good" | "needs work" | "question report", note, page, score, question_id, website}
 // Saves test feedback to the D1 database bound as DB (issue #91). No email app, no account.
 
 const LIMIT_PER_HOUR = 20;
-const RATINGS = ["good", "needs work"];
+const RATINGS = ["good", "needs work", "question report"];
 
 function reply(status, body) {
   return new Response(JSON.stringify(body), {
@@ -55,10 +55,17 @@ export async function onRequestPost({ request, env }) {
 
   const rating = String((body && body.rating) || "").toLowerCase();
   if (!RATINGS.includes(rating)) return reply(400, { ok: false, error: "bad_rating" });
-  const note = String((body && body.note) || "").trim().slice(0, 1000);
+  let note = String((body && body.note) || "").trim().slice(0, 1000);
   const page = String((body && body.page) || "").slice(0, 200);
+  if (rating === "question report") {
+    const id = String((body && body.question_id) || "").trim();
+    if (!/^[A-Za-z0-9]+-[0-9]{1,5}$/.test(id) || id.length > 32 || !note)
+      return reply(400, { ok: false, error: "bad_report" });
+    // The existing feedback.note column carries the stable ID and text together.
+    note = "Question ID: " + id + "\n" + note.slice(0, 900);
+  }
   let score = parseInt(body && body.score, 10);
-  if (!(score >= 0 && score <= 100)) score = null;
+  if (!(score >= 0 && score <= 100) || rating === "question report") score = null;
 
   try {
     const now = Math.floor(Date.now() / 1000);
