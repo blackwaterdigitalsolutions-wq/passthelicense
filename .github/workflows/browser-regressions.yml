@@ -3,7 +3,7 @@ name: Browser regressions
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/test_*', '.github/workflows/browser-regressions.yml']
+    paths: ['site/**', 'scripts/test_*', 'scripts/check_links.py', '.github/workflows/browser-regressions.yml']
   pull_request:
     paths: ['site/**', 'scripts/test_*', '.github/workflows/browser-regressions.yml']
 
@@ -25,6 +25,10 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Build site
         run: python3 site/build.py
+      - name: Check internal links, assets, and page text
+        run: |
+          python3 scripts/test_check_links.py
+          python3 scripts/check_links.py site/dist
       - name: Start local site
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site/dist > /tmp/ptl-browser-server.log 2>&1 &
