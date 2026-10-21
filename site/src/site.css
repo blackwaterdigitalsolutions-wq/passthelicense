@@ -221,6 +221,7 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .linkbtn{background:none;border:0;padding:9px 4px;font:inherit;font-size:15px;color:var(--muted);text-decoration:underline;cursor:pointer}
 .setup h2{font-size:26px;margin-bottom:6px}
 .setup .sub{color:var(--muted);font-size:15px;margin:0 0 20px}
+.setup-summary{background:var(--wash);border-left:3px solid var(--yellow);padding:12px 14px;margin:18px 0 16px;font-size:15px;line-height:1.55}
 .field{margin-bottom:20px}
 .field .l{display:block;font-size:15px;font-weight:700;margin-bottom:8px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}

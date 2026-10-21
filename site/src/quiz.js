@@ -237,7 +237,7 @@
       h+='<p class="sub">Pick what to study and how you want to be quizzed.</p>';
       if(fixedState){
         var sn=STATES[fixedState]||fixedState, sc=statePool().length;
-        h+=seg('content','Questions from',[['mix','Full exam','General + '+sn+' law'],['state',sn+' law only',sc+' questions'],['general','General only',GEN.length+' questions']]);
+        h+=seg('content','Questions from',[['mix','General + state law','General + '+sn+' law'],['state',sn+' law only',sc+' questions'],['general','General only',GEN.length+' questions']]);
       }
       if(presentLines.length>1){
         var ll=[['all',presentLines.join(' and '),lineCount('all')+' general questions']];
@@ -246,13 +246,14 @@
       }
       if(!fixedState&&stateCodes.length){
         h+='<div class="field"><label class="l" for="st-'+(mount.n=(mount.n||0)+1)+'">Add state law questions</label><select class="select" id="st-'+mount.n+'" data-key="state"><option value="">None, general questions only</option>'+
-          stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted" style="display:block;margin-top:6px;font-size:12px">State law is about a quarter of a mixed exam, similar to the real test.</small></div>';
+          stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted" style="display:block;margin-top:6px;font-size:12px">Mixed sets aim for about a quarter state law where eligible questions allow. See your actual mix below.</small></div>';
       }
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
       h+=seg('count','Questions',[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
     }
-    h+='<button type="button" class="btn block" data-act="start">Start '+(fixedSec?'practicing':'test')+'</button>'+
-       '<p class="fine" data-r="availability" role="status"></p>'+
+    h+='<p class="setup-summary" data-r="setup-summary" role="status" aria-live="polite"></p>'+
+       '<button type="button" class="btn block" data-act="start">Start '+(fixedSec?'practicing':'test')+'</button>'+
+       '<p class="fine" data-r="availability"></p>'+
        '<p class="warn loaderr" data-r="loaderr" role="alert" hidden></p>'+
        '<div class="saved" data-r="saved" hidden></div><div class="histbox" data-r="hist" hidden></div></div>';
 
@@ -323,26 +324,33 @@
         '<button type="button" class="linkbtn" data-act="clearsaved">Clear list</button></div>':'';
     }
     function syncLine(){var t=$('[data-wrap="timer"]');if(t)t.hidden=(opts.mode!=='exam');syncAvailability();syncSaved();}
+    function selectedPool(g,s,count){return selectSet(g,s,fixedSec?'general':opts.content,count||opts.count);}
     function syncAvailability(){
       var g=genPool(),s=fixedSec?[]:statePool(),pending=opts.state&&!stateLoaded(opts.state);
-      var content=fixedSec?'general':opts.content,n=selectSet(g,s,content,opts.count).length;
+      var failed=pending&&!r('loaderr').hidden,set=pending?[]:selectedPool(g,s),n=set.length;
       var msg=selectedLines().join(' and ')+': '+g.length+' general and '+s.length+' eligible state questions.';
-      if(pending)msg+=' Loading state coverage...';
+      if(pending)msg+=failed?' State coverage could not load. Retry Start or choose another state.':' Loading state coverage...';
       else if(opts.state&&selectedLines().length<family.length){
         var total=SQ.filter(function(q){return q.st===opts.state;}).length;
         var unknown=SQ.filter(function(q){return q.st===opts.state&&(!q.lines||!q.lines.length);}).length;
         msg+=' '+unknown+' of '+total+' state questions await line review and are available only in the combined test.';
         if(!s.length)msg+=' State law is unavailable for this line; mixed tests contain general questions only.';
       }
-      if(!pending){
-        msg+=' This set: '+n+' questions.';
-        if(opts.count!=='all'&&n<+opts.count)msg+=' Fewer than the requested '+opts.count+' are available; the set uses only eligible questions.';
-        if(!n)msg+=' Choose another line or question source to start.';
-      }
       r('availability').textContent=msg;
       $('[data-act="start"]').disabled=!pending&&!n;
       var c=$('.seg[data-key="content"] [data-val="state"] small');if(c)c.textContent=s.length+' eligible questions';
       c=$('.seg[data-key="content"] [data-val="general"] small');if(c)c.textContent=g.length+' questions';
+      var all=$('.seg[data-key="count"] [data-val="all"]');if(all)all.textContent='All ('+(pending?'...':selectedPool(g,s,'all').length)+')';
+      var summary=r('setup-summary');
+      if(pending){summary.textContent=failed?'State questions could not load. Set size and mix are unavailable; retry Start or choose another state.':'Loading state questions. Set size and mix will appear here when ready.';return;}
+      var state=set.filter(function(q){return !!q.st;}).length,general=n-state;
+      var mix=general+' general'+(opts.state?', '+state+' '+(STATES[opts.state]||opts.state)+' law':'');
+      var timing=opts.mode==='practice'?'Practice mode: answers as you go, no countdown.':
+        opts.timer==='off'?'Exam mode: untimed.':'Exam mode: timed, '+fmt(n*PACE)+' time allowance'+(root.getAttribute('data-pace')?'':' (generic practice pace)')+'.';
+      summary.textContent=(n?'This set: '+n+' questions ('+mix+'). '+timing:
+        'No eligible '+(opts.content==='state'&&opts.state?(STATES[opts.state]||opts.state)+' law ':'')+'questions for this selection. Choose another line or question source.')+
+        (n&&opts.count!=='all'&&n<+opts.count?' Requested '+opts.count+'; only '+n+' eligible, so Start uses '+n+'.':'')+
+        (opts.content==='mix'&&opts.state&&!state?' No eligible state law questions for this line; the set contains general questions only.':'');
     }
 
     function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=('0'+s%60).slice(-2);return h?h+':'+('0'+m).slice(-2)+':'+x:m+':'+x;}
@@ -423,7 +431,7 @@
           b.disabled=true; var _lbl=b.textContent; b.textContent='Loading '+(STATES[_st]||_st)+' questions...';
           ensureState(_st,function(err){
             b.disabled=false; b.textContent=_lbl;
-            if(err){loadErr(err);b.focus();return;}
+            if(err){loadErr(err);syncAvailability();b.focus();return;}
             syncAvailability();syncSaved();
             start(build(),opts.mode,'built');
           });
@@ -459,7 +467,7 @@
 
     // pick the questions for a test
     function build(){
-      return shuffle(selectSet(shuffle(genPool()),shuffle(statePool()),fixedSec?'general':opts.content,opts.count));
+      return shuffle(selectedPool(shuffle(genPool()),shuffle(statePool())));
     }
     // Numeric answer choices list smallest to largest, the way real exams do it (issue #144).
     // Units convert to a common base; mixed or unparseable sets fall back to a shuffle.
