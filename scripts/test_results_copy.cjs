@@ -4,8 +4,8 @@ const src = fs.readFileSync(__dirname + '/../site/src/quiz.js', 'utf8');
 const a = src.indexOf('/* results-copy:start'), b = src.indexOf('/* results-copy:end */');
 assert(a > 0 && b > a, 'results-copy markers missing');
 const ctx = {}; vm.createContext(ctx);
-vm.runInContext(src.slice(a, b) + ';this.api={describeResult,scopeText,resultTone,isBroadSet,WEAK_TOPIC,STUDY_TARGET};', ctx);
-const { describeResult: d, scopeText, resultTone, WEAK_TOPIC } = ctx.api;
+vm.runInContext(src.slice(a, b) + ';this.api={describeResult,scopeText,resultTone,isBroadSet,shareLine,WEAK_TOPIC,STUDY_TARGET};', ctx);
+const { describeResult: d, scopeText, resultTone, shareLine, WEAK_TOPIC } = ctx.api;
 const items = (g, s, st) => [].concat(Array(g).fill({ line: 'Life' }), Array(s).fill({ line: 'Life', st: st || 'CA' }));
 const base = { pct: 100, correct: 5, n: 5, unanswered: 0, kind: 'built', fixedSec: 'x', items: items(5, 0), states: { CA: 'California' }, official: null, scopeOk: false };
 const bad = /exam[- ]ready|ready for the (real )?exam|you (will|should) pass|not passing|you passed|you failed|guarantee/i;
@@ -65,5 +65,18 @@ ok(scopeText(items(5, 0), {}) === 'Measured: 5 general Life questions. No state 
 ok(scopeText(items(0, 3), { CA: 'California' }) === 'Measured: 3 California law questions. No general questions were included.', 'state-only');
 ok(scopeText(items(1, 1), { CA: 'California' }) === 'Measured: 1 general Life question, 1 California law question.', 'mixed + singular');
 ok(scopeText([{ line: 'Life', st: 'ZZ' }], {}) === 'Measured: 1 ZZ law question. No general questions were included.', 'unknown state code');
+// Issue #297: the shareable line is neutral and says what was measured
+let sl = shareLine({ pct: 84, n: 100, noun: 'practice set', items: items(70, 30, 'TX'), states: { TX: 'Texas' }, scope: ['Life', 'Health'] });
+ok(sl === 'I scored 84% on a 100-question Texas Life and Health practice set at passthelicense.com', 'share line example: ' + sl);
+sl = shareLine({ pct: 100, n: 8, noun: 'topic quiz', items: items(8, 0), states: {}, scope: ['Life'] });
+ok(sl === 'I scored 100% on an 8-question Life topic quiz at passthelicense.com', 'article and general-only: ' + sl);
+sl = shareLine({ pct: 50, n: 11, noun: 'retry set', items: items(5, 6, 'CA'), states: { CA: 'California' }, scope: [] });
+ok(sl === 'I scored 50% on an 11-question California retry set at passthelicense.com', 'no scope, one state: ' + sl);
+sl = shareLine({ pct: 70, n: 20, noun: 'practice set', items: [{ line: 'Life', st: 'CA' }, { line: 'Life', st: 'TX' }], states: { CA: 'California', TX: 'Texas' }, scope: ['Property', 'Casualty'] });
+ok(sl === 'I scored 70% on a 20-question Property and Casualty practice set at passthelicense.com', 'two states: no single state named: ' + sl);
+for (const p of [0, 40, 59, 60, 79, 80, 100]) {
+  sl = shareLine({ pct: p, n: 30, noun: 'practice set', items: items(30, 0), states: {}, scope: ['Life'] });
+  ok(!bad.test(sl) && !/ready|pass|fail|verdict/i.test(sl.replace('passthelicense.com', '')) && /^[\x20-\x7e]+$/.test(sl), 'neutral, ASCII share line at ' + p + ': ' + sl);
+}
 ok(WEAK_TOPIC === 70, 'weak-topic cue kept as study cue');
 console.log('results copy: ' + n + ' checks passed');

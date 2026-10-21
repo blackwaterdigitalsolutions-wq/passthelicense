@@ -185,6 +185,17 @@
       color:{strong:'var(--ok)',building:'var(--link)',review:'var(--muted)'}[tone],
       seal:tone==='strong',sub:sub,scope:scopeText(o.items||[],o.states),target:target,official:official};
   }
+  // Issue #297: a neutral line a learner can paste anywhere. It says what was measured and the score,
+  // never readiness, pass, or fail. o: {pct,n,noun,items,states,scope:[lines]}
+  function shareLine(o){
+    var sts={},k,where=[];
+    (o.items||[]).forEach(function(q){if(q.st)sts[q.st]=1;});
+    k=Object.keys(sts);
+    if(k.length===1) where.push((o.states&&o.states[k[0]])||k[0]);
+    if(o.scope&&o.scope.length) where.push(o.scope.join(' and '));
+    var art=/^(8|11$|18$)/.test(String(o.n))?'an ':'a ';
+    return 'I scored '+o.pct+'% on '+art+o.n+'-question '+(where.length?where.join(' ')+' ':'')+o.noun+' at passthelicense.com';
+  }
   /* results-copy:end */
 
   /* applicability:start */
@@ -323,7 +334,8 @@
         '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></div></div></div>'+
         '<div class="ad-slot" data-ad="results"></div>'+
         '<div class="card gap" data-r="brkcard"><h3 class="h-gap">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
-        '<div class="actions gap"><button type="button" class="btn" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
+        '<div class="actions gap"><button type="button" class="btn" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="copyscore">Copy my score</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
+        '<div class="gap" data-r="sharewrap"><p class="fine" data-r="copystatus" role="status"></p><input type="text" class="share-box" data-r="sharebox" readonly hidden aria-label="Score line to copy"></div>'+
         '<div class="card gap" data-r="histcard" hidden></div>'+
         '<div class="card gap" data-r="fbcard" hidden><h3 class="h-gap tight">How was this test?</h3>'+
         '<div class="fb-row" data-r="fbbuttons"><button type="button" class="btn ghost" data-act="fb-good">Good</button>'+
@@ -508,6 +520,7 @@
       else if(act==='backq') showGrid(false);
       else if(act==='submit') finish(false);
       else if(act==='retry') start(shuffle(run.missed),'practice','retry',run.scope,run.scopeNote);
+      else if(act==='copyscore') copyScore();
       else if(act==='again') view('setup');
       else if(act==='fb-good') sendFeedback('good','');
       else if(act==='fb-bad'){var f=r('fbform');if(f)f.hidden=false;var t=r('fbbuttons');if(t)t.hidden=true;focus($('#fb-note'));}
@@ -719,6 +732,8 @@
       r('rsub').textContent=sub;
       r('rscope').textContent=res.scope+' License scope: '+run.scope.join(' and ')+'.'+(run.scopeNote?' '+run.scopeNote:'');
       r('rtarget').textContent=res.target;
+      run.shareLine=shareLine({pct:pct,n:n,noun:res.noun,items:qs.map(function(x){return x.src;}),states:STATES,scope:run.scope});
+      r('copystatus').textContent='';r('sharebox').hidden=true;
       var ro=r('rofficial'); ro.textContent=res.official;
       if(official&&official.src&&/^https:\/\//.test(official.url)){
         var a=document.createElement('a');a.href=official.url;a.target='_blank';a.rel='nofollow noopener';a.textContent=official.src;
@@ -747,6 +762,19 @@
       var seen=false; try{seen=!!localStorage.getItem('ptl-feedback');}catch(e){}
       var fb=r('fbcard'); if(fb) fb.hidden=seen;
       syncHist();view('results');
+    }
+    // Issue #297: copy the neutral score line. If the clipboard is denied or missing, show the line in a
+    // selected, read-only box so it can still be copied by hand.
+    function copyScore(){
+      var line=run.shareLine||'',st=r('copystatus'),box=r('sharebox');
+      function fallback(){
+        box.hidden=false;box.value=line;box.focus();box.select();
+        try{if(document.execCommand&&document.execCommand('copy')){st.textContent='Copied: '+line;return;}}catch(e){}
+        st.textContent='Copying was blocked. The line is selected: press Ctrl+C (Cmd+C on a Mac), or touch and hold and choose Copy.';
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        try{navigator.clipboard.writeText(line).then(function(){box.hidden=true;st.textContent='Copied: '+line;},fallback);}catch(e){fallback();}
+      }else fallback();
     }
     // Saves test feedback to /api/feedback. "Good" is one tap with no email app. Asks once per device.
     function sendFeedback(rating,note){
