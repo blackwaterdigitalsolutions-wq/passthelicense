@@ -41,6 +41,10 @@ headers and ID letters are in `docs/workflow/pc.md`.
 
 - Plain ASCII. One correct answer (A-D). Explanation is one or two real
   sentences. Original questions only.
+- Keep distractors comparable to the correct choice in length and form.
+  Avoid making the correct choice the only detailed sentence or list;
+  the wave validator warns above 30% and fails above 35% single-longest
+  correct choices per file. Ties do not count as single longest.
 - IDs continue the state's sequence (next after `GA-012` is `GA-013`).
 - Each state-law fact needs an official page in Source URL. If you can only
   read a mirror (Justia, Onecle, FindLaw), set Source Type to
