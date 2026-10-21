@@ -10,7 +10,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 
 SITE_HOST = 'passthelicense.com'
-COPY_ERRORS = re.compile(r'\b(?:1\s+(?:questions|topics)|undefined|None)\b', re.I)
+COPY_ERRORS = re.compile(r'\b(?:1\s+(?:questions|topics)|undefined)\b', re.I)
 CSS_URL = re.compile(r'url\(\s*[\'\"]?([^\)\'\"]+)[\'\"]?\s*\)', re.I)
 SKIP_TEXT = {'script', 'style', 'template', 'svg'}
 
@@ -53,6 +53,10 @@ class Page(HTMLParser):
         if not self.suppressed:
             for match in COPY_ERRORS.finditer(data):
                 self.errors.append((self.getpos()[0], match.group()))
+            # A bare Python placeholder is suspect; ordinary sentences such as
+            # "None are taken from an exam" are valid visible copy.
+            if data.strip() == 'None':
+                self.errors.append((self.getpos()[0], 'None'))
 
 
 def target_path(dist, source, raw):
@@ -67,10 +71,12 @@ def target_path(dist, source, raw):
     candidate = (dist / path).resolve()
     if not candidate.is_relative_to(dist):
         return (None, parsed.fragment, 'path escapes dist')
-    if candidate.is_dir():
-        candidate /= 'index.html'
-    elif not candidate.exists() and not candidate.suffix:
+    # Cloudflare Pages maps /topics to topics.html, even when dist/topics/
+    # also holds individual topic pages. Prefer that route over a directory.
+    if not candidate.suffix and candidate.with_suffix('.html').is_file():
         candidate = candidate.with_suffix('.html')
+    elif candidate.is_dir():
+        candidate /= 'index.html'
     return (candidate, unquote(parsed.fragment), '')
 
 
