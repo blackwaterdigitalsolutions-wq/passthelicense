@@ -411,3 +411,21 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
 @media (forced-colors: active){
   :root :focus-visible,.xpick input:focus-visible + span{outline-color:CanvasText;box-shadow:none}
 }
+
+/* Print-friendly state study lists and quiz results (issue #307). */
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme:light; --paper:#fff; --ink:#000; --muted:#333; --wash:#fff; --line:#999; --link:#000; }
+  *, *::before, *::after { color:#000!important; background-color:transparent!important; border-color:#999!important; box-shadow:none!important; text-shadow:none!important; }
+  body { background:#fff!important; font-size:11pt; }
+  header.top, footer.site, .ad-slot, .menu-btn, .theme-control, .setup, .actions, .report, .review-views, .history-note, button, form { display:none!important; }
+  main, .wrap, .card, section.block { max-width:none!important; width:auto!important; }
+  .sq, .ritem, .review-list li, .faq-item, .question { break-inside:avoid-page; page-break-inside:avoid; }
+  details > * { display:block!important; }
+  details::details-content { content-visibility:visible!important; display:block!important; }
+  details > summary { font-weight:700; }
+  .study .sq details > summary { display:none!important; }
+  a { text-decoration:underline; }
+  a[href]::after { content:none!important; }
+  .review-list, .states { columns:auto; }
+  @page { margin:16mm; }
+}
