@@ -330,7 +330,7 @@ def bw_credit(p, big=False, on_dark=False):
         h = 84 if big else 22
         img = lambda f: f'<img src="{p}assets/{f}" alt="Blackwater Digital Solutions" width="{round(h*5.2)}" height="{h}" style="height:{h}px;width:auto;vertical-align:middle">'
         if on_dark: return img(BW_LOGO_DARK)
-        return f'<picture><source srcset="{p}assets/{BW_LOGO_DARK}" media="(prefers-color-scheme: dark)">{img(BW_LOGO)}</picture>'
+        return f'<span class="theme-logo"><span class="for-light">{img(BW_LOGO)}</span><span class="for-dark">{img(BW_LOGO_DARK)}</span></span>'
     return '<strong>Blackwater Digital Solutions</strong>'
 
 def _quiz_scripts(body, p):
@@ -393,6 +393,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
 <meta name="p:domain_verify" content="6a43f7d412e6b9397fa7392e6b1dadfd">
 {FAVICON}
 {FONTS}
+<script src="{p}assets/theme.js"></script>
 <link rel="stylesheet" href="{p}assets/site.css">
 {ld}
 {ADSENSE_SCRIPT}
@@ -404,7 +405,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
   <div class="wrap">
     <a class="logo" href="{p}index.html" aria-label="Pass the License home">{MARK}Pass the License</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="main" id="nav" aria-label="Main">{nav}</nav>
+    <nav class="main" id="nav" aria-label="Main">{nav}<label class="theme-control" for="theme-choice">Theme <select id="theme-choice" autocomplete="off"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav>
   </div>
 </header>
 <main id="main">
@@ -916,7 +917,7 @@ body = f'''
 <div class="wrap narrow">
   <div class="page-head">
     {crumbs('', [(None, 'About')])}
-    <picture class="about-logo"><source srcset="assets/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo-light.svg" alt="Pass the License, by Blackwater Digital Solutions" width="331" height="60"></picture>
+    <span class="about-logo theme-logo"><img class="for-light" src="assets/logo-light.svg" alt="Pass the License, by Blackwater Digital Solutions" width="331" height="60"><img class="for-dark" src="assets/logo-dark.svg" alt="Pass the License, by Blackwater Digital Solutions" width="331" height="60"></span>
     <h1>About Pass the License</h1>
   </div>
   <div class="prose">
@@ -1091,6 +1092,7 @@ for f, c in FILES.items():
     open(os.path.join(DIST, f), 'w', encoding='ascii').write(c)
 shutil.copy(os.path.join(SRC, 'site.css'), os.path.join(DIST, 'assets', 'site.css'))
 shutil.copy(os.path.join(SRC, 'quiz.js'), os.path.join(DIST, 'assets', 'quiz.js'))
+shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.js'))
 os.makedirs(os.path.join(DIST, 'assets', 'fonts'))
 for f in FONT_FILES:
     shutil.copy(os.path.join(SRC, 'fonts', f), os.path.join(DIST, 'assets', 'fonts', f))
