@@ -13,6 +13,7 @@ Run: python3 build.py
 """
 import csv, json, os, re, shutil, html, datetime, glob, posixpath
 from state_applicability import validate as validate_applicability
+import lastmod
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
@@ -54,6 +55,8 @@ IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'ap
 BRAND_FILES = ['logo-footer.svg', 'logo-mark.svg', 'logo-512.png', 'logo-light.svg', 'logo-dark.svg']
 
 def e(s): return html.escape(str(s), quote=True)
+def noun(n, one, many=None): return one if n == 1 else (many or one + 's')  # '1 question', '2 questions'
+def plural(n, one, many=None): return f'{n} {noun(n, one, many)}'
 def ttl(main):
     # Add the site name only when the whole title stays short enough to show in full in search results.
     full = f'{main} | Pass the License'
@@ -306,7 +309,7 @@ STATE_PAGE = {(s['exam']['slug'], s['code']): s for s in STATES}
 # says "N states so far", and the "not listed / more coming" notes show only while something is missing.
 JURISDICTIONS = [c for c in STATE_NAMES if c != 'PR']  # 50 states plus DC
 def complete(x): return set(JURISDICTIONS) <= set(x['states'])
-def states_phrase(x): return 'all 50 states plus DC' if complete(x) else f"{len(x['states'])} states"
+def states_phrase(x): return 'all 50 states plus DC' if complete(x) else plural(len(x['states']), 'state')
 ALL_LISTED = set(JURISDICTIONS) <= {s['code'] for s in STATES}  # every state has at least one exam's state law
 INCOMPLETE = [x for x in EXAMS if not complete(x)]
 N_GEN, N_STATE = len(GEN), len(STATEQ)
@@ -474,7 +477,7 @@ def topic_grid(p, x, h='h3'):
         ts = [t for t in TOPICS if t['line'] == line]
         if ts:
             out += f'<div class="tgroup" id="{slugify(line)}"><{h}>{e(line)}</{h}><div class="tlist">'
-            out += ''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{t["n"]} questions</span></a>' for t in ts)
+            out += ''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{plural(t["n"], "question")}</span></a>' for t in ts)
             out += '</div></div>'
         else:
             out += (f'<div class="tgroup" id="{slugify(line)}"><{h}>{e(line)} <span class="pill soon">Coming soon</span></{h}>'
@@ -505,7 +508,7 @@ def state_grid(p, exam=None):
     out = ''
     for letter in sorted({s['name'][0] for s in ss}):
         rows = ''.join(f'<a href="{p}{s["page"]}"><span class="nm">{e(s["name"])}</span>'
-                       f'<span class="ct">{s["n"]} state questions</span></a>' for s in ss if s['name'][0] == letter)
+                       f'<span class="ct">{plural(s["n"], "state question")}</span></a>' for s in ss if s['name'][0] == letter)
         out += f'<div class="sgroup"><h3>{letter}</h3>{rows}</div>'
     return f'<div class="states">{out}</div>'
 
@@ -515,14 +518,14 @@ def state_quick(p, exam=None, az=True):
     ss = sorted([s for s in STATES if not exam or s['exam'] is exam], key=lambda s: s['name'])
     by_code = {s['code']: s for s in ss}
     pop = [by_code[c] for c in POPULAR if c in by_code]
-    cards = ''.join(f'<a href="{p}{s["page"]}"><b>{e(s["name"])}</b><span>{s["n"]} state questions</span></a>' for s in pop)
+    cards = ''.join(f'<a href="{p}{s["page"]}"><b>{e(s["name"])}</b><span>{plural(s["n"], "state question")}</span></a>' for s in pop)
     btns = ''.join(f'<a href="{p}{s["page"]}" title="{e(s["name"])}" aria-label="{e(s["name"])} practice exam">{s["code"]}</a>' for s in ss)
     if not az:
-        label = 'all 50 states plus DC' if exam and complete(exam) else f'all {len(ss)} states'
+        label = 'all 50 states plus DC' if exam and complete(exam) else f'all {plural(len(ss), "state")}'
         return (f'<div class="spop">{cards}</div>'
                 f'<p class="note"><a href="{p}states.html{"#" + exam["slug"] if exam else ""}">See {label}</a></p>')
     return (f'<div class="spop">{cards}</div>'
-            f'<p class="az-label">{"All 50 states plus DC" if exam and complete(exam) else f"{len(ss)} states"}, A-Z</p><div class="az">{btns}</div>'
+            f'<p class="az-label">{"All 50 states plus DC" if exam and complete(exam) else plural(len(ss), "state")}, A-Z</p><div class="az">{btns}</div>'
             f'<p class="note"><a href="{p}states.html{"#" + exam["slug"] if exam else ""}">See every state with question counts</a></p>')
 
 def state_law_all(p):
@@ -536,7 +539,7 @@ def exam_cards(p, include_soon=True):
     for x in EXAMS:
         extra = f' Plus state law for {states_phrase(x)}.' if x['states'] else ' State law questions coming soon.'
         out += (f'<a class="exam" href="{p}{x["page"]}"><span class="pill">Available</span><h3>{e(x["name"])}</h3>'
-                f'<p>{e(x["desc"])} {x["n"]} questions.{extra}</p><span class="go">Start practicing</span></a>')
+                f'<p>{e(x["desc"])} {plural(x["n"], "question")}.{extra}</p><span class="go">Start practicing</span></a>')
     if include_soon:
         soon = [(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] + COMING_SOON
         for name, d in soon:
@@ -560,7 +563,7 @@ soon_names = [d['name'] for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x 
 def _and(names): return names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
 def _state_law_status(x):
     if complete(x): return f"{x['name']} state law questions are available for all 50 states plus DC"
-    return (f"{x['name']} state law questions are available for {len(x['states'])} states so far, and more are being added"
+    return (f"{x['name']} state law questions are available for {plural(len(x['states']), 'state')} so far, and more are being added"
             if x['states'] else f"{x['name']} state law questions are coming soon")
 home_faqs = [
     ("Is Pass the License really free?", "Yes. Every practice test and study page is free with no account or sign-up. The site is supported by ads."),
@@ -573,7 +576,7 @@ home_faqs = [
 # Home page study links: one card per Line (Life, Health, Property, Casualty) instead of every topic,
 # pointing at that Line's section of the topics page. Topic pages stay linked from topics.html.
 home_topic_links = ''.join(
-    f'<a href="topics.html#{slugify(line)}">{e(line)}<span>{len(ts)} topics, {sum(t["n"] for t in ts)} questions</span></a>'
+    f'<a href="topics.html#{slugify(line)}">{e(line)}<span>{plural(len(ts), "topic")}, {plural(sum(t["n"] for t in ts), "question")}</span></a>'
     for x in EXAMS for line in x['all_lines'] for ts in [[t for t in TOPICS if t['line'] == line]] if ts)
 exams_block = (f'<section class="block"><h2>Choose your exam</h2>{exam_cards("", include_soon=False)}<p class="note">Coming later: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>'
                if len(EXAMS) > 1 else
@@ -667,7 +670,7 @@ def test_faqs(x):
 ]
 def test_page(fname, x, lines, label, h1, title, desc, intro):
     tops = [t for t in TOPICS if t['line'] in lines]
-    tlinks = ''.join(f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{t["n"]} questions</span></a>' for t in tops)
+    tlinks = ''.join(f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{plural(t["n"], "question")}</span></a>' for t in tops)
     states_block = (f'''<section class="block"><h2>Practice for your state</h2><p class="sub">State pages mix these questions with that state's insurance laws.</p>{state_quick('', x)}</section>''' if x['states'] else
                     f'''<section class="block"><h2>State law</h2>{state_soon('', x)}</section>''')
     base_faqs = test_faqs(x)
@@ -696,14 +699,14 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
 for x in EXAMS:
     test_page(x['page'], x, x['lines'], x['name'], f"{sentence(x['name'])} insurance practice test",
               ttl(f"Free {x['name']} Insurance Practice Test"),
-              f"Free {x['name'].lower()} insurance license practice test with {x['n']} exam-style questions and explanations{', plus state law questions' if x['states'] else ''}. Practice mode, timed exams, and score by topic.",
-              f"{x['n']} exam-style questions across every {x['name'].lower()} topic, each with an explanation." +
+              f"Free {x['name'].lower()} insurance license practice test with {plural(x['n'], 'exam-style question')} and explanations{', plus state law questions' if x['states'] else ''}. Practice mode, timed exams, and score by topic.",
+              f"{plural(x['n'], 'exam-style question')} across every {x['name'].lower()} topic, each with an explanation." +
               (" Add your state's law questions to practice the way the real exam is built." if x['states'] else f" {x['name']} state law questions are coming soon."))
     for l, v in x['lp'].items():
         test_page(v['page'], x, [l], v['title'], f"{v['title'].lower().capitalize()} practice test",
                   ttl(f"Free {v['title']} Exam Practice Test"),
-                  f"Free {v['title'].lower()} license practice test. {v['n']} exam-style questions with answers and explanations.",
-                  f"{v['n']} questions built for the {l.lower()} portion of your producer exam, each with an explanation.")
+                  f"Free {v['title'].lower()} license practice test. {plural(v['n'], 'exam-style question')} with answers and explanations.",
+                  f"{plural(v['n'], 'question')} built for the {l.lower()} portion of your producer exam, each with an explanation.")
 
 # ---------------------------------------------------------------- topic pages
 for t in TOPICS:
@@ -737,7 +740,7 @@ for t in TOPICS:
   </section>
 </div>'''
     FILES[fname] = page(fname, ttl(f"{t['sec']} Practice Questions | {t['line']} Exam"),
-        f"{t['n']} free {t['line'].lower()} insurance exam practice questions on {t['sec'].lower()}, with answers and explanations.",
+        f"{t['n']} free {t['line'].lower()} insurance exam practice {noun(t['n'], 'question')} on {t['sec'].lower()}, with answers and explanations.",
         body, 'topics.html', [crumb_schema([('topics.html', 'Study topics'), (fname, t['sec'])])])
 
 def exam_section(p, x):
@@ -746,7 +749,7 @@ def exam_section(p, x):
     return f'''
   <section class="block exam-sec" id="{x['slug']}">
     <h2>{e(x['name'])}</h2>
-    <p class="sub">{x['n']} questions across {n_top} topics. Or take the <a href="{p}{x['page']}">full {e(x['name'].lower())} practice test</a>.</p>
+    <p class="sub">{plural(x['n'], 'question')} across {plural(n_top, 'topic')}. Or take the <a href="{p}{x['page']}">full {e(x['name'].lower())} practice test</a>.</p>
     {topic_grid(p, x)}
     <div class="tgroup"><h3>{e(x['name'])} state law</h3>
     {'<p class="note">State law questions live on each state page, mixed with these general questions the way the real exam is built.</p>' if x['states'] else ''}
@@ -791,13 +794,13 @@ for s in STATES:
     sections = ''
     for tp in topics:
         tq = [q for q in s['qs'] if q['sec'] == tp]
-        sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{len(tq)} questions</span></summary>'
+        sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
                      f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
     faqs = [
         (f"How much of the {nm} {x['name'].lower()} exam is state law?", state_law_share(x['slug'], s['code'], nm)),
         (f"What does the {nm} state law section cover?", f"Common areas include {x['state_areas']}. This page covers: {', '.join(topics)}."),
         ("Where do these state questions come from?", "Each state question is written from the state's statutes, regulations, or insurance department guidance, and the source is linked under the answer so you can read it yourself."),
-        ("Do I still need the general questions?", f"Yes. Most of the exam is general {x['name'].lower()} knowledge. The full exam option here mixes {x['n']} general questions with the {nm} state law questions."),
+        ("Do I still need the general questions?", f"Yes. Most of the exam is general {x['name'].lower()} knowledge. The full exam option here mixes {plural(x['n'], 'general question')} with the {nm} state law questions."),
     ]
     st = FACTS.get((x['slug'], s['code']))
     facts_block = ''
@@ -838,7 +841,7 @@ for s in STATES:
   <div class="page-head">
     {crumbs(p, [(f"states.html#{x['slug']}", 'States'), (None, nm)])}
     <h1>{e(nm)} {e(x['name'].lower())} practice exam</h1>
-    <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {x['n']} general questions plus {s['n']} {e(nm)} state law questions, each with an explanation.</p>
+    <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {plural(x['n'], 'general question')} plus {plural(s['n'], e(nm) + ' state law question')}, each with an explanation.</p>
   </div>
   <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{pace_attr(x)}{(lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))} data-title="Build your {e(nm)} practice exam"></div>
   {other_exams(p, s)}
@@ -860,7 +863,7 @@ for s in STATES:
   </section>
 </div>'''
     title = ttl(f"{nm} {x['name']} Practice Exam")
-    desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {x['n'] + s['n']} questions including {s['n']} {nm} state law questions with explanations and sources."
+    desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {plural(x['n'] + s['n'], 'question')} including {plural(s['n'], nm + ' state law question')} with explanations and sources."
     FILES[fname] = page(fname, title, desc, body, 'states.html',
                         [crumb_schema([('states.html', 'States'), (fname, nm)]), faq_schema(faqs)])
 
@@ -1143,9 +1146,28 @@ open(os.path.join(DIST, 'assets', 'q-resume-index.js'), 'w', encoding='ascii').w
     'window.PTL_RESUME_INDEX=' + json.dumps({'routes': resume_routes, 'ids': resume_ids, 'states': states_js},
                                              ensure_ascii=True, separators=(',', ':')) + ';\n')
 urls = [u for u in FILES if u != '404.html']
+# Issue #280: lastmod comes from the git history of each page's own inputs, so unchanged pages keep a
+# stable date. With no usable history (shallow clone, no git) lastmod is left out; see site/lastmod.py.
+LM = lastmod.LastMod(ROOT, DATA)
+def page_lastmod(u):
+    if not LM.ok: return None
+    gen_ids = lambda lines: [q['id'] for q in GEN if q['line'] in lines]
+    for t in TOPICS:
+        if u == f"topics/{t['slug']}.html":
+            return LM.newest([q['id'] for q in GEN if (q['line'], q['sec']) == t['key']])
+    for x in EXAMS:
+        scope = {x['page']: x['lines'], **{lp['page']: [l] for l, lp in x['lp'].items()}}
+        if u in scope:
+            return LM.newest(gen_ids(scope[u]) + [q['id'] for q in STATEQ if q['x'] == x['slug']])
+    for s in STATES:
+        if u == s['page']:
+            return LM.newest(gen_ids(s['exam']['lines']) + [q['id'] for q in s['qs']], [(s['exam']['slug'], s['code'])])
+    if u in ('index.html', 'exams.html', 'states.html', 'topics.html'): return LM.all_inputs()
+    return LM.newest()  # about, contact, legal: templates only
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
-    sm += f'  <url><loc>{SITE}/{"" if u == "index.html" else u[:-5]}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n'
+    lm = page_lastmod(u)
+    sm += f'  <url><loc>{SITE}/{"" if u == "index.html" else u[:-5]}</loc>{f"<lastmod>{lm.isoformat()}</lastmod>" if lm else ""}</url>\n'
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
 open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
@@ -1184,6 +1206,7 @@ print(f'Built {len(FILES)} pages')
 line_counts = ', '.join(f"{l} {sum(q['line'] == l for q in GEN)}" for l in LINES)
 print(f'State applicability reviewed: {sum(bool(q["lines"]) for q in STATEQ)}/{len(STATEQ)}; unclassified state questions are combined-exam only')
 print(f'General questions: {N_GEN} ({line_counts})')
+print(f'Sitemap lastmod: ' + ('per page from git history' if LM.ok else f'left out ({LM.reason})'))
 print(f'State questions live: {N_STATE} across {len(states_js)} states; hidden as unverified: {HIDDEN}')
 print(f'Skipped files: {SKIPPED or "none"}')
 print(f'State licensing facts: {len(FACTS)} states; hidden as unverified: {HIDDEN_FACTS or "none"}')
