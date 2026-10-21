@@ -59,7 +59,7 @@ export async function onRequestPost({ request, env }) {
   const page = String((body && body.page) || "").slice(0, 200);
   if (rating === "question report") {
     const id = String((body && body.question_id) || "").trim();
-    if (!/^[A-Za-z0-9]+-[0-9]{1,5}$/.test(id) || id.length > 32 || !note)
+    if (!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-[0-9]{1,5}$/.test(id) || id.length > 32 || !note)
       return reply(400, { ok: false, error: "bad_report" });
     // The existing feedback.note column carries the stable ID and text together.
     note = "Question ID: " + id + "\n" + note.slice(0, 900);
