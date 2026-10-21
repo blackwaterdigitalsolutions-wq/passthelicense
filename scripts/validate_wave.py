@@ -21,6 +21,8 @@ Checks:
      General batches: Line belongs to the exam, ID letter matches the Line,
      Batch is a whole number (and matches N in a _General_N file name)
   7. Reviewed column left empty
+  8. Correct choice is the single longest option in at most 35% of rows
+     (warn above 30%)
 
 Exit 0 = all files valid. Exit 1 = problems, details on stdout.
 """
@@ -38,6 +40,36 @@ GENERAL_WAVE_HEADERS = banks.GENERAL_HEADERS + ['Reviewed']
 # Kept for older callers: the Life and Health state wave header.
 EXPECTED_HEADERS = STATE_WAVE_HEADERS
 errors = []
+
+
+def longest_correct(q):
+    """Whether the correct option is strictly longer than all three alternatives."""
+    answer = q.get('Answer', '').strip()
+    if answer not in ('A', 'B', 'C', 'D'):
+        return False
+    lengths = {letter: len(q.get('Choice ' + letter, '').strip())
+               for letter in ('A', 'B', 'C', 'D')}
+    return all(lengths[answer] > length for letter, length in lengths.items()
+               if letter != answer)
+
+
+def longest_correct_count(rows):
+    """Return (single-longest correct, eligible rows) for parsed question dicts."""
+    valid = [q for q in rows if q.get('Answer', '').strip() in ('A', 'B', 'C', 'D')
+             and all(q.get('Choice ' + letter, '').strip() for letter in ('A', 'B', 'C', 'D'))]
+    return sum(longest_correct(q) for q in valid), len(valid)
+
+
+def check_answer_lengths(path, rows):
+    longest, total = longest_correct_count(rows)
+    if not total:
+        return
+    share = 100 * longest / total
+    msg = f'correct choice is the single longest in {longest}/{total} rows ({share:.1f}%)'
+    if longest * 100 > 35 * total:
+        err(path, msg + '; maximum is 35%')
+    elif longest * 100 > 30 * total:
+        print(f'WARNING {path}: {msg}; target is at most 30%')
 
 
 def err(path, msg):
@@ -155,12 +187,14 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
     nxt = dict(bank_max)
     width = len(header)
     m_batch = re.search(r'_General_(\d+)', name)
+    length_rows = []
     for i, r in enumerate(rows, start=2):
         tag = f'row {i}'
         if len(r) < width:
             err(path, f'{tag}: only {len(r)} columns, need {width}')
             continue
         q = dict(zip(header, r))
+        length_rows.append(q)
         qid = q['ID'].strip()
         if kind == 'state':
             m = exam['state_id'].match(qid)
@@ -203,6 +237,7 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
         else:
             nxt[key] = n
         check_common(path, tag, q, [c for c in header if c != 'Reviewed'])
+    check_answer_lengths(path, length_rows)
     if used_ids is not None:
         used_ids |= seen
 

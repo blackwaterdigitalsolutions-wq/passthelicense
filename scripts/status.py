@@ -17,12 +17,16 @@ Uses `gh api` (REST only; GraphQL is blocked). Read-only: it changes nothing
 on GitHub.
 """
 import argparse
+import csv
 import datetime as dt
 import json
 import os
 import shutil
 import subprocess
 import sys
+
+import banks
+from validate_wave import longest_correct_count
 
 REPO = "blackwaterdigitalsolutions-wq/passthelicense"
 OWNERS = [("for-claude", "Claude"), ("claude", "Claude"), ("for-codex", "Codex"),
@@ -74,6 +78,18 @@ def waits_on(pr):
     return "Muse"
 
 
+def answer_length_report():
+    """Print the single-longest correct-answer rate for each canonical bank."""
+    print("\nANSWER LENGTHS (single-longest correct choice)")
+    for prefix, kind, path in banks.all_banks():
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            longest, total = longest_correct_count(csv.DictReader(f))
+        share = 100 * longest / total if total else 0
+        print(f"  {prefix} {kind}: {longest}/{total} ({share:.1f}%)"
+              + (" -- above 35%" if longest * 100 > 35 * total else
+                 " -- above 30%" if longest * 100 > 30 * total else ""))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=24)
@@ -105,6 +121,7 @@ def main():
               + (" (draft)" if p.get("draft") else ""))
     print(f"  content PRs open: {content} (limit {CONTENT_LIMIT})"
           + (" -- LIMIT REACHED: do not open another content PR" if over_limit(content) else ""))
+    answer_length_report()
 
     issues = [i for i in api("issues?state=open&per_page=100") if "pull_request" not in i]
     print(f"\nOPEN ISSUES ({len(issues)})")
