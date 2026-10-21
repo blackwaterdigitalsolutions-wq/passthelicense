@@ -18,6 +18,43 @@
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function label(q){return q.st?(STATES[q.st]||q.st)+' law / '+q.sec:q.line+' / '+q.sec;}
 
+  function showHomeContinue(){
+    var box=document.querySelector('[data-continue]');if(!box)return;
+    var keys=[];
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('ptl-run:')===0)keys.push(k);}}catch(e){return;}
+    if(!keys.length)return;
+    var script=document.createElement('script');script.src='/assets/q-resume-index.js';
+    script.onload=function(){
+      var index=window.PTL_RESUME_INDEX;if(!index)return;
+      var now=Date.now(),best=null;
+      keys.forEach(function(key){
+        var path=key.slice(8).replace(/#\d+$/,''),route=index.routes[path],d;
+        if(!route)return;
+        try{d=JSON.parse(localStorage.getItem(key)||'null');}catch(e){return;}
+        if(!d||d.v!==1||!Number.isFinite(d.at)||d.at>now+300000||now-d.at>30*864e5||
+          !Array.isArray(d.qs)||!d.qs.length||!Number.isInteger(d.i)||d.i<0||d.i>=d.qs.length)return;
+        var valid=d.qs.every(function(q){
+          if(!Array.isArray(q)||typeof q[0]!=='string'||!Array.isArray(q[1]))return false;
+          var shape=index.ids[q[0]],order=q[1];
+          return shape&&shape[0]===route[0]&&(!route[2]||!shape[2]||shape[2]===route[2])&&order.length===shape[1]&&
+            order.every(function(n){return Number.isInteger(n)&&n>=0&&n<shape[1];})&&
+            new Set(order).size===shape[1]&&
+            (q[2]===null||Number.isInteger(q[2])&&q[2]>=0&&q[2]<shape[1]);
+        });
+        if(!valid)return;
+        if(!best||d.at>best.at)best={path:path,route:route,at:d.at,done:d.qs.filter(function(q){return q[2]!==null;}).length,total:d.qs.length,st:d.st||(d.history&&d.history.st)};
+      });
+      if(!best)return;
+      var h=document.createElement('h2');h.textContent='Continue your last test';
+      var p=document.createElement('p'),state=best.route[2]||best.st;
+      p.textContent=best.route[1]+(state&&index.states[state]&&best.route[1].indexOf(index.states[state])<0?' / '+index.states[state]:'')+
+        ' - '+best.done+' of '+best.total+' answered. Saved on this device.';
+      var a=document.createElement('a');a.className='btn';a.href=best.path;a.textContent='Continue test';
+      box.appendChild(h);box.appendChild(p);box.appendChild(a);box.hidden=false;
+    };
+    document.head.appendChild(script);
+  }
+
   // Missed questions are remembered on this device only (browser local storage), so people can review them on a later visit.
   var KEY='ptl-missed';
   // History v2 (issue #237) stays on-device. Compare the same selected lines,
@@ -265,10 +302,11 @@
     root.innerHTML=h+
       '<div data-v="quiz" hidden>'+
         '<div class="qbar"><span data-r="count" id="'+qid+'-position"></span><span class="timer" data-r="timer" hidden></span><button type="button" class="quit" data-act="quit">Quit</button></div>'+
+        '<p class="warn" data-r="savewarn" role="alert" hidden>This browser could not save your test. You can keep answering, but leaving or refreshing may lose this attempt. Try again when storage is available.</p>'+
         '<p class="fine" data-r="scope-note" hidden></p>'+
         '<p class="sr-only" data-r="live" aria-live="assertive"></p>'+
         '<div class="progress" aria-hidden="true"><i data-r="prog"></i></div>'+
-        '<div class="card leave" data-r="leave" hidden><h3>Leave this test?</h3><p>Your answers are saved on this device, so you can pick up where you left off.</p>'+
+        '<div class="card leave" data-r="leave" hidden><h3>Leave this test?</h3><p data-r="leave-note"></p>'+
           '<div class="actions"><button type="button" class="btn" data-act="leave-save">Save and leave</button><button type="button" class="btn ghost" data-act="leave-discard">Discard test</button><button type="button" class="linkbtn" data-act="leave-cancel">Keep going</button></div></div>'+
         '<div class="card qgrid" data-r="gridpane" hidden><h2>Review your test</h2><p class="sub" data-r="gridsum"></p>'+
           '<div class="legend" aria-hidden="true"><span><i class="a"></i>Answered</span><span><i></i>Unanswered</span><span><i class="f"></i>Flagged</span></div>'+
@@ -363,9 +401,15 @@
     function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=('0'+s%60).slice(-2);return h?h+':'+('0'+m).slice(-2)+':'+x:m+':'+x;}
     function elapsed(){return run?Date.now()-run.t0:0;}
     function saveRun(){
-      if(!run||run.done) return;
-      try{localStorage.setItem(RUNKEY,JSON.stringify({v:1,mode:run.mode,i:run.i,el:elapsed(),lim:run.lim,at:Date.now(),st:opts.state||'',history:run.history,kind:run.kind||'',scope:run.scope,scopeNote:run.scopeNote||'',
-        qs:run.qs.map(function(x){return [x.src.id,x.order,x.pick,x.flag?1:0];})}));}catch(e){}
+      if(!run||run.done) return false;
+      try{var data=JSON.stringify({v:1,mode:run.mode,i:run.i,el:elapsed(),lim:run.lim,at:Date.now(),st:run.savedState,history:run.history,kind:run.kind||'',scope:run.scope,scopeNote:run.scopeNote||'',
+        qs:run.qs.map(function(x){return [x.src.id,x.order,x.pick,x.flag?1:0];})});
+        localStorage.setItem(RUNKEY,data);run.persisted=localStorage.getItem(RUNKEY)===data;}catch(e){run.persisted=false;}
+      r('savewarn').hidden=run.persisted;
+      if(!r('leave').hidden)r('leave-note').textContent=run.persisted?
+        'Your answers are saved on this device, so you can pick up where you left off.':
+        'This browser could not save your answers. Keep going or try saving again; leaving or refreshing may lose this attempt.';
+      return run.persisted;
     }
     function clearRun(){try{localStorage.removeItem(RUNKEY);}catch(e){}}
     // a saved test, rebuilt from question IDs; anything stale (over 30 days, or a question that has
@@ -390,7 +434,7 @@
       var resolved=resumeScope(d,qs.map(function(x){return x.src;}),family);
       if(history&&histKey(history)!==histKey(historyScope(qs.map(function(x){return x.src;}),exam,resolved.scope,d.lim||0)))history=null;
       var kind=['built','drill','retry','saved'].indexOf(d.kind)>-1?d.kind:''; // older saves have no kind and stay neutral
-      return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0,history:history,kind:kind,scope:resolved.scope,scopeNote:resolved.note};
+      return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0,st:d.st||'',history:history,kind:kind,scope:resolved.scope,scopeNote:resolved.note};
     }
     var _resumeTried={};  // state files already loaded for a saved run, so a missing question isn't retried forever
     function syncResume(){
@@ -454,7 +498,7 @@
       else if(act==='next') next();
       else if(act==='prev'){if(run.i>0){run.i--;saveRun();render(true);}}
       else if(act==='quit'){if(run.qs.some(function(x){return x.pick!==null;}))showLeave(true);else{clearRun();clearInterval(timer);view('setup');}}
-      else if(act==='leave-save'){saveRun();clearInterval(timer);view('setup');}
+      else if(act==='leave-save'){if(saveRun()){clearInterval(timer);view('setup');}else focus($('[data-act="leave-cancel"]'));}
       else if(act==='leave-discard'){clearRun();clearInterval(timer);view('setup');}
       else if(act==='leave-cancel') showLeave(false);
       else if(act==='resume'){var sv=loadRun();if(sv&&!sv.pending)begin(sv);else syncResume();}
@@ -514,7 +558,7 @@
     }
     // runs a fresh or resumed test; a resumed one restarts the clock from the time already used
     function begin(st){
-      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,history:st.history||null,kind:st.kind||'',scope:st.scope,scopeNote:st.scopeNote||'',grid:false,warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
+      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,savedState:st.st===undefined?opts.state||'':st.st,history:st.history||null,kind:st.kind||'',scope:st.scope,scopeNote:st.scopeNote||'',grid:false,warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
       clearInterval(timer);
       r('scope-note').hidden=!run.scopeNote;r('scope-note').textContent=run.scopeNote;
       var exam=run.mode==='exam',t=r('timer');
@@ -538,6 +582,9 @@
     }
     function showLeave(on){
       if(on)leaveFocus=document.activeElement;
+      if(on)r('leave-note').textContent=run.persisted?
+        'Your answers are saved on this device, so you can pick up where you left off.':
+        'This browser could not save your answers. Keep going or try saving again; leaving or refreshing may lose this attempt.';
       r('leave').hidden=!on; r('qpane').hidden=on||run.grid; r('gridpane').hidden=on||!run.grid;
       if(on){var b=$('[data-act="leave-save"]');if(b)b.focus();}
       else if(leaveFocus&&leaveFocus.isConnected&&!leaveFocus.closest('[hidden]'))focus(leaveFocus);
@@ -744,6 +791,7 @@
   }
 
   document.querySelectorAll('[data-quiz]').forEach(mount);
+  showHomeContinue();
 
   // home page: one live sample question in the hero
   document.querySelectorAll('[data-sample]').forEach(function(box){
