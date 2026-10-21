@@ -337,6 +337,11 @@ footer.site .fine a{color:#fff}
 .fb-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .share-box{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;margin-top:10px}
 .fb-note{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;margin-top:10px;resize:vertical}
+.quiz-loading{padding:16px 0;color:var(--muted)}
+.report-form{max-width:780px}
+.report-form h3{margin-top:0}
+.report-form [data-r="report-status"]:empty{display:none}
+button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit;text-decoration:underline}
 
 /* one section per exam (issue #89): jump links, per-exam blocks, cross-exam links, coming-soon notes */
 [id]{scroll-margin-top:84px}
