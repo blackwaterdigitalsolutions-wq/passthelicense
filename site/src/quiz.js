@@ -287,7 +287,7 @@
     }
     var BYID={}; ALL.forEach(function(q){BYID[q.id]=q;});
     // A test in progress is saved on this device as you go (issue #135), one slot per quiz on a page,
-    // so Quit, a refresh, or a closed tab can pick up where it left off. The clock pauses while away.
+    // so Quit, a refresh, or a closed tab can pick up where it left off. The timer continues while the tab is hidden or the test is saved.
     var RUNKEY='ptl-run:'+location.pathname+((mount.k=(mount.k||0)+1)>1?'#'+mount.k:'');
 
     function selectedLines(){return opts.line==='all'?lines.slice():[opts.line];}
@@ -301,7 +301,7 @@
     }
     var presentLines=lines.filter(function(l){return lineCount(l)>0;});
     var h='<div class="card setup" data-v="setup"><h2>'+esc(title)+'</h2><div class="resume" data-r="resume" hidden></div>';
-    var timerSeg='<div data-wrap="timer" hidden>'+seg('timer','Timer',[['on','Timed','Generic practice pace (72 sec/question)'],['off','Untimed','No clock']])+'</div>';
+    var timerSeg='<div data-wrap="timer" hidden>'+seg('timer','Timer',[['on','Timed','Generic practice pace (72 sec/question)'],['off','Untimed','No clock']])+'<p class="muted">For timed tests, the clock continues if you switch tabs or leave the page. Returning to a saved test does not reset it.</p></div>';
     if(fixedSec){
       h+='<p class="sub">'+GEN.length+' questions on this topic. Practice mode shows the answer and explanation after each question.</p>';
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Scored at the end']])+timerSeg;
