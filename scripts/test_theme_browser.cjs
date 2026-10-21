@@ -63,8 +63,10 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
   await page.locator('#theme-choice').selectOption('system');
   assert.equal((await state()).theme,'light');
   await page.emulateMedia({colorScheme:'dark'});
+  await page.waitForFunction(()=>document.documentElement.getAttribute('data-theme')==='dark');
   assert.equal((await state()).theme,'dark','System tracks an OS theme change');
   await page.emulateMedia({colorScheme:'light'});
+  await page.waitForFunction(()=>document.documentElement.getAttribute('data-theme')==='light');
   assert.equal((await state()).theme,'light');
 
   // The About logo follows the manual choice, even when the OS has the opposite choice.
