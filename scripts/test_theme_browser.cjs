@@ -22,9 +22,13 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     }
   });
   await page.goto(origin+'/index.html');
-  const state=()=>page.evaluate(()=>({choice:document.querySelector('#theme-choice').value,
-    theme:document.documentElement.getAttribute('data-theme'),bg:getComputedStyle(document.body).backgroundColor,
-    ink:getComputedStyle(document.body).color,link:getComputedStyle(document.querySelector('main a')).color}));
+  const state=()=>page.evaluate(()=>{
+    const probe=document.createElement('span');probe.style.color='var(--link)';document.body.appendChild(probe);
+    const link=getComputedStyle(probe).color;probe.remove();
+    return {choice:document.querySelector('#theme-choice').value,
+      theme:document.documentElement.getAttribute('data-theme'),bg:getComputedStyle(document.body).backgroundColor,
+      ink:getComputedStyle(document.body).color,link};
+  });
   let s=await state();
   assert.equal(s.choice,'dark');assert.equal(s.theme,'dark');
   assert.ok(ratio(s.ink,s.bg)>=4.5);
