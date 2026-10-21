@@ -36,8 +36,11 @@ Short version:
   `C-001`, Line `Property` / `Casualty`); state waves as
   `incoming/PC_Wave_N_<ST-ST-ST>.csv` on a `pc-wave-N-<ST-ST-ST>` branch
   (IDs `PC-CA-001`). Banks: `PC_General_Bank.csv`, `PC_State_Questions.csv`.
-  Full rules in `WORKFLOW.md`; the bank list is `scripts/banks.py`.
+  Full rules in `docs/workflow/pc.md`; the bank list is `scripts/banks.py`.
 - Keep at most two wave pull requests open at once.
+- Usage savers: `python3 scripts/status.py [--hours 72] [--build]` for repo
+  status, `python3 scripts/wave_context.py <ST> [--exam PC]` for a state's
+  wave context. Read those instead of paging the API or the bank CSVs.
 - Before opening a pull request, run locally:
   `python3 scripts/validate_wave.py` and `python3 scripts/check_duplicates.py`
 - Plain ASCII only. Every state-law fact needs an official Source URL. If it

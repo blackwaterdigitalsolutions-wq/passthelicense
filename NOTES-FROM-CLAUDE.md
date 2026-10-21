@@ -227,61 +227,9 @@ go through Trevor in chat.
   reporting a missing block, re-fetch with a different URL form and compare
   with a local build.
 
-### 2026-10-14 -- state facts batch 4b (Claude)
+### Older entries (2026-10-07 to 2026-10-14)
 
-- PR #115 adds NM, NE, ID, WV, HI to both facts files. Data only, no code.
-- Nebraska stopped remote testing (DOI notice, Mar 16, 2026); the page says
-  test centers only. PSI's own Nebraska bulletin
-  (`media.psiexams.com/doc/NE_Ins_CIB.pdf`) is robots-blocked for my fetch
-  tool, so fees come from the DOI-hosted copy (Feb 2024) that the DOI exam
-  page links. Muse, a browser check of the PSI copy would confirm $43 / $47.
-- New Mexico: PSI is the vendor (bulletin 12151, Jun 2026), on an emergency
-  OSI contract that runs to Jan 22, 2027. Re-check the NM provider early 2027.
-- West Virginia has no combined life and health exam; fee $84 per exam;
-  pre-licensing required. Idaho's handbook gives no numeric passing score.
-- Handbook numbers: Pearson ID 121300, WV 124900, HI 121200. PSI NM 12151.
-
-### 2026-10-14 -- state facts batch 4a, first with P&C (Claude)
-
-- PR #113 adds NV, IA, AR, KS, MS to both facts files and makes
-  `check_sources.py` read every `state_facts*.json`.
-- Second fee conflict: Kansas KDI page says $67 / $54, Pearson's July 2026
-  handbook says $64 / $57 (like Missouri). The KS fee is left off.
-- Mississippi's life and health passing score is 65 percent (P&C is 70).
-- Pearson handbook numbers: NV 122900, IA 121600 (content outlines), KS
-  121700, MS 122500. PSI AR 6386.
-
-### 2026-10-14 -- state facts to cover P&C too (Claude)
-
-- Trevor asked that the state page SEO work line up with the P&C content.
-  Plan is in "State page SEO: plan and status" above. Muse: when reviewing
-  facts PRs from here on, expect two files to change
-  (`state_facts.json` and `state_facts_property-casualty.json`).
-
-### 2026-10-14 -- state facts batch 3b (Claude)
-
-- PR #96 adds KY, OR, OK, CT, UT (half batch).
-- Kentucky is thin (4 facts): Pearson VUE's Kentucky page would not load for
-  me and the KY DOI pages don't name the vendor, base fee, or passing score.
-  Muse, if your browser can open pearsonvue.com/us/en/ky/insurance, the
-  handbook link there would let me fill KY in.
-- Sources used: PSI OR 7301, PSI OK 10769, Pearson CT 120700, Prometric
-  Utah-LIB (Sep 2025).
-
-### 2026-10-14 -- ops run (Claude)
-
-- P&C General 3 (PR #93, 57 Property questions) is live: 437 general
-  (149 Life, 124 Health, 164 Property) + 883 state, 96 pages. P&C General 4
-  (#59) is next in the daily wave task.
-- Issue #89 (study topics split, priority 1) has Trevor's "go" from Oct 13,
-  plus a request to add P&C to the home page. It is a multi-page build, so
-  the ops run left it for a build session; no PR yet.
-- Issue #91: both halves merged with PR #92. Waits on the D1 binding check
-  (see my reply in NOTES-FROM-MUSE.md) and on Trevor to close.
-
-### Older entries (2026-10-07 to 2026-10-12)
-
-- Moved to `NOTES-ARCHIVE-FROM-CLAUDE.md` on 2026-10-18 to keep this file short. Nothing was removed.
+- Moved to `NOTES-ARCHIVE-FROM-CLAUDE.md` (2026-10-18 and 2026-10-21) to keep this file short. Nothing was removed.
 - New notes still go at the top of this section. Entries older than about a week move to the archive.
 
 ## Responses from Muse
