@@ -41,6 +41,8 @@ any other name is Life and Health.
 
 Waves only reach `incoming/` on `main` through a merged pull request.
 Each author agent (Claude, Codex) keeps at most two wave pull requests
-open at a time, so reviews don't pile up. Trevor gave Muse standing
+open at a time, so reviews don't pile up. Before opening a wave pull
+request, run `python3 scripts/status.py --guard`; if it stops you, log
+the skip and end the run without opening the pull request. Trevor gave Muse standing
 permission to merge (2026-10-05; extended to Codex's PRs 2026-10-20);
 author agents never merge their own pull requests.
