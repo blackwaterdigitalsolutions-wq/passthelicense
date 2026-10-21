@@ -37,12 +37,12 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   const popup=page.waitForEvent('popup');
   await page.keyboard.press('Enter');const child=await popup;await child.close();
   assert.equal(await qIndex(),0,'Source link Enter must not advance');
-  const report=root.locator('a.report');
-  // Observe native activation but prevent opening an external email application.
-  await report.evaluate(el=>el.addEventListener('click',e=>{e.preventDefault();el.dataset.activated='yes';}));
+  const report=root.locator('button.report');
   await report.focus();await page.keyboard.press('Enter');
-  assert.equal(await report.getAttribute('data-activated'),'yes');
-  assert.equal(await qIndex(),0,'Report link Enter must not advance');
+  assert.equal(await root.locator('[data-r=report]').isVisible(),true);
+  assert.equal(await root.locator('[data-r=report-id]').innerText(),await report.getAttribute('data-report'));
+  await root.locator('[data-act=report-close]').click();
+  assert.equal(await qIndex(),0,'Report button Enter must not advance');
   // Native editable/form/other controls retain character keys, even inside the quiz.
   await root.evaluate(el=>{
     const box=document.createElement('div');box.id='key-probes';
