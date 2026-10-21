@@ -35,7 +35,18 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   await page.locator('[data-act=next]').click();
   const wrongKey=await key(1,false);await page.locator('[data-k="'+wrongKey+'"]').click();
   const submitted=await saved();assert.equal(submitted.qs[0][2],correctKey);assert.equal(submitted.qs[1][2],wrongKey);
+  // A full saved list must retain its 500-item cap while skipped exam questions join the misses.
+  await page.evaluate(()=>localStorage.setItem('ptl-missed',JSON.stringify(Array.from({length:500},(_,i)=>'older-'+i))));
   await finish();
+  const missedIds=await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-missed')));
+  assert.equal(missedIds.length,500);
+  assert.equal(missedIds.includes(submitted.qs[0][0]),false,'correct answer is not saved as missed');
+  assert.equal(missedIds.includes(submitted.qs[1][0]),true,'wrong answer is saved as missed');
+  for(const [id,,pick] of submitted.qs.slice(2)){
+    assert.equal(pick,null);
+    assert.equal(missedIds.includes(id),true,'unanswered question is saved as missed');
+  }
+  assert.equal(missedIds.includes('older-0'),false,'oldest entry is dropped at the cap');
   const pct=await page.locator('[data-r=pct]').innerText();
   const history=await page.evaluate(()=>localStorage.getItem('ptl-history'));
   const buttons=page.locator('[data-review]');
@@ -81,6 +92,12 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   const retry=await saved();
   assert.equal(retry.qs.length,9);
   assert.deepEqual(retry.qs.map(x=>x[0]).sort(),submitted.qs.slice(1).map(x=>x[0]).sort());
+  await page.reload();await page.locator('[data-act=start]').waitFor();
+  await seg('content','state');
+  await page.locator('[data-act=saved]').click();
+  const later=await saved();
+  assert.deepEqual(later.qs.map(x=>x[0]).sort(),submitted.qs.slice(1).map(x=>x[0]).sort(),
+    'Review my misses on a later visit includes skipped exam questions');
   // Perfect general exam: all answers and explanations remain accessible.
   await go('/life-health-practice-test.html');
   await seg('mode','exam');await seg('count','10');await seg('timer','off');
