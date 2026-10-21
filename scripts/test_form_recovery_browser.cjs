@@ -24,7 +24,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   assert.equal(response.status,400);assert.equal(stored.length,2);
   response=await api({rating:'question report',question_id:'L-073',note:'  '});
   assert.equal(response.status,400);assert.equal(stored.length,2);
-  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
+  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-gpu']});
   const page=await browser.newPage({viewport:{width:375,height:850}});
   page.on('dialog',d=>d.dismiss());
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
