@@ -681,7 +681,7 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
     <h1>{e(h1)}</h1>
     <p class="lede">{e(intro)}</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(lines))}" data-states="{','.join(x['states'])}"{pace_attr(x)} data-title="Build your {e(label.lower())} test"></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(lines))}" data-states="{','.join(x['states'])}"{pace_attr(x)} data-title="Build your {e(label.lower())} test"><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
   <div class="ad-slot" data-ad="test-below"></div>
   {states_block}
   <section class="block">
@@ -725,7 +725,7 @@ for t in TOPICS:
     <h1>{e(t['sec'])}</h1>
     <p class="lede">{e(blurb)}</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(t['line'])}" data-sec="{e(t['sec'])}" data-title="Quiz yourself on {e(t['sec'].lower())}"></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(t['line'])}" data-sec="{e(t['sec'])}" data-title="Quiz yourself on {e(t['sec'].lower())}"><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
   <div class="ad-slot" data-ad="topic-mid"></div>
   <section class="block narrow">
     <h2>Study questions and answers</h2>
@@ -843,7 +843,7 @@ for s in STATES:
     <h1>{e(nm)} {e(x['name'].lower())} practice exam</h1>
     <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {plural(x['n'], 'general question')} plus {plural(s['n'], e(nm) + ' state law question')}, each with an explanation.</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{pace_attr(x)}{(lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))} data-title="Build your {e(nm)} practice exam"></div>
+  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{pace_attr(x)}{(lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))} data-title="Build your {e(nm)} practice exam"><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
   {other_exams(p, s)}
   <div class="ad-slot" data-ad="state-mid"></div>{facts_block}
   <section class="block narrow">
