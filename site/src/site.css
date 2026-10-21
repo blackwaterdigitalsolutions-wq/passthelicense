@@ -10,7 +10,7 @@
   --paper:#ffffff; --wash:#eef1f8; --ink:#141b3d; --muted:#525b78; --line:#d9deea;
   --navy:#1d2b6b; --navy-2:#2a3c8f; --link:#2a43c0; --hl:#ffe14d; --hl-2:#ffd21f;
   --on-navy:#ffffff; --on-navy-muted:#c4ccec;
-  --ok:#137a4b; --ok-bg:#e2f3e9; --bad:#c42d24; --bad-bg:#fde8e6;
+  --ok:#137a4b; --ok-bg:#e2f3e9; --bad:#c42d24; --bad-bg:#fde8e6; --on-answer:#ffffff;
   --pencil:#1d2b6b; --mark:#1d2b6b;
   --head:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --body:"Lexend",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -20,7 +20,7 @@
     --paper:#0d1330; --wash:#141c41; --ink:#e9ecf8; --muted:#a6aecb; --line:#29325e;
     --navy:#18235a; --navy-2:#24348a; --link:#9fb0ff;
     --on-navy-muted:#b9c2e6;
-    --ok:#5fd394; --ok-bg:#12362a; --bad:#ff8a80; --bad-bg:#3d1a1c;
+    --ok:#5fd394; --ok-bg:#12362a; --bad:#ff8a80; --bad-bg:#3d1a1c; --on-answer:#141b3d;
     --pencil:#c9d2ff; --mark:#3b52c8;
   }
 }
@@ -29,7 +29,6 @@ html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--hl-2);outline-offset:2px;border-radius:4px}
 img{max-width:100%}
 .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
 .narrow{max-width:700px}
@@ -93,7 +92,6 @@ nav.main a.cta:hover{background:var(--hl-2)}
 .xpick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .xpick span{flex:1;display:flex;align-items:center;justify-content:center;padding:11px 12px;border-radius:10px;border:2px solid var(--on-navy-muted);color:#fff;text-align:center;line-height:1.25}
 .xpick input:checked + span{background:var(--hl);border-color:#141b3d;color:#141b3d;box-shadow:3px 3px 0 #141b3d}
-.xpick input:focus-visible + span{outline:3px solid var(--hl-2);outline-offset:2px}
 .pick-note{margin:12px 0 0;padding-left:10px;border-left:3px solid var(--hl);font-size:15px;color:#fff}
 .sample{background:var(--paper);color:var(--ink);border-radius:16px;padding:22px;box-shadow:8px 8px 0 rgba(0,0,0,.28)}
 .sample .tag{font-size:14px;color:var(--muted);margin:0 0 8px}
@@ -245,9 +243,9 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .choice .k{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted);transition:background .12s,border-color .12s,color .12s}
 .choice.picked .k{background:var(--pencil);border-color:var(--pencil);color:var(--paper)}
 .choice.right{background:var(--ok-bg)}
-.choice.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.choice.right .k{background:var(--ok);border-color:var(--ok);color:var(--on-answer)}
 .choice.wrong{background:var(--bad-bg)}
-.choice.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.choice.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--on-answer)}
 .choice:disabled,.choice[aria-disabled="true"]{cursor:default;color:var(--ink)}
 .explain{margin-top:14px;padding:14px 16px;border-left:4px solid var(--hl-2);background:var(--wash);font-size:16px}
 .explain b{display:block;margin-bottom:4px}
@@ -364,3 +362,14 @@ footer.site .fine a{color:#fff}
 .history-list li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
 .history-list p{margin:4px 0 0;font-size:14px;line-height:1.5}
 .history-score{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;font-variant-numeric:tabular-nums}
+
+/* Two 3px bands keep keyboard focus visible on paper, navy, and yellow.
+   Mirror the ring onto the visible label of the transparent picker radio.
+   Keep this after button shadows and the grid's current-position outline. */
+:root :focus-visible,.xpick input:focus-visible + span{
+  outline:3px solid #141b3d;outline-offset:3px;box-shadow:0 0 0 3px #fff;
+  scroll-margin-block:100px 16px;
+}
+@media (forced-colors: active){
+  :root :focus-visible,.xpick input:focus-visible + span{outline-color:CanvasText;box-shadow:none}
+}
