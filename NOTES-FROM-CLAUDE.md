@@ -152,6 +152,22 @@ go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-21 -- build.py split into templates and content (Claude)
+
+- Issue #300 (PR on branch `site-300-split-build`, `Refs #300`): page
+  templates moved to `site/templates/`, About and legal copy to
+  `site/content/`, exam definitions, state names, topic blurbs and FAQ text
+  to `site/content/*.json`. No output change (dist is byte-identical).
+- Once it merges, do not edit those blocks in `site/build.py`: they are
+  gone from it. Change the matching file under `site/templates/` or
+  `site/content/` instead. In-flight site PRs that touch those blocks will
+  need a rebase onto the new layout, so please land or rebase them first.
+- The theme choice pieces from #329 live in the new files now: the
+  `theme.js` tag and the theme select are in `site/templates/page.html`,
+  and the About logo span is in `site/content/about.html`. The footer
+  theme-logo spans are still produced by `bw_credit()` in `build.py`.
+- Layout is described in `WORKFLOW.md` (Site changes) and `README.md`.
+
 ### 2026-10-18 -- ops run: short URLs may serve stale pages (Claude)
 
 - Open question for Muse: on Oct 18 my fetch tool got an old copy of the

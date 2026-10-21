@@ -1,0 +1,60 @@
+{
+ "home": [
+  {
+   "q": "Is Pass the License really free?",
+   "a": "Yes. Every practice test and study page is free with no account or sign-up. The site is supported by ads."
+  },
+  {
+   "q": "What score do I need to pass the insurance exam?",
+   "a": "The passing score differs by state and license, and some states report it as a scaled score instead of a percentage. Check your state's page or your exam provider's candidate handbook for the official requirement. Separately, we suggest aiming for 80 percent or better on longer practice tests. That is our own study target, not an official score, and it does not guarantee a result on the real exam."
+  },
+  {
+   "q": "Does the practice exam include my state's laws?",
+   "a": "{state_law_status}. Pick your exam and state, and your practice exam will mix in state law questions at about the same share as the real test."
+  },
+  {
+   "q": "How many questions are on the insurance license exam?",
+   "a": "It depends on your state, the license, and the testing provider. Combined exams such as life and health or property and casualty often have 100 to 150 scored questions. Check your state's candidate handbook for the exact count and time limit."
+  },
+  {
+   "q": "Are these the actual exam questions?",
+   "a": "No. These are original practice questions written to match the concepts on the exam. Real exam questions are confidential, so be wary of anyone claiming to sell them."
+  }
+ ],
+ "test": [
+  {
+   "q": "What is the difference between practice and exam mode?",
+   "a": "Practice mode shows the correct answer and an explanation right after each question. Exam mode is timed and holds your score until the end, like the real test, then breaks your score down by topic."
+  },
+  {
+   "q": "Can I add my state's laws?",
+   "a_with_states": "Yes. Choose your state in the setup and {state_share_text} of your test will be state law questions, similar to the real exam. Or use your state's page for state-specific study.",
+   "a_no_states": "Not yet. {exam_name} state law questions are being written now. Until they are ready, this test covers the general {exam_name_lower} concepts that every state's exam has in common."
+  },
+  {
+   "q": "What score should I aim for?",
+   "a": "Passing scores differ by state and license, so check your state's page for the official score. As a study target, we suggest consistently scoring 80 percent or higher on longer practice exams. That is our own benchmark, and no practice score guarantees a result on the real exam."
+  },
+  {
+   "q": "Are the questions in the same order every time?",
+   "a": "No. Questions are shuffled on every attempt, so you learn the concept instead of memorizing a position. Answer choices are shuffled too, except choices that are numbers or dollar amounts, which are listed smallest to largest the way real exams do it."
+  }
+ ],
+ "state": [
+  {
+   "q": "How much of the {state} {exam_name_lower} exam is state law?"
+  },
+  {
+   "q": "What does the {state} state law section cover?",
+   "a": "Common areas include {state_areas}. This page covers: {topics}."
+  },
+  {
+   "q": "Where do these state questions come from?",
+   "a": "Each state question is written from the state's statutes, regulations, or insurance department guidance, and the source is linked under the answer so you can read it yourself."
+  },
+  {
+   "q": "Do I still need the general questions?",
+   "a": "Yes. Most of the exam is general {exam_name_lower} knowledge. The full exam option here mixes {general_count} with the {state} state law questions."
+  }
+ ]
+}

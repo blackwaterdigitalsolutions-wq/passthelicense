@@ -64,52 +64,33 @@ def ttl(main):
 def sentence(s): return s[:1].upper() + s[1:].lower()
 def slugify(s): return re.sub(r'[^a-z0-9]+', '-', s.lower().replace('ad&d', 'add').replace('&', 'and')).strip('-')
 
+# ---------------------------------------------------------------- templates and content
+# Page templates are in templates/, long copy (About, legal) in content/, and text data (exam
+# definitions, state names, topic blurbs, FAQ text) in content/*.json. {name} marks a placeholder.
+TEMPLATES = os.path.join(ROOT, 'templates')
+CONTENT = os.path.join(ROOT, 'content')
+
+def _read(path):
+    # a file's final newline is not part of the text, so editors that add one change nothing
+    with open(path, encoding='utf-8', newline='') as fh: text = fh.read()
+    return text[:-1] if text.endswith('\n') else text
+def fill(text, /, **kw):
+    """Replace each {name} with kw[name] in one pass (a missing name raises KeyError)."""
+    return re.sub(r'\{([A-Za-z_][A-Za-z0-9_]*)\}', lambda m: str(kw[m.group(1)]), text)
+def template(name, /, **kw): return fill(_read(os.path.join(TEMPLATES, name)), **kw)
+def body_template(name, /, **kw): return '\n' + template(name, **kw)  # page bodies start on a new line
+def content(name, /, **kw): return '\n' + fill(_read(os.path.join(CONTENT, name)), **kw)
+def load_json(name):
+    with open(os.path.join(CONTENT, name), encoding='utf-8') as fh: return json.load(fh)
+
 # ---------------------------------------------------------------- exams
-# Which Lines make up each licensing exam, and the single-line page for each Line.
-EXAM_DEFS = [
-    {'slug': 'life-health', 'name': 'Life and Health', 'prefix': 'LH', 'lines': ['Life', 'Health'],
-     'desc': 'Combined life, accident and health producer exam.',
-     'state_areas': 'licensing and continuing education, required policy provisions, replacement rules, and the guaranty association',
-     'line_pages': {'Life': ('life-insurance-practice-test', 'Life Insurance', 'Life insurance and annuities producer exam.'),
-                    'Health': ('health-insurance-practice-test', 'Health Insurance', 'Accident and health (sickness) producer exam.')}},
-    {'slug': 'property-casualty', 'name': 'Property and Casualty', 'prefix': 'PC', 'lines': ['Property', 'Casualty'],
-     'desc': 'Homeowners, auto, commercial lines, and general liability.',
-     'state_areas': 'licensing and continuing education, auto liability minimums, cancellation and nonrenewal notice rules, and the guaranty fund',
-     'line_pages': {'Property': ('property-insurance-practice-test', 'Property Insurance', 'Property producer exam.'),
-                    'Casualty': ('casualty-insurance-practice-test', 'Casualty Insurance', 'Casualty producer exam.')}},
-]
-COMING_SOON = [('SIE', 'Securities Industry Essentials, the entry exam for securities careers.'),
-               ('Series 6', 'Investment company and variable contracts representative.'),
-               ('Series 7', 'General securities representative.'),
-               ('Series 63', 'Uniform securities agent state law exam.'),
-               ('Series 65 and 66', 'Investment adviser and combined state law exams.')]
-
-STATE_NAMES = {'AL':'Alabama','AK':'Alaska','AZ':'Arizona','AR':'Arkansas','CA':'California','CO':'Colorado','CT':'Connecticut','DE':'Delaware',
- 'DC':'District of Columbia','FL':'Florida','GA':'Georgia','HI':'Hawaii','ID':'Idaho','IL':'Illinois','IN':'Indiana','IA':'Iowa','KS':'Kansas',
- 'KY':'Kentucky','LA':'Louisiana','ME':'Maine','MD':'Maryland','MA':'Massachusetts','MI':'Michigan','MN':'Minnesota','MS':'Mississippi',
- 'MO':'Missouri','MT':'Montana','NE':'Nebraska','NV':'Nevada','NH':'New Hampshire','NJ':'New Jersey','NM':'New Mexico','NY':'New York',
- 'NC':'North Carolina','ND':'North Dakota','OH':'Ohio','OK':'Oklahoma','OR':'Oregon','PA':'Pennsylvania','RI':'Rhode Island',
- 'SC':'South Carolina','SD':'South Dakota','TN':'Tennessee','TX':'Texas','UT':'Utah','VT':'Vermont','VA':'Virginia','WA':'Washington',
- 'WV':'West Virginia','WI':'Wisconsin','WY':'Wyoming','PR':'Puerto Rico'}
-
-TOPIC_BLURB = {
- ('Life','Insurance Basics'): "Risk, hazards, perils, types of insurers, agent authority, and how insurance is regulated. The vocabulary in this section shows up across the whole exam.",
- ('Life','General Concepts'): "Contract law, insurable interest, agent authority, and what makes a risk insurable. These ideas show up all over the exam, so it pays to know them cold.",
- ('Life','Policy Types'): "Term, whole life, universal, variable, and specialty policies. Know how premiums, death benefits, and cash values behave in each one.",
- ('Life','Provisions, Options, and Riders'): "Grace period, incontestability, nonforfeiture and dividend options, settlement options, beneficiaries, and common riders. This is usually the heaviest section on the life exam.",
- ('Life','Underwriting and Delivery'): "Field underwriting, consumer reports, the MIB, receipts, policy delivery, replacement, and unfair trade practices like twisting and rebating.",
- ('Life','Annuities'): "Accumulation and payout, immediate vs. deferred, fixed, variable, and indexed annuities, suitability, taxation, and 1035 exchanges.",
- ('Life','Taxes, Retirement, and Business Uses'): "Taxation of death benefits and cash values, MECs, IRAs and qualified plans, group term life, key person coverage, buy-sell agreements, and Social Security.",
- ('Health','Plan Types and Basics'): "HMOs, PPOs, POS plans, major medical, HSAs, FSAs, dental, and cost containment. A foundation for everything else on the health exam.",
- ('Health','Federal Health Laws'): "The Affordable Care Act, HIPAA, metal tiers, special enrollment, the employer mandate, and Medicare secondary payer rules.",
- ('Health','Uniform Mandatory Provisions'): "The required provisions in every individual health policy: notice and proof of claim, grace periods, reinstatement, legal actions, and more. Expect number-heavy questions.",
- ('Health','Optional Provisions'): "Change of occupation, relation of earnings to insurance, misstatement of age, illegal occupation, intoxicants, and the other optional provisions.",
- ('Health','Renewability'): "Noncancellable, guaranteed renewable, conditionally renewable, optionally renewable, and cancellable policies, ranked from most to least protection.",
- ('Health','Disability Income'): "Definitions of disability, elimination and benefit periods, presumptive, recurrent, residual, and partial benefits, riders, taxation, and business disability coverage.",
- ('Health','Medical Expense and Continuation'): "Deductibles and coinsurance math, stop-loss, coordination of benefits, COBRA, and ACA dependent rules.",
- ('Health','Group Insurance and AD&D'): "Master policies and certificates, participation requirements, METs, self-funding, conversion, experience rating, and AD&D principal and capital sums.",
- ('Health','Medicare, Medicaid, and LTC'): "Medicare Parts A through D, enrollment periods, Medigap, Medicaid, and long-term care triggers, ADLs, partnership policies, and required LTC provisions.",
-}
+# Which Lines make up each licensing exam, and the single-line page for each Line (content/exams.json).
+_exams_json = load_json('exams.json')
+EXAM_DEFS = [dict(d, line_pages={k: tuple(v) for k, v in d['line_pages'].items()}) for d in _exams_json['exam_defs']]
+COMING_SOON = [tuple(t) for t in _exams_json['coming_soon']]
+STATE_NAMES = load_json('state_names.json')
+TOPIC_BLURB = {(b['line'], b['section']): b['text'] for b in load_json('topic_blurbs.json')}
+FAQS = load_json('faqs.json')  # home, test page and state page FAQ text
 
 # ---------------------------------------------------------------- load data
 GEN, STATEQ, HIDDEN, SKIPPED = [], [], [], []
@@ -372,78 +353,13 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     states_h = 'State exams'
     col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
-    return f'''<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
-{'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">'}
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Pass the License">
-<meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/assets/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d2b6b">
-<meta name="p:domain_verify" content="6a43f7d412e6b9397fa7392e6b1dadfd">
-{FAVICON}
-{FONTS}
-<script src="{p}assets/theme.js"></script>
-<link rel="stylesheet" href="{p}assets/site.css">
-{ld}
-{ADSENSE_SCRIPT}
-{GA_SCRIPT}
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="{p}index.html" aria-label="Pass the License home">{MARK}Pass the License</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="main" id="nav" aria-label="Main">{nav}<label class="theme-control" for="theme-choice">Theme <select id="theme-choice" autocomplete="off"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav>
-  </div>
-</header>
-<main id="main">
-{body}
-</main>
-<footer class="site">
-  <div class="wrap">
-    <a class="fbrand" href="{p}index.html"><img src="{p}assets/logo-footer.svg" alt="Pass the License, by Blackwater Digital Solutions" width="344" height="60"></a>
-    <div class="fcols">
-      <div><h4>Practice tests</h4>{col_tests}<a href="{p}exams.html">All exams</a></div>
-      <div><h4>{states_h}</h4>{col_states}</div>
-      <div><h4>Study</h4>{col_topics}<a href="{p}topics.html">All topics</a></div>
-      <div><h4>Site</h4>
-        <a href="{p}about.html">About</a>
-        <a href="{p}contact.html">Contact</a>
-        <a href="{p}disclaimer.html">Disclaimer</a>
-        <a href="{p}privacy.html">Privacy policy</a>
-        <a href="{p}terms.html">Terms of use</a></div>
-    </div>
-    <p class="fine">Pass the License is an independent study aid. It is not affiliated with or endorsed by Pearson VUE, PSI, Prometric, any state insurance department, or any insurer. Practice questions are original and are not taken from any real exam. <a href="{p}disclaimer.html">Read the full disclaimer</a>.</p>
-    <div class="newsletter">
-      <h4>Get updates by email</h4>
-      <p>One short email when we add new exams or states. No spam, ever.</p>
-      <form data-newsletter>
-        <input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="btn go">Subscribe</button>
-      </form>
-      <p class="nl-status" data-nl-status role="status" aria-live="polite" hidden></p>
-    </div>
-    <p class="fine">&copy; <span data-year>{TODAY.year}</span> Pass the License. A {bw_credit(p, on_dark=True)} site.</p>
-  </div>
-</footer>
-{qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";window.PTL_FEEDBACK_ENDPOINT="{FEEDBACK_ENDPOINT}";</script>
-<script src="{p}assets/quiz.js"></script>
-</body>
-</html>
-'''
+    return template('page.html', title=e(title), desc=e(desc),
+                    robots_or_canonical='<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">',
+                    canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
+                    GA_SCRIPT=GA_SCRIPT, MARK=MARK, nav=nav, body=body, col_tests=col_tests, states_h=states_h,
+                    col_states=col_states, col_topics=col_topics, year=TODAY.year,
+                    bw_credit_footer=bw_credit(p, on_dark=True), qjs=qjs,
+                    EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
 
 def crumbs(p, items):
     out = [f'<a href="{p}index.html">Home</a>']
@@ -566,14 +482,7 @@ def _state_law_status(x):
     if complete(x): return f"{x['name']} state law questions are available for all 50 states plus DC"
     return (f"{x['name']} state law questions are available for {plural(len(x['states']), 'state')} so far, and more are being added"
             if x['states'] else f"{x['name']} state law questions are coming soon")
-home_faqs = [
-    ("Is Pass the License really free?", "Yes. Every practice test and study page is free with no account or sign-up. The site is supported by ads."),
-    ("What score do I need to pass the insurance exam?", "The passing score differs by state and license, and some states report it as a scaled score instead of a percentage. Check your state's page or your exam provider's candidate handbook for the official requirement. Separately, we suggest aiming for 80 percent or better on longer practice tests. That is our own study target, not an official score, and it does not guarantee a result on the real exam."),
-    ("Does the practice exam include my state's laws?", '. '.join(_state_law_status(x) for x in EXAMS) +
-     ". Pick your exam and state, and your practice exam will mix in state law questions at about the same share as the real test."),
-    ("How many questions are on the insurance license exam?", "It depends on your state, the license, and the testing provider. Combined exams such as life and health or property and casualty often have 100 to 150 scored questions. Check your state's candidate handbook for the exact count and time limit."),
-    ("Are these the actual exam questions?", "No. These are original practice questions written to match the concepts on the exam. Real exam questions are confidential, so be wary of anyone claiming to sell them."),
-]
+home_faqs = [(f['q'], fill(f['a'], state_law_status='. '.join(_state_law_status(x) for x in EXAMS))) for f in FAQS['home']]
 # Home page study links: one card per Line (Life, Health, Property, Casualty) instead of every topic,
 # pointing at that Line's section of the topics page. Topic pages stay linked from topics.html.
 home_topic_links = ''.join(
@@ -596,61 +505,15 @@ exam_pick = ('<fieldset class="xpick"><legend>Which license?</legend><div class=
 _sample_exam = next((x for x in EXAMS for q in GEN if q['id'] == SAMPLE_ID and q['line'] in x['lines']), MAIN)
 general_links = (f'Or go straight to the <a href="{MAIN["page"]}">general {e(MAIN["name"].lower())} practice test</a>.' if len(EXAMS) == 1 else
                  'Or go straight to a general practice test: ' + ' or '.join(f'<a href="{x["page"]}">{e(x["name"])}</a>' for x in EXAMS) + '.')
-body = f'''
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Practice for your insurance license exam</h1>
-      <p class="lede">Exam-style questions with every answer explained, and your state's laws mixed in the way the real test does it. Free, no account.</p>
-      <form class="state-pick" id="start" data-state-pick data-routes="{e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':')))}">
-        {exam_pick}
-        <label for="hs">Which state are you testing in?</label>
-        <div class="row">
-          <select id="hs" name="state" required><option value="" disabled selected>Choose your state</option>{state_opts}{'' if ALL_LISTED else '<option value="other">My state is not listed</option>'}</select>
-          <button class="btn go" type="submit">Start practicing</button>
-        </div>
-        <p class="pick-note" data-pick-note hidden></p>
-      </form>
-      <div class="resume home-resume" data-continue hidden role="status" aria-live="polite"></div>
-      <p class="small">{general_links}</p>
-    </div>
-    <div class="sample" data-sample="{SAMPLE_ID}" data-next="{_sample_exam['page']}"></div>
-  </div>
-</section>
-<div class="wrap">
-  <div class="ad-slot" data-ad="home-top"></div>
-  {exams_block}
-
-  <section class="block">
-    <h2>State practice exams</h2>
-    <p class="sub">General questions plus that state's insurance laws, each one linked to the statute or regulation it comes from.</p>
-    {state_law_all('')}
-    {'' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>'}
-  </section>
-
-  <section class="block">
-    <h2>How to use it</h2>
-    <div class="steps">
-      <div><b>Learn one topic at a time</b>Use practice mode and read every explanation, even on the ones you get right.</div>
-      <div><b>Drill your state's laws</b>State law is roughly a quarter of the real exam, and it's mostly numbers you have to memorize.</div>
-      <div><b>Take full timed exams</b>Run 100 questions in exam mode. Scoring 80 percent or better a few times in a row is a good sign you're ready.</div>
-    </div>
-  </section>
-</div>
-<div class="band"><div class="wrap">
-  <section class="block">
-    <h2>Study by topic</h2>
-    <p class="sub">Every section of {'the ' + MAIN['name'].lower() + ' exam' if len(EXAMS) == 1 else 'each exam'}. Each topic has a short quiz and every question with its answer.</p>
-    <div class="tlist">{home_topic_links}</div>
-    <p class="note"><a href="topics.html">See every topic</a></p>
-  </section>
-</div></div>
-<div class="wrap">
-  <section class="block narrow">
-    <h2>Common questions</h2>
-    {faq_html(home_faqs)}
-  </section>
-</div>'''
+body = body_template('home.html',
+    routes_attr=e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':'))),
+    exam_pick=exam_pick, state_opts=state_opts,
+    other_option='' if ALL_LISTED else '<option value="other">My state is not listed</option>',
+    general_links=general_links, sample_id=SAMPLE_ID, sample_next=_sample_exam['page'],
+    exams_block=exams_block, state_law_all=state_law_all(''),
+    testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
+    topics_scope='the ' + MAIN['name'].lower() + ' exam' if len(EXAMS) == 1 else 'each exam',
+    home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs))
 FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Tests'),
     f'Free insurance license practice tests: {", ".join(x["name"].lower() for x in EXAMS)}. {N_GEN + N_STATE} exam-style questions with explanations, state law questions, timed exams, and study by topic.',
     body, 'index.html', [
@@ -662,39 +525,21 @@ FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Te
 
 # ---------------------------------------------------------------- exam + line practice tests
 def test_faqs(x):
-    return [
-    ("What is the difference between practice and exam mode?", "Practice mode shows the correct answer and an explanation right after each question. Exam mode is timed and holds your score until the end, like the real test, then breaks your score down by topic."),
-    ("Can I add my state's laws?", f"Yes. Choose your state in the setup and {STATE_SHARE_TEXT} of your test will be state law questions, similar to the real exam. Or use your state's page for state-specific study."
-     if x['states'] else f"Not yet. {x['name']} state law questions are being written now. Until they are ready, this test covers the general {x['name'].lower()} concepts that every state's exam has in common."),
-    ("What score should I aim for?", "Passing scores differ by state and license, so check your state's page for the official score. As a study target, we suggest consistently scoring 80 percent or higher on longer practice exams. That is our own benchmark, and no practice score guarantees a result on the real exam."),
-    ("Are the questions in the same order every time?", "No. Questions are shuffled on every attempt, so you learn the concept instead of memorizing a position. Answer choices are shuffled too, except choices that are numbers or dollar amounts, which are listed smallest to largest the way real exams do it."),
-]
+    f = FAQS['test']
+    fk = dict(state_share_text=STATE_SHARE_TEXT, exam_name=x['name'], exam_name_lower=x['name'].lower())
+    return [(f[0]['q'], f[0]['a']),
+            (f[1]['q'], fill(f[1]['a_with_states'] if x['states'] else f[1]['a_no_states'], **fk)),
+            (f[2]['q'], f[2]['a']),
+            (f[3]['q'], f[3]['a'])]
 def test_page(fname, x, lines, label, h1, title, desc, intro):
     tops = [t for t in TOPICS if t['line'] in lines]
     tlinks = ''.join(f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{plural(t["n"], "question")}</span></a>' for t in tops)
     states_block = (f'''<section class="block"><h2>Practice for your state</h2><p class="sub">State pages mix these questions with that state's insurance laws.</p>{state_quick('', x)}</section>''' if x['states'] else
                     f'''<section class="block"><h2>State law</h2>{state_soon('', x)}</section>''')
     base_faqs = test_faqs(x)
-    body = f'''
-<div class="wrap">
-  <div class="page-head">
-    {crumbs('', [(None, label)])}
-    <h1>{e(h1)}</h1>
-    <p class="lede">{e(intro)}</p>
-  </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(lines))}" data-states="{','.join(x['states'])}"{pace_attr(x)} data-title="Build your {e(label.lower())} test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
-  <div class="ad-slot" data-ad="test-below"></div>
-  {states_block}
-  <section class="block">
-    <h2>Study one topic at a time</h2>
-    <p class="sub">Each topic page has every question with its answer, plus a quiz for just that section.</p>
-    <div class="tlist">{tlinks}</div>
-  </section>
-  <section class="block narrow">
-    <h2>About this practice test</h2>
-    {faq_html(base_faqs)}
-  </section>
-</div>'''
+    body = body_template('test.html', crumbs=crumbs('', [(None, label)]), h1=e(h1), intro=e(intro),
+        exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x),
+        label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs))
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)]), faq_schema(base_faqs)])
 
 for x in EXAMS:
@@ -719,27 +564,11 @@ for t in TOPICS:
     nxt = same[(same.index(t) + 1) % len(same)]
     full, full_label = ((x['lp'][t['line']]['page'], t['line']) if t['line'] in x['lp'] else (x['page'], x['name']))
     blurb = TOPIC_BLURB.get(t['key'], f"Practice questions on {t['sec'].lower()} for the {t['line'].lower()} exam, each with an answer and explanation.")
-    body = f'''
-<div class="wrap">
-  <div class="page-head">
-    {crumbs(p, [('topics.html', 'Study topics'), (f"topics.html#{x['slug']}", x['name']), (None, t['sec'])])}
-    <h1>{e(t['sec'])}</h1>
-    <p class="lede">{e(blurb)}</p>
-  </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(t['line'])}" data-sec="{e(t['sec'])}" data-title="Quiz yourself on {e(t['sec'].lower())}"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
-  <div class="ad-slot" data-ad="topic-mid"></div>
-  <section class="block narrow">
-    <h2>Study questions and answers</h2>
-    <p class="sub">Try each question first, then tap to check your answer.</p>
-    <div class="study">{study_list(qs)}</div>
-  </section>
-  <section class="block">
-    <div class="actions">
-      <a class="btn" href="{p}topics/{nxt['slug']}.html">Next topic: {e(nxt['sec'])}</a>
-      <a class="btn ghost" href="{p}{full}">Full {e(full_label.lower())} practice test</a>
-    </div>
-  </section>
-</div>'''
+    body = body_template('topic.html',
+        crumbs=crumbs(p, [('topics.html', 'Study topics'), (f"topics.html#{x['slug']}", x['name']), (None, t['sec'])]),
+        sec=e(t['sec']), blurb=e(blurb), exam_slug=x['slug'], line=e(t['line']), sec_lower=e(t['sec'].lower()),
+        study_list=study_list(qs), p=p, next_slug=nxt['slug'], next_sec=e(nxt['sec']), full=full,
+        full_label_lower=e(full_label.lower()))
     FILES[fname] = page(fname, ttl(f"{t['sec']} Practice Questions | {t['line']} Exam"),
         f"{t['n']} free {t['line'].lower()} insurance exam practice {noun(t['n'], 'question')} on {t['sec'].lower()}, with answers and explanations.",
         body, 'topics.html', [crumb_schema([('topics.html', 'Study topics'), (fname, t['sec'])])])
@@ -747,26 +576,15 @@ for t in TOPICS:
 def exam_section(p, x):
     """One exam's part of the Study topics page: its topics, then its state law."""
     n_top = sum(t['line'] in x['lines'] for t in TOPICS)
-    return f'''
-  <section class="block exam-sec" id="{x['slug']}">
-    <h2>{e(x['name'])}</h2>
-    <p class="sub">{plural(x['n'], 'question')} across {plural(n_top, 'topic')}. Or take the <a href="{p}{x['page']}">full {e(x['name'].lower())} practice test</a>.</p>
-    {topic_grid(p, x)}
-    <div class="tgroup"><h3>{e(x['name'])} state law</h3>
-    {'<p class="note">State law questions live on each state page, mixed with these general questions the way the real exam is built.</p>' if x['states'] else ''}
-    {state_law(p, x)}</div>
-  </section>'''
+    return body_template('topics_exam_section.html', exam_slug=x['slug'], name=e(x['name']),
+        n_questions=plural(x['n'], 'question'), n_topics=plural(n_top, 'topic'), p=p, exam_page=x['page'],
+        name_lower=e(x['name'].lower()), topic_grid=topic_grid(p, x),
+        state_note='<p class="note">State law questions live on each state page, mixed with these general questions the way the real exam is built.</p>' if x['states'] else '',
+        state_law=state_law(p, x))
 
-body = f'''
-<div class="wrap">
-  <div class="page-head">
-    {crumbs('', [(None, 'Study topics')])}
-    <h1>Study topics</h1>
-    <p class="lede">Every section of {'each exam' if len(EXAMS) > 1 else 'the exam'}. Each topic has a short quiz plus every question with its answer and explanation.</p>
-    {exam_jump(EXAMS)}
-  </div>
-  {''.join(exam_section('', x) for x in EXAMS)}
-</div>'''
+body = body_template('topics.html', crumbs=crumbs('', [(None, 'Study topics')]),
+    scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(EXAMS),
+    exam_sections=''.join(exam_section('', x) for x in EXAMS))
 FILES['topics.html'] = page('topics.html', 'Insurance Exam Study Topics | Pass the License',
     'Study every topic on the insurance licensing exam, with free practice questions, answers, and explanations.',
     body, 'topics.html', [crumb_schema([('topics.html', 'Study topics')])])
@@ -797,11 +615,14 @@ for s in STATES:
         tq = [q for q in s['qs'] if q['sec'] == tp]
         sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
                      f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
+    fk = dict(state=nm, exam_name_lower=x['name'].lower(), state_areas=x['state_areas'], topics=', '.join(topics),
+              general_count=plural(x['n'], 'general question'))
+    sf = FAQS['state']
     faqs = [
-        (f"How much of the {nm} {x['name'].lower()} exam is state law?", state_law_share(x['slug'], s['code'], nm)),
-        (f"What does the {nm} state law section cover?", f"Common areas include {x['state_areas']}. This page covers: {', '.join(topics)}."),
-        ("Where do these state questions come from?", "Each state question is written from the state's statutes, regulations, or insurance department guidance, and the source is linked under the answer so you can read it yourself."),
-        ("Do I still need the general questions?", f"Yes. Most of the exam is general {x['name'].lower()} knowledge. The full exam option here mixes {plural(x['n'], 'general question')} with the {nm} state law questions."),
+        (fill(sf[0]['q'], **fk), state_law_share(x['slug'], s['code'], nm)),
+        (fill(sf[1]['q'], **fk), fill(sf[1]['a'], **fk)),
+        (sf[2]['q'], sf[2]['a']),
+        (fill(sf[3]['q'], **fk), fill(sf[3]['a'], **fk)),
     ]
     st = FACTS.get((x['slug'], s['code']))
     facts_block = ''
@@ -827,42 +648,18 @@ for s in STATES:
             link_items.append(f'<li><a href="{e(prov["url"])}" target="_blank" rel="nofollow noopener">{e(prov["source"])}</a> - exam provider information</li>')
         olinks = (f'<div class="olinks"><h3>Official links</h3><ul>{"".join(link_items)}</ul></div>'
                   if link_items else '')
-        facts_block = f'''
-  <section class="block narrow" id="licensing">
-    <h2>Getting your {e(nm)} {e(x['name'].lower())} license</h2>
-    <p class="sub">{e(st.get('summary', ''))}</p>
-    <dl class="facts">{rows}</dl>
-    {olinks}
-    <p class="note">Checked against official sources on {d.strftime('%B')} {d.day}, {d.year}. Fees and rules change, so confirm with {dept_link} and your exam's candidate handbook before you register.</p>
-    {sources}
-  </section>'''
+        facts_block = body_template('state_facts.html', nm=e(nm), exam_name_lower=e(x['name'].lower()),
+            summary=e(st.get('summary', '')), rows=rows, olinks=olinks, verified_month=d.strftime('%B'),
+            verified_day=d.day, verified_year=d.year, dept_link=dept_link, sources=sources)
         faqs = [(f['q'], f['a'], f['source'], f['url']) for f in st['faqs']] + faqs
-    body = f'''
-<div class="wrap">
-  <div class="page-head">
-    {crumbs(p, [(f"states.html#{x['slug']}", 'States'), (None, nm)])}
-    <h1>{e(nm)} {e(x['name'].lower())} practice exam</h1>
-    <p class="lede">Free {e(x['name'].lower())} practice for the {e(nm)} producer exam: {plural(x['n'], 'general question')} plus {plural(s['n'], e(nm) + ' state law question')}, each with an explanation.</p>
-  </div>
-  <div class="quiz" data-quiz data-exam="{x['slug']}" data-lines="{e(','.join(x['lines']))}" data-state="{s['code']}"{pace_attr(x)}{(lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))} data-title="Build your {e(nm)} practice exam"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
-  {other_exams(p, s)}
-  <div class="ad-slot" data-ad="state-mid"></div>{facts_block}
-  <section class="block narrow">
-    <h2>{e(nm)} state law questions</h2>
-    <p class="sub">Every {e(nm)} question with its answer, explanation, and the law it comes from.</p>
-    <div class="callout">State laws change. Always confirm details with the {e(nm)} insurance department and your exam's content outline.</div>
-    {sections}
-  </section>
-  <section class="block">
-    <h2>Keep studying</h2>
-    <p class="sub">The general topics make up most of the exam.</p>
-    <div class="tlist">{''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{e(t["line"])}</span></a>' for t in TOPICS if t['line'] in x['lines'])}</div>
-  </section>
-  <section class="block narrow">
-    <h2>{e(nm)} exam questions</h2>
-    {faq_html(faqs)}
-  </section>
-</div>'''
+    pass_attr = (lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))
+    body = body_template('state.html', crumbs=crumbs(p, [(f"states.html#{x['slug']}", 'States'), (None, nm)]),
+        nm=e(nm), exam_name_lower=e(x['name'].lower()), general_count=plural(x['n'], 'general question'),
+        state_count=plural(s['n'], e(nm) + ' state law question'), exam_slug=x['slug'],
+        lines_attr=e(','.join(x['lines'])), code=s['code'], pace_attr=pace_attr(x), pass_attr=pass_attr,
+        other_exams=other_exams(p, s), facts_block=facts_block, sections=sections,
+        keep_studying=''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{e(t["line"])}</span></a>' for t in TOPICS if t['line'] in x['lines']),
+        faqs_html=faq_html(faqs))
     title = ttl(f"{nm} {x['name']} Practice Exam")
     desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {plural(x['n'] + s['n'], 'question')} including {plural(s['n'], nm + ' state law question')} with explanations and sources."
     FILES[fname] = page(fname, title, desc, body, 'states.html',
@@ -873,197 +670,48 @@ general_links_short = (f'<a href="{MAIN["page"]}">practice test</a>' if len(EXAM
 # "More states are being added" names only the exams still filling in; the "Don't see your state?"
 # box shows only while some jurisdiction has no state law page for any exam.
 states_adding = (' ' + _and([x['name'] for x in INCOMPLETE]) + ' state law questions are being added.') if INCOMPLETE else ''
-not_listed = ('' if ALL_LISTED else f'''<section class="block narrow prose">
-    <h2>Don't see your state?</h2>
-    <p>Use the general {general_links_short} for now. It covers the concepts on every state's exam. Want your state added sooner? Email <a href="mailto:{CONTACT}?subject=State%20request">{CONTACT}</a>.</p>
-  </section>''')
-body = f'''
-<div class="wrap">
-  <div class="page-head">
-    {crumbs('', [(None, 'States')])}
-    <h1>State practice exams</h1>
-    <p class="lede">Each state page mixes general exam questions with that state's insurance laws, about the same mix as the real test.{states_adding}</p>
-    {exam_jump(EXAMS)}
-  </div>
-  {''.join(f'<section class="block exam-sec" id="{x["slug"]}"><h2>{e(x["name"])}</h2>' +
+not_listed = '' if ALL_LISTED else template('states_not_listed.html', general_links_short=general_links_short, CONTACT=CONTACT)
+exam_sections = ''.join(f'<section class="block exam-sec" id="{x["slug"]}"><h2>{e(x["name"])}</h2>' +
            (f'<p class="sub">{"All 50 states plus DC." if complete(x) else str(len(x["states"])) + " states so far."}</p>{state_grid("", x)}' if x['states'] else state_soon('', x)) +
-           '</section>' for x in EXAMS)}
-  {not_listed}
-</div>'''
+           '</section>' for x in EXAMS)
+body = body_template('states.html', crumbs=crumbs('', [(None, 'States')]), states_adding=states_adding,
+    exam_jump=exam_jump(EXAMS), exam_sections=exam_sections, not_listed=not_listed)
 FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests | Pass the License',
     'Free state-specific insurance licensing practice exams with state law questions, explanations, and sources.',
     body, 'states.html', [crumb_schema([('states.html', 'States')])])
 
 # ---------------------------------------------------------------- exams
-body = f'''
-<div class="wrap">
-  <div class="page-head">
-    {crumbs('', [(None, 'All exams')])}
-    <h1>Licensing exams</h1>
-    <p class="lede">Free practice tests for insurance and securities licensing exams. More are on the way.</p>
-  </div>
-  <section class="block">{exam_cards('')}</section>
-  <section class="block narrow prose">
-    <h2>Want your exam next?</h2>
-    <p>Tell us which exam you are studying for and we will move it up the list. Email <a href="mailto:{CONTACT}?subject=Exam%20request">{CONTACT}</a>.</p>
-  </section>
-</div>'''
+body = body_template('exams.html', crumbs=crumbs('', [(None, 'All exams')]), exam_cards=exam_cards(''), CONTACT=CONTACT)
 FILES['exams.html'] = page('exams.html', 'Insurance and Securities Licensing Exam Practice Tests | Pass the License',
     'Free practice tests for insurance and securities licensing exams, with more exams coming soon.',
     body, '', [crumb_schema([('exams.html', 'All exams')])])
 
 # ---------------------------------------------------------------- about / contact
-body = f'''
-<div class="wrap narrow">
-  <div class="page-head">
-    {crumbs('', [(None, 'About')])}
-    <span class="about-logo theme-logo"><img class="for-light" src="assets/logo-light.svg" alt="Pass the License, by Blackwater Digital Solutions" width="331" height="60"><img class="for-dark" src="assets/logo-dark.svg" alt="Pass the License, by Blackwater Digital Solutions" width="331" height="60"></span>
-    <h1>About Pass the License</h1>
-  </div>
-  <div class="prose">
-    <p>Pass the License is a free place to study for insurance and securities licensing exams. Prep courses can cost hundreds of dollars, and a lot of free practice material online is thin, outdated, or missing explanations. We wanted something better that anyone can use. Every practice test here is free, works on a phone or a computer, and shows the explanation as soon as you answer, while the question is still fresh in your mind. There is nothing to install and no account to create, so you can get a few questions in whenever you have a spare ten minutes.</p>
-    <h2>Built by someone who took the exams</h2>
-    <p>Pass the License was started by a licensed financial professional who holds life, health, property, casualty, and securities licenses, and who remembers what it felt like to sit for these tests. Every question has an explanation, because knowing why an answer is right is what gets you through the real test. State law questions link to the statute, regulation, or insurance department page they come from, so you can check anything against the official source. The question banks are organized the way the real exams are: a general section that works in every state, plus state law questions matched to your state.</p>
-    <h2>How the site stays free</h2>
-    <p>Pass the License is supported by advertising. There are no accounts, paywalls, or upsells for the practice tests, and there is no paid tier waiting behind the free questions. The ads pay for hosting and for the work of writing and checking new questions, so the tests can stay free for everyone studying.</p>
-    <h2>Found a mistake?</h2>
-    <p>If an answer looks wrong or a question is unclear, use the report link under the explanation or email <a href="mailto:{CONTACT}">{CONTACT}</a>. Reports go straight to the top of the review list. Licensing rules change, and a question that was right last year can drift out of date, so every report gets checked against the current statute or regulator page.</p>
-    <h2>Who runs the site</h2>
-    <p>Pass the License is built and operated by <strong>Blackwater Digital Solutions</strong>, a small digital products company based in West Virginia. Blackwater Digital Solutions builds practical study tools and reference material and publishes them online, with Pass the License as its home for licensing exam prep. The site stays independent: no exam provider, insurer, or test prep company has a hand in the questions, the answers, or what gets published.</p>
-    <div class="brand-card">{bw_credit('', big=True)}</div>
-    <p>Questions about the company or this site: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
-  </div>
-</div>'''
+body = content('about.html', crumbs=crumbs('', [(None, 'About')]), CONTACT=CONTACT, bw_credit=bw_credit('', big=True))
 FILES['about.html'] = page('about.html', 'About | Pass the License',
     'Pass the License offers free insurance licensing exam practice tests and state law questions.',
     body, 'about.html', [crumb_schema([('about.html', 'About')])])
 
-body = f'''
-<div class="wrap narrow">
-  <div class="page-head">
-    {crumbs('', [(None, 'Contact')])}
-    <h1>Contact</h1>
-    <p class="lede">Questions, corrections, or an exam or state you want us to add next.</p>
-  </div>
-  <div class="card prose">
-    <p><strong>Email:</strong> <a href="mailto:{CONTACT}">{CONTACT}</a></p>
-    <p class="muted" style="margin:0">Reporting a question? Include the question ID shown in the report link so we can find it fast.</p>
-  </div>
-</div>'''
+body = body_template('contact.html', crumbs=crumbs('', [(None, 'Contact')]), CONTACT=CONTACT)
 FILES['contact.html'] = page('contact.html', 'Contact | Pass the License', 'Contact Pass the License with questions, corrections, or exam requests.',
     body, '', [crumb_schema([('contact.html', 'Contact')])])
 
 # ---------------------------------------------------------------- legal
 upd = f"{TODAY.strftime('%B')} {TODAY.day}, {TODAY.year}"
 def legal(fname, label, title, desc, inner):
-    body = f'''
-<div class="wrap narrow">
-  <div class="page-head">
-    {crumbs('', [(None, label)])}
-    <h1>{e(label)}</h1>
-    <p class="muted">Last updated {LEGAL_UPDATED.get(fname, upd)}</p>
-  </div>
-  <div class="prose">{inner}</div>
-</div>'''
+    body = body_template('legal.html', crumbs=crumbs('', [(None, label)]), label=e(label),
+                         updated=LEGAL_UPDATED.get(fname, upd), inner=inner)
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)])])
 
-legal('disclaimer.html', 'Disclaimer', 'Disclaimer | Pass the License', 'Pass the License is a study aid only and is not affiliated with any testing provider or regulator.', f'''
-    <h2>Study aid only</h2>
-    <p>Pass the License (passthelicense.com, the "Site") is an independent study aid for people preparing for insurance and securities licensing exams. It provides original practice questions, explanations, and study organization tools. It is not a school, a course provider, or a licensing authority.</p>
-    <h2>Not a pre-licensing course</h2>
-    <p>Using this Site does not satisfy any state pre-licensing education requirement, continuing education requirement, or any other regulatory training obligation. If your state requires pre-licensing education from an approved provider, you must complete it separately through a provider approved by your state's insurance department or regulator.</p>
-    <h2>Not affiliated</h2>
-    <p>Pass the License is operated by Blackwater Digital Solutions and is not affiliated with, endorsed by, or sponsored by Pearson VUE, PSI Services, Prometric, FINRA, the NAIC, any state insurance department or securities regulator, or any insurance company or brokerage. All trademarks, service marks, and exam names belong to their respective owners and are used here only to describe the exams our study material covers.</p>
-    <h2>Original questions</h2>
-    <p>Every practice question on this Site is original and written by our team. None are taken from any real licensing exam. Real exam questions are confidential and proprietary to the testing providers. Our questions are written to cover the same concepts found in published exam content outlines, but the wording, format, difficulty, and emphasis of the real exam will differ.</p>
-    <h2>No guarantee of passing</h2>
-    <p>We do not guarantee that you will pass any exam, and we make no promise about any specific score or outcome. Practice scores on this Site do not predict your score on the real test. Your results depend on your own preparation, study habits, and familiarity with the official materials for your exam.</p>
-    <h2>Accuracy and state law</h2>
-    <p>We work to keep the content accurate and current, but insurance laws, regulations, and exam content outlines change frequently and vary by state. State law questions on this Site cite their sources so you can verify them. Always confirm important details with your state's insurance department, the official candidate handbook for your exam, and your pre-licensing education provider before relying on them.</p>
-    <h2>Not professional advice</h2>
-    <p>Nothing on this Site is legal, tax, financial, investment, or insurance advice, and nothing here creates an advisor-client or agent-client relationship. If you need advice about licensing requirements, compliance, or your specific situation, consult a qualified professional or your state regulator.</p>
-    <h2>Third-party links and advertising</h2>
-    <p>The Site may link to third-party websites and display third-party advertisements. We do not control and are not responsible for the content, accuracy, or practices of third-party sites or advertisers.</p>
-    <p>Questions about this disclaimer: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>''')
-
-legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'How Pass the License handles information, cookies, and advertising.', f'''
-    <p>This Privacy Policy explains what information passthelicense.com (the "Site") collects, how it is used, and the choices you have. The Site is operated by Blackwater Digital Solutions ("we," "us," or "our"). By using the Site, you agree to this policy.</p>
-    <h2>Information we collect</h2>
-    <h3>No account required</h3>
-    <p>You do not need an account to use the Site, and we do not ask for your name, email address, or other personal details to take a practice test. Your quiz answers are processed in your browser and are not sent to us.</p>
-    <h3>On-device storage</h3>
-    <p>To help you study, the Site saves a few things in your browser's local storage on your own device: the question numbers of questions you missed, so you can review them later; a test you have not finished, including your answers and the time used, so you can resume it; whether you have already rated a test, so we do not ask again; and your recent exam attempts (date, exam, license lines, state and content mix, actual question count, score, and whether the test was timed, including its time limit), so you can track your readiness. This data never leaves your device and is never sent to us. You can clear missed questions with the Clear button, a saved test with the Discard button, and your exam history with the Clear history link on any practice test, or clear all of it by clearing this site's data in your browser settings. A saved test is removed when you finish it and expires after 30 days.</p>
-    <h3>Email correspondence</h3>
-    <p>If you email us, we receive your email address and whatever you include in the message. We use it only to read and reply to your message. Emailing us does not add you to any mailing list.</p>
-    <h3>Email list</h3>
-    <p>If you join our email list through the signup form, we collect the email address you enter, the page you signed up from, and the date of signup. We store this in our own database hosted by our hosting provider (Cloudflare, Inc.) and use it only to send you the emails you signed up for, such as announcements about new exams or states. Our list emails are delivered through Buttondown, our email service provider, which processes your email address to deliver them. We do not sell, rent, or share your email address with any other party. You can unsubscribe at any time using the link in any email, or by emailing us.</p>
-    <h3>Feedback, ratings, and question reports</h3>
-    <p>If you rate a practice test or report a question, we receive your rating or report, any note you type, the question ID for a report, your score for test feedback, the page you were on, and the date. We do not ask for your name or email address with these forms, and we use the information to improve the Site. Question reports are stored in the same feedback database.</p>
-    <h3>Spam prevention</h3>
-    <p>To block spam and abuse on the signup and feedback forms, we keep a scrambled, one-way cryptographic hash of your IP address for up to 24 hours. We never store your actual IP address for this purpose, and the hash cannot be reversed to reveal it.</p>
-    <h2>How we use information</h2>
-    <p>We use the limited information we collect to operate and maintain the Site, respond to your messages, send the emails you signed up for, improve our study material, and protect the Site from spam and abuse. We do not sell your personal information, and we do not share it with third parties except the service providers described in this policy (hosting, email delivery, analytics, and advertising), who may only use it to provide their services to us.</p>
-    <h2>Cookies and similar technologies</h2>
-    <p>The Site and its third-party partners use cookies and similar technologies. Cookies are small text files stored on your device. We use them for basic site operation, and Google Analytics and our advertising partners use them as described below. You can block or delete cookies in your browser settings; doing so may affect how some parts of the Site work.</p>
-    <h2>Advertising</h2>
-    <p>The Site displays advertisements served by third parties, including Google. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this Site or other websites. Google's use of advertising cookies, including the DoubleClick cookie, enables it and its partners to serve ads to you based on your visits to this Site and other sites on the internet.</p>
-    <p>You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" rel="nofollow">Google Ads Settings</a>. You may also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow">www.aboutads.info/choices</a>. If you are in the European Economic Area or the United Kingdom, you will be asked for consent before personalized ads and related cookies are used.</p>
-    <h2>Analytics and hosting</h2>
-    <h3>Cloudflare hosting and Web Analytics</h3>
-    <p>The Site is hosted by Cloudflare, Inc., which may process technical data such as your IP address to deliver the Site and protect it from abuse. We also use Cloudflare Web Analytics to measure page visits and site performance. Cloudflare Web Analytics does not use cookies. The Site's fonts are served from our own host, not from a third-party font service.</p>
-    <h3>Google Analytics (GA4)</h3>
-    <p>We also use Google Analytics 4 (GA4), provided by Google, to understand how visitors use the Site and measure which guides and pages perform well. GA4 collects usage and page data, such as pages visited, referring sites, and interactions with the Site, along with device and browser information. It uses cookies to distinguish visitors and visits, and this information is sent to Google for analytics processing.</p>
-    <p>You can opt out of Google Analytics by installing the <a href="https://tools.google.com/dlpage/gaoptout" rel="nofollow">Google Analytics opt-out browser add-on</a> in a supported browser. You can also block or delete cookies in your browser settings to limit cookie-based measurement. The add-on applies to Google Analytics; it does not stop Cloudflare Web Analytics or other services described in this policy. For more about Google's handling of data, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses information from sites that use its services</a>.</p>
-    <h2>Data retention</h2>
-    <p>We keep email list addresses until you unsubscribe. We keep correspondence for as long as needed to handle your request. Spam-prevention hashes are deleted after 24 hours. On-device storage stays on your device until you clear it.</p>
-    <h2>Data security</h2>
-    <p>We use reasonable administrative and technical measures to protect the information we hold. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
-    <h2>Children's privacy</h2>
-    <p>The Site is intended for adults preparing for professional licensing exams. We do not knowingly collect personal information from children under 13. If you believe a child has provided us personal information, contact us and we will delete it.</p>
-    <h2>Your privacy rights</h2>
-    <p>Depending on where you live, you may have the right to request access to, correction of, or deletion of personal information we hold about you, and to opt out of certain uses. To make a request, email <a href="mailto:{CONTACT}">{CONTACT}</a>. We will respond as required by applicable law.</p>
-    <h2>International visitors</h2>
-    <p>The Site is operated in the United States. If you visit from outside the United States, your information will be processed in the United States, where data protection laws may differ from those in your country.</p>
-    <h2>Changes to this policy</h2>
-    <p>We may update this policy from time to time. The "Last updated" date at the top of this page shows when it last changed. Continued use of the Site after changes means you accept the updated policy.</p>
-    <p>Questions about this policy: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>''')
-
-legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'Terms of use for Pass the License.', f'''
-    <p>These Terms of Use ("Terms") govern your use of passthelicense.com (the "Site"). The Site is operated by Blackwater Digital Solutions ("we," "us," or "our"). By accessing or using the Site, you agree to these Terms and to our <a href="disclaimer.html">Disclaimer</a> and <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not use the Site.</p>
-    <h2>Personal, non-commercial use</h2>
-    <p>We grant you a limited, non-exclusive, non-transferable license to access the Site and use its questions, explanations, and pages for your own personal study. You may not use the Site for any commercial purpose without our prior written permission.</p>
-    <h2>Intellectual property</h2>
-    <p>The questions, explanations, text, design, graphics, logos, and arrangement of the Site are owned by Blackwater Digital Solutions and are protected by copyright and other intellectual property laws. You may not copy, reproduce, republish, scrape, frame, mirror, distribute, or sell any part of the Site without our prior written permission, except for the limited personal use described above. All trademarks and service marks on the Site belong to their respective owners.</p>
-    <h2>Prohibited conduct</h2>
-    <p>You agree not to: (a) use automated tools, bots, or scrapers to access or copy the Site; (b) attempt to gain unauthorized access to the Site or its systems; (c) interfere with the operation of the Site or any other user's use of it; (d) submit false, misleading, or abusive content through our forms; (e) use the Site in violation of any applicable law or regulation; or (f) misrepresent your affiliation with us.</p>
-    <h2>Feedback</h2>
-    <p>If you send us feedback, ratings, or suggestions, you grant us the right to use them to improve the Site without any obligation or compensation to you.</p>
-    <h2>Third-party content, links, and advertising</h2>
-    <p>The Site may contain links to third-party websites and display advertisements from third parties. We do not control, endorse, or assume responsibility for third-party content, sites, products, or services. Your dealings with advertisers or third parties are solely between you and them.</p>
-    <h2>No warranty</h2>
-    <p>The Site is provided "as is" and "as available," without warranties of any kind, whether express or implied, including warranties of accuracy, completeness, reliability, merchantability, fitness for a particular purpose, or non-infringement. We do not warrant that the Site will be uninterrupted, error-free, or free of harmful components, or that any exam outcome will result from using it.</p>
-    <h2>Limitation of liability</h2>
-    <p>To the fullest extent permitted by applicable law, Blackwater Digital Solutions and its owners, operators, and contributors will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of profits, data, or goodwill, arising from or related to your use of or inability to use the Site, even if advised of the possibility of such damages. To the fullest extent permitted by applicable law, our total liability for any claim arising from the Site will not exceed the amount you paid us to use it.</p>
-    <h2>Indemnification</h2>
-    <p>You agree to indemnify and hold harmless Blackwater Digital Solutions and its owners and operators from any claims, damages, losses, and expenses (including reasonable attorneys' fees) arising from your violation of these Terms or your misuse of the Site.</p>
-    <h2>Termination</h2>
-    <p>We may suspend or terminate your access to the Site at any time, for any reason, without notice. The provisions on intellectual property, warranty, liability, and indemnification survive termination.</p>
-    <h2>Governing law</h2>
-    <p>These Terms are governed by the laws of the State of West Virginia, without regard to its conflict-of-law principles. Any dispute arising from these Terms or the Site will be resolved in the state or federal courts located in West Virginia, and you consent to their jurisdiction.</p>
-    <h2>Changes to these terms</h2>
-    <p>We may update these Terms from time to time. The "Last updated" date at the top of this page shows when they last changed. Your continued use of the Site after changes means you accept the updated Terms.</p>
-    <h2>Severability</h2>
-    <p>If any provision of these Terms is found unenforceable, the remaining provisions continue in full force.</p>
-    <p>Questions about these Terms: <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>''')
+legal('disclaimer.html', 'Disclaimer', 'Disclaimer | Pass the License', 'Pass the License is a study aid only and is not affiliated with any testing provider or regulator.',
+      content('legal/disclaimer.html', CONTACT=CONTACT))
+legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'How Pass the License handles information, cookies, and advertising.',
+      content('legal/privacy.html', CONTACT=CONTACT))
+legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'Terms of use for Pass the License.',
+      content('legal/terms.html', CONTACT=CONTACT))
 
 # ---------------------------------------------------------------- 404
-body = f'''
-<div class="wrap narrow notfound">
-  <img class="nf-mark" src="/assets/logo-mark.svg" alt="" width="88" height="88">
-  <h1>That page is not on the exam</h1>
-  <p class="lede">The link may be old or mistyped. Try one of these instead.</p>
-  <div class="actions"><a class="btn" href="{MAIN['page'] if len(EXAMS) == 1 else 'exams.html'}">Take a practice test</a><a class="btn ghost" href="states.html">Find your state</a></div>
-</div>'''
+body = body_template('404.html', cta_page=MAIN['page'] if len(EXAMS) == 1 else 'exams.html')
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
 # ---------------------------------------------------------------- clean links

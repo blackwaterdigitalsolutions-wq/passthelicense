@@ -1,0 +1,54 @@
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Practice for your insurance license exam</h1>
+      <p class="lede">Exam-style questions with every answer explained, and your state's laws mixed in the way the real test does it. Free, no account.</p>
+      <form class="state-pick" id="start" data-state-pick data-routes="{routes_attr}">
+        {exam_pick}
+        <label for="hs">Which state are you testing in?</label>
+        <div class="row">
+          <select id="hs" name="state" required><option value="" disabled selected>Choose your state</option>{state_opts}{other_option}</select>
+          <button class="btn go" type="submit">Start practicing</button>
+        </div>
+        <p class="pick-note" data-pick-note hidden></p>
+      </form>
+      <div class="resume home-resume" data-continue hidden role="status" aria-live="polite"></div>
+      <p class="small">{general_links}</p>
+    </div>
+    <div class="sample" data-sample="{sample_id}" data-next="{sample_next}"></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="ad-slot" data-ad="home-top"></div>
+  {exams_block}
+
+  <section class="block">
+    <h2>State practice exams</h2>
+    <p class="sub">General questions plus that state's insurance laws, each one linked to the statute or regulation it comes from.</p>
+    {state_law_all}
+    {testing_elsewhere_note}
+  </section>
+
+  <section class="block">
+    <h2>How to use it</h2>
+    <div class="steps">
+      <div><b>Learn one topic at a time</b>Use practice mode and read every explanation, even on the ones you get right.</div>
+      <div><b>Drill your state's laws</b>State law is roughly a quarter of the real exam, and it's mostly numbers you have to memorize.</div>
+      <div><b>Take full timed exams</b>Run 100 questions in exam mode. Scoring 80 percent or better a few times in a row is a good sign you're ready.</div>
+    </div>
+  </section>
+</div>
+<div class="band"><div class="wrap">
+  <section class="block">
+    <h2>Study by topic</h2>
+    <p class="sub">Every section of {topics_scope}. Each topic has a short quiz and every question with its answer.</p>
+    <div class="tlist">{home_topic_links}</div>
+    <p class="note"><a href="topics.html">See every topic</a></p>
+  </section>
+</div></div>
+<div class="wrap">
+  <section class="block narrow">
+    <h2>Common questions</h2>
+    {home_faqs_html}
+  </section>
+</div>
