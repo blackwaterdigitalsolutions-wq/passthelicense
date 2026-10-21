@@ -316,7 +316,7 @@ def bw_credit(p, big=False, on_dark=False):
 
 def _quiz_scripts(body, p):
     """Question-data <script> tags for a page (issue #145). The bank is split at build time:
-    q-meta.js (states + topic URLs), q-<exam>.js (general bank), q-state-<CODE>.js (state law).
+    q-meta.js (states + topic URLs), q-<exam>.js (general bank), q-topic-<slug>.js (one topic), q-state-<CODE>.js (state law).
     Every file appends to window.QUESTIONS, so quiz.js reads it unchanged. Pages with a fixed
     state get that state's file; the exam test pages load state files on demand in quiz.js.
     The home page inlines its one sample question and loads no question files."""
@@ -329,11 +329,15 @@ def _quiz_scripts(body, p):
     m = re.search(r'data-exam="([^"]+)"', body)
     if not m:
         return ''
-    tags = (f'<script src="{p}assets/q-meta.js"></script>\n'
-            f'<script src="{p}assets/q-{m.group(1)}.js"></script>\n')
+    # Topic pages (data-topic) load only that topic's questions (issue #302); quiz.js fetches the
+    # whole-exam file on demand if a saved run needs questions from other topics.
+    mt = re.search(r'data-topic="([a-z0-9-]+)"', body)
+    data_file = f'q-topic-{mt.group(1)}.js' if mt else f'q-{m.group(1)}.js'
+    tags = (f'<script defer src="{p}assets/q-meta.js"></script>\n'
+            f'<script defer src="{p}assets/{data_file}"></script>\n')
     ms = re.search(r'data-state="([A-Z]{2})"', body)
     if ms:
-        tags += f'<script src="{p}assets/q-state-{ms.group(1)}.js"></script>\n'
+        tags += f'<script defer src="{p}assets/q-state-{ms.group(1)}.js"></script>\n'
     return tags
 
 
@@ -566,7 +570,7 @@ for t in TOPICS:
     blurb = TOPIC_BLURB.get(t['key'], f"Practice questions on {t['sec'].lower()} for the {t['line'].lower()} exam, each with an answer and explanation.")
     body = body_template('topic.html',
         crumbs=crumbs(p, [('topics.html', 'Study topics'), (f"topics.html#{x['slug']}", x['name']), (None, t['sec'])]),
-        sec=e(t['sec']), blurb=e(blurb), exam_slug=x['slug'], line=e(t['line']), sec_lower=e(t['sec'].lower()),
+        sec=e(t['sec']), slug=t['slug'], blurb=e(blurb), exam_slug=x['slug'], line=e(t['line']), sec_lower=e(t['sec'].lower()),
         study_list=study_list(qs), p=p, next_slug=nxt['slug'], next_sec=e(nxt['sec']), full=full,
         full_label_lower=e(full_label.lower()))
     FILES[fname] = page(fname, ttl(f"{t['sec']} Practice Questions | {t['line']} Exam"),
@@ -767,6 +771,8 @@ def _qfile(name, qs):
 open(os.path.join(DIST, 'assets', 'q-meta.js'), 'w', encoding='ascii').write(
     'window.STATES=' + json.dumps(states_js, ensure_ascii=True) + ';\n' +
     'window.TOPIC_URLS=' + json.dumps(topic_urls, ensure_ascii=True, separators=(',', ':')) + ';\n')
+for _t in TOPICS:  # one small file per topic page (issue #302); same content as that topic's slice of the exam file
+    _qfile(f"q-topic-{_t['slug']}.js", [q for q in GEN if q['line'] == _t['line'] and q['sec'] == _t['sec']])
 for _xd in EXAM_DEFS:
     _qfile(f"q-{_xd['slug']}.js", [q for q in GEN if q['line'] in _xd['lines']])
 _sq_by_state = {}
