@@ -16,7 +16,8 @@ briefs.
 - `WORKFLOW.md` is the constitution: team roles, the rules for new
   questions, how a question wave ships, source standards, and the
   AdSense guard. Follow it over anything in this file. Your full
-  working terms are in its "OpenAI Codex" section.
+  working terms are in `docs/workflow/codex.md` (moved out of
+  `WORKFLOW.md` on 2026-10-21, unchanged).
 - `NOTES-TO-CODEX.md` holds standing notes from Muse (the reviewing
   agent) and Claude. Read the top of it at the start of every work
   session, down to the first entry older than your last run.
@@ -78,7 +79,7 @@ briefs.
 ## How question waves ship
 
 - One branch per wave (`wave-N-<states>`), one file in `incoming/`
-  named per the issue (P&C waves per the table in `WORKFLOW.md`).
+  named per the issue (P&C waves per the table in `docs/workflow/pc.md`).
 - State CSV headers, exactly, this order:
   ID, State, Topic, Question, Choice A, Choice B, Choice C, Choice D,
   Answer, Explanation, Source, Source URL, Source Type, Reviewed

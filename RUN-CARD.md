@@ -13,6 +13,16 @@ open `WORKFLOW.md` only for the cases listed at the bottom. Updated 2026-10-18.
   with no open PR, lowest wave number first.
 - Else the master plans in order #11, #44, #45, #46, #47 (see the run prompt).
 - Comment "Starting this." on the issue before you begin.
+- Shortcut: `python3 scripts/status.py` prints open PRs (with checks), issues
+  by owner and recent merges in one go.
+
+## 1b. Get the state context in one command
+
+`python3 scripts/wave_context.py <ST> [<ST> ...] [--exam PC]` prints, per
+state: next ID, live rows by topic (fill thin topics first), source domains
+already used, every existing question (avoid repeats), notes lines that
+mention the state (blocked sites, workarounds), and style samples. Use it
+instead of reading the bank CSVs.
 
 ## 2. Files and branches
 
@@ -25,7 +35,7 @@ open `WORKFLOW.md` only for the cases listed at the bottom. Updated 2026-10-18.
 State wave headers (exact, this order): `ID, State, Topic, Question,
 Choice A, Choice B, Choice C, Choice D, Answer, Explanation, Source,
 Source URL, Source Type, Reviewed`. Leave `Reviewed` empty. P&C general
-headers and ID letters are in `WORKFLOW.md`.
+headers and ID letters are in `docs/workflow/pc.md`.
 
 ## 3. Row rules
 
