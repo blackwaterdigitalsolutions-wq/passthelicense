@@ -1,11 +1,6 @@
 // POST /api/feedback  {rating: "good" | "needs work", note, page, score, website}
 // Saves test feedback to the D1 database bound as DB (issue #91). No email app, no account.
 
-const SCHEMA = [
-  "CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')), page TEXT, rating TEXT NOT NULL, score INTEGER, note TEXT)",
-  "CREATE TABLE IF NOT EXISTS hits (ip_hash TEXT NOT NULL, kind TEXT NOT NULL, at INTEGER NOT NULL)",
-  "CREATE INDEX IF NOT EXISTS hits_lookup ON hits (ip_hash, kind, at)",
-];
 const LIMIT_PER_HOUR = 20;
 const RATINGS = ["good", "needs work"];
 
@@ -23,6 +18,12 @@ function reply(status, body) {
       "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
     },
   });
+}
+
+// Tables come from db/schema.sql (applied once to the production D1). If they are
+// missing, answer 503 with a clear error instead of re-creating them on every request.
+function dbNotReady(e) {
+  return /no such table/i.test(String((e && e.message) || e));
 }
 
 function allowedOrigin(request) {
@@ -59,18 +60,22 @@ export async function onRequestPost({ request, env }) {
   let score = parseInt(body && body.score, 10);
   if (!(score >= 0 && score <= 100)) score = null;
 
-  await env.DB.batch(SCHEMA.map(s => env.DB.prepare(s)));
-  const now = Math.floor(Date.now() / 1000);
-  const hash = await ipHash(request);
-  await env.DB.prepare("DELETE FROM hits WHERE at < ?").bind(now - 86400).run();
-  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM hits WHERE ip_hash = ? AND kind = 'feedback' AND at > ?")
-    .bind(hash, now - 3600).first();
-  if (recent && recent.n >= LIMIT_PER_HOUR) return reply(429, { ok: false, error: "slow_down" });
+  try {
+    const now = Math.floor(Date.now() / 1000);
+    const hash = await ipHash(request);
+    await env.DB.prepare("DELETE FROM hits WHERE at < ?").bind(now - 86400).run();
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM hits WHERE ip_hash = ? AND kind = 'feedback' AND at > ?")
+      .bind(hash, now - 3600).first();
+    if (recent && recent.n >= LIMIT_PER_HOUR) return reply(429, { ok: false, error: "slow_down" });
 
-  await env.DB.batch([
-    env.DB.prepare("INSERT INTO hits (ip_hash, kind, at) VALUES (?, 'feedback', ?)").bind(hash, now),
-    env.DB.prepare("INSERT INTO feedback (page, rating, score, note) VALUES (?, ?, ?, ?)").bind(page, rating, score, note),
-  ]);
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO hits (ip_hash, kind, at) VALUES (?, 'feedback', ?)").bind(hash, now),
+      env.DB.prepare("INSERT INTO feedback (page, rating, score, note) VALUES (?, ?, ?, ?)").bind(page, rating, score, note),
+    ]);
+  } catch (e) {
+    if (dbNotReady(e)) return reply(503, { ok: false, error: "db_not_ready" });
+    throw e;
+  }
   return reply(200, { ok: true });
 }
 
