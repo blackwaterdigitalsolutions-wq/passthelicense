@@ -70,12 +70,14 @@ const OWN='/topics/life-annuities.html',OTHER='/topics/life-policy-types.html';
 
   // 5. Resume a saved run that holds questions from another topic: loads the exam file lazily and completes.
   await go(OTHER);
-  const other=await page.evaluate(()=>window.QUESTIONS.slice(0,3).map(q=>[q.id,q.c.length]));
+  await page.locator('[data-act=start]').click();
+  const other=await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)).qs.slice(0,3));
   await go(OWN);
-  const ownLens=await page.evaluate(()=>window.QUESTIONS.slice(0,2).map(q=>[q.id,q.c.length]));
-  const items=ownLens.concat(other).map(([id,len])=>[id,[...Array(len).keys()],null,0]);
-  await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),
-    {v:1,at:Date.now(),i:0,mode:'practice',lim:0,el:0,kind:'built',qs:items});
+  await page.locator('[data-act=start]').click();
+  const ownRun=await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
+  const ownItems=ownRun.qs.slice(0,2),items=ownItems.concat(other);
+  const fixture=qs=>({...ownRun,at:Date.now(),i:0,qs});
+  await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),fixture(items));
   requests=[];await page.reload();await page.locator('[data-act=resume]').waitFor({state:'visible'});
   assert.ok(requests.includes('/assets/q-life-health.js'),'resume loads the exam file lazily: '+requests);
   assert.match(await page.locator('[data-r=resume]').innerText(),/0 of 5 answered/);
@@ -85,22 +87,20 @@ const OWN='/topics/life-annuities.html',OTHER='/topics/life-policy-types.html';
   await page.locator('[data-v=results]').waitFor({state:'visible'});
   assert.equal(await key(),null,'finished run is cleared');
 
-  // 6. A saved run inside its own topic does not fetch anything extra; a run with a removed question is dropped.
+  // 6. A saved run inside its own topic does not fetch anything extra; a removed question needs recovery.
   await go(OWN);
-  await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),
-    {v:1,at:Date.now(),i:0,mode:'practice',lim:0,el:0,kind:'built',qs:ownLens.map(([id,len])=>[id,[...Array(len).keys()],null,0])});
+  await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),fixture(ownItems));
   requests=[];await page.reload();await page.locator('[data-act=resume]').waitFor({state:'visible'});
   assert.deepEqual(requests.slice().sort(),['/assets/q-meta.js','/assets/q-topic-life-annuities.js'],'in-topic resume loads nothing extra');
   await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),
-    {v:1,at:Date.now(),i:0,mode:'practice',lim:0,el:0,kind:'built',qs:[['ZZ-999-GONE',[0,1,2,3],null,0]]});
-  await page.reload();await page.locator('[data-act=start]').waitFor();
-  await page.waitForFunction(()=>!localStorage.getItem('ptl-run:'+location.pathname));
-  assert.ok(await page.locator('[data-act=resume]').isHidden().catch(()=>true));
+    fixture([['ZZ-999-GONE',[0,1,2,3],null,0,'0000000000000000']]));
+  await page.reload();await page.locator('[data-act=discard]').waitFor({state:'visible'});
+  assert.ok(await key(),'removed question save stays available for recovery');
+  await page.locator('[data-act=discard]').click();assert.equal(await key(),null);
 
   // 7. If the lazy file cannot load, the saved run is kept and a retry is offered.
   await go(OWN);
-  await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),
-    {v:1,at:Date.now(),i:0,mode:'practice',lim:0,el:0,kind:'built',qs:items});
+  await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),fixture(items));
   await page.route('**/assets/q-life-health.js',r=>r.abort());
   await page.reload();await page.locator('[data-act=resume-retry]').waitFor({state:'visible'});
   assert.ok(await key(),'saved run kept after a failed load');
