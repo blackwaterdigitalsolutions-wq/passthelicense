@@ -20,6 +20,29 @@
   function safeUrl(u){return /^https?:\/\//i.test(String(u||''))?u:'';}
   function label(q){return q.st?(STATES[q.st]||q.st)+' law / '+q.sec:q.line+' / '+q.sec;}
 
+  // Saved attempts are untrusted browser data. The same shape check guards discovery, import and resume.
+  function questionStamp(q){
+    var raw=JSON.stringify([q.q,q.c,q.a,q.e,q.line,q.sec,q.st||'',q.lines||null]),a=2166136261,b=5381;
+    for(var i=0;i<raw.length;i++){a=Math.imul(a^raw.charCodeAt(i),16777619);b=Math.imul(b,33)^raw.charCodeAt(i);}
+    return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0');
+  }
+  function validSavedTuple(a,n){
+    return Array.isArray(a)&&a.length===5&&typeof a[0]==='string'&&a[0].length>0&&
+      Array.isArray(a[1])&&a[1].length===n&&
+      a[1].every(function(v){return Number.isInteger(v)&&v>=0&&v<n;})&&new Set(a[1]).size===n&&
+      (a[2]===null||Number.isInteger(a[2])&&a[2]>=0&&a[2]<n)&&
+      (a[3]===0||a[3]===1)&&typeof a[4]==='string'&&/^[0-9a-f]{16}$/.test(a[4]);
+  }
+  function validSavedRun(d,shape){
+    var now=Date.now();
+    return !!(d&&d.v===1&&Array.isArray(d.qs)&&d.qs.length>0&&d.qs.length<=500&&
+      Number.isFinite(d.at)&&d.at<=now+300000&&now-d.at<=30*864e5&&
+      Number.isInteger(d.i)&&d.i>=0&&d.i<d.qs.length&&
+      (d.mode==='practice'||d.mode==='exam')&&Number.isFinite(d.el)&&d.el>=0&&d.el<=30*864e5&&
+      Number.isFinite(d.lim)&&d.lim>=0&&d.lim<=86400&&
+      d.qs.every(function(a){return shape(a)&&validSavedTuple(a,shape(a));}));
+  }
+
   function showHomeContinue(){
     var box=document.querySelector('[data-continue]');if(!box)return;
     var keys=[];
@@ -33,17 +56,8 @@
         var path=key.slice(8).replace(/#\d+$/,''),route=index.routes[path],d;
         if(!route)return;
         try{d=JSON.parse(localStorage.getItem(key)||'null');}catch(e){return;}
-        if(!d||d.v!==1||!Number.isFinite(d.at)||d.at>now+300000||now-d.at>30*864e5||
-          !Array.isArray(d.qs)||!d.qs.length||!Number.isInteger(d.i)||d.i<0||d.i>=d.qs.length)return;
-        var valid=d.qs.every(function(q){
-          if(!Array.isArray(q)||typeof q[0]!=='string'||!Array.isArray(q[1]))return false;
-          var shape=index.ids[q[0]],order=q[1];
-          return shape&&shape[0]===route[0]&&(!route[2]||!shape[2]||shape[2]===route[2])&&order.length===shape[1]&&
-            order.every(function(n){return Number.isInteger(n)&&n>=0&&n<shape[1];})&&
-            new Set(order).size===shape[1]&&
-            (q[2]===null||Number.isInteger(q[2])&&q[2]>=0&&q[2]<shape[1]);
-        });
-        if(!valid)return;
+        if(!validSavedRun(d,function(a){var shape=Array.isArray(a)&&index.ids[a[0]];return shape&&shape[0]===route[0]&&
+          (!route[2]||!shape[2]||shape[2]===route[2])?shape[1]:0;}))return;
         if(!best||d.at>best.at)best={path:path,route:route,at:d.at,done:d.qs.filter(function(q){return q[2]!==null;}).length,total:d.qs.length,st:d.st||(d.history&&d.history.st)};
       });
       if(!best)return;
@@ -452,7 +466,7 @@
     function saveRun(){
       if(!run||run.done) return false;
       try{var data=JSON.stringify({v:1,mode:run.mode,i:run.i,el:elapsed(),lim:run.lim,at:Date.now(),st:run.savedState,history:run.history,kind:run.kind||'',scope:run.scope,scopeNote:run.scopeNote||'',
-        qs:run.qs.map(function(x){return [x.src.id,x.order,x.pick,x.flag?1:0];})});
+        qs:run.qs.map(function(x){return [x.src.id,x.order,x.pick,x.flag?1:0,questionStamp(x.src)];})});
         localStorage.setItem(RUNKEY,data);run.persisted=localStorage.getItem(RUNKEY)===data;}catch(e){run.persisted=false;}
       r('savewarn').hidden=run.persisted;
       if(!r('leave').hidden)r('leave-note').textContent=run.persisted?
@@ -461,8 +475,8 @@
       return run.persisted;
     }
     function clearRun(){try{localStorage.removeItem(RUNKEY);}catch(e){}}
-    // a saved test, rebuilt from question IDs; anything stale (over 30 days, or a question that has
-    // since changed or left the bank) is dropped rather than resumed wrong
+    // A saved test is rebuilt from IDs, and its content stamp prevents an edited question
+    // from silently changing the meaning of answers. Invalid saves stay available to discard.
     // state question IDs carry the state code: TX-001 (Life and Health), PC-TX-001 (Property and Casualty)
     function idState(id){var m=/^(?:PC-)?([A-Z]{2})-\d+$/.exec(id||'');return m?m[1]:'';}
     // Returns the saved run, null, or {pending:code} when it needs a state file that isn't loaded yet.
@@ -470,7 +484,7 @@
     function loadRun(){
       var d=null; try{d=JSON.parse(localStorage.getItem(RUNKEY)||'null');}catch(e){}
       if(!d) return null;
-      if(d.v!==1||!d.qs||!d.qs.length||Date.now()-(d.at||0)>30*864e5){clearRun();return null;}
+      if(!validSavedRun(d,function(a){return Array.isArray(a)&&a[1]&&a[1].length;}))return {invalid:true};
       // Topic pages load only their own topic's questions (issue #302). A saved run can hold questions
       // from other topics, so fetch the whole-exam file once before deciding any of them are gone.
       if(fixedSec&&!_resumeTried.general&&d.qs.some(function(a){return !BYID[a[0]]&&!idState(a[0]);}))return {pending:'general'};
@@ -478,7 +492,7 @@
       for(var i=0;i<d.qs.length;i++){
         var a=d.qs[i],q=BYID[a[0]];
         if(!q){var sc=idState(a[0]);if(sc&&!stateLoaded(sc)&&!_resumeTried[sc])return {pending:sc};}
-        if(!q||!a[1]||a[1].length!==q.c.length){clearRun();return null;}
+        if(!q||!Array.isArray(q.c)||!validSavedTuple(a,q.c.length)||a[4]!==questionStamp(q))return {invalid:true};
         qs.push({src:q,order:a[1],choices:a[1].map(function(j){return q.c[j];}),answer:a[1].indexOf(q.a),pick:a[2]===null||a[2]===undefined?null:a[2],flag:!!a[3]});
       }
       var history=d.history;
@@ -492,6 +506,12 @@
     function syncResume(){
       var box=r('resume'); if(!box) return;
       var s=loadRun();
+      if(s&&s.invalid){
+        box.hidden=false;
+        box.innerHTML='<p><b>This saved test cannot be resumed.</b> It is outdated, damaged, or its questions changed. Start a new test to replace it, or discard this copy.</p>'+
+          '<div class="actions"><button type="button" class="linkbtn" data-act="discard">Discard saved test</button></div>';
+        return;
+      }
       if(s&&s.pending){
         var code=s.pending;
         (code==='general'?ensureGeneral:ensureState)(code,function(err){
@@ -554,7 +574,7 @@
       else if(act==='leave-save'){if(saveRun()){clearInterval(timer);view('setup');}else focus($('[data-act="leave-cancel"]'));}
       else if(act==='leave-discard'){clearRun();clearInterval(timer);view('setup');}
       else if(act==='leave-cancel') showLeave(false);
-      else if(act==='resume'){var sv=loadRun();if(sv&&!sv.pending)begin(sv);else syncResume();}
+      else if(act==='resume'){var sv=loadRun();if(sv&&!sv.pending&&!sv.invalid)begin(sv);else syncResume();}
       else if(act==='discard'){clearRun();syncResume();focus($('[data-act="start"]'));}
       else if(act==='flag') toggleFlag();
       else if(act==='grid') showGrid(true);
@@ -1008,8 +1028,7 @@
   // unfinished test saved on both devices the newer one wins. No personal data is in either side.
   var PROGRESS_FMT='passthelicense-progress';
   var ID_RE=/^[A-Z]{1,2}(?:-[A-Z]{2})?-\d{1,4}$/,RUN_RE=/^ptl-run:\/[a-z0-9\/-]*(?:#\d+)?$/;
-  function okRun(d){return d&&d.v===1&&Array.isArray(d.qs)&&d.qs.length>0&&d.qs.length<=500&&Number.isFinite(d.at)&&Date.now()-d.at<=30*864e5&&
-    d.qs.every(function(a){return Array.isArray(a)&&typeof a[0]==='string'&&ID_RE.test(a[0])&&Array.isArray(a[1]);});}
+  function okRun(d){return validSavedRun(d,function(a){return Array.isArray(a)&&ID_RE.test(a[0])&&Array.isArray(a[1])?a[1].length:0;});}
   function okHist(x){return x&&typeof x==='object'&&typeof x.exam==='string'&&typeof x.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}
   function collectProgress(){
     var runs={},feedback=false;
