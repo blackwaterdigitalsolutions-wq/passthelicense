@@ -17,6 +17,7 @@
   var STATES=window.STATES||{};
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function safeUrl(u){return /^https?:\/\//i.test(String(u||''))?u:'';}
   function label(q){return q.st?(STATES[q.st]||q.st)+' law / '+q.sec:q.line+' / '+q.sec;}
 
   function showHomeContinue(){
@@ -700,7 +701,7 @@
         var ok=it.pick===it.answer;
         ex.className='explain '+(ok?'ok':'no');
         ex.innerHTML='<b>'+(ok?'Correct':'Not quite. The answer is '+L[it.answer]+'.')+'</b>'+esc(q.e)+
-          (q.url?'<span class="source">Source: <a href="'+esc(q.url)+'" target="_blank" rel="nofollow noopener">'+esc(q.src)+'</a></span>':'')+
+          (safeUrl(q.url)?'<span class="source">Source: <a href="'+esc(safeUrl(q.url))+'" target="_blank" rel="nofollow noopener">'+esc(q.src)+'</a></span>':'')+
           '<button type="button" class="report linkbtn" data-report="'+esc(q.id)+'">Report a problem with this question ('+esc(q.id)+')</button>';
         ex.hidden=false;
       } else ex.hidden=true;
@@ -741,7 +742,7 @@
           '<div class="ra'+(x.pick===x.answer?' correct':'')+'">Your answer: '+(x.pick===null?'No answer':L[x.pick]+'. '+esc(x.choices[x.pick]))+'</div>'+
           '<div class="rc">Correct answer: '+L[x.answer]+'. '+esc(x.choices[x.answer])+'</div>'+
           '<p class="re">'+esc(q.e)+'</p>'+
-          (q.url?'<p class="cite">Source: <a href="'+esc(q.url)+'" target="_blank" rel="nofollow noopener">'+esc(q.src||'Official source')+'</a></p>':'')+
+          (safeUrl(q.url)?'<p class="cite">Source: <a href="'+esc(safeUrl(q.url))+'" target="_blank" rel="nofollow noopener">'+esc(q.src||'Official source')+'</a></p>':'')+
           '<button type="button" class="report linkbtn" data-report="'+esc(q.id)+'">Report a problem with this question ('+esc(q.id)+')</button></li>';
       }).join('');
     }
