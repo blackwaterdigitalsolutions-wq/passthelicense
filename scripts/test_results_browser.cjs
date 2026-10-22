@@ -72,6 +72,10 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   assert.match(t.rofficial,/Your 0% on this set is below that mark\. A practice set does not predict a real exam result\./,t.all);
   assert.ok(!/70/.test(t.rofficial)&&!bad.test(t.all),t.all);
   assert.match(t.rtarget,/study target is 80%.*not an official passing score/,t.all);
+  // issue #292: compact strip, plain numbers in reading order, nothing focusable added
+  const marks=async()=>page.locator('[data-r=rmarks] > div').evaluateAll(ds=>ds.map(d=>d.querySelector('dt').textContent+'='+d.querySelector('dd').firstChild.textContent));
+  assert.deepEqual(await marks(),['Your score=0%','Official pass mark=60%','Our study target=80%']);
+  assert.equal(await page.locator('[data-r=rmarks] a,[data-r=rmarks] button,[data-r=rmarks] [tabindex]').count(),0);
   await shot('california-full-mix');
   // 3b. issue #297: with the clipboard allowed the line is copied and the fallback box stays hidden
   await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin});
@@ -87,6 +91,7 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   assert.match(t.rofficial,/60%\. Short, narrow, and review sets are not comparable/,t.all);
   assert.ok(!/below that mark|at or above/.test(t.rofficial),t.all);
   assert.match(t.rscope,/California law questions?\. No general questions were included\./,t.all);
+  assert.equal(await page.locator('[data-r=rmarks]').isVisible(),false,'short narrow set has no strip');
   await shot('california-state-only');
   // 5. state with no verified single-percentage requirement: neutral fallback
   await go('/states/alabama-life-and-health-practice-exam.html');
@@ -94,6 +99,7 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   await seg('mode','exam');await seg('count','100');await seg('timer','off');
   await page.locator('[data-act=start]').click();await submit();t=await text();
   assert.match(t.rofficial,/Passing scores differ by state and license/,t.all);assert.ok(!bad.test(t.all),t.all);
+  assert.deepEqual(await marks(),['Your score=0%','Our study target=80%']);
   await shot('unknown-threshold');
   // 6. layout at 320 and 1280: no horizontal overflow on results
   for(const w of [320,1280]){await page.setViewportSize({width:w,height:900});

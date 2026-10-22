@@ -181,7 +181,12 @@
     if(!o.official) official='Passing scores differ by state and license. Check your exam provider\'s candidate handbook for the official requirement.';
     else if(!comparable) official='Official '+o.official.name+' passing score: '+o.official.pct+'%. Short, narrow, and review sets are not comparable to the full exam, so your score is not compared to it.';
     else official='Official '+o.official.name+' passing score: '+o.official.pct+'%. Your '+o.pct+'% on this set is '+(o.pct>=o.official.pct?'at or above':'below')+' that mark. A practice set does not predict a real exam result.';
-    return {tone:tone,noun:noun,broad:broad,comparable:comparable,
+    // Issue #292: a scannable strip of plain numbers, only on broad sets where they mean something.
+    // The official mark appears in it only when it is comparable; the sentences below keep the caveats.
+    var marks=broad?[{k:'Your score',v:o.pct+'%',d:o.correct+' of '+o.n+' on this set'}]:[];
+    if(broad&&comparable) marks.push({k:'Official pass mark',v:o.official.pct+'%',d:o.official.name});
+    if(broad) marks.push({k:'Our study target',v:STUDY_TARGET+'%',d:'Our benchmark, not official'});
+    return {tone:tone,noun:noun,broad:broad,comparable:comparable,marks:marks,
       headline:{strong:'Strong score on this ',building:'Building momentum on this ',review:'More review will help on this '}[tone]+noun,
       color:{strong:'var(--ok)',building:'var(--link)',review:'var(--muted)'}[tone],
       seal:tone==='strong',sub:sub,scope:scopeText(o.items||[],o.states),target:target,official:official};
@@ -351,7 +356,7 @@
         '</div>'+
       '</div>'+
       '<div data-v="results" hidden>'+
-        '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></div></div></div>'+
+        '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></div></div></div>'+
         '<div class="ad-slot" data-ad="results"></div>'+
         '<div class="actions gap results-actions"><button type="button" class="btn" data-act="review-go" data-r="reviewgo"></button><button type="button" class="btn ghost" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="copyscore">Copy my score</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
         '<p class="results-jump" data-r="topicjump"><button type="button" class="linkbtn" data-act="topics-go">Jump to topic scores and drills</button></p>'+
@@ -773,6 +778,11 @@
       r('rsub').textContent=sub;
       r('rscope').textContent=res.scope+' License scope: '+run.scope.join(' and ')+'.'+(run.scopeNote?' '+run.scopeNote:'');
       r('rtarget').textContent=res.target;
+      var rm=r('rmarks');rm.textContent='';rm.hidden=!res.marks.length;
+      res.marks.forEach(function(m){
+        var div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd'),sm=document.createElement('small');
+        dt.textContent=m.k;dd.textContent=m.v;sm.textContent=m.d;dd.appendChild(sm);div.appendChild(dt);div.appendChild(dd);rm.appendChild(div);
+      });
       run.shareLine=shareLine({pct:pct,n:n,noun:res.noun,items:qs.map(function(x){return x.src;}),states:STATES,scope:run.scope});
       r('copystatus').textContent='';r('sharebox').hidden=true;
       var ro=r('rofficial'); ro.textContent=res.official;

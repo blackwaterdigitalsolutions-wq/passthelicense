@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Source for the per-state share images in site/src/og/ (1200x630, issue #306).
+     scripts/make_og_images.py fills the {placeholders} for each state page and renders it with a
+     headless browser; fonts come from site/src/fonts/. Same look as og-image.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Lexend";font-weight:400;src:url(lexend-400.woff2) format("woff2")}
+@font-face{font-family:"Lexend";font-weight:700;src:url(lexend-700.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;src:url(bricolage-grotesque-800.woff2) format("woff2")}
+html,body{margin:0}
+.c{width:1200px;height:630px;box-sizing:border-box;background:#1d2b6b;color:#fff;font-family:"Lexend",sans-serif;padding:64px 86px 0;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:16px}
+.brand svg{flex:none}
+.wm{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1}
+.by{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#c4ccec;margin-top:6px}
+.exam{display:inline-block;margin-top:46px;font-size:24px;font-weight:700;color:#141b3d;background:#ffe14d;padding:6px 16px;border-radius:8px}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:{h1_size}px;line-height:1.0;letter-spacing:-.035em;margin:22px 0 0;max-width:760px}
+.sub{font-size:27px;line-height:1.4;color:#c4ccec;margin:22px 0 0;max-width:720px}
+.url{position:absolute;left:86px;bottom:56px;font-weight:700;font-size:26px;color:#fff}
+.code{position:absolute;right:86px;top:206px;width:230px;height:230px;border-radius:50%;border:4px solid #ffe14d;display:grid;place-items:center;
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:104px;letter-spacing:-.02em;color:#ffe14d}
+</style>
+</head>
+<body>
+<div class="c">
+  <div class="brand">
+    <svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffffff"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#1d2b6b" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div class="wm">Pass the License</div><div class="by">by Blackwater Digital Solutions</div></div>
+  </div>
+  <div class="exam">{exam}</div>
+  <h1>{state}<br>practice exam</h1>
+  <p class="sub">Free questions with {state} insurance law mixed in, every answer explained.</p>
+  <div class="url">passthelicense.com</div>
+  <div class="code">{code}</div>
+</div>
+</body>
+</html>
