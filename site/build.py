@@ -51,6 +51,8 @@ SAMPLE_ID = 'L-073'  # question shown in the home page hero
 LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 20, 2026', 'terms.html': 'October 14, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2']
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
+OG_DIR = os.path.join(SRC, 'og')
+OG_FILES = set(os.listdir(OG_DIR)) if os.path.isdir(OG_DIR) else set()
 # Pass the License logo files (Check Seal, brand/pass-the-license/), copied to /assets/
 BRAND_FILES = ['logo-footer.svg', 'logo-mark.svg', 'logo-512.png', 'logo-light.svg', 'logo-dark.svg']
 
@@ -308,8 +310,6 @@ FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel=
 MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/>'
         '<circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/>'
         '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-OG_DIR = os.path.join(SRC, 'og')
-OG_FILES = set(os.listdir(OG_DIR)) if os.path.isdir(OG_DIR) else set()
 NAV = [('index.html', 'Home'), ('states.html', 'States'), ('topics.html', 'Study topics'), ('about.html', 'About')]
 MAIN = EXAMS[0]
 
