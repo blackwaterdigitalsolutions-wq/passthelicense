@@ -281,7 +281,7 @@
     var stateCodes=attrStates.length?attrStates.slice().sort(function(a,b){return (STATES[a]||a)<(STATES[b]||b)?-1:1;})
       :Object.keys(STATES).filter(function(c){return SQ.some(function(q){return q.st===c;});}).sort(function(a,b){return STATES[a]<STATES[b]?-1:1;});
     var opts={line:'all',mode:'practice',count:fixedSec?'all':'25',state:fixedState,content:'mix',timer:'on'};
-    var run=null,timer=null,reportReturn=null,reportID='';
+    var run=null,timer=null,reportReturn=null,reportID='',reportSession=0,reportRevision=0;
     var qid='quiz-question-'+(mount.uid=(mount.uid||0)+1),renderedQuestion=null,leaveFocus=null;
     // Build data ties sourced exam timing to a state and license scope. Missing or
     // ambiguous scope uses a labeled generic practice allowance.
@@ -862,9 +862,9 @@
     function openReport(id){
       // The ID comes from the question currently shown or the completed run.
       if(!run||!run.qs.some(function(x){return x.src.id===id;}))return;
-      reportReturn=document.activeElement;reportID=id;
+      reportReturn=document.activeElement;reportID=id;reportSession++;reportRevision=0;
       var box=r('report'),note=r('report-note'),status=r('report-status');
-      r('report-id').textContent=id;note.value='';status.textContent='';
+      r('report-id').textContent=id;note.value='';status.textContent='';$('[data-act="report-send"]').disabled=false;
       box.hidden=false;reportMail();box.scrollIntoView({block:'nearest'});focus(note);
     }
     function sendReport(){
@@ -872,15 +872,24 @@
       if(!value){status.textContent='Describe the problem before sending.';focus(note);return;}
       reportMail();
       if(!FEEDBACK_ENDPOINT){status.textContent='Reporting is unavailable right now. Try again later or use the email link below.';return;}
+      var id=reportID,session=reportSession,revision=reportRevision,draft=note.value;
+      // The reused form may be closed, reopened for even the same ID, or edited while awaiting a reply.
+      function active(){return session===reportSession&&!r('report').hidden;}
       button.disabled=true;status.textContent='Sending report...';
-      postJSON(FEEDBACK_ENDPOINT,{rating:'question report',question_id:reportID,note:value,page:location.pathname})
-        .then(function(){status.textContent='Report received for question '+reportID+'. Thank you.';note.value='';button.disabled=false;},
-          function(err){status.textContent=err==='slow_down'?'Too many reports. Wait a bit and try again, or use the email link below.':
+      postJSON(FEEDBACK_ENDPOINT,{rating:'question report',question_id:id,note:value,page:location.pathname})
+        .then(function(){
+          if(!active())return;
+          status.textContent='Report received for question '+id+'. Thank you.';
+          if(revision===reportRevision&&note.value===draft){note.value='';reportMail();}
+          button.disabled=false;
+        },function(err){
+          if(!active())return;
+          status.textContent=err==='slow_down'?'Too many reports. Wait a bit and try again, or use the email link below.':
             err==='bad_request'||err==='bad_report'?'Check the question ID and report text, then try again.':
             'The report was not delivered. Check your connection and try again, or use the email link below.';
             button.disabled=false;});
     }
-    root.addEventListener('input',function(e){if(e.target===r('report-note'))reportMail();});
+    root.addEventListener('input',function(e){if(e.target===r('report-note')){reportRevision++;reportMail();}});
     var api={choose:choose,next:next,flag:toggleFlag,isOn:function(){return !$('[data-v="quiz"]').hidden;}};
     // Character shortcuts belong only to the focused question/answer component.
     // Links, editing, other controls, the grid and the leave panel keep their native keys.
