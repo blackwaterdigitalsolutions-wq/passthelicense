@@ -14,6 +14,7 @@ Run: python3 build.py
 import csv, json, os, re, shutil, html, datetime, glob, posixpath
 from state_applicability import validate as validate_applicability
 import lastmod
+import guide_format
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
@@ -760,82 +761,35 @@ legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'Ho
 legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'Terms of use for Pass the License.',
       content('legal/terms.html', CONTACT=CONTACT))
 
-# ---------------------------------------------------------------- guides (issue #201)
-# Each guide is one plain-text file in content/guides/: "key: value" header lines, a line with
-# three dashes, then the article in a small Markdown subset (## and ### headings, - and 1. lists,
-# > note box, **bold**, [text](/page) links). Files starting with "_" are layout samples: always
-# noindex and never listed once the guides are live. Until the launch switch (#214) every guide
-# page and the index are noindex, out of the sitemap and not linked from the menu or footer.
-GUIDE_STAGES = ['Getting started', 'Studying', 'Exam week', 'After the exam']
+# ---------------------------------------------------------------- guides (issues #201, #206)
+# Each guide is one plain-text file in content/guides/ (format in guide_format.py, shared with
+# scripts/guide_pdf.py so the web page and the PDF always say the same thing). Files starting
+# with "_" are layout samples: always noindex and never listed once the guides are live. Until
+# the launch switch (#214) every guide page and the index are noindex, out of the sitemap and
+# not linked from anywhere.
+GUIDE_STAGES = guide_format.STAGES
 GUIDE_AUTHOR = load_json('guides/author.json')
 GUIDE_DIR = os.path.join(CONTENT, 'guides')
-GUIDE_PDF_DIR = os.path.join(SRC, 'guides')  # <slug>.pdf, added with issue #206
+GUIDE_PDF_DIR = os.path.join(SRC, 'guides')  # <slug>.pdf + <slug>.pdf.src, made by scripts/guide_pdf.py (#206)
 HIDDEN_PAGES = set()  # built but noindex and kept out of the sitemap (guides, retake rules) until GUIDES_LIVE
 
-def _guide_inline(s, p):
-    s = e(s)
-    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
-    def link(m):
-        text, url = m.group(1), html.unescape(m.group(2))
-        if url.startswith('/'):
-            path, frag = (url[1:].split('#', 1) + [''])[:2]
-            if path and '.' not in path.rsplit('/', 1)[-1]: path += '.html'
-            href = p + (path or 'index.html') + ('#' + frag if frag else '')
-            return f'<a href="{e(href)}">{text}</a>'
-        return f'<a href="{e(url)}" target="_blank" rel="nofollow noopener">{text}</a>'
-    return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, s)
-
-def guide_markdown(src, p, slot_after=2):
-    """The article body as HTML, plus its (id, heading) list for the table of contents.
-    The hidden guide-mid ad slot goes after the second ## section."""
-    out, toc, n_h2 = [], [], 0
-    for block in re.split(r'\n\s*\n', src.strip()):
-        lines = block.strip().split('\n')
-        first = lines[0]
-        if first.startswith('## '):
-            n_h2 += 1
-            if n_h2 == slot_after + 1: out.append('<div class="ad-slot" data-ad="guide-mid"></div>')
-            hid = slugify(first[3:])
-            toc.append((hid, first[3:].strip()))
-            out.append(f'<h2 id="{hid}">{_guide_inline(first[3:].strip(), p)}</h2>')
-            lines = lines[1:]
-            if not lines: continue
-            first = lines[0]
-        if first.startswith('### '):
-            out.append(f'<h3>{_guide_inline(first[4:].strip(), p)}</h3>')
-            lines = lines[1:]
-            if not lines: continue
-            first = lines[0]
-        if all(l.startswith('- ') for l in lines):
-            out.append('<ul>' + ''.join(f'<li>{_guide_inline(l[2:], p)}</li>' for l in lines) + '</ul>')
-        elif all(re.match(r'\d+\. ', l) for l in lines):
-            out.append('<ol>' + ''.join(f'<li>{_guide_inline(re.sub(r"^[0-9]+[.] ", "", l), p)}</li>' for l in lines) + '</ol>')
-        elif all(l.startswith('>') for l in lines):
-            out.append('<div class="note"><p>' + _guide_inline(' '.join(l.lstrip('> ').strip() for l in lines), p) + '</p></div>')
-        else:
-            out.append('<p>' + _guide_inline(' '.join(l.strip() for l in lines), p) + '</p>')
-    if n_h2 <= slot_after: out.append('<div class="ad-slot" data-ad="guide-mid"></div>')
-    return '\n'.join(out), toc
+def guide_source_hash(path):
+    """What a guide PDF was made from; a mismatch means the PDF is out of date."""
+    import hashlib
+    h = hashlib.sha256()
+    for f in (path, os.path.join(GUIDE_DIR, 'author.json')):
+        with open(f, 'rb') as fh: h.update(fh.read())
+    return h.hexdigest()
 
 def load_guides():
     guides = []
     for path in sorted(glob.glob(os.path.join(GUIDE_DIR, '*.txt'))):
         name = os.path.basename(path)[:-4]
-        head, sep, body = _read(path).partition('\n---\n')
-        if not sep: raise SystemExit(f'Guide {name}: missing the --- line between header and article')
-        meta = {}
-        for line in head.split('\n'):
-            if line.strip():
-                k, _, v = line.partition(':')
-                meta[k.strip()] = v.strip()
-        for k in ('title', 'stage', 'updated', 'summary', 'description', 'quick'):
-            if not meta.get(k): raise SystemExit(f'Guide {name}: missing "{k}"')
-        if meta['stage'] not in GUIDE_STAGES: raise SystemExit(f'Guide {name}: stage must be one of {GUIDE_STAGES}')
-        g = dict(meta, slug=name.lstrip('_'), sample=name.startswith('_'), body=body,
-                 h1=meta.get('h1') or meta['title'].split(' | ')[0], order=int(meta.get('order') or 50),
-                 date=datetime.date.fromisoformat(meta['updated']),
-                 related=[r.strip() for r in meta.get('related', '').split(',') if r.strip()])
+        g = guide_format.parse(path, name)
+        g.update(slug=name.lstrip('_'), sample=name.startswith('_'), order=int(g.get('order') or 50), src=path)
         g['page'] = f"guides/{g['slug']}.html"
+        if GUIDES_LIVE and not g['sample'] and g['has_placeholders']:
+            raise SystemExit(f"Guide {name}: still has [TREVOR: ...] placeholders; finish or remove them before launch")
         guides.append(g)
     return guides
 
@@ -846,11 +800,35 @@ for g in GUIDES:
     for r in ([g['next']] if g.get('next') else []) + g['related']:
         if r not in _gby: raise SystemExit(f"Guide {g['slug']}: links to unknown guide '{r}'")
 
+def guide_pdf_ok(g):
+    pdf = os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf')
+    if g['sample'] or not os.path.exists(pdf): return False
+    try: made_from = open(pdf + '.src').read().strip()
+    except OSError: made_from = ''
+    if made_from != guide_source_hash(g['src']):
+        msg = f"Guide PDF {g['slug']}.pdf is out of date; run python3 scripts/guide_pdf.py {g['slug']}"
+        if GUIDES_LIVE: raise SystemExit(msg)
+        print('Warning: ' + msg + ' (Download button left off)')
+        return False
+    return True
+
+def _guide_link(p):
+    def link(url):
+        if url.startswith('/'):
+            path, frag = (url[1:].split('#', 1) + [''])[:2]
+            if path.endswith('/'): path += 'index'
+            if path and '.' not in path.rsplit('/', 1)[-1]: path += '.html'
+            return p + (path or 'index.html') + ('#' + frag if frag else ''), False
+        if url.startswith(SITE + '/'):
+            return link(url[len(SITE):])[0], False
+        return url, True
+    return link
+
 def _avatar(p, size):
     a = GUIDE_AUTHOR
     if os.path.exists(os.path.join(SRC, 'img', a['headshot'])):
         return f'<img class="avatar" src="{p}assets/{a["headshot"]}" alt="{e(a["name"])}" width="{size}" height="{size}">'
-    initials = ''.join(w[0] for w in a['name'].split()[:2])
+    initials = ''.join(w[0] for w in a['name'].replace('.', '').split() if len(w) > 1)[:2]
     return f'<span class="avatar" style="width:{size}px;height:{size}px" aria-hidden="true">{initials}</span>'
 
 def _guide_card(p, g):
@@ -858,21 +836,29 @@ def _guide_card(p, g):
 
 for g in GUIDES:
     p = '../'
-    article, toc = guide_markdown(g['body'], p)
-    toc_html = ('<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>' +
-                ''.join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc) + '</ol></nav>') if len(toc) >= 4 else ''
+    link = _guide_link(p)
+    toc, n_h2 = [], [0]
+    def _slot():  # one hidden ad placeholder before the third section
+        n_h2[0] += 1
+        return '<div class="ad-slot" data-ad="guide-mid"></div>' if n_h2[0] == 3 else ''
+    article = guide_format.article(g, link, toc=toc, show_placeholders=True, h2_hook=_slot)
+    if n_h2[0] < 3: article += '\n<div class="ad-slot" data-ad="guide-mid"></div>'
+    toc_html = ('<aside class="rail plain toc"><p class="rh">On this page</p><ol>' +
+                ''.join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc) + '</ol></aside>') if len(toc) >= 4 else ''
     nxt = _gby.get(g.get('next', ''))
     next_box = (f'<div class="next-guide"><span class="muted">Next in this series</span>{_guide_card(p, nxt)}</div>' if nxt else '')
     rel = [_gby[r] for r in g['related']]
     related = ('<div class="related"><h2>Related guides</h2>' + ''.join(_guide_card(p, r) for r in rel) + '</div>') if rel else ''
-    has_pdf = os.path.exists(os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf'))
-    pdf_btn = (f'<p class="pdf-dl"><a class="btn ghost" href="{p}assets/guides/{g["slug"]}.pdf" download>Download PDF</a></p>' if has_pdf else '')
+    pdf_btn = (f'<p class="pdf-dl"><a class="btn ghost" href="{p}assets/guides/{g["slug"]}.pdf" download>Download the PDF</a>'
+               f'<span class="muted">Printable, 3 pages</span></p>' if guide_pdf_ok(g) else '')
     date_txt = f"{g['date'].strftime('%B')} {g['date'].day}, {g['date'].year}"
     items = [('guides/index.html', 'Guides'), (g['page'], g['h1'])]
-    body = body_template('guide.html', crumbs=crumbs(p, items[:1] + [(None, g['h1'])]), stage=e(g['stage']), h1=e(g['h1']),
-        summary=e(g['summary']), author=e(GUIDE_AUTHOR['name']), credential=e(GUIDE_AUTHOR['credential']), bio=e(GUIDE_AUTHOR['bio']),
-        updated=date_txt, updated_iso=g['date'].isoformat(), quick=_guide_inline(g['quick'], p), toc=toc_html, article=article,
-        pdf_btn=pdf_btn, next_box=next_box, related=related, avatar_sm=_avatar(p, 44), avatar_lg=_avatar(p, 88))
+    body = body_template('guide.html', crumbs=crumbs(p, items[:1] + [(None, g['h1'])]), stage=e(g['stage']),
+        h1=guide_format.h1_html(g), timeline=guide_format.timeline_html(g),
+        author=e(GUIDE_AUTHOR['name']), credential=GUIDE_AUTHOR['credential_html'], bio=e(GUIDE_AUTHOR['bio']),
+        updated=date_txt, updated_iso=g['date'].isoformat(), mins=max(1, round(guide_format.word_count(g) / 220)),
+        quick=guide_format.inline(g['quick'], link), toc=toc_html, article=article,
+        pdf_btn=pdf_btn, next_box=next_box, related=related, avatar_sm=_avatar(p, 44), avatar_lg=_avatar(p, 52))
     art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['h1'], 'description': g['description'],
            'datePublished': g['date'].isoformat(), 'dateModified': g['date'].isoformat(),
            'author': {'@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'jobTitle': GUIDE_AUTHOR['credential']},
@@ -980,7 +966,7 @@ open(os.path.join(DIST, 'site.webmanifest'), 'w').write(json.dumps({
 if os.path.exists(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot'])):
     shutil.copy(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot']), os.path.join(DIST, 'assets', GUIDE_AUTHOR['headshot']))
 for g in GUIDES:  # guide PDFs (issue #206); no ads in PDFs
-    if os.path.exists(os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf')):
+    if guide_pdf_ok(g):
         shutil.copy(os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf'), os.path.join(DIST, 'assets', 'guides', g['slug'] + '.pdf'))
 for lg in (BW_LOGO, BW_LOGO_DARK):
     if os.path.exists(os.path.join(SRC, lg)):
