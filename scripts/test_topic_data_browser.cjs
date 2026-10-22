@@ -79,7 +79,7 @@ const OWN='/topics/life-annuities.html',OTHER='/topics/life-policy-types.html';
   const fixture=qs=>({...ownRun,at:Date.now(),i:0,qs});
   await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),fixture(items));
   requests=[];await page.reload();await page.locator('[data-act=resume]').waitFor({state:'visible'});
-  assert.ok(requests.includes('/assets/q-life-health.js'),'resume loads the exam file lazily: '+requests);
+  assert.ok(requests.includes('/assets/q-life-health.js'),'resume loads the exam file lazily: '+JSON.stringify({requests,resume:await page.locator('[data-r=resume]').innerText(),saved:await key()}));
   assert.match(await page.locator('[data-r=resume]').innerText(),/0 of 5 answered/);
   await page.locator('[data-act=resume]').click();
   assert.match(await page.locator('[data-r=count]').innerText(),/Question 1 of 5/);
