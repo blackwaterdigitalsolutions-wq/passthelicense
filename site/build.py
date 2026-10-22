@@ -308,6 +308,8 @@ FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel=
 MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/>'
         '<circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/>'
         '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+OG_DIR = os.path.join(SRC, 'og')
+OG_FILES = set(os.listdir(OG_DIR)) if os.path.isdir(OG_DIR) else set()
 NAV = [('index.html', 'Home'), ('states.html', 'States'), ('topics.html', 'Study topics'), ('about.html', 'About')]
 MAIN = EXAMS[0]
 
@@ -348,6 +350,11 @@ def _quiz_scripts(body, p):
 
 def page(path, title, desc, body, active='', schema=None, noindex=False):
     p = '../' * path.count('/')
+    # Issue #306: state pages share a picture of their own (site/src/og/<page name>.png, made by
+    # scripts/make_og_images.py and committed); every other page, or a state page without one, uses og-image.png.
+    og_name = posixpath.basename(path)[:-5] + '.png'
+    og_image = (f'{SITE}/assets/og/{og_name}' if path.startswith('states/') and og_name in OG_FILES
+                else f'{SITE}/assets/og-image.png')
     canon = SITE + '/' + ('' if path == 'index.html' else path[:-5])
     nav = ''.join(f'<a href="{p}{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in NAV)
     # with more than one exam live, "Practice now" opens the homepage exam picker
@@ -365,7 +372,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     return template('page.html', title=e(title), desc=e(desc),
                     robots_or_canonical='<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">',
                     canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
-                    GA_SCRIPT=GA_SCRIPT, MARK=MARK, nav=nav, body=body, col_tests=col_tests, states_h=states_h,
+                    GA_SCRIPT=GA_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
                     col_states=col_states, col_topics=col_topics, year=TODAY.year,
                     bw_credit_footer=bw_credit(p, on_dark=True), qjs=qjs,
                     EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
@@ -763,6 +770,9 @@ for f in FONT_FILES:
 for f in IMG_FILES:
     dest = os.path.join(DIST, 'assets', f) if f == 'og-image.png' else os.path.join(DIST, f)
     shutil.copy(os.path.join(SRC, 'img', f), dest)
+if OG_FILES:
+    os.makedirs(os.path.join(DIST, 'assets', 'og'))
+    for f in OG_FILES: shutil.copy(os.path.join(OG_DIR, f), os.path.join(DIST, 'assets', 'og', f))
 for f in BRAND_FILES:
     shutil.copy(os.path.join(SRC, 'img', f), os.path.join(DIST, 'assets', f))
 # web app manifest: name and icons for "Add to Home Screen" on phones
