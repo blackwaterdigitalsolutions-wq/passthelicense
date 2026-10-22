@@ -81,7 +81,8 @@ nav.main a.cta:hover{background:var(--hl-2)}
 .btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 :root[data-theme="dark"] .btn{background:#2f44b0;border-color:#2f44b0}
 :root[data-theme="dark"] .btn:hover{background:#3b52c8;border-color:#3b52c8}
-:root[data-theme="dark"] .btn.ghost{border-color:var(--line)}
+:root[data-theme="dark"] .btn.ghost{background:transparent;color:var(--ink);border-color:#4b568f}
+:root[data-theme="dark"] .btn.ghost:hover{background:var(--wash);border-color:var(--ink);color:var(--ink)}
 :root[data-theme="dark"] .btn.go{background:var(--hl);border-color:#141b3d;color:#141b3d}
 :root[data-theme="dark"] .btn.go:hover{background:var(--hl-2);border-color:#141b3d;color:#141b3d}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
