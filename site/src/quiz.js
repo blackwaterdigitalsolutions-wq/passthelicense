@@ -131,7 +131,7 @@
     return '<h3 class="history-title">Recent scores on this device</h3>'+summary+
       '<p class="muted history-note">Comparisons require the same lines, state and question mix, question count, and timer settings. Older/unspecified attempts are not compared. Scores describe these practice sets.</p>'+
       '<ol class="history-list">'+rows+'</ol>'+
-      '<button type="button" class="linkbtn" data-act="clearhist">Clear history</button>';
+      '<button type="button" class="linkbtn" data-act="clearhist">Clear history</button> <a class="linkbtn" href="/progress">Move my progress to another device</a>';
   }
   function loadMissed(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
   function saveMissed(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(-500)));}catch(e){}}
@@ -979,6 +979,92 @@
     q.addEventListener('input',update); if(ex)ex.addEventListener('change',update);
     f.addEventListener('submit',function(ev){ev.preventDefault();});
     f.addEventListener('reset',function(){setTimeout(function(){update();q.focus();},0);});
+  });
+
+  // Move progress between devices with a file (issue #296). No accounts: "Save my progress" downloads what
+  // this browser has saved (missed IDs, score history, unfinished runs, the feedback flag); "Load progress"
+  // checks the file and merges it in. Nothing is replaced, duplicate scores are skipped, and for an
+  // unfinished test saved on both devices the newer one wins. No personal data is in either side.
+  var PROGRESS_FMT='passthelicense-progress';
+  var ID_RE=/^[A-Z]{1,2}(?:-[A-Z]{2})?-\d{1,4}$/,RUN_RE=/^ptl-run:\/[a-z0-9\/-]*(?:#\d+)?$/;
+  function okRun(d){return d&&d.v===1&&Array.isArray(d.qs)&&d.qs.length>0&&d.qs.length<=500&&Number.isFinite(d.at)&&Date.now()-d.at<=30*864e5&&
+    d.qs.every(function(a){return Array.isArray(a)&&typeof a[0]==='string'&&ID_RE.test(a[0])&&Array.isArray(a[1]);});}
+  function okHist(x){return x&&typeof x==='object'&&typeof x.exam==='string'&&typeof x.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}
+  function collectProgress(){
+    var runs={},feedback=false;
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&RUN_RE.test(k)){var d=null;try{d=JSON.parse(localStorage.getItem(k));}catch(e){}if(okRun(d))runs[k.slice(8)]=d;}}
+      feedback=!!localStorage.getItem('ptl-feedback');}catch(e){}
+    return {format:PROGRESS_FMT,v:1,saved:new Date().toISOString(),
+      missed:loadMissed().filter(function(id){return typeof id==='string'&&ID_RE.test(id);}),history:loadHist(),runs:runs,feedback:feedback};
+  }
+  // Returns {added:{...}} or throws a plain-English message.
+  function mergeProgress(text){
+    var d;
+    try{d=JSON.parse(text);}catch(e){throw 'This file could not be read. Pick the .json file you saved with "Save my progress".';}
+    if(!d||d.format!==PROGRESS_FMT)throw 'This is not a Pass the License progress file. Pick the file you saved with "Save my progress".';
+    if(d.v!==1)throw 'This progress file is from a newer version of the site. Reload this page and try again.';
+    var added={missed:0,history:0,runs:0,skippedRuns:0},failed=false;
+    function put(k,v){try{localStorage.setItem(k,v);if(localStorage.getItem(k)!==v)failed=true;}catch(e){failed=true;}}
+    // missed: union, newest kept within the 500 cap
+    var have=loadMissed(),inMissed={};have.forEach(function(id){inMissed[id]=1;});
+    (Array.isArray(d.missed)?d.missed:[]).forEach(function(id){if(typeof id==='string'&&ID_RE.test(id)&&!inMissed[id]){have.push(id);inMissed[id]=1;added.missed++;}});
+    if(added.missed)put(KEY,JSON.stringify(have.slice(-500)));
+    // history: exact duplicates skipped, then ordered by date (stable), newest 20 kept
+    var hist=loadHist(),seen={};hist.forEach(function(x){seen[JSON.stringify(x)]=1;});
+    (Array.isArray(d.history)?d.history:[]).forEach(function(x){if(!okHist(x))return;var k=JSON.stringify(x);if(!seen[k]){seen[k]=1;hist.push(x);added.history++;}});
+    if(added.history){
+      hist=hist.map(function(x,i){return [x,i];}).sort(function(a,b){return a[0].d<b[0].d?-1:a[0].d>b[0].d?1:a[1]-b[1];}).map(function(p){return p[0];});
+      put(HKEY,JSON.stringify(hist.slice(-20)));
+    }
+    // unfinished tests: one per page; keep whichever was saved more recently
+    var runs=d.runs&&typeof d.runs==='object'?d.runs:{};
+    Object.keys(runs).forEach(function(path){
+      var k='ptl-run:'+path,r=runs[path];
+      if(!RUN_RE.test(k)||!okRun(r)){added.skippedRuns++;return;}
+      var cur=null;try{cur=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
+      if(cur&&Number.isFinite(cur.at)&&cur.at>=r.at)return;
+      put(k,JSON.stringify(r));added.runs++;
+    });
+    if(d.feedback===true){var had=false;try{had=!!localStorage.getItem('ptl-feedback');}catch(e){}if(!had)put('ptl-feedback','1');}
+    if(failed)throw 'This browser would not save the progress (storage may be full, blocked, or in a private window). Nothing you had before was removed.';
+    return added;
+  }
+  document.querySelectorAll('[data-progress-tools]').forEach(function(box){
+    var status=box.querySelector('[data-pt-status]'),count=box.querySelector('[data-pt-count]'),file=box.querySelector('[data-pt-file]');
+    function say(msg,bad){status.textContent=msg;status.className='pt-status'+(bad?' bad':' ok');}
+    function showCount(){
+      var p=collectProgress(),n=Object.keys(p.runs).length;
+      count.textContent=(p.missed.length||p.history.length||n)?'On this device: '+plural(p.missed.length,'missed question')+', '+plural(p.history.length,'recent score')+', '+plural(n,'unfinished test')+'.':'Nothing is saved on this device yet. Take a practice test first.';
+    }
+    var storageOk=true;try{localStorage.setItem('ptl-probe','1');localStorage.removeItem('ptl-probe');}catch(e){storageOk=false;}
+    if(!storageOk)say('This browser is blocking saved data (often a private window or a privacy setting), so progress cannot be saved or loaded here.',true);
+    showCount();
+    box.querySelector('[data-pt-save]').addEventListener('click',function(){
+      var p=collectProgress(),n=Object.keys(p.runs).length;
+      if(!p.missed.length&&!p.history.length&&!n){say('Nothing to save yet. Take a practice test on this device first.',true);return;}
+      try{
+        var blob=new Blob([JSON.stringify(p)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+        a.href=url;a.download='pass-the-license-progress-'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(url);},4000);
+        say('Saved. Look for '+a.download+' in your downloads, then load it on your other device.');
+      }catch(e){say('This browser could not create the file. Try another browser.',true);}
+    });
+    file.addEventListener('change',function(){
+      var f=file.files&&file.files[0];if(!f)return;
+      if(f.size>2e6){say('That file is too large to be a progress file. Pick the file you saved with "Save my progress".',true);file.value='';return;}
+      var rd=new FileReader();
+      rd.onload=function(){
+        try{
+          var a=mergeProgress(String(rd.result||''));
+          var parts=[plural(a.missed,'missed question'),plural(a.history,'score'),plural(a.runs,'unfinished test')];
+          var skipped=a.skippedRuns?' '+plural(a.skippedRuns,'unfinished test')+(a.skippedRuns===1?' was':' were')+' skipped (older than 30 days or damaged).':'';
+          say((a.missed||a.history||a.runs?'Loaded. Added '+parts.join(', ')+'.':'This device already had everything in that file, so nothing new was added.')+skipped);
+        }catch(err){say(typeof err==='string'?err:'This file could not be loaded.',true);}
+        file.value='';showCount();
+      };
+      rd.onerror=function(){say('This file could not be read. Try picking it again.',true);file.value='';};
+      rd.readAsText(f);
+    });
   });
 
   // footer newsletter signup (issue #91). Posts to EMAIL_ENDPOINT (/api/subscribe, saved in D1).
