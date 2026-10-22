@@ -77,9 +77,11 @@ const OWN='/topics/life-annuities.html',OTHER='/topics/life-policy-types.html';
   const ownRun=await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
   const ownItems=ownRun.qs.slice(0,2),items=ownItems.concat(other);
   const fixture=qs=>({...ownRun,at:Date.now(),i:0,qs});
-  await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),fixture(items));
-  requests=[];await page.reload();await page.locator('[data-act=resume]').waitFor({state:'visible'});
-  assert.ok(requests.includes('/assets/q-life-health.js'),'resume loads the exam file lazily: '+JSON.stringify({requests,resume:await page.locator('[data-r=resume]').innerText(),saved:await key()}));
+  // Navigate away before replacing storage: pagehide saves the active OWN run.
+  await page.goto(origin+'/');
+  await page.evaluate(d=>localStorage.setItem('ptl-run:/topics/life-annuities.html',JSON.stringify(d)),fixture(items));
+  requests=[];await go(OWN);await page.locator('[data-act=resume]').waitFor({state:'visible'});
+  assert.ok(requests.includes('/assets/q-life-health.js'),'resume loads the exam file lazily: '+requests);
   assert.match(await page.locator('[data-r=resume]').innerText(),/0 of 5 answered/);
   await page.locator('[data-act=resume]').click();
   assert.match(await page.locator('[data-r=count]').innerText(),/Question 1 of 5/);
