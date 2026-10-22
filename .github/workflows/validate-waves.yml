@@ -3,9 +3,9 @@ name: Validate question waves
 on:
   push:
     branches: [main]
-    paths: ['incoming/**']
+    paths: ['incoming/**', 'functions/**', 'db/**']
   pull_request:
-    paths: ['incoming/**', 'question-bank/**', 'scripts/**', 'site/**', '.github/workflows/validate-waves.yml']
+    paths: ['incoming/**', 'question-bank/**', 'scripts/**', 'site/**', 'functions/**', 'db/**', '.github/workflows/validate-waves.yml']
 
 jobs:
   validate:
@@ -38,3 +38,5 @@ jobs:
           node scripts/test_history.cjs
           node scripts/test_results_copy.cjs
           node scripts/test_subscribe_sync.mjs
+          node scripts/test_api_handlers.mjs
+          python3 scripts/test_api_schema.py
