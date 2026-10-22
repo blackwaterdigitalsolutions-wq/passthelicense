@@ -931,6 +931,40 @@
     update();
   });
 
+  // Study topics filter (issue #244). The form ships hidden; with JavaScript it narrows the topic links by
+  // text and, with more than one exam, by exam. State-law directories hide while a search is typed and come
+  // back on Clear. Without JavaScript the page stays a full list of plain links.
+  document.querySelectorAll('[data-topic-filter]').forEach(function(f){
+    var q=f.querySelector('[data-tf-q]'),ex=f.querySelector('[data-tf-exam]'),status=f.querySelector('[data-tf-status]');
+    var secs=Array.prototype.slice.call(document.querySelectorAll('.exam-sec'));
+    function norm(t){return (t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+    function name(a){var n=a.firstChild;return n&&n.nodeType===3?n.nodeValue:a.textContent;}
+    function update(){
+      var term=norm(q.value),scope=ex?ex.value:'',shown=0,total=0;
+      secs.forEach(function(sec){
+        var inScope=!scope||sec.id===scope,secShown=0;
+        sec.querySelectorAll('.tgroup[id]').forEach(function(g){
+          var h=g.querySelector('h2,h3'),groupHit=term&&norm(h&&h.textContent).indexOf(term)===0,gShown=0;
+          g.querySelectorAll('.tlist a').forEach(function(a){
+            var hit=inScope&&(!term||groupHit||norm(name(a)).indexOf(term)>-1);
+            a.hidden=!hit; if(inScope)total++; if(hit){gShown++;shown++;}
+          });
+          g.hidden=!gShown&&!!(term||!inScope); secShown+=gShown;
+        });
+        sec.querySelectorAll('.sdir').forEach(function(d){d.hidden=!!term;});
+        sec.hidden=!inScope||(!!term&&!secShown);
+      });
+      var label=ex&&scope?ex.options[ex.selectedIndex].text+' ':'';
+      if(!term&&!scope)status.textContent='';
+      else if(shown)status.textContent=shown+' of '+total+' '+label+(total===1?'topic':'topics')+' shown.';
+      else{status.textContent='No '+label+'topics match "'+q.value.trim()+'". ';var b=document.createElement('button');b.type='button';b.className='linkish';b.textContent='Clear the search';b.addEventListener('click',function(){f.reset();});status.appendChild(b);}
+    }
+    f.hidden=false;
+    q.addEventListener('input',update); if(ex)ex.addEventListener('change',update);
+    f.addEventListener('submit',function(ev){ev.preventDefault();});
+    f.addEventListener('reset',function(){setTimeout(function(){update();q.focus();},0);});
+  });
+
   // footer newsletter signup (issue #91). Posts to EMAIL_ENDPOINT (/api/subscribe, saved in D1).
   // If the save fails it offers an email link instead; with no endpoint set it opens a prefilled email.
   document.querySelectorAll('[data-newsletter]').forEach(function(f){

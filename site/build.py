@@ -537,7 +537,13 @@ def test_faqs(x):
             (f[3]['q'], f[3]['a'])]
 def test_page(fname, x, lines, label, h1, title, desc, intro):
     tops = [t for t in TOPICS if t['line'] in lines]
-    tlinks = ''.join(f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{plural(t["n"], "question")}</span></a>' for t in tops)
+    link = lambda t: f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{plural(t["n"], "question")}</span></a>'
+    if len(lines) > 1:  # issue #244: combined pages keep their Life/Health or Property/Casualty grouping
+        tlinks = ''.join(f'<div class="tgroup"><h3>{e(l)}</h3><div class="tlist">{"".join(link(t) for t in tops if t["line"] == l)}</div></div>'
+                         for l in lines if any(t['line'] == l for t in tops))
+    else:
+        tlinks = '<div class="tlist">' + ''.join(link(t) for t in tops) + '</div>'
+
     states_block = (f'''<section class="block"><h2>Practice for your state</h2><p class="sub">State pages mix these questions with that state's insurance laws.</p>{state_quick('', x)}</section>''' if x['states'] else
                     f'''<section class="block"><h2>State law</h2>{state_soon('', x)}</section>''')
     base_faqs = test_faqs(x)
@@ -577,17 +583,28 @@ for t in TOPICS:
         f"{t['n']} free {t['line'].lower()} insurance exam practice {noun(t['n'], 'question')} on {t['sec'].lower()}, with answers and explanations.",
         body, 'topics.html', [crumb_schema([('topics.html', 'Study topics'), (fname, t['sec'])])])
 
+def topic_filter(exams):
+    """Issue #244: a text filter for the Study topics page, with an exam scope when more than one exam is live.
+    Hidden in the HTML and shown by quiz.js, so without JavaScript the page is the full list of plain links."""
+    scope = ('<label class="tf-scope"><span>Exam</span><select data-tf-exam><option value="">All exams</option>' +
+             ''.join(f'<option value="{x["slug"]}">{e(x["name"])}</option>' for x in exams) + '</select></label>') if len(exams) > 1 else ''
+    return ('<form class="tfilter" data-topic-filter role="search" aria-label="Find a study topic" hidden>'
+            '<label class="tf-q"><span>Find a topic</span><input type="search" data-tf-q autocomplete="off" placeholder="For example: annuities, flood, HIPAA"></label>'
+            f'{scope}<button type="reset" class="btn ghost" data-tf-reset>Clear</button>'
+            '<p class="tf-status" data-tf-status role="status" aria-live="polite"></p></form>')
+
 def exam_section(p, x):
     """One exam's part of the Study topics page: its topics, then its state law."""
     n_top = sum(t['line'] in x['lines'] for t in TOPICS)
     return body_template('topics_exam_section.html', exam_slug=x['slug'], name=e(x['name']),
         n_questions=plural(x['n'], 'question'), n_topics=plural(n_top, 'topic'), p=p, exam_page=x['page'],
         name_lower=e(x['name'].lower()), topic_grid=topic_grid(p, x),
+        state_count=('Pick your state: all 50 states plus DC' if complete(x) else f"Pick your state: {plural(len(x['states']), 'state')}") if x['states'] else 'Coming soon',
         state_note='<p class="note">State law questions live on each state page, mixed with these general questions the way the real exam is built.</p>' if x['states'] else '',
         state_law=state_law(p, x))
 
 body = body_template('topics.html', crumbs=crumbs('', [(None, 'Study topics')]),
-    scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(EXAMS),
+    scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(EXAMS), topic_filter=topic_filter(EXAMS),
     exam_sections=''.join(exam_section('', x) for x in EXAMS))
 FILES['topics.html'] = page('topics.html', 'Insurance Exam Study Topics | Pass the License',
     'Study every topic on the insurance licensing exam, with free practice questions, answers, and explanations.',
@@ -657,7 +674,11 @@ for s in STATES:
             verified_day=d.day, verified_year=d.year, dept_link=dept_link, sources=sources)
         faqs = [(f['q'], f['a'], f['source'], f['url']) for f in st['faqs']] + faqs
     pass_attr = (lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))
-    body = body_template('state.html', crumbs=crumbs(p, [(f"states.html#{x['slug']}", 'States'), (None, nm)]),
+    # Issue #244: on-page shortcuts. Licensing facts only when the verified facts block is shown.
+    onpage = [('practice', 'Practice')] + ([('licensing', 'Licensing facts')] if facts_block else []) + \
+             [('state-law', 'State law questions'), ('keep-studying', 'Topics'), ('faqs', 'FAQs')]
+    onpage_html = '<nav class="jump onpage" aria-label="On this page">' + ''.join(f'<a href="#{a}">{t}</a>' for a, t in onpage) + '</nav>'
+    body = body_template('state.html', crumbs=crumbs(p, [(f"states.html#{x['slug']}", 'States'), (None, nm)]), onpage=onpage_html,
         nm=e(nm), exam_name_lower=e(x['name'].lower()), general_count=plural(x['n'], 'general question'),
         state_count=plural(s['n'], e(nm) + ' state law question'), exam_slug=x['slug'],
         lines_attr=e(','.join(x['lines'])), code=s['code'], pace_attr=pace_attr(x), pass_attr=pass_attr,
