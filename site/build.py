@@ -251,6 +251,15 @@ for _k, _st in FACTS.items():
             _p = official_pass_pct(_f.get('value', ''))
             if _p: PASS[_k] = (_p, _f.get('source', ''), _f.get('url', ''))
 
+def pass_map_attr(x):
+    # All entry routes receive the same verified, exam-family-specific facts.
+    # Scope comparison remains a separate decision in the quiz results.
+    by_state = {code: {'pct': PASS[(x['slug'], code)][0],
+                       'src': PASS[(x['slug'], code)][1],
+                       'url': PASS[(x['slug'], code)][2]}
+                for code in x['states'] if (x['slug'], code) in PASS}
+    return f' data-passes="{e(json.dumps(by_state, separators=(",", ":")))}"'
+
 LINES = []
 for q in GEN:
     if q['line'] not in LINES: LINES.append(q['line'])
@@ -566,7 +575,7 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
                     f'''<section class="block"><h2>State law</h2>{state_soon('', x)}</section>''')
     base_faqs = test_faqs(x)
     body = body_template('test.html', crumbs=crumbs('', [(None, label)]), h1=e(h1), intro=e(intro),
-        exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x),
+        exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x), pass_map_attr=pass_map_attr(x),
         label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs))
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)]), faq_schema(base_faqs)])
 
