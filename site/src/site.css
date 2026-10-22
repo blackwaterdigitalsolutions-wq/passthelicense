@@ -454,3 +454,27 @@ details.secondary>summary{cursor:pointer;padding:14px 18px;font-weight:700;font-
 details.secondary[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
 details.secondary>:not(summary){margin-left:18px;margin-right:18px}
 details.secondary>:last-child{margin-bottom:18px}
+
+/* Section shortcuts and topic discovery (issue #244) */
+.jump.onpage{margin-top:14px;gap:6px}
+.jump.onpage a{padding:5px 12px;font-size:14px;border-width:1.5px}
+.tfilter{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;margin:4px 0 8px;padding:16px;border:2px solid var(--line);border-radius:14px;background:var(--wash)}
+.tfilter[hidden]{display:none}
+.tfilter label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px;min-width:0}
+.tfilter .tf-q{flex:2 1 260px}
+.tfilter .tf-scope{flex:1 1 180px}
+.tfilter input,.tfilter select{width:100%;padding:11px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+.tfilter .btn{padding:11px 18px}
+.tf-status{flex-basis:100%;margin:0;font-size:15px;color:var(--muted)}
+.tf-status:empty{display:none}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
+.tlist a[hidden],.tgroup[hidden],.exam-sec[hidden],.sdir[hidden]{display:none}
+.sdir{margin-top:28px;border:2px solid var(--line);border-radius:14px;background:var(--paper)}
+.sdir > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 16px;cursor:pointer;list-style:none}
+.sdir > summary::-webkit-details-marker{display:none}
+.sdir > summary::before{content:"+";font-weight:700;width:1em;color:var(--link)}
+.sdir[open] > summary::before{content:"-"}
+.sdir-h{font-family:var(--head);font-weight:800;font-size:19px}
+.sdir-sub{color:var(--muted);font-size:15px}
+.sdir > :not(summary){margin-left:16px;margin-right:16px}
+.sdir[open]{padding-bottom:12px}
