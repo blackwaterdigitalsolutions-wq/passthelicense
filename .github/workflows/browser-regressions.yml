@@ -3,14 +3,14 @@ name: Browser regressions
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'scripts/test_*', 'scripts/check_links.py', '.github/workflows/browser-regressions.yml']
+    paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*', 'scripts/check_links.py', '.github/workflows/browser-regressions.yml']
   pull_request:
-    paths: ['site/**', 'scripts/test_*', '.github/workflows/browser-regressions.yml']
+    paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*', '.github/workflows/browser-regressions.yml']
 
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,10 +19,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install Playwright and Chromium
+      - name: Install Playwright, Chromium and WebKit
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
+      - name: Check API handlers and schema
+        run: |
+          node scripts/test_subscribe_sync.mjs
+          node scripts/test_api_handlers.mjs
+          python3 scripts/test_api_schema.py
       - name: Build site
         run: python3 site/build.py
       - name: Check internal links, assets, and page text
