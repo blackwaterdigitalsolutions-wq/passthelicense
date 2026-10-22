@@ -30,6 +30,21 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   assert.match(t.rofficial,/Passing scores differ by state and license/,t.all);
   assert.equal(await page.locator('[data-r=seal]').isVisible().catch(()=>false),false);
   await shot('short-practice-set-unanswered');
+  // 1a. issue #245: review action and answers come before topic scores, history and feedback; secondary parts are closed disclosures
+  assert.equal((await page.locator('[data-act=review-go]').innerText()).trim(),'Review 10 missed answers');
+  const order=await page.evaluate(()=>{const q=s=>document.querySelector('[data-v=results] '+s);const at=el=>el.compareDocumentPosition.bind(el);
+    const before=(a,b)=>!!(q(a).compareDocumentPosition(q(b))&Node.DOCUMENT_POSITION_FOLLOWING);
+    return {rg_rev:before('[data-act=review-go]','[data-r=revcard]'),rev_brk:before('[data-r=revcard]','[data-r=brkcard]'),rev_hist:before('[data-r=revcard]','[data-r=histcard]'),rev_fb:before('[data-r=revcard]','[data-r=fbcard]'),
+      fbTag:q('[data-r=fbcard]').tagName,fbOpen:q('[data-r=fbcard]').open,topY:Math.round(q('[data-act=review-go]').getBoundingClientRect().top-q('.score').getBoundingClientRect().top)};});
+  assert.deepEqual([order.rg_rev,order.rev_brk,order.rev_hist,order.rev_fb,order.fbTag,order.fbOpen],[true,true,true,true,'DETAILS',false],JSON.stringify(order));
+  assert.ok(order.topY<720,'review action is within the first phone screen below the score top: '+order.topY);
+  // disclosure opens from the keyboard
+  await page.locator('[data-r=fbcard] > summary').focus();await page.keyboard.press('Enter');
+  assert.equal(await page.locator('[data-r=fbcard]').evaluate(el=>el.open),true);
+  await page.locator('[data-r=fbcard] > summary').press('Enter');
+  assert.equal(await page.locator('[data-r=fbcard]').evaluate(el=>el.open),false);
+  await page.locator('[data-act=review-go]').click();
+  assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('data-r')),'revhead');
   // 1b. issue #297: copy my score with the clipboard denied falls back to a selected read-only box
   await page.evaluate(()=>{Object.defineProperty(Navigator.prototype,'clipboard',{configurable:true,get:()=>({writeText:()=>Promise.reject(new DOMException('denied','NotAllowedError'))})});});
   await page.locator('[data-act=copyscore]').click();

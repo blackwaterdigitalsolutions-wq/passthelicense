@@ -429,3 +429,12 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
   .review-list, .states { columns:auto; }
   @page { margin:16mm; }
 }
+
+/* Results: review first, secondary history and feedback as disclosures; honest progress label (issue #245) */
+.progress-label{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.results-jump{margin:10px 0 0;font-size:15px}
+details.secondary{padding:0}
+details.secondary>summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:16px;color:var(--muted);min-height:44px;box-sizing:border-box}
+details.secondary[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details.secondary>:not(summary){margin-left:18px;margin-right:18px}
+details.secondary>:last-child{margin-bottom:18px}

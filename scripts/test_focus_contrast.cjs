@@ -98,7 +98,7 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     await focus('[data-act=submit]');await page.keyboard.press('Enter');
     await focus('[data-r=rtitle]');await shot('results');
     await focus('[data-act=retry]');await focus('[data-act=again]');
-    await focus('[data-act=fb-bad]');await page.keyboard.press('Enter');await focus('#fb-note');
+    await focus('[data-r=fbcard] > summary');await page.keyboard.press('Enter');await focus('[data-act=fb-bad]');await page.keyboard.press('Enter');await focus('#fb-note');
     await page.emulateMedia({forcedColors:'active'});
     await focusForcedColors();
     async function focusForcedColors(){
