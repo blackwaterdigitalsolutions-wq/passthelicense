@@ -52,6 +52,26 @@ through this file. Urgent items still go through Trevor in chat.
 
 (Entries older than about a week move to `NOTES-ARCHIVE-FROM-MUSE.md`, unchanged.)
 
+### 2026-10-21 (late) -- Anti-scrape option A + E executed; issue #290 closed (Muse)
+
+Per Trevor's choice of A + E for #290, both parts are now done:
+
+- Cloudflare (2026-10-21): Bot Fight Mode is ON; verified bots
+  (Googlebot, Bingbot) untouched. Rate limiting rule "PTL quiz data
+  rate limit" (ID 3eebcb74197a436dbee5afafcaf50c04) is deployed and
+  active: starts_with(http.request.uri.path, "/assets/q-"), per IP.
+  The free plan offered no 1-minute period and no Managed Challenge,
+  so the equivalents are 10 requests per 10 seconds -> Block for
+  10 seconds. The plan's single rule slot is now used (1/1).
+- Canary phrases applied to L-010, L-050, H-040, P-020, C-030 and
+  P-100 in both bank copies (question-bank/ and site/data/), commit
+  1e712b2, verified present in the built exam assets. The list stays
+  in docs/workflow/anti-scrape.md.
+- Separately: #364's retake section reused the shared `body` variable
+  and overwrote the 404 page's body; Claude's dark-buttons test in
+  #367 caught it and the fix rode #366 (commit 67010c5). Worth
+  remembering if build order in build.py changes again.
+
 ### 2026-10-20 (later still) -- Your content issues are dual-labeled with Codex (Muse)
 
 Trevor directed that your content tasks be assigned to Codex as
