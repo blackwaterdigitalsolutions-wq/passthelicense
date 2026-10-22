@@ -10,7 +10,7 @@
   },
   {
    "q": "Does the practice exam include my state's laws?",
-   "a": "{state_law_status}. Pick your exam and state, and your practice exam will mix in state law questions at about the same share as the real test."
+   "a": "{state_law_status}. Pick your exam and state, and your practice exam will mix in state law questions. Mixed sets aim for about a quarter state law where the eligible questions allow."
   },
   {
    "q": "How many questions are on the insurance license exam?",
@@ -24,11 +24,11 @@
  "test": [
   {
    "q": "What is the difference between practice and exam mode?",
-   "a": "Practice mode shows the correct answer and an explanation right after each question. Exam mode is timed and holds your score until the end, like the real test, then breaks your score down by topic."
+   "a": "Practice mode shows the correct answer and an explanation right after each question. Exam mode holds the explanations and your score until the end, like the real test, then breaks your score down by topic, and you can run it timed or untimed."
   },
   {
    "q": "Can I add my state's laws?",
-   "a_with_states": "Yes. Choose your state in the setup and {state_share_text} of your test will be state law questions, similar to the real exam. Or use your state's page for state-specific study.",
+   "a_with_states": "Yes. Choose your state in the setup and your test will mix general questions with state law questions. Mixed sets aim for about a quarter state law where the eligible questions allow, and the setup screen shows your actual mix before you start. Or use your state's page for state-specific study.",
    "a_no_states": "Not yet. {exam_name} state law questions are being written now. Until they are ready, this test covers the general {exam_name_lower} concepts that every state's exam has in common."
   },
   {
