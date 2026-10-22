@@ -716,6 +716,42 @@ legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'Terms of
 
 # ---------------------------------------------------------------- 404
 body = body_template('404.html', cta_page=MAIN['page'] if len(EXAMS) == 1 else 'exams.html')
+# ---------------------------------------------------------------- retake rules by state (issue #210)
+# One table built from the sourced "Retakes" facts in the state facts files, so it stays current when facts
+# change. A state with no verified retake fact says "Check with your state" and links its insurance department.
+# Hidden until the Guides launch switch (#214): noindex, left out of the sitemap, and nothing links to it.
+RETAKE_PAGE = 'insurance-exam-retake-rules.html'
+HIDDEN_PAGES = {RETAKE_PAGE}
+def _retake(x, code):
+    st = FACTS.get((x['slug'], code)) or {}
+    f = next((f for f in st.get('facts', []) if f.get('label') == 'Retakes'), None)
+    return f, st.get('dept') or {}
+_rows = ''
+_n_rules = 0
+for code in sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c, c)):
+    nm = STATE_NAMES.get(code, code)
+    got = [(x, *_retake(x, code)) for x in EXAMS]
+    have = [(x, f) for x, f, _ in got if f]
+    _n_rules += bool(have)
+    def cite(f): return f'<a class="rsrc" href="{e(f["url"])}" target="_blank" rel="nofollow noopener">Source: {e(f["source"])}</a>'
+    if have and len(have) == len(EXAMS) and len({f['value'] for _, f in have}) == 1:
+        f = have[0][1]
+        rule = f'<p>{e(f["value"])}</p>{cite(f)}'
+    elif have:
+        rule = ''.join(f'<p><b>{e(x["name"])}:</b> {e(f["value"])}</p>{cite(f)}' if f else
+                       f'<p><b>{e(x["name"])}:</b> Check with your state.</p>' for x, f, _ in got)
+    else:
+        dept = next((d for _, _, d in got if d.get('url')), {})
+        rule = ('<p>Check with your state.' + (f' <a href="{e(dept["url"])}" target="_blank" rel="noopener">{e(dept["name"])}</a></p>' if dept else '</p>'))
+    links = ' '.join(f'<a href="{STATE_PAGE[(x["slug"], code)]["page"]}">{e(x["name"])}</a>'
+                     for x in EXAMS if (x['slug'], code) in STATE_PAGE)
+    _rows += f'<tr><th scope="row">{e(nm)}</th><td data-label="Retake rule">{rule}</td><td data-label="Practice" class="rprac">{links}</td></tr>'
+body = body_template('retake_rules.html', crumbs=crumbs('', [(None, 'Retake rules by state')]), rows=_rows,
+    n_rules=_n_rules, n_states=len({s['code'] for s in STATES}))
+FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Waiting Periods and Limits',
+    'How soon you can retake the insurance license exam in every state, with each rule linked to its official source.',
+    body, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules by state')])], noindex=True)
+
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
 # ---------------------------------------------------------------- clean links
@@ -801,7 +837,7 @@ resume_ids = {q['id']: [q['x'] if q.get('st') else next(x['slug'] for x in EXAMS
 open(os.path.join(DIST, 'assets', 'q-resume-index.js'), 'w', encoding='ascii').write(
     'window.PTL_RESUME_INDEX=' + json.dumps({'routes': resume_routes, 'ids': resume_ids, 'states': states_js},
                                              ensure_ascii=True, separators=(',', ':')) + ';\n')
-urls = [u for u in FILES if u != '404.html']
+urls = [u for u in FILES if u != '404.html' and u not in HIDDEN_PAGES]
 # Issue #280: lastmod comes from the git history of each page's own inputs, so unchanged pages keep a
 # stable date. With no usable history (shallow clone, no git) lastmod is left out; see site/lastmod.py.
 LM = lastmod.LastMod(ROOT, DATA)
