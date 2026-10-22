@@ -45,7 +45,6 @@ TODAY = datetime.date.today()
 BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds, in src/
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
-STATE_SHARE_TEXT = 'about a quarter'
 GUIDES_LIVE = False  # launch switch for the Guides section and retake rules page (issue #214)
 SAMPLE_ID = 'L-073'  # question shown in the home page hero
 # Date shown at the top of each legal page. Change it only when that page's text changes.
@@ -549,7 +548,7 @@ FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Te
 # ---------------------------------------------------------------- exam + line practice tests
 def test_faqs(x):
     f = FAQS['test']
-    fk = dict(state_share_text=STATE_SHARE_TEXT, exam_name=x['name'], exam_name_lower=x['name'].lower())
+    fk = dict(exam_name=x['name'], exam_name_lower=x['name'].lower())
     return [(f[0]['q'], f[0]['a']),
             (f[1]['q'], fill(f[1]['a_with_states'] if x['states'] else f[1]['a_no_states'], **fk)),
             (f[2]['q'], f[2]['a']),
