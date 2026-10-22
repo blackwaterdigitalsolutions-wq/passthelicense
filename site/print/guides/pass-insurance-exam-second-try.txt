@@ -1,0 +1,115 @@
+h1: How to Pass the Insurance Exam on Your Second Try
+mark: Second Try
+short: How to Pass the Insurance Exam on Your Second Try
+step: 4
+updated: October 2026
+deck: A plain restudy plan built on your score report. No new course, just focused study, more than one question source and better test-day habits.
+quick: Give yourself at least a week. Spend most of your time on the two or three weakest sections from your score report, practice with several different question sources, and do not change answers on test day unless you are sure.
+---
+You now have something you did not have the first time: a score report that shows where you lost points. This guide is a plain plan for using it. No new course, just focused study and better test-day habits.
+
+If you have not gone through your score report yet, start with **Failed the Insurance Exam? What Your Score Report Tells You**. This plan picks up from the list of weak sections you make there.
+
+## Step 1: Pick a retake date that gives you real study time
+
+Your state sets a waiting period before you can retest, and some states limit how many times you can try. Check **Insurance Exam Retake Rules by State** or [your state page](https://passthelicense.com/states) for your exact rule.
+
+Even if your state lets you retest the next day, I suggest giving yourself at least a week. That is enough time to work on your weak areas without losing what you already know. If you scored well below passing, two to three weeks is more realistic.
+
+## Step 2: Spend most of your time on weak areas
+
+::: rail box | How to split your time
+@@html
+<div class="split"><b class="a">Weak areas</b><b class="b">Review</b></div>
+@@
+About two thirds on your two or three weakest sections. About one third on everything else, so you keep what you already know.
+:::
+
+Split your study time roughly like this:
+
+- **About two thirds** on the two or three weakest sections from your score report.
+- **About one third** on a general review of everything else, so you do not lose ground on the sections you passed.
+
+For each weak section:
+
+1. Reread that chapter in the study material you already have.
+2. Do practice questions on just that topic. Our [topics page](https://passthelicense.com/topics) has questions for each section, like Uniform Mandatory Provisions, Annuities, Homeowners Policies or Commercial General Liability.
+3. Read the explanation for every question you miss, and for any you got right by guessing.
+4. Move on when you are scoring well on that topic, then come back to it a few days later to make sure it stuck.
+
+Don't forget state law. It is a common weak spot and one of the easier ones to fix. Your state page has the state-specific facts and practice questions for your exam.
+
+## Step 3: Use several different question sources
+
+::: rail quote
+I always used 4 or 5 different question banks. The wording is different in every one, so you end up learning the content, not memorizing the wording.
+-- Trevor Phillips
+:::
+
+This is the biggest thing I would change for anyone on a second try.
+
+If you only use one question bank, you can start to memorize the wording of its questions instead of learning the material. Then the real exam asks the same idea in different words and it does not click.
+
+When I studied, I used four or five different question sources for each exam. Each one words things a little differently. After a while you stop recognizing questions and start recognizing the concept behind them. That is what you need on exam day. Honestly, how hard it was to find those sources is a big part of why I built this site.
+
+Good places to get variety:
+
+- Our free [Life and Health practice test](https://passthelicense.com/life-health-practice-test) and [Property and Casualty practice test](https://passthelicense.com/property-casualty-practice-test), plus the topic quizzes.
+- The practice questions in the course or book you already have.
+- Free YouTube videos that walk through exam topics. I used them for every exam I took.
+
+[TREVOR: optional, name a free resource you found useful, if you are comfortable recommending it.]
+
+## Step 4: Take notes as you go
+
+::: rail navy | About a dump sheet
+You cannot bring notes into the testing room. Practice writing your key numbers and memory cues from memory at home. Write them only after the exam starts, on the material you are given, and check your handbook first. Remote exams may not allow scratch paper at all.
+:::
+
+I took a lot of notes for my exams, and it helped more than rereading ever did.
+
+- Keep one running page for each weak section.
+- Write down every rule you keep getting wrong, in a short sentence.
+- Write down numbers that show up a lot: grace periods, notice deadlines, time limits.
+- Make up short phrases or memory cues for lists you need to remember.
+
+Your notes become your review sheet for the last few days. Many people also like to write key numbers down at the start of the exam so they are not holding them in their head the whole time. You can do this, but follow the rules. At a test center you are given scratch paper, a writing tablet or other note material, and the Pearson VUE handbooks say you may not write on it before the exam begins. Keep your list short, because that time counts against your exam clock.
+
+## Step 5: Practice the way you will test
+
+In the last week, take at least two or three full-length practice tests in one sitting, timed. Use different sources if you can. Look at which sections you still miss and do a final pass on those.
+
+Work on these habits during practice so they are automatic on test day:
+
+- **Flag and move on.** If a question stumps you, pick your best answer, flag it if your exam has a way to mark questions for review, and keep going. The tutorial before your exam starts shows the tools you have. Come back to flagged questions at the end.
+- **Use the rest of the exam.** Other questions sometimes remind you of a rule or term you were stuck on. That is fair game.
+- **Do not change answers unless you are sure.** This one is big. In my experience, many people who fail did not under-study. They second-guessed themselves and changed answers that were right. Only change an answer if you are certain you got it wrong, for example because you misread the question or later remembered the exact rule.
+- **Never leave a question blank.** The Pearson VUE Georgia handbook says it is always better to guess than to not answer.
+
+## Step 6: Go in with a passing mindset
+
+::: rail quick | Your retake checklist
+- [ ] Weak sections listed from your score report
+- [ ] Retake rule checked for your state
+- [ ] Date booked, at least a week out
+- [ ] Daily practice from more than one source
+- [ ] A notes page for each weak section
+- [ ] Two or three full timed practice tests
+- [ ] Light review only the day before
+:::
+
+Walking into a retake, it is easy to expect the worst. Try to flip that. You prepared, you focused on the right sections, and you know what the exam feels like now. Go in expecting to pass.
+
+You will still be nervous at the start and again right before you submit. That is normal. Take a breath, close your eyes for a second, and remember that you know this material.
+
+The day before, keep it light: a quick look over your notes and that is it. Get your documents ready, eat a good meal, drink water and get a full night of sleep. If you do not know something by then, cramming the night before is not going to fix it.
+
+[TREVOR: optional one-line closing in your own voice.]
+
+## What not to spend time or money on
+
+- **Another paid course.** If you already took a pre-licensing course, you probably do not need a second one. Use what you have, plus free practice questions from several sources.
+- **Outdated material.** Exam content outlines and laws change. Use material that matches your state's current candidate handbook. If a book or video is several years old, double-check anything that involves numbers, dates or state rules.
+- **Rereading everything cover to cover.** Practice questions and notes on your weak sections will move your score more.
+
+You can do this. Start with the [practice tests](https://passthelicense.com/life-health-practice-test) and your [state page](https://passthelicense.com/states) today.
