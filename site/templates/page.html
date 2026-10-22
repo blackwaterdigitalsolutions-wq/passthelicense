@@ -67,7 +67,11 @@
     <p class="fine">&copy; <span data-year>{year}</span> Pass the License. A {bw_credit_footer} site.</p>
   </div>
 </footer>
-{qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";window.PTL_FEEDBACK_ENDPOINT="{FEEDBACK_ENDPOINT}";</script>
+{qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";window.PTL_FEEDBACK_ENDPOINT="{FEEDBACK_ENDPOINT}";
+(function(){var header=document.querySelector('header.top'),button=header&&header.querySelector('.menu-btn'),nav=header&&header.querySelector('nav.main');
+if(!button||!nav)return;
+button.addEventListener('click',function(){var open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});
+header.classList.add('nav-ready');})();</script>
 <script defer src="{p}assets/quiz.js"></script>
 </body>
 </html>

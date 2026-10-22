@@ -59,9 +59,12 @@ nav.main a.cta:hover{background:var(--hl-2)}
 :root[data-theme="dark"] .theme-logo .for-dark{display:inline}
 .menu-btn{display:none;background:none;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:6px 12px;cursor:pointer}
 @media (max-width:880px){
-  .menu-btn{display:block}
-  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:2px solid var(--ink);flex-direction:column;align-items:stretch;padding:8px 18px 16px}
-  nav.main.open{display:flex}
+  header.top:not(.nav-ready){position:static}
+  header.top:not(.nav-ready) .wrap{flex-wrap:wrap}
+  nav.main{position:static;flex-direction:column;align-items:stretch;padding:8px 18px 16px;width:100%}
+  .nav-ready .menu-btn{display:block}
+  .nav-ready nav.main{display:none;position:absolute;left:0;right:0;top:100%;width:auto;background:var(--paper);border-bottom:2px solid var(--ink)}
+  .nav-ready nav.main.open{display:flex}
   nav.main a{padding:12px 6px;font-size:17px}
   nav.main a.cta{margin:8px 0 0;text-align:center}
   .theme-control{margin:12px 0 0;padding:8px 6px;justify-content:space-between}
