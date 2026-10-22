@@ -1,0 +1,39 @@
+title: Sample Guide Layout | Pass the License
+h1: Sample Guide: How This Page Is Laid Out
+stage: After the exam
+order: 99
+updated: 2026-10-21
+summary: A layout sample for reviewing the guide template. It never goes live.
+description: Layout sample for the Pass the License guide template.
+quick: This is the quick-answer box. It gives a reader in a hurry the short version in two or three sentences, before the full guide starts.
+next:
+related:
+---
+## What this file is
+
+This is a layout sample so Muse and Trevor can review the guide template before any real guide is approved. Files whose names start with an underscore are always hidden and never listed once the guides go live.
+
+Guide files are plain text. The lines above the three dashes set the title, stage, dates and links. Everything below them is the article.
+
+## How to write a guide file
+
+- Start a section with two hash marks and a space.
+- Start a list item with a dash and a space, or a number and a period for steps.
+- Put **two stars** around words to make them bold.
+- Write a link like this: [Life and Health practice test](/life-health-practice-test). Links that start with a slash point to pages on this site.
+
+## Steps example
+
+1. Read your score report.
+2. List your two or three weakest sections.
+3. Practice those topics first.
+
+> A note box looks like this. Use it for one important point per guide, not more.
+
+## Where the ad slot sits
+
+One hidden ad placeholder sits after the second section. It stays hidden until AdSense is approved.
+
+## Bottom of the page
+
+Below the article: the next guide in the series, related guides, the PDF download button when a PDF exists, and the author box with headshot and bio.
