@@ -74,7 +74,7 @@ def query(token, account, db, sql, params):
     return out[0]["results"] if out else []
 
 
-def format_report(feedback, new_subs, total_subs, cap_events, days):
+def format_report(feedback, new_subs, total_subs, cap_events, days, unsynced=None):
     lines = [f"SITE FEEDBACK AND SUBSCRIBERS (last {days} days)", "", "Feedback:"]
     if not feedback:
         lines.append("  none")
@@ -85,7 +85,11 @@ def format_report(feedback, new_subs, total_subs, cap_events, days):
                      f"  score {score if score is not None else '-'}")
         if f.get("note"):
             lines.append(f"    note: {f['note']}{flag}")
-    lines += ["", f"New subscribers: {new_subs} (total active: {total_subs})", "", "Rate-limit cap hits:"]
+    lines += ["", f"New subscribers: {new_subs} (total active: {total_subs})"]
+    if unsynced is not None:
+        lines.append(f"Signups not yet in the newsletter provider: {unsynced}"
+                     + ("  [RECOVER: see db/migrations/2026-10-22-subscriber-sync.sql]" if unsynced else ""))
+    lines += ["", "Rate-limit cap hits:"]
     if not cap_events:
         lines.append("  none")
     for kind in sorted(cap_events):
@@ -114,6 +118,12 @@ def main():
     total_subs = query(token, account, db,
                        "SELECT COUNT(*) AS n FROM subscribers WHERE status = 'active'",
                        [])[0]["n"]
+    try:  # column exists only after db/migrations/2026-10-22-subscriber-sync.sql is applied
+        unsynced = query(token, account, db,
+                         "SELECT COUNT(*) AS n FROM subscribers WHERE status = 'active' AND sync_status != 'synced'",
+                         [])[0]["n"]
+    except SystemExit:
+        unsynced = None
     cap_rows = query(token, account, db,
                      "SELECT kind, COUNT(*) AS buckets FROM ("
                      "  SELECT ip_hash, kind, at / 3600 AS hour_bucket, COUNT(*) AS n"
@@ -121,7 +131,7 @@ def main():
                      "  HAVING (kind = 'feedback' AND n >= 20) OR (kind = 'subscribe' AND n >= 5)"
                      ") GROUP BY kind", [cutoff_epoch])
     cap_events = {r["kind"]: r["buckets"] for r in cap_rows}
-    print(format_report(feedback, new_subs, total_subs, cap_events, a.days))
+    print(format_report(feedback, new_subs, total_subs, cap_events, a.days, unsynced))
 
 
 if __name__ == "__main__":

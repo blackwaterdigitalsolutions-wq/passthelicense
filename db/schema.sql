@@ -6,7 +6,13 @@ CREATE TABLE IF NOT EXISTS subscribers (
   email TEXT NOT NULL UNIQUE COLLATE NOCASE,
   source_page TEXT,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
-  status TEXT NOT NULL DEFAULT 'active'
+  status TEXT NOT NULL DEFAULT 'active',
+  -- Newsletter provider (Buttondown) enrollment, issue #352: pending, synced or failed.
+  -- Existing databases get these columns from db/migrations/2026-10-22-subscriber-sync.sql.
+  sync_status TEXT NOT NULL DEFAULT 'pending',
+  sync_error TEXT,
+  sync_attempts INTEGER NOT NULL DEFAULT 0,
+  synced_at TEXT
 );
 CREATE TABLE IF NOT EXISTS feedback (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
