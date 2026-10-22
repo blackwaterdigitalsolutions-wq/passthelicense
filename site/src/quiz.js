@@ -328,6 +328,7 @@
     if(fixedSec){
       h+='<p class="sub">'+GEN.length+' questions on this topic. Practice mode shows the answer and explanation after each question.</p>';
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Scored at the end']])+timerSeg;
+      h+=seg('count','Questions',[['10','10'],['25','25']].filter(function(it){return +it[0]<=GEN.length;}).concat([['all','All']]));
     } else {
       h+='<p class="sub">Pick what to study and how you want to be quizzed.</p>';
       if(fixedState){
@@ -1155,3 +1156,4 @@
 
   document.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear();});
 })();
+
