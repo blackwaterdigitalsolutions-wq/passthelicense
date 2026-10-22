@@ -10,7 +10,7 @@ on:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,10 +19,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install Playwright, Chromium and WebKit
+      - name: Install Playwright and Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1
-          npx playwright install --with-deps chromium webkit
+          npx playwright install --with-deps chromium
       - name: Check API handlers and schema
         run: |
           node scripts/test_subscribe_sync.mjs
@@ -47,6 +47,36 @@ jobs:
         run: |
           set -euo pipefail
           for test in scripts/test_*_browser.cjs scripts/test_quiz_accessibility.cjs scripts/test_focus_contrast.cjs; do
+            if [ "$test" = scripts/test_webkit_browser.cjs ]; then continue; fi
             echo "Running $test"
             node "$test"
           done
+
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright and WebKit
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps webkit
+      - name: Build site
+        run: python3 site/build.py
+      - name: Start local site
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site/dist > /tmp/ptl-webkit-server.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8765/index.html > /dev/null; then exit 0; fi
+            sleep 0.2
+          done
+          cat /tmp/ptl-webkit-server.log
+          exit 1
+      - name: Run WebKit smoke
+        run: node scripts/test_webkit_browser.cjs
