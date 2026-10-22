@@ -1,0 +1,115 @@
+title: Failed the Insurance Exam? What Your Score Report Tells You | Pass the License
+h1: Failed the Insurance Exam? What Your Score Report Tells You
+mark: Score Report
+stage: After the exam
+step: 3
+order: 1
+updated: 2026-10-22
+summary: A fail stings, but your score report shows where to study next.
+description: A fail stings, but your score report shows where to study next. Free, plain-English guide from a licensed producer.
+quick: Failing is common and fixable. Hang on to your score report, find your two or three weakest sections, and study those first. Your state decides how soon you can retest.
+short: Failed the Insurance Exam? What Your Score Report Tells You
+next: pass-insurance-exam-second-try
+related: pass-insurance-exam-second-try
+---
+So you walked out of the test center with a "fail" on your score report. That stings. It doesn't mean you aren't cut out for this work, though. Plenty of licensed agents needed more than one try.
+
+I got through my life and health and property and casualty exams the first time, so I haven't been exactly where you are. I have watched new agents fail and then pass. What I tell them is what I'll tell you. Don't beat yourself up. Your score report is the most useful study tool you've got right now, and below I'll walk through reading it and turning it into a short study list.
+
+[TREVOR: one or two lines about a new agent you watched fail and then pass, if you have one you are comfortable sharing.]
+
+## What to do first (and what to skip)
+
+::: rail quote
+Most people think they didn't study enough, but they probably did. Most of the time it's doubting themselves during the exam and going back to change their answers.
+-- Trevor Phillips
+:::
+
+**In the first day or two:**
+
+- Keep your score report. Snap a photo or save the email, because your whole plan comes from it.
+- Jot down what you remember while it's fresh. Topics that felt unfamiliar, questions that threw you, whether you ran short on time.
+- Take a day off from studying. A tired brain doesn't learn much anyway.
+
+**Try not to:**
+
+- Rebook for tomorrow out of frustration. Some states let you retest quickly, but a fast retake with no new plan usually ends the same way.
+- Buy another expensive course right away. You probably don't need one. I get into that more in the retake guide.
+- Decide you "didn't study enough." In my experience most people studied plenty. What trips them up is confidence on exam day, second-guessing and changing answers that were right the first time.
+
+## How to read your score report
+
+::: rail box | Report at a glance
+@@html
+<table><tr><th>Vendor</th><th>What you get</th></tr>
+<tr><td><b>Pearson VUE</b></td><td>Report in hand at the center; a fail shows your score and weak areas</td></tr>
+<tr><td><b>PSI</b></td><td>Result on screen; report printed or emailed, by state</td></tr>
+<tr><td><b>Prometric</b></td><td>Percent correct for each major section</td></tr></table>
+@@
+:::
+
+Every state picks a testing vendor, and most insurance exams go through Pearson VUE, PSI or Prometric. Your state page on this site lists yours. The reports look a little different from vendor to vendor, but they're all trying to show you where you lost points.
+
+None of them will show you the actual questions you missed. Georgia's handbook says exam material isn't available to candidates for review. So the section breakdown is what you have to work with.
+
+### Pearson VUE
+
+- You leave the test center with a score report marked "pass" or "fail." You can also pull up a copy later by logging in to your Pearson VUE account.
+- If you fail, the report includes a numeric score and diagnostic information.
+- The score is often a scaled score from 0 to 100. West Virginia's handbook sets passing at a scaled 70 and says a lower score shows how close you came.
+- North Carolina's handbook says the diagnostic section lists the content outline areas where you didn't do well. Those area names match the content outline in your state's candidate handbook.
+
+### PSI
+
+- Your pass or fail result shows on screen when you finish.
+- How the report reaches you depends on the state. Some PSI handbooks say you get a printed report at the test site. California and Oklahoma say it's emailed, and California says remote exam results go out within 24 hours.
+- If you fail, you also get a diagnostic report. Oklahoma says it shows your strengths and weaknesses by exam type. California says it shows how many questions you got right.
+- If your report never showed up, PSI lists scorereport@psionline.com for duplicates.
+
+### Prometric
+
+- Your score shows on screen at the end. Depending on the state, you get a printed report (Utah) or an emailed one (Massachusetts).
+- The Utah and New Hampshire bulletins say the report gives the percentage you got right in each major section, plus your overall result.
+- Those bulletins also say the section percentages won't average out to your total score. Don't bother doing the math. Just look for the low ones.
+
+### What your number means
+
+::: rail navy | Passing scores vary
+California uses 60 percent. Many states use 70. Check [your state page](https://passthelicense.com/states) for yours.
+:::
+
+- **Close to the passing score:** You know most of the material. Tighten up two or three weak sections and work on your test-day habits.
+- **Well below it:** Still fixable, but plan on a full review with extra time on the weakest sections.
+
+## Turn the weak sections into a study list
+
+::: rail box | Topic pages on this site
+- **Life:** Provisions, Options, and Riders; Policy Types; Annuities; Taxes, Retirement, and Business Uses
+- **Health:** Uniform Mandatory Provisions; Disability Income; Medicare, Medicaid, and LTC; Group Insurance and AD&D
+- **Property:** Homeowners; Dwelling; Commercial Property; Flood
+- **Casualty:** Personal Auto; Commercial General Liability; Workers Compensation; Liability Basics
+:::
+
+This part matters most. Grab some paper and give it 20 minutes.
+
+1. **List every section on your report** with its score or rating.
+2. **Circle the bottom two or three.** Those come first.
+3. **Mark the ones that were a big part of the exam.** Your state's content outline shows how many questions come from each section. A weak section with a lot of questions deserves more of your time than a weak one with three.
+4. **Match each weak section to a topic on this site.** The names on your report won't line up with ours word for word, but they're close. Every section is on the [topics page](https://passthelicense.com/topics).
+5. **Don't skip state law.** A low score on your state's laws and rules section is a quick win. Go to [your state page](https://passthelicense.com/states) for the state-specific facts and state questions for your exam.
+6. **Take a full practice test** once you've worked through your weak topics. Use the [Life and Health practice test](https://passthelicense.com/life-health-practice-test) or the [Property and Casualty practice test](https://passthelicense.com/property-casualty-practice-test) to see if those sections improved.
+
+Your list might end up looking like this: "Health: Uniform Mandatory Provisions (low), Disability Income (low), state law (low). Life: Annuities (borderline)." That's your plan for the next couple of weeks.
+
+> Georgia's Pearson VUE handbook also says it's always better to guess than to leave a question blank. If you left any blank last time, break that habit now.
+
+## A word on mindset
+
+::: rail quick | Up next
+- **How to Pass the Insurance Exam on Your Second Try**: a step-by-step restudy plan built on your list.
+- **Insurance Exam Retake Rules by State**: your waiting period and attempt limits, with official sources.
+:::
+
+You'll probably feel some doubt walking into the retake. That's normal. Go in expecting to pass. You know more than you did the first time, and now you know where to focus. If it doesn't go your way again, you can take it again. It's just an exam.
+
+[TREVOR: optional short line in your own words, for example what you tell agents right after they get bad news.]

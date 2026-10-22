@@ -1,0 +1,135 @@
+title: The Week Before Your Insurance Exam: What to Do | Pass the License
+h1: The Week Before Your Insurance Exam
+mark: Week Before
+stage: Exam week
+step: 1
+order: 1
+updated: 2026-10-22
+summary: What I'd focus on in the last seven days, plus a night-before checklist.
+description: What I'd focus on in the last seven days, plus a night-before checklist. Free, plain-English guide from a licensed producer.
+quick: Keep studying light and aimed at weak spots. Take one or two timed practice tests from a source you haven't overused, confirm your appointment and ID early in the week, and protect your sleep.
+short: The Week Before Your Insurance Exam
+next: insurance-exam-day-what-to-expect
+related: insurance-exam-day-what-to-expect
+---
+You don't need to relearn the whole book this week. If you've put in the time, this week is about staying sharp and getting the details right so you show up rested. I took my Life and Health and Property and Casualty exams in West Virginia, plus the SIE, Series 7 and Series 66, and this is what I did the week before each one.
+
+[TREVOR: optional one line on how you felt the week before your first exam.]
+
+## Days 7 to 3: keep the review light
+
+::: rail box | Your week at a glance
+@@html
+<ul class="days">
+<li><b>Days 7 to 3</b>Light review of weak topics, one or two timed practice tests</li>
+<li><b>Early in the week</b>Confirm appointment, ID and certificate</li>
+<li><b>Days 3 to 2</b>Plan your route or run the online system test</li>
+<li><b>The day before</b>Dump sheet only, then personal time</li>
+<li><b>Exam day</b>Breakfast, water, arrive 30 minutes early</li>
+</ul>
+@@
+:::
+
+Cramming feels productive, but mostly it just adds stress. Keep your study sessions shorter than in earlier weeks and spend them on what you keep missing.
+
+- Look at your practice test results and pick your two or three weakest topics. Spend most of your time there.
+- Go over your notes and your dump sheet (more on that below) instead of rereading whole chapters.
+- Don't add new sources this late. Stick with what you already have.
+- Keep a normal schedule. A late night of studying costs you more sleep than it's worth.
+
+## Take your last practice tests from different sources
+
+::: rail quote
+Use different question banks, because the wording is different in all of them. That way you are not just memorizing the wording, you are learning the content.
+-- Trevor Phillips
+:::
+
+This is the big one for me. I used four or five different question banks for my exams, and each one words things a little differently. If you only use one, you can end up memorizing how that source asks questions instead of learning the material. Then the real exam phrases it another way and it feels brand new.
+
+- Take one or two full timed practice tests this week, from a source you haven't leaned on much.
+- Review every question you missed, plus the ones you only got right by guessing.
+- If the same topic keeps coming up wrong, go back to it in your notes. The answer key alone won't fix it.
+
+[TREVOR: optional line on which kinds of sources helped most, without naming paid products.]
+
+## Confirm your appointment and ID
+
+Do this early so there's time to fix a problem.
+
+- Log in to your exam vendor account (Pearson VUE, PSI or Prometric) and check the date, time and location or online format.
+- Make sure the name on your registration matches your ID exactly. Vendors and state handbooks say a mismatch can keep you from testing, and you could lose your fee.
+- Check how many IDs your state wants. Some handbooks ask for two forms of signed ID with one photo ID. Others ask for one government photo ID with a signature.
+- Find out if you need a prelicensing certificate. West Virginia's handbook asks for a paper copy of the course completion certificate and says an electronic copy isn't accepted. Other states differ.
+- Read the late arrival and reschedule rules. Missing your window can cost you the exam fee.
+
+## Plan your route or check your online setup
+
+::: rail navy | In person or online?
+I found testing in person a lot smoother. Online, there were a bunch of checks before I could start, and they were very strict about the room. If you have the choice and a test center nearby, I'd go to the center.
+:::
+
+**If you test at a center:** look up the address and map the route ahead of time. Plan to get there about 30 minutes early. The Pearson VUE West Virginia, PSI and Prometric handbooks we checked all say this. Decide where your phone, wallet and bag will go, since personal items aren't allowed in the testing room. Most centers have lockers or a secure area, and some tell you to leave things in your car.
+
+**If you test online:** run the vendor's system test on the same computer, internet connection and room you'll use on exam day. Do it this week. You'll need a quiet, private room with a clear desk. Prometric's online rules say no pens, paper or electronic devices in the work area, and nobody else can come into the room.
+
+## Sleep, food and water
+
+Get on a normal sleep schedule this week so the night before isn't your only good night. Eat regular meals and plan a breakfast you know sits well with you. Drink water through the week and the morning of. Online testing rules may limit what you can have at your desk, so check your vendor's rules.
+
+## Build a short dump sheet
+
+A dump sheet is one page with the stuff you're most likely to blank on, like memory phrases, key numbers, deadlines and short lists. I made one for every exam and reviewed it most in the last few days.
+
+- Keep it to one page. If it won't fit, you're trying to memorize the whole book.
+- Use your own memory phrases. The ones you make up stick better than someone else's.
+- Say it out loud or write it out from memory a few times this week.
+
+You can't bring the sheet in. You'll get something to write on, like an erasable note board, scratch paper or a writing tablet, depending on the vendor and test center. West Virginia's Pearson VUE handbook says you can't write on those materials before the exam starts, and online exams may not allow scratch paper at all unless the proctor says so. So plan on memorizing it, and check your state's candidate handbook before you count on writing anything down.
+
+## The day before
+
+Keep it very light. I mostly went over my dump sheet and then did things I enjoy. If you don't know something by now, one more day won't fix it, and stressing over it just costs you sleep. Skip the cramming and the late night, and stay off forums full of horror stories.
+
+[TREVOR: optional closing line in your voice, for example what you told yourself the night before.]
+
+::: wide printme
+## The night before: a one-page checklist
+
+Lay everything out tonight and check it again in the morning.
+
+@@html
+<div class="cols">
+@@
+### Documents
+
+- [ ] Photo ID, unexpired, name matches your registration exactly
+- [ ] Second ID if your state requires it
+- [ ] Prelicensing certificate or waiver, if required (paper copy if required)
+- [ ] Appointment confirmation with time and address or login
+
+### Getting there
+
+- [ ] Route planned so you arrive about 30 minutes early
+- [ ] Phone charged, and a plan for where it goes during the exam
+
+### If testing online
+
+- [ ] System test passed on this computer and connection
+- [ ] Room private and quiet, desk cleared
+- [ ] Computer plugged in, other programs closed
+
+### Taking care of yourself
+
+- [ ] Good dinner and plenty of water
+- [ ] Alarm set, in bed at a normal time
+- [ ] Some personal time away from studying
+
+### Morning of
+
+- [ ] Light breakfast and water
+- [ ] Quick look at your dump sheet, no heavy studying
+- [ ] Double check your documents before you leave
+@@html
+</div>
+@@
+:::

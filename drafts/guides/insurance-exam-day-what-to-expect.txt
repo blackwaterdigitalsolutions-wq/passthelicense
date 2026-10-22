@@ -1,0 +1,123 @@
+title: What to Expect on Insurance Exam Day: Check-In, ID and Results | Pass the License
+h1: What to Expect on Insurance Exam Day: Check-In, ID and Results
+mark: Exam Day
+stage: Exam week
+step: 2
+order: 2
+updated: 2026-10-22
+summary: What test day looks like at each vendor, and how to stay calm.
+description: What test day looks like at each vendor, and how to stay calm. Free, plain-English guide from a licensed producer.
+quick: Get there about 30 minutes early with the exact ID your state handbook asks for. Your personal stuff stays outside the testing room, and you'll usually see pass or fail at the end. Details change by vendor and state, so read your handbook.
+short: What to Expect on Insurance Exam Day
+next: failed-insurance-exam-score-report
+related: week-before-insurance-exam
+---
+Before my first licensing exam, I wanted someone to tell me what happens at the testing center and what to bring or leave at home. Your state uses one exam vendor, usually Pearson VUE, PSI or Prometric. The steps are similar, but details change by vendor and state. Your state's candidate handbook has the final say, so read it before test day.
+
+[TREVOR: optional line about your first exam day, for example the Pearson VUE center for your WV exams.]
+
+## What every vendor has in common
+
+::: rail box | Vendors at a glance
+- **Pearson VUE:** two signed IDs, one with a photo (WV). Official score in hand when you leave.
+- **PSI:** one government photo ID with signature (CA). Result on screen, report emailed.
+- **Prometric:** government photo ID with signature (UT). Result on screen, printed report.
+
+Examples from one state handbook per vendor. Check yours.
+:::
+
+- Get there about 30 minutes early. If you're late they can turn you away, and you lose the exam fee.
+- Bring the ID your handbook asks for. The name has to match your registration exactly.
+- Your phone, watch, wallet, bag and notes stay out of the testing room. Usually food and drinks do too.
+- There's a short tutorial first. The handbooks we checked say it doesn't count against your exam time.
+- At a test center you'll see pass or fail right at the end.
+
+## Pearson VUE
+
+**Arrival and ID.** West Virginia's handbook says to show up 30 minutes early with two forms of signed ID, one with a photo. If your state needs a prelicensing certificate, bring it. West Virginia wants a paper copy.
+
+**Check-in.** Pearson VUE's check-in guide walks through these steps.
+
+- Review and accept the testing rules, then show your ID
+- Sign on a digital signature pad
+- Palm vein scan, depending on the exam
+- Photo, which is kept with your results
+- Store your belongings in a locker or secure area
+- Turn out your pockets. Staff may also check sleeves, hair and glasses.
+
+**In the room.** You get an erasable note board. West Virginia's handbook says you can't write on it before the exam starts.
+
+**Breaks.** Most programs allow unscheduled breaks, but the clock keeps running. Raise your hand first, and don't leave the building.
+
+**Results.** In West Virginia you leave with your official score in hand. Passing there is a scaled score of 70 for most exams. Your state's handbook will list its own passing score.
+
+## PSI
+
+::: rail quick | Leave it at home or in the car
+- Phone and smartwatch
+- Wallet, bag and keys (or lock them up)
+- Notes, books and your dump sheet
+- Food and drinks, unless your handbook allows them
+- Heavy coats (Prometric)
+:::
+
+**Arrival and ID.** California's PSI bulletin says to get there at least 30 minutes early, and late arrivals aren't let in. It asks for one current government photo ID with a signature. Some PSI states, like Ohio, want two IDs, so check yours.
+
+**Check-in.** In California, PSI takes your photo and a thumbprint before you go in. Your stuff goes in your car or a locker if they have one.
+
+**In the room.** The test center gives you a pencil and scratch paper or an LCD writing tablet. California doesn't allow calculators. Ohio's older bulletin says you get an on-screen calculator. This one really varies, so check.
+
+**Results.** You'll see pass or fail on screen at the end, and a score report gets emailed to you. If you don't pass, you get a diagnostic report showing your weak areas.
+
+## Prometric
+
+**Arrival and ID.** Utah's bulletin says to arrive at least 30 minutes early. Your ID has to be government issued, with a current photo and signature, and match your registration name exactly. If you show up without the right ID, it counts as a missed appointment.
+
+**Check-in.** You go through security every time you enter the room. They wand you with a metal detector, have you empty your pockets and turn them inside out, and look over your glasses. Large jewelry goes in your locker.
+
+**In the room.** You're on video the whole time. A light layer like a sweater can hang on your chair, but heavy coats aren't allowed. Utah's bulletin says no calculators on its exams.
+
+**Results.** Your score shows up on screen, and you get a printed report with your overall score and section percentages.
+
+## Online proctored or test center
+
+::: rail quote
+Check-in is so much smoother in person. You don't have to worry about technology errors. Online, there are many pre-checks, and they are very strict about your surroundings.
+-- Trevor Phillips
+:::
+
+Some states let you test online from home. Each vendor has its own setup. Pearson VUE uses OnVUE, PSI has remote exams, and Prometric uses ProProctor. If your state allows it, expect these rules.
+
+- Pass a system test on your computer and internet ahead of time
+- A private, quiet room where no one comes in, and a desk clear of pens, paper and electronics
+- Show the proctor your workspace before you start
+- Stay in camera view. Prometric's online rules don't allow leaving it, and PSI's remote rules don't allow breaks.
+- Scratch paper may not be allowed. PSI allows it only if the proctor says so.
+- Results may take a while. PSI's California bulletin says remote results are emailed within 24 hours.
+
+I took my insurance exams at a Pearson VUE test center. My securities exams were through Prometric, two in person and one online. In person went a lot smoother. If you have the choice and there's a test center nearby, I'd go there.
+
+[TREVOR: optional detail from your online check-in.]
+
+## Managing the clock
+
+I never got close to running out of time, and most people don't if they keep moving. This is what worked for me.
+
+- Answer what you know first. If you're unsure, pick your best answer, flag it and keep going.
+- When you're done, go back through the ones you flagged.
+- Use the exam itself. Other questions can jog your memory or hand you a fact you need.
+- Don't change an answer unless you're 100 percent sure it's wrong. Most people who struggle studied enough. They second-guessed themselves and switched right answers to wrong ones.
+
+## Managing nerves
+
+::: rail navy | Before you hit submit
+Take a slow breath. You did the work. If it doesn't go your way, you can always take it again.
+:::
+
+You'll probably be nervous at the start, and again right before you submit. That's normal.
+
+- Take a few slow breaths. Close your eyes for a few seconds if it helps.
+- Keep it in perspective. It's just an exam, and you can retake it.
+- Go in with a passing mindset and trust what you know.
+
+[TREVOR: optional closing line in your voice.]
