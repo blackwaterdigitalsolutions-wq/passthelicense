@@ -772,7 +772,7 @@
       var hs=run.history; // scope captured at start, so a resumed test is described by what it actually contained
       var res=describeResult({pct:pct,correct:correct,n:n,unanswered:qs.filter(function(x){return x.pick===null;}).length,
         kind:run.kind||'',fixedSec:!!fixedSec,items:qs.map(function(x){return x.src;}),states:STATES,official:official,
-        scopeOk:!!(hs&&hs.content==='mixed'&&Array.isArray(hs.lines)&&hs.lines.length===presentLines.length)});
+        scopeOk:!!(hs&&hs.content==='mixed'&&Array.isArray(hs.lines)&&hs.lines.length===family.length)});
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',res.color);
       r('pct').textContent=pct+'%';
       var seal=r('seal'); if(seal) seal.hidden=!res.seal; // the seal marks the same "strong score on this set" as the headline
