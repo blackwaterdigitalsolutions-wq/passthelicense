@@ -96,7 +96,8 @@ const oldNarrowState=attempt({lines:['Life'],state:'NY'});delete oldNarrowState.
 assert.equal(ctx.histKey(oldNarrowState),'','pre-fix narrow state history is not compared');
 // Use the real saved-run readers/writers too: a refresh must not replace scope
 // with whatever default buttons happen to be selected when the page remounts.
-vm.runInContext(source.slice(source.indexOf('    function saveRun(){'),source.indexOf('    // a saved test, rebuilt')),ctx);
+vm.runInContext(source.slice(source.indexOf('  function questionStamp('),source.indexOf('  function showHomeContinue(')),ctx);
+vm.runInContext(source.slice(source.indexOf('    function saveRun(){'),source.indexOf('    function idState(')),ctx);
 vm.runInContext(source.slice(source.indexOf('  /* applicability:start */'),source.indexOf('  /* applicability:end */')),ctx);
 ctx.family=['Life','Health'];
 vm.runInContext(source.slice(source.indexOf('    function idState('),source.indexOf('    var _resumeTried=')),ctx);
