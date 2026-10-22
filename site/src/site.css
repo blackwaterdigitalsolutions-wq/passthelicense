@@ -284,6 +284,22 @@ table.brk{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
 table.brk th,table.brk td{text-align:left;padding:10px 4px;border-bottom:1px solid var(--line)}
 table.brk th{font-size:14px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--ink)}
 table.brk .n{text-align:right;white-space:nowrap}
+/* Retake rules by state (issue #210) */
+.rtable{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.rtable caption{text-align:left;color:var(--muted);font-size:14px;margin-bottom:8px}
+.rtable th,.rtable td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+.rtable thead th{font-size:14px;color:var(--muted);border-bottom:2px solid var(--ink)}
+.rtable tbody th{font-weight:700;white-space:nowrap}
+.rtable td p{margin:0 0 4px}
+.rtable .rsrc{display:inline-block;font-size:13px;margin-bottom:6px}
+.rtable .rprac a{display:inline-block;margin:0 10px 4px 0;font-weight:700;white-space:nowrap}
+@media (max-width:640px){
+  .rtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .rtable tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .rtable tbody th,.rtable td{display:block;padding:2px 0;border:0}
+  .rtable tbody th{font-size:17px}
+  .rtable .rprac::before{content:attr(data-label) ": ";color:var(--muted);font-size:13px;font-weight:400}
+}
 .bar{height:6px;border-radius:99px;background:var(--wash);overflow:hidden;margin-top:5px}
 .bar i{display:block;height:100%}
 .bar i.ok{background:var(--ok)}
@@ -430,19 +446,3 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
   @page { margin:16mm; }
 }
 
-/* Retake rules by state (issue #210) */
-.rtable{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
-.rtable caption{text-align:left;color:var(--muted);font-size:14px;margin-bottom:8px}
-.rtable th,.rtable td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
-.rtable thead th{font-size:14px;color:var(--muted);border-bottom:2px solid var(--ink)}
-.rtable tbody th{font-weight:700;white-space:nowrap}
-.rtable td p{margin:0 0 4px}
-.rtable .rsrc{display:inline-block;font-size:13px;margin-bottom:6px}
-.rtable .rprac a{display:inline-block;margin:0 10px 4px 0;font-weight:700;white-space:nowrap}
-@media (max-width:640px){
-  .rtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .rtable tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
-  .rtable tbody th,.rtable td{display:block;padding:2px 0;border:0}
-  .rtable tbody th{font-size:17px}
-  .rtable .rprac::before{content:attr(data-label) ": ";color:var(--muted);font-size:13px;font-weight:400}
-}
