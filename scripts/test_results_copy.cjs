@@ -38,6 +38,13 @@ ok(!/70%/.test(all(r)), 'no hard-coded 70 rule');
 r = d(Object.assign({}, broad, { pct: 65, correct: 65, official: { pct: 60, name: 'California life and health' } }));
 ok(r.comparable && /60%/.test(r.official) && /at or above/.test(r.official) && !/70%/.test(all(r)), 'CA 60 compared');
 ok(/study target is 80%/.test(r.target) && /not an official passing score/.test(r.target), 'study target distinct from official');
+// Issue #292: side-by-side strip, plain numbers only
+const keys = x => x.marks.map(m => m.k).join('|');
+ok(keys(r) === 'Your score|Official pass mark|Our study target' && r.marks[0].v === '65%' && r.marks[1].v === '60%' && r.marks[2].v === '80%', 'comparable strip: ' + JSON.stringify(r.marks));
+ok(!r.marks.some(m => bad.test(m.k + ' ' + m.v + ' ' + m.d) || /below|above|pass(ed)?$|fail/i.test(m.d)), 'strip has no verdict words');
+ok(keys(d(broad)) === 'Your score|Our study target', 'no official mark in strip when none is verified');
+ok(keys(d(Object.assign({}, broad, { scopeOk: false, official: { pct: 60, name: 'California life and health' } }))) === 'Your score|Our study target', 'narrow scope keeps the official mark out of the strip');
+ok(d(base).marks.length === 0, 'short sets get no strip');
 ok(/does not predict a real exam result/.test(r.official), 'no guarantee implied');
 r = d(Object.assign({}, broad, { pct: 55, correct: 55, official: { pct: 60, name: 'California life and health' } }));
 ok(/below that mark/.test(r.official), 'below official');
