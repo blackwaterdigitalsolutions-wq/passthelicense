@@ -1118,7 +1118,5 @@
     });
   });
 
-  var mb=document.querySelector('.menu-btn'),nav=document.querySelector('nav.main');
-  if(mb&&nav) mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
   document.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear();});
 })();
