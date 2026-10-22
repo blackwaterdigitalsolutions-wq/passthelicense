@@ -93,6 +93,31 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   assert.match(t.rscope,/California law questions?\. No general questions were included\./,t.all);
   assert.equal(await page.locator('[data-r=rmarks]').isVisible(),false,'short narrow set has no strip');
   await shot('california-state-only');
+  // Issue #354: a state chosen on the general route retains the same sourced
+  // pass mark across save/resume; short and single-line sets stay non-comparable.
+  await go('/life-health-practice-test.html');
+  await page.locator('[data-key=state]').selectOption('CA');
+  await seg('mode','exam');await seg('count','10');await seg('timer','off');
+  await page.locator('[data-act=start]').click();
+  await page.locator('[data-k="0"]').click();
+  await page.locator('[data-act=quit]').click();await page.locator('[data-act=leave-save]').click();
+  await page.reload();await page.locator('[data-act=resume]').click();
+  await submit();t=await text();
+  assert.match(t.rofficial,/Official California life and health passing score: 60%\./,t.all);
+  assert.match(t.rofficial,/Short, narrow, and review sets are not comparable/,t.all);
+  assert.ok(!/below that mark|at or above/.test(t.rofficial),t.all);
+  await go('/states/california-life-and-health-practice-exam.html');
+  await seg('mode','exam');await seg('count','10');await seg('timer','off');
+  await page.locator('[data-act=start]').click();await submit();
+  assert.equal((await text()).rofficial,t.rofficial,'equivalent short sets show the same official information');
+  await go('/life-insurance-practice-test.html');
+  await page.locator('[data-key=state]').selectOption('CA');
+  await seg('mode','exam');await seg('count','25');await seg('timer','off');
+  await page.locator('[data-act=start]').click();await submit();t=await text();
+  assert.match(t.rofficial,/Official California life and health passing score: 60%\./,t.all);
+  assert.ok(!/below that mark|at or above/.test(t.rofficial),t.all);
+
+
   // 5. state with no verified single-percentage requirement: neutral fallback
   await go('/states/alabama-life-and-health-practice-exam.html');
   assert.equal(await page.locator('[data-quiz]').getAttribute('data-pass-pct'),null);

@@ -286,6 +286,7 @@
     // Build data ties sourced exam timing to a state and license scope. Missing or
     // ambiguous scope uses a labeled generic practice allowance.
     var PACES={};try{PACES=JSON.parse(root.getAttribute('data-paces')||'{}');}catch(e){}
+    var PASSES={};try{PASSES=JSON.parse(root.getAttribute('data-passes')||'{}');}catch(e){}
     function paceInfo(){
       var scope=selectedLines().length===family.length?'combined':selectedLines()[0];
       var n=opts.state&&PACES[opts.state]&&PACES[opts.state][scope];
@@ -761,13 +762,17 @@
       }
       // An official passing score is shown only when build.py found one unambiguous percentage for this
       // state and license. Everything else gets a neutral score with our own labeled study target.
-      var offPct=+root.getAttribute('data-pass-pct')||0;
-      var official=(fixedState&&offPct)?{pct:offPct,name:(STATES[fixedState]||fixedState)+' '+(root.getAttribute('data-pass-lic')||'license'),
-        src:root.getAttribute('data-pass-src')||'',url:root.getAttribute('data-pass-url')||''}:null;
+      var passState=run.savedState||'';
+      var passFact=PASSES[passState];
+      // Older state-page markup still carries its original attributes.
+      if(!passFact&&fixedState===passState&&root.getAttribute('data-pass-pct'))
+        passFact={pct:+root.getAttribute('data-pass-pct'),src:root.getAttribute('data-pass-src')||'',url:root.getAttribute('data-pass-url')||''};
+      var official=passFact&&passFact.pct?{pct:passFact.pct,name:(STATES[passState]||passState)+' '+exam.replace(/-/g,' and '),
+        src:passFact.src,url:passFact.url}:null;
       var hs=run.history; // scope captured at start, so a resumed test is described by what it actually contained
       var res=describeResult({pct:pct,correct:correct,n:n,unanswered:qs.filter(function(x){return x.pick===null;}).length,
         kind:run.kind||'',fixedSec:!!fixedSec,items:qs.map(function(x){return x.src;}),states:STATES,official:official,
-        scopeOk:!!(hs&&hs.content==='mixed'&&Array.isArray(hs.lines)&&hs.lines.length===presentLines.length)});
+        scopeOk:!!(hs&&hs.content==='mixed'&&Array.isArray(hs.lines)&&hs.lines.length===family.length)});
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',res.color);
       r('pct').textContent=pct+'%';
       var seal=r('seal'); if(seal) seal.hidden=!res.seal; // the seal marks the same "strong score on this set" as the headline
