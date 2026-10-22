@@ -335,6 +335,7 @@
         '<p class="warn" data-r="savewarn" role="alert" hidden>This browser could not save your test. You can keep answering, but leaving or refreshing may lose this attempt. Try again when storage is available.</p>'+
         '<p class="fine" data-r="scope-note" hidden></p>'+
         '<p class="sr-only" data-r="live" aria-live="assertive"></p>'+
+        '<p class="progress-label" data-r="answered"></p>'+
         '<div class="progress" aria-hidden="true"><i data-r="prog"></i></div>'+
         '<div class="card leave" data-r="leave" hidden><h3>Leave this test?</h3><p data-r="leave-note"></p>'+
           '<div class="actions"><button type="button" class="btn" data-act="leave-save">Save and leave</button><button type="button" class="btn ghost" data-act="leave-discard">Discard test</button><button type="button" class="linkbtn" data-act="leave-cancel">Keep going</button></div></div>'+
@@ -352,23 +353,24 @@
       '<div data-v="results" hidden>'+
         '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></div></div></div>'+
         '<div class="ad-slot" data-ad="results"></div>'+
-        '<div class="card gap" data-r="brkcard"><h3 class="h-gap">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
-        '<div class="actions gap"><button type="button" class="btn" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="copyscore">Copy my score</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
+        '<div class="actions gap results-actions"><button type="button" class="btn" data-act="review-go" data-r="reviewgo"></button><button type="button" class="btn ghost" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="copyscore">Copy my score</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
+        '<p class="results-jump" data-r="topicjump"><button type="button" class="linkbtn" data-act="topics-go">Jump to topic scores and drills</button></p>'+
         '<div class="gap" data-r="sharewrap"><p class="fine" data-r="copystatus" role="status"></p><input type="text" class="share-box" data-r="sharebox" readonly hidden aria-label="Score line to copy"></div>'+
-        '<div class="card gap" data-r="histcard" hidden></div>'+
-        '<div class="card gap" data-r="fbcard" hidden><h3 class="h-gap tight">How was this test?</h3>'+
-        '<div class="fb-row" data-r="fbbuttons"><button type="button" class="btn ghost" data-act="fb-good">Good</button>'+
-        '<button type="button" class="btn ghost" data-act="fb-bad">Needs work</button></div>'+
-        '<div data-r="fbform" hidden><label class="l fb-label" for="fb-note">What could be better? (optional)</label>'+
-        '<textarea id="fb-note" class="fb-note" rows="3" maxlength="1000" placeholder="Tell us in a sentence or two"></textarea>'+
-        '<div class="actions fb-actions"><button type="button" class="btn" data-act="fb-send">Send feedback</button></div></div>'+
-        '<p class="muted" data-r="fberr" role="alert" hidden></p><p class="muted" data-r="fbthanks" role="status" hidden>Thanks for the feedback.</p></div>'+
-        '<div class="card gap" data-r="revcard"><h3 class="h-gap">Review your answers</h3>'+
+        '<div class="card gap" data-r="revcard"><h3 class="h-gap" data-r="revhead" tabindex="-1">Review your answers</h3>'+
         '<div class="review-views seg" role="group" aria-label="Answer review view">'+
           '<button type="button" data-review="missed" aria-pressed="false" aria-controls="'+qid+'-review-list"></button>'+
           '<button type="button" data-review="all" aria-pressed="false" aria-controls="'+qid+'-review-list"></button></div>'+
         '<p class="review-summary muted" data-r="review-summary" role="status"></p>'+
         '<ol class="review-list" id="'+qid+'-review-list" data-r="review"></ol></div>'+
+        '<div class="card gap" data-r="brkcard"><h3 class="h-gap" data-r="brkhead" tabindex="-1">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
+        '<details class="card gap secondary" data-r="histcard" hidden><summary>Score history on this device</summary><div data-r="histbody"></div></details>'+
+        '<details class="card gap secondary" data-r="fbcard" hidden><summary>How was this test? (optional)</summary>'+
+        '<div class="fb-row" data-r="fbbuttons"><button type="button" class="btn ghost" data-act="fb-good">Good</button>'+
+        '<button type="button" class="btn ghost" data-act="fb-bad">Needs work</button></div>'+
+        '<div data-r="fbform" hidden><label class="l fb-label" for="fb-note">What could be better? (optional)</label>'+
+        '<textarea id="fb-note" class="fb-note" rows="3" maxlength="1000" placeholder="Tell us in a sentence or two"></textarea>'+
+        '<div class="actions fb-actions"><button type="button" class="btn" data-act="fb-send">Send feedback</button></div></div>'+
+        '<p class="muted" data-r="fberr" role="alert" hidden></p><p class="muted" data-r="fbthanks" role="status" hidden>Thanks for the feedback.</p></details>'+
       '</div>'+
       '<div class="card gap report-form" data-r="report" hidden><h3>Report a question</h3>'+
         '<p>Question ID: <strong data-r="report-id"></strong></p>'+
@@ -383,7 +385,8 @@
     function r(name){return $('[data-r="'+name+'"]');}
     function focus(el){if(el&&!el.closest('[hidden]'))el.focus();}
     function focusQuestion(){focus(r('text'));}
-    function syncHist(){var ex=root.getAttribute('data-exam');['hist','histcard'].forEach(function(k){var el=r(k);if(!el)return;var html=histHTML(ex);el.innerHTML=html;el.hidden=!html;});}
+    function syncHist(){var ex=root.getAttribute('data-exam'),html=histHTML(ex);
+      [['hist','hist'],['histcard','histbody']].forEach(function(p){var el=r(p[0]),body=r(p[1]);if(!el||!body)return;body.innerHTML=html;el.hidden=!html;});}
     function view(v){
       r('report').hidden=true;
       if(v==='setup'){syncSaved();syncResume();syncHist();}
@@ -550,6 +553,8 @@
       else if(act==='grid') showGrid(true);
       else if(act==='backq') showGrid(false);
       else if(act==='submit') finish(false);
+      else if(act==='review-go'){if(run&&run.done){run.reviewView=run.missed.length?'missed':'all';renderReview();r('revcard').scrollIntoView({block:'start'});focus(r('revhead'));}}
+      else if(act==='topics-go'){r('brkcard').scrollIntoView({block:'start'});focus(r('brkhead'));}
       else if(act==='retry') start(shuffle(run.missed),'practice','retry',run.scope,run.scopeNote);
       else if(act==='copyscore') copyScore();
       else if(act==='again') view('setup');
@@ -672,7 +677,10 @@
         }).join('');
         renderedQuestion=it;
       }
-      r('prog').style.width=((run.i+(it.pick!==null?1:0))/n*100)+'%';
+      // The bar measures answered questions, not position; "Question X of N" above is the position (issue #245).
+      var answered=run.qs.filter(function(x){return x.pick!==null;}).length;
+      r('prog').style.width=(answered/n*100)+'%';
+      r('answered').textContent=answered+' of '+n+' answered';
       r('choices').querySelectorAll('[data-k]').forEach(function(button,k){
         var cls='choice';
         if(shown){if(k===it.answer)cls+=' right';else if(k===it.pick)cls+=' wrong';}
@@ -788,6 +796,8 @@
       [].forEach.call(r('brk').querySelectorAll('.bar i[data-w]'),function(i){i.style.width=i.getAttribute('data-w')+'%';});
       var missed=qs.filter(function(x){return x.pick!==x.answer;});
       $('[data-act="retry"]').hidden=!missed.length;
+      r('reviewgo').textContent=missed.length?'Review '+plural(missed.length,'missed answer'):'Review all '+n+' answers';
+      r('topicjump').hidden=keys.length<2;
       run.missed=missed.map(function(x){return x.src;});
       run.reviewView=missed.length?'missed':'all';
       renderReview();
@@ -895,7 +905,7 @@
   document.querySelectorAll('[data-sample]').forEach(function(box){
     var q=window.SAMPLE_QUESTION; if(!q||q.id!==box.getAttribute('data-sample')) return;
     var next=box.getAttribute('data-next')||'#';
-    box.innerHTML='<p class="tag">Try one. '+esc(q.line)+' / '+esc(q.sec)+'</p><p class="qtext">'+esc(q.q)+'</p><div class="choices">'+
+    box.innerHTML='<p class="tag">'+esc(q.line)+' / '+esc(q.sec)+'</p><p class="qtext">'+esc(q.q)+'</p><div class="choices">'+
       q.c.map(function(c,k){return '<button type="button" class="choice" data-k="'+k+'"><span class="k">'+L[k]+'</span><span>'+esc(c)+'</span></button>';}).join('')+
       '</div><div class="explain" role="status" hidden></div>';
     box.addEventListener('click',function(e){
@@ -921,10 +931,16 @@
       var url=x.states[sel.value];
       return {url:url||x.test,soon:!url&&sel.value!=='other',x:x};
     }
+    // Say what Start will do before it is pressed (issue #243): the state's exam page when that exam's
+    // state law is live there, otherwise the general test. The note is a polite live region that stays in
+    // the DOM (empty hides it via CSS), so screen readers hear the change when the choice changes.
     function update(){
-      if(!note)return;var t=target();
-      if(t&&t.soon){note.textContent=sel.options[sel.selectedIndex].text+' '+t.x.name.toLowerCase()+' state law is coming soon, so this starts the general '+t.x.name.toLowerCase()+' practice test.';note.hidden=false;}
-      else note.hidden=true;
+      if(!note)return;var t=target(),nm=t&&t.x.name.toLowerCase(),st=t&&sel.options[sel.selectedIndex].text,msg='';
+      if(t&&t.soon)msg=st+' '+nm+' state law is coming soon, so this starts the general '+nm+' practice test.';
+      else if(t&&sel.value==='other')msg='This starts the general '+nm+' practice test, which covers what every state'+"'"+'s exam has in common.';
+      else if(t)msg='Starts the '+st+' '+nm+' practice exam: general questions plus '+st+' state law.';
+      note.className='pick-note'+(t&&t.soon?' soon':'');
+      if(note.textContent!==msg)note.textContent=msg;
     }
     f.addEventListener('change',update);
     f.addEventListener('submit',function(e){e.preventDefault();var t=target();if(t)location.href=t.url;});

@@ -84,6 +84,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   await p.locator('[data-act=grid]').click();
   await p.locator('[data-act=submit]').click();
   await p.locator('[data-v=results]').waitFor({state:'visible'});
+  await p.locator('[data-r=fbcard] > summary').click();
   await p.locator('[data-act=fb-good]').click();
   await p.locator('[data-r=fberr]').waitFor({state:'visible'});
   assert.match(await p.locator('[data-r=fberr]').innerText(),/could not be delivered/);

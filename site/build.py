@@ -136,6 +136,11 @@ for _fp in sorted(glob.glob(os.path.join(DATA, 'state_facts*.json'))):
         keep = lambda items: [i for i in items if not i.get('status', '').lower().startswith('secondary')]
         HIDDEN_FACTS += [f"{code}: {i.get('label') or i.get('q')}" for i in st.get('facts', []) + st.get('faqs', [])
                          if i.get('status', '').lower().startswith('secondary')]
+        try:
+            if datetime.date.fromisoformat(st['verified']) > datetime.date.today():
+                raise ValueError('date is in the future')
+        except (KeyError, TypeError, ValueError) as ex:
+            raise SystemExit(f"{os.path.basename(_fp)} {code}: missing or invalid 'verified' date (YYYY-MM-DD): {ex!r}")
         for i in st.get('facts', []) + st.get('faqs', []):
             if not i.get('url', '').startswith('https://'):
                 raise SystemExit(f"{os.path.basename(_fp)} {code}: missing https source URL on {i.get('label') or i.get('q')}")
@@ -492,9 +497,14 @@ home_faqs = [(f['q'], fill(f['a'], state_law_status='. '.join(_state_law_status(
 home_topic_links = ''.join(
     f'<a href="topics.html#{slugify(line)}">{e(line)}<span>{plural(len(ts), "topic")}, {plural(sum(t["n"] for t in ts), "question")}</span></a>'
     for x in EXAMS for line in x['all_lines'] for ts in [[t for t in TOPICS if t['line'] == line]] if ts)
-exams_block = (f'<section class="block"><h2>Choose your exam</h2>{exam_cards("", include_soon=False)}<p class="note">Coming later: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>'
-               if len(EXAMS) > 1 else
-               f'<section class="block"><h2>More exams on the way</h2><p class="sub">{e(MAIN["name"])} is live now. Next up: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a></p></section>')
+# Issue #243: the old "Choose your exam" cards repeated the hero's license choice, so they are gone.
+# Each license option in the hero now carries its own question count and state-law coverage line,
+# and the "more exams" note sits under the picker as a secondary link.
+def _coverage(x):
+    if complete(x): return f"{plural(x['n'], 'question')}, state law for all 50 states plus DC"
+    return (f"{plural(x['n'], 'question')}, state law for {plural(len(x['states']), 'state')} so far"
+            if x['states'] else f"{plural(x['n'], 'question')}, state law coming soon")
+more_exams = f'More exams on the way: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a>' if soon_names else '<a href="exams.html">See all exams</a>'
 # Hero picker: choose the exam, then the state. quiz.js sends you to that exam's state page, or to the
 # exam's general test when that state (or that exam's state law) is not live yet. Routes are clean URLs.
 def _clean(page): return '/' + page[:-5]
@@ -502,8 +512,8 @@ _routes = {x['slug']: {'name': x['name'], 'test': _clean(x['page']),
                        'states': {s['code']: _clean(s['page']) for s in STATES if s['exam'] is x}} for x in EXAMS}
 _pick_codes = sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c, c))
 state_opts = ''.join(f'<option value="{c}">{e(STATE_NAMES.get(c, c))}</option>' for c in _pick_codes)
-exam_pick = ('<fieldset class="xpick"><legend>Which license?</legend><div class="opts">' +
-             ''.join(f'<label><input type="radio" name="exam" value="{x["slug"]}"{" checked" if x is MAIN else ""}><span>{e(x["name"])}</span></label>' for x in EXAMS) +
+exam_pick = ('<fieldset class="xpick"><legend><span class="stepn" aria-hidden="true">1</span>Which license?</legend><div class="opts">' +
+             ''.join(f'<label><input type="radio" name="exam" value="{x["slug"]}"{" checked" if x is MAIN else ""}><span><b>{e(x["name"])}</b><small>{e(_coverage(x))}</small></span></label>' for x in EXAMS) +
              '</div></fieldset>') if len(EXAMS) > 1 else f'<input type="hidden" name="exam" value="{MAIN["slug"]}">'
 # the sample's "keep practicing" link goes to the exam the sample question belongs to
 _sample_exam = next((x for x in EXAMS for q in GEN if q['id'] == SAMPLE_ID and q['line'] in x['lines']), MAIN)
@@ -514,7 +524,8 @@ body = body_template('home.html',
     exam_pick=exam_pick, state_opts=state_opts,
     other_option='' if ALL_LISTED else '<option value="other">My state is not listed</option>',
     general_links=general_links, sample_id=SAMPLE_ID, sample_next=_sample_exam['page'],
-    exams_block=exams_block, state_law_all=state_law_all(''),
+    step2='<span class="stepn" aria-hidden="true">2</span>' if len(EXAMS) > 1 else '',
+    more_exams=more_exams, state_law_all=state_law_all(''),
     testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
     topics_scope='the ' + MAIN['name'].lower() + ' exam' if len(EXAMS) == 1 else 'each exam',
     home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs))
@@ -646,7 +657,7 @@ for s in STATES:
         (fill(sf[3]['q'], **fk), fill(sf[3]['a'], **fk)),
     ]
     st = FACTS.get((x['slug'], s['code']))
-    facts_block = ''
+    facts_block, dateline = '', ''
     if st and st['facts']:
         d = datetime.date.fromisoformat(st['verified'])
         rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}</dd></div>'
@@ -669,9 +680,10 @@ for s in STATES:
             link_items.append(f'<li><a href="{e(prov["url"])}" target="_blank" rel="nofollow noopener">{e(prov["source"])}</a> - exam provider information</li>')
         olinks = (f'<div class="olinks"><h3>Official links</h3><ul>{"".join(link_items)}</ul></div>'
                   if link_items else '')
+        dateline = f'<p class="dateline">Licensing facts checked on <time datetime="{d.isoformat()}">{d.strftime("%B")} {d.day}, {d.year}</time></p>'
         facts_block = body_template('state_facts.html', nm=e(nm), exam_name_lower=e(x['name'].lower()),
             summary=e(st.get('summary', '')), rows=rows, olinks=olinks, verified_month=d.strftime('%B'),
-            verified_day=d.day, verified_year=d.year, dept_link=dept_link, sources=sources)
+            verified_day=d.day, verified_year=d.year, verified_iso=d.isoformat(), dept_link=dept_link, sources=sources)
         faqs = [(f['q'], f['a'], f['source'], f['url']) for f in st['faqs']] + faqs
     pass_attr = (lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))
     # Issue #244: on-page shortcuts. Licensing facts only when the verified facts block is shown.
@@ -682,7 +694,7 @@ for s in STATES:
         nm=e(nm), exam_name_lower=e(x['name'].lower()), general_count=plural(x['n'], 'general question'),
         state_count=plural(s['n'], e(nm) + ' state law question'), exam_slug=x['slug'],
         lines_attr=e(','.join(x['lines'])), code=s['code'], pace_attr=pace_attr(x), pass_attr=pass_attr,
-        other_exams=other_exams(p, s), facts_block=facts_block, sections=sections,
+        other_exams=other_exams(p, s), facts_block=facts_block, dateline=dateline, sections=sections,
         keep_studying=''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{e(t["line"])}</span></a>' for t in TOPICS if t['line'] in x['lines']),
         faqs_html=faq_html(faqs))
     title = ttl(f"{nm} {x['name']} Practice Exam")

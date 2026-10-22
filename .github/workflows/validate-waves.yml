@@ -33,6 +33,7 @@ jobs:
         run: |
           python3 scripts/test_applicability.py
           python3 scripts/test_official_pass.py
+          python3 scripts/test_stale_facts.py
           node scripts/test_applicability.cjs
           node scripts/test_history.cjs
           node scripts/test_results_copy.cjs
