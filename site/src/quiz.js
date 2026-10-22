@@ -38,8 +38,9 @@
     return !!(d&&d.v===1&&Array.isArray(d.qs)&&d.qs.length>0&&d.qs.length<=500&&
       Number.isFinite(d.at)&&d.at<=now+300000&&now-d.at<=30*864e5&&
       Number.isInteger(d.i)&&d.i>=0&&d.i<d.qs.length&&
-      (d.mode==='practice'||d.mode==='exam')&&Number.isFinite(d.el)&&d.el>=0&&d.el<=30*864e5&&
-      Number.isFinite(d.lim)&&d.lim>=0&&d.lim<=86400&&
+      (d.mode==='practice'||d.mode==='exam')&&Number.isInteger(d.el)&&d.el>=0&&d.el<=30*864e5&&
+      Number.isInteger(d.lim)&&d.lim>=0&&d.lim<=86400&&
+      (d.mode!=='practice'||d.lim===0)&&(!d.st||typeof d.st==='string'&&/^[A-Z]{2}$/.test(d.st))&&
       d.qs.every(function(a){return shape(a)&&validSavedTuple(a,shape(a));}));
   }
 
