@@ -6,7 +6,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox']});
  let context=await browser.newContext(),page=await context.newPage();const errors=[];
- async function setup(p){p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());await p.clock.install();}
+ async function setup(p,time){p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());await p.clock.install(time?{time:new Date(time)}:undefined);}
  await setup(page);const path='/life-health-practice-test.html';await page.goto(origin+path);
  await page.locator('.seg[data-key=mode] [data-val=exam]').click();
  assert.match(await page.locator('[data-wrap=timer]').innerText(),/Save and leave pauses it/);
@@ -23,11 +23,11 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
  for(const life of ['navigation','reload','tab closure','browser closure']){
   if(life==='navigation'){await page.goto(origin+'/');await page.clock.fastForward(3_600_000);await page.goto(origin+path);}
   if(life==='reload'){await page.reload();await page.clock.fastForward(3_600_000);}
-  if(life==='tab closure'){await page.close();page=await context.newPage();await setup(page);await page.goto(origin+path);await page.clock.fastForward(3_600_000);}
+  if(life==='tab closure'){const clockTime=await page.evaluate(()=>Date.now());await page.close();page=await context.newPage();await setup(page,clockTime);await page.goto(origin+path);await page.clock.fastForward(3_600_000);}
   if(life==='browser closure'){
-   await page.goto(origin+'/');const state=await context.storageState();await browser.close();
+   await page.goto(origin+'/');const clockTime=await page.evaluate(()=>Date.now());const state=await context.storageState();await browser.close();
    const reopened=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox']});
-   context=await reopened.newContext({storageState:state});page=await context.newPage();await setup(page);await page.goto(origin+path);await page.clock.fastForward(3_600_000);
+   context=await reopened.newContext({storageState:state});page=await context.newPage();await setup(page,clockTime);await page.goto(origin+path);await page.clock.fastForward(3_600_000);
    // Close the replacement process after its assertions below.
    context.reopenedBrowser=reopened;
   }
