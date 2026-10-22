@@ -80,7 +80,15 @@
   var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty']};
   function loadHist(){try{var a=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&typeof x.exam==='string'&&typeof x.d==='string'&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}).slice(-20):[];}catch(e){return [];}}
   function saveHist(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(-20)));}catch(e){}}
-  function clearHist(){try{localStorage.removeItem(HKEY);return true;}catch(e){return false;}}
+  function clearHist(exam){
+    if(!HISTORY_LINES[exam])return false;
+    try{
+      var keep=loadHist().filter(function(x){return x.exam!==exam;});
+      if(keep.length)localStorage.setItem(HKEY,JSON.stringify(keep));
+      else localStorage.removeItem(HKEY);
+      return true;
+    }catch(e){return false;}
+  }
   function localDate(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
   function historyScope(qs,exam,lines,limit){
     var counts={};
@@ -147,7 +155,7 @@
     return '<h3 class="history-title">Recent scores on this device</h3>'+summary+
       '<p class="muted history-note">Comparisons require the same lines, state and question mix, question count, and timer settings. Older/unspecified attempts are not compared. Scores describe these practice sets.</p>'+
       '<ol class="history-list">'+rows+'</ol>'+
-      '<button type="button" class="linkbtn" data-act="clearhist">Clear history</button> <a class="linkbtn" href="/progress">Move my progress to another device</a>';
+      '<button type="button" class="linkbtn" data-act="clearhist">Clear '+esc((HISTORY_LINES[exam]||[exam]).join(' and '))+' history</button> <a class="linkbtn" href="/progress">Move my progress to another device</a>';
   }
   function loadMissed(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
   function saveMissed(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(-500)));}catch(e){}}
@@ -563,7 +571,7 @@
           });
         } else start(build(),opts.mode,'built');
       }
-      else if(act==='clearhist'){if(clearHist()){syncHist();focus(run&&run.done?r('rtitle'):$('[data-act="start"]'));}else b.textContent='Could not clear history. Try again.';}
+      else if(act==='clearhist'){if(clearHist(exam)){syncHist();focus(run&&run.done?r('rtitle'):$('[data-act="start"]'));}else b.textContent='Could not clear history. Try again.';}
       else if(act==='resume-retry') syncResume();
       else if(act==='drill'){
         var dsec=b.getAttribute('data-sec'),dline=b.getAttribute('data-line'),dst=b.getAttribute('data-st');
@@ -1155,3 +1163,4 @@
 
   document.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear();});
 })();
+
