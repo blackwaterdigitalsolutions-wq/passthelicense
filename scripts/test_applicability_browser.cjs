@@ -67,16 +67,14 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   assert.equal((await ids()).length,25);assert.ok((await ids()).includes('CA-025'));
   await submit();const misses=await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-history')).at(-1));assert.deepEqual(misses.lines,['Life','Health']);
   await root.locator('[data-act=retry]').click();assert.equal((await ids()).length,25);
-  // A pre-fix save on a Life-only page keeps a health question, but discloses its original broader scope.
+  // Pre-stamp saves cannot safely relabel answers after question edits.
   await go('/life-insurance-practice-test.html');await state('CA');
   const legacy={v:1,mode:'exam',i:0,el:12000,lim:72,at:Date.now(),qs:[['CA-025',[3,2,1,0],2,1]]};
   await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),legacy);
-  await page.reload();await root.locator('[data-act=resume]').waitFor();
-  assert.match(await root.locator('[data-r=resume]').innerText(),/Original saved set/);
-  await root.locator('[data-act=resume]').click();
-  const old=await saved();assert.deepEqual(old.qs,legacy.qs);assert.equal(old.lim,72);assert.ok(old.el>=12000);
-  assert.match(await root.locator('[data-r=scope-note]').innerText(),/Life and Health/);
-  await submit();assert.match(await root.locator('[data-r=rscope]').innerText(),/Original saved set/);
+  await page.reload();await root.locator('[data-act=discard]').waitFor({state:'visible'});
+  assert.match(await root.locator('[data-r=resume]').innerText(),/could not be resumed|start over|discard/i);
+  assert.deepEqual((await saved()).qs,legacy.qs,'invalid save stays until the learner discards it');
+  await root.locator('[data-act=discard]').click();assert.equal(await saved(),null);
   if(process.env.PTL_TEST_EVIDENCE_DIR){
     fs.mkdirSync(process.env.PTL_TEST_EVIDENCE_DIR,{recursive:true});
     await go('/states/california-life-and-health-practice-exam.html');await seg('line','Life');await seg('content','state');

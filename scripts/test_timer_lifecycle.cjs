@@ -11,6 +11,7 @@ const ctx=vm.createContext({Date:{now:()=>now},JSON,Math,STATES:{},RUNKEY:'test'
  run:null,timer:null,opts:{state:''},r:el,$:()=>null,clearInterval(){},setInterval(){return 1;},say(){},view(){},render(){},
  fmt:s=>String(s),finish(){finished=true;ctx.run.done=true;},histKey:()=>'',historyScope:()=>null,
  resumeScope:()=>({scope:['Life','Health'],note:''})});
+vm.runInContext(block('  function questionStamp(','  function showHomeContinue('),ctx);
 vm.runInContext(block('    function elapsed(){','    var _resumeTried=')+block('    function begin(st){','    function showLeave(on){'),ctx);
 const fresh=()=>({qs:[{src:q,order:[0,1,2,3],pick:0,flag:false}],i:0,mode:'exam',lim:600,el:0,scope:['Life','Health']});
 ctx.begin(fresh());
