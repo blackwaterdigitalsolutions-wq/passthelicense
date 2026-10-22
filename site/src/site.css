@@ -250,6 +250,17 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .saved p{margin:0 0 10px;font-size:15px}
 .saved .btn{padding:9px 16px;font-size:15px}
 .linkbtn{background:none;border:0;padding:9px 4px;font:inherit;font-size:15px;color:var(--muted);text-decoration:underline;cursor:pointer}
+/* Move progress between devices (issue #296) */
+.ptool{padding:20px;border:2px solid var(--line);border-radius:14px;margin-bottom:16px;background:var(--paper)}
+.ptool h2{font-size:22px;margin:0 0 8px}
+.ptool p{margin:0 0 12px}
+.pt-count{color:var(--muted);font-size:15px}
+.pt-file{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.pt-file input{font:inherit;font-size:15px;font-weight:400;max-width:100%}
+.pt-status{margin:0 0 16px;padding:12px 14px;border-left:4px solid var(--line);background:var(--wash);font-size:15px}
+.pt-status:empty{display:none}
+.pt-status.ok{border-left-color:#1f8a4c}
+.pt-status.bad{border-left-color:#c0392b}
 .setup h2{font-size:26px;margin-bottom:6px}
 .setup .sub{color:var(--muted);font-size:15px;margin:0 0 20px}
 .setup-summary{background:var(--wash);border-left:3px solid var(--yellow);padding:12px 14px;margin:18px 0 16px;font-size:15px;line-height:1.55}

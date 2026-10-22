@@ -741,6 +741,12 @@ body = body_template('contact.html', crumbs=crumbs('', [(None, 'Contact')]), CON
 FILES['contact.html'] = page('contact.html', 'Contact | Pass the License', 'Contact Pass the License with questions, corrections, or exam requests.',
     body, '', [crumb_schema([('contact.html', 'Contact')])])
 
+# ---------------------------------------------------------------- move progress (issue #296)
+body = body_template('progress.html', crumbs=crumbs('', [(None, 'Move your progress')]))
+FILES['progress.html'] = page('progress.html', 'Move Your Progress to Another Device | Pass the License',
+    'Save your Pass the License practice progress to a file and load it on another phone or computer. No account needed.',
+    body, '', [crumb_schema([('progress.html', 'Move your progress')])])
+
 # ---------------------------------------------------------------- legal
 upd = f"{TODAY.strftime('%B')} {TODAY.day}, {TODAY.year}"
 def legal(fname, label, title, desc, inner):
