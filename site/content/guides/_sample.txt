@@ -1,21 +1,31 @@
 title: Sample Guide Layout | Pass the License
 h1: Sample Guide: How This Page Is Laid Out
+mark: Laid Out
 stage: After the exam
+step: 3
 order: 99
-updated: 2026-10-21
+updated: 2026-10-22
 summary: A layout sample for reviewing the guide template. It never goes live.
 description: Layout sample for the Pass the License guide template.
 quick: This is the quick-answer box. It gives a reader in a hurry the short version in two or three sentences, before the full guide starts.
-next:
-related:
+short: Sample guide layout
 ---
+This is a layout sample so Muse and Trevor can review the guide template before a real guide is approved. Files whose names start with an underscore are always hidden and never listed once the guides go live.
+
 ## What this file is
 
-This is a layout sample so Muse and Trevor can review the guide template before any real guide is approved. Files whose names start with an underscore are always hidden and never listed once the guides go live.
+::: rail quote
+A pull quote sits in the side column. Use the author's own words here.
+-- Trevor J. Phillips
+:::
 
-Guide files are plain text. The lines above the three dashes set the title, stage, dates and links. Everything below them is the article.
+Guide files are plain text. The lines above the three dashes set the title, stage, timeline step, dates and links. Everything below them is the article. The same file makes the web page and the downloadable PDF, so the two always match.
 
 ## How to write a guide file
+
+::: rail box | Side boxes
+Rail blocks float into the side column on a computer and drop inline on a phone. Types: quick, box, navy, quote, plain.
+:::
 
 - Start a section with two hash marks and a space.
 - Start a list item with a dash and a space, or a number and a period for steps.
@@ -32,8 +42,15 @@ Guide files are plain text. The lines above the three dashes set the title, stag
 
 ## Where the ad slot sits
 
-One hidden ad placeholder sits after the second section. It stays hidden until AdSense is approved.
+::: rail navy | Ads
+One hidden ad placeholder sits before the third section. It stays hidden until AdSense is approved. PDFs never carry ads.
+:::
 
-## Bottom of the page
+Below the article: the PDF download button when an up-to-date PDF exists, the next guide in the series, related guides, and the author box.
 
-Below the article: the next guide in the series, related guides, the PDF download button when a PDF exists, and the author box with headshot and bio.
+::: wide printme
+## A printable checklist
+
+- [ ] Checklist items get a fill-in bubble
+- [ ] Wide boxes span the side column too
+:::
