@@ -3,25 +3,28 @@
     <div>
       <h1>Practice for your insurance license exam</h1>
       <p class="lede">Exam-style questions with every answer explained, and your state's laws mixed in the way the real test does it. Free, no account.</p>
-      <form class="state-pick" id="start" data-state-pick data-routes="{routes_attr}">
+      <form class="state-pick" id="start" data-state-pick data-routes="{routes_attr}" aria-labelledby="start-h">
+        <h2 id="start-h">Start a free practice test</h2>
         {exam_pick}
-        <label for="hs">Which state are you testing in?</label>
+        <label for="hs">{step2}Which state are you testing in?</label>
         <div class="row">
           <select id="hs" name="state" required><option value="" disabled selected>Choose your state</option>{state_opts}{other_option}</select>
           <button class="btn go" type="submit">Start practicing</button>
         </div>
-        <p class="pick-note" data-pick-note hidden></p>
+        <p class="pick-note" data-pick-note aria-live="polite"></p>
       </form>
       <div class="resume home-resume" data-continue hidden role="status" aria-live="polite"></div>
       <p class="small">{general_links}</p>
+      <p class="small">{more_exams}</p>
     </div>
-    <div class="sample" data-sample="{sample_id}" data-next="{sample_next}"></div>
+    <aside class="sample-wrap" aria-labelledby="sample-h">
+      <h2 id="sample-h" class="sample-h">Not sure yet? Try a sample question</h2>
+      <div class="sample" data-sample="{sample_id}" data-next="{sample_next}"></div>
+    </aside>
   </div>
 </section>
 <div class="wrap">
   <div class="ad-slot" data-ad="home-top"></div>
-  {exams_block}
-
   <section class="block">
     <h2>State practice exams</h2>
     <p class="sub">General questions plus that state's insurance laws, each one linked to the statute or regulation it comes from.</p>

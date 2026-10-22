@@ -895,7 +895,7 @@
   document.querySelectorAll('[data-sample]').forEach(function(box){
     var q=window.SAMPLE_QUESTION; if(!q||q.id!==box.getAttribute('data-sample')) return;
     var next=box.getAttribute('data-next')||'#';
-    box.innerHTML='<p class="tag">Try one. '+esc(q.line)+' / '+esc(q.sec)+'</p><p class="qtext">'+esc(q.q)+'</p><div class="choices">'+
+    box.innerHTML='<p class="tag">'+esc(q.line)+' / '+esc(q.sec)+'</p><p class="qtext">'+esc(q.q)+'</p><div class="choices">'+
       q.c.map(function(c,k){return '<button type="button" class="choice" data-k="'+k+'"><span class="k">'+L[k]+'</span><span>'+esc(c)+'</span></button>';}).join('')+
       '</div><div class="explain" role="status" hidden></div>';
     box.addEventListener('click',function(e){
@@ -921,10 +921,16 @@
       var url=x.states[sel.value];
       return {url:url||x.test,soon:!url&&sel.value!=='other',x:x};
     }
+    // Say what Start will do before it is pressed (issue #243): the state's exam page when that exam's
+    // state law is live there, otherwise the general test. The note is a polite live region that stays in
+    // the DOM (empty hides it via CSS), so screen readers hear the change when the choice changes.
     function update(){
-      if(!note)return;var t=target();
-      if(t&&t.soon){note.textContent=sel.options[sel.selectedIndex].text+' '+t.x.name.toLowerCase()+' state law is coming soon, so this starts the general '+t.x.name.toLowerCase()+' practice test.';note.hidden=false;}
-      else note.hidden=true;
+      if(!note)return;var t=target(),nm=t&&t.x.name.toLowerCase(),st=t&&sel.options[sel.selectedIndex].text,msg='';
+      if(t&&t.soon)msg=st+' '+nm+' state law is coming soon, so this starts the general '+nm+' practice test.';
+      else if(t&&sel.value==='other')msg='This starts the general '+nm+' practice test, which covers what every state'+"'"+'s exam has in common.';
+      else if(t)msg='Starts the '+st+' '+nm+' practice exam: general questions plus '+st+' state law.';
+      note.className='pick-note'+(t&&t.soon?' soon':'');
+      if(note.textContent!==msg)note.textContent=msg;
     }
     f.addEventListener('change',update);
     f.addEventListener('submit',function(e){e.preventDefault();var t=target();if(t)location.href=t.url;});
