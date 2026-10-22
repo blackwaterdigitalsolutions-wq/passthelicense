@@ -28,6 +28,10 @@ jobs:
           node scripts/test_subscribe_sync.mjs
           node scripts/test_api_handlers.mjs
           python3 scripts/test_api_schema.py
+      - name: Check state applicability and report coverage
+        run: |
+          python3 scripts/test_applicability.py
+          python3 scripts/applicability_report.py
       - name: Build site
         run: python3 site/build.py
       - name: Check internal links, assets, and page text
@@ -80,3 +84,4 @@ jobs:
           exit 1
       - name: Run WebKit smoke
         run: node scripts/test_webkit_browser.cjs
+

@@ -12,7 +12,7 @@ Rules (from claude/HANDOFF-question-data-for-site.md):
 Run: python3 build.py
 """
 import csv, json, os, re, shutil, html, datetime, glob, posixpath
-from state_applicability import validate as validate_applicability
+from state_applicability import validate as validate_applicability, coverage as applicability_coverage
 import lastmod
 import guide_format
 
@@ -1098,8 +1098,14 @@ open(os.path.join(DIST, '_headers'), 'w').write(headers_content)
 print(f'Built {len(FILES)} pages')
 line_counts = ', '.join(f"{l} {sum(q['line'] == l for q in GEN)}" for l in LINES)
 print(f'State applicability reviewed: {sum(bool(q["lines"]) for q in STATEQ)}/{len(STATEQ)}; unclassified state questions are combined-exam only')
+for prefix, family in {x['prefix']: x['lines'] for x in EXAM_DEFS}.items():
+    groups = [g for g in applicability_coverage(APPLICABILITY, STATE_ROWS, {x['prefix']: x['lines'] for x in EXAM_DEFS}) if g['family'] == prefix]
+    missing = sum(len(g['unclassified']) for g in groups)
+    lines = ', '.join(f'{line}: {sum(g["lines"][line] > 0 for g in groups)}/{len(groups)} states' for line in family)
+    print(f'  {prefix} single-line coverage: {lines}; {missing} live questions await review. Details: python3 scripts/applicability_report.py --exam {prefix} --unclassified')
 print(f'General questions: {N_GEN} ({line_counts})')
 print(f'Sitemap lastmod: ' + ('per page from git history' if LM.ok else f'left out ({LM.reason})'))
 print(f'State questions live: {N_STATE} across {len(states_js)} states; hidden as unverified: {HIDDEN}')
 print(f'Skipped files: {SKIPPED or "none"}')
 print(f'State licensing facts: {len(FACTS)} states; hidden as unverified: {HIDDEN_FACTS or "none"}')
+
