@@ -46,6 +46,7 @@ BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds,
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
 STATE_SHARE_TEXT = 'about a quarter'
+GUIDES_LIVE = False  # launch switch for the Guides section and retake rules page (issue #214)
 SAMPLE_ID = 'L-073'  # question shown in the home page hero
 # Date shown at the top of each legal page. Change it only when that page's text changes.
 LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 20, 2026', 'terms.html': 'October 14, 2026'}
@@ -355,7 +356,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     og_name = posixpath.basename(path)[:-5] + '.png'
     og_image = (f'{SITE}/assets/og/{og_name}' if path.startswith('states/') and og_name in OG_FILES
                 else f'{SITE}/assets/og-image.png')
-    canon = SITE + '/' + ('' if path == 'index.html' else path[:-5])
+    canon = SITE + '/' + ('' if path == 'index.html' else path[:-10] if path.endswith('/index.html') else path[:-5])
     nav = ''.join(f'<a href="{p}{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in NAV)
     # with more than one exam live, "Practice now" opens the homepage exam picker
     # (issue #231: "#start" alone resolved to a fragment on the current page for
@@ -386,7 +387,7 @@ def crumbs(p, items):
 def crumb_schema(items):
     lst = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'}]
     for i, (href, label) in enumerate(items, 2):
-        lst.append({'@type': 'ListItem', 'position': i, 'name': label, 'item': SITE + '/' + href.split('#')[0][:-5]})
+        lst.append({'@type': 'ListItem', 'position': i, 'name': label, 'item': SITE + '/' + re.sub(r'(^|/)index$', r'\1', href.split('#')[0][:-5])})
     return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': lst}
 
 def faq_html(faqs):
@@ -754,6 +755,139 @@ legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'Ho
 legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'Terms of use for Pass the License.',
       content('legal/terms.html', CONTACT=CONTACT))
 
+# ---------------------------------------------------------------- guides (issue #201)
+# Each guide is one plain-text file in content/guides/: "key: value" header lines, a line with
+# three dashes, then the article in a small Markdown subset (## and ### headings, - and 1. lists,
+# > note box, **bold**, [text](/page) links). Files starting with "_" are layout samples: always
+# noindex and never listed once the guides are live. Until the launch switch (#214) every guide
+# page and the index are noindex, out of the sitemap and not linked from the menu or footer.
+GUIDE_STAGES = ['Getting started', 'Studying', 'Exam week', 'After the exam']
+GUIDE_AUTHOR = load_json('guides/author.json')
+GUIDE_DIR = os.path.join(CONTENT, 'guides')
+GUIDE_PDF_DIR = os.path.join(SRC, 'guides')  # <slug>.pdf, added with issue #206
+HIDDEN_PAGES = set()  # built but noindex and kept out of the sitemap (guides, retake rules) until GUIDES_LIVE
+
+def _guide_inline(s, p):
+    s = e(s)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    def link(m):
+        text, url = m.group(1), html.unescape(m.group(2))
+        if url.startswith('/'):
+            path, frag = (url[1:].split('#', 1) + [''])[:2]
+            if path and '.' not in path.rsplit('/', 1)[-1]: path += '.html'
+            href = p + (path or 'index.html') + ('#' + frag if frag else '')
+            return f'<a href="{e(href)}">{text}</a>'
+        return f'<a href="{e(url)}" target="_blank" rel="nofollow noopener">{text}</a>'
+    return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, s)
+
+def guide_markdown(src, p, slot_after=2):
+    """The article body as HTML, plus its (id, heading) list for the table of contents.
+    The hidden guide-mid ad slot goes after the second ## section."""
+    out, toc, n_h2 = [], [], 0
+    for block in re.split(r'\n\s*\n', src.strip()):
+        lines = block.strip().split('\n')
+        first = lines[0]
+        if first.startswith('## '):
+            n_h2 += 1
+            if n_h2 == slot_after + 1: out.append('<div class="ad-slot" data-ad="guide-mid"></div>')
+            hid = slugify(first[3:])
+            toc.append((hid, first[3:].strip()))
+            out.append(f'<h2 id="{hid}">{_guide_inline(first[3:].strip(), p)}</h2>')
+            lines = lines[1:]
+            if not lines: continue
+            first = lines[0]
+        if first.startswith('### '):
+            out.append(f'<h3>{_guide_inline(first[4:].strip(), p)}</h3>')
+            lines = lines[1:]
+            if not lines: continue
+            first = lines[0]
+        if all(l.startswith('- ') for l in lines):
+            out.append('<ul>' + ''.join(f'<li>{_guide_inline(l[2:], p)}</li>' for l in lines) + '</ul>')
+        elif all(re.match(r'\d+\. ', l) for l in lines):
+            out.append('<ol>' + ''.join(f'<li>{_guide_inline(re.sub(r"^[0-9]+[.] ", "", l), p)}</li>' for l in lines) + '</ol>')
+        elif all(l.startswith('>') for l in lines):
+            out.append('<div class="note"><p>' + _guide_inline(' '.join(l.lstrip('> ').strip() for l in lines), p) + '</p></div>')
+        else:
+            out.append('<p>' + _guide_inline(' '.join(l.strip() for l in lines), p) + '</p>')
+    if n_h2 <= slot_after: out.append('<div class="ad-slot" data-ad="guide-mid"></div>')
+    return '\n'.join(out), toc
+
+def load_guides():
+    guides = []
+    for path in sorted(glob.glob(os.path.join(GUIDE_DIR, '*.txt'))):
+        name = os.path.basename(path)[:-4]
+        head, sep, body = _read(path).partition('\n---\n')
+        if not sep: raise SystemExit(f'Guide {name}: missing the --- line between header and article')
+        meta = {}
+        for line in head.split('\n'):
+            if line.strip():
+                k, _, v = line.partition(':')
+                meta[k.strip()] = v.strip()
+        for k in ('title', 'stage', 'updated', 'summary', 'description', 'quick'):
+            if not meta.get(k): raise SystemExit(f'Guide {name}: missing "{k}"')
+        if meta['stage'] not in GUIDE_STAGES: raise SystemExit(f'Guide {name}: stage must be one of {GUIDE_STAGES}')
+        g = dict(meta, slug=name.lstrip('_'), sample=name.startswith('_'), body=body,
+                 h1=meta.get('h1') or meta['title'].split(' | ')[0], order=int(meta.get('order') or 50),
+                 date=datetime.date.fromisoformat(meta['updated']),
+                 related=[r.strip() for r in meta.get('related', '').split(',') if r.strip()])
+        g['page'] = f"guides/{g['slug']}.html"
+        guides.append(g)
+    return guides
+
+GUIDES = load_guides()
+LISTED_GUIDES = [g for g in GUIDES if not (GUIDES_LIVE and g['sample'])]
+_gby = {g['slug']: g for g in GUIDES}
+for g in GUIDES:
+    for r in ([g['next']] if g.get('next') else []) + g['related']:
+        if r not in _gby: raise SystemExit(f"Guide {g['slug']}: links to unknown guide '{r}'")
+
+def _avatar(p, size):
+    a = GUIDE_AUTHOR
+    if os.path.exists(os.path.join(SRC, 'img', a['headshot'])):
+        return f'<img class="avatar" src="{p}assets/{a["headshot"]}" alt="{e(a["name"])}" width="{size}" height="{size}">'
+    initials = ''.join(w[0] for w in a['name'].split()[:2])
+    return f'<span class="avatar" style="width:{size}px;height:{size}px" aria-hidden="true">{initials}</span>'
+
+def _guide_card(p, g):
+    return f'<a class="guide-card" href="{p}{g["page"]}"><strong>{e(g["h1"])}</strong><span>{e(g["summary"])}</span></a>'
+
+for g in GUIDES:
+    p = '../'
+    article, toc = guide_markdown(g['body'], p)
+    toc_html = ('<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>' +
+                ''.join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc) + '</ol></nav>') if len(toc) >= 4 else ''
+    nxt = _gby.get(g.get('next', ''))
+    next_box = (f'<div class="next-guide"><span class="muted">Next in this series</span>{_guide_card(p, nxt)}</div>' if nxt else '')
+    rel = [_gby[r] for r in g['related']]
+    related = ('<div class="related"><h2>Related guides</h2>' + ''.join(_guide_card(p, r) for r in rel) + '</div>') if rel else ''
+    has_pdf = os.path.exists(os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf'))
+    pdf_btn = (f'<p class="pdf-dl"><a class="btn ghost" href="{p}assets/guides/{g["slug"]}.pdf" download>Download PDF</a></p>' if has_pdf else '')
+    date_txt = f"{g['date'].strftime('%B')} {g['date'].day}, {g['date'].year}"
+    items = [('guides/index.html', 'Guides'), (g['page'], g['h1'])]
+    body = body_template('guide.html', crumbs=crumbs(p, items[:1] + [(None, g['h1'])]), stage=e(g['stage']), h1=e(g['h1']),
+        summary=e(g['summary']), author=e(GUIDE_AUTHOR['name']), credential=e(GUIDE_AUTHOR['credential']), bio=e(GUIDE_AUTHOR['bio']),
+        updated=date_txt, updated_iso=g['date'].isoformat(), quick=_guide_inline(g['quick'], p), toc=toc_html, article=article,
+        pdf_btn=pdf_btn, next_box=next_box, related=related, avatar_sm=_avatar(p, 44), avatar_lg=_avatar(p, 88))
+    art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['h1'], 'description': g['description'],
+           'datePublished': g['date'].isoformat(), 'dateModified': g['date'].isoformat(),
+           'author': {'@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'jobTitle': GUIDE_AUTHOR['credential']},
+           'publisher': {'@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/'},
+           'mainEntityOfPage': SITE + '/' + g['page'][:-5]}
+    hide = g['sample'] or not GUIDES_LIVE
+    FILES[g['page']] = page(g['page'], g['title'], g['description'], body, '', [art, crumb_schema(items)], noindex=hide)
+    if hide: HIDDEN_PAGES.add(g['page'])
+
+_stages = ''
+for st in GUIDE_STAGES:
+    gs = sorted((g for g in LISTED_GUIDES if g['stage'] == st), key=lambda g: (g['order'], g['h1']))
+    if gs:  # stages with no guides stay hidden
+        _stages += f'<section class="guide-stage-list"><h2>{e(st)}</h2>' + ''.join(_guide_card('../', g) for g in gs) + '</section>'
+body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages)
+FILES['guides/index.html'] = page('guides/index.html', 'Insurance Exam Guides | Pass the License',
+    'Plain-English guides for the insurance licensing exam: the week before, test day, and what to do if you fail.',
+    body, '', [crumb_schema([('guides/index.html', 'Guides')])], noindex=not GUIDES_LIVE)
+if not GUIDES_LIVE: HIDDEN_PAGES.add('guides/index.html')
+
 # ---------------------------------------------------------------- 404
 body = body_template('404.html', cta_page=MAIN['page'] if len(EXAMS) == 1 else 'exams.html')
 # ---------------------------------------------------------------- retake rules by state (issue #210)
@@ -761,7 +895,7 @@ body = body_template('404.html', cta_page=MAIN['page'] if len(EXAMS) == 1 else '
 # change. A state with no verified retake fact says "Check with your state" and links its insurance department.
 # Hidden until the Guides launch switch (#214): noindex, left out of the sitemap, and nothing links to it.
 RETAKE_PAGE = 'insurance-exam-retake-rules.html'
-HIDDEN_PAGES = {RETAKE_PAGE}
+if not GUIDES_LIVE: HIDDEN_PAGES.add(RETAKE_PAGE)
 def _retake(x, code):
     st = FACTS.get((x['slug'], code)) or {}
     f = next((f for f in st.get('facts', []) if f.get('label') == 'Retakes'), None)
@@ -786,11 +920,11 @@ for code in sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c,
     links = ' '.join(f'<a href="{STATE_PAGE[(x["slug"], code)]["page"]}">{e(x["name"])}</a>'
                      for x in EXAMS if (x['slug'], code) in STATE_PAGE)
     _rows += f'<tr><th scope="row">{e(nm)}</th><td data-label="Retake rule">{rule}</td><td data-label="Practice" class="rprac">{links}</td></tr>'
-body = body_template('retake_rules.html', crumbs=crumbs('', [(None, 'Retake rules by state')]), rows=_rows,
+rbody = body_template('retake_rules.html', crumbs=crumbs('', [(None, 'Retake rules by state')]), rows=_rows,
     n_rules=_n_rules, n_states=len({s['code'] for s in STATES}))
 FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Waiting Periods and Limits',
     'How soon you can retake the insurance license exam in every state, with each rule linked to its official source.',
-    body, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules by state')])], noindex=True)
+    rbody, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules by state')])], noindex=RETAKE_PAGE in HIDDEN_PAGES)
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
@@ -802,7 +936,7 @@ def clean_links(path, doc):
     def fix(m):
         attr, target, frag = m.group(1), m.group(2), m.group(3) or ''
         full = posixpath.normpath(posixpath.join(base, target))
-        url = '/' if full == 'index' else '/' + full
+        url = '/' if full == 'index' else '/' + (full[:-5] if full.endswith('/index') else full)  # guides/index -> /guides/
         return f'{attr}="{url}{frag}"'
     doc = re.sub(r'(href|value|data-next)="(?!/|https?:|mailto:|#)([^"#]+)\.html(#[^"]*)?"', fix, doc)
     def asset(m):
@@ -812,7 +946,7 @@ FILES = {f: clean_links(f, c) for f, c in FILES.items()}
 
 # ---------------------------------------------------------------- write
 if os.path.exists(DIST): shutil.rmtree(DIST)
-for d in ('assets', 'topics', 'states'): os.makedirs(os.path.join(DIST, d))
+for d in ('assets', 'topics', 'states', 'guides', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
 for f, c in FILES.items():
     if any(ord(ch) > 127 for ch in c):
         bad = sorted({ch for ch in c if ord(ch) > 127})
@@ -838,6 +972,11 @@ open(os.path.join(DIST, 'site.webmanifest'), 'w').write(json.dumps({
     'background_color': '#ffffff', 'theme_color': '#1d2b6b',
     'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
               {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=2) + '\n')
+if os.path.exists(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot'])):
+    shutil.copy(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot']), os.path.join(DIST, 'assets', GUIDE_AUTHOR['headshot']))
+for g in GUIDES:  # guide PDFs (issue #206); no ads in PDFs
+    if os.path.exists(os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf')):
+        shutil.copy(os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf'), os.path.join(DIST, 'assets', 'guides', g['slug'] + '.pdf'))
 for lg in (BW_LOGO, BW_LOGO_DARK):
     if os.path.exists(os.path.join(SRC, lg)):
         shutil.copy(os.path.join(SRC, lg), os.path.join(DIST, 'assets', lg))
@@ -902,7 +1041,7 @@ def page_lastmod(u):
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
     lm = page_lastmod(u)
-    sm += f'  <url><loc>{SITE}/{"" if u == "index.html" else u[:-5]}</loc>{f"<lastmod>{lm.isoformat()}</lastmod>" if lm else ""}</url>\n'
+    sm += f'  <url><loc>{SITE}/{"" if u == "index.html" else re.sub(r"(^|/)index$", r"\\1", u[:-5])}</loc>{f"<lastmod>{lm.isoformat()}</lastmod>" if lm else ""}</url>\n'
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
 open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
