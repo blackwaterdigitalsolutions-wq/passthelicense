@@ -9,6 +9,6 @@ Trevor's review. They move into `site/content/guides/` only after he
 approves them. Not wired into `build.py` yet.
 
 Render: copy `site/src/fonts/*.woff2` to `fonts/` and
-`brand/pass-the-license/ptl-logo-horizontal-for-dark-bg.svg` to
+`site/src/blackwater-logo.webp`, plus `brand/pass-the-license/ptl-logo-horizontal-for-dark-bg.svg` as
 `logo-dark-bg.svg` next to these files, then
 `python3 render.py guides/*.txt && node print.cjs` (needs Playwright).

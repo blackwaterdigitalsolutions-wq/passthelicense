@@ -13,10 +13,10 @@ import html, re, sys, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEPS = ['The week before', 'Exam day', 'If you failed', 'Second try']
-AUTHOR = {'name': 'Trevor Phillips',
-          'cred': 'Licensed life, health, property and casualty insurance producer',
-          'bio': 'Trevor holds life, health, property and casualty producer licenses and passed each of his licensing exams on the first try. '
-                 'He started Pass the License to give people the free, well-explained practice questions he had trouble finding when he studied.'}
+AUTHOR = {'name': 'Trevor J. Phillips',
+          'cred': 'Licensed insurance producer &nbsp;|&nbsp; Series 7 and 66',
+          'bio': 'Trevor holds life, health, property and casualty insurance licenses, along with the Series 7 and Series 66. '
+                 'He started Pass the License because good, free practice questions were hard to find when he was studying.'}
 
 def e(s): return html.escape(s, quote=True)
 
@@ -106,9 +106,7 @@ def render(path):
 <link rel="stylesheet" href="guide.css"></head><body>
 <header class="mast">
   <div class="mast-top"><img src="{logo}" alt="Pass the License">{f'<span class="tag">{e(tag)}</span>' if tag else ''}</div>
-  <p class="kicker">Exam guide {step} of 4 &nbsp;|&nbsp; {e(STEPS[step-1])}</p>
   <h1>{h1}</h1>
-  <p class="deck">{inline(meta["deck"])}</p>
   <div class="timeline"><span class="lab">Exam timeline</span>{tl}</div>
 </header>
 <div class="byline"><span class="avatar">TP</span>
@@ -117,9 +115,9 @@ def render(path):
 <main class="body">
 {quick}
 {render_body(body)}
-<div class="author"><span class="avatar">TP</span><div><p class="nm">About the author: {AUTHOR["name"]}</p><p>{AUTHOR["bio"]}</p></div>
-<div class="site"><b>passthelicense.com</b>Free practice tests for<br>every state</div></div>
-<p class="disc">This guide is general information to help you prepare. It is not legal advice. Exam rules, ID requirements and retake policies are set by each state and its testing vendor and can change; your state's candidate handbook is the final word. Pass the License is not affiliated with Pearson VUE, PSI, Prometric or any state insurance department.</p>
+<div class="author"><span class="avatar">TP</span><div><p class="lbl">About the author</p><p class="nm">{AUTHOR["name"]}</p><p>{AUTHOR["bio"]}</p></div></div>
+<div class="foot"><p class="disc">This guide is general information to help you prepare. It is not legal advice. Exam rules, ID requirements and retake policies are set by each state and its testing vendor and can change; your state's candidate handbook is the final word. Pass the License is not affiliated with Pearson VUE, PSI, Prometric or any state insurance department.</p>
+<div class="bw"><span>A site by</span><img src="blackwater-logo.webp" alt="Blackwater Digital Solutions"></div></div>
 </main></body></html>'''
     bad = sorted({c for c in doc if ord(c) > 127})
     if bad: raise SystemExit(f'{path}: non-ASCII characters {bad}')
