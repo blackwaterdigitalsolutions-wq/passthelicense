@@ -136,6 +136,11 @@ for _fp in sorted(glob.glob(os.path.join(DATA, 'state_facts*.json'))):
         keep = lambda items: [i for i in items if not i.get('status', '').lower().startswith('secondary')]
         HIDDEN_FACTS += [f"{code}: {i.get('label') or i.get('q')}" for i in st.get('facts', []) + st.get('faqs', [])
                          if i.get('status', '').lower().startswith('secondary')]
+        try:
+            if datetime.date.fromisoformat(st['verified']) > datetime.date.today():
+                raise ValueError('date is in the future')
+        except (KeyError, TypeError, ValueError) as ex:
+            raise SystemExit(f"{os.path.basename(_fp)} {code}: missing or invalid 'verified' date (YYYY-MM-DD): {ex!r}")
         for i in st.get('facts', []) + st.get('faqs', []):
             if not i.get('url', '').startswith('https://'):
                 raise SystemExit(f"{os.path.basename(_fp)} {code}: missing https source URL on {i.get('label') or i.get('q')}")
@@ -629,7 +634,7 @@ for s in STATES:
         (fill(sf[3]['q'], **fk), fill(sf[3]['a'], **fk)),
     ]
     st = FACTS.get((x['slug'], s['code']))
-    facts_block = ''
+    facts_block, dateline = '', ''
     if st and st['facts']:
         d = datetime.date.fromisoformat(st['verified'])
         rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}</dd></div>'
@@ -652,16 +657,17 @@ for s in STATES:
             link_items.append(f'<li><a href="{e(prov["url"])}" target="_blank" rel="nofollow noopener">{e(prov["source"])}</a> - exam provider information</li>')
         olinks = (f'<div class="olinks"><h3>Official links</h3><ul>{"".join(link_items)}</ul></div>'
                   if link_items else '')
+        dateline = f'<p class="dateline">Licensing facts checked on <time datetime="{d.isoformat()}">{d.strftime("%B")} {d.day}, {d.year}</time></p>'
         facts_block = body_template('state_facts.html', nm=e(nm), exam_name_lower=e(x['name'].lower()),
             summary=e(st.get('summary', '')), rows=rows, olinks=olinks, verified_month=d.strftime('%B'),
-            verified_day=d.day, verified_year=d.year, dept_link=dept_link, sources=sources)
+            verified_day=d.day, verified_year=d.year, verified_iso=d.isoformat(), dept_link=dept_link, sources=sources)
         faqs = [(f['q'], f['a'], f['source'], f['url']) for f in st['faqs']] + faqs
     pass_attr = (lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))
     body = body_template('state.html', crumbs=crumbs(p, [(f"states.html#{x['slug']}", 'States'), (None, nm)]),
         nm=e(nm), exam_name_lower=e(x['name'].lower()), general_count=plural(x['n'], 'general question'),
         state_count=plural(s['n'], e(nm) + ' state law question'), exam_slug=x['slug'],
         lines_attr=e(','.join(x['lines'])), code=s['code'], pace_attr=pace_attr(x), pass_attr=pass_attr,
-        other_exams=other_exams(p, s), facts_block=facts_block, sections=sections,
+        other_exams=other_exams(p, s), facts_block=facts_block, dateline=dateline, sections=sections,
         keep_studying=''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{e(t["line"])}</span></a>' for t in TOPICS if t['line'] in x['lines']),
         faqs_html=faq_html(faqs))
     title = ttl(f"{nm} {x['name']} Practice Exam")

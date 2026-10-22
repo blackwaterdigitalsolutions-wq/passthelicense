@@ -18,6 +18,7 @@ on GitHub.
 """
 import argparse
 import csv
+import glob
 import datetime as dt
 import json
 import os
@@ -90,13 +91,51 @@ def answer_length_report():
                  " -- above 30%" if longest * 100 > 30 * total else ""))
 
 
+STALE_FACTS_DAYS = 183  # about 6 months (issue #295)
+
+
+def stale_facts(today=None, days=STALE_FACTS_DAYS):
+    """State fact entries whose `verified` date is older than `days`, or missing."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    today = today or dt.date.today()
+    total, stale = 0, []
+    for path in sorted(glob.glob(os.path.join(root, "site", "data", "state_facts*.json"))):
+        name = os.path.basename(path)[len("state_facts"):-len(".json")].lstrip("_-") or "life-health"
+        with open(path, encoding="utf-8") as fh:
+            states = json.load(fh)["states"]
+        for code, st in states.items():
+            total += 1
+            try:
+                age = (today - dt.date.fromisoformat(st["verified"])).days
+            except (KeyError, TypeError, ValueError):
+                stale.append((name, code, "no date"))
+                continue
+            if age > days:
+                stale.append((name, code, f"{st['verified']} ({age}d old)"))
+    return total, stale
+
+
+def stale_facts_report(**kw):
+    total, stale = stale_facts(**kw)
+    print(f"\nSTALE STATE FACTS (older than {STALE_FACTS_DAYS // 30} months, {total} entries checked)")
+    if not stale:
+        print("  none")
+    for name, code, why in stale:
+        print(f"  STALE {name} {code}: {why}")
+    return stale
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=24)
     ap.add_argument("--build", action="store_true")
+    ap.add_argument("--stale-facts", action="store_true",
+                    help="print only the stale state facts section (offline); exit 1 if any are stale")
     ap.add_argument("--guard", action="store_true",
                     help="wave pre-check only: exit 1 when the content PR limit is reached")
     a = ap.parse_args()
+    if a.stale_facts:
+        sys.exit(1 if stale_facts_report() else 0)
     now = dt.datetime.now(dt.timezone.utc)
     since = now - dt.timedelta(hours=a.hours)
 
@@ -122,6 +161,7 @@ def main():
     print(f"  content PRs open: {content} (limit {CONTENT_LIMIT})"
           + (" -- LIMIT REACHED: do not open another content PR" if over_limit(content) else ""))
     answer_length_report()
+    stale_facts_report()
 
     issues = [i for i in api("issues?state=open&per_page=100") if "pull_request" not in i]
     print(f"\nOPEN ISSUES ({len(issues)})")

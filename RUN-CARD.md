@@ -14,7 +14,8 @@ open `WORKFLOW.md` only for the cases listed at the bottom. Updated 2026-10-18.
 - Else the master plans in order #11, #44, #45, #46, #47 (see the run prompt).
 - Comment "Starting this." on the issue before you begin.
 - Shortcut: `python3 scripts/status.py` prints open PRs (with checks), issues
-  by owner and recent merges in one go.
+  by owner and recent merges in one go. It also lists state facts whose
+  `verified` date is older than 6 months (`--stale-facts` prints only that).
 
 ## 1b. Get the state context in one command
 
