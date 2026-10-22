@@ -46,6 +46,14 @@ BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds,
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
 GUIDES_LIVE = False  # launch switch for the Guides section and retake rules page (issue #214)
+# Guides linked from the rest of the site (issue #211). Every such link is behind GUIDES_LIVE, and a
+# guide is linked only once its content/guides/<slug>.txt exists (checked against FILES before writing).
+GUIDE_FAILED = 'failed-insurance-exam-score-report'  # quiz results screen, under a score below passing
+GUIDE_RETAKE = 'pass-insurance-exam-second-try'      # state pages, next to the retake rule
+RETAKE_PAGE = 'insurance-exam-retake-rules.html'  # retake rules by state (issue #210), built below
+def guide_page(slug):
+    """'guides/<slug>.html' when the guides are live and that guide exists, else ''."""
+    return f'guides/{slug}.html' if GUIDES_LIVE and os.path.exists(os.path.join(CONTENT, 'guides', slug + '.txt')) else ''
 SAMPLE_ID = 'L-073'  # question shown in the home page hero
 # Date shown at the top of each legal page. Change it only when that page's text changes.
 LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 20, 2026', 'terms.html': 'October 14, 2026'}
@@ -310,7 +318,8 @@ FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel=
 MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/>'
         '<circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/>'
         '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-NAV = [('index.html', 'Home'), ('exams.html', 'Exams'), ('states.html', 'States'), ('topics.html', 'Study topics'), ('about.html', 'About')]
+NAV = [('index.html', 'Home'), ('exams.html', 'Exams'), ('states.html', 'States'), ('topics.html', 'Study topics')] + \
+      ([('guides/index.html', 'Guides')] if GUIDES_LIVE else []) + [('about.html', 'About')]
 MAIN = EXAMS[0]
 
 def bw_credit(p, big=False, on_dark=False):
@@ -369,11 +378,14 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     states_h = 'State exams'
     col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
+    if 'data-quiz' in body and guide_page(GUIDE_FAILED):  # quiet results-screen link (issue #211)
+        qjs += f'<script>window.PTL_GUIDE_FAILED="/guides/{GUIDE_FAILED}";</script>\n'
     return template('page.html', title=e(title), desc=e(desc),
                     robots_or_canonical='<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">',
                     canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
                     GA_SCRIPT=GA_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
                     col_states=col_states, col_topics=col_topics, year=TODAY.year,
+                    col_guides=f'<a href="{p}guides/index.html">Guides</a>' if GUIDES_LIVE else '',
                     bw_credit_footer=bw_credit(p, on_dark=True), qjs=qjs,
                     EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
 
@@ -667,7 +679,11 @@ for s in STATES:
     facts_block, dateline = '', ''
     if st and st['facts']:
         d = datetime.date.fromisoformat(st['verified'])
-        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}</dd></div>'
+        # Issue #211: next to the retake rule, links to the retake guide and the retake rules page (live only)
+        retake_more = ''.join(f'<br><a href="{p}{h}">{t}</a>' for h, t in
+                              [(guide_page(GUIDE_RETAKE), 'How to plan your retake'), (RETAKE_PAGE, 'Retake rules by state')]
+                              if GUIDES_LIVE and h)
+        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}{retake_more if f["label"] == "Retakes" else ""}</dd></div>'
                        for f in st['facts'])
         src_items, seen_src = [], set()
         for f in st['facts']:
@@ -898,8 +914,8 @@ body = body_template('404.html', cta_page=MAIN['page'] if len(EXAMS) == 1 else '
 # ---------------------------------------------------------------- retake rules by state (issue #210)
 # One table built from the sourced "Retakes" facts in the state facts files, so it stays current when facts
 # change. A state with no verified retake fact says "Check with your state" and links its insurance department.
-# Hidden until the Guides launch switch (#214): noindex, left out of the sitemap, and nothing links to it.
-RETAKE_PAGE = 'insurance-exam-retake-rules.html'
+# Hidden until the Guides launch switch (#214): noindex, left out of the sitemap, and nothing links to it
+# (state pages link here next to their retake rule once GUIDES_LIVE is on, issue #211).
 if not GUIDES_LIVE: HIDDEN_PAGES.add(RETAKE_PAGE)
 def _retake(x, code):
     st = FACTS.get((x['slug'], code)) or {}
@@ -932,6 +948,9 @@ FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Wa
     rbody, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules by state')])], noindex=RETAKE_PAGE in HIDDEN_PAGES)
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
+
+for _slug in (GUIDE_FAILED, GUIDE_RETAKE):  # never link a guide page that was not built (issue #211)
+    if guide_page(_slug) and guide_page(_slug) not in FILES: raise SystemExit(f'Guide link to missing page: {_slug}')
 
 # ---------------------------------------------------------------- clean links
 # Cloudflare Pages serves /states for states.html, and the sitemap and canonical tags use those clean URLs.

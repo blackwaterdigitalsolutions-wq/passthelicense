@@ -792,6 +792,16 @@
         var a=document.createElement('a');a.href=official.url;a.target='_blank';a.rel='nofollow noopener';a.textContent=official.src;
         ro.appendChild(document.createTextNode(' Source: '));ro.appendChild(a);
       }
+      // Issue #211: one quiet line to the failed-exam guide under a score below passing. build.py sets
+      // PTL_GUIDE_FAILED only when the guides are live; below passing means under the official mark when
+      // one is known for this state and license, otherwise under 70%, the most common state pass mark.
+      var gl=r('rguide');if(gl)gl.parentNode.removeChild(gl);
+      var gu=window.PTL_GUIDE_FAILED;
+      if(typeof gu==='string'&&/^\/guides\/[a-z0-9-]+$/.test(gu)&&pct<(official?official.pct:70)){
+        gl=document.createElement('p');gl.className='fine';gl.setAttribute('data-r','rguide');
+        var ga=document.createElement('a');ga.href=gu;ga.textContent='Didn\'t pass? Here\'s what your score report is telling you.';
+        gl.appendChild(ga);ro.parentNode.insertBefore(gl,ro.nextSibling);
+      }
       var secs={};
       qs.forEach(function(x){var k=label(x.src);secs[k]=secs[k]||{c:0,t:0,sec:x.src.sec,line:x.src.line||'',st:x.src.st||''};secs[k].t++;if(x.pick===x.answer)secs[k].c++;});
       var keys=Object.keys(secs);
