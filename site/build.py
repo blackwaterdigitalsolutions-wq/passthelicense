@@ -920,11 +920,11 @@ for code in sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c,
     links = ' '.join(f'<a href="{STATE_PAGE[(x["slug"], code)]["page"]}">{e(x["name"])}</a>'
                      for x in EXAMS if (x['slug'], code) in STATE_PAGE)
     _rows += f'<tr><th scope="row">{e(nm)}</th><td data-label="Retake rule">{rule}</td><td data-label="Practice" class="rprac">{links}</td></tr>'
-body = body_template('retake_rules.html', crumbs=crumbs('', [(None, 'Retake rules by state')]), rows=_rows,
+rbody = body_template('retake_rules.html', crumbs=crumbs('', [(None, 'Retake rules by state')]), rows=_rows,
     n_rules=_n_rules, n_states=len({s['code'] for s in STATES}))
 FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Waiting Periods and Limits',
     'How soon you can retake the insurance license exam in every state, with each rule linked to its official source.',
-    body, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules by state')])], noindex=RETAKE_PAGE in HIDDEN_PAGES)
+    rbody, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules by state')])], noindex=RETAKE_PAGE in HIDDEN_PAGES)
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
