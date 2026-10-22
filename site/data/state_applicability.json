@@ -53,5 +53,209 @@
     "url": "https://www.dmhc.ca.gov/HealthCareinCalifornia/TypesofPlans/KeepYourHealthCoverage(COBRA).aspx",
     "reviewed": "2026-10-20",
     "fingerprint": "72498d0aaded6eecdcf3af26aee599548e5b27a930fe8e2d5a2a145c2447970e"
+  },
+  "TX-001": {
+    "lines": [
+      "Life",
+      "Health"
+    ],
+    "basis": "TDI CE table lists LAH and Life Agent; all-licensee paragraph requires half classroom/equivalent. These are licensee requirements for either line, not product provisions.",
+    "url": "https://tdi.texas.gov/agent/agcehome.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "083c0c22885cd52919d7a3244f28f015ce650777ae671a37b71992525fc1f681"
+  },
+  "TX-002": {
+    "lines": [
+      "Life",
+      "Health"
+    ],
+    "basis": "TDI CE table lists LAH and Life Agent; all-licensee paragraph requires half classroom/equivalent. These are licensee requirements for either line, not product provisions.",
+    "url": "https://tdi.texas.gov/agent/agcehome.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "ec13c45838c1fdb6fbe8181f2ce72d846873c33edd56fd6ebc39b1551f197893"
+  },
+  "PC-TX-001": {
+    "lines": [
+      "Property",
+      "Casualty"
+    ],
+    "basis": "TDI CE table lists General Lines P&C; all-licensee paragraph requires half classroom/equivalent. This licensing rule applies to either line.",
+    "url": "https://tdi.texas.gov/agent/agcehome.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "2b0656f68656ee167a79664028c7427f42661696aa1a81c93aaf2faa0e5de04d"
+  },
+  "PC-TX-002": {
+    "lines": [
+      "Property",
+      "Casualty"
+    ],
+    "basis": "TDI CE table lists General Lines P&C; all-licensee paragraph requires half classroom/equivalent. This licensing rule applies to either line.",
+    "url": "https://tdi.texas.gov/agent/agcehome.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "79ddee970d1494b50e410d4862318bf78eaeafc1b5e89de197aa5497c9b4c97e"
+  },
+  "TX-005": {
+    "lines": [
+      "Life"
+    ],
+    "basis": "Insurance Code 1101.001 and 1101.005(a)(1): one-month premium grace period for life insurance policies.",
+    "url": "https://tcss.legis.texas.gov/resources/IN/htm/IN.1101.htm",
+    "reviewed": "2026-10-22",
+    "fingerprint": "9eb8b67566cc04497aedd7d712f3bf05f0dc34be1d378067f0cb8192bba660f3"
+  },
+  "TX-007": {
+    "lines": [
+      "Life"
+    ],
+    "basis": "Insurance Code 1101.156: original life policy reinstatement within three years of default, subject to listed conditions.",
+    "url": "https://tcss.legis.texas.gov/resources/IN/htm/IN.1101.htm",
+    "reviewed": "2026-10-22",
+    "fingerprint": "24024e23c250534ee1b93c7bf2dc51b41f5dad2b38001ac2d5dfbd16d82e2cc5"
+  },
+  "TX-008": {
+    "lines": [
+      "Life"
+    ],
+    "basis": "Insurance Code 1101.011(a): life death-claim settlement within two months after both proofs; subsection (b) has a private-placement exception. This is a life benefit rule.",
+    "url": "https://tcss.legis.texas.gov/resources/IN/htm/IN.1101.htm",
+    "reviewed": "2026-10-22",
+    "fingerprint": "c4740da79634f3767b65005d051cdc6fe0040d27a2b08cf53bd95edc3c1a3c34"
+  },
+  "TX-016": {
+    "lines": [
+      "Health"
+    ],
+    "basis": "TDI Medicare supplement guide, 30-day free look: return the health supplement for a refund within 30 days.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/medsup.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "37a0e5a5fbbfd7a2e3a514c4f3d1076bf37230bd530ccade8008232c6dbe52af"
+  },
+  "TX-018": {
+    "lines": [
+      "Health"
+    ],
+    "basis": "TDI Medicare supplement guide, Shopping tips / Consider your needs: prohibits selling more than one Medicare supplement policy.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/medsup.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "fc2afe6b98c097fbb7d3c044914a3a8aad00e0d32ba23c7c44976f2ba8cad279"
+  },
+  "TX-019": {
+    "lines": [
+      "Health"
+    ],
+    "basis": "TDI Medicare supplement guide, Your rights / Open enrollment and Guaranteed issue: up to six-month preexisting-condition wait; none under guaranteed issue.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/medsup.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "9c90d69a1e5868c13ac8efd0b7f1429beb13ff3dff531cb0f63a69b72fe458a5"
+  },
+  "TX-020": {
+    "lines": [
+      "Health"
+    ],
+    "basis": "TDI Medicare supplement guide, Guaranteed issue: 63 days from coverage end or termination notice, whichever is later.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/medsup.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "74609c07a38affbcb2cd42ee841fe7e7d2676cb01e596f2bfc36afde8c73073d"
+  },
+  "TX-022": {
+    "lines": [
+      "Life",
+      "Health"
+    ],
+    "basis": "Insurance Code 541.051(5) prohibits policy misrepresentation inducing lapse, forfeiture or surrender; 541.002(2) and 541.003 apply to the insurance business, including both lines.",
+    "url": "https://tcss.legis.texas.gov/resources/IN/htm/IN.541.htm",
+    "reviewed": "2026-10-22",
+    "fingerprint": "bc9ee6fb5d9d994d1617269dec7e58f8c0c99c757c316a968243ad1364f44182"
+  },
+  "TX-023": {
+    "lines": [
+      "Life",
+      "Health"
+    ],
+    "basis": "Insurance Code 541.053 prohibits insurer financial defamation, oral or written; 541.002(2) and 541.003 apply across insurance lines.",
+    "url": "https://tcss.legis.texas.gov/resources/IN/htm/IN.541.htm",
+    "reviewed": "2026-10-22",
+    "fingerprint": "6ed0fc79ebb5a8ae9ca22c4a4e42ca64ca8522fa3cf99a7efd997cbbe73a009d"
+  },
+  "TX-024": {
+    "lines": [
+      "Health"
+    ],
+    "basis": "Insurance Code 1251.255(a)(1)(A): nine months of continued group health coverage for persons not eligible for COBRA.",
+    "url": "https://tcss.legis.texas.gov/resources/IN/htm/IN.1251.htm",
+    "reviewed": "2026-10-22",
+    "fingerprint": "d2b448b0cef11530a336175a639a2ea7190555029273714f64c85c364bce3aff"
+  },
+  "TX-025": {
+    "lines": [
+      "Health"
+    ],
+    "basis": "Insurance Code 1251.255(a)(1)(B): six additional months of group health continuation following COBRA coverage.",
+    "url": "https://tcss.legis.texas.gov/resources/IN/htm/IN.1251.htm",
+    "reviewed": "2026-10-22",
+    "fingerprint": "ea7ba9e7297f97f66e1d0011c4b05ebd46d2476803da112ce628f5bec9c114ff"
+  },
+  "PC-TX-004": {
+    "lines": [
+      "Casualty"
+    ],
+    "basis": "TDI Auto guide, Kinds of auto coverage / Liability: Texas minimum liability limits are 30/60/25. The question tests liability, not own-car physical damage.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/cb020.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "b0f26b9c2703f6c003de98cb7bea8e383d62f938ad52aaae0aba9b82e5f2814e"
+  },
+  "PC-TX-006": {
+    "lines": [
+      "Casualty"
+    ],
+    "basis": "TDI Auto guide, Kinds of auto coverage / UM/UIM: insurer must offer this coverage; rejection is written. This tests bodily injury/property-damage liability protection.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/cb020.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "0273c51f8188318fc43d1be312337bb2f7da8f4095a3685b56f7d6ff4d19ae84"
+  },
+  "PC-TX-007": {
+    "lines": [
+      "Casualty"
+    ],
+    "basis": "TDI Auto guide, Losing your insurance: cancellation in first 60 days and later license-suspension grounds. Reviewed for the personal-auto casualty line; no inference of general property applicability.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/cb020.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "63eb7a3494bf1379a36c0496c04780393c7a840e91079a3f50af6e8196997b3d"
+  },
+  "PC-TX-008": {
+    "lines": [
+      "Casualty"
+    ],
+    "basis": "TDI Auto guide, Losing your insurance: cancellation in first 60 days and later license-suspension grounds. Reviewed for the personal-auto casualty line; no inference of general property applicability.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/cb020.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "4c9d7626c1cbfa293cad8f99779e2fdcbfa4c39e35c2a0b9d9f469268a8dbac4"
+  },
+  "PC-TX-011": {
+    "lines": [
+      "Property"
+    ],
+    "basis": "TDI Home guide, Losing your insurance / Nonrenewal: three nonweather claims in three years and warning after two. Reviewed for homeowners property coverage.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/cb025.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "9475980b70f0a4823351123c70dd8e1a23d2cb3b96ac848d649c45da1a3e3994"
+  },
+  "PC-TX-013": {
+    "lines": [
+      "Property"
+    ],
+    "basis": "TDI Home guide, Other coverages / Windstorm and hail on the Gulf Coast: TWIA provides coastal wind and hail property coverage.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/cb025.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "da0e658a4367b216741e98b6850d4ed3c984942a304e48e2ff72354a4f829eb8"
+  },
+  "PC-TX-014": {
+    "lines": [
+      "Property"
+    ],
+    "basis": "TDI Home guide, What if I cannot find a company: FAIR Plan basic home coverage after two licensed-insurer refusals. Reviewed for property coverage.",
+    "url": "https://www.tdi.texas.gov/pubs/consumer/cb025.html",
+    "reviewed": "2026-10-22",
+    "fingerprint": "3f1018e03fa84ecce1ba19fef05a39ebb66c53c430fbcd905b9eff55a6209be4"
   }
 }
