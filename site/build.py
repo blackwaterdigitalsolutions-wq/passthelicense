@@ -308,7 +308,7 @@ FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel=
 MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/>'
         '<circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/>'
         '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-NAV = [('index.html', 'Home'), ('states.html', 'States'), ('topics.html', 'Study topics'), ('about.html', 'About')]
+NAV = [('index.html', 'Home'), ('exams.html', 'Exams'), ('states.html', 'States'), ('topics.html', 'Study topics'), ('about.html', 'About')]
 MAIN = EXAMS[0]
 
 def bw_credit(p, big=False, on_dark=False):
@@ -721,7 +721,7 @@ FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests 
 body = body_template('exams.html', crumbs=crumbs('', [(None, 'All exams')]), exam_cards=exam_cards(''), CONTACT=CONTACT)
 FILES['exams.html'] = page('exams.html', 'Insurance and Securities Licensing Exam Practice Tests | Pass the License',
     'Free practice tests for insurance and securities licensing exams, with more exams coming soon.',
-    body, '', [crumb_schema([('exams.html', 'All exams')])])
+    body, 'exams.html', [crumb_schema([('exams.html', 'All exams')])])
 
 # ---------------------------------------------------------------- about / contact
 body = content('about.html', crumbs=crumbs('', [(None, 'About')]), CONTACT=CONTACT, bw_credit=bw_credit('', big=True))
