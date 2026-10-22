@@ -67,7 +67,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   });
   await p.route('**/api/subscribe',async r=>{
     const code=newsletterMode==='invalid'?400:newsletterMode==='limit'?429:newsletterMode==='fail'?503:200;
-    await r.fulfill({status:code,contentType:'application/json',body:JSON.stringify(code===200?{ok:true}:{ok:false,error:code===400?'invalid_email':code===429?'slow_down':'db_not_ready'})});
+    await r.fulfill({status:code,contentType:'application/json',body:JSON.stringify(code===200?{ok:true,sync:"confirm"}:{ok:false,error:code===400?'invalid_email':code===429?'slow_down':'db_not_ready'})});
   });
   const email=p.locator('[data-newsletter] input[type=email]'),nl=p.locator('[data-nl-status]');
   await email.fill('learner@example.com');await p.locator('[data-newsletter] button').click();
@@ -75,7 +75,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   assert.match(await nl.innerText(),/valid email/);assert.equal(await email.inputValue(),'learner@example.com');
   newsletterMode='limit';await p.locator('[data-newsletter] button').click();await nl.filter({hasText:/Too many tries/}).waitFor();
   newsletterMode='fail';await p.locator('[data-newsletter] button').click();await nl.filter({hasText:/unavailable/}).waitFor();
-  newsletterMode='ok';await p.locator('[data-newsletter] button').click();await nl.filter({hasText:/on the list/}).waitFor();
+  newsletterMode='ok';await p.locator('[data-newsletter] button').click();await nl.filter({hasText:/confirmation message/}).waitFor();
   assert.equal(await nl.getAttribute('aria-live'),'polite');
   await p.locator('.seg[data-key=mode] [data-val=exam]').click();
   await p.locator('.seg[data-key=count] [data-val="10"]').click();

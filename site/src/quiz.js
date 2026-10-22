@@ -1092,7 +1092,7 @@
       if(EMAIL_ENDPOINT){
         say('Signing you up...'); if(btn) btn.disabled=true;
         postJSON(EMAIL_ENDPOINT,{email:addr,page:location.pathname,website:hp?hp.value:''})
-          .then(function(){input.value='';say('You are on the list. Thanks for signing up.');})
+          .then(function(r){input.value='';say(r&&r.sync==='confirm'?'Almost done. Check your email for a confirmation message and click the link in it to finish signing up.':'Thanks. Your address is saved. If no confirmation email arrives in the next few minutes, check spam or sign up again.');})
           .catch(function(err){
             if(err==='invalid_email') say('Please enter a valid email address.');
             else if(err==='slow_down') say('Too many tries. Please wait a bit and try again.');

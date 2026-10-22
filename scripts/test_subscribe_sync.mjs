@@ -1,0 +1,52 @@
+// Run with: node scripts/test_subscribe_sync.mjs (issue #352). Fake D1 and mocked Buttondown, no network.
+import assert from 'node:assert/strict';
+import { onRequestPost, syncToButtondown } from '../functions/api/subscribe.js';
+
+function fakeDB() {
+  const db = { subs: new Map(), hits: [] , updates: [] };
+  db.prepare = sql => ({
+    bind(...a) { return { sql, a, run: async () => run(sql, a), first: async () => ({ n: 0 }) }; },
+  });
+  const run = (sql, a) => { if (/^UPDATE subscribers/.test(sql)) db.updates.push({ status: a[0], error: a[1], email: a[3] }); return {}; };
+  db.batch = async () => [];
+  return db;
+}
+const req = () => new Request('https://passthelicense.com/api/subscribe', {
+  method: 'POST', headers: { 'CF-Connecting-IP': '203.0.113.9', Origin: 'https://passthelicense.com' },
+  body: JSON.stringify({ email: 'A@Example.com', page: '/' }),
+});
+const realFetch = globalThis.fetch, realTimeout = globalThis.setTimeout;
+globalThis.setTimeout = (fn) => realTimeout(fn, 0);
+let calls;
+const mock = (...seq) => { calls = 0; globalThis.fetch = async () => { const r = seq[Math.min(calls++, seq.length - 1)]; if (r instanceof Error) throw r; return new Response(r.body || '', { status: r.status }); }; };
+const cases = [
+  ['201 created', [{ status: 201 }], 'synced', null, 1],
+  ['duplicate 400', [{ status: 400, body: '{"detail":"already subscribed"}' }], 'synced', null, 1],
+  ['401 bad key', [{ status: 401 }], 'failed', 'http_401', 1],
+  ['429 then 201', [{ status: 429 }, { status: 201 }], 'synced', null, 2],
+  ['429 twice', [{ status: 429 }], 'pending', 'http_429', 2],
+  ['500 twice', [{ status: 500 }], 'pending', 'http_500', 2],
+  ['timeout', [Object.assign(new Error('t'), { name: 'TimeoutError' })], 'pending', 'timeout', 2],
+];
+for (const [name, seq, status, error, n] of cases) {
+  mock(...seq);
+  const db = fakeDB();
+  const res = await onRequestPost({ request: req(), env: { DB: db, BUTTONDOWN_API_KEY: 'k' } });
+  assert.equal(res.status, 200, name + ': signup always succeeds');
+  const body = await res.json();
+  assert.equal(body.ok, true, name);
+  assert.equal(body.sync, status === 'synced' ? 'confirm' : 'saved', name);
+  assert.deepEqual(db.updates, [{ status, error, email: 'a@example.com' }], name);
+  assert.equal(calls, n, name + ' attempts');
+}
+// no key: recorded as pending, no provider call
+mock({ status: 201 });
+assert.deepEqual(await syncToButtondown({}, req(), 'a@example.com'), { status: 'pending', error: 'no_api_key' });
+assert.equal(calls, 0);
+// missing sync columns must not break the signup
+mock({ status: 201 });
+const db = fakeDB(); const orig = db.prepare;
+db.prepare = sql => /^UPDATE/.test(sql) ? { bind: () => ({ run: async () => { throw new Error('no such column: sync_status'); } }) } : orig(sql);
+assert.equal((await onRequestPost({ request: req(), env: { DB: db, BUTTONDOWN_API_KEY: 'k' } })).status, 200);
+globalThis.fetch = realFetch; globalThis.setTimeout = realTimeout;
+console.log('subscribe sync tests passed');

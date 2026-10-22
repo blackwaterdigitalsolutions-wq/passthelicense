@@ -78,18 +78,35 @@ export async function onRequestPost({ request, env }) {
     throw e;
   }
 
-  // Sync the signup to the Buttondown newsletter (issue #91). D1 stays the
-  // source of truth: a Buttondown failure must never break the signup.
-  // Buttondown defaults to double opt-in, so the subscriber gets a
-  // confirmation email. Skipped entirely when the key is not configured.
-  if (env.BUTTONDOWN_API_KEY) {
+  // Sync the signup to the Buttondown newsletter (issue #91, #352). D1 stays the
+  // source of truth: a Buttondown problem never loses the signup. The outcome is
+  // recorded on the subscribers row (sync_status: synced / pending / failed) so a
+  // failed or skipped enrollment can be found and recovered later.
+  // Buttondown defaults to double opt-in, so a successful enrollment sends the
+  // visitor a confirmation email and the address is not active until they click it.
+  const sync = await syncToButtondown(env, request, email);
+  await recordSync(env, email, sync);
+
+  return reply(200, { ok: true, sync: sync.status === "synced" ? "confirm" : "saved" });
+}
+
+// Pure outcome mapping, kept separate so it can be tested with a mocked fetch.
+// 201 created and "already subscribed" both count as synced; 401/403 and other
+// 4xx are failed (a person has to fix the key or the address); 429, 5xx and
+// timeouts are pending (transient) and get one quick retry first.
+export async function syncToButtondown(env, request, email) {
+  if (!env.BUTTONDOWN_API_KEY) return { status: "pending", error: "no_api_key" };
+  // Pass the subscriber's IP so Buttondown's firewall can validate the signup
+  // (their docs recommend it for server-created subscribers). It is sent to
+  // Buttondown only and never stored in D1; see the privacy policy.
+  const ip = request.headers.get("CF-Connecting-IP");
+  const bdBody = { email_address: email };
+  if (ip) bdBody.ip_address = ip;
+  let last = "unknown";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await new Promise(r => setTimeout(r, 300));
     try {
-      // Pass the subscriber's IP so Buttondown's firewall can validate the
-      // signup (recommended in their API docs for server-created subscribers).
-      const ip = request.headers.get("CF-Connecting-IP");
-      const bdBody = { email_address: email };
-      if (ip) bdBody.ip_address = ip;
-      await fetch("https://api.buttondown.com/v1/subscribers", {
+      const res = await fetch("https://api.buttondown.com/v1/subscribers", {
         method: "POST",
         headers: {
           "Authorization": "Token " + env.BUTTONDOWN_API_KEY,
@@ -98,13 +115,32 @@ export async function onRequestPost({ request, env }) {
         body: JSON.stringify(bdBody),
         signal: AbortSignal.timeout(5000),
       });
-      // Response intentionally ignored: 201 = created, 400 = already
-      // subscribed. Either way the signup itself already succeeded.
-    } catch (e) { /* newsletter sync must never break signup */ }
+      if (res.status === 201 || res.status === 200) return { status: "synced", error: null };
+      let text = "";
+      try { text = await res.text(); } catch (e) { /* ignore */ }
+      if ((res.status === 400 || res.status === 409) && /already|exist|subscribed/i.test(text)) {
+        return { status: "synced", error: null }; // duplicate: they are already on the list
+      }
+      if (res.status === 429 || res.status >= 500) { last = "http_" + res.status; continue; }
+      return { status: "failed", error: "http_" + res.status }; // 400 other, 401, 403, 404...
+    } catch (e) {
+      last = e && e.name === "TimeoutError" ? "timeout" : "network";
+    }
   }
-
-  return reply(200, { ok: true });
+  return { status: "pending", error: last };
 }
+
+async function recordSync(env, email, sync) {
+  try {
+    await env.DB.prepare(
+      "UPDATE subscribers SET sync_status = ?, sync_error = ?, sync_attempts = COALESCE(sync_attempts, 0) + 1, " +
+      "synced_at = CASE WHEN ? = 'synced' THEN strftime('%Y-%m-%dT%H:%M:%SZ','now') ELSE synced_at END WHERE email = ?"
+    ).bind(sync.status, sync.error, sync.status, email).run();
+  } catch (e) {
+    // Columns missing (migration not applied yet): the signup is still saved.
+  }
+}
+
 
 export async function onRequest() {
   return reply(405, { ok: false, error: "method_not_allowed" });
