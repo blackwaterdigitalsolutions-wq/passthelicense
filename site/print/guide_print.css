@@ -63,7 +63,8 @@ h1,h2,h3{font-family:Bricolage,sans-serif;letter-spacing:-.015em;margin:0}
 .trevor{display:block;margin:6px 0 9px;padding:5px 9px;border:1.4px dashed #b8930c;background:var(--hl-soft);border-radius:6px;font-size:7.9pt;color:#5b4700;break-inside:avoid}
 .trevor b{letter-spacing:.08em}
 ul.check{list-style:none;padding-left:0}
-ul.check li{position:relative;padding-left:20px;margin:0 0 4px}
+ul.check li{position:relative;padding-left:20px;margin:0 0 4px;break-inside:avoid}
+.wide.printme ul.check{columns:2;column-gap:18px;font-size:8.1pt;line-height:1.4}
 ul.check li::before{content:"";position:absolute;left:0;top:2px;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--navy)}
 
 /* rail items float out of the main column into the side rail */
@@ -145,3 +146,4 @@ ul.check li::before{content:"";position:absolute;left:0;top:2px;width:11px;heigh
 .bw img{height:26px}
 .timeline ol{display:flex;flex:1;list-style:none;margin:0;padding:0}
 .note p{margin:0}
+.wide.printme h3{margin:7px 0 2px}

@@ -48,6 +48,9 @@ def page_html(g, author, draft):
     logo = 'file://' + os.path.join(ROOT, 'brand', 'pass-the-license', 'ptl-logo-horizontal-for-dark-bg.svg')
     bw = 'file://' + os.path.join(SITE, 'src', 'blackwater-logo.webp')
     initials = ''.join(w[0] for w in author['name'].replace('.', '').split() if len(w) > 1)[:2]
+    shot = os.path.join(SITE, 'src', 'img', author.get('headshot', ''))
+    avatar = (f'<img class="avatar" src="file://{shot}" alt="{e(author["name"])}">' if author.get('headshot') and os.path.isfile(shot)
+              else f'<span class="avatar">{initials}</span>')
     mins = max(1, round(gf.word_count(g) / 220))
     tag = '<span class="tag">Draft for review</span>' if draft else ''
     body = gf.article(g, link, show_placeholders=draft)
@@ -58,13 +61,13 @@ def page_html(g, author, draft):
   <h1>{gf.h1_html(g)}</h1>
   {gf.timeline_html(g)}
 </header>
-<div class="byline"><span class="avatar">{initials}</span>
+<div class="byline">{avatar}
   <span class="who">By <b>{e(author["name"])}</b><br>{author["credential_html"]}</span>
   <span class="meta">Updated {g["date"].strftime("%B")} {g["date"].year}<br>{mins} min read</span></div>
 <main class="body">
 <aside class="rail quick"><p class="rh">Quick answer</p><p>{gf.inline(g["quick"], link)}</p></aside>
 {body}
-<div class="author"><span class="avatar">{initials}</span><div><p class="lbl">About the author</p><p class="nm">{e(author["name"])}</p><p>{e(author["bio"])}</p></div></div>
+<div class="author">{avatar}<div><p class="lbl">About the author</p><p class="nm">{e(author["name"])}</p><p>{e(author["bio"])}</p></div></div>
 <div class="foot"><p class="disc">This guide is general information to help you prepare. It is not legal advice. Exam rules, ID requirements and retake policies are set by each state and its testing vendor and can change; your state's candidate handbook is the final word. Pass the License is not affiliated with Pearson VUE, PSI, Prometric or any state insurance department.</p>
 <div class="bw"><span>A site by</span><img src="{bw}" alt="Blackwater Digital Solutions"></div></div>
 </main></body></html>'''
