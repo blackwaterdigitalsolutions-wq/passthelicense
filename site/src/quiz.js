@@ -448,7 +448,7 @@
       var pace=paceInfo(),paceLabel=$('.seg[data-key="timer"] [data-val="on"] small');
       if(paceLabel)paceLabel.textContent=pace.known?'State exam pace ('+pace.seconds+' sec/question)':'Generic practice pace (72 sec/question)';
       var failed=pending&&!r('loaderr').hidden,set=pending?[]:selectedPool(g,s),n=set.length;
-      var msg=selectedLines().join(' and ')+': '+g.length+' general and '+s.length+' eligible state questions.';
+      var msg=selectedLines().join(' and ')+': '+g.length+' general'+(opts.state&&!fixedSec?' and '+s.length+' eligible state questions.':' questions.'); // issue #393: no state clause until a state is picked
       if(pending)msg+=failed?' State coverage could not load. Retry Start or choose another state.':' Loading state coverage...';
       else if(opts.state&&selectedLines().length<family.length){
         var total=SQ.filter(function(q){return q.st===opts.state;}).length;
