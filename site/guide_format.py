@@ -172,7 +172,10 @@ def article(g, link, toc=None, show_placeholders=True, h2_hook=None):
                 content = f'<p>{inline(body, link)}</p>' + (f'<span class="by">{e(by[0])}</span>' if by else '')
             else:
                 content = _raw_or_blocks(inner, link, **kw)
-            out.append(f'<aside class="rail {variant}">{h}{content}</aside>')
+            if head.strip():  # a named rail is a labeled landmark; an unnamed one is plain content
+                out.append(f'<aside class="rail {variant}" aria-label="{e(head.strip())}">{h}{content}</aside>')
+            else:
+                out.append(f'<div class="rail {variant}">{h}{content}</div>')
         elif kind == 'wide':
             # headings inside a wide block still go in the table of contents
             out.append(f'<div class="wide {e(arg)}">{_raw_or_blocks(inner, link, toc=toc, **kw)}</div>')

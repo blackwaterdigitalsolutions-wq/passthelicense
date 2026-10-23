@@ -889,7 +889,7 @@ for g in GUIDES:
         return '<div class="ad-slot" data-ad="guide-mid"></div>' if n_h2[0] == 3 else ''
     article = guide_format.article(g, link, toc=toc, show_placeholders=True, h2_hook=_slot)
     if n_h2[0] < 3: article += '\n<div class="ad-slot" data-ad="guide-mid"></div>'
-    toc_html = ('<aside class="rail plain toc"><p class="rh">On this page</p><ol>' +
+    toc_html = ('<aside class="rail plain toc" aria-label="On this page"><p class="rh">On this page</p><ol>' +
                 ''.join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc) + '</ol></aside>') if len(toc) >= 4 else ''
     nxt = _gby.get(g.get('next', ''))
     next_box = (f'<div class="next-guide"><span class="muted">Next in this series</span>{_guide_card(p, nxt)}</div>' if nxt else '')
