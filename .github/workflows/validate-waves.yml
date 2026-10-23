@@ -31,6 +31,8 @@ jobs:
       - name: Selection, history and result fixtures
         working-directory: /tmp/testbuild
         run: |
+          python3 scripts/test_securities.py
+          node scripts/test_securities.cjs
           python3 scripts/test_applicability.py
           python3 scripts/test_official_pass.py
           python3 scripts/test_stale_facts.py

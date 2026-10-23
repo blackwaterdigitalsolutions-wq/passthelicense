@@ -145,6 +145,9 @@ Moved to `docs/workflow/pc.md` (unchanged). Read it when your task is about this
 
 ## Automated checks
 
+Series 6 sourced general banks and publishing gates: see
+`docs/workflow/series6.md` (setup #421; master #46).
+
 - `validate-waves.yml`: runs on every push and pull request that touches
   `incoming/`. Validation, test build, duplicate scan.
 - `check-sources.yml`: every Monday, tests every Source URL in the banks.

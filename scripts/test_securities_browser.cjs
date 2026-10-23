@@ -1,0 +1,50 @@
+// Use test_securities.py --browser-fixture DIR and serve DIR/site/dist locally.
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
+assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
+(async()=>{
+  const browser=await chromium.launch({headless:true,executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),args:['--no-sandbox']});
+  try{
+    const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+    const go=async()=>{await page.goto(origin+'/series-6-practice-test.html');await page.locator('[data-act=start]').waitFor();};
+    const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
+    const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
+    await go();
+    assert.equal(await page.locator('select[data-key=state]').count(),0,'No insurance state selector');
+    assert.ok(!(await page.locator('[data-v=setup]').innerText()).includes('State law'));
+    await seg('mode','exam');await seg('count','full');
+    assert.match(await page.locator('[data-r=setup-summary]').innerText(),/Full weighted practice set: 50/);
+    await page.locator('[data-act=start]').click();
+    let run=await saved();assert.equal(run.lim,5400);assert.equal(run.qs.length,50);
+    const counts={};run.qs.forEach(q=>{const n=+q[0].slice(3),k=n<=12?'F1':n<=20?'F2':n<=45?'F3':'F4';counts[k]=(counts[k]||0)+1;});
+    assert.deepEqual(counts,{F1:12,F2:8,F3:25,F4:5});
+    const ids=run.qs.map(x=>x[0]);assert.equal(new Set(ids).size,50);
+    await page.reload();await page.locator('[data-act=resume]').click();
+    assert.deepEqual((await saved()).qs.map(x=>x[0]),ids,'Resume preserves the selected set');
+    await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
+    await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
+    const result=await page.locator('[data-v=results]').innerText();
+    assert.match(result,/not an equivalent scaled score/);
+    assert.ok(!result.includes('Passing scores differ by state'));
+    assert.ok(!result.includes('Official pass mark'));
+    await page.locator('[data-act=review-go]').click();
+    assert.ok(await page.locator('.cite a').count()>0,'Citations remain in review');
+    assert.ok((await page.locator('[data-r=brkcard]').innerText()).includes('F1'));
+    // A thin function disables full sets, while shorter practice remains usable.
+    await page.evaluate(()=>localStorage.clear());
+    await page.route('**/q-series-6.js',async route=>{
+      const response=await route.fetch(),text=await response.text();
+      const start=text.indexOf('concat(')+7,end=text.lastIndexOf(');');
+      const qs=JSON.parse(text.slice(start,end)).filter(q=>q.id!=='S6-050');
+      await route.fulfill({response,body:'window.QUESTIONS=(window.QUESTIONS||[]).concat('+JSON.stringify(qs)+');'});
+    });
+    await go();assert.ok(await page.locator('[data-key=count] [data-val=full]').isDisabled());
+    await seg('count','10');await seg('mode','exam');await seg('timer','off');
+    await page.locator('[data-act=start]').click();run=await saved();
+    assert.equal(run.qs.length,10);assert.equal(run.lim,0);
+    assert.deepEqual(errors,[]);
+    console.log('Series 6 browser: weights, 90-minute clock, resume, results, citations, function breakdown, thin pool and untimed practice passed.');
+  }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

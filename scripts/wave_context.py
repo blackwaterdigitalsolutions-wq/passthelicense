@@ -97,7 +97,7 @@ def show(st, exam, all_rows, k):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('states', nargs='+')
-    ap.add_argument('--exam', default='LH', choices=sorted(banks.EXAMS))
+    ap.add_argument('--exam', default='LH', choices=sorted(k for k, v in banks.EXAMS.items() if v.get('state_bank')))
     ap.add_argument('--samples', type=int, default=5)
     a = ap.parse_args()
     all_rows = rows_for(a.exam)

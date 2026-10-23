@@ -81,7 +81,7 @@
   // History v2 (issue #237) stays on-device. Compare the same selected lines,
   // actual general/state counts, total size and timer limit, never just an exam family.
   var HKEY='ptl-history';
-  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty']};
+  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty'],'series-6':['Series 6']};
   function loadHist(){try{var a=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&typeof x.exam==='string'&&typeof x.d==='string'&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}).slice(-20):[];}catch(e){return [];}}
   function saveHist(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(-20)));}catch(e){}}
   function clearHist(exam){
@@ -258,6 +258,23 @@
   }
   /* applicability:end */
 
+  /* securities:start */
+  // Full sets never borrow questions from a different function when a pool is thin.
+  function securitiesSet(pool,spec){
+    var result=[];
+    for(var key in spec.functions){
+      var need=spec.functions[key].count,group=pool.filter(function(q){return q.sec===key;});
+      if(group.length<need)return [];
+      result=result.concat(group.slice(0,need));
+    }
+    return result.length===spec.questions?result:[];
+  }
+  function securitiesFull(items,spec){
+    if(items.length!==spec.questions)return false;
+    return Object.keys(spec.functions).every(function(key){return items.filter(function(q){return q.sec===key;}).length===spec.functions[key].count;});
+  }
+  /* securities:end */
+
   function mount(root){
     var ALL=window.QUESTIONS||[];
     var lines=(root.getAttribute('data-lines')||'').split(',').filter(Boolean);
@@ -265,6 +282,8 @@
     var fixedState=root.getAttribute('data-state')||'';
     var fixedSec=root.getAttribute('data-sec')||null;
     var exam=root.getAttribute('data-exam')||'';
+    var SEC=null;try{SEC=JSON.parse(root.getAttribute('data-securities')||'null');}catch(e){}
+    if(SEC)HISTORY_LINES[exam]=lines.slice();
     var SQ=ALL.filter(function(q){return q.st&&(!exam||q.x===exam);});
     var title=root.getAttribute('data-title')||'Build your test';
     var GEN=ALL.filter(function(q){return !q.st&&(!lines.length||lines.indexOf(q.line)>-1)&&(!fixedSec||q.sec===fixedSec);});
@@ -306,7 +325,7 @@
       document.head.appendChild(el);
     }
     var attrStates=(root.getAttribute('data-states')||'').split(',').filter(Boolean);
-    var stateCodes=attrStates.length?attrStates.slice().sort(function(a,b){return (STATES[a]||a)<(STATES[b]||b)?-1:1;})
+    var stateCodes=SEC?[]:attrStates.length?attrStates.slice().sort(function(a,b){return (STATES[a]||a)<(STATES[b]||b)?-1:1;})
       :Object.keys(STATES).filter(function(c){return SQ.some(function(q){return q.st===c;});}).sort(function(a,b){return STATES[a]<STATES[b]?-1:1;});
     var opts={line:'all',mode:'practice',count:fixedSec?'all':'25',state:fixedState,content:'mix',timer:'on'};
     var run=null,timer=null,reportReturn=null,reportID='',reportSession=0,reportRevision=0;
@@ -316,6 +335,7 @@
     var PACES={};try{PACES=JSON.parse(root.getAttribute('data-paces')||'{}');}catch(e){}
     var PASSES={};try{PASSES=JSON.parse(root.getAttribute('data-passes')||'{}');}catch(e){}
     function paceInfo(){
+      if(SEC)return {seconds:SEC.minutes*60/SEC.questions,known:false,securities:true};
       var scope=selectedLines().length===family.length?'combined':selectedLines()[0];
       var n=opts.state&&PACES[opts.state]&&PACES[opts.state][scope];
       return {seconds:n||72,known:!!n};
@@ -358,7 +378,7 @@
           stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted mix-note">Mixed sets aim for about a quarter state law where eligible questions allow. See your actual mix below.</small></div>';
       }
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
-      h+=seg('count','Questions',[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
+      h+=seg('count','Questions',SEC?[['10','10'],['25','25'],['full','Full weighted set ('+SEC.questions+')'],['all','All practice questions']]:[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
     }
     h+='<p class="setup-summary" data-r="setup-summary" role="status" aria-live="polite"></p>'+
        '<button type="button" class="btn block" data-act="start">Start '+(fixedSec?'practicing':'test')+'</button>'+
@@ -446,11 +466,15 @@
         '<button type="button" class="linkbtn" data-act="clearsaved">Clear list</button></div>':'';
     }
     function syncLine(){var t=$('[data-wrap="timer"]');if(t)t.hidden=(opts.mode!=='exam');syncAvailability();syncSaved();}
-    function selectedPool(g,s,count){return selectSet(g,s,fixedSec?'general':opts.content,count||opts.count);}
+    function selectedPool(g,s,count){
+      if(SEC&&(count||opts.count)==='full')return securitiesSet(g,SEC);
+      return selectSet(g,s,fixedSec?'general':opts.content,count||opts.count);
+    }
     function syncAvailability(){
       var g=genPool(),s=fixedSec?[]:statePool(),pending=opts.state&&!stateLoaded(opts.state);
       var pace=paceInfo(),paceLabel=$('.seg[data-key="timer"] [data-val="on"] small');
-      if(paceLabel)paceLabel.textContent=pace.known?'State exam pace ('+pace.seconds+' sec/question)':'Generic practice pace (72 sec/question)';
+      if(paceLabel)paceLabel.textContent=SEC?'Practice allowance ('+SEC.minutes+' min per '+SEC.questions+' scored questions)':pace.known?'State exam pace ('+pace.seconds+' sec/question)':'Generic practice pace (72 sec/question)';
+      if(SEC){var full=$('.seg[data-key="count"] [data-val="full"]');if(full)full.disabled=!securitiesSet(g,SEC).length;}
       var failed=pending&&!r('loaderr').hidden,set=pending?[]:selectedPool(g,s),n=set.length;
       var msg=selectedLines().join(' and ')+': '+g.length+' general'+(opts.state&&!fixedSec?' and '+s.length+' eligible state questions.':' questions.'); // issue #393: no state clause until a state is picked
       if(pending)msg+=failed?' State coverage could not load. Retry Start or choose another state.':' Loading state coverage...';
@@ -467,6 +491,11 @@
       var all=$('.seg[data-key="count"] [data-val="all"]');if(all)all.textContent='All ('+(pending?'...':selectedPool(g,s,'all').length)+')';
       var summary=r('setup-summary');
       if(pending){summary.textContent=failed?'State questions could not load. Set size and mix are unavailable; retry Start or choose another state.':'Loading state questions. Set size and mix will appear here when ready.';return;}
+      if(SEC){
+        summary.textContent=n?(opts.count==='full'?'Full weighted practice set: ':'General practice set: ')+n+' questions. '+(opts.mode==='practice'?'Answers as you go; no countdown.':opts.timer==='off'?'Scored at the end; untimed.':'Scored at the end; '+fmt(n*pace.seconds)+' practice allowance. The clock includes no unscored items.'):
+          'A full weighted set is unavailable until each function has enough questions. Choose a shorter practice set.';
+        return;
+      }
       var state=set.filter(function(q){return !!q.st;}).length,general=n-state;
       var mix=general+' general'+(opts.state?', '+state+' '+(STATES[opts.state]||opts.state)+' law':'');
       var timing=opts.mode==='practice'?'Practice mode: answers as you go, no countdown.':
@@ -808,6 +837,11 @@
       var res=describeResult({mode:run.mode,pct:pct,correct:correct,n:n,unanswered:qs.filter(function(x){return x.pick===null;}).length,
         kind:run.kind||'',fixedSec:!!fixedSec,items:qs.map(function(x){return x.src;}),states:STATES,official:official,
         scopeOk:!!(hs&&hs.content==='mixed'&&Array.isArray(hs.lines)&&hs.lines.length===family.length)});
+      if(SEC){
+        var full=securitiesFull(qs.map(function(x){return x.src;}),SEC);
+        res.official='FINRA lists a passing score of '+SEC.passing_score+' and uses equating. Your raw practice percentage is not an equivalent scaled score and does not predict an exam result.';
+        res.scope=(full?'Full weighted practice set. ':'General practice set; not a full exam simulation. ')+n+' scored practice questions; no unscored items.';
+      }
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',res.color);
       r('pct').textContent=pct+'%';
       var seal=r('seal'); if(seal) seal.hidden=!res.seal; // the seal marks the same "strong score on this set" as the headline
@@ -1057,7 +1091,7 @@
   // checks the file and merges it in. Nothing is replaced, duplicate scores are skipped, and for an
   // unfinished test saved on both devices the newer one wins. No personal data is in either side.
   var PROGRESS_FMT='passthelicense-progress';
-  var ID_RE=/^[A-Z]{1,2}(?:-[A-Z]{2})?-\d{1,4}$/,RUN_RE=/^ptl-run:\/[a-z0-9\/-]*(?:#\d+)?$/;
+  var ID_RE=/^(?:S6|[A-Z]{1,2}(?:-[A-Z]{2})?)-\d{1,4}$/,RUN_RE=/^ptl-run:\/[a-z0-9\/-]*(?:#\d+)?$/;
   function okRun(d){return validSavedRun(d,function(a){return Array.isArray(a)&&ID_RE.test(a[0])&&Array.isArray(a[1])?a[1].length:0;});}
   function okHist(x){return x&&typeof x==='object'&&typeof x.exam==='string'&&typeof x.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}
   function collectProgress(){

@@ -68,5 +68,42 @@
    "Series 65 and 66",
    "Investment adviser and combined state law exams."
   ]
+ ],
+ "securities_defs": [
+  {
+   "slug": "series-6",
+   "name": "Series 6",
+   "prefix": "S6",
+   "bank": "S6_Bank.csv",
+   "line": "Series 6",
+   "live": false,
+   "desc": "Practice for investment company and variable contracts registration.",
+   "questions": 50,
+   "minutes": 90,
+   "passing_score": 70,
+   "unscored": 5,
+   "corequisite": "SIE",
+   "verified": "2026-10-23",
+   "source_url": "https://www.finra.org/registration-exams-ce/qualification-exams/series6",
+   "outline_url": "https://www.finra.org/sites/default/files/Series_6_Content_Outline.pdf",
+   "functions": {
+    "F1": {
+     "name": "Seeking business",
+     "count": 12
+    },
+    "F2": {
+     "name": "Opening accounts",
+     "count": 8
+    },
+    "F3": {
+     "name": "Investment information, recommendations and records",
+     "count": 25
+    },
+    "F4": {
+     "name": "Transaction instructions and processing",
+     "count": 5
+    }
+   }
+  }
  ]
 }

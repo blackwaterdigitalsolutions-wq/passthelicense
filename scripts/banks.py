@@ -22,6 +22,9 @@ DATA = 'site/data'
 STATE_HEADERS = ['ID', 'State', 'Topic', 'Question', 'Choice A', 'Choice B',
                  'Choice C', 'Choice D', 'Answer', 'Explanation', 'Source',
                  'Source URL', 'Source Type']
+SECURITIES_HEADERS = ['ID', 'Batch', 'Line', 'Section', 'Question', 'Choice A',
+                      'Choice B', 'Choice C', 'Choice D', 'Answer', 'Explanation',
+                      'Source', 'Source URL', 'Source Type']
 GENERAL_HEADERS = ['ID', 'Batch', 'Line', 'Section', 'Question', 'Choice A',
                    'Choice B', 'Choice C', 'Choice D', 'Answer', 'Explanation']
 
@@ -48,6 +51,11 @@ EXAMS = {
         'lines': {'Property': 'P', 'Casualty': 'C'},
     },
 }
+EXAMS['S6'] = {
+    'name': 'Series 6', 'state_bank': None, 'general_bank': 'S6_Bank.csv',
+    'lines': {'Series 6': 'S6'}, 'general_id': re.compile(r'^(S6)-(\d{3})$'),
+    'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2', 'F3', 'F4'),
+}
 DEFAULT_EXAM = 'LH'
 GENERAL_ID = re.compile(r'^([A-Z])-(\d{3})$')
 
@@ -69,4 +77,5 @@ def all_banks():
     """Yield (prefix, kind, question-bank path) for every bank."""
     for prefix in EXAMS:
         for kind in ('state', 'general'):
-            yield prefix, kind, bank_paths(prefix, kind)[0]
+            if EXAMS[prefix].get(f'{kind}_bank'):
+                yield prefix, kind, bank_paths(prefix, kind)[0]

@@ -15,6 +15,7 @@ import csv, json, os, re, shutil, html, datetime, glob, posixpath
 from state_applicability import validate as validate_applicability, coverage as applicability_coverage
 import lastmod
 import guide_format
+import securities
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
@@ -98,7 +99,10 @@ def load_json(name):
 # Which Lines make up each licensing exam, and the single-line page for each Line (content/exams.json).
 _exams_json = load_json('exams.json')
 EXAM_DEFS = [dict(d, line_pages={k: tuple(v) for k, v in d['line_pages'].items()}) for d in _exams_json['exam_defs']]
-COMING_SOON = [tuple(t) for t in _exams_json['coming_soon']]
+SECURITIES_DEFS = _exams_json.get('securities_defs', [])
+SECURITIES = [dict(d, qs=securities.load_bank(DATA, d), page=d['slug'] + '-practice-test.html') for d in SECURITIES_DEFS]
+LIVE_SECURITIES = [d for d in SECURITIES if d.get('live') and d['qs']]
+COMING_SOON = [tuple(t) for t in _exams_json['coming_soon'] if t[0] not in {d['name'] for d in LIVE_SECURITIES}]
 STATE_NAMES = load_json('state_names.json')
 TOPIC_BLURB = {(b['line'], b['section']): b['text'] for b in load_json('topic_blurbs.json')}
 FAQS = load_json('faqs.json')  # home, test page and state page FAQ text
@@ -109,6 +113,8 @@ APPLICABILITY = json.load(open(os.path.join(DATA, 'state_applicability.json'), e
 STATE_ROWS = {}
 for path in sorted(glob.glob(os.path.join(DATA, '*.csv'))):
     name = os.path.basename(path)
+    if name in {d['bank'] for d in SECURITIES_DEFS}:
+        continue  # sourced securities banks have their own definition and no state-law pages
     if name in SKIP_FILES:
         SKIPPED.append(name); continue
     rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
@@ -402,7 +408,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     # root-level pages; "index.html#start" lets clean_links rewrite it to /#start)
     nav += f'<a class="cta" href="{p}{MAIN["page"] if len(EXAMS) == 1 else "index.html#start"}">Practice now</a>'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
-    col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS)
+    securities_links = ''.join(f'<a href="{p}{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES)
+    col_tests = securities_links + ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS)
     # footer links to each exam's state section instead of listing all 51 states (issue #111)
     col_states = ''.join(f'<a href="{p}states.html#{x["slug"]}">{e(x["name"])} by state</a>' for x in EXAMS)
     col_states += f'<a href="{p}states.html">All states</a>'
@@ -516,6 +523,9 @@ def exam_cards(p, include_soon=True):
         extra = f' Plus state law for {states_phrase(x)}.' if x['states'] else ' State law questions coming soon.'
         out += (f'<a class="exam" href="{p}{x["page"]}"><span class="pill">Available</span><h2>{e(x["name"])}</h2>'
                 f'<p>{e(x["desc"])} {plural(x["n"], "question")}.{extra}</p><span class="go">Start practicing</span></a>')
+    for d in LIVE_SECURITIES:
+        out += (f'<a class="exam" href="{p}{d["page"]}"><span class="pill">Available</span><h2>{e(d["name"])}</h2>'
+                f'<p>{e(d["desc"])} {plural(len(d["qs"]), "question")}.</p><span class="go">Start practicing</span></a>')
     if include_soon:
         soon = [(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] + COMING_SOON
         for name, d in soon:
@@ -624,6 +634,17 @@ for x in EXAMS:
                   ttl(f"Free {v['title']} Exam Practice Test"),
                   f"Free {v['title'].lower()} license practice test. {plural(v['n'], 'exam-style question')} with answers and explanations.",
                   f"{plural(v['n'], 'question')} built for the {l.lower()} portion of your producer exam, each with an explanation.")
+
+# Securities use the existing quiz engine without insurance-only state and topic flows.
+for d in LIVE_SECURITIES:
+    spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
+    body = body_template('securities_test.html', name=e(d['name']), slug=d['slug'],
+        spec=e(json.dumps(spec, separators=(',', ':'))), count=len(d['qs']),
+        minutes=d['minutes'], scored=d['questions'], unscored=d['unscored'], passing=d['passing_score'],
+        source_url=e(d['source_url']), outline_url=e(d['outline_url']), corequisite=e(d['corequisite']),
+        functions=''.join(f'<li>{e(k)}: {e(f["name"])} - {f["count"]} scored questions</li>' for k, f in d['functions'].items()))
+    FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
+        f"Independent {d['name']} practice with explanations, function breakdowns and weighted practice exams.", body, 'exams.html')
 
 # ---------------------------------------------------------------- topic pages
 for t in TOPICS:
@@ -1031,6 +1052,8 @@ open(os.path.join(DIST, 'assets', 'q-meta.js'), 'w', encoding='ascii').write(
     'window.TOPIC_URLS=' + json.dumps(topic_urls, ensure_ascii=True, separators=(',', ':')) + ';\n')
 for _t in TOPICS:  # one small file per topic page (issue #302); same content as that topic's slice of the exam file
     _qfile(f"q-topic-{_t['slug']}.js", [q for q in GEN if q['line'] == _t['line'] and q['sec'] == _t['sec']])
+for d in LIVE_SECURITIES:
+    _qfile('q-' + d['slug'] + '.js', d['qs'])
 for _xd in EXAM_DEFS:
     _qfile(f"q-{_xd['slug']}.js", [q for q in GEN if q['line'] in _xd['lines']])
 _sq_by_state = {}
@@ -1044,6 +1067,8 @@ resume_routes = {}
 def _resume_route(path, exam, label, state=''):
     for url in ('/' + path, '/' + path.removesuffix('.html')):
         resume_routes[url] = [exam, label, state]
+for d in LIVE_SECURITIES:
+    _resume_route(d['page'], d['slug'], d['name'] + ' practice test')
 for x in EXAMS:
     _resume_route(x['page'], x['slug'], x['name'] + ' general test')
     for line, lp in x['lp'].items():
@@ -1056,6 +1081,7 @@ for x in EXAMS:
             _resume_route('topics/' + t['slug'] + '.html', x['slug'], t['line'] + ' / ' + t['sec'])
 resume_ids = {q['id']: [q['x'] if q.get('st') else next(x['slug'] for x in EXAMS if q['line'] in x['lines']), len(q['c']), q.get('st', '')]
               for q in GEN + STATEQ}
+resume_ids.update({q['id']: [d['slug'], len(q['c']), ''] for d in LIVE_SECURITIES for q in d['qs']})
 open(os.path.join(DIST, 'assets', 'q-resume-index.js'), 'w', encoding='ascii').write(
     'window.PTL_RESUME_INDEX=' + json.dumps({'routes': resume_routes, 'ids': resume_ids, 'states': states_js},
                                              ensure_ascii=True, separators=(',', ':')) + ';\n')
