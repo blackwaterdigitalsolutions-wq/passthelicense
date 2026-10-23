@@ -170,11 +170,12 @@
   var BROAD_MIN=25;     // fewer questions than this is a short set
   var WEAK_TOPIC=70;    // topic rows below this are flagged to revisit and offer a drill; a study cue, not a pass mark
   function resultTone(pct){return pct>=STUDY_TARGET?'strong':pct>=BUILDING_FROM?'building':'review';}
-  function resultNoun(kind,fixedSec){
+  function resultNoun(kind,fixedSec,mode){
     if(kind==='retry') return 'retry set';
     if(kind==='drill') return 'topic drill';
     if(kind==='saved') return 'review set';
-    return fixedSec?'topic quiz':'practice set';
+    if(fixedSec) return 'topic quiz';
+    return mode==='exam'?'practice exam':'practice set'; // issue #394: exam mode is a practice exam, never a real one
   }
   // Only a set built on the setup screen, not tied to one topic, and not short can be read as a broad measure.
   // A run saved before this field existed has no kind, so it stays neutral.
@@ -194,7 +195,7 @@
   // o: {pct,correct,n,unanswered,kind,fixedSec,items,states,official:{pct,name}|null,scopeOk}
   // scopeOk means the set mixed general and state law questions across every line of this exam.
   function describeResult(o){
-    var tone=resultTone(o.pct),noun=resultNoun(o.kind,o.fixedSec),broad=isBroadSet(o.kind,o.fixedSec,o.n);
+    var tone=resultTone(o.pct),noun=resultNoun(o.kind,o.fixedSec,o.mode),broad=isBroadSet(o.kind,o.fixedSec,o.n);
     var comparable=!!(broad&&o.official&&o.scopeOk);
     var sub=o.correct+' of '+o.n+' correct on this '+noun+'.';
     if(o.unanswered>0) sub+=' '+o.unanswered+' unanswered '+(o.unanswered===1?'question counts':'questions count')+' as wrong.';
@@ -204,7 +205,7 @@
     var official;
     if(!o.official) official='Passing scores differ by state and license. Check your exam provider\'s candidate handbook for the official requirement.';
     else if(!comparable) official='Official '+o.official.name+' passing score: '+o.official.pct+'%. Short, narrow, and review sets are not comparable to the full exam, so your score is not compared to it.';
-    else official='Official '+o.official.name+' passing score: '+o.official.pct+'%. Your '+o.pct+'% on this set is '+(o.pct>=o.official.pct?'at or above':'below')+' that mark. A practice set does not predict a real exam result.';
+    else official='Official '+o.official.name+' passing score: '+o.official.pct+'%. Your '+o.pct+'% on this set is '+(o.pct>=o.official.pct?'at or above':'below')+' that mark. A '+noun+' does not predict a real exam result.';
     // Issue #292: a scannable strip of plain numbers, only on broad sets where they mean something.
     // The official mark appears in it only when it is comparable; the sentences below keep the caveats.
     var marks=broad?[{k:'Your score',v:o.pct+'%',d:o.correct+' of '+o.n+' on this set'}]:[];
@@ -800,7 +801,7 @@
       var official=passFact&&passFact.pct?{pct:passFact.pct,name:(STATES[passState]||passState)+' '+exam.replace(/-/g,' and '),
         src:passFact.src,url:passFact.url}:null;
       var hs=run.history; // scope captured at start, so a resumed test is described by what it actually contained
-      var res=describeResult({pct:pct,correct:correct,n:n,unanswered:qs.filter(function(x){return x.pick===null;}).length,
+      var res=describeResult({mode:run.mode,pct:pct,correct:correct,n:n,unanswered:qs.filter(function(x){return x.pick===null;}).length,
         kind:run.kind||'',fixedSec:!!fixedSec,items:qs.map(function(x){return x.src;}),states:STATES,official:official,
         scopeOk:!!(hs&&hs.content==='mixed'&&Array.isArray(hs.lines)&&hs.lines.length===family.length)});
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',res.color);
