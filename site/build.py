@@ -57,7 +57,7 @@ def guide_page(slug):
     return f'guides/{slug}.html' if GUIDES_LIVE and os.path.exists(os.path.join(CONTENT, 'guides', slug + '.txt')) else ''
 SAMPLE_ID = 'L-073'  # question shown in the home page hero
 # Date shown at the top of each legal page. Change it only when that page's text changes.
-LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 20, 2026', 'terms.html': 'October 14, 2026'}
+LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 23, 2026', 'terms.html': 'October 14, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2']
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
 OG_DIR = os.path.join(SRC, 'og')
