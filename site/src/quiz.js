@@ -47,7 +47,11 @@
   function showHomeContinue(){
     var box=document.querySelector('[data-continue]');if(!box)return;
     var keys=[];
-    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('ptl-run:')===0)keys.push(k);}}catch(e){return;}
+    // Only a run saved in the last 30 days can be resumed (issue #402): skip older or unreadable ones so the
+    // 130 KB resume index is not downloaded for nothing.
+    try{var t0=Date.now();for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('ptl-run:')===0){
+      var d0=null;try{d0=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
+      if(d0&&Number.isFinite(d0.at)&&d0.at<=t0+300000&&t0-d0.at<=30*864e5)keys.push(k);}}}catch(e){return;}
     if(!keys.length)return;
     var script=document.createElement('script');script.src='/assets/q-resume-index.js';
     script.onload=function(){
