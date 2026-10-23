@@ -201,7 +201,7 @@ section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .exam{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);text-decoration:none;color:var(--ink)}
 a.exam:hover{background:var(--wash)}
-.exam h3{font-size:22px}
+.exam h2{font-size:22px;margin:0}
 .exam p{margin:0;color:var(--muted);font-size:15px}
 .exam .go{margin-top:auto;padding-top:10px;font-weight:700;color:var(--link)}
 .pill{align-self:flex-start;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--hl);color:#141b3d}
@@ -393,7 +393,7 @@ label.l.fb-label{display:block;font-size:15px;font-weight:700;margin:12px 0 6px}
 footer.site{background:var(--navy);color:var(--on-navy-muted);margin-top:72px;padding:40px 0 48px;font-size:15px}
 footer.site a{color:var(--on-navy-muted)}
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px;margin-bottom:26px}
-.fcols h4{margin:0 0 10px;font-family:var(--head);font-size:17px;color:#fff}
+.fcols .fh{margin:0 0 10px;font-family:var(--head);font-size:17px;color:#fff}
 .fcols a{display:block;text-decoration:none;padding:3px 0}
 .fcols a:hover{color:#fff;text-decoration:underline}
 .fcols .fstates-cell{grid-column:span 2}
@@ -407,7 +407,7 @@ footer.site .fine a{color:#fff}
 
 /* newsletter signup (footer) and test feedback (quiz results), issue #91 */
 .newsletter{margin:18px 0;padding:18px;border:1px solid rgba(255,255,255,.28);border-radius:12px;max-width:560px}
-.newsletter h4{margin:0 0 6px;font-family:var(--head);font-size:17px;color:#fff}
+.newsletter .fh{margin:0 0 6px;font-family:var(--head);font-size:17px;color:#fff}
 .newsletter p{margin:0 0 12px}
 .newsletter form{display:flex;gap:10px;flex-wrap:wrap}
 .newsletter input[type=email]{flex:1 1 220px;min-width:0;padding:12px 14px;border-radius:10px;border:2px solid #fff;background:#fff;color:#141b3d;font:inherit;font-size:16px}
