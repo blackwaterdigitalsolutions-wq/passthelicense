@@ -514,12 +514,12 @@ def exam_cards(p, include_soon=True):
     out = '<div class="exams">'
     for x in EXAMS:
         extra = f' Plus state law for {states_phrase(x)}.' if x['states'] else ' State law questions coming soon.'
-        out += (f'<a class="exam" href="{p}{x["page"]}"><span class="pill">Available</span><h3>{e(x["name"])}</h3>'
+        out += (f'<a class="exam" href="{p}{x["page"]}"><span class="pill">Available</span><h2>{e(x["name"])}</h2>'
                 f'<p>{e(x["desc"])} {plural(x["n"], "question")}.{extra}</p><span class="go">Start practicing</span></a>')
     if include_soon:
         soon = [(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] + COMING_SOON
         for name, d in soon:
-            out += f'<div class="exam dim"><span class="pill soon">Coming soon</span><h3>{e(name)}</h3><p>{e(d)}</p></div>'
+            out += f'<div class="exam dim"><span class="pill soon">Coming soon</span><h2>{e(name)}</h2><p>{e(d)}</p></div>'
     return out + '</div>'
 
 def study_list(qs, show_source=False):
