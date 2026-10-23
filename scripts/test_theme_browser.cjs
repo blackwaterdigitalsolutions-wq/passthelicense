@@ -69,6 +69,22 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
   await page.waitForFunction(()=>document.documentElement.getAttribute('data-theme')==='light');
   assert.equal((await state()).theme,'light');
 
+  // Issue #389: in light mode the checked license card is highlighter yellow, the other stays paper.
+  await page.goto(origin+'/index.html');
+  const cards=page.locator('.xpick').first().locator('input');
+  assert.ok(await cards.count()>=2);
+  await cards.nth(1).check({force:true});
+  const cardBg=i=>cards.nth(i).evaluate(el=>getComputedStyle(el.nextElementSibling).backgroundColor);
+  const hl=await page.evaluate(()=>{
+    const p=document.createElement('span');p.style.backgroundColor='var(--hl)';document.body.appendChild(p);
+    const c=getComputedStyle(p).backgroundColor;p.remove();return c;
+  });
+  assert.equal(await cardBg(1),hl,'checked license card is highlighted in light mode');
+  assert.notEqual(await cardBg(0),hl,'unchecked license card is not highlighted');
+  await cards.nth(0).check({force:true});
+  assert.equal(await cardBg(0),hl,'highlight follows the selection');
+  assert.notEqual(await cardBg(1),hl);
+
   // The About logo follows the manual choice, even when the OS has the opposite choice.
   await page.goto(origin+'/about.html');
   await page.locator('.menu-btn').click();

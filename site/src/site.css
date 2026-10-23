@@ -140,9 +140,9 @@ nav.main a.cta:hover{background:var(--hl-2)}
 :root:not([data-theme="dark"]) .state-pick{background:#fff;border-color:var(--ink);box-shadow:6px 6px 0 var(--navy)}
 :root:not([data-theme="dark"]) .state-pick h2,:root:not([data-theme="dark"]) .pick-note{color:var(--ink)}
 :root:not([data-theme="dark"]) .state-pick select{border-color:var(--ink);background:var(--paper)}
-:root:not([data-theme="dark"]) .xpick > .opts span{border-color:var(--line);color:var(--ink);background:var(--paper)}
-:root:not([data-theme="dark"]) .xpick > .opts label:hover span{border-color:var(--ink)}
-:root:not([data-theme="dark"]) .xpick span small{color:var(--muted)}
+:root:not([data-theme="dark"]) .xpick > .opts input:not(:checked) + span{border-color:var(--line);color:var(--ink);background:var(--paper)}
+:root:not([data-theme="dark"]) .xpick > .opts label:hover input:not(:checked) + span{border-color:var(--ink)}
+:root:not([data-theme="dark"]) .xpick input:not(:checked) + span small{color:var(--muted)}
 :root:not([data-theme="dark"]) .pick-note.soon{border-left-color:var(--ink)}
 :root:not([data-theme="dark"]) .sample{border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(29,43,107,.25)}
 :root:not([data-theme="dark"]) .hero .home-resume{border:2px solid var(--ink);border-left-color:var(--hl-2)}
