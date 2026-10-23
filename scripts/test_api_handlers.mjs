@@ -25,4 +25,8 @@ assert.equal((await run({rating:'good'},database(),'https://evil.example')).stat
 assert.equal((await run({rating:'good'},database(20))).status,429);
 db=database();res=await run({rating:'good',score:83,page:'/'},db);
 assert.equal(res.status,200);assert.deepEqual(db.writes[1].values,['/','good',83,'']);
+const brokenDb={prepare(){throw new Error('Fatal DB crash');}};
+res=await onRequestPost({request:request({rating:'good'}),env:{DB:brokenDb}});
+assert.equal(res.status,500);
+assert.deepEqual(await res.json(),{ok:false,error:'server_error'});
 console.log('Feedback API validation, origin, rate limit and D1 writes passed.');

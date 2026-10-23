@@ -75,7 +75,7 @@ export async function onRequestPost({ request, env }) {
     ]);
   } catch (e) {
     if (dbNotReady(e)) return reply(503, { ok: false, error: "db_not_ready" });
-    throw e;
+    return reply(500, { ok: false, error: "server_error" });
   }
 
   // Sync the signup to the Buttondown newsletter (issue #91, #352). D1 stays the

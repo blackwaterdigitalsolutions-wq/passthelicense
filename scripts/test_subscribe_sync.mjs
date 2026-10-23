@@ -48,5 +48,12 @@ mock({ status: 201 });
 const db = fakeDB(); const orig = db.prepare;
 db.prepare = sql => /^UPDATE/.test(sql) ? { bind: () => ({ run: async () => { throw new Error('no such column: sync_status'); } }) } : orig(sql);
 assert.equal((await onRequestPost({ request: req(), env: { DB: db, BUTTONDOWN_API_KEY: 'k' } })).status, 200);
+
+// Test unhandled main database error returning 500 server_error
+const brokenDb = { prepare() { throw new Error('Fatal DB failure'); } };
+const errRes = await onRequestPost({ request: req(), env: { DB: brokenDb } });
+assert.equal(errRes.status, 500);
+assert.deepEqual(await errRes.json(), { ok: false, error: 'server_error' });
+
 globalThis.fetch = realFetch; globalThis.setTimeout = realTimeout;
 console.log('subscribe sync tests passed');
