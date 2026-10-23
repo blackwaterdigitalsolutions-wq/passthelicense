@@ -25,6 +25,15 @@ ok(/not whether you are ready/.test(r.target), 'short set says it does not show 
 // short practice set (built, 10 q)
 r = d(Object.assign({}, base, { fixedSec: '', n: 10, correct: 10, items: items(10, 0) }));
 ok(!r.broad && /practice set/.test(r.headline) && /not whether you are ready/.test(r.target), 'short practice set not broad');
+// issue #394: exam mode is a practice exam; practice mode and special sets keep their wording
+r = d(Object.assign({}, base, { fixedSec: '', n: 10, correct: 5, pct: 50, items: items(10, 0), mode: 'exam', official: { pct: 70, name: 'X' } }));
+ok(/practice exam/.test(r.headline) && /practice exam/.test(r.sub) && !/practice set/.test(r.headline + r.sub), 'exam mode says practice exam');
+r = d(Object.assign({}, base, { fixedSec: '', n: 10, correct: 5, pct: 50, items: items(10, 0), mode: 'practice' }));
+ok(/practice set/.test(r.headline), 'practice mode keeps practice set');
+r = d(Object.assign({}, base, { fixedSec: '', kind: 'retry', n: 10, correct: 5, pct: 50, items: items(10, 0), mode: 'exam' }));
+ok(/retry set/.test(r.headline), 'retry keeps its own noun in exam mode');
+r = d(Object.assign({}, base, { fixedSec: '', n: 100, correct: 50, pct: 50, items: items(70, 30), scopeOk: true, mode: 'exam', official: { pct: 70, name: 'X' } }));
+ok(/A practice exam does not predict a real exam result/.test(r.official) && !bad.test(claims(all(r))), 'exam mode official line uses practice exam');
 // retry and drill and saved
 for (const [k, w] of [['retry', 'retry set'], ['drill', 'topic drill'], ['saved', 'review set']]) {
   r = d(Object.assign({}, base, { kind: k, fixedSec: '', n: 40, correct: 40, pct: 100, items: items(40, 0) }));
