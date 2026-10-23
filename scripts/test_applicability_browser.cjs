@@ -31,7 +31,10 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
     ['Property','/property-insurance-practice-test.html',['PC-CA-901','PC-CA-903']],
     ['Casualty','/casualty-insurance-practice-test.html',['PC-CA-902','PC-CA-903']]
   ]){
-    await go(url);await state('CA');await seg('count','all');
+    await go(url);
+    const before=await availability.innerText(); // issue #393: no state clause before a state is picked
+    assert.match(before,/: \d+ general questions\./);assert.doesNotMatch(before,/eligible state|\b0 eligible/);
+    await state('CA');await seg('count','all');
     assert.match(await availability.innerText(),new RegExp(expected.length+' eligible state questions'));
     await start();
     const actual=await ids();assert.deepEqual(actual.filter(id=>id.includes('CA-')).sort(),expected.sort());
