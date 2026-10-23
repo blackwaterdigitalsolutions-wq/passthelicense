@@ -7,8 +7,32 @@
     if(saved==='light'||saved==='dark') choice=saved;
   }catch(e){}
   var media=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  var META_LIGHT='#ffffff', META_DARK='#0d1330';
+  function resolvedTheme(){
+    return choice==='system'?(media&&media.matches?'dark':'light'):choice;
+  }
+  function syncThemeColor(){
+    /* Browsers use the first theme-color meta whose media matches, so a
+       no-media override tag placed first wins whenever the user overrides
+       the system setting with the Theme select. */
+    var head=document.head||document.getElementsByTagName('head')[0];
+    if(!head)return;
+    var ov=head.querySelector('meta[name="theme-color"][data-ptl-override]');
+    if(choice==='system'){
+      if(ov&&ov.parentNode)ov.parentNode.removeChild(ov);
+      return;
+    }
+    if(!ov){
+      ov=document.createElement('meta');
+      ov.setAttribute('name','theme-color');
+      ov.setAttribute('data-ptl-override','1');
+      head.insertBefore(ov,head.firstChild);
+    }
+    ov.setAttribute('content',resolvedTheme()==='dark'?META_DARK:META_LIGHT);
+  }
   function apply(){
-    document.documentElement.setAttribute('data-theme',choice==='system'?(media&&media.matches?'dark':'light'):choice);
+    document.documentElement.setAttribute('data-theme',resolvedTheme());
+    syncThemeColor();
   }
   apply();
   if(media){
