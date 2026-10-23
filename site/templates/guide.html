@@ -7,11 +7,11 @@
   </header>
   <div class="byline">{avatar_sm}<span class="who">By <strong>{author}</strong><br><span class="muted">{credential}</span></span><span class="meta">Updated <time datetime="{updated_iso}">{updated}</time><br>{mins} min read</span></div>
   <div class="guide-body">
-    <div class="rail-stack"><aside class="rail quick"><p class="rh">Quick answer</p><p>{quick}</p></aside>{toc}</div>
+    <div class="rail-stack"><aside class="rail quick" aria-label="Quick answer"><p class="rh">Quick answer</p><p>{quick}</p></aside>{toc}</div>
     <article class="prose guide-text">{article}</article>
     {pdf_btn}
     {next_box}
     {related}
-    <aside class="author-box">{avatar_lg}<div><p class="lbl">About the author</p><p class="author-name">{author}</p><p>{bio}</p></div></aside>
+    <aside class="author-box" aria-label="About the author">{avatar_lg}<div><p class="lbl">About the author</p><p class="author-name">{author}</p><p>{bio}</p></div></aside>
   </div>
 </div>
