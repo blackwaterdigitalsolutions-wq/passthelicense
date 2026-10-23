@@ -205,8 +205,9 @@ def exam_pace(text):
 
 def exam_paces(text, lines):
     found = {}
-    for piece in re.split(r'\.\s+(?=[A-Z])', text):
+    for piece in re.split(r'\.\s+(?=[A-Z])|,\s+or\s+(?=\d)', text):
         t = piece.lower()
+        if re.search(r'\bsections?\b|\bgeneral\s*\+|scored\s*\+', t): continue  # part of an exam, not the whole
         pace = exam_pace(piece)
         if not pace: continue
         if 'combined' in t:
@@ -216,15 +217,27 @@ def exam_paces(text, lines):
             has_a = a.lower() in t
             has_b = b.lower() in t or (b == 'Health' and ('accident' in t or 'disability' in t))
             if has_a and has_b:
-                scopes = lines if ' or ' in t and ('alone' in t or 'only' in t) else ['combined']
+                separate = (' or ' in t and ('alone' in t or 'only' in t)) or 'separate' in t or re.search(r'\beach\b', t)
+                scopes = lines if separate else ['combined']
             elif has_a or has_b:
                 scopes = [a if has_a else b]
             else:
-                scopes = []  # The fact does not identify which exam the time belongs to.
+                scopes = ['combined']  # No line named: each facts file is one exam family, so this is the whole exam (issue #390).
         for scope in scopes:
             if scope in found and found[scope] != pace: found[scope] = None
             elif scope not in found: found[scope] = pace
     return {scope: pace for scope, pace in found.items() if pace}
+
+def exam_format_pace(text):
+    # "general section (50 scored + 5 pretest questions) and a state section (18 scored + 4 pretest questions),
+    # with 1 hour 45 minutes per exam": every question in both sections shares the one per-exam time limit.
+    t = text.lower().replace(',', '')
+    parts = re.findall(r'(\d+)\s+scored\s*\+\s*(\d+)\s+pretest', t)
+    m = re.search(r'(?:(\d+)\s*hours?)?\s*(?:and\s*)?(?:(\d+)\s*min\w*)?\s+per\s+exam', t)
+    if len(parts) != 2 or not m or not (m.group(1) or m.group(2)): return None
+    secs = int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60
+    pace = round(secs / sum(int(a) + int(b) for a, b in parts))
+    return pace if 30 <= pace <= 180 else None
 
 PACE = {}
 for (slug, code), st in FACTS.items():
@@ -233,6 +246,14 @@ for (slug, code), st in FACTS.items():
         if fact.get('label') == 'Exam length':
             for scope, pace in exam_paces(fact['value'], lines).items():
                 PACE[(slug, code, scope)] = pace
+    # Many states keep their timing in the Exam format fact instead (issue #390). Exam length wins when both exist.
+    for fact in st['facts']:
+        if fact.get('label') == 'Exam format':
+            found = exam_paces(fact['value'], lines)
+            tn = exam_format_pace(fact['value'])
+            if tn: found.update({ln: tn for ln in lines})
+            for scope, pace in found.items():
+                PACE.setdefault((slug, code, scope), pace)
 
 def pace_attr(x):
     by_state = {code: {scope: pace for (slug, c, scope), pace in PACE.items() if slug == x['slug'] and c == code}
