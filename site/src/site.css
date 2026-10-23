@@ -145,7 +145,7 @@ nav.main a.cta:hover{background:var(--hl-2)}
 :root:not([data-theme="dark"]) .xpick input:not(:checked) + span small{color:var(--muted)}
 :root:not([data-theme="dark"]) .pick-note.soon{border-left-color:var(--ink)}
 :root:not([data-theme="dark"]) .sample{border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(29,43,107,.25)}
-:root:not([data-theme="dark"]) .hero .home-resume{border:2px solid var(--ink);border-left-color:var(--hl-2)}
+:root:not([data-theme="dark"]) .hero .home-resume{border:2px solid var(--ink);border-left:4px solid var(--hl-2)}
 /* a little more life in light mode: tinted bands, lifted cards, highlighter underline on section titles */
 :root:not([data-theme="dark"]) .band{background:linear-gradient(180deg,#eef1fb 0%,#f6f8fd 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 :root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .exam,:root:not([data-theme="dark"]) .spop a{box-shadow:4px 4px 0 rgba(29,43,107,.14)}
@@ -287,8 +287,8 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .pt-file input{font:inherit;font-size:15px;font-weight:400;max-width:100%}
 .pt-status{margin:0 0 16px;padding:12px 14px;border-left:4px solid var(--line);background:var(--wash);font-size:15px}
 .pt-status:empty{display:none}
-.pt-status.ok{border-left-color:#1f8a4c}
-.pt-status.bad{border-left-color:#c0392b}
+.pt-status.ok{border-left-color:var(--ok)}
+.pt-status.bad{border-left-color:var(--bad)}
 .setup h2{font-size:26px;margin-bottom:6px}
 .setup .sub{color:var(--muted);font-size:15px;margin:0 0 20px}
 .setup-summary{background:var(--wash);border-left:3px solid var(--hl);padding:12px 14px;margin:18px 0 16px;font-size:15px;line-height:1.55}
