@@ -25,10 +25,13 @@ def main():
     args = parser.parse_args()
     rows = {}
     for exam in EXAMS.values():
+        if not exam['state_bank']:
+            continue  # sourced securities exams (e.g. Series 6) have no state bank
         with (ROOT / 'site/data' / exam['state_bank']).open(encoding='utf-8-sig', newline='') as f:
             rows.update((r['ID'], r) for r in csv.DictReader(f))
     entries = json.loads((ROOT / 'site/data/state_applicability.json').read_text())
-    groups = coverage(entries, rows, {key: list(exam['lines']) for key, exam in EXAMS.items()})
+    groups = coverage(entries, rows, {key: list(exam['lines']) for key, exam in EXAMS.items()
+                                     if exam['state_bank']})
     groups = [g for g in groups if (not args.state or g['state'] == args.state)
               and (not args.exam or g['family'] == args.exam)]
     if args.json:
