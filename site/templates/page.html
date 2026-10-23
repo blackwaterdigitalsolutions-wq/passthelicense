@@ -71,7 +71,10 @@
 {qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";window.PTL_FEEDBACK_ENDPOINT="{FEEDBACK_ENDPOINT}";
 (function(){var header=document.querySelector('header.top'),button=header&&header.querySelector('.menu-btn'),nav=header&&header.querySelector('nav.main');
 if(!button||!nav)return;
-button.addEventListener('click',function(){var open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});
+function setOpen(open){nav.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open));button.textContent=open?'Close':'Menu';}
+button.addEventListener('click',function(){setOpen(!nav.classList.contains('open'));});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){var inNav=nav.contains(document.activeElement);setOpen(false);if(inNav)button.focus();}});
+document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!header.contains(e.target))setOpen(false);});
 header.classList.add('nav-ready');})();</script>
 <script defer src="{p}assets/quiz.js"></script>
 </body>
