@@ -37,6 +37,7 @@ import banks  # noqa: E402
 
 STATE_WAVE_HEADERS = banks.STATE_HEADERS + ['Reviewed']
 GENERAL_WAVE_HEADERS = banks.GENERAL_HEADERS + ['Reviewed']
+SECURITIES_WAVE_HEADERS = banks.SECURITIES_HEADERS + ['Reviewed']
 # Kept for older callers: the Life and Health state wave header.
 EXPECTED_HEADERS = STATE_WAVE_HEADERS
 errors = []
@@ -113,7 +114,7 @@ def kind_of(header):
     """'state', 'general', or None from a file's header row."""
     if header == STATE_WAVE_HEADERS:
         return 'state'
-    if header == GENERAL_WAVE_HEADERS:
+    if header in (GENERAL_WAVE_HEADERS, SECURITIES_WAVE_HEADERS):
         return 'general'
     return None
 
@@ -123,7 +124,7 @@ def load_bank(prefix='LH', kind='state'):
     The key is the state code for state banks and the ID letter for general banks."""
     ids, maxn = set(), {}
     path = banks.bank_paths(prefix, kind)[0]
-    rx = banks.EXAMS[prefix]['state_id'] if kind == 'state' else banks.GENERAL_ID
+    rx = banks.EXAMS[prefix]['state_id'] if kind == 'state' else banks.EXAMS[prefix].get('general_id', banks.GENERAL_ID)
     if not os.path.exists(path):
         return ids, maxn
     with open(path, newline='', encoding='utf-8-sig') as f:
@@ -176,7 +177,14 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
     prefix = banks.exam_for_file(path)
     exam = banks.EXAMS[prefix]
     name = os.path.basename(path)
-    if kind == 'general' and '_General_' not in name:
+    sourced = bool(exam.get('headers'))
+    expected = SECURITIES_WAVE_HEADERS if sourced else (STATE_WAVE_HEADERS if kind == 'state' else GENERAL_WAVE_HEADERS)
+    if header != expected:
+        err(path, 'headers for this exam must be exactly: ' + ', '.join(expected))
+        return
+    if sourced and not re.fullmatch(prefix + r'_Batch_[1-9]\d*\.csv', name):
+        err(path, f'securities batches must be named {prefix}_Batch_N.csv')
+    if kind == 'general' and not sourced and '_General_' not in name:
         err(path, f'general-bank batches must be named {prefix}_General_N.csv')
     if kind == 'state' and '_General_' in name:
         err(path, 'a _General_ file must use the general-bank headers')
@@ -186,10 +194,13 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
     seen = set()
     nxt = dict(bank_max)
     width = len(header)
-    m_batch = re.search(r'_General_(\d+)', name)
+    m_batch = re.search(r'_(?:General|Batch)_(\d+)', name)
     length_rows = []
     for i, r in enumerate(rows, start=2):
         tag = f'row {i}'
+        if sourced and len(r) != width:
+            err(path, f'{tag}: must have exactly {width} columns')
+            continue
         if len(r) < width:
             err(path, f'{tag}: only {len(r)} columns, need {width}')
             continue
@@ -209,7 +220,7 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
                     err(path, f'{tag}: "{col}" is empty')
             want_fmt = lambda k, w: exam['state_id_fmt'].format(st=k, n=w)
         else:
-            m = banks.GENERAL_ID.match(qid)
+            m = exam.get('general_id', banks.GENERAL_ID).match(qid)
             if not m:
                 err(path, f'{tag}: bad ID "{qid}" (want like {next(iter(exam["lines"].values()))}-001)')
                 continue
@@ -236,6 +247,17 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
             err(path, f'{tag}: {qid} breaks sequence (next should be {want_fmt(key, want)})')
         else:
             nxt[key] = n
+        if sourced:
+            if q['Section'].strip() not in exam['sections']:
+                err(path, f'{tag}: Section must be one of {exam["sections"]}')
+            for col in ('Source', 'Source URL', 'Source Type'):
+                if not q[col].strip():
+                    err(path, f'{tag}: {col} is required')
+            if not re.match(r'^https://[^\s]+$', q['Source URL'].strip()):
+                err(path, f'{tag}: Source URL must be an HTTPS URL')
+            st = q['Source Type'].strip()
+            if st not in ('Statute', 'Regulation', 'Official guidance') and not st.startswith('Secondary - '):
+                err(path, f'{tag}: invalid Source Type')
         check_common(path, tag, q, [c for c in header if c != 'Reviewed'])
     check_answer_lengths(path, length_rows)
     if used_ids is not None:

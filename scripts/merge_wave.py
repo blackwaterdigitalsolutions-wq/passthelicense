@@ -29,7 +29,7 @@ import validate_wave  # noqa: E402
 ARCHIVE = 'question-bank/waves-archive'
 
 
-def append_rows(bank_path, wave_header, rows, kind='state'):
+def append_rows(bank_path, wave_header, rows, kind='state', prefix='LH'):
     """Append wave rows to a bank CSV. The bank has no Reviewed column, so map
     wave rows onto the bank's own headers by name. A missing bank is created
     with the standard headers."""
@@ -41,7 +41,7 @@ def append_rows(bank_path, wave_header, rows, kind='state'):
     else:
         bank_header, existing = None, []
     if not bank_header:
-        bank_header = banks.STATE_HEADERS if kind == 'state' else banks.GENERAL_HEADERS
+        bank_header = banks.STATE_HEADERS if kind == 'state' else banks.EXAMS[prefix].get('headers', banks.GENERAL_HEADERS)
     idx = [wave_header.index(c) for c in bank_header]
     mapped = [[r[i] if i < len(r) else '' for i in idx] for r in rows]
     os.makedirs(os.path.dirname(bank_path), exist_ok=True)
@@ -61,8 +61,8 @@ def merge_one(path):
     kind = validate_wave.kind_of(header)
     prefix = banks.exam_for_file(path)
     qb, data = banks.bank_paths(prefix, kind)
-    append_rows(qb, header, rows, kind)
-    append_rows(data, header, rows, kind)
+    append_rows(qb, header, rows, kind, prefix)
+    append_rows(data, header, rows, kind, prefix)
     os.makedirs(ARCHIVE, exist_ok=True)
     shutil.move(path, os.path.join(ARCHIVE, os.path.basename(path)))
     if kind == 'state':

@@ -1,0 +1,15 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../site/src/quiz.js'),'utf8');
+const ctx=vm.createContext({});
+vm.runInContext(source.slice(source.indexOf('  /* securities:start */'),source.indexOf('  /* securities:end */')),ctx);
+const spec={questions:50,functions:{F1:{count:12},F2:{count:8},F3:{count:25},F4:{count:5}}};
+const pool=[];
+for(const sec of Object.keys(spec.functions))for(let n=0;n<spec.functions[sec].count+3;n++)pool.push({id:sec+'-'+n,sec});
+let set=ctx.securitiesSet(pool,spec);
+assert.equal(set.length,50);assert.equal(new Set(set.map(q=>q.id)).size,50);assert.ok(ctx.securitiesFull(set,spec));
+assert.deepEqual(Object.fromEntries(Object.keys(spec.functions).map(sec=>[sec,set.filter(q=>q.sec===sec).length])),{F1:12,F2:8,F3:25,F4:5});
+assert.equal(ctx.securitiesSet(pool.filter(q=>q.sec!=='F4'),spec).length,0,'Never borrow from another function');
+assert.equal(ctx.securitiesSet([],spec).length,0);
+assert.equal(ctx.securitiesFull(set.slice(1),spec),false);
+assert.equal(ctx.securitiesFull(set.slice(0,49).concat({id:'extra',sec:'F1'}),spec),false);
+console.log('Series 6 weighted selection and insufficient-bank fixtures passed.');
