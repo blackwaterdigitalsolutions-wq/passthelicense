@@ -48,7 +48,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   let pre=await summary(),n=+(/This set: (\d+)/.exec(pre)||[])[1];assert.ok(n<100&&n>0,pre);
   await page.locator('[data-act=start]').click();assert.equal((await saved()).lim,n*60);
   await go('/life-health-practice-test.html');await state('TX');await choice('mode','exam');
-  assert.match(await summary(),/generic practice pace/);await shot('ambiguous-fallback-phone');
+  assert.match(await summary(),/25:50 time allowance \(state exam pace\)/);await shot('texas-pace-phone'); // 25 x 62 seconds, issue #390
   await choice('timer','off');assert.match(await summary(),/Exam mode: untimed/);
   await page.locator('[data-act=start]').click();assert.equal((await saved()).lim,0);
   await page.setViewportSize({width:1280,height:900});await go('/life-health-practice-test.html');await state('NY');await choice('mode','exam');await shot('ny-general-desktop');
