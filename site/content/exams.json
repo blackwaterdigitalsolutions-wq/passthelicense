@@ -89,19 +89,23 @@
    "functions": {
     "F1": {
      "name": "Seeking business",
-     "count": 12
+     "count": 12,
+     "blurb": "How representatives find and talk to customers: communications with the public, retail and institutional communications, sales literature for funds and variable products, seminars, and the approval and recordkeeping rules behind them."
     },
     "F2": {
      "name": "Opening accounts",
-     "count": 8
+     "count": 8,
+     "blurb": "Opening an account the right way: the customer profile, account types and registrations, customer identification and anti-money laundering checks, trusted contacts, and account updates."
     },
     "F3": {
      "name": "Investment information, recommendations and records",
-     "count": 25
+     "count": 25,
+     "blurb": "The products and the advice: mutual fund structure and share classes, breakpoints and pricing, variable annuities and variable life, 529 and ABLE plans, suitability and Reg BI, retirement accounts, taxes, transfers, and records."
     },
     "F4": {
      "name": "Transaction instructions and processing",
-     "count": 5
+     "count": 5,
+     "blurb": "Getting the order right: purchase and redemption instructions, forward pricing and cutoff times, confirmations and settlement, and handling errors and transfers."
     }
    },
    "fee": "$100",

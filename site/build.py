@@ -48,7 +48,7 @@ TODAY = datetime.date.today()
 BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds, in src/
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
-GUIDES_LIVE = False  # launch switch for the Guides section and retake rules page (issue #214)
+GUIDES_LIVE = True  # launch switch for the Guides section and retake rules page (issue #214)
 # Issue #304: Trevor's name, credentials and photo on Home and About. Same gate as the guides: flip only
 # after his firm's compliance clears it and the clearance is recorded on #304. Text comes from
 # content/guides/author.json so the guides, Home and About always say the same thing.
@@ -108,6 +108,11 @@ GEN_INDEX_EXAMS = {d['slug'] for d in _exams_json['exam_defs']}
 SECURITIES_DEFS = _exams_json.get('securities_defs', [])
 SECURITIES = [dict(d, qs=securities.load_bank(DATA, d), page=d['slug'] + '-practice-test.html') for d in SECURITIES_DEFS]
 LIVE_SECURITIES = [d for d in SECURITIES if d.get('live') and d['qs']]
+# Function study pages (issue #437): one per function once the exam is live and the function has at least
+# as many questions as its scored allocation. The hub links only the pages that exist.
+for _d in LIVE_SECURITIES:
+    _d['function_pages'] = {k: f"topics/{_d['slug']}-{slugify(f['name'])}.html" for k, f in _d['functions'].items()
+                            if sum(q['sec'] == k for q in _d['qs']) >= f['count']}
 def securities_pages(d):
     """Issue #438: the hub plus any function study pages (#437, `function_pages` in exams.json, F-key -> page),
     as (page, function key or None). Sitemap lastmod and resume routes read this so new pages wire in on their own."""
@@ -711,6 +716,25 @@ for d in LIVE_SECURITIES:
         f"scores by function and an explanation for every answer.",
         body, 'exams.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name'])]), faq_schema(faqs)])
 
+# Securities function pages (issue #437) reuse the topic-page layout with sources shown on every question.
+for d in LIVE_SECURITIES:
+    pages = list(d['function_pages'].items())
+    spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
+    for i, (k, fname) in enumerate(pages):
+        f = d['functions'][k]
+        nk, nf = pages[(i + 1) % len(pages)]
+        qs = [q for q in d['qs'] if q['sec'] == k]
+        label = f"{k}: {f['name']}"
+        body = body_template('securities_function.html', p='../',
+            crumbs=crumbs('../', [('exams.html', 'Exams'), (d['page'], d['name']), (None, label)]),
+            name=e(d['name']), key=e(k), fname=e(f['name']), fname_lower=e(f['name'].lower()), blurb=e(f.get('blurb', '')), slug=d['slug'],
+            spec=e(json.dumps(spec, separators=(',', ':'))), count=len(qs), scored=f['count'], total=d['questions'],
+            study_list=study_list(qs, show_source=True), next_page=nf, next_label=e(f"{nk}: {d['functions'][nk]['name']}"),
+            hub=d['page'])
+        FILES[fname] = page(fname, ttl(f"{d['name']} {k} Practice Questions: {f['name']}"),
+            f"{len(qs)} free {d['name']} practice questions on {f['name'].lower()}, with answers, explanations and official sources.",
+            body, 'topics.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name']), (fname, label)])])
+
 # ---------------------------------------------------------------- topic pages
 for t in TOPICS:
     fname = f"topics/{t['slug']}.html"
@@ -750,9 +774,22 @@ def exam_section(p, x):
         state_note='<p class="note">State law questions live on each state page, mixed with these general questions the way the real exam is built.</p>' if x['states'] else '',
         state_law=state_law(p, x))
 
+def securities_topics(p):
+    """Study topics page: one group per live securities exam that has function pages (issue #437)."""
+    out = ''
+    for d in LIVE_SECURITIES:
+        if not d['function_pages']:
+            continue
+        links = ''.join(f'<a href="{p}{fp}">{e(k)}: {e(d["functions"][k]["name"])}<span>{plural(sum(q["sec"] == k for q in d["qs"]), "question")}</span></a>'
+                        for k, fp in d['function_pages'].items())
+        out += (f'<section class="block exam-sec" id="{d["slug"]}"><h2>{e(d["name"])}</h2>'
+                f'<p class="sub">{plural(len(d["qs"]), "question")} across the exam\'s job functions. Or take the <a href="{p}{d["page"]}">full {e(d["name"])} practice test</a>.</p>'
+                f'<div class="tgroup" id="{d["slug"]}-functions"><h3>Job functions</h3><div class="tlist">{links}</div></div></section>')
+    return out
+
 body = body_template('topics.html', crumbs=crumbs('', [(None, 'Study topics')]),
-    scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(EXAMS), topic_filter=topic_filter(EXAMS),
-    exam_sections=''.join(exam_section('', x) for x in EXAMS))
+    scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(EXAMS), topic_filter=topic_filter(EXAMS + [d for d in LIVE_SECURITIES if d['function_pages']]),
+    exam_sections=''.join(exam_section('', x) for x in EXAMS) + securities_topics(''))
 FILES['topics.html'] = page('topics.html', 'Insurance Exam Study Topics | Pass the License',
     'Study every topic on the insurance licensing exam, with free practice questions, answers, and explanations.',
     body, 'topics.html', [crumb_schema([('topics.html', 'Study topics')])])
@@ -1180,9 +1217,12 @@ def page_lastmod(u):
     if u in ('index.html', 'exams.html', 'states.html', 'topics.html'): return LM.all_inputs()
     return LM.newest()  # about, contact, legal: templates only
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+def sitemap_path(u):
+    # "guides/index.html" -> "guides/" (the first non-root index page, issue #214)
+    return '' if u == 'index.html' else u[:-len('index.html')] if u.endswith('/index.html') else u[:-5]
 for u in urls:
     lm = page_lastmod(u)
-    sm += f'  <url><loc>{SITE}/{"" if u == "index.html" else re.sub(r"(^|/)index$", r"\\1", u[:-5])}</loc>{f"<lastmod>{lm.isoformat()}</lastmod>" if lm else ""}</url>\n'
+    sm += f'  <url><loc>{SITE}/{sitemap_path(u)}</loc>{f"<lastmod>{lm.isoformat()}</lastmod>" if lm else ""}</url>\n'
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
 open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
