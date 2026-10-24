@@ -287,7 +287,16 @@
     if(SEC)HISTORY_LINES[exam]=lines.slice();
     var SQ=ALL.filter(function(q){return q.st&&(!exam||q.x===exam);});
     var title=root.getAttribute('data-title')||'Build your test';
-    var GEN=ALL.filter(function(q){return !q.st&&(!lines.length||lines.indexOf(q.line)>-1)&&(!fixedSec||q.sec===fixedSec);});
+    // State pages ship only an ID index of the general bank (issue #402). Its stubs give setup its counts and
+    // the saved-miss list; the full bank loads on Start (needGeneral) or when a saved run needs it.
+    var GEN_IDX=(window.GEN_INDEX||{})[exam]||null;
+    function genFrom(all){
+      var real=all.filter(function(q){return !q.st&&(!lines.length||lines.indexOf(q.line)>-1)&&(!fixedSec||q.sec===fixedSec);});
+      if(real.length||!GEN_IDX)return real;
+      return GEN_IDX.map(function(a){return {id:a[0],line:a[1],stub:true};}).filter(function(q){return !lines.length||lines.indexOf(q.line)>-1;});
+    }
+    function genReady(){return !GEN.length||!GEN[0].stub;}
+    var GEN=genFrom(ALL);
     if(!GEN.length){
       root.innerHTML='<div class="card" role="alert"><h2>Practice test unavailable</h2><p>The questions could not load. Check your connection and <a href="">reload this page</a> to try again. You can still use the study material below.</p></div>';
       return null;
@@ -297,7 +306,7 @@
       // a later file can repeat questions that are already loaded (topic file, then exam file): keep the first copy
       var seen={};ALL=(window.QUESTIONS||[]).filter(function(q){if(seen[q.id])return false;seen[q.id]=1;return true;});
       SQ=ALL.filter(function(q){return q.st&&(!exam||q.x===exam);});
-      GEN=ALL.filter(function(q){return !q.st&&(!lines.length||lines.indexOf(q.line)>-1)&&(!fixedSec||q.sec===fixedSec);});
+      GEN=genFrom(ALL);
       BYID={}; ALL.forEach(function(q){BYID[q.id]=q;});
     }
     var _stateLoading={};
@@ -315,13 +324,13 @@
     // Topic pages ship one topic's questions; this loads the rest of the exam bank when a saved run needs it.
     var _generalLoading=null;
     function ensureGeneral(_code,cb){
-      if(!exam) return cb(null);
+      if(!exam||(GEN_IDX&&genReady())) return cb(null);
       if(_generalLoading){_generalLoading.push(cb);return;}
       _generalLoading=[cb];
       var el=document.createElement('script');
       el.src='/assets/q-'+exam+'.js';
       function done(err){var cbs=_generalLoading;_generalLoading=null;cbs.forEach(function(f){f(err);});}
-      el.onload=function(){refreshPools();done(null);};
+      el.onload=function(){refreshPools();done(genReady()?null:'general');};
       el.onerror=function(){done('general');};
       document.head.appendChild(el);
     }
@@ -534,7 +543,7 @@
       if(!validSavedRun(d,function(a){return Array.isArray(a)&&a[1]&&a[1].length;}))return {invalid:true};
       // Topic pages load only their own topic's questions (issue #302). A saved run can hold questions
       // from other topics, so fetch the whole-exam file once before deciding any of them are gone.
-      if(fixedSec&&!_resumeTried.general&&d.qs.some(function(a){return !BYID[a[0]]&&!idState(a[0]);}))return {pending:'general'};
+      if((fixedSec||(GEN_IDX&&!genReady()))&&!_resumeTried.general&&d.qs.some(function(a){return !BYID[a[0]]&&!idState(a[0]);}))return {pending:'general'};
       var qs=[];
       for(var i=0;i<d.qs.length;i++){
         var a=d.qs[i],q=BYID[a[0]];
@@ -598,6 +607,7 @@
       var act=b.getAttribute('data-act');
       if(act==='start'){
         var _st=opts.state; loadErr('');
+        if(opts.content!=='state'&&!genReady()){needGeneral(b,function(){b.click();});return;}
         if(_st&&!stateLoaded(_st)){
           b.disabled=true; var _lbl=b.textContent; b.textContent='Loading '+(STATES[_st]||_st)+' questions...';
           ensureState(_st,function(err){
@@ -637,10 +647,19 @@
       else if(act==='fb-send'){var ta=$('#fb-note');sendFeedback('needs work',ta?(ta.value||'').trim():'');}
       else if(act==='report-send') sendReport();
       else if(act==='report-close'){r('report').hidden=true;focus(reportReturn);}
-      else if(act==='saved') start(shuffle(savedPool()),'practice','saved');
+      else if(act==='saved'){var go=function(){start(shuffle(savedPool()),'practice','saved');};if(!genReady()&&savedPool().some(function(q){return q.stub;}))needGeneral(b,go);else go();}
       else if(act==='clearsaved'){var ids=savedPool().map(function(q){return q.id;});saveMissed(loadMissed().filter(function(id){return ids.indexOf(id)<0;}));syncSaved();focus($('[data-act="start"]'));}
     });
 
+    // Fetch the full general bank (state pages, issue #402), then retry the action that asked for it.
+    function needGeneral(b,then){
+      b.disabled=true;var lbl=b.textContent;b.textContent='Loading questions...';
+      ensureGeneral('general',function(err){
+        b.disabled=false;b.textContent=lbl;
+        if(err){loadErr('general');syncAvailability();b.focus();return;}
+        syncAvailability();syncSaved();then();
+      });
+    }
     // pick the questions for a test
     function build(){
       return shuffle(selectedPool(shuffle(genPool()),shuffle(statePool())));
