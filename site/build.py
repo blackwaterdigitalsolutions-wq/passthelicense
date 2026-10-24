@@ -52,7 +52,7 @@ GUIDES_LIVE = False  # launch switch for the Guides section and retake rules pag
 # Issue #304: Trevor's name, credentials and photo on Home and About. Same gate as the guides: flip only
 # after his firm's compliance clears it and the clearance is recorded on #304. Text comes from
 # content/guides/author.json so the guides, Home and About always say the same thing.
-AUTHOR_LIVE = False
+AUTHOR_LIVE = True  # compliance clearance confirmed by Trevor 2026-10-24, recorded on #304
 # Guides linked from the rest of the site (issue #211). Every such link is behind GUIDES_LIVE, and a
 # guide is linked only once its content/guides/<slug>.txt exists (checked against FILES before writing).
 GUIDE_FAILED = 'failed-insurance-exam-score-report'  # quiz results screen, under a score below passing
