@@ -48,7 +48,7 @@ TODAY = datetime.date.today()
 BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds, in src/
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
-GUIDES_LIVE = False  # launch switch for the Guides section and retake rules page (issue #214)
+GUIDES_LIVE = True  # launch switch for the Guides section and retake rules page (issue #214)
 # Guides linked from the rest of the site (issue #211). Every such link is behind GUIDES_LIVE, and a
 # guide is linked only once its content/guides/<slug>.txt exists (checked against FILES before writing).
 GUIDE_FAILED = 'failed-insurance-exam-score-report'  # quiz results screen, under a score below passing
@@ -1197,9 +1197,12 @@ def page_lastmod(u):
     if u in ('index.html', 'exams.html', 'states.html', 'topics.html'): return LM.all_inputs()
     return LM.newest()  # about, contact, legal: templates only
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+def sitemap_path(u):
+    # "guides/index.html" -> "guides/" (the first non-root index page, issue #214)
+    return '' if u == 'index.html' else u[:-len('index.html')] if u.endswith('/index.html') else u[:-5]
 for u in urls:
     lm = page_lastmod(u)
-    sm += f'  <url><loc>{SITE}/{"" if u == "index.html" else re.sub(r"(^|/)index$", r"\\1", u[:-5])}</loc>{f"<lastmod>{lm.isoformat()}</lastmod>" if lm else ""}</url>\n'
+    sm += f'  <url><loc>{SITE}/{sitemap_path(u)}</loc>{f"<lastmod>{lm.isoformat()}</lastmod>" if lm else ""}</url>\n'
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
 open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
