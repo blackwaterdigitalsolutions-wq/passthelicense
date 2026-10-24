@@ -89,6 +89,8 @@ nav.main a.cta:hover{background:var(--hl-2)}
 :root[data-theme="dark"] .btn.go{background:var(--hl);border-color:#141b3d;color:#141b3d}
 :root[data-theme="dark"] .btn.go:hover{background:var(--hl-2);border-color:#141b3d;color:#141b3d}
 /* issue #401: dark cards sit on a lifted surface with a thin border, not a heavy white outline */
+:root[data-theme="dark"] .hero{background:radial-gradient(circle at 92% 8%,rgba(255,225,77,.16) 0,rgba(255,225,77,0) 42%),linear-gradient(165deg,#233392 0%,#18235a 62%);border-bottom:2px solid var(--line-strong)}
+:root[data-theme="dark"] footer.site{background:#080d26;border-top:2px solid var(--line-strong)}
 :root[data-theme="dark"] a.exam,:root[data-theme="dark"] .exam{border:1px solid var(--line-strong);background:var(--wash)}
 :root[data-theme="dark"] .exam.dim{border-style:dashed;background:transparent}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
