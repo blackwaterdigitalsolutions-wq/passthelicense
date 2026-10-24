@@ -49,6 +49,10 @@ BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds,
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
 GUIDES_LIVE = True  # launch switch for the Guides section and retake rules page (issue #214)
+# Issue #304: Trevor's name, credentials and photo on Home and About. Same gate as the guides: flip only
+# after his firm's compliance clears it and the clearance is recorded on #304. Text comes from
+# content/guides/author.json so the guides, Home and About always say the same thing.
+AUTHOR_LIVE = True  # compliance clearance confirmed by Trevor 2026-10-24, recorded on #304
 # Guides linked from the rest of the site (issue #211). Every such link is behind GUIDES_LIVE, and a
 # guide is linked only once its content/guides/<slug>.txt exists (checked against FILES before writing).
 GUIDE_FAILED = 'failed-insurance-exam-score-report'  # quiz results screen, under a score below passing
@@ -441,6 +445,24 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
                     bw_credit_footer=bw_credit(p, on_dark=True), qjs=qjs,
                     EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
 
+GUIDE_AUTHOR = load_json('guides/author.json')  # one author record for guides, Home and About
+
+def _avatar(p, size):
+    a = GUIDE_AUTHOR
+    if os.path.exists(os.path.join(SRC, 'img', a['headshot'])):
+        return f'<img class="avatar" src="{p}assets/{a["headshot"]}" alt="{e(a["name"])}" width="{size}" height="{size}">'
+    initials = ''.join(w[0] for w in a['name'].replace('.', '').split() if len(w) > 1)[:2]
+    return f'<span class="avatar" style="width:{size}px;height:{size}px" aria-hidden="true">{initials}</span>'
+
+def author_box(p, size, label, text, link=''):
+    """Issue #304: photo, name, credentials and a short line. Empty until AUTHOR_LIVE."""
+    if not AUTHOR_LIVE:
+        return ''
+    a = GUIDE_AUTHOR
+    more = f' <a href="{p}{link}">More about {e(a["name"].split()[0])}</a>' if link else ''
+    return (f'<div class="trust"{" id=\"author\"" if not link else ""}>{_avatar(p, size)}<div><p class="lbl">{e(label)}</p>'
+            f'<p class="author-name">{e(a["name"])}</p><p class="cred">{e(a["credential"])}</p><p>{e(text)}{more}</p></div></div>')
+
 def crumbs(p, items):
     out = [f'<a href="{p}index.html">Home</a>']
     for href, label in items:
@@ -605,7 +627,9 @@ body = body_template('home.html',
     more_exams=more_exams, securities_line=f'<p class="small">{securities_line}</p>' if securities_line else '', state_law_all=state_law_all(''),
     testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
     topics_scope='the ' + MAIN['name'].lower() + ' exam' if len(EXAMS) == 1 else 'each exam',
-    home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs))
+    home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs),
+    home_author=('<section class="block narrow">' + author_box('', 64, 'Who is behind this site',
+        'Started Pass the License because good, free practice questions were hard to find when he was studying.', 'about.html#author') + '</section>') if AUTHOR_LIVE else '')
 FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Tests'),
     f'Free insurance license practice tests: {", ".join(x["name"].lower() for x in EXAMS)}' +
     ''.join(f', plus the {d["name"]}' for d in LIVE_SECURITIES) + f'. {N_GEN + N_STATE} exam-style questions with explanations, state law questions, timed exams, and study by topic.',
@@ -878,10 +902,14 @@ FILES['exams.html'] = page('exams.html', 'Insurance and Securities Licensing Exa
     body, 'exams.html', [crumb_schema([('exams.html', 'All exams')])])
 
 # ---------------------------------------------------------------- about / contact
-body = content('about.html', crumbs=crumbs('', [(None, 'About')]), CONTACT=CONTACT, bw_credit=bw_credit('', big=True))
+body = content('about.html', crumbs=crumbs('', [(None, 'About')]), CONTACT=CONTACT, bw_credit=bw_credit('', big=True),
+    founder=(e(GUIDE_AUTHOR['name']) + ', ' if AUTHOR_LIVE else ''),
+    author_box=author_box('', 72, 'Founder', GUIDE_AUTHOR['bio']))
 FILES['about.html'] = page('about.html', 'About | Pass the License',
     'Pass the License offers free insurance licensing exam practice tests and state law questions.',
-    body, 'about.html', [crumb_schema([('about.html', 'About')])])
+    body, 'about.html', [crumb_schema([('about.html', 'About')])] + ([{
+        '@context': 'https://schema.org', '@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'url': SITE + '/about#author',
+        'image': SITE + '/assets/' + GUIDE_AUTHOR['headshot'], 'description': GUIDE_AUTHOR['bio']}] if AUTHOR_LIVE else []))
 
 body = body_template('contact.html', crumbs=crumbs('', [(None, 'Contact')]), CONTACT=CONTACT)
 FILES['contact.html'] = page('contact.html', 'Contact | Pass the License', 'Contact Pass the License with questions, corrections, or exam requests.',
@@ -914,7 +942,6 @@ legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'Terms of
 # the launch switch (#214) every guide page and the index are noindex, out of the sitemap and
 # not linked from anywhere.
 GUIDE_STAGES = guide_format.STAGES
-GUIDE_AUTHOR = load_json('guides/author.json')
 GUIDE_DIR = os.path.join(CONTENT, 'guides')
 GUIDE_PDF_DIR = os.path.join(SRC, 'guides')  # <slug>.pdf + <slug>.pdf.src, made by scripts/guide_pdf.py (#206)
 HIDDEN_PAGES = set()  # built but noindex and kept out of the sitemap (guides, retake rules) until GUIDES_LIVE
@@ -969,13 +996,6 @@ def _guide_link(p):
             return link(url[len(SITE):])[0], False
         return url, True
     return link
-
-def _avatar(p, size):
-    a = GUIDE_AUTHOR
-    if os.path.exists(os.path.join(SRC, 'img', a['headshot'])):
-        return f'<img class="avatar" src="{p}assets/{a["headshot"]}" alt="{e(a["name"])}" width="{size}" height="{size}">'
-    initials = ''.join(w[0] for w in a['name'].replace('.', '').split() if len(w) > 1)[:2]
-    return f'<span class="avatar" style="width:{size}px;height:{size}px" aria-hidden="true">{initials}</span>'
 
 def _guide_card(p, g):
     return f'<a class="guide-card" href="{p}{g["page"]}"><strong>{e(g["h1"])}</strong><span>{e(g["summary"])}</span></a>'
