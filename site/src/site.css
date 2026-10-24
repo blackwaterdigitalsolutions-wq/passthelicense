@@ -685,3 +685,12 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
   .guide-text h2{break-after:avoid-page}
   .rail,.printme,.note{break-inside:avoid-page}
 }
+
+/* Issue #304: author trust line on Home and About (behind AUTHOR_LIVE) */
+.trust{display:flex;gap:16px;align-items:center;padding:16px 18px;background:var(--wash);border:1px solid var(--line-strong);border-radius:14px;margin:18px 0}
+.trust p{margin:0}
+.trust .lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.trust .author-name{font-family:var(--head);font-weight:800;font-size:18px}
+.trust .cred{font-size:14px;color:var(--muted);margin-bottom:6px}
+#author{scroll-margin-top:80px}
+@media (max-width:480px){.trust{flex-direction:column;align-items:flex-start;gap:10px}}
