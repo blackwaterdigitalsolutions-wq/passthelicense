@@ -1,15 +1,29 @@
 <div class="wrap">
   <div class="page-head">
+    {crumbs}
     <h1>{name} practice test</h1>
-    <p class="lede">{count} independent practice questions with explanations and sources.</p>
+    <p class="lede">{count} independent practice questions with explanations and sources. Take a full exam weighted like the real one, or a short set to warm up.</p>
   </div>
-  <div class="quiz" data-quiz data-exam="{slug}" data-lines="{name}" data-securities="{spec}" data-title="Build your {name} test"><p role="status">Loading practice test... <a href="">Reload this page</a> if it does not open.</p><noscript><p>JavaScript is needed for the quiz.</p></noscript></div>
-  <section class="block narrow prose">
-    <h2>What this practice covers</h2>
-    <ul>{functions}</ul>
-    <p>The real exam has {scored} scored questions and {unscored} additional unscored questions in {minutes} minutes. Our full practice set uses the scored-function allocation and omits unscored items. Shorter sets are general practice rather than full exam simulations.</p>
-    <p>FINRA lists a passing score of {passing} and uses equating. Our raw percentage is not an equivalent scaled score or a prediction of your exam result. The {corequisite} is a corequisite; firm sponsorship is required for this qualification exam.</p>
-    <p>Series 6 registration covers specified investment company and variable products, including municipal fund securities. It does not provide general securities trading authority.</p>
-    <p>Independent study material. Pass the License is not affiliated with FINRA. See the <a href="{source_url}" target="_blank" rel="noopener">official exam information</a> and <a href="{outline_url}" target="_blank" rel="noopener">content outline</a>.</p>
+  <div class="quiz" data-quiz data-exam="{slug}" data-lines="{name}" data-securities="{spec}" data-title="Build your {name} test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test.</p></noscript></div>
+  <div class="ad-slot" data-ad="test-below"></div>
+  <section class="block narrow" id="exam-facts">
+    <h2>The {name} exam at a glance</h2>
+    <dl class="facts">{facts}</dl>
+    <p class="note">Exam facts checked on <time datetime="{verified_iso}">{verified_label}</time> against the <a href="{source_url}" target="_blank" rel="noopener">official exam page</a> and <a href="{outline_url}" target="_blank" rel="noopener">content outline</a>. Confirm with your firm before you register.</p>
+  </section>
+  <section class="block narrow" id="sections">
+    <h2>What the exam covers</h2>
+    <p class="sub">The exam is split into four job functions. Our full practice exam pulls the same number of questions from each one.</p>
+    <div class="tlist fnlist">{functions}</div>
+  </section>
+  <section class="block narrow prose" id="how-to-use">
+    <h2>How to use this practice</h2>
+    <p>Start with short sets to learn the material. Every question has an explanation and a link to the rule or official page it comes from. When you are scoring well, take the full {scored}-question exam with the {minutes}-minute timer. Your results break down by function so you can see where to study next.</p>
+    <p>The real exam also has {unscored} unscored questions mixed in. Our full set leaves those out, and our raw percentage is not the same as FINRA's scaled score.</p>
+    <p>Independent study material. Pass the License is not affiliated with FINRA.</p>
+  </section>
+  <section class="block narrow" id="faqs">
+    <h2>{name} FAQs</h2>
+    {faqs_html}
   </section>
 </div>
