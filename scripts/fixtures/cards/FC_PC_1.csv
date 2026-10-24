@@ -1,0 +1,6 @@
+ID,Line,Topic,Term,Definition,Also Known As,Related,Source,Source URL,Source Type
+FC-P-001,Property,Insurance Basics,Peril,"A cause of loss, such as fire, wind or theft.",,Hazard,,,
+FC-P-002,Property,Insurance Basics,Hazard,"A condition that makes a loss more likely or more severe, like oily rags near a furnace.",,Peril,,,
+FC-P-003,Property,Contract Law,Indemnity,"Putting the insured back in the same financial position as before the loss, no better and no worse.",,,,,
+FC-C-001,Casualty,Liability Basics,Negligence,"Failing to use the care a reasonable person would use, causing harm to someone else.",,,,,
+FC-C-002,Casualty,Workers Compensation,Exclusive remedy,The rule that workers compensation benefits replace an injured employee's right to sue the employer.,,,,,

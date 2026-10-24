@@ -24,6 +24,8 @@ Checks:
   8. Correct choice is the single longest option in at most 35% of rows
      (warn above 30%)
 
+Flashcard files (FC_...) are checked by scripts/cards.py, same run.
+
 Exit 0 = all files valid. Exit 1 = problems, details on stdout.
 """
 import csv
@@ -34,6 +36,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banks  # noqa: E402
+import cards  # noqa: E402
 
 STATE_WAVE_HEADERS = banks.STATE_HEADERS + ['Reviewed']
 GENERAL_WAVE_HEADERS = banks.GENERAL_HEADERS + ['Reviewed']
@@ -270,8 +273,15 @@ def main():
         print('No wave files in incoming/ -- nothing to validate.')
         return 0
     used = set()
+    card_files = [w for w in waves if banks.is_card_file(w)]
     for w in waves:
-        validate(w, used_ids=used)
+        if w not in card_files:
+            validate(w, used_ids=used)
+    for w in card_files:  # flashcard files (FC_...): rules in scripts/cards.py
+        cards.validate(w, used_ids=used)
+    for w in cards.warnings:
+        print('WARNING', w)
+    errors.extend(cards.errors)
     if errors:
         print(f'{len(errors)} problem(s) found:')
         for e in errors:

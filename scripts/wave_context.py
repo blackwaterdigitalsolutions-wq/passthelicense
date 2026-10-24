@@ -14,6 +14,10 @@ For each state it prints:
   - a few sample rows to match the house style (from that state, or from
     another state in the same bank if the state is new)
 
+With --cards it also prints the state's flashcards, the next card ID and the
+verified licensing facts from site/data/state_facts*.json, so a card wave
+reuses checked material.
+
 Read-only. The bank list comes from scripts/banks.py.
 """
 import argparse
@@ -94,15 +98,44 @@ def show(st, exam, all_rows, k):
     print()
 
 
+def card_context(st, exam):
+    """--cards: the state's existing cards, next card ID and verified state facts."""
+    import json
+    deck = exam
+    path = os.path.join(ROOT, banks.card_bank_paths(deck, 'state')[0])
+    rows = []
+    if os.path.exists(path):
+        with open(path, newline='', encoding='utf-8') as f:
+            rows = [r for r in csv.DictReader(f) if r['State'] == st]
+    nums = [int(r['ID'].rsplit('-', 1)[1]) for r in rows if r['ID'][-3:].isdigit()]
+    print(f"  CARDS: {len(rows)} in {os.path.basename(path)}; next card ID FC-{deck}-{st}-{(max(nums) + 1 if nums else 1):03d}")
+    for r in rows:
+        print(f"    {r['ID']}: {r['Term']} -- {r['Definition'][:100]}")
+    slug = {'LH': '', 'PC': '_property-casualty'}.get(exam)
+    fpath = os.path.join(ROOT, 'site', 'data', f'state_facts{slug}.json') if slug is not None else None
+    if fpath and os.path.exists(fpath):
+        info = json.load(open(fpath, encoding='utf-8'))['states'].get(st, {})
+        print(f"  verified state facts ({os.path.basename(fpath)}, verified {info.get('verified', '?')}):")
+        for fct in info.get('facts', []):
+            print(f"    {fct.get('label')}: {fct.get('value')} | {fct.get('url', '')} {fct.get('status', '')}".rstrip())
+        for faq in info.get('faqs', []):
+            print(f"    FAQ {faq.get('q')}: {(faq.get('a') or '')[:140]} | {faq.get('url', '')}")
+    print()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('states', nargs='+')
     ap.add_argument('--exam', default='LH', choices=sorted(k for k, v in banks.EXAMS.items() if v.get('state_bank')))
     ap.add_argument('--samples', type=int, default=5)
+    ap.add_argument('--cards', action='store_true',
+                    help='also print the state flashcard deck, next card ID and verified state facts')
     a = ap.parse_args()
     all_rows = rows_for(a.exam)
     for st in a.states:
         show(st.upper(), a.exam, all_rows, a.samples)
+        if a.cards:
+            card_context(st.upper(), a.exam)
 
 
 if __name__ == '__main__':

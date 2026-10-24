@@ -37,6 +37,10 @@ Short version:
   `incoming/PC_Wave_N_<ST-ST-ST>.csv` on a `pc-wave-N-<ST-ST-ST>` branch
   (IDs `PC-CA-001`). Banks: `PC_General_Bank.csv`, `PC_State_Questions.csv`.
   Full rules in `docs/workflow/pc.md`; the bank list is `scripts/banks.py`.
+- Flashcards (master plan #218): card files start with `FC_` (for example
+  `incoming/FC_LH_1.csv` on `fc-lh-1`) and go through the same validator,
+  duplicate scan and merger. Every exam launches with its flashcards. Full
+  rules in `docs/workflow/flashcards.md`.
 - Keep at most two wave pull requests open at once.
 - Usage savers: `python3 scripts/status.py [--hours 72] [--build]` for repo
   status, `python3 scripts/wave_context.py <ST> [--exam PC]` for a state's

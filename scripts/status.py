@@ -8,6 +8,7 @@
 
 Prints, in plain text:
   - open pull requests: number, title, branch, days open, check result, who it waits on
+  - flashcard counts per deck
   - open issues grouped by owner label, with priority / blocked / review / source-check flags
   - pull requests merged and issues closed in the window
   - failed GitHub Actions runs in the window
@@ -35,7 +36,7 @@ OWNERS = [("for-claude", "Claude"), ("claude", "Claude"), ("for-codex", "Codex")
           ("for-trevor", "Trevor")]
 FLAGS = ["priority-1-high", "priority-3-low", "blocked", "review", "source-check",
          "created-by-trevor", "wave", "master-plan"]
-CONTENT_PREFIXES = ("wave-", "pc-", "sie-", "s7-", "s6-", "nasaa-")
+CONTENT_PREFIXES = ("wave-", "pc-", "sie-", "s7-", "s6-", "nasaa-", "fc-")
 
 
 def api(path):
@@ -89,6 +90,34 @@ def answer_length_report():
         print(f"  {prefix} {kind}: {longest}/{total} ({share:.1f}%)"
               + (" -- above 35%" if longest * 100 > 35 * total else
                  " -- above 30%" if longest * 100 > 30 * total else ""))
+
+
+def card_report():
+    """Flashcard counts per deck (issue #450); offline."""
+    print("\nFLASHCARDS")
+    for deck, kind, path in banks.all_card_banks():
+        try:
+            with open(path, newline="", encoding="utf-8-sig") as f:
+                rows = list(csv.DictReader(f))
+        except FileNotFoundError:
+            rows = []
+        label = f"{banks.CARD_DECKS[deck]['name']} {kind}"
+        if kind == "state":
+            per = {}
+            for r in rows:
+                per[r["State"]] = per.get(r["State"], 0) + 1
+            spread = f", {len(per)} states, {min(per.values())}-{max(per.values())} per state" if per else ""
+            print(f"  {label}: {len(rows)} cards{spread}")
+        elif deck == "SEC":
+            tags = {}
+            for r in rows:
+                for part in r.get("Exams", "").split(";"):
+                    t = part.split("=")[0].strip()
+                    if t:
+                        tags[t] = tags.get(t, 0) + 1
+            print(f"  {label}: {len(rows)} cards" + (" (" + ", ".join(f"{t} {n}" for t, n in sorted(tags.items())) + ")" if tags else ""))
+        else:
+            print(f"  {label}: {len(rows)} cards")
 
 
 STALE_FACTS_DAYS = 183  # about 6 months (issue #295)
@@ -161,6 +190,7 @@ def main():
     print(f"  content PRs open: {content} (limit {CONTENT_LIMIT})"
           + (" -- LIMIT REACHED: do not open another content PR" if over_limit(content) else ""))
     answer_length_report()
+    card_report()
     stale_facts_report()
 
     issues = [i for i in api("issues?state=open&per_page=100") if "pull_request" not in i]

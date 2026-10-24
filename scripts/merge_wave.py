@@ -13,6 +13,9 @@ For each .xlsx/.csv in incoming/ (sorted):
        P&C general (PC_General_...) -> PC_General_Bank.csv
   3. Move the file to question-bank/waves-archive/.
 
+Flashcard files (FC_...) merge into the card banks the same way, via
+scripts/cards.py.
+
 A file that fails validation is left in incoming/ untouched and reported.
 Prints a per-file summary. Exit 0 if every file merged, 1 otherwise.
 """
@@ -25,6 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banks  # noqa: E402
 import validate_wave  # noqa: E402
+import cards  # noqa: E402
 
 ARCHIVE = 'question-bank/waves-archive'
 
@@ -81,7 +85,7 @@ def main():
         return 0
     failed = 0
     for w in waves:
-        ok, info = merge_one(w)
+        ok, info = cards.merge_one(w) if banks.is_card_file(w) else merge_one(w)
         if ok:
             print(f'MERGED {w}: {info[0]}')
         else:

@@ -130,6 +130,8 @@ for path in sorted(glob.glob(os.path.join(DATA, '*.csv'))):
     name = os.path.basename(path)
     if name in {d['bank'] for d in SECURITIES_DEFS}:
         continue  # sourced securities banks have their own definition and no state-law pages
+    if name.endswith('_Cards.csv'):
+        continue  # flashcard banks (#450) are not questions; the flashcard build reads them
     if name in SKIP_FILES:
         SKIPPED.append(name); continue
     rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
