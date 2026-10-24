@@ -26,7 +26,8 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banks  # noqa: E402
 
-BANKS = [path for _, _, path in banks.all_banks()]  # every exam's state and general bank
+BANKS = ([path for _, _, path in banks.all_banks()]  # every exam's state and general bank
+         + [path for _, _, path in banks.all_card_banks()])  # and every flashcard bank
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/126.0 Safari/537.36')
 BLOCKED_CODES = {401, 403, 405, 406, 429, 503}

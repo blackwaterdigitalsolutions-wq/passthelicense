@@ -9,6 +9,8 @@ Incoming file names (in incoming/) decide which exam a file belongs to:
   - Life and Health state wave:   Wave_N_<ST-ST-ST>.csv
   - P&C general-bank batch:       PC_General_N.csv
   - P&C state wave:               PC_Wave_N_<ST-ST-ST>.csv
+Flashcard files start with "FC_" and are handled by scripts/cards.py (decks
+are registered at the bottom of this file).
 A file whose name starts with "<PREFIX>_" for a prefix below belongs to that
 exam. Anything else is Life and Health (the original naming). The header row
 decides whether it is a state wave or a general-bank batch.
@@ -79,3 +81,59 @@ def all_banks():
         for kind in ('state', 'general'):
             if EXAMS[prefix].get(f'{kind}_bank'):
                 yield prefix, kind, bank_paths(prefix, kind)[0]
+
+
+# ---------------------------------------------------------------------------
+# Flashcard decks (issue #450, master plan #218). Card files are kept apart
+# from question files: an incoming name starting with "FC_" is a card file
+# and is handled by scripts/cards.py, never by the question pipeline.
+#   General deck batch N:  FC_LH_N.csv, FC_PC_N.csv, FC_SEC_N.csv
+#   State deck wave N:     FC_LH_Wave_N_<ST-ST>.csv, FC_PC_Wave_N_<ST-ST>.csv
+# Every future exam ships with its flashcards at launch: a new insurance
+# exam adds a CARD_DECKS entry in its setup PR; a new securities exam adds
+# its tag to SEC_CARD_EXAMS (cards share one securities bank).
+CARD_PREFIX = 'FC'
+CARD_GENERAL_HEADERS = ['ID', 'Line', 'Topic', 'Term', 'Definition', 'Also Known As',
+                        'Related', 'Source', 'Source URL', 'Source Type']
+CARD_SEC_HEADERS = ['ID', 'Exams', 'Term', 'Definition', 'Also Known As',
+                    'Related', 'Source', 'Source URL', 'Source Type']
+CARD_STATE_HEADERS = ['ID', 'State', 'Topic', 'Term', 'Definition', 'Also Known As',
+                      'Source', 'Source URL', 'Source Type']
+CARD_DECKS = {
+    # Insurance decks: the general deck's Topic must be a Section of the same
+    # Line in the exam's general question bank; the state deck's Topic must be
+    # a Topic already used in the exam's state question bank.
+    'LH': {'name': 'Life and Health', 'exam': 'LH', 'bank': 'LH_Cards.csv',
+           'state_bank': 'LH_State_Cards.csv', 'id_prefix': 'FC',
+           'lines': {'Life': 'L', 'Health': 'H'}},
+    'PC': {'name': 'Property and Casualty', 'exam': 'PC', 'bank': 'PC_Cards.csv',
+           'state_bank': 'PC_State_Cards.csv', 'id_prefix': 'FC',
+           'lines': {'Property': 'P', 'Casualty': 'C'}},
+    # One shared securities term bank. Each row's Exams cell lists the exams
+    # it applies to with that exam's outline section, e.g. "S6=F3; SIE=2".
+    'SEC': {'name': 'Securities', 'exam': None, 'bank': 'SEC_Cards.csv',
+            'state_bank': None},
+}
+# Securities exam tags allowed in Exams. Sections are checked only for exams
+# whose question bank defines them in EXAMS (Series 6 today); the others
+# accept any non-empty section until their setup PR lists the outline.
+SEC_CARD_EXAMS = {'SIE': 'SIE', 'S6': 'S6', 'S7': 'S7', 'S63': 'S63', 'S65': 'S65', 'S66': 'S66'}
+
+
+def is_card_file(path):
+    """Whether an incoming file is a flashcard file (FC_...)."""
+    return os.path.basename(path).upper().startswith(CARD_PREFIX + '_')
+
+
+def card_bank_paths(deck, kind):
+    """(question-bank path, site/data path) for a deck's 'general' or 'state' cards."""
+    fname = CARD_DECKS[deck]['bank' if kind == 'general' else 'state_bank']
+    return os.path.join(QB, fname), os.path.join(DATA, fname)
+
+
+def all_card_banks():
+    """Yield (deck, kind, question-bank path) for every card bank."""
+    for deck, cfg in CARD_DECKS.items():
+        for kind, key in (('general', 'bank'), ('state', 'state_bank')):
+            if cfg.get(key):
+                yield deck, kind, card_bank_paths(deck, kind)[0]

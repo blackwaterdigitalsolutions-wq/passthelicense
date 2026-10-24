@@ -11,6 +11,8 @@ separate groups); general questions within the same exam's general bank.
   - Near duplicates (90%+ similar wording) are warnings only, for a human
     to look at. They don't fail the check.
 
+Flashcard terms and definitions are scanned the same way (scripts/cards.py).
+
 Run from the repo root: python3 scripts/check_duplicates.py
 """
 import csv
@@ -24,6 +26,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banks  # noqa: E402
 import validate_wave  # noqa: E402
+import cards  # noqa: E402
 
 NEAR = 0.90
 
@@ -44,6 +47,8 @@ def load_rows():
                 group = f"{prefix} {r.get('State', '') if kind == 'state' else 'GENERAL'}"
                 out.append((group, r.get('ID', ''), r.get('Question', ''), path))
     for path in sorted(glob.glob('incoming/*.csv') + glob.glob('incoming/*.xlsx')):
+        if banks.is_card_file(path):
+            continue
         header, rows = validate_wave.read_wave(path)
         if 'Question' not in header or 'ID' not in header:
             continue
@@ -82,6 +87,9 @@ def main():
                 if ratio >= NEAR:
                     warnings.append(f'{g}: {a[0]} and {b[0]} are {ratio:.0%} similar')
 
+    c_err, c_warn = cards.duplicate_scan()  # flashcard banks and FC_ files
+    errors += ['cards ' + e for e in c_err]
+    warnings += ['cards ' + w for w in c_warn]
     for w in warnings:
         print('WARNING', w)
     for e in errors:

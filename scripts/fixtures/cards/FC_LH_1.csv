@@ -1,0 +1,6 @@
+ID,Line,Topic,Term,Definition,Also Known As,Related,Source,Source URL,Source Type
+FC-L-001,Life,Insurance Basics,Insurable interest,A real financial or emotional stake in the insured person living. It must exist when a life policy is issued.,,Beneficiary,,,
+FC-L-002,Life,Insurance Basics,Beneficiary,The person or entity named to receive the death benefit when the insured dies.,,Insurable interest,,,
+FC-L-003,Life,Policy Types,Term life insurance,"Life coverage for a set period with no cash value. If the insured outlives the term, nothing is paid.",Term insurance,Whole life insurance,,,
+FC-L-004,Life,Policy Types,Whole life insurance,"Permanent life coverage with a level premium and a guaranteed, growing cash value.",Ordinary life; straight life,Term life insurance,,,
+FC-H-001,Health,Uniform Mandatory Provisions,Grace period,Time after a premium is due when the policy stays in force even though payment has not been made yet.,,,,,

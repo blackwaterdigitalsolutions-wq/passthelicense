@@ -6,8 +6,8 @@ open `WORKFLOW.md` only for the cases listed at the bottom. Updated 2026-10-18.
 
 ## 1. Find the work (GitHub REST only; GraphQL is blocked)
 
-- Open PRs whose head branch starts with `wave-`, `pc-`, `sie-`, `s7-`, `s6-`
-  or `nasaa-`: two or more means stop and tell Trevor reviews are piling up.
+- Open PRs whose head branch starts with `wave-`, `pc-`, `sie-`, `s7-`, `s6-`,
+  `nasaa-` or `fc-`: two or more means stop and tell Trevor reviews are piling up.
 - Else take the open issue labeled `wave` + `for-claude` (or `claude`) with
   no exam label (`pc`, `sie`, `series-7`, `series-6`, `nasaa`), not `blocked`,
   with no open PR, lowest wave number first.
@@ -32,6 +32,7 @@ instead of reading the bank CSVs.
 | Life and Health wave N | `wave-N-<ST-ST-ST>` | `Wave_N_<ST-ST-ST>.csv` |
 | P&C general batch N | `pc-general-N` | `PC_General_N.csv` |
 | P&C state wave N | `pc-wave-N-<ST-ST-ST>` | `PC_Wave_N_<ST-ST-ST>.csv` |
+| Flashcard batch / wave | `fc-lh-N`, `fc-pc-wave-N-<ST-ST>`, ... | `FC_LH_N.csv`, ... (see `docs/workflow/flashcards.md`) |
 
 State wave headers (exact, this order): `ID, State, Topic, Question,
 Choice A, Choice B, Choice C, Choice D, Answer, Explanation, Source,

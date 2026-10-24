@@ -40,3 +40,4 @@ Pushes to `main` auto-deploy via Cloudflare Pages (build command: `cd site && py
 - Exact CSV headers must not change — `build.py` reads them literally.
 - Rows whose Source Type starts with `Secondary` stay hidden from the site.
 - Trevor (the owner) is the subject-matter reviewer.
+- Flashcards: term-and-definition card banks (`*_Cards.csv`), every exam launches with its deck. Rules in `docs/workflow/flashcards.md`.

@@ -79,7 +79,8 @@ briefs.
 ## How question waves ship
 
 - One branch per wave (`wave-N-<states>`), one file in `incoming/`
-  named per the issue (P&C waves per the table in `docs/workflow/pc.md`).
+  named per the issue (P&C waves per the table in `docs/workflow/pc.md`,
+  flashcard batches and waves per `docs/workflow/flashcards.md`).
 - State CSV headers, exactly, this order:
   ID, State, Topic, Question, Choice A, Choice B, Choice C, Choice D,
   Answer, Explanation, Source, Source URL, Source Type, Reviewed

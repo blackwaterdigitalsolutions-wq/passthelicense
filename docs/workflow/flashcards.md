@@ -1,0 +1,124 @@
+# Flashcards pipeline
+
+Setup issue: #450. Master plan: #218. Read WORKFLOW.md and the agent notes
+first. Code: `scripts/cards.py` (rules), `scripts/banks.py` (deck registry),
+tests in `scripts/test_cards.py`.
+
+## Standing rule: every exam launches with its flashcards
+
+Per Trevor (2026-10-24), every exam on the site ships with its flashcard deck
+and glossary entries at launch: Life and Health, Property and Casualty,
+Series 6, and later SIE, Series 7, 63/65/66, adjuster (#219) and anything
+after. When a new exam is set up:
+
+- Insurance-style exam: its setup PR adds a `CARD_DECKS` entry in
+  `scripts/banks.py` and empty card banks.
+- Securities exam: its cards go in the shared `SEC_Cards.csv`. Its setup PR
+  lists the outline sections in `EXAMS` (so card sections are checked) and
+  its plan opens card batches next to the question batches.
+- The exam does not go live until its deck is merged.
+
+## Card type
+
+Term on the front, plain-English meaning on the back. Not converted
+multiple-choice questions. One idea per card. No filler, no near-duplicates.
+
+## Banks (question-bank/, copied to site/data/, kept identical)
+
+| Deck | Bank | IDs |
+|---|---|---|
+| Life and Health general | `LH_Cards.csv` | `FC-L-001`, `FC-H-001` |
+| Property and Casualty general | `PC_Cards.csv` | `FC-P-001`, `FC-C-001` |
+| Securities (shared) | `SEC_Cards.csv` | `FC-SEC-001` |
+| L&H state decks | `LH_State_Cards.csv` | `FC-LH-CA-001` |
+| P&C state decks | `PC_State_Cards.csv` | `FC-PC-CA-001` |
+
+IDs continue the sequence per letter (or per state). Read the live bank and
+any open card PR before numbering. `status.py` prints card counts per deck;
+`wave_context.py <ST> --cards [--exam PC]` prints a state's cards, the next
+card ID and the verified state facts.
+
+## Files and branches
+
+| Item | Branch | File in `incoming/` |
+|---|---|---|
+| L&H general batch N | `fc-lh-N` | `FC_LH_N.csv` |
+| P&C general batch N | `fc-pc-N` | `FC_PC_N.csv` |
+| Securities batch N | `fc-sec-N` | `FC_SEC_N.csv` |
+| L&H state wave N | `fc-lh-wave-N-<ST-ST>` | `FC_LH_Wave_N_<ST-ST>.csv` |
+| P&C state wave N | `fc-pc-wave-N-<ST-ST>` | `FC_PC_Wave_N_<ST-ST>.csv` |
+
+Card PRs count toward the "at most two open content PRs" rule (`fc-` is a
+content branch prefix in `status.py --guard`). There is no Reviewed column.
+
+## Headers (exact, this order)
+
+- General (L&H, P&C): `ID, Line, Topic, Term, Definition, Also Known As,
+  Related, Source, Source URL, Source Type`
+- Securities: `ID, Exams, Term, Definition, Also Known As, Related, Source,
+  Source URL, Source Type`
+- State: `ID, State, Topic, Term, Definition, Also Known As, Source,
+  Source URL, Source Type`
+
+## Column rules (enforced by validate_wave.py)
+
+- **Line / Topic:** general cards use the exam's Line names; Topic must be a
+  Section of that Line in the general question bank (for example Life,
+  `Policy Types`). State cards use a Topic already in the state question
+  bank. This keeps cards lined up with the practice-test topics.
+- **Exams (securities):** semicolon list of `TAG=section`, e.g.
+  `S6=F3; SIE=2`. Tags: SIE, S6, S7, S63, S65, S66. Series 6 sections are
+  checked (F1-F4); other exams accept a syntactically valid section until their setup PR lists
+  the outline. Tag every exam the term really applies to, so later decks
+  reuse the card and a fix applies everywhere. Re-tag an existing card
+  instead of writing a second one.
+- **Term:** up to 60 characters, unique in the deck (state decks: unique per
+  state), case and punctuation ignored. Also checked against every Also
+  Known As entry in the deck.
+- **Definition:** plain English, one or two sentences, must not start by
+  repeating the term. Target under 160 characters (warning above), hard cap
+  240 (fits the 8-per-sheet printed card).
+- **Also Known As:** semicolon list of synonyms and acronyms (for example
+  `ADB; accidental death benefit`). The quiz term links (#468) match on Term
+  plus these, so fill them in.
+- **Related:** semicolon list of other terms in the same deck. A term not in
+  the deck yet is a warning (it may land in a later batch); the site drops
+  links it cannot resolve.
+- **Sources:** required on state and securities cards (Source, HTTPS Source
+  URL, Source Type), same standards as their question banks. Can't verify:
+  Source Type `Secondary - <description>` and the card stays hidden. Optional
+  on L&H and P&C general cards, but all three or none; add one where the
+  definition comes from a statute, NAIC model or federal rule.
+- Source Type must be Statute, Regulation, Official guidance, State insurance
+  department, or Secondary - followed by a nonempty verification gap. Arbitrary
+  labels are errors, so unverified content cannot masquerade as verified.
+- Pending card batches are processed in numeric batch/wave order (2 before 10).
+  Term/alias collisions across pending batches are errors, just like bank collisions.
+- Plain ASCII everywhere.
+
+## Content guidance
+
+- General decks: about 250 cards per exam in batches of about 50 by topic
+  (the validator warns outside 30-70). Start from the terms in our questions
+  and explanations for those topics, then fill real gaps.
+- P&C: describe ISO form concepts in our own words; do not copy form text.
+- State decks: target 25 cards, floor about 15, up to about 40 where there
+  is real material. State-specific facts and terms only; do not restate a
+  general term with the state name added (the duplicate scan warns). Reuse
+  `site/data/state_facts*.json` and the sourced state questions first.
+- Not in the glossary: state cards (they live on state pages and in state
+  decks).
+
+## Before the PR
+
+`python3 scripts/validate_wave.py` and `python3 scripts/check_duplicates.py`
+(both cover card files). `python3 scripts/cards.py` runs the card checks
+alone. Commit only the item's file. Merging is the usual
+`scripts/merge_wave.py`, which appends to both bank copies and archives the
+file.
+
+## Sample cards
+
+`scripts/fixtures/cards/` holds five sample cards per deck (official sources on state and securities cards). The
+tests use them, and site work (#466, #467) can build against them before the
+first batch merges. They are not in the live banks.
