@@ -17,6 +17,7 @@ function database(count=0){
 const run=(body,db=database(),origin)=>onRequestPost({request:request(body,origin),env:{DB:db}});
 let db=database(),res=await run({rating:'question report',question_id:'CA-025',note:'  Wrong explanation  ',page:'/states/california'},db);
 assert.equal(res.status,200);
+assert.equal(res.headers.get("Strict-Transport-Security"),"max-age=31536000; includeSubDomains; preload");
 assert.equal(db.writes.length,2);
 assert.match(db.writes[1].sql,/INSERT INTO feedback/);
 assert.deepEqual(db.writes[1].values,['/states/california','question report',null,'Question ID: CA-025\nWrong explanation']);
