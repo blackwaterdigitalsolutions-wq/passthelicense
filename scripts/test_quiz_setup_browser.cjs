@@ -23,6 +23,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     const pre=await summary(),match=/This set: (\d+) questions \((\d+) general(?:, (\d+) [^)]+ law)?\)/.exec(pre);
     assert.ok(match,pre);
     await page.locator('[data-act=start]').click();
+    await page.locator('[data-v=quiz]').waitFor({state:'visible'}); // state pages fetch the general bank on Start (issue #402)
     const run=await saved(),q=run.qs,n=+match[1],general=+match[2],state=+(match[3]||0);
     assert.equal(q.length,n,pre);
     assert.equal(q.filter(x=>x[0].startsWith('PC-NY-')||x[0].startsWith('NY-')).length,state,pre);

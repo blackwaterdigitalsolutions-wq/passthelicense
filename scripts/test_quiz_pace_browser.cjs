@@ -18,10 +18,10 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   // Same NY combined exam through both entry routes: the old build gave 25:00 vs 30:00.
   await go('/states/new-york-life-and-health-practice-exam.html');await choice('mode','exam');
   assert.match(await summary(),/25:00 time allowance \(state exam pace\)/);await shot('ny-state-phone');
-  await page.locator('[data-act=start]').click();assert.equal((await saved()).lim,1500);
+  await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});assert.equal((await saved()).lim,1500);
   await go('/life-health-practice-test.html');await state('NY');await choice('mode','exam');
   assert.match(await summary(),/25:00 time allowance \(state exam pace\)/);await shot('ny-general-phone');
-  await page.locator('[data-act=start]').click();assert.equal((await saved()).lim,1500);
+  await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});assert.equal((await saved()).lim,1500);
   // Resume uses the persisted limit and elapsed time even if current setup pace changes.
   await page.locator('[data-k="0"]').click();await page.locator('[data-act=quit]').click();await page.locator('[data-act=leave-save]').click();
   await page.evaluate(()=>{const k='ptl-run:'+location.pathname,d=JSON.parse(localStorage.getItem(k));d.el=120000;localStorage.setItem(k,JSON.stringify(d));});
@@ -32,25 +32,25 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   // Known single-line pace differs from the combined scope for Washington.
   await go('/life-health-practice-test.html');await state('WA');await choice('line','Life');await choice('mode','exam');
   assert.match(await summary(),/37:30 time allowance \(state exam pace\)/); // 25 x 90 seconds
-  await page.locator('[data-act=start]').click();assert.equal((await saved()).lim,2250);
+  await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});assert.equal((await saved()).lim,2250);
   await go('/states/washington-life-and-health-practice-exam.html');await choice('line','Life');await choice('mode','exam');
   assert.match(await summary(),/37:30 time allowance \(state exam pace\)/);
-  await page.locator('[data-act=start]').click();assert.equal((await saved()).lim,2250);
+  await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});assert.equal((await saved()).lim,2250);
   await go('/life-insurance-practice-test.html');await state('WA');await choice('mode','exam');
   assert.match(await summary(),/37:30 time allowance \(state exam pace\)/);
-  await page.locator('[data-act=start]').click();assert.equal((await saved()).lim,2250);
+  await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});assert.equal((await saved()).lim,2250);
   // NY P&C does not supply a Property-only pace; never inherit the combined 60 seconds.
   await go('/states/new-york-property-and-casualty-practice-exam.html');await choice('line','Property');await choice('mode','exam');
   assert.match(await summary(),/30:00 time allowance \(generic practice pace\)/);await shot('single-line-fallback-phone');
-  await page.locator('[data-act=start]').click();assert.equal((await saved()).lim,1800);
+  await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});assert.equal((await saved()).lim,1800);
   // Thin state-only pool uses the actual count, not the requested 100.
   await go('/states/new-york-property-and-casualty-practice-exam.html');await choice('content','state');await choice('count','100');await choice('mode','exam');
   let pre=await summary(),n=+(/This set: (\d+)/.exec(pre)||[])[1];assert.ok(n<100&&n>0,pre);
-  await page.locator('[data-act=start]').click();assert.equal((await saved()).lim,n*60);
+  await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});assert.equal((await saved()).lim,n*60);
   await go('/life-health-practice-test.html');await state('TX');await choice('mode','exam');
   assert.match(await summary(),/25:50 time allowance \(state exam pace\)/);await shot('texas-pace-phone'); // 25 x 62 seconds, issue #390
   await choice('timer','off');assert.match(await summary(),/Exam mode: untimed/);
-  await page.locator('[data-act=start]').click();assert.equal((await saved()).lim,0);
+  await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});assert.equal((await saved()).lim,0);
   await page.setViewportSize({width:1280,height:900});await go('/life-health-practice-test.html');await state('NY');await choice('mode','exam');await shot('ny-general-desktop');
   assert.deepEqual(errors,[]);await browser.close();console.log('Quiz pace route, scope, fallback, capped count and resume checks passed.');
 })().catch(e=>{console.error(e);process.exit(1)});

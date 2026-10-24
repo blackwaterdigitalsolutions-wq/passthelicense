@@ -16,6 +16,7 @@ from state_applicability import validate as validate_applicability, coverage as 
 import lastmod
 import guide_format
 import securities
+import jsmin
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
@@ -99,6 +100,7 @@ def load_json(name):
 # Which Lines make up each licensing exam, and the single-line page for each Line (content/exams.json).
 _exams_json = load_json('exams.json')
 EXAM_DEFS = [dict(d, line_pages={k: tuple(v) for k, v in d['line_pages'].items()}) for d in _exams_json['exam_defs']]
+GEN_INDEX_EXAMS = {d['slug'] for d in _exams_json['exam_defs']}
 SECURITIES_DEFS = _exams_json.get('securities_defs', [])
 SECURITIES = [dict(d, qs=securities.load_bank(DATA, d), page=d['slug'] + '-practice-test.html') for d in SECURITIES_DEFS]
 LIVE_SECURITIES = [d for d in SECURITIES if d.get('live') and d['qs']]
@@ -107,6 +109,10 @@ LIVE_SECURITIES = [d for d in SECURITIES if d.get('live') and d['qs']]
 for _d in LIVE_SECURITIES:
     _d['function_pages'] = {k: f"topics/{_d['slug']}-{slugify(f['name'])}.html" for k, f in _d['functions'].items()
                             if sum(q['sec'] == k for q in _d['qs']) >= f['count']}
+def securities_pages(d):
+    """Issue #438: the hub plus any function study pages (#437, `function_pages` in exams.json, F-key -> page),
+    as (page, function key or None). Sitemap lastmod and resume routes read this so new pages wire in on their own."""
+    return [(d['page'], None)] + [(pg, k) for k, pg in d.get('function_pages', {}).items()]
 COMING_SOON = [tuple(t) for t in _exams_json['coming_soon'] if t[0] not in {d['name'] for d in LIVE_SECURITIES}]
 STATE_NAMES = load_json('state_names.json')
 TOPIC_BLURB = {(b['line'], b['section']): b['text'] for b in load_json('topic_blurbs.json')}
@@ -390,10 +396,13 @@ def _quiz_scripts(body, p):
     # Topic pages (data-topic) load only that topic's questions (issue #302); quiz.js fetches the
     # whole-exam file on demand if a saved run needs questions from other topics.
     mt = re.search(r'data-topic="([a-z0-9-]+)"', body)
-    data_file = f'q-topic-{mt.group(1)}.js' if mt else f'q-{m.group(1)}.js'
+    ms = re.search(r'data-state="([A-Z]{2})"', body)
+    # State pages (issue #402) load a small ID index of the general bank; quiz.js fetches the full
+    # q-<exam>.js only when a test starts or a saved run needs it.
+    data_file = (f'q-topic-{mt.group(1)}.js' if mt else
+                 f'q-{m.group(1)}-index.js' if ms and m.group(1) in GEN_INDEX_EXAMS else f'q-{m.group(1)}.js')
     tags = (f'<script defer src="{p}assets/q-meta.js"></script>\n'
             f'<script defer src="{p}assets/{data_file}"></script>\n')
-    ms = re.search(r'data-state="([A-Z]{2})"', body)
     if ms:
         tags += f'<script defer src="{p}assets/q-state-{ms.group(1)}.js"></script>\n'
     return tags
@@ -414,7 +423,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     nav += f'<a class="cta" href="{p}{MAIN["page"] if len(EXAMS) == 1 else "index.html#start"}">Practice now</a>'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
     securities_links = ''.join(f'<a href="{p}{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES)
-    col_tests = securities_links + ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS)
+    col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS) + securities_links
     # footer links to each exam's state section instead of listing all 51 states (issue #111)
     col_states = ''.join(f'<a href="{p}states.html#{x["slug"]}">{e(x["name"])} by state</a>' for x in EXAMS)
     col_states += f'<a href="{p}states.html">All states</a>'
@@ -582,6 +591,9 @@ exam_pick = ('<fieldset class="xpick"><legend><span class="stepn" aria-hidden="t
              '</div></fieldset>') if len(EXAMS) > 1 else f'<input type="hidden" name="exam" value="{MAIN["slug"]}">'
 # the sample's "keep practicing" link goes to the exam the sample question belongs to
 _sample_exam = next((x for x in EXAMS for q in GEN if q['id'] == SAMPLE_ID and q['line'] in x['lines']), MAIN)
+# Issue #438: securities exams have no state step, so they get their own line under the picker.
+securities_line = ('Studying for a securities license? Try the ' + ' or '.join(f'<a href="{d["page"]}">{e(d["name"])} practice test</a>' for d in LIVE_SECURITIES) + '.'
+                   if LIVE_SECURITIES else '')
 general_links = (f'Or go straight to the <a href="{MAIN["page"]}">general {e(MAIN["name"].lower())} practice test</a>.' if len(EXAMS) == 1 else
                  'Or go straight to a general practice test: ' + ' or '.join(f'<a href="{x["page"]}">{e(x["name"])}</a>' for x in EXAMS) + '.')
 body = body_template('home.html',
@@ -590,12 +602,13 @@ body = body_template('home.html',
     other_option='' if ALL_LISTED else '<option value="other">My state is not listed</option>',
     general_links=general_links, sample_id=SAMPLE_ID, sample_next=_sample_exam['page'],
     step2='<span class="stepn" aria-hidden="true">2</span>' if len(EXAMS) > 1 else '',
-    more_exams=more_exams, state_law_all=state_law_all(''),
+    more_exams=more_exams, securities_line=f'<p class="small">{securities_line}</p>' if securities_line else '', state_law_all=state_law_all(''),
     testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
     topics_scope='the ' + MAIN['name'].lower() + ' exam' if len(EXAMS) == 1 else 'each exam',
     home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs))
 FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Tests'),
-    f'Free insurance license practice tests: {", ".join(x["name"].lower() for x in EXAMS)}. {N_GEN + N_STATE} exam-style questions with explanations, state law questions, timed exams, and study by topic.',
+    f'Free insurance license practice tests: {", ".join(x["name"].lower() for x in EXAMS)}' +
+    ''.join(f', plus the {d["name"]}' for d in LIVE_SECURITIES) + f'. {N_GEN + N_STATE} exam-style questions with explanations, state law questions, timed exams, and study by topic.',
     body, 'index.html', [
         {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Pass the License', 'url': SITE + '/'},
         {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/',
@@ -675,7 +688,8 @@ for d in LIVE_SECURITIES:
         verified_iso=vd.isoformat(), verified_label=f"{vd.strftime('%B')} {vd.day}, {vd.year}",
         facts=securities_facts(d), functions=securities_function_links(d), faqs_html=faq_html(faqs))
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
-        f"Free {d['name']} practice test with {plural(len(d['qs']), 'question')}, explanations and sources. Full exams weighted by function, a {d['minutes']}-minute timer and scores by section.",
+        f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
+        f"scores by function and an explanation for every answer.",
         body, 'exams.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name'])]), faq_schema(faqs)])
 
 # Securities function pages (issue #437) reuse the topic-page layout with sources shown on every question.
@@ -859,7 +873,8 @@ FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests 
 # ---------------------------------------------------------------- exams
 body = body_template('exams.html', crumbs=crumbs('', [(None, 'All exams')]), exam_cards=exam_cards(''), CONTACT=CONTACT)
 FILES['exams.html'] = page('exams.html', 'Insurance and Securities Licensing Exam Practice Tests | Pass the License',
-    'Free practice tests for insurance and securities licensing exams, with more exams coming soon.',
+    'Free practice tests for insurance licensing exams' + ''.join(f' and the {d["name"]}' for d in LIVE_SECURITIES) +
+    ', with explanations for every answer and more securities exams coming soon.',
     body, 'exams.html', [crumb_schema([('exams.html', 'All exams')])])
 
 # ---------------------------------------------------------------- about / contact
@@ -1078,7 +1093,11 @@ for f, c in FILES.items():
         raise SystemExit(f'Non-ASCII characters in {f}: {bad}')
     open(os.path.join(DIST, f), 'w', encoding='ascii').write(c)
 shutil.copy(os.path.join(SRC, 'site.css'), os.path.join(DIST, 'assets', 'site.css'))
-shutil.copy(os.path.join(SRC, 'quiz.js'), os.path.join(DIST, 'assets', 'quiz.js'))
+# quiz.js ships minified (issue #402); tests read the commented source in site/src.
+with open(os.path.join(SRC, 'quiz.js'), encoding='utf-8') as _fh:
+    _quiz_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'quiz.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_quiz_src))
 shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.js'))
 os.makedirs(os.path.join(DIST, 'assets', 'fonts'))
 for f in FONT_FILES:
@@ -1120,6 +1139,10 @@ for d in LIVE_SECURITIES:
     _qfile('q-' + d['slug'] + '.js', d['qs'])
 for _xd in EXAM_DEFS:
     _qfile(f"q-{_xd['slug']}.js", [q for q in GEN if q['line'] in _xd['lines']])
+    # ID and line only, for state pages' setup counts and saved-miss lists before Start (issue #402)
+    open(os.path.join(DIST, 'assets', f"q-{_xd['slug']}-index.js"), 'w', encoding='ascii').write(
+        'window.GEN_INDEX=window.GEN_INDEX||{};window.GEN_INDEX[' + json.dumps(_xd['slug']) + ']=' +
+        json.dumps([[q['id'], q['line']] for q in GEN if q['line'] in _xd['lines']], ensure_ascii=True, separators=(',', ':')) + ';\n')
 _sq_by_state = {}
 for q in STATEQ:
     _sq_by_state.setdefault(q['st'], []).append(q)
@@ -1132,7 +1155,8 @@ def _resume_route(path, exam, label, state=''):
     for url in ('/' + path, '/' + path.removesuffix('.html')):
         resume_routes[url] = [exam, label, state]
 for d in LIVE_SECURITIES:
-    _resume_route(d['page'], d['slug'], d['name'] + ' practice test')
+    for pg, k in securities_pages(d):
+        _resume_route(pg, d['slug'], d['name'] + (' / ' + d['functions'][k]['name'] if k else ' practice test'))
 for x in EXAMS:
     _resume_route(x['page'], x['slug'], x['name'] + ' general test')
     for line, lp in x['lp'].items():
@@ -1163,6 +1187,10 @@ def page_lastmod(u):
         scope = {x['page']: x['lines'], **{lp['page']: [l] for l, lp in x['lp'].items()}}
         if u in scope:
             return LM.newest(gen_ids(scope[u]) + [q['id'] for q in STATEQ if q['x'] == x['slug']])
+    for d in LIVE_SECURITIES:
+        for pg, k in securities_pages(d):
+            if u == pg:
+                return LM.newest([q['id'] for q in d['qs'] if k is None or q['sec'] == k])
     for s in STATES:
         if u == s['page']:
             return LM.newest(gen_ids(s['exam']['lines']) + [q['id'] for q in s['qs']], [(s['exam']['slug'], s['code'])])
