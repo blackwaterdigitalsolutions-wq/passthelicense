@@ -33,6 +33,7 @@ for (const [name, seq, status, error, n] of cases) {
   const db = fakeDB();
   const res = await onRequestPost({ request: req(), env: { DB: db, BUTTONDOWN_API_KEY: 'k' } });
   assert.equal(res.status, 200, name + ': signup always succeeds');
+  assert.equal(res.headers.get("Strict-Transport-Security"), "max-age=31536000; includeSubDomains; preload", name);
   const body = await res.json();
   assert.equal(body.ok, true, name);
   assert.equal(body.sync, status === 'synced' ? 'confirm' : 'saved', name);

@@ -1133,6 +1133,7 @@ CSP_DIRECTIVES = [
 ]
 headers_content = (
     "/*\n"
+    "  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n"
     "  X-Content-Type-Options: nosniff\n"
     "  X-Frame-Options: DENY\n"
     "  Referrer-Policy: strict-origin-when-cross-origin\n"
