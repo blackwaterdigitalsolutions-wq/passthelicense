@@ -1,0 +1,20 @@
+<div class="wrap">
+  <div class="page-head">
+    {crumbs}
+    <h1>{name} {key}: {fname}</h1>
+    <p class="lede">{blurb}</p>
+  </div>
+  <div class="quiz" data-quiz data-exam="{slug}" data-lines="{name}" data-sec="{key}" data-securities="{spec}" data-title="Quiz yourself on {fname_lower}"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>
+  <div class="ad-slot" data-ad="topic-mid"></div>
+  <section class="block narrow">
+    <h2>Study questions and answers</h2>
+    <p class="sub">{count} questions. This function is {scored} of the {total} scored questions on the real exam. Try each question first, then tap to check your answer and its source.</p>
+    <div class="study">{study_list}</div>
+  </section>
+  <section class="block">
+    <div class="actions">
+      <a class="btn" href="{p}{next_page}">Next: {next_label}</a>
+      <a class="btn ghost" href="{p}{hub}">Full {name} practice test</a>
+    </div>
+  </section>
+</div>

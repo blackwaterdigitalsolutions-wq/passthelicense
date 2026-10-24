@@ -369,7 +369,7 @@
     var h='<div class="card setup" data-v="setup"><h2>'+esc(title)+'</h2><div class="resume" data-r="resume" hidden></div>';
     var timerSeg='<div data-wrap="timer" hidden>'+seg('timer','Timer',[['on','Timed','Generic practice pace (72 sec/question)'],['off','Untimed','No clock']])+'<p class="muted">For timed tests, the clock keeps running while the test is open, including when you switch tabs. Save and leave pauses it. After navigating away, reloading, or closing the tab or browser, resume continues from the last saved time remaining.</p></div>';
     if(fixedSec){
-      h+='<p class="sub">'+GEN.length+' questions on this topic. Practice mode shows the answer and explanation after each question.</p>';
+      h+='<p class="sub">'+GEN.length+' questions on this '+(SEC?'function':'topic')+'. Practice mode shows the answer and explanation after each question.</p>';
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Scored at the end']])+timerSeg;
       h+=seg('count','Questions',[['10','10'],['25','25']].filter(function(it){return +it[0]<=GEN.length;}).concat([['all','All']]));
     } else {
@@ -487,7 +487,7 @@
       if(paceLabel)paceLabel.textContent=SEC?'Practice allowance ('+SEC.minutes+' min per '+SEC.questions+' scored questions)':pace.known?'State exam pace ('+pace.seconds+' sec/question)':'Generic practice pace (72 sec/question)';
       if(SEC){var full=$('.seg[data-key="count"] [data-val="full"]');if(full)full.disabled=!securitiesSet(g,SEC).length;}
       var failed=pending&&!r('loaderr').hidden,set=pending?[]:selectedPool(g,s),n=set.length;
-      var msg=selectedLines().join(' and ')+': '+g.length+' general'+(opts.state&&!fixedSec?' and '+s.length+' eligible state questions.':' questions.'); // issue #393: no state clause until a state is picked
+      var msg=selectedLines().join(' and ')+': '+g.length+(SEC?'':' general')+(opts.state&&!fixedSec?' and '+s.length+' eligible state questions.':' questions.'); // issue #393: no state clause until a state is picked
       if(pending)msg+=failed?' State coverage could not load. Retry Start or choose another state.':' Loading state coverage...';
       else if(opts.state&&selectedLines().length<family.length){
         var total=SQ.filter(function(q){return q.st===opts.state;}).length;
@@ -503,7 +503,7 @@
       var summary=r('setup-summary');
       if(pending){summary.textContent=failed?'State questions could not load. Set size and mix are unavailable; retry Start or choose another state.':'Loading state questions. Set size and mix will appear here when ready.';return;}
       if(SEC){
-        summary.textContent=n?(opts.count==='full'?'Full weighted practice set: ':'General practice set: ')+n+' questions. '+(opts.mode==='practice'?'Answers as you go; no countdown.':opts.timer==='off'?'Scored at the end; untimed.':'Scored at the end; '+fmt(n*pace.seconds)+' practice allowance. The clock includes no unscored items.'):
+        summary.textContent=n?(opts.count==='full'?'Full weighted practice set: ':fixedSec?'Practice set: ':'General practice set: ')+n+' questions. '+(opts.mode==='practice'?'Answers as you go; no countdown.':opts.timer==='off'?'Scored at the end; untimed.':'Scored at the end; '+fmt(n*pace.seconds)+' practice allowance. The clock includes no unscored items.'):
           'A full weighted set is unavailable until each function has enough questions. Choose a shorter practice set.';
         return;
       }
