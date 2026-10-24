@@ -68,7 +68,7 @@ content branch prefix in `status.py --guard`). There is no Reviewed column.
   bank. This keeps cards lined up with the practice-test topics.
 - **Exams (securities):** semicolon list of `TAG=section`, e.g.
   `S6=F3; SIE=2`. Tags: SIE, S6, S7, S63, S65, S66. Series 6 sections are
-  checked (F1-F4); other exams accept any section until their setup PR lists
+  checked (F1-F4); other exams accept a syntactically valid section until their setup PR lists
   the outline. Tag every exam the term really applies to, so later decks
   reuse the card and a fix applies everywhere. Re-tag an existing card
   instead of writing a second one.
@@ -89,6 +89,11 @@ content branch prefix in `status.py --guard`). There is no Reviewed column.
   Source Type `Secondary - <description>` and the card stays hidden. Optional
   on L&H and P&C general cards, but all three or none; add one where the
   definition comes from a statute, NAIC model or federal rule.
+- Source Type must be Statute, Regulation, Official guidance, State insurance
+  department, or Secondary - followed by a nonempty verification gap. Arbitrary
+  labels are errors, so unverified content cannot masquerade as verified.
+- Pending card batches are processed in numeric batch/wave order (2 before 10).
+  Term/alias collisions across pending batches are errors, just like bank collisions.
 - Plain ASCII everywhere.
 
 ## Content guidance
@@ -114,6 +119,6 @@ file.
 
 ## Sample cards
 
-`scripts/fixtures/cards/` holds five real, sourced sample cards per deck. The
+`scripts/fixtures/cards/` holds five sample cards per deck (official sources on state and securities cards). The
 tests use them, and site work (#466, #467) can build against them before the
 first batch merges. They are not in the live banks.

@@ -57,6 +57,8 @@ def append_rows(bank_path, wave_header, rows, kind='state', prefix='LH'):
 
 
 def merge_one(path):
+    if banks.is_card_file(path):
+        return cards.merge_one(path)
     validate_wave.errors = []
     validate_wave.validate(path)
     if validate_wave.errors:
@@ -79,7 +81,7 @@ def merge_one(path):
 
 
 def main():
-    waves = sorted(glob.glob('incoming/*.xlsx') + glob.glob('incoming/*.csv'))
+    waves = sorted(glob.glob('incoming/*.xlsx') + glob.glob('incoming/*.csv'), key=cards.file_order)
     if not waves:
         print('No wave files in incoming/.')
         return 0

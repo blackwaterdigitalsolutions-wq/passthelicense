@@ -268,7 +268,9 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
 
 
 def main():
-    waves = sorted(glob.glob('incoming/*.xlsx') + glob.glob('incoming/*.csv'))
+    errors.clear()
+    cards.reset_validation()
+    waves = sorted(glob.glob('incoming/*.xlsx') + glob.glob('incoming/*.csv'), key=cards.file_order)
     if not waves:
         print('No wave files in incoming/ -- nothing to validate.')
         return 0

@@ -63,6 +63,7 @@ class Cards(unittest.TestCase):
                 write(path, cards.headers_for(deck, kind), [])
         cards.errors, cards.warnings = [], []
         cards._running_max.clear()
+        cards._running_names.clear()
 
     def tearDown(self):
         os.chdir(self.old)
@@ -71,6 +72,7 @@ class Cards(unittest.TestCase):
     def check(self, path):
         cards.errors, cards.warnings = [], []
         cards._running_max.clear()
+        cards._running_names.clear()
         cards.validate(str(path))
         return cards.errors
 
@@ -249,6 +251,48 @@ class Cards(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             self.assertEqual(check_duplicates.main(), 1)
         self.assertIn('cards LH GENERAL', out.getvalue())
+
+    def test_all_fixture_decks_round_trip_through_commands(self):
+        for f in FIX.glob('*.csv'):
+            shutil.copy(f, 'incoming')
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(validate_wave.main(), 0)
+            self.assertEqual(check_duplicates.main(), 0)
+            self.assertEqual(merge_wave.main(), 0)
+        for deck, kind, bank in banks.all_card_banks():
+            self.assertEqual(Path(bank).read_bytes(), Path(banks.card_bank_paths(deck, kind)[1]).read_bytes())
+            self.assertEqual(len(cards.read_dicts(bank)), 5)
+        self.assertEqual(len(list(Path('question-bank/waves-archive').glob('FC_*.csv'))), 5)
+
+    def test_numeric_batch_order_and_repeat_validation(self):
+        for n in range(1, 12):
+            write(f'incoming/FC_LH_{n}.csv', G, [lh_row(n)])
+        for _ in range(2):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(validate_wave.main(), 0)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(merge_wave.main(), 0)
+        self.assertEqual(cards.bank_max('LH', 'general'), {'L': 11})
+
+    def test_alias_collision_across_pending_batches(self):
+        write('incoming/FC_LH_1.csv', G, [lh_row(1, **{'Also Known As': 'Shared alias'})])
+        write('incoming/FC_LH_2.csv', G, [lh_row(2, Term='Shared alias')])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(validate_wave.main(), 1)
+        self.assertTrue(any('already used by' in e for e in cards.errors))
+
+    def test_invalid_source_types_and_punctuation_term(self):
+        write('incoming/FC_LH_1.csv', G, [lh_row(Term='!!!', Source='Example',
+            **{'Source URL': 'https://example.com', 'Source Type': 'Verified-ish'})])
+        errs = self.check('incoming/FC_LH_1.csv')
+        self.assertTrue(any('Term is empty' in e for e in errs))
+        self.assertTrue(any('invalid Source Type' in e for e in errs))
+
+    def test_malformed_exam_mapping(self):
+        rows = fixture_rows('FC_SEC_1.csv')[:1]
+        rows[0]['Exams'] = 'SIE=2=3'
+        write('incoming/FC_SEC_1.csv', banks.CARD_SEC_HEADERS, rows)
+        self.assertError('incoming/FC_SEC_1.csv', 'malformed outline section')
 
 
 if __name__ == '__main__':

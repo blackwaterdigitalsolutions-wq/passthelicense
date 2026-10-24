@@ -40,6 +40,7 @@ NAME_STATE = re.compile(r'^FC_(LH|PC)_Wave_([1-9]\d*)_([A-Z]{2}(?:-[A-Z]{2})*)\.
 
 errors = []
 warnings = []
+_running_names = {}
 _running_max = {}   # (bank path, key) -> highest number claimed in this run
 
 
@@ -169,8 +170,24 @@ def deck_rows(deck, kind, extra_paths=()):
     return rows
 
 
+def reset_validation():
+    errors.clear()
+    warnings.clear()
+    _running_max.clear()
+    _running_names.clear()
+
+
+def file_order(path):
+    """Keep question ordering; sort card batch numbers numerically."""
+    parsed = parse_name(path)
+    if parsed:
+        deck, kind, number, states = parsed
+        return (1, deck, kind, number, '-'.join(states or []))
+    return (0, str(path))
+
+
 def incoming_card_files():
-    return sorted(p for p in glob.glob('incoming/*.csv') if banks.is_card_file(p))
+    return sorted((p for p in glob.glob('incoming/*.csv') if banks.is_card_file(p)), key=file_order)
 
 
 def bank_max(deck, kind):
@@ -189,6 +206,9 @@ def check_source(path, tag, q, required):
     for col, val in (('Source', src), ('Source URL', url), ('Source Type', st)):
         if not val:
             err(path, f'{tag}: {col} is required' + ('' if required else ' when any source column is filled'))
+    allowed = ('Statute', 'Regulation', 'Official guidance', 'State insurance department')
+    if st and st not in allowed and not (st.startswith('Secondary - ') and st[12:].strip()):
+        err(path, f'{tag}: invalid Source Type')
     if url and not re.match(r'^https://\S+$', url):
         err(path, f'{tag}: Source URL must be a single HTTPS URL')
 
@@ -230,6 +250,9 @@ def validate(path, used_ids=None):
     for q in bank_rows:
         for n_ in [q.get('Term', '')] + aliases(q.get('Also Known As')):
             names[scope(q)].setdefault(norm(n_), q.get('ID', ''))
+    for (bp, sc, name), owner in _running_names.items():
+        if bp == bank_path:
+            names[sc].setdefault(name, owner)
     known_terms = {norm(q.get('Term', '')) for q in bank_rows}
 
     topics = allowed_topics(deck, kind) if deck != 'SEC' else None
@@ -285,6 +308,8 @@ def validate(path, used_ids=None):
                     err(path, f'{tag}: unknown exam "{t}" in Exams ({", ".join(banks.SEC_CARD_EXAMS)})')
                 elif not sec:
                     err(path, f'{tag}: exam {t} needs its outline section, like {t}=F1')
+                elif not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]*', sec):
+                    err(path, f'{tag}: malformed outline section for {t}')
                 else:
                     secs = banks.EXAMS.get(t, {}).get('sections')
                     if secs and sec not in secs:
@@ -304,7 +329,7 @@ def validate(path, used_ids=None):
 
         # Term and definition
         term, defn = q['Term'], q['Definition']
-        if not term:
+        if not norm(term):
             err(path, f'{tag}: Term is empty')
         elif len(term) > TERM_MAX:
             err(path, f'{tag}: Term is longer than {TERM_MAX} characters')
@@ -343,6 +368,9 @@ def validate(path, used_ids=None):
                 if norm(rel) not in known_terms:
                     warn(path, f'row {i}: Related "{rel}" is not a term in this deck yet')
 
+    for sc, entries in names.items():
+        for name, owner in entries.items():
+            _running_names[(bank_path, sc, name)] = owner
     for (k, n) in nxt.items():
         _running_max[(bank_path, k)] = max(_running_max.get((bank_path, k), 0), n)
     if used_ids is not None:
@@ -406,7 +434,7 @@ def merge_one(path):
     """Validate and merge one card file into both bank copies, then archive it.
     Returns (ok, [messages])."""
     global errors, warnings
-    errors, warnings = [], []
+    reset_validation()
     validate(path)
     if errors:
         return False, list(errors)
@@ -425,6 +453,7 @@ def merge_one(path):
 
 
 def main():
+    reset_validation()
     files = incoming_card_files()
     if not files:
         print('No card files in incoming/.')
