@@ -44,7 +44,19 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await seg('count','10');await seg('mode','exam');await seg('timer','off');
     await page.locator('[data-act=start]').click();run=await saved();
     assert.equal(run.qs.length,10);assert.equal(run.lim,0);
+    // Function study pages (issue #437): linked from the hub and Study topics, scoped quiz, sources in the study list.
+    await page.unroute('**/q-series-6.js');
+    await page.goto(origin+'/series-6-practice-test.html');
+    assert.equal(await page.locator('.fnlist a').count(),4);
+    await page.goto(origin+'/topics.html');
+    assert.equal(await page.locator('#series-6 .tlist a').count(),4);
+    await page.goto(origin+'/topics/series-6-opening-accounts.html');await page.evaluate(()=>localStorage.clear());await page.reload();
+    await page.locator('[data-act=start]').waitFor();
+    assert.ok((await page.locator('.study').textContent()).includes('Source:'));
+    await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});
+    assert.match(await page.locator('[data-r=count]').innerText(),/of 8$/);
+    run=await saved();assert.ok(run.qs.every(a=>{const n=+a[0].slice(3);return n>=13&&n<=20;}),'F2 page drew from another function');
     assert.deepEqual(errors,[]);
-    console.log('Series 6 browser: weights, 90-minute clock, resume, results, citations, function breakdown, thin pool and untimed practice passed.');
+    console.log('Series 6 browser: weights, 90-minute clock, resume, results, citations, function breakdown, thin pool, untimed practice and function pages passed.');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
