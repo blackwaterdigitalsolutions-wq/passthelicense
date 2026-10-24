@@ -16,6 +16,7 @@ from state_applicability import validate as validate_applicability, coverage as 
 import lastmod
 import guide_format
 import securities
+import jsmin
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
@@ -99,6 +100,7 @@ def load_json(name):
 # Which Lines make up each licensing exam, and the single-line page for each Line (content/exams.json).
 _exams_json = load_json('exams.json')
 EXAM_DEFS = [dict(d, line_pages={k: tuple(v) for k, v in d['line_pages'].items()}) for d in _exams_json['exam_defs']]
+GEN_INDEX_EXAMS = {d['slug'] for d in _exams_json['exam_defs']}
 SECURITIES_DEFS = _exams_json.get('securities_defs', [])
 SECURITIES = [dict(d, qs=securities.load_bank(DATA, d), page=d['slug'] + '-practice-test.html') for d in SECURITIES_DEFS]
 LIVE_SECURITIES = [d for d in SECURITIES if d.get('live') and d['qs']]
@@ -385,10 +387,13 @@ def _quiz_scripts(body, p):
     # Topic pages (data-topic) load only that topic's questions (issue #302); quiz.js fetches the
     # whole-exam file on demand if a saved run needs questions from other topics.
     mt = re.search(r'data-topic="([a-z0-9-]+)"', body)
-    data_file = f'q-topic-{mt.group(1)}.js' if mt else f'q-{m.group(1)}.js'
+    ms = re.search(r'data-state="([A-Z]{2})"', body)
+    # State pages (issue #402) load a small ID index of the general bank; quiz.js fetches the full
+    # q-<exam>.js only when a test starts or a saved run needs it.
+    data_file = (f'q-topic-{mt.group(1)}.js' if mt else
+                 f'q-{m.group(1)}-index.js' if ms and m.group(1) in GEN_INDEX_EXAMS else f'q-{m.group(1)}.js')
     tags = (f'<script defer src="{p}assets/q-meta.js"></script>\n'
             f'<script defer src="{p}assets/{data_file}"></script>\n')
-    ms = re.search(r'data-state="([A-Z]{2})"', body)
     if ms:
         tags += f'<script defer src="{p}assets/q-state-{ms.group(1)}.js"></script>\n'
     return tags
@@ -1014,7 +1019,11 @@ for f, c in FILES.items():
         raise SystemExit(f'Non-ASCII characters in {f}: {bad}')
     open(os.path.join(DIST, f), 'w', encoding='ascii').write(c)
 shutil.copy(os.path.join(SRC, 'site.css'), os.path.join(DIST, 'assets', 'site.css'))
-shutil.copy(os.path.join(SRC, 'quiz.js'), os.path.join(DIST, 'assets', 'quiz.js'))
+# quiz.js ships minified (issue #402); tests read the commented source in site/src.
+with open(os.path.join(SRC, 'quiz.js'), encoding='utf-8') as _fh:
+    _quiz_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'quiz.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_quiz_src))
 shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.js'))
 os.makedirs(os.path.join(DIST, 'assets', 'fonts'))
 for f in FONT_FILES:
@@ -1056,6 +1065,10 @@ for d in LIVE_SECURITIES:
     _qfile('q-' + d['slug'] + '.js', d['qs'])
 for _xd in EXAM_DEFS:
     _qfile(f"q-{_xd['slug']}.js", [q for q in GEN if q['line'] in _xd['lines']])
+    # ID and line only, for state pages' setup counts and saved-miss lists before Start (issue #402)
+    open(os.path.join(DIST, 'assets', f"q-{_xd['slug']}-index.js"), 'w', encoding='ascii').write(
+        'window.GEN_INDEX=window.GEN_INDEX||{};window.GEN_INDEX[' + json.dumps(_xd['slug']) + ']=' +
+        json.dumps([[q['id'], q['line']] for q in GEN if q['line'] in _xd['lines']], ensure_ascii=True, separators=(',', ':')) + ';\n')
 _sq_by_state = {}
 for q in STATEQ:
     _sq_by_state.setdefault(q['st'], []).append(q)
