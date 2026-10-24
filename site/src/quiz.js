@@ -449,6 +449,7 @@
       r('report').hidden=true;
       if(v==='setup'){syncSaved();syncResume();syncHist();}
       ['setup','quiz','results'].forEach(function(x){$('[data-v="'+x+'"]').hidden=x!==v;});
+      document.documentElement.classList.toggle('print-results',v==='results'); // print mode (issue #356)
       var top=root.getBoundingClientRect().top; if(top<0||top>window.innerHeight*0.5) root.scrollIntoView({block:'start'});
       if(v==='setup')focus($('[data-act="resume"]')||$('[data-act="start"]'));
       else if(v==='results')focus(r('rtitle'));
