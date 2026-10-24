@@ -76,7 +76,7 @@
    "prefix": "S6",
    "bank": "S6_Bank.csv",
    "line": "Series 6",
-   "live": false,
+   "live": true,
    "desc": "Practice for investment company and variable contracts registration.",
    "questions": 50,
    "minutes": 90,
