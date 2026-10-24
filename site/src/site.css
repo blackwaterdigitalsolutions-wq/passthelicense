@@ -512,6 +512,16 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
   a[href]::after { content:none!important; }
   .review-list, .states { columns:auto; }
   @page { margin:16mm; }
+  /* issue #356: two print modes. Study sheet (default): the heading, licensing facts and the questions with answers.
+     Results (html.print-results, set by quiz.js while the results screen shows): the score, review and topic scores only. */
+  textarea, input, select, label, .fb-note, .share-box, .flagbtn, .linkbtn, .quiz-loading, .report-form, .results-jump, .results-actions, .pick-note { display:none!important; }
+  .page-head .onpage, .page-head .lede, .xlink, #keep-studying, #faqs, .tfilter { display:none!important; }
+  html:not(.print-results) .quiz { display:none!important; }
+  html.print-results .wrap > :not(.page-head):not(.quiz) { display:none!important; }
+  html.print-results .page-head > :not(h1) { display:none!important; }
+  html.print-results .quiz [data-v="setup"], html.print-results .quiz [data-v="quiz"],
+  html.print-results [data-r="sharewrap"], html.print-results [data-r="histcard"], html.print-results [data-r="fbcard"], html.print-results [data-r="report"] { display:none!important; }
+  html.print-results .quiz [data-v="results"] { display:block!important; }
 }
 
 /* Results: review first, secondary history and feedback as disclosures; honest progress label (issue #245) */
