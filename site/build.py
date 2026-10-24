@@ -636,15 +636,42 @@ for x in EXAMS:
                   f"{plural(v['n'], 'question')} built for the {l.lower()} portion of your producer exam, each with an explanation.")
 
 # Securities use the existing quiz engine without insurance-only state and topic flows.
+# Hub page (issue #436): exam facts, function breakdown and FAQs come from content/exams.json.
+def securities_function_links(d):
+    out = ''
+    for k, f in d['functions'].items():
+        n = sum(q['sec'] == k for q in d['qs'])
+        inner = f'{e(k)}: {e(f["name"])}<span>{f["count"]} on the exam, {plural(n, "practice question")}</span>'
+        href = d.get('function_pages', {}).get(k)
+        out += f'<a href="{href}">{inner}</a>' if href else f'<div class="fn">{inner}</div>'
+    return out
+
+def securities_facts(d):
+    rows = [('Questions', f"{d['questions']} scored plus {d['unscored']} unscored"),
+            ('Time', f"{d['minutes'] // 60} hour {d['minutes'] % 60} minutes" if d['minutes'] % 60 else f"{d['minutes'] // 60} hours"),
+            ('Passing score', str(d['passing_score'])),
+            ('Fee', d.get('fee', '')),
+            ('Corequisite', f"{d['corequisite']} (pass both to be registered)"),
+            ('Sponsorship', 'Required. You must be associated with a FINRA member firm.')]
+    out = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows if v)
+    if d.get('permits'):
+        out += '<div><dt>What it lets you sell</dt><dd><ul>' + ''.join(f'<li>{e(x)}</li>' for x in d['permits']) + '</ul></dd></div>'
+    return out
+
 for d in LIVE_SECURITIES:
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
+    faqs = [(f['q'], f['a'], f.get('source', ''), f.get('url', '')) for f in d.get('faqs', [])]
+    vd = datetime.date.fromisoformat(d['verified'])
     body = body_template('securities_test.html', name=e(d['name']), slug=d['slug'],
+        crumbs=crumbs('', [('exams.html', 'Exams'), (None, d['name'])]),
         spec=e(json.dumps(spec, separators=(',', ':'))), count=len(d['qs']),
-        minutes=d['minutes'], scored=d['questions'], unscored=d['unscored'], passing=d['passing_score'],
-        source_url=e(d['source_url']), outline_url=e(d['outline_url']), corequisite=e(d['corequisite']),
-        functions=''.join(f'<li>{e(k)}: {e(f["name"])} - {f["count"]} scored questions</li>' for k, f in d['functions'].items()))
+        minutes=d['minutes'], scored=d['questions'], unscored=d['unscored'],
+        source_url=e(d['source_url']), outline_url=e(d['outline_url']),
+        verified_iso=vd.isoformat(), verified_label=f"{vd.strftime('%B')} {vd.day}, {vd.year}",
+        facts=securities_facts(d), functions=securities_function_links(d), faqs_html=faq_html(faqs))
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
-        f"Independent {d['name']} practice with explanations, function breakdowns and weighted practice exams.", body, 'exams.html')
+        f"Free {d['name']} practice test with {plural(len(d['qs']), 'question')}, explanations and sources. Full exams weighted by function, a {d['minutes']}-minute timer and scores by section.",
+        body, 'exams.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name'])]), faq_schema(faqs)])
 
 # ---------------------------------------------------------------- topic pages
 for t in TOPICS:

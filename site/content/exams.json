@@ -103,7 +103,51 @@
      "name": "Transaction instructions and processing",
      "count": 5
     }
-   }
+   },
+   "fee": "$100",
+   "permits": [
+    "Mutual funds (closed-end funds only in their initial offering)",
+    "Variable annuities",
+    "Variable life insurance",
+    "Unit investment trusts (UITs)",
+    "Municipal fund securities, such as 529 savings plans and local government investment pools (LGIPs)"
+   ],
+   "faqs": [
+    {
+     "q": "Who takes the Series 6?",
+     "a": "People who want to sell investment company and variable contracts products, such as mutual funds and variable annuities, for a FINRA member firm. You must be associated with and sponsored by a member firm to sit for it.",
+     "source": "FINRA Series 6 exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series6"
+    },
+    {
+     "q": "Do I need the SIE too?",
+     "a": "Yes. The SIE is a corequisite. You need to pass both the SIE and the Series 6 to hold the Investment Company and Variable Contracts Products registration. You can take them in either order.",
+     "source": "FINRA Series 6 exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series6"
+    },
+    {
+     "q": "How long is the exam and what score passes?",
+     "a": "You get 1 hour 30 minutes. FINRA counts 50 scored questions plus 5 unscored ones you cannot pick out, and a passing score of 70. The fee is $100.",
+     "source": "FINRA Series 6 exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series6"
+    },
+    {
+     "q": "What can a Series 6 representative sell?",
+     "a": "Mutual funds (closed-end funds only in their initial offering), variable annuities, variable life insurance, unit investment trusts, and municipal fund securities such as 529 plans. It does not cover individual stocks or bonds; that takes the Series 7.",
+     "source": "FINRA Series 6 exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series6"
+    },
+    {
+     "q": "Is my practice score the same as a real score?",
+     "a": "No. FINRA scales and equates real exam scores, so a raw percentage here is not the same thing. Use it to find weak sections, and aim to score comfortably above 70 percent on full practice exams before test day."
+    },
+    {
+     "q": "How long do I wait to retake if I fail?",
+     "a": "Right now FINRA requires 30 days after a first or second failed attempt and 180 days after a third. For retakes on or after January 19, 2027, those drop to 15 days and 60 days.",
+     "source": "FINRA Series 6 exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series6"
+    }
+   ]
   }
  ]
 }
