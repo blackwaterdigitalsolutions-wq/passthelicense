@@ -57,7 +57,7 @@ jobs:
             sleep 0.2
           done
           PTL_TEST_ORIGIN=http://127.0.0.1:8766 node scripts/test_securities_browser.cjs
-      - name: Flashcards browser fixture
+      - name: Flashcards and glossary browser fixture
         run: |
           set -euo pipefail
           python3 scripts/test_flashcards.py --browser-fixture /tmp/ptl-fc-fixture
@@ -67,6 +67,7 @@ jobs:
             sleep 0.2
           done
           PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_flashcards_browser.cjs
+          PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_glossary_browser.cjs
       - name: Run browser regressions
         run: |
           set -euo pipefail
@@ -74,6 +75,7 @@ jobs:
             if [ "$test" = scripts/test_webkit_browser.cjs ]; then continue; fi
             if [ "$test" = scripts/test_securities_browser.cjs ]; then continue; fi
             if [ "$test" = scripts/test_flashcards_browser.cjs ]; then continue; fi
+            if [ "$test" = scripts/test_glossary_browser.cjs ]; then continue; fi
             echo "Running $test"
             node "$test"
           done

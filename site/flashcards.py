@@ -86,6 +86,23 @@ def load_securities(data_dir, bank, tag, functions):
     return cards
 
 
+def load_securities_all(data_dir, bank):
+    """Every visible card of the shared securities bank, with card['exams'] = {exam tag: outline section}.
+    Used by the securities glossary, which shows all exams on one page (issue #467)."""
+    cards = []
+    for row in _rows(os.path.join(data_dir, bank)):
+        if row.get('Source Type', '').startswith('Secondary'):
+            continue
+        exams = exam_sections(row.get('Exams', ''))
+        if not exams or any(not sec for sec in exams.values()):
+            raise ValueError(f'Card {row.get("ID")} in {bank} needs Exams like "S6=F3; SIE=1"')
+        card = _card(row, 'SEC', '; '.join(f'{t}={sec}' for t, sec in exams.items()))
+        card['exams'] = exams
+        cards.append(card)
+    _check_ids(cards, bank)
+    return cards
+
+
 def topics(cards, line_order=(), names=None):
     """Ordered topic list for a deck: [{'key', 'name', 'line', 'count'}]. Also sets card['tkey'].
     Insurance decks sort by line then topic name; securities decks follow `names` (section key -> label)."""

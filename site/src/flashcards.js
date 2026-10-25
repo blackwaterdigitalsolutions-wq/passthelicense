@@ -37,7 +37,21 @@
     for(var id in m){if(byId[id]&&(m[id]==='g'||m[id]==='l'))marks[id]=m[id];}
     var o=load(K_OPTS);if(o)opts={def:o.def?1:0,sh:o.sh?1:0,sel:o.sel||'all'};
     run=validRun(load(K_RUN));
+    var link=/^#card=([A-Za-z0-9-]+)$/.exec(location.hash||'');
+    if(link&&byId[link[1]]){openCard(link[1]);return;}
     showSetup(false);
+  }
+  /* A link like flashcards/life-health#card=FC-L-001 (from the glossary and the quiz explanations) opens
+     that card's topic with the card first. It replaces any run in progress, and the hash is removed so
+     a reload does not start it again. */
+  window.addEventListener('hashchange',function(){
+    var link=/^#card=([A-Za-z0-9-]+)$/.exec(location.hash||'');
+    if(link&&byId[link[1]])openCard(link[1]);
+  });
+  function openCard(id){
+    var key=topics[byId[id].k].k;
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    startRun(key,selection(key),labelFor(key),id);
   }
   function validRun(r){
     if(!r||r.v!==1||!r.ids)return null;
@@ -118,8 +132,9 @@
   }
 
   /* ---------- a run ---------- */
-  function startRun(sel,ids,label){
+  function startRun(sel,ids,label,first){
     var order=opts.sh?shuffle(ids):ids.slice();
+    if(first){order=[first].concat(order.filter(function(x){return x!==first;}));}
     run={v:1,sel:sel,label:label,ids:ids.slice(),q:order,a:[],g:[],m:[],r:1,def:opts.def,sh:opts.sh,h:[]};
     save(K_RUN,run);
     showStudy(true);

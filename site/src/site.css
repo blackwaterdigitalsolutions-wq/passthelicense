@@ -835,3 +835,56 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 }
 @media (prefers-reduced-motion:reduce){.fc-card,.fc-bar i{transition:none}.fc-card.fc-turn{transform:none}}
 @media print{.fc,.fc-hint{display:none!important}}
+
+/* Glossary pages (issues #218, #467). The A-Z list is plain HTML; glossary.js adds search, the exam filter and
+   the A-Z / By topic switch. Letter links stay put while you scroll. */
+.gl-tools{display:grid;gap:14px;margin:6px 0 4px;padding:16px 18px;border:1px solid var(--line-strong);border-radius:12px;background:var(--wash)}
+.gl-tools[hidden]{display:none}
+.gl-search label{display:block;margin:0 0 6px;font-size:14px;font-weight:700}
+.gl-search input{width:100%;padding:12px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:17px}
+.gl-exams{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.gl-exams legend{width:100%;margin:0 0 6px;padding:0;font-size:14px;font-weight:700}
+.gl-chip{position:relative}
+.gl-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.gl-chip span{display:block;padding:7px 14px;border:2px solid var(--line-strong);border-radius:999px;background:var(--paper);font-size:15px;font-weight:700}
+.gl-chip input:checked + span{border-color:var(--ink);background:var(--hl-soft);color:var(--hl-soft-ink)}
+.gl-chip input:focus-visible + span{outline:3px solid #141b3d;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.gl-tabs{display:flex;gap:6px}
+.gl-tabs button{padding:8px 18px;border:2px solid var(--line-strong);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.gl-tabs button[aria-selected="true"]{border-color:var(--ink);background:var(--navy);color:#fff}
+:root[data-theme="dark"] .gl-tabs button[aria-selected="true"]{background:var(--hl);color:#141b3d}
+.gl-jump{position:sticky;top:62px;z-index:3;display:flex;flex-wrap:wrap;gap:2px 4px;margin:12px 0 0;padding:8px 0;background:var(--paper);border-bottom:1px solid var(--line)}
+.gl-jump a{min-width:30px;padding:3px 6px;border-radius:6px;text-align:center;font-weight:700;text-decoration:none}
+.gl-jump a:hover{background:var(--wash)}
+.gl-jump a[aria-disabled="true"]{color:var(--line-strong);pointer-events:none}
+.gl-count{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.gl-empty{margin:18px 0;font-weight:700}
+.gl-letter{margin:0 0 6px}
+.gl-letter > h2{margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink);font-family:var(--serif);font-size:30px;scroll-margin-top:120px}
+.gl-letter dl{margin:0}
+.gl-term{padding:14px 0;border-bottom:1px solid var(--line);scroll-margin-top:120px}
+.gl-term:target,.gl-term.gl-hit{background:var(--hl-soft);color:var(--hl-soft-ink);margin:0 -12px;padding:14px 12px;border-radius:8px}
+.gl-term dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.gl-name{font-family:var(--serif);font-size:20px;font-weight:700;color:inherit;text-decoration:none}
+.gl-name:hover{text-decoration:underline;text-underline-offset:3px}
+.gl-tags{display:inline-flex;flex-wrap:wrap;gap:4px}
+.gl-tags span{padding:1px 8px;border-radius:999px;background:var(--wash);color:var(--muted);font-size:12px;font-weight:700}
+.gl-term dd{margin:4px 0 0}
+.gl-term dd p{margin:0 0 6px;max-width:68ch}
+.gl-aka,.gl-also,.gl-links{font-size:14.5px;color:var(--muted)}
+.gl-term:target .gl-aka,.gl-term:target .gl-also,.gl-term:target .gl-links,.gl-hit .gl-aka,.gl-hit .gl-also,.gl-hit .gl-links{color:inherit}
+.gl-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.gl-study{font-weight:700}
+.gl-topics{margin:34px 0 0}
+.gl-topics[hidden]{display:none}
+.gl-group h3{margin:22px 0 4px;font-family:var(--serif);font-size:26px}
+.gl-topic{margin:16px 0 0;break-inside:avoid}
+.gl-topic h4{margin:0 0 6px;font-family:var(--body);font-size:16px}
+.gl-tl{columns:3 200px;column-gap:28px;margin:0;padding-left:18px}
+.gl-tl li{margin:0 0 3px;break-inside:avoid}
+@media (max-width:620px){
+  .gl-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  .gl-tabs button{flex:1}
+  .gl-name{font-size:19px}
+}
+@media print{.gl-tools,.gl-jump{display:none!important}}

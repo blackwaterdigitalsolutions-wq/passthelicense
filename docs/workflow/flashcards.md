@@ -143,3 +143,24 @@ first batch merges. They are not in the live banks.
 - Preview a fixture by hand:
   `python3 scripts/test_flashcards.py --browser-fixture /tmp/ptl-fc-fixture`, then serve
   `/tmp/ptl-fc-fixture/site/dist` with `python3 -m http.server`.
+
+## The glossary (issue #467)
+
+- Pages: `/glossary/life-health`, `/glossary/property-casualty` and one `/glossary/securities` for every securities
+  exam, plus a hub at `/glossary/`. Built from the same card banks as the flashcards (no separate content), by
+  `site/glossary.py` and `site/templates/glossary.html`; `site/src/glossary.js` adds the search.
+- Every term is in the page HTML (A-Z list with an anchor per term, then a "Browse by topic" index), so it works
+  without scripts and is readable by search engines. With scripts: instant search over terms, also-called names
+  and definitions; letter links that gray out when nothing matches; the A-Z / By topic switch; and, on the
+  securities page, an exam filter (SIE, Series 6, Series 7, ...) that also filters the topic view.
+- A card shows "Study this card" when a flashcard deck page exists for it (`/flashcards/<exam>#card=<ID>`
+  opens that card's topic with the card first), its source when it has one, and "See also" links for `Related`.
+- Gating is the same as the flashcards: a glossary is built once a bank has cards and stays `noindex`, out of
+  the sitemap and unlinked until the exam's `flashcards_live` flag is on. The securities glossary shows every
+  securities exam while none is live, and only live exams' cards (and filter chips) after the first one is.
+- Exam names and outline section names for the securities topic view are in `securities_outlines` in
+  `site/content/exams.json`. Series 6 uses its function names from `securities_defs`; add an exam's outline there
+  when that exam is set up. Cards whose exam has no outline entry show as "Section <n>".
+- Structured data: `DefinedTermSet` with each term's name and link (definitions are not repeated in the markup).
+- One hidden ad placeholder, `glossary-mid`, after the middle letter section.
+- Tests: `scripts/test_glossary_browser.cjs` runs in CI against the same fixture as the flashcard test.

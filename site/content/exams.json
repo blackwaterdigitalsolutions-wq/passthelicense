@@ -156,5 +156,37 @@
     }
    ]
   }
- ]
+ ],
+ "securities_outlines": {
+  "SIE": {
+   "name": "SIE",
+   "sections": {
+    "1": "Knowledge of capital markets",
+    "2": "Understanding products and their risks",
+    "3": "Understanding trading, customer accounts and prohibited activities",
+    "4": "Overview of the regulatory framework"
+   }
+  },
+  "S6": {
+   "name": "Series 6"
+  },
+  "S7": {
+   "name": "Series 7",
+   "sections": {
+    "F1": "Seeking business",
+    "F2": "Opening accounts",
+    "F3": "Investment information, recommendations and records",
+    "F4": "Transaction instructions and processing"
+   }
+  },
+  "S63": {
+   "name": "Series 63"
+  },
+  "S65": {
+   "name": "Series 65"
+  },
+  "S66": {
+   "name": "Series 66"
+  }
+ }
 }

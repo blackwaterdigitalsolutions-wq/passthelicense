@@ -1,0 +1,23 @@
+<div class="wrap gl" data-glossary data-exams="{exams_json}" data-total="{count}">
+  <div class="page-head">
+    {crumbs}
+    <h1>{name} glossary</h1>
+    <p class="lede">{count} plain-English definitions for the {scope}, A to Z. {study_line}</p>
+  </div>
+  <div class="gl-tools" data-tools hidden></div>
+  <div id="gl-az">
+    <nav class="gl-jump" aria-label="Jump to a letter">{jump}</nav>
+    <p class="gl-count" role="status" aria-live="polite">{count} terms</p>
+    <p class="gl-empty" hidden>No terms match. Try fewer or different words.</p>
+    {letters}
+  </div>
+  <section id="gl-topics" class="gl-topics">
+    <h2>Browse by topic</h2>
+    <p class="sub">{topics_intro}</p>
+    {topics}
+  </section>
+  <section class="block narrow prose" id="gl-next">
+    <h2>Keep studying</h2>
+    <ul>{next_links}</ul>{disclaimer}
+  </section>
+</div>
