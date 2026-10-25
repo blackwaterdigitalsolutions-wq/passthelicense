@@ -16,6 +16,7 @@ from state_applicability import validate as validate_applicability, coverage as 
 import lastmod
 import guide_format
 import flashcards
+import glossary
 import guide_thumbs
 import securities
 import jsmin
@@ -453,6 +454,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     states_h = 'State exams'
     col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
+    if 'data-glossary' in body:  # search, exam filter and the A-Z / By topic switch (issue #467)
+        qjs += f'<script defer src="{p}assets/glossary.js"></script>\n'
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
         qjs += f'<script defer src="{p}assets/flashcards.js"></script>\n'
     if 'data-quiz' in body and guide_page(GUIDE_FAILED):  # quiet results-screen link (issue #211)
@@ -1157,6 +1160,100 @@ if FC_BUILT:
         body, '', [crumb_schema([('flashcards/index.html', 'Flashcards')])], noindex=not _live)
     if not _live: HIDDEN_PAGES.add('flashcards/index.html')
 
+# ---------------------------------------------------------------- glossary pages (issues #218, #467)
+# One page per exam family from the same card banks as the flashcards: Life and Health, Property and Casualty, and
+# a single securities glossary for every securities exam. Built once a bank has cards; noindex, out of the sitemap
+# and unlinked until the exam's `flashcards_live` flag is on (the launch switch, issue #473). The securities page
+# shows only live exams' cards once any securities exam is live.
+OUTLINES = _exams_json.get('securities_outlines', {})
+SEC_ORDER = list(OUTLINES) or ['SIE', 'S6', 'S7', 'S63', 'S65', 'S66']
+def _sec_name(tag): return (OUTLINES.get(tag) or {}).get('name') or tag
+def _sec_label(tag, sec):
+    nm = ((OUTLINES.get(tag) or {}).get('sections') or {}).get(sec)
+    nm = nm or next((d['functions'][sec]['name'] for d in SECURITIES if d['prefix'] == tag and sec in d['functions']), '')
+    return (f'Section {sec}' if sec.isdigit() else sec) + (f': {nm}' if nm else '')
+def _sec_key(sec): return (0, int(sec), sec) if sec.isdigit() else (1, 0, sec)
+
+GLOSSARIES = []
+for _fd in FC_DECKS:
+    if _fd['cards'] and not _fd['securities']:
+        _items = glossary.entries(_fd['cards'])
+        _lines = []
+        for _t in _fd['topics']:
+            if _t['line'] not in [g['label'] for g in _lines]:
+                _lines.append({'label': _t['line'], 'exam': '', 'topics': []})
+            next(g for g in _lines if g['label'] == _t['line'])['topics'].append(
+                {'name': _t['name'], 'ids': [c['id'] for c in _fd['cards'] if c['tkey'] == _t['key']]})
+        GLOSSARIES.append({'slug': _fd['slug'], 'name': _fd['name'], 'title': f"{_fd['name']} Insurance Glossary", 'live': _fd['live'],
+                           'items': _items, 'groups': _lines, 'exams': [], 'securities': False, 'deck': _fd,
+                           'scope': f"{_fd['name']} insurance exam"})
+_sec_all = flashcards.load_securities_all(DATA, 'SEC_Cards.csv')
+if _sec_all:
+    _live_tags = {d['prefix'] for d in SECURITIES if d.get('flashcards_live')}
+    _cards = []
+    for c in _sec_all:
+        ex = {t: s for t, s in c['exams'].items() if not _live_tags or t in _live_tags}
+        if ex: _cards.append(dict(c, exams=ex))
+    if _cards:
+        _tags = [t for t in SEC_ORDER if any(t in c['exams'] for c in _cards)]
+        _groups = []
+        for t in _tags:
+            secs = sorted({c['exams'][t] for c in _cards if t in c['exams']}, key=_sec_key)
+            _groups.append({'label': _sec_name(t), 'exam': t, 'topics': [
+                {'name': _sec_label(t, sec), 'ids': [c['id'] for c in _cards if c['exams'].get(t) == sec]} for sec in secs]})
+        GLOSSARIES.append({'slug': 'securities', 'name': 'Securities', 'title': 'Securities Exams Glossary', 'live': bool(_live_tags),
+                           'items': glossary.entries(_cards), 'groups': _groups, 'securities': True, 'deck': None,
+                           'exams': [{'t': t, 'n': _sec_name(t)} for t in _tags],
+                           'scope': 'securities exams (' + ', '.join(_sec_name(t) for t in _tags) + ')'})
+
+_deck_pages = {fd['slug']: fd for fd in FC_BUILT}
+for gl in GLOSSARIES:
+    gl['page'] = f"glossary/{gl['slug']}.html"
+    def _study(t, gl=gl):
+        if not gl['securities']:
+            return f"../flashcards/{gl['slug']}.html#card={t['id']}"
+        for tag in SEC_ORDER:
+            slug_ = next((d['slug'] for d in SECURITIES if d['prefix'] == tag), None)
+            if tag in t['exams'] and slug_ in _deck_pages:
+                return f"../flashcards/{slug_}.html#card={t['id']}"
+        return ''
+    names = {x['t']: x['n'] for x in gl['exams']}
+    anchors = {t['id']: t for t in gl['items']}
+    ad = '<div class="ad-slot" data-ad="glossary-mid"></div>'
+    nxt = []
+    if gl['deck']: nxt.append(f'<li><a href="../flashcards/{gl["slug"]}.html">Study the {e(gl["name"])} flashcards</a></li>')
+    elif any(d['slug'] in _deck_pages for d in SECURITIES): nxt.append('<li><a href="../flashcards/index.html">Study with flashcards</a></li>')
+    prac = _fc_practice(gl['deck']) if gl['deck'] else ''
+    if prac: nxt.append(f'<li><a href="../{prac}">Take the {e(gl["name"])} practice test</a></li>')
+    elif gl['securities'] and LIVE_SECURITIES:
+        nxt += [f'<li><a href="../{d["page"]}">Take the {e(d["name"])} practice test</a></li>' for d in LIVE_SECURITIES]
+    body = body_template('glossary.html', name=e(gl['name']), count=len(gl['items']), scope=e(gl['scope']),
+        crumbs=crumbs('../', [('glossary/index.html', 'Glossary'), (None, gl['name'])]),
+        study_line='Use "Study this card" under any term to practice it as a flashcard.' if any(_study(t) for t in gl['items'][:1]) else '',
+        exams_json=e(json.dumps(gl['exams'], separators=(',', ':'))),
+        jump=glossary.jump_html(gl['items']), letters=glossary.letters_html(gl['items'], _study, names, ad),
+        topics=glossary.topics_html(gl['groups'], anchors),
+        topics_intro=('Grouped by each exam\'s content outline. Pick a term to jump to its definition.' if gl['securities']
+                      else 'Grouped the way the exam content is organized. Pick a term to jump to its definition.'),
+        next_links=''.join(nxt),
+        disclaimer='<p>Independent study material. Pass the License is not affiliated with FINRA or NASAA.</p>' if gl['securities'] else '')
+    FILES[gl['page']] = page(gl['page'], ttl(gl['title']),
+        f"Plain-English {gl['name'].lower()} glossary: {plural(len(gl['items']), 'term')} defined, A to Z, each with a flashcard. Search by word or browse by topic.",
+        body, '', [crumb_schema([('glossary/index.html', 'Glossary'), (gl['page'], gl['name'])]),
+                   glossary.structured_data(gl['title'], f"{SITE}/glossary/{gl['slug']}", gl['items'], f"{SITE}/glossary/{gl['slug']}")],
+        noindex=not gl['live'])
+    if not gl['live']: HIDDEN_PAGES.add(gl['page'])
+if GLOSSARIES:
+    _glive = [g for g in GLOSSARIES if g['live']]
+    _gcards = ''.join(
+        f'<a class="exam" href="{g["slug"]}.html"><span class="pill">{"Available" if g["live"] else "Preview"}</span><h2>{e(g["name"])}</h2>'
+        f'<p>{plural(len(g["items"]), "term")}, defined in plain English.</p><span class="go">Open the glossary</span></a>' for g in (_glive or GLOSSARIES))
+    body = body_template('glossary_hub.html', crumbs=crumbs('../', [(None, 'Glossary')]), glossaries=_gcards)
+    FILES['glossary/index.html'] = page('glossary/index.html', ttl('Insurance and Securities Exam Glossary'),
+        'Plain-English glossaries for insurance and securities licensing exams, with a flashcard for every term.',
+        body, '', [crumb_schema([('glossary/index.html', 'Glossary')])], noindex=not _glive)
+    if not _glive: HIDDEN_PAGES.add('glossary/index.html')
+
 # ---------------------------------------------------------------- 404
 body = body_template('404.html', cta_page=MAIN['page'] if len(EXAMS) == 1 else 'exams.html')
 # ---------------------------------------------------------------- retake rules by state (issue #210)
@@ -1218,7 +1315,7 @@ FILES = {f: clean_links(f, c) for f, c in FILES.items()}
 
 # ---------------------------------------------------------------- write
 if os.path.exists(DIST): shutil.rmtree(DIST)
-for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
+for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'glossary', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
 for f, c in FILES.items():
     if any(ord(ch) > 127 for ch in c):
         bad = sorted({ch for ch in c if ord(ch) > 127})
@@ -1234,6 +1331,10 @@ with open(os.path.join(SRC, 'flashcards.js'), encoding='utf-8') as _fh:  # study
     _fc_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'flashcards.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_fc_src))
+with open(os.path.join(SRC, 'glossary.js'), encoding='utf-8') as _fh:  # glossary search and views (issue #467)
+    _gl_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'glossary.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_gl_src))
 shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.js'))
 os.makedirs(os.path.join(DIST, 'assets', 'fonts'))
 for f in FONT_FILES:

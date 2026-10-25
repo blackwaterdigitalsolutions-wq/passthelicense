@@ -42,6 +42,13 @@ class CheckLinksTests(unittest.TestCase):
                          'undefined', 'None'):
             self.assertIn(expected, problems)
 
+    def test_key_value_fragments_are_page_state_not_anchors(self):
+        (self.dist / 'index.html').write_text(
+            '<a href="/next#card=FC-L-001">Study</a><a href="/next#absent">Wrong anchor</a>', encoding='utf-8')
+        problems = check(self.dist)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn('#absent', problems[0])
+
     def test_missing_css_asset_fails(self):
         (self.dist / 'assets' / 'logo.svg').unlink()
         self.assertIn('logo.svg', '\n'.join(check(self.dist)))

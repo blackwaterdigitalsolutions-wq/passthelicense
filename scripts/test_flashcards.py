@@ -46,15 +46,16 @@ def lh_cards():
             k = sum(n.values())
             out.append(dict(zip(LH, [f'FC-{line[0]}-{n[line]:03d}', line, topic, f'Test term {k:02d}',
                                      f'Synthetic definition number {k:02d} for the browser test.',
-                                     'Alt name ' + str(k) if k == 1 else '', '', '', '', ''])))
+                                     'Alt name ' + str(k) if k == 1 else '', 'Test term 01' if k == 2 else '', '', '', ''])))
     return out
 
 
 def s6_cards():
+    # a shared bank: each card says which exams it is for, so the glossary can filter by exam
+    tags = ['S6=F1; SIE=1', 'S6=F2; SIE=1', 'S6=F3; S7=F3', 'S6=F4', 'SIE=2', 'SIE=2; S7=F1', 'S7=F2', 'S6=F1; S7=F1; SIE=3']
     out = []
-    for i in range(1, 9):
-        sec = ('F1', 'F2', 'F3', 'F4')[i % 4]
-        out.append(dict(zip(SEC, [f'FC-SEC-{i:03d}', f'S6={sec}; SIE=1', f'Series term {i:02d}', f'Synthetic series definition {i:02d}.',
+    for i, tag in enumerate(tags, 1):
+        out.append(dict(zip(SEC, [f'FC-SEC-{i:03d}', tag, f'Series term {i:02d}', f'Synthetic series definition {i:02d}.',
                                   '', '', 'FINRA fixture', 'https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210', 'Regulation'])))
     return out
 
@@ -134,15 +135,24 @@ class Loader(unittest.TestCase):
             flashcards.load_general(self.dir, 'LH_Cards.csv', ['Life', 'Health'])
 
     def test_securities_slice_by_exam(self):
-        rows = s6_cards()
-        rows[0]['Exams'] = 'SIE=1'      # not a Series 6 card
-        write_csv(f'{self.dir}/SEC_Cards.csv', SEC, rows)
+        write_csv(f'{self.dir}/SEC_Cards.csv', SEC, s6_cards())
         functions = {k: {'name': 'Function ' + k} for k in ('F1', 'F2', 'F3', 'F4')}
         cards = flashcards.load_securities(self.dir, 'SEC_Cards.csv', 'S6', functions)
-        self.assertEqual(len(cards), 7)
+        self.assertEqual(len(cards), 5)       # the cards tagged S6; the rest belong to other exams
         topics = flashcards.topics(cards, names={k: f'{k}: Function {k}' for k in functions})
         self.assertEqual([t['name'] for t in topics], ['F1: Function F1', 'F2: Function F2', 'F3: Function F3', 'F4: Function F4'])
-        self.assertEqual(len(flashcards.load_securities(self.dir, 'SEC_Cards.csv', 'SIE', {'1': {'name': 'x'}})), 8)
+        self.assertEqual(len(flashcards.load_securities(self.dir, 'SEC_Cards.csv', 'SIE', {k: {'name': 'x'} for k in '123'})), 5)
+
+    def test_all_securities_cards_with_their_exams(self):
+        write_csv(f'{self.dir}/SEC_Cards.csv', SEC, s6_cards())
+        cards = flashcards.load_securities_all(self.dir, 'SEC_Cards.csv')
+        self.assertEqual(len(cards), 8)
+        self.assertEqual(cards[2]['exams'], {'S6': 'F3', 'S7': 'F3'})
+        rows = s6_cards()[:1]
+        rows[0]['Exams'] = 'S6'          # a tag with no section
+        write_csv(f'{self.dir}/SEC_Cards.csv', SEC, rows)
+        with self.assertRaises(ValueError):
+            flashcards.load_securities_all(self.dir, 'SEC_Cards.csv')
 
     def test_unknown_section_fails(self):
         write_csv(f'{self.dir}/SEC_Cards.csv', SEC, s6_cards())
@@ -157,6 +167,35 @@ class Loader(unittest.TestCase):
         for d in cfg['securities_defs']:
             flashcards.load_securities(str(ROOT / 'site/data'), 'SEC_Cards.csv', d['prefix'], d['functions'])
             self.assertIn('flashcards_live', d)
+
+
+class Glossary(unittest.TestCase):
+    def test_entries_sort_group_and_anchor(self):
+        import glossary
+        cards = [dict(id=f'X-{i}', term=t, definition='d', line='L', topic='T', aka=[], related=[], src='', url='')
+                 for i, t in enumerate(['beta', '12b-1 fee', 'Alpha', 'alpha!', 'Zebra'])]
+        items = glossary.entries(cards)
+        self.assertEqual([(t['term'], t['letter']) for t in items],
+                         [('12b-1 fee', '#'), ('Alpha', 'A'), ('alpha!', 'A'), ('beta', 'B'), ('Zebra', 'Z')])
+        self.assertEqual(len({t['anchor'] for t in items}), 5, 'anchors are unique even when two terms slug the same')
+        self.assertEqual(glossary.jump_html(items).count('<a '), 4)
+
+    def test_html_has_every_term_and_escapes(self):
+        import glossary
+        cards = [dict(id='X-1', term='Tom & Jerry <b>', definition='A "quote" & more', line='L', topic='T',
+                      aka=['TJ'], related=['Other'], src='Rule 1', url='https://example.com/r'),
+                 dict(id='X-2', term='Other', definition='Second', line='L', topic='T', aka=[], related=[], src='', url='')]
+        items = glossary.entries(cards)
+        out = glossary.letters_html(items, lambda t: f'../flashcards/x.html#card={t["id"]}')
+        self.assertIn('Tom &amp; Jerry &lt;b&gt;', out)
+        self.assertNotIn('<b>', out)
+        self.assertIn('Also called: TJ', out)
+        self.assertIn('See also: <a href="#other">Other</a>', out)
+        self.assertIn('href="../flashcards/x.html#card=X-1"', out)
+        self.assertIn('rel="nofollow noopener"', out)
+        ld = glossary.structured_data('Test', 'https://x/g', items, 'https://x/g')
+        self.assertEqual([t['name'] for t in ld['hasDefinedTerm']], ['Other', 'Tom & Jerry <b>'])
+        self.assertNotIn('description', ld['hasDefinedTerm'][0])
 
 
 if __name__ == '__main__':

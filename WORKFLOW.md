@@ -208,7 +208,7 @@ Applies to question waves, state facts batches, and any other sourced content.
   just before the licensing facts block), and `results` (quiz results screen,
   in `site/src/quiz.js`). Later additions, same rules: `guide-mid` (one per
   guide page) and `cards-below` (below the flashcard tool, never between
-  card flips; issue #466). When a change alters page layout, keep the slots in
+  card flips; issue #466) and `glossary-mid` (one per glossary page, #467). When a change alters page layout, keep the slots in
   sensible places relative to the new sections (not crowding new content, not
   doubled up on one screen). Do not fill a slot with an ad unit or unhide the
   slots -- AdSense is still under review. Muse's pipeline placement-checks

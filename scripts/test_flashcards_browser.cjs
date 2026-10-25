@@ -147,6 +147,23 @@ const DECK=origin+'/flashcards/life-health.html';
   await page.click('[data-act=reset]');await page.waitForSelector('.fc-picks');
   assert.match(await text('.fc-pick:has(input[value="all"]) small'),/^15 cards$/,'reset clears progress');
 
+  // ---------- deep link from the glossary: #card=ID opens that card's topic with the card first ----------
+  await page.evaluate(()=>localStorage.clear());   // earlier steps left shuffle on in the saved options
+  await page.goto(DECK+'?deep=1#card=FC-L-008');
+  await page.waitForSelector('.fc-card');
+  assert.equal((await face()).txt,'Test term 08','the linked card comes first');
+  assert.equal(await progress(),'0 of 4 learned','its whole topic is the run (Policy Types has 4 cards)');
+  assert.equal(await page.evaluate(()=>location.hash),'','the hash is removed so a reload does not restart it');
+  assert.equal(await page.evaluate(()=>location.search),'?deep=1');
+  await page.keyboard.press('ArrowRight');await page.waitForTimeout(260);
+  assert.equal((await face()).txt,'Test term 07','the rest of the topic follows');
+  await page.evaluate(()=>{location.hash='#card=FC-L-002';});   // a link followed while the tool is already open
+  await page.waitForSelector('.fc-card');await page.waitForTimeout(150);
+  assert.equal((await face()).txt,'Test term 02','a #card link works on a page that is already open');
+  await page.goto(DECK+'?fresh=1#card=NOPE');await page.waitForSelector('.fc-resume, .fc-picks');
+  assert.equal(await page.locator('.fc-card').count(),0,'an unknown card id just shows the setup screen');
+  await page.evaluate(()=>localStorage.clear());
+
   // ---------- pages around the tool ----------
   assert.ok(await page.locator('#in-the-deck li',{hasText:'Insurance Basics'}).count()>0,'deck list is in the page for search engines and no-JS readers');
   const robots=async u=>{await page.goto(origin+u);return page.locator('meta[name=robots]').count();};

@@ -109,7 +109,7 @@ def check(dist):
             problems.append(f'{where}: {raw!r}: {error}')
         elif not path.is_file():
             problems.append(f'{where}: missing {raw!r} ({path.relative_to(dist)})')
-        elif fragment and path in pages and fragment not in pages[path].anchors:
+        elif fragment and '=' not in fragment and path in pages and fragment not in pages[path].anchors:  # #key=value is page state, not an anchor (flashcards: #card=ID)
             problems.append(f'{where}: missing anchor #{fragment} in {path.relative_to(dist)}')
 
     for path, page in pages.items():
