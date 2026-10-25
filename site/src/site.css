@@ -73,6 +73,19 @@ nav.main a.cta:hover{background:var(--hl-2)}
   .theme-control{margin:12px 0 0;padding:8px 6px;justify-content:space-between}
 }
 @media (min-width:881px) and (max-width:960px){nav.main a{padding:8px 6px;font-size:14px}.theme-control{margin-left:2px}}
+/* With seven items (Flashcards joins the six once an exam's flashcards are live, issue #472) the full bar needs
+   about 1120px, so it folds into the Menu button earlier. Same rules as the 880px block above. */
+@media (min-width:881px) and (max-width:1120px){
+  header.top.nav-wide:not(.nav-ready){position:static}
+  header.top.nav-wide:not(.nav-ready) .wrap{flex-wrap:wrap}
+  .nav-wide nav.main{position:static;flex-direction:column;align-items:stretch;padding:8px 18px 16px;width:100%}
+  .nav-wide.nav-ready .menu-btn{display:block}
+  .nav-wide.nav-ready nav.main{display:none;position:absolute;left:0;right:0;top:100%;width:auto;background:var(--paper);border-bottom:2px solid var(--ink)}
+  .nav-wide.nav-ready nav.main.open{display:flex}
+  .nav-wide nav.main a{padding:12px 6px;font-size:17px}
+  .nav-wide nav.main a.cta{margin:8px 0 0;text-align:center}
+  .nav-wide .theme-control{margin:12px 0 0;padding:8px 6px;justify-content:space-between}
+}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;line-height:1.2}

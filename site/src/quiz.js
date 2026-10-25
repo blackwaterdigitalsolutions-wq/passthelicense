@@ -1114,13 +1114,24 @@
   var PROGRESS_FMT='passthelicense-progress';
   var ID_RE=/^(?:S6|[A-Z]{1,2}(?:-[A-Z]{2})?)-\d{1,4}$/,RUN_RE=/^ptl-run:\/[a-z0-9\/-]*(?:#\d+)?$/;
   function okRun(d){return validSavedRun(d,function(a){return Array.isArray(a)&&ID_RE.test(a[0])&&Array.isArray(a[1])?a[1].length:0;});}
+  // flashcard marks (issues #218, #472): per deck, card id -> 'g' (got it) or 'l' (still learning), saved by flashcards.js
+  var FC_KEY_RE=/^ptl-fc-marks:([a-z0-9-]{1,40})$/,FC_ID_RE=/^FC-[A-Z]{1,3}(?:-[A-Z]{2,3})?-\d{3,4}$/;
+  function okMarks(o){
+    if(!o||typeof o!=='object'||Array.isArray(o))return null;
+    var out={},n=0;
+    Object.keys(o).forEach(function(id){if(n<5000&&FC_ID_RE.test(id)&&(o[id]==='g'||o[id]==='l')){out[id]=o[id];n++;}});
+    return n?out:null;
+  }
+  function countMarks(fc){var n=0;Object.keys(fc||{}).forEach(function(k){n+=Object.keys(fc[k]).length;});return n;}
   function okHist(x){return x&&typeof x==='object'&&typeof x.exam==='string'&&typeof x.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}
   function collectProgress(){
-    var runs={},feedback=false;
-    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&RUN_RE.test(k)){var d=null;try{d=JSON.parse(localStorage.getItem(k));}catch(e){}if(okRun(d))runs[k.slice(8)]=d;}}
+    var runs={},feedback=false,fc={};
+    try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),fm=k&&FC_KEY_RE.exec(k);
+      if(fm){var mk=null;try{mk=okMarks(JSON.parse(localStorage.getItem(k)));}catch(e){}if(mk)fc[fm[1]]=mk;}
+      else if(k&&RUN_RE.test(k)){var d=null;try{d=JSON.parse(localStorage.getItem(k));}catch(e){}if(okRun(d))runs[k.slice(8)]=d;}}
       feedback=!!localStorage.getItem('ptl-feedback');}catch(e){}
     return {format:PROGRESS_FMT,v:1,saved:new Date().toISOString(),
-      missed:loadMissed().filter(function(id){return typeof id==='string'&&ID_RE.test(id);}),history:loadHist(),runs:runs,feedback:feedback};
+      missed:loadMissed().filter(function(id){return typeof id==='string'&&ID_RE.test(id);}),history:loadHist(),runs:runs,feedback:feedback,flashcards:fc};
   }
   // Returns {added:{...}} or throws a plain-English message.
   function mergeProgress(text){
@@ -1128,7 +1139,7 @@
     try{d=JSON.parse(text);}catch(e){throw 'This file could not be read. Pick the .json file you saved with "Save my progress".';}
     if(!d||d.format!==PROGRESS_FMT)throw 'This is not a Pass the License progress file. Pick the file you saved with "Save my progress".';
     if(d.v!==1)throw 'This progress file is from a newer version of the site. Reload this page and try again.';
-    var added={missed:0,history:0,runs:0,skippedRuns:0},failed=false;
+    var added={missed:0,history:0,runs:0,skippedRuns:0,cards:0},failed=false;
     function put(k,v){try{localStorage.setItem(k,v);if(localStorage.getItem(k)!==v)failed=true;}catch(e){failed=true;}}
     // missed: union, newest kept within the 500 cap
     var have=loadMissed(),inMissed={};have.forEach(function(id){inMissed[id]=1;});
@@ -1150,6 +1161,17 @@
       if(cur&&Number.isFinite(cur.at)&&cur.at>=r.at)return;
       put(k,JSON.stringify(r));added.runs++;
     });
+    // flashcard marks: per deck, a card that is not marked here is added, and "got it" beats "still learning"
+    var fcIn=d.flashcards&&typeof d.flashcards==='object'&&!Array.isArray(d.flashcards)?d.flashcards:{};
+    Object.keys(fcIn).forEach(function(deck){
+      if(!/^[a-z0-9-]{1,40}$/.test(deck))return;
+      var inc=okMarks(fcIn[deck]);if(!inc)return;
+      var key='ptl-fc-marks:'+deck,cur=null;try{cur=JSON.parse(localStorage.getItem(key)||'null');}catch(e){}
+      cur=cur&&typeof cur==='object'&&!Array.isArray(cur)?cur:{};
+      var changed=0;
+      Object.keys(inc).forEach(function(id){if(!cur[id]){cur[id]=inc[id];changed++;}else if(cur[id]==='l'&&inc[id]==='g'){cur[id]='g';changed++;}});
+      if(changed){put(key,JSON.stringify(cur));added.cards+=changed;}
+    });
     if(d.feedback===true){var had=false;try{had=!!localStorage.getItem('ptl-feedback');}catch(e){}if(!had)put('ptl-feedback','1');}
     if(failed)throw 'This browser would not save the progress (storage may be full, blocked, or in a private window). Nothing you had before was removed.';
     return added;
@@ -1158,15 +1180,15 @@
     var status=box.querySelector('[data-pt-status]'),count=box.querySelector('[data-pt-count]'),file=box.querySelector('[data-pt-file]');
     function say(msg,bad){status.textContent=msg;status.className='pt-status'+(bad?' bad':' ok');}
     function showCount(){
-      var p=collectProgress(),n=Object.keys(p.runs).length;
-      count.textContent=(p.missed.length||p.history.length||n)?'On this device: '+plural(p.missed.length,'missed question')+', '+plural(p.history.length,'recent score')+', '+plural(n,'unfinished test')+'.':'Nothing is saved on this device yet. Take a practice test first.';
+      var p=collectProgress(),n=Object.keys(p.runs).length,fcN=countMarks(p.flashcards);
+      count.textContent=(p.missed.length||p.history.length||n||fcN)?'On this device: '+plural(p.missed.length,'missed question')+', '+plural(p.history.length,'recent score')+', '+plural(n,'unfinished test')+(fcN?', '+plural(fcN,'flashcard')+' marked':'')+'.':'Nothing is saved on this device yet. Take a practice test first.';
     }
     var storageOk=true;try{localStorage.setItem('ptl-probe','1');localStorage.removeItem('ptl-probe');}catch(e){storageOk=false;}
     if(!storageOk)say('This browser is blocking saved data (often a private window or a privacy setting), so progress cannot be saved or loaded here.',true);
     showCount();
     box.querySelector('[data-pt-save]').addEventListener('click',function(){
       var p=collectProgress(),n=Object.keys(p.runs).length;
-      if(!p.missed.length&&!p.history.length&&!n){say('Nothing to save yet. Take a practice test on this device first.',true);return;}
+      if(!p.missed.length&&!p.history.length&&!n&&!countMarks(p.flashcards)){say('Nothing to save yet. Take a practice test on this device first.',true);return;}
       try{
         var blob=new Blob([JSON.stringify(p)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
         a.href=url;a.download='pass-the-license-progress-'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();
@@ -1182,8 +1204,9 @@
         try{
           var a=mergeProgress(String(rd.result||''));
           var parts=[plural(a.missed,'missed question'),plural(a.history,'score'),plural(a.runs,'unfinished test')];
+          if(a.cards)parts.push(plural(a.cards,'flashcard mark'));
           var skipped=a.skippedRuns?' '+plural(a.skippedRuns,'unfinished test')+(a.skippedRuns===1?' was':' were')+' skipped (older than 30 days or damaged).':'';
-          say((a.missed||a.history||a.runs?'Loaded. Added '+parts.join(', ')+'.':'This device already had everything in that file, so nothing new was added.')+skipped);
+          say((a.missed||a.history||a.runs||a.cards?'Loaded. Added '+parts.join(', ')+'.':'This device already had everything in that file, so nothing new was added.')+skipped);
         }catch(err){say(typeof err==='string'?err:'This file could not be loaded.',true);}
         file.value='';showCount();
       };

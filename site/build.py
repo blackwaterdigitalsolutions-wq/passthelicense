@@ -131,6 +131,11 @@ for _d in SECURITIES:
     FC_DECKS.append({'slug': _d['slug'], 'name': _d['name'], 'desc': _d['desc'], 'live': bool(_d.get('flashcards_live')),
                      'cards': _cs, 'topics': flashcards.topics(_cs, names=_names), 'practice': _d['slug'], 'securities': True})
 
+# Which flashcard decks the rest of the site may mention. Nav, footer, exams page, home page, topic pages and the
+# progress page link to flashcards and the glossary only for decks whose exam has `flashcards_live` on (issue #472).
+FC_LIVE_DECKS = [fd for fd in FC_DECKS if fd['cards'] and fd['live']]
+FC_LIVE = bool(FC_LIVE_DECKS)
+
 def securities_pages(d):
     """Issue #438: the hub plus any function study pages (#437, `function_pages` in exams.json, F-key -> page),
     as (page, function key or None). Sitemap lastmod and resume routes read this so new pages wire in on their own."""
@@ -391,6 +396,7 @@ MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidde
         '<circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/>'
         '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 NAV = [('index.html', 'Home'), ('exams.html', 'Exams'), ('states.html', 'States'), ('topics.html', 'Study topics')] + \
+      ([('flashcards/index.html', 'Flashcards')] if FC_LIVE else []) + \
       ([('guides/index.html', 'Guides')] if GUIDES_LIVE else []) + [('about.html', 'About')]
 MAIN = EXAMS[0]
 
@@ -466,6 +472,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
                     GA_SCRIPT=GA_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
                     col_states=col_states, col_topics=col_topics, year=TODAY.year,
                     col_guides=f'<a href="{p}guides/index.html">Guides</a>' if GUIDES_LIVE else '',
+                    nav_class=' nav-wide' if len(NAV) >= 7 else '',
+                    col_cards=f'<a href="{p}flashcards/index.html">Flashcards</a><a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else '',
                     bw_credit_footer=bw_credit(p, on_dark=True), qjs=qjs,
                     EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
 
@@ -614,6 +622,10 @@ def _state_law_status(x):
 home_faqs = [(f['q'], fill(f['a'], state_law_status='. '.join(_state_law_status(x) for x in EXAMS))) for f in FAQS['home']]
 # Home page study links: one card per Line (Life, Health, Property, Casualty) instead of every topic,
 # pointing at that Line's section of the topics page. Topic pages stay linked from topics.html.
+home_cards_line = ''  # flashcards and glossary under "Study by topic", once an exam's flashcards are live (issue #472)
+if FC_LIVE:
+    _cl = ' &middot; '.join(f'<a href="flashcards/{fd["slug"]}.html">{e(fd["name"])}</a>' for fd in FC_LIVE_DECKS)
+    home_cards_line = f'</p><p class="note">Prefer flashcards? {_cl}. Or look up a word in the <a href="glossary/index.html">glossary</a>.'
 home_topic_links = ''.join(
     f'<a href="topics.html#{slugify(line)}">{e(line)}<span>{plural(len(ts), "topic")}, {plural(sum(t["n"] for t in ts), "question")}</span></a>'
     for x in EXAMS for line in x['all_lines'] for ts in [[t for t in TOPICS if t['line'] == line]] if ts)
@@ -651,7 +663,7 @@ body = body_template('home.html',
     more_exams=more_exams, securities_line=f'<p class="small">{securities_line}</p>' if securities_line else '', state_law_all=state_law_all(''),
     testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
     topics_scope='the ' + MAIN['name'].lower() + ' exam' if len(EXAMS) == 1 else 'each exam',
-    home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs),
+    home_topic_links=home_topic_links, home_cards=home_cards_line, home_faqs_html=faq_html(home_faqs),
     home_author=('<section class="block narrow">' + author_box('', 64, 'Who is behind this site',
         'Started Pass the License because good, free practice questions were hard to find when he was studying.', 'about.html#author') + '</section>') if AUTHOR_LIVE else '')
 FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Tests'),
@@ -760,6 +772,15 @@ for d in LIVE_SECURITIES:
             body, 'topics.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name']), (fname, label)])])
 
 # ---------------------------------------------------------------- topic pages
+def topic_cards_link(t, x, p):
+    """Link from a topic page to that topic's flashcards, when its exam's flashcards are live (issue #472)."""
+    fd = next((d for d in FC_LIVE_DECKS if d['slug'] == x['slug']), None)
+    key = flashcards.slug(f"{t['line']}-{t['sec']}")
+    tp = next((c for c in (fd['topics'] if fd else []) if c['key'] == key), None)
+    if not tp: return ''
+    return (f'<p class="cards-link"><a class="btn ghost" href="{p}flashcards/{fd["slug"]}.html#topic={key}">'
+            f'Flashcards for this topic <span class="muted">{plural(tp["count"], "card")}</span></a></p>')
+
 for t in TOPICS:
     fname = f"topics/{t['slug']}.html"
     p = '../'
@@ -773,7 +794,7 @@ for t in TOPICS:
         crumbs=crumbs(p, [('topics.html', 'Study topics'), (f"topics.html#{x['slug']}", x['name']), (None, t['sec'])]),
         sec=e(t['sec']), slug=t['slug'], blurb=e(blurb), exam_slug=x['slug'], line=e(t['line']), sec_lower=e(t['sec'].lower()),
         study_list=study_list(qs), p=p, next_slug=nxt['slug'], next_sec=e(nxt['sec']), full=full,
-        full_label_lower=e(full_label.lower()))
+        full_label_lower=e(full_label.lower()), cards_link=topic_cards_link(t, x, p))
     FILES[fname] = page(fname, ttl(f"{t['sec']} Practice Questions | {t['line']} Exam"),
         f"{t['n']} free {t['line'].lower()} insurance exam practice {noun(t['n'], 'question')} on {t['sec'].lower()}, with answers and explanations.",
         body, 'topics.html', [crumb_schema([('topics.html', 'Study topics'), (fname, t['sec'])])])
@@ -919,7 +940,24 @@ FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests 
     body, 'states.html', [crumb_schema([('states.html', 'States')])])
 
 # ---------------------------------------------------------------- exams
-body = body_template('exams.html', crumbs=crumbs('', [(None, 'All exams')]), exam_cards=exam_cards(''), CONTACT=CONTACT)
+def study_tools_section():
+    """Flashcards and glossary for each live exam (issue #472). Empty until an exam's flashcards go live."""
+    if not FC_LIVE: return ''
+    tiles = ''.join(
+        f'<a class="exam" href="flashcards/{fd["slug"]}.html"><span class="pill">Flashcards</span><h3>{e(fd["name"])}</h3>'
+        f'<p>{plural(len(fd["cards"]), "plain-English card")}, with a progress bar and drilling for the ones you miss.</p><span class="go">Start studying</span></a>'
+        for fd in FC_LIVE_DECKS)
+    # a glossary is live whenever its flashcard deck is; the securities glossary covers every live securities exam
+    tiles += ''.join(
+        f'<a class="exam" href="glossary/{fd["slug"]}.html"><span class="pill">Glossary</span><h3>{e(fd["name"])} terms</h3>'
+        f'<p>{plural(len(fd["cards"]), "term")} defined in plain English, with search.</p><span class="go">Open the glossary</span></a>'
+        for fd in FC_LIVE_DECKS if not fd['securities'])
+    if any(fd['securities'] for fd in FC_LIVE_DECKS):
+        tiles += ('<a class="exam" href="glossary/securities.html"><span class="pill">Glossary</span><h3>Securities terms</h3>'
+                  '<p>Terms for every securities exam, defined in plain English, with search and an exam filter.</p><span class="go">Open the glossary</span></a>')
+    return ('<section class="block"><h2>Flashcards and glossary</h2><p class="sub">Learn the vocabulary of the exam, then test yourself.</p>'
+            f'<div class="exams">{tiles}</div></section>')
+body = body_template('exams.html', crumbs=crumbs('', [(None, 'All exams')]), exam_cards=exam_cards(''), CONTACT=CONTACT, study_tools=study_tools_section())
 FILES['exams.html'] = page('exams.html', 'Insurance and Securities Licensing Exam Practice Tests | Pass the License',
     'Free practice tests for insurance licensing exams' + ''.join(f' and the {d["name"]}' for d in LIVE_SECURITIES) +
     ', with explanations for every answer and more securities exams coming soon.',
@@ -940,7 +978,7 @@ FILES['contact.html'] = page('contact.html', 'Contact | Pass the License', 'Cont
     body, '', [crumb_schema([('contact.html', 'Contact')])])
 
 # ---------------------------------------------------------------- move progress (issue #296)
-body = body_template('progress.html', crumbs=crumbs('', [(None, 'Move your progress')]))
+body = body_template('progress.html', crumbs=crumbs('', [(None, 'Move your progress')]), fc_progress=', the flashcards you have marked' if FC_LIVE else '')
 FILES['progress.html'] = page('progress.html', 'Move Your Progress to Another Device | Pass the License',
     'Save your Pass the License practice progress to a file and load it on another phone or computer. No account needed.',
     body, '', [crumb_schema([('progress.html', 'Move your progress')])])
