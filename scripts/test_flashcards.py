@@ -4,7 +4,7 @@
     python3 scripts/test_flashcards.py --browser-fixture DIR    # build a full site with synthetic cards in DIR
 
 All sample cards are synthetic and live only in temporary directories; they are never written to the
-real banks. The fixture turns Life and Health flashcards live and leaves Series 6 as a hidden preview,
+real banks. The fixture turns Life and Health and Property and Casualty flashcards live and leaves Series 6 as a hidden preview,
 so the browser test can check both states.
 """
 import csv
@@ -50,6 +50,17 @@ def lh_cards():
     return out
 
 
+def pc_cards():
+    """Six synthetic Property and Casualty cards. The terms are real ones that appear in genuine question
+    explanations, so the quiz term-link test can use the real question bank."""
+    rows = [('FC-P-001', 'Property', 'Insurance Basics', 'Peril', ''), ('FC-P-002', 'Property', 'Insurance Basics', 'Deductible', ''),
+            ('FC-P-003', 'Property', 'Dwelling Policies', 'Replacement cost', ''),
+            ('FC-P-004', 'Property', 'Property Policy Structure', 'Actual cash value', 'ACV'),
+            ('FC-C-001', 'Casualty', 'Liability Basics', 'Negligence', ''), ('FC-C-002', 'Casualty', 'Auto Physical Damage', 'Subrogation', '')]
+    return [dict(zip(LH, [i, line, topic, term, f'Synthetic definition of {term.lower()} for the browser test.', aka, '', '', '', '']))
+            for i, line, topic, term, aka in rows]
+
+
 def s6_cards():
     # a shared bank: each card says which exams it is for, so the glossary can filter by exam
     tags = ['S6=F1; SIE=1', 'S6=F2; SIE=1', 'S6=F3; S7=F3', 'S6=F4', 'SIE=2', 'SIE=2; S7=F1', 'S7=F2', 'S6=F1; S7=F1; SIE=3']
@@ -68,10 +79,11 @@ def browser_fixture(target):
         pass
     write_csv(target / 'site/data/LH_Cards.csv', LH, lh_cards())
     write_csv(target / 'site/data/SEC_Cards.csv', SEC, s6_cards())
+    write_csv(target / 'site/data/PC_Cards.csv', LH, pc_cards())
     cfg = target / 'site/content/exams.json'
     data = json.loads(cfg.read_text())
     for d in data['exam_defs']:
-        d['flashcards_live'] = d['slug'] == 'life-health'
+        d['flashcards_live'] = d['slug'] in ('life-health', 'property-casualty')
     for d in data['securities_defs']:
         d['flashcards_live'] = False
     cfg.write_text(json.dumps(data))
