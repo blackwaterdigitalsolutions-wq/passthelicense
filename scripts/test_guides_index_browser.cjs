@@ -1,5 +1,6 @@
-// Issue #477: the guides index has a masthead with the exam roadmap and a card with a thumbnail
-// for every listed guide. Build and serve site/dist at localhost:8765, then run with Playwright.
+// Issues #477, #487: the guides front page is an editorial layout: a quiet masthead, a list of guides with a
+// cover picture, and a side rail with the exam path, the author and two tools. Build and serve site/dist at
+// localhost:8765, then run with Playwright.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
@@ -11,6 +12,11 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   const page=await browser.newPage({viewport:{width:1280,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const reachable=async(href)=>{
+    const url=new URL(href,origin+'/guides/index.html');
+    if(!/\.[a-z]+$/.test(url.pathname))url.pathname+='.html';  // the site uses clean URLs; the test server needs the file name
+    return (await page.request.get(url.href)).status();
+  };
   for(const [width,theme] of [[1280,'light'],[1280,'dark'],[360,'light']]){
     const label=`${width}px ${theme}`;
     errors.length=0;
@@ -20,43 +26,48 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.reload();
     assert.equal(await page.evaluate(()=>document.documentElement.getAttribute('data-theme')),theme,label+': theme applied');
     assert.equal((await page.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Insurance exam guides',label+': h1');
-    // roadmap: four numbered stops, each linking to a real guide page
-    const stops=page.locator('.roadmap li');
-    assert.equal(await stops.count(),4,label+': roadmap stops');
-    for(let i=0;i<4;i++){
-      const a=stops.nth(i).locator('a');
-      assert.equal(await a.count(),1,label+': roadmap stop '+(i+1)+' links to a guide');
-      const href=await a.getAttribute('href');
-      const url=new URL(href,origin+'/guides/index.html');
-      if(!/\.[a-z]+$/.test(url.pathname))url.pathname+='.html';  // the site uses clean URLs; the test server needs the file name
-      const res=await page.request.get(url.href);
-      assert.equal(res.status(),200,label+': '+href);
-    }
-    // every guide tile has decorative art, a title, a summary and a reading time
-    const tiles=page.locator('.gtile');
-    const n=await tiles.count();
-    assert.ok(n>=6,label+': expected guide and tool tiles, got '+n);
+    // headlines use the serif and the masthead is quiet (no navy block)
+    assert.match(await page.evaluate(()=>getComputedStyle(document.querySelector('h1')).fontFamily),/Source Serif 4/,label+': serif headline');
+    assert.equal(await page.locator('.gf-head').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)',label+': masthead has no filled block');
+    // the list: every guide has a cover picture, kicker, serif title, summary and reading time, and links to a real page
+    const rows=page.locator('.gf-row');
+    const n=await rows.count();
+    assert.equal(n,4,label+': four guides listed');
     for(let i=0;i<n;i++){
-      const t=tiles.nth(i);
-      assert.equal(await t.locator('.gtile-art svg[aria-hidden="true"]').count(),1,label+': tile '+i+' art');
-      assert.ok((await t.locator('h3').innerText()).trim().length>5,label+': tile '+i+' title');
-      assert.ok((await t.locator('.gsum').innerText()).trim().length>10,label+': tile '+i+' summary');
-      const box=await t.locator('.gtile-art').boundingBox();
-      assert.ok(Math.abs(box.width/box.height-2)<0.05,label+': tile '+i+' art is 2:1, got '+(box.width/box.height).toFixed(2));
+      const r=rows.nth(i);
+      assert.equal(await r.locator('.gf-thumb svg[aria-hidden="true"]').count(),1,label+': row '+i+' picture');
+      assert.ok((await r.locator('.gf-kick').textContent()).trim().length>3,label+': row '+i+' kicker');
+      assert.ok((await r.locator('h3').textContent()).trim().length>5,label+': row '+i+' title');
+      assert.ok((await r.locator('.gf-sum').textContent()).trim().length>10,label+': row '+i+' summary');
+      assert.match(await r.locator('.gf-meta').textContent(),/\d+ min read/,label+': row '+i+' reading time');
+      assert.equal(await reachable(await r.getAttribute('href')),200,label+': row '+i+' link');
     }
-    assert.ok(await page.locator('.gmeta',{hasText:'min read'}).count()>=4,label+': reading times');
-    // no sideways scroll, nothing wider than the screen
+    assert.deepEqual(await page.locator('.gf-stage').allTextContents(),['Exam week','After the exam'],label+': stage headings');
+    // the rail: four path stops that link to guides, the author, and two working tools
+    const stops=page.locator('.gf-path li');
+    assert.equal(await stops.count(),4,label+': exam path stops');
+    for(let i=0;i<4;i++)assert.equal(await reachable(await stops.nth(i).locator('a').getAttribute('href')),200,label+': path stop '+(i+1));
+    assert.match(await page.locator('.gf-author').textContent(),/Trevor J\. Phillips/,label+': author block');
+    const tools=page.locator('.gf-tools a');
+    assert.equal(await tools.count(),2,label+': two tools');
+    for(let i=0;i<2;i++)assert.equal(await reachable(await tools.nth(i).getAttribute('href')),200,label+': tool '+i);
+    // layout: rail beside the list on desktop and below it on phones; nothing wider than the screen
+    const pos=await page.evaluate(()=>{const m=document.querySelector('.gf-main').getBoundingClientRect(),r=document.querySelector('.gf-rail').getBoundingClientRect();return {beside:r.left>=m.right-1,below:r.top>=m.bottom-1};});
+    if(width>900)assert.equal(pos.beside,true,label+': rail beside the list');
+    else assert.equal(pos.below,true,label+': rail below the list');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),label+': horizontal overflow');
-    // one column on phones, two on desktop
-    const cols=await page.evaluate(()=>getComputedStyle(document.querySelector('.guide-grid')).gridTemplateColumns.split(' ').length);
-    assert.equal(cols,width<=700?1:2,label+': grid columns');
+    const thumb=await page.locator('.gf-thumb').first().boundingBox();
+    assert.ok(Math.abs(thumb.width/thumb.height-1.5)<0.05,label+': cover picture is 3:2');
     assert.deepEqual(errors,[],label+': page errors');
   }
-  // next and related guide cards carry a thumbnail too
+  // article pages: serif headings, and the next and related cards carry a cover picture
   await page.setViewportSize({width:1280,height:900});
   await page.goto(origin+'/guides/insurance-exam-week-before.html');
-  assert.ok(await page.locator('.next-guide .guide-card .gc-art svg').count()===1,'next guide card has a thumbnail');
-  assert.ok(await page.locator('.related .guide-card .gc-art svg').count()>=1,'related guide card has a thumbnail');
+  assert.match(await page.evaluate(()=>getComputedStyle(document.querySelector('.guide .mast h1')).fontFamily),/Source Serif 4/,'article headline is serif');
+  assert.match(await page.evaluate(()=>getComputedStyle(document.querySelector('.guide-text h2')).fontFamily),/Source Serif 4/,'article section headings are serif');
+  assert.equal(await page.locator('.next-guide .guide-card .gc-art svg').count(),1,'next guide card has a picture');
+  assert.ok(await page.locator('.related .guide-card .gc-art svg').count()>=1,'related guide card has a picture');
+  assert.ok(await page.evaluate(()=>document.fonts.check('700 20px "Source Serif 4"')),'serif font file loads');
   await browser.close();
-  console.log('Guides index roadmap, tiles, thumbnails and layout checks passed.');
+  console.log('Guides front page list, rail, serif headings and layout checks passed.');
 })().catch(e=>{console.error(e);process.exit(1);});

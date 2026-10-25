@@ -5,6 +5,8 @@
 @font-face{font-family:"Lexend";font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/lexend-400.woff2) format("woff2")}
 @font-face{font-family:"Lexend";font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/lexend-700.woff2) format("woff2")}
 @font-face{font-family:"Bricolage Grotesque";font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/bricolage-grotesque-700.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/source-serif-4-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Bricolage Grotesque";font-weight:800;font-style:normal;font-display:swap;src:url(/assets/fonts/bricolage-grotesque-800.woff2) format("woff2")}
 :root{
   color-scheme:light;
@@ -14,6 +16,7 @@
   --ok:#137a4b; --ok-bg:#e2f3e9; --bad:#c42d24; --bad-bg:#fde8e6; --on-answer:#ffffff;
   --pencil:#1d2b6b; --mark:#1d2b6b;
   --head:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
   --body:"Lexend",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 :root[data-theme="dark"]{
@@ -576,7 +579,7 @@ details.secondary>:last-child{margin-bottom:18px}
   background-size:22px 22px;-webkit-mask-image:linear-gradient(225deg,#000 35%,transparent 80%);mask-image:linear-gradient(225deg,#000 35%,transparent 80%)}
 .guide .mast > *{position:relative;z-index:1}
 .guide .kicker{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--hl)}
-.guide .mast h1{font-size:clamp(28px,4.4vw,40px);line-height:1.06;max-width:21ch;color:#fff}
+.guide .mast h1{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;font-size:clamp(28px,4.4vw,40px);line-height:1.12;max-width:22ch;color:#fff}
 .guide .mast h1 .mk{color:var(--hl)}
 .timeline{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:16px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.18)}
 .timeline .lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
@@ -592,14 +595,14 @@ details.secondary>:last-child{margin-bottom:18px}
 .guide-body{padding-right:calc(var(--rail-w) + var(--rail-gap));
   background:linear-gradient(var(--line),var(--line)) no-repeat calc(100% - var(--rail-w) - var(--rail-gap)/2) 0/1px 100%}
 .guide-text{font-size:17px;line-height:1.75}
-.guide-text h2{font-size:26px;margin:30px 0 8px;padding-top:14px;scroll-margin-top:90px;
+.guide-text h2{font-family:var(--serif);font-weight:700;letter-spacing:-.005em;font-size:26px;margin:30px 0 8px;padding-top:14px;scroll-margin-top:90px;
   background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 0/32px 5px}
-.guide-text h3{font-size:19px;margin:20px 0 4px;color:var(--navy-2)}
+.guide-text h3{font-family:var(--serif);font-weight:600;font-size:19px;margin:20px 0 4px;color:var(--navy-2)}
 :root[data-theme="dark"] .guide-text h3{color:var(--ink)}
 .guide-text ul,.guide-text ol{padding-left:22px;margin:0 0 14px}
 .guide-text li{margin:0 0 6px}
 .guide-text .lede{font-size:19px}
-.guide-text .lede::first-letter{float:left;font-family:var(--head);font-weight:800;font-size:64px;line-height:.82;color:var(--navy-2);margin:7px 10px 0 0}
+.guide-text .lede::first-letter{float:left;font-family:var(--serif);font-weight:700;font-size:64px;line-height:.82;color:var(--navy-2);margin:7px 10px 0 0}
 :root[data-theme="dark"] .guide-text .lede::first-letter{color:var(--hl)}
 .guide-text .note{background:var(--wash);border-left:5px solid var(--navy);border-radius:0 12px 12px 0;padding:12px 16px;margin:18px 0}
 .guide-text .note p{margin:0}
@@ -623,7 +626,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .rail.navy .rh{color:var(--hl)}
 .rail.navy a{color:#c9d2ff}
 .rail.quote{border-top:6px solid var(--hl);padding-top:12px}
-.rail.quote p{font-family:var(--head);font-weight:700;font-size:21px;line-height:1.28;color:var(--navy-2)}
+.rail.quote p{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.3;color:var(--navy-2)}
 :root[data-theme="dark"] .rail.quote p{color:var(--ink)}
 .rail.quote .by{font-size:13px;color:var(--muted)}
 .rail.quote .by::before{content:"";display:inline-block;width:18px;height:2px;background:var(--muted);vertical-align:middle;margin-right:8px}
@@ -654,64 +657,74 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .next-guide{margin:28px 0 0}
 .next-guide > .muted{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .related{margin:28px 0 0}
-.related h2{font-size:22px;margin:0 0 10px}
-/* Next and related guide cards: a small thumbnail beside the title (issue #477) */
-.guide-card{display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:12px;margin:0 0 10px;overflow:hidden;color:inherit;text-decoration:none;background:var(--paper)}
-.guide-card:hover{box-shadow:3px 3px 0 var(--ink);text-decoration:none}
-.guide-card .gc-art{flex:none;display:block;width:150px;background:#1d2b6b;border-right:2px solid var(--ink)}
-.guide-card .gc-art svg{display:block;width:100%;height:100%}
+.related h2{font-size:22px;margin:0 0 10px;font-family:var(--serif);font-weight:700}
+/* Next and related guide cards: a quiet bordered row with the cover picture beside the title (issues #477, #487) */
+.guide-card{display:flex;align-items:stretch;border:1px solid var(--line-strong);border-radius:10px;margin:0 0 10px;overflow:hidden;color:inherit;text-decoration:none;background:var(--paper)}
+.guide-card:hover{border-color:var(--ink);text-decoration:none}
+.guide-card:hover strong{text-decoration:underline;text-underline-offset:3px}
+.guide-card .gc-art{flex:none;position:relative;display:block;width:132px;background:#1d2b6b}
+.guide-card .gc-art svg{position:absolute;inset:0;display:block;width:100%;height:100%}
 .guide-card .gc-txt{display:block;min-width:0;padding:12px 18px}
-.guide-card strong{display:block;font-family:var(--head);font-size:18px;color:var(--link)}
-.guide-card .gc-sum{display:block;font-size:15px;color:var(--muted);margin-top:2px}
-.guide-stage-list{margin:0 0 40px}
-/* Guides index (issue #477): navy masthead with the exam roadmap, then a grid of cards with thumbnails */
-.guides-hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:22px 0 34px;border-bottom:2px solid var(--ink)}
-:root[data-theme="dark"] .guides-hero{border-bottom-color:var(--line-strong)}
-.guides-hero::after{content:"";position:absolute;right:0;top:0;width:420px;height:240px;pointer-events:none;
-  background-image:radial-gradient(circle,transparent 5.2px,rgba(255,255,255,.13) 5.6px,rgba(255,255,255,.13) 6.6px,transparent 7px);
-  background-size:22px 22px;-webkit-mask-image:linear-gradient(225deg,#000 30%,transparent 78%);mask-image:linear-gradient(225deg,#000 30%,transparent 78%)}
-.guides-hero > .wrap{position:relative;z-index:1}
-.guides-hero .crumbs,.guides-hero .crumbs a{color:var(--on-navy-muted)}
-.guides-hero .kicker{margin:22px 0 4px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--hl)}
-.guides-hero h1{font-size:clamp(34px,6vw,56px);line-height:1.04;margin:0 0 14px;color:#fff}
-.guides-hero h1 .mk{color:var(--hl)}
-.guides-hero .lede{color:var(--on-navy-muted);font-size:19px;max-width:46ch;margin:0 0 18px}
-.gh-by{display:flex;align-items:center;gap:12px;margin:0 0 20px;font-size:15px;line-height:1.4}
-.gh-by .muted{color:var(--on-navy-muted)}
-.gh-cta{margin:0 0 28px}
-.roadmap-wrap{border-top:1px solid rgba(255,255,255,.2);padding-top:16px}
-.roadmap-wrap .lab{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
-.roadmap{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.roadmap li{position:relative}
-.roadmap li:not(:last-child)::after{content:"";position:absolute;top:19px;left:50px;right:-10px;height:2px;background:rgba(255,255,255,.28)}
-.roadmap a,.roadmap .stop{display:flex;flex-direction:column;gap:8px;color:#fff;text-decoration:none;font-weight:700;line-height:1.25}
-.roadmap .stop{opacity:.6}
-.roadmap .rn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--hl);color:#141b3d;font-family:var(--head);font-weight:800;font-size:17px;position:relative;z-index:1}
-.roadmap a:hover .rl{text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:3px;text-underline-offset:4px}
-.guides-main{padding-top:38px;padding-bottom:10px}
-.guide-stage-list h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:27px;margin:0 0 16px}
-.guide-stage-list h2 .count{font-family:var(--body);font-size:14px;font-weight:600;color:var(--muted)}
-.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.gtile{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--paper);color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.gtile:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);text-decoration:none}
-.gtile-art{position:relative;overflow:hidden;display:block;aspect-ratio:2/1;background:var(--navy);border-bottom:2px solid var(--ink)}
-.gtile-art svg{position:absolute;inset:0;display:block;width:100%;height:100%}
-.gtile-body{display:flex;flex-direction:column;flex:1;padding:16px 20px 18px}
-.gchip{align-self:flex-start;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:var(--hl-soft);color:var(--hl-soft-ink);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.gtile h3{font-size:21px;line-height:1.2;margin:0 0 6px;color:var(--link)}
-.gsum{color:var(--muted);font-size:15.5px;line-height:1.5}
-.gmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px;font-size:14px;color:var(--muted)}
-.gcta{font-weight:700;color:var(--link);white-space:nowrap}
-.gcta i{display:inline-block;font-style:normal;transition:transform .15s}
-.gtile:hover .gcta i{transform:translateX(3px)}
-@media (prefers-reduced-motion:reduce){.gtile,.gcta i{transition:none}.gtile:hover,.gtile:hover .gcta i{transform:none}}
-@media (max-width:700px){
-  .guide-grid{grid-template-columns:1fr}
-  .roadmap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
-  .roadmap li::after{display:none}
-  .guide-card{flex-direction:column}
-  .guide-card .gc-art{position:relative;width:auto;aspect-ratio:2/1;border-right:0;border-bottom:2px solid var(--ink)}
-  .guide-card .gc-art svg{position:absolute;inset:0}
+.guide-card strong{display:block;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25;color:var(--ink)}
+.guide-card .gc-sum{display:block;font-size:15px;color:var(--muted);margin-top:3px}
+/* Guides front page (issue #487): an editorial layout. A quiet masthead, a list of guides with a small
+   cover picture, and a side rail with the exam path, the author and two tools. Headlines use the serif. */
+.gf-head{padding:20px 0 24px;border-bottom:1px solid var(--line-strong)}
+.gf-kicker{margin:24px 0 8px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy-2)}
+.gf-head h1{max-width:none;margin:0 0 12px;font-family:var(--serif);font-weight:700;font-size:clamp(34px,5.4vw,52px);line-height:1.08;letter-spacing:-.015em}
+.gf-dek{max-width:58ch;margin:0 0 20px;font-size:19px;line-height:1.55;color:var(--muted)}
+.gf-by{display:flex;align-items:center;gap:12px;margin:0;font-size:15px;line-height:1.4}
+.gf-by .muted{color:var(--muted)}
+.gf-body{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:52px;align-items:start}
+.gf-stage{display:flex;align-items:center;gap:14px;margin:30px 0 0;font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-2)}
+.gf-stage::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.gf-list{list-style:none;margin:0;padding:0}
+.gf-row{display:grid;grid-template-columns:196px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.gf-list li:last-child .gf-row{border-bottom:0}
+.gf-thumb{position:relative;display:block;align-self:start;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#1d2b6b}
+.gf-thumb svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.gf-text{display:block;min-width:0}
+.gf-kick{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-2)}
+.gf-row h3{margin:6px 0 8px;font-family:var(--serif);font-weight:700;font-size:clamp(21px,2.5vw,25px);line-height:1.2;letter-spacing:-.005em;color:var(--ink)}
+.gf-row:hover h3{color:var(--link);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.gf-sum{display:block;color:var(--muted);font-size:16px;line-height:1.55}
+.gf-meta{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+.gf-rail{position:sticky;top:88px;display:grid;gap:30px;padding-top:30px}
+.gf-block{border-top:3px solid var(--ink);padding-top:12px}
+.gf-rh{margin:0 0 12px;font-family:var(--body);font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy-2)}
+.gf-path{list-style:none;margin:0;padding:0}
+.gf-path li{position:relative;padding:0 0 16px 40px}
+.gf-path li:last-child{padding-bottom:0}
+.gf-path li::before{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:1px;background:var(--line-strong)}
+.gf-path li:last-child::before{display:none}
+.gf-path .n{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;border:1.5px solid var(--navy);background:var(--paper);color:var(--navy);font-size:13px;font-weight:700}
+.gf-path a{display:block;color:inherit;text-decoration:none;line-height:1.35}
+.gf-path b{display:block;font-size:15px}
+.gf-path em{display:block;font-style:normal;font-size:14px;color:var(--muted)}
+.gf-path a:hover b{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.gf-author .who{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.gf-author p{margin:0 0 8px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.gf-author .who p{margin:0}
+.gf-author .nm{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.2;color:var(--ink)}
+.gf-author .cred{font-size:13.5px;line-height:1.35}
+.gf-tools{list-style:none;margin:0;padding:0}
+.gf-tools li{padding:10px 0;border-bottom:1px solid var(--line)}
+.gf-tools li:first-child{padding-top:0}
+.gf-tools li:last-child{border-bottom:0;padding-bottom:0}
+.gf-tools a{font-weight:700;color:var(--link)}
+.gf-tools span{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
+:root[data-theme="dark"] .gf-kicker,:root[data-theme="dark"] .gf-stage,:root[data-theme="dark"] .gf-kick,:root[data-theme="dark"] .gf-rh{color:#aab6ff}
+:root[data-theme="dark"] .gf-path .n{border-color:var(--hl);color:var(--hl)}
+@media (max-width:900px){
+  .gf-body{grid-template-columns:1fr;gap:0}
+  .gf-rail{position:static;padding-top:34px}
+}
+@media (max-width:620px){
+  .gf-row{grid-template-columns:116px minmax(0,1fr);gap:16px;padding:18px 0}
+  .gf-row h3{margin:4px 0;font-size:19px}
+  .gf-sum{font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .gf-meta{margin-top:6px;font-size:13px}
+  .guide-card .gc-art{width:96px}
 }
 .author-box{display:flex;gap:14px;align-items:center;margin:30px calc(-1 * (var(--rail-w) + var(--rail-gap))) 44px 0;padding:14px 18px;background:var(--wash);border-radius:14px;font-size:15px;position:relative;z-index:1}
 .author-box p{margin:0}
