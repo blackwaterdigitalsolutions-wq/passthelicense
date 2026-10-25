@@ -907,7 +907,7 @@
         // 70 here is a study cue for which topics to revisit, not a pass mark (issue #233)
         var s=secs[k],p=Math.round(s.c/s.t*100),col=p>=WEAK_TOPIC?'ok':'bad';
         var tu=(window.TOPIC_URLS||{})[k];
-        var name=tu?'<a href="'+tu+'">'+esc(k)+'</a>':esc(k);
+        var name=tu?'<a href="'+esc(safeHref(tu))+'">'+esc(k)+'</a>':esc(k);
         var drill=(p<WEAK_TOPIC&&s.t>1)?'<div class="drill"><button type="button" class="btn ghost sm" data-act="drill" data-sec="'+esc(s.sec)+'" data-line="'+esc(s.line)+'" data-st="'+esc(s.st)+'">Drill this topic</button></div>':'';
         return '<tr><td>'+name+'<div class="bar"><i class="'+col+'" data-w="'+p+'"></i></div>'+drill+'</td><td class="n">'+s.c+' / '+s.t+'</td></tr>';
       }).join('');
