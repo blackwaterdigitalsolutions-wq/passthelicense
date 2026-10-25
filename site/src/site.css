@@ -888,3 +888,14 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
   .gl-name{font-size:19px}
 }
 @media print{.gl-tools,.gl-jump{display:none!important}}
+
+/* Flashcard terms in quiz explanations (issue #468): a quiet dotted underline after answering, and a small definition card. */
+.ptl-term{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-decoration-color:var(--link);text-underline-offset:3px}
+.ptl-term:hover,.ptl-term[aria-expanded="true"]{background:var(--hl-soft);color:var(--hl-soft-ink);text-decoration-style:solid}
+.ptl-pop{position:absolute;z-index:30;padding:14px 16px 10px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:15px;line-height:1.5}
+.ptl-pop p{margin:0 0 6px}
+.ptl-pop-t{font-family:var(--head);font-weight:800;font-size:17px}
+.ptl-pop-a{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 0!important}
+.ptl-pop-a a{font-weight:700}
+.ptl-pop-x{padding:6px 2px;border:0;background:none;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer}
+@media print{.ptl-pop{display:none}.ptl-term{text-decoration:none}}
