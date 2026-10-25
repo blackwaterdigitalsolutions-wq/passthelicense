@@ -16,6 +16,7 @@ from state_applicability import validate as validate_applicability, coverage as 
 import lastmod
 import guide_format
 import flashcards
+import guide_thumbs
 import securities
 import jsmin
 
@@ -1017,7 +1018,9 @@ def _guide_link(p):
     return link
 
 def _guide_card(p, g):
-    return f'<a class="guide-card" href="{p}{g["page"]}"><strong>{e(g["h1"])}</strong><span>{e(g["summary"])}</span></a>'
+    """Small row card (next and related guides) with the guide's thumbnail."""
+    return (f'<a class="guide-card" href="{p}{g["page"]}"><span class="gc-art">{guide_thumbs.thumb(guide_thumbs.kind_for(g), 'meet')}</span>'
+            f'<span class="gc-txt"><strong>{e(g["h1"])}</strong><span class="gc-sum">{e(g["summary"])}</span></span></a>')
 
 for g in GUIDES:
     p = '../'
@@ -1034,8 +1037,9 @@ for g in GUIDES:
     next_box = (f'<div class="next-guide"><span class="muted">Next in this series</span>{_guide_card(p, nxt)}</div>' if nxt else '')
     rel = [_gby[r] for r in g['related']]
     related = ('<div class="related"><h2>Related guides</h2>' + ''.join(_guide_card(p, r) for r in rel) + '</div>') if rel else ''
+    g['pdf_ok'] = guide_pdf_ok(g)
     pdf_btn = (f'<p class="pdf-dl"><a class="btn ghost" href="{p}assets/guides/{g["slug"]}.pdf" download>Download the PDF</a>'
-               f'<span class="muted">Printable, 3 pages</span></p>' if guide_pdf_ok(g) else '')
+               f'<span class="muted">Printable, 3 pages</span></p>' if g['pdf_ok'] else '')
     date_txt = f"{g['date'].strftime('%B')} {g['date'].day}, {g['date'].year}"
     items = [('guides/index.html', 'Guides'), (g['page'], g['h1'])]
     body = body_template('guide.html', crumbs=crumbs(p, items[:1] + [(None, g['h1'])]), stage=e(g['stage']),
@@ -1053,15 +1057,57 @@ for g in GUIDES:
     FILES[g['page']] = page(g['page'], g['title'], g['description'], body, '', [art, crumb_schema(items)], noindex=hide)
     if hide: HIDDEN_PAGES.add(g['page'])
 
+def _tile(href, kind, chip, title, summary, meta, cta):
+    return (f'<a class="gtile" href="{href}"><span class="gtile-art">{guide_thumbs.thumb(kind)}</span>'
+            f'<span class="gtile-body"><span class="gchip">{e(chip)}</span><h3>{e(title)}</h3><span class="gsum">{e(summary)}</span>'
+            f'<span class="gmeta"><span>{meta}</span><span class="gcta">{e(cta)} <i aria-hidden="true">&rarr;</i></span></span></span></a>')
+
+def _guide_tile(g):
+    step = int(g['step']) if g.get('step') else 0
+    chip = f"Step {step}: {guide_format.TIMELINE[step - 1]}" if 1 <= step <= len(guide_format.TIMELINE) else g['stage']
+    mins = max(1, round(guide_format.word_count(g) / 220))
+    meta = f'{mins} min read' + (' &middot; Printable PDF' if g.get('pdf_ok') else '')
+    return _tile('../' + g['page'], guide_thumbs.kind_for(g), chip, g['h1'], g['summary'], meta, 'Read guide')
+
 _stages = ''
-for st in GUIDE_STAGES:
+for _si, st in enumerate(GUIDE_STAGES):
     gs = sorted((g for g in LISTED_GUIDES if g['stage'] == st), key=lambda g: (g['order'], g['h1']))
     if gs:  # stages with no guides stay hidden
-        _stages += f'<section class="guide-stage-list"><h2>{e(st)}</h2>' + ''.join(_guide_card('../', g) for g in gs) + '</section>'
-body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages)
+        n = len(gs)
+        _stages += (f'<section class="guide-stage-list" aria-labelledby="stage-{_si}"><h2 id="stage-{_si}">{e(st)} '
+                    f'<span class="count">{n} guide{"" if n == 1 else "s"}</span></h2><div class="guide-grid">'
+                    + ''.join(_guide_tile(g) for g in gs) + '</div></section>')
+
+# The roadmap in the masthead: one stop per timeline step, linked to the guide for that step when there is one.
+_by_step = {}
+for g in LISTED_GUIDES:
+    if g.get('step'): _by_step.setdefault(int(g['step']), g)
+_road = ''
+for i, name in enumerate(guide_format.TIMELINE, 1):
+    g = _by_step.get(i)
+    inner = f'<b class="rn" aria-hidden="true">{i}</b><span class="rl">{e(name)}</span>'
+    _road += (f'<li><a href="../{g["page"]}">{inner}</a></li>' if g else f'<li><span class="stop">{inner}</span></li>')
+_first = min(LISTED_GUIDES, key=lambda g: (int(g['step']) if g.get('step') else 99, g['order'])) if LISTED_GUIDES else None
+_start = f'<p class="gh-cta"><a class="btn go" href="../{_first["page"]}">Start with &ldquo;{e(_first["h1"])}&rdquo;</a></p>' if _first and len(LISTED_GUIDES) > 1 else ''
+_byline = (f'<p class="gh-by">{_avatar("../", 40)}<span>By <strong>{e(GUIDE_AUTHOR["name"])}</strong><br>'
+           f'<span class="muted">{GUIDE_AUTHOR["credential_html"]}</span></span></p>') if AUTHOR_LIVE else ''
+_tools = ''
+if GUIDES_LIVE:
+    _tools = ('<section class="guide-stage-list" aria-labelledby="tools-h"><h2 id="tools-h">Tools <span class="count">check your state, then practice</span></h2><div class="guide-grid">'
+        + _tile('../' + RETAKE_PAGE, 'rules', 'By state', 'Insurance exam retake rules by state',
+                'How long you wait and how many times you can retake the exam in each state, with the source for each rule.', 'Every state', 'See the rules')
+        + _tile('../exams.html', 'practice', 'Free practice', 'Take a practice test',
+                'Free practice questions with an explanation for every answer, for life, health, property and casualty.', 'No sign-up', 'Start practicing')
+        + '</div></section>')
+body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages, roadmap=_road,
+                     start=_start, byline=_byline, tools=_tools)
+_ld = [crumb_schema([('guides/index.html', 'Guides')]), {'@context': 'https://schema.org', '@type': 'CollectionPage',
+       'name': 'Insurance Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
+           {'@type': 'ListItem', 'position': i, 'url': SITE + '/' + g['page'][:-5], 'name': g['h1']}
+           for i, g in enumerate(sorted(LISTED_GUIDES, key=lambda g: (int(g['step']) if g.get('step') else 99, g['order'])), 1)]}}]
 FILES['guides/index.html'] = page('guides/index.html', 'Insurance Exam Guides | Pass the License',
     'Plain-English guides for the insurance licensing exam: the week before, test day, and what to do if you fail.',
-    body, '', [crumb_schema([('guides/index.html', 'Guides')])], noindex=not GUIDES_LIVE)
+    body, '', _ld, noindex=not GUIDES_LIVE)
 if not GUIDES_LIVE: HIDDEN_PAGES.add('guides/index.html')
 
 # ---------------------------------------------------------------- flashcards (issues #218, #466)

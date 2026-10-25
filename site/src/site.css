@@ -654,12 +654,65 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .next-guide{margin:28px 0 0}
 .next-guide > .muted{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .related{margin:28px 0 0}
-.related h2,.guide-stage-list h2{font-size:22px;margin:0 0 10px}
-.guide-card{display:block;border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin:0 0 10px;color:inherit;text-decoration:none;background:var(--paper)}
+.related h2{font-size:22px;margin:0 0 10px}
+/* Next and related guide cards: a small thumbnail beside the title (issue #477) */
+.guide-card{display:flex;align-items:stretch;border:2px solid var(--ink);border-radius:12px;margin:0 0 10px;overflow:hidden;color:inherit;text-decoration:none;background:var(--paper)}
 .guide-card:hover{box-shadow:3px 3px 0 var(--ink);text-decoration:none}
+.guide-card .gc-art{flex:none;display:block;width:150px;background:#1d2b6b;border-right:2px solid var(--ink)}
+.guide-card .gc-art svg{display:block;width:100%;height:100%}
+.guide-card .gc-txt{display:block;min-width:0;padding:12px 18px}
 .guide-card strong{display:block;font-family:var(--head);font-size:18px;color:var(--link)}
-.guide-card span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
-.guide-stage-list{margin:0 0 28px}
+.guide-card .gc-sum{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.guide-stage-list{margin:0 0 40px}
+/* Guides index (issue #477): navy masthead with the exam roadmap, then a grid of cards with thumbnails */
+.guides-hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:22px 0 34px;border-bottom:2px solid var(--ink)}
+:root[data-theme="dark"] .guides-hero{border-bottom-color:var(--line-strong)}
+.guides-hero::after{content:"";position:absolute;right:0;top:0;width:420px;height:240px;pointer-events:none;
+  background-image:radial-gradient(circle,transparent 5.2px,rgba(255,255,255,.13) 5.6px,rgba(255,255,255,.13) 6.6px,transparent 7px);
+  background-size:22px 22px;-webkit-mask-image:linear-gradient(225deg,#000 30%,transparent 78%);mask-image:linear-gradient(225deg,#000 30%,transparent 78%)}
+.guides-hero > .wrap{position:relative;z-index:1}
+.guides-hero .crumbs,.guides-hero .crumbs a{color:var(--on-navy-muted)}
+.guides-hero .kicker{margin:22px 0 4px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--hl)}
+.guides-hero h1{font-size:clamp(34px,6vw,56px);line-height:1.04;margin:0 0 14px;color:#fff}
+.guides-hero h1 .mk{color:var(--hl)}
+.guides-hero .lede{color:var(--on-navy-muted);font-size:19px;max-width:46ch;margin:0 0 18px}
+.gh-by{display:flex;align-items:center;gap:12px;margin:0 0 20px;font-size:15px;line-height:1.4}
+.gh-by .muted{color:var(--on-navy-muted)}
+.gh-cta{margin:0 0 28px}
+.roadmap-wrap{border-top:1px solid rgba(255,255,255,.2);padding-top:16px}
+.roadmap-wrap .lab{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
+.roadmap{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.roadmap li{position:relative}
+.roadmap li:not(:last-child)::after{content:"";position:absolute;top:19px;left:50px;right:-10px;height:2px;background:rgba(255,255,255,.28)}
+.roadmap a,.roadmap .stop{display:flex;flex-direction:column;gap:8px;color:#fff;text-decoration:none;font-weight:700;line-height:1.25}
+.roadmap .stop{opacity:.6}
+.roadmap .rn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--hl);color:#141b3d;font-family:var(--head);font-weight:800;font-size:17px;position:relative;z-index:1}
+.roadmap a:hover .rl{text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:3px;text-underline-offset:4px}
+.guides-main{padding-top:38px;padding-bottom:10px}
+.guide-stage-list h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:27px;margin:0 0 16px}
+.guide-stage-list h2 .count{font-family:var(--body);font-size:14px;font-weight:600;color:var(--muted)}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.gtile{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--paper);color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.gtile:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);text-decoration:none}
+.gtile-art{position:relative;overflow:hidden;display:block;aspect-ratio:2/1;background:var(--navy);border-bottom:2px solid var(--ink)}
+.gtile-art svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.gtile-body{display:flex;flex-direction:column;flex:1;padding:16px 20px 18px}
+.gchip{align-self:flex-start;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:var(--hl-soft);color:var(--hl-soft-ink);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.gtile h3{font-size:21px;line-height:1.2;margin:0 0 6px;color:var(--link)}
+.gsum{color:var(--muted);font-size:15.5px;line-height:1.5}
+.gmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px;font-size:14px;color:var(--muted)}
+.gcta{font-weight:700;color:var(--link);white-space:nowrap}
+.gcta i{display:inline-block;font-style:normal;transition:transform .15s}
+.gtile:hover .gcta i{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.gtile,.gcta i{transition:none}.gtile:hover,.gtile:hover .gcta i{transform:none}}
+@media (max-width:700px){
+  .guide-grid{grid-template-columns:1fr}
+  .roadmap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+  .roadmap li::after{display:none}
+  .guide-card{flex-direction:column}
+  .guide-card .gc-art{position:relative;width:auto;aspect-ratio:2/1;border-right:0;border-bottom:2px solid var(--ink)}
+  .guide-card .gc-art svg{position:absolute;inset:0}
+}
 .author-box{display:flex;gap:14px;align-items:center;margin:30px calc(-1 * (var(--rail-w) + var(--rail-gap))) 44px 0;padding:14px 18px;background:var(--wash);border-radius:14px;font-size:15px;position:relative;z-index:1}
 .author-box p{margin:0}
 .author-box .lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
