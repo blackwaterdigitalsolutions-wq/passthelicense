@@ -6,10 +6,11 @@ assert(a > 0 && b > a, 'results-copy markers missing');
 const ctx = {}; vm.createContext(ctx);
 vm.runInContext(src.slice(a, b) + ';this.api={describeResult,scopeText,resultTone,isBroadSet,shareLine,WEAK_TOPIC,STUDY_TARGET};', ctx);
 const safeUrlFn = (src.match(/function safeUrl\(u\)\{.*?\}/) || [])[0];
-assert(safeUrlFn, 'safeUrl function missing in quiz.js');
-vm.runInContext(safeUrlFn + ';this.safeUrl=safeUrl;', ctx);
+const safeHrefFn = (src.match(/function safeHref\(u\)\{.*?\}/) || [])[0];
+assert(safeUrlFn && safeHrefFn, 'safeUrl / safeHref functions missing in quiz.js');
+vm.runInContext(safeUrlFn + ';' + safeHrefFn + ';this.safeUrl=safeUrl;this.safeHref=safeHref;', ctx);
 const { describeResult: d, scopeText, resultTone, shareLine, WEAK_TOPIC } = ctx.api;
-const safeUrl = ctx.safeUrl;
+const { safeUrl, safeHref } = ctx;
 const items = (g, s, st) => [].concat(Array(g).fill({ line: 'Life' }), Array(s).fill({ line: 'Life', st: st || 'CA' }));
 const base = { pct: 100, correct: 5, n: 5, unanswered: 0, kind: 'built', fixedSec: 'x', items: items(5, 0), states: { CA: 'California' }, official: null, scopeOk: false };
 const bad = /exam[- ]ready|ready for the (real )?exam|you (will|should) pass|not passing|you passed|you failed|guarantee/i;
@@ -106,5 +107,11 @@ ok(safeUrl('http://example.com') === 'http://example.com', 'valid http URL allow
 ok(safeUrl('javascript:alert(1)') === '', 'javascript: URI blocked');
 ok(safeUrl('data:text/html,<script>alert(1)</script>') === '', 'data: URI blocked');
 ok(safeUrl('') === '' && safeUrl(null) === '' && safeUrl(undefined) === '', 'empty/invalid input returns empty string');
+
+ok(safeHref('/property-casualty/general-provisions') === '/property-casualty/general-provisions', 'relative pathname allowed');
+ok(safeHref('https://passthelicense.com/topic') === 'https://passthelicense.com/topic', 'absolute http/https URL allowed');
+ok(safeHref('#top') === '#top', 'hash fragment allowed');
+ok(safeHref('javascript:alert(1)') === '#', 'javascript: URI in safeHref blocked and falls back to #');
+ok(safeHref('data:text/html,test') === '#', 'data: URI in safeHref blocked and falls back to #');
 
 console.log('results copy: ' + n + ' checks passed');
