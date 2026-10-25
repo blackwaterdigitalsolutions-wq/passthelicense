@@ -183,3 +183,18 @@ first batch merges. They are not in the live banks.
   they add no line.
 - quiz.js has three one-line hooks (`PTL_TERMS.decorate` for the explanation and the review list, and
   `PTL_TERMS.results`); everything else is in `site/src/termlinks.js`. `scripts/test_termlinks_browser.cjs` runs in CI.
+
+## Where the site mentions flashcards (issue #472)
+
+Everything below appears only for exams whose `flashcards_live` flag is on, and with no exam live the site
+says nothing about flashcards or the glossary anywhere (`scripts/test_wiring_browser.cjs` checks both modes).
+
+- **Header:** a "Flashcards" item (`/flashcards/`). With seven items the full bar needs about 1120px, so the
+  header folds into the Menu button up to that width (`nav-wide` in `site.css`); with six items nothing changes.
+- **Footer** (Study column): Flashcards and Glossary. **Exams page:** a "Flashcards and glossary" section with a tile
+  per live exam. **Home page:** a line under "Study by topic". **Topic pages:** "Flashcards for this topic (N cards)"
+  linking to `/flashcards/<exam>#topic=<key>`, for topics that have cards.
+- **Move my progress:** flashcard marks are saved in the progress file and merged on load ("got it" beats "still
+  learning", marks already on the device are kept, an unfinished flashcard run is not moved). Format version stays 1;
+  older files load fine.
+- **Search engines:** live decks and glossaries are in the sitemap and canonical; previews are `noindex` and left out.
