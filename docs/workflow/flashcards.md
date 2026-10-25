@@ -122,3 +122,24 @@ file.
 `scripts/fixtures/cards/` holds five sample cards per deck (official sources on state and securities cards). The
 tests use them, and site work (#466, #467) can build against them before the
 first batch merges. They are not in the live banks.
+
+## The study tool (issue #466)
+
+- `site/flashcards.py` reads the card banks; `site/src/flashcards.js` is the tool (plain ES5, minified by
+  the build like `quiz.js`); templates `flashcards_deck.html` and `flashcards_hub.html`; styles at the end of
+  `site/src/site.css`; tests `scripts/test_flashcards.py` (loader, and `--browser-fixture DIR` which builds a
+  full site with synthetic cards) and `scripts/test_flashcards_browser.cjs` (run in CI against that fixture).
+- URLs: `/flashcards/<exam slug>` per deck (`life-health`, `property-casualty`, `series-6`) and a hub at
+  `/flashcards/`. Card data is `assets/q-fc-<exam slug>.js`, so it sits under the existing Cloudflare rate
+  limit on `/assets/q-*`.
+- A deck page is built as soon as its bank has at least one visible card. Until the exam's
+  `flashcards_live` flag in `site/content/exams.json` is true, the page is `noindex`, out of the sitemap and
+  unlinked (a preview). The hub lists only live decks; if none is live it is `noindex` and lists the previews.
+  Flipping the flag is the launch switch (#473), in its own small PR.
+- Progress and settings live in `localStorage` per deck (`ptl-fc-marks:`, `ptl-fc-run:`, `ptl-fc-opts:`
+  plus the deck slug). The tool never sends them anywhere.
+- One hidden ad placeholder, `cards-below`, under the card area. It is hidden while a deck is being studied
+  (`html.fc-studying`) and never sits between card flips.
+- Preview a fixture by hand:
+  `python3 scripts/test_flashcards.py --browser-fixture /tmp/ptl-fc-fixture`, then serve
+  `/tmp/ptl-fc-fixture/site/dist` with `python3 -m http.server`.

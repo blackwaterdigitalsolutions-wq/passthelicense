@@ -15,6 +15,7 @@ import csv, json, os, re, shutil, html, datetime, glob, posixpath
 from state_applicability import validate as validate_applicability, coverage as applicability_coverage
 import lastmod
 import guide_format
+import flashcards
 import securities
 import jsmin
 
@@ -113,6 +114,20 @@ LIVE_SECURITIES = [d for d in SECURITIES if d.get('live') and d['qs']]
 for _d in LIVE_SECURITIES:
     _d['function_pages'] = {k: f"topics/{_d['slug']}-{slugify(f['name'])}.html" for k, f in _d['functions'].items()
                             if sum(q['sec'] == k for q in _d['qs']) >= f['count']}
+# Flashcard decks (issues #218, #466): one general deck per exam, read from the card banks in data/.
+# A deck page is built once its bank has cards. It stays noindex, out of the sitemap and unlinked until
+# that exam's `flashcards_live` flag in exams.json is turned on (the launch switch, issue #473).
+FC_DECKS = []
+for _d in EXAM_DEFS:
+    _cs = flashcards.load_general(DATA, _d['prefix'] + '_Cards.csv', _d['lines'])
+    FC_DECKS.append({'slug': _d['slug'], 'name': _d['name'], 'desc': _d['desc'], 'live': bool(_d.get('flashcards_live')),
+                     'cards': _cs, 'topics': flashcards.topics(_cs, _d['lines']), 'practice': _d['slug'], 'securities': False})
+for _d in SECURITIES:
+    _cs = flashcards.load_securities(DATA, 'SEC_Cards.csv', _d['prefix'], _d['functions'])
+    _names = {k: f"{k}: {f['name']}" for k, f in _d['functions'].items()}
+    FC_DECKS.append({'slug': _d['slug'], 'name': _d['name'], 'desc': _d['desc'], 'live': bool(_d.get('flashcards_live')),
+                     'cards': _cs, 'topics': flashcards.topics(_cs, names=_names), 'practice': _d['slug'], 'securities': True})
+
 def securities_pages(d):
     """Issue #438: the hub plus any function study pages (#437, `function_pages` in exams.json, F-key -> page),
     as (page, function key or None). Sitemap lastmod and resume routes read this so new pages wire in on their own."""
@@ -436,6 +451,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     states_h = 'State exams'
     col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
+    if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
+        qjs += f'<script defer src="{p}assets/flashcards.js"></script>\n'
     if 'data-quiz' in body and guide_page(GUIDE_FAILED):  # quiet results-screen link (issue #211)
         qjs += f'<script>window.PTL_GUIDE_FAILED="/guides/{GUIDE_FAILED}";</script>\n'
     return template('page.html', title=e(title), desc=e(desc),
@@ -1047,6 +1064,53 @@ FILES['guides/index.html'] = page('guides/index.html', 'Insurance Exam Guides | 
     body, '', [crumb_schema([('guides/index.html', 'Guides')])], noindex=not GUIDES_LIVE)
 if not GUIDES_LIVE: HIDDEN_PAGES.add('guides/index.html')
 
+# ---------------------------------------------------------------- flashcards (issues #218, #466)
+def _fc_practice(fd):
+    """Page of the matching practice test, or '' when it is not live."""
+    for x in EXAMS:
+        if x['slug'] == fd['practice']: return x['page']
+    for d in LIVE_SECURITIES:
+        if d['slug'] == fd['practice']: return d['page']
+    return ''
+
+def _fc_deck_list(fd):
+    out, line = '', None
+    for t in fd['topics']:
+        if t['line'] != line:
+            if line is not None: out += '</ul>'
+            line = t['line']
+            if line: out += f'<h3>{e(line)}</h3>'
+            out += '<ul class="fc-topics">'
+        out += f'<li>{e(t["name"])} <span class="muted">{plural(t["count"], "card")}</span></li>'
+    return out + '</ul>'
+
+FC_BUILT = [fd for fd in FC_DECKS if fd['cards']]
+for fd in FC_BUILT:
+    fd['page'] = f"flashcards/{fd['slug']}.html"
+    prac = _fc_practice(fd)
+    meta = [{'k': t['key'], 'n': t['name'], 'g': t['line'], 'c': t['count']} for t in fd['topics']]
+    body = body_template('flashcards_deck.html', name=e(fd['name']), slug=fd['slug'], count=len(fd['cards']),
+        crumbs=crumbs('../', [('flashcards/index.html', 'Flashcards'), (None, fd['name'])]),
+        src=f"../assets/q-fc-{fd['slug']}.js", topics_json=e(json.dumps(meta, separators=(',', ':'))),
+        practice=e('../' + prac if prac else ''), deck_list=_fc_deck_list(fd),
+        practice_line=(f'Ready to test yourself? <a href="../{prac}">Take the {e(fd["name"])} practice test</a>.' if prac else ''),
+        disclaimer='<p>Independent study material. Pass the License is not affiliated with FINRA.</p>' if fd['securities'] else '')
+    FILES[fd['page']] = page(fd['page'], ttl(f"{fd['name']} Flashcards"),
+        f"Free {fd['name']} flashcards: {plural(len(fd['cards']), 'plain-English term-and-definition card')}. Flip, mark what you know, "
+        f"and drill the ones you missed. Progress saves on your device.",
+        body, '', [crumb_schema([('flashcards/index.html', 'Flashcards'), (fd['page'], fd['name'])])], noindex=not fd['live'])
+    if not fd['live']: HIDDEN_PAGES.add(fd['page'])
+if FC_BUILT:
+    _live = [fd for fd in FC_BUILT if fd['live']]
+    _cards = ''.join(
+        f'<a class="exam" href="{fd["slug"]}.html"><span class="pill">{"Available" if fd["live"] else "Preview"}</span><h2>{e(fd["name"])}</h2>'
+        f'<p>{e(fd["desc"])} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>' for fd in (_live or FC_BUILT))
+    body = body_template('flashcards_hub.html', crumbs=crumbs('../', [(None, 'Flashcards')]), decks=_cards)
+    FILES['flashcards/index.html'] = page('flashcards/index.html', ttl('Flashcards for Your Licensing Exam'),
+        'Free plain-English flashcards for insurance and securities licensing exams. Flip, mark what you know and drill what you do not.',
+        body, '', [crumb_schema([('flashcards/index.html', 'Flashcards')])], noindex=not _live)
+    if not _live: HIDDEN_PAGES.add('flashcards/index.html')
+
 # ---------------------------------------------------------------- 404
 body = body_template('404.html', cta_page=MAIN['page'] if len(EXAMS) == 1 else 'exams.html')
 # ---------------------------------------------------------------- retake rules by state (issue #210)
@@ -1108,7 +1172,7 @@ FILES = {f: clean_links(f, c) for f, c in FILES.items()}
 
 # ---------------------------------------------------------------- write
 if os.path.exists(DIST): shutil.rmtree(DIST)
-for d in ('assets', 'topics', 'states', 'guides', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
+for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
 for f, c in FILES.items():
     if any(ord(ch) > 127 for ch in c):
         bad = sorted({ch for ch in c if ord(ch) > 127})
@@ -1120,6 +1184,10 @@ with open(os.path.join(SRC, 'quiz.js'), encoding='utf-8') as _fh:
     _quiz_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'quiz.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_quiz_src))
+with open(os.path.join(SRC, 'flashcards.js'), encoding='utf-8') as _fh:  # study tool (issue #466), minified like quiz.js
+    _fc_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'flashcards.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_fc_src))
 shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.js'))
 os.makedirs(os.path.join(DIST, 'assets', 'fonts'))
 for f in FONT_FILES:
@@ -1165,6 +1233,9 @@ for _xd in EXAM_DEFS:
     open(os.path.join(DIST, 'assets', f"q-{_xd['slug']}-index.js"), 'w', encoding='ascii').write(
         'window.GEN_INDEX=window.GEN_INDEX||{};window.GEN_INDEX[' + json.dumps(_xd['slug']) + ']=' +
         json.dumps([[q['id'], q['line']] for q in GEN if q['line'] in _xd['lines']], ensure_ascii=True, separators=(',', ':')) + ';\n')
+for _fd in FC_BUILT:  # card data per deck; the q- prefix keeps it under the /assets/q-* rate limit
+    with open(os.path.join(DIST, 'assets', f"q-fc-{_fd['slug']}.js"), 'w', encoding='ascii') as _fh:
+        _fh.write(flashcards.payload(_fd['slug'], _fd['cards'], _fd['topics']))
 _sq_by_state = {}
 for q in STATEQ:
     _sq_by_state.setdefault(q['st'], []).append(q)
