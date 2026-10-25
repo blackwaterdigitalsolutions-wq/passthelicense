@@ -436,6 +436,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     states_h = 'State exams'
     col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
+    if 'data-fc-deck' in body: qjs += f'<script defer src="{p}assets/flashcards.js"></script>\n'
     if 'data-quiz' in body and guide_page(GUIDE_FAILED):  # quiet results-screen link (issue #211)
         qjs += f'<script>window.PTL_GUIDE_FAILED="/guides/{GUIDE_FAILED}";</script>\n'
     return template('page.html', title=e(title), desc=e(desc),
@@ -1047,6 +1048,77 @@ FILES['guides/index.html'] = page('guides/index.html', 'Insurance Exam Guides | 
     body, '', [crumb_schema([('guides/index.html', 'Guides')])], noindex=not GUIDES_LIVE)
 if not GUIDES_LIVE: HIDDEN_PAGES.add('guides/index.html')
 
+# ---------------------------------------------------------------- flashcards (issue #466)
+# One study page per exam deck at flashcards/<exam slug>/, plus a hub at flashcards/ that picks the exam.
+# Built from the general card banks (site/data/<PREFIX>_Cards.csv; Series 6 reads the shared SEC_Cards.csv rows
+# tagged S6). A deck page exists only once its bank has cards. Each exam's "flashcards_live" flag in
+# content/exams.json is its launch switch (#473): until it is on, the page is noindex, out of the sitemap and
+# unlinked. Card data ships as assets/q-fc-<slug>.js (under the /assets/q-* rate-limit rule) and flashcards.js
+# loads it when a study session starts. State decks plug in later (#471). Cards marked Secondary stay hidden.
+def _card_rows(fname):
+    path = os.path.join(DATA, fname)
+    if not os.path.exists(path): return []
+    with open(path, newline='', encoding='utf-8') as fh:
+        return [r for r in csv.DictReader(fh)
+                if (r.get('ID') or '').strip() and not (r.get('Source Type') or '').strip().startswith('Secondary')]
+
+def _split(cell): return [x.strip() for x in (cell or '').split(';') if x.strip()]
+
+FC_DECKS = []
+for x in EXAMS:
+    if not x.get('prefix'): continue
+    rows = [r for r in _card_rows(f"{x['prefix']}_Cards.csv") if r['Line'] in x['lines']]
+    rows.sort(key=lambda r: x['lines'].index(r['Line']))  # stable: bank order within each Line
+    FC_DECKS.append({'slug': x['slug'], 'name': x['name'], 'live': bool(x.get('flashcards_live')), 'cards': [
+        {'id': r['ID'], 'g': r['Line'], 't': r['Topic'], 'term': r['Term'], 'def': r['Definition'],
+         'aka': _split(r.get('Also Known As')), 'rel': _split(r.get('Related'))} for r in rows]})
+for d in SECURITIES:
+    if not d.get('live'): continue
+    fns = dict(d['functions']) if isinstance(d['functions'], list) else d['functions']
+    cards = []
+    for r in _card_rows('SEC_Cards.csv'):
+        sec = dict((k.strip(), v.strip()) for k, _, v in (t.partition('=') for t in _split(r.get('Exams')))).get(d['prefix'])
+        if sec in fns:
+            cards.append({'id': r['ID'], 'g': d['name'], 't': f"{sec}: {fns[sec]['name']}", 'k': sec, 'term': r['Term'],
+                          'def': r['Definition'], 'aka': _split(r.get('Also Known As')), 'rel': _split(r.get('Related'))})
+    cards.sort(key=lambda c: c.pop('k'))
+    FC_DECKS.append({'slug': d['slug'], 'name': d['name'], 'live': bool(d.get('flashcards_live')), 'cards': cards})
+FC_DECKS = [k for k in FC_DECKS if k['cards']]
+FC_HUB = 'flashcards/index.html'
+
+def _fc_topics(deck):
+    """<option>s for the topic picker: All topics, then each topic grouped by Line, with card counts."""
+    groups = {}
+    for c in deck['cards']:
+        groups.setdefault(c['g'], {}).setdefault(c['t'], 0)
+        groups[c['g']][c['t']] += 1
+    out = f'<option value="">All topics ({plural(len(deck["cards"]), "card")})</option>'
+    for g, ts in groups.items():
+        opts = ''.join(f'<option value="{e(t)}">{e(t)} ({n})</option>' for t, n in ts.items())
+        out += f'<optgroup label="{e(g)}">{opts}</optgroup>' if len(groups) > 1 else opts
+    return out
+
+for deck in FC_DECKS:
+    pg = f"flashcards/{deck['slug']}/index.html"
+    deck['page'] = pg
+    p = '../../'
+    items = [(FC_HUB, 'Flashcards'), (pg, deck['name'])]
+    body = body_template('flashcards.html', crumbs=crumbs(p, [(FC_HUB, 'Flashcards'), (None, deck['name'])]),
+        name=e(deck['name']), slug=e(deck['slug']), n=plural(len(deck['cards']), 'card'), topics=_fc_topics(deck))
+    FILES[pg] = page(pg, ttl(f"{deck['name']} Flashcards"),
+        f"Free {deck['name']} exam flashcards: key terms on the front, plain-English meanings on the back. Flip, sort and drill the ones you miss.",
+        body, '', [crumb_schema(items)], noindex=not deck['live'])
+    if not deck['live']: HIDDEN_PAGES.add(pg)
+if FC_DECKS:
+    _cards = ''.join(f'<a class="fc-pick" href="../{k["page"]}"><strong>{e(k["name"])}</strong><span>{plural(len(k["cards"]), "card")}</span></a>'
+                     for k in FC_DECKS)
+    body = body_template('flashcards_hub.html', crumbs=crumbs('../', [(None, 'Flashcards')]), decks=_cards)
+    _hub_live = any(k['live'] for k in FC_DECKS)
+    FILES[FC_HUB] = page(FC_HUB, 'Insurance and Securities Exam Flashcards | Pass the License',
+        'Free flashcards for the insurance and securities licensing exams. Pick your exam, then study by topic.',
+        body, '', [crumb_schema([(FC_HUB, 'Flashcards')])], noindex=not _hub_live)
+    if not _hub_live: HIDDEN_PAGES.add(FC_HUB)
+
 # ---------------------------------------------------------------- 404
 body = body_template('404.html', cta_page=MAIN['page'] if len(EXAMS) == 1 else 'exams.html')
 # ---------------------------------------------------------------- retake rules by state (issue #210)
@@ -1109,6 +1181,7 @@ FILES = {f: clean_links(f, c) for f, c in FILES.items()}
 # ---------------------------------------------------------------- write
 if os.path.exists(DIST): shutil.rmtree(DIST)
 for d in ('assets', 'topics', 'states', 'guides', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
+for f in FILES: os.makedirs(os.path.join(DIST, posixpath.dirname(f)), exist_ok=True)  # flashcards/<deck>/
 for f, c in FILES.items():
     if any(ord(ch) > 127 for ch in c):
         bad = sorted({ch for ch in c if ord(ch) > 127})
@@ -1121,6 +1194,14 @@ with open(os.path.join(SRC, 'quiz.js'), encoding='utf-8') as _fh:
 with open(os.path.join(DIST, 'assets', 'quiz.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_quiz_src))
 shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.js'))
+if FC_DECKS:  # flashcard study tool (issue #466): same conservative minifier as quiz.js
+    with open(os.path.join(SRC, 'flashcards.js'), encoding='utf-8') as _fh:
+        _fc_src = _fh.read()
+    with open(os.path.join(DIST, 'assets', 'flashcards.js'), 'w', encoding='utf-8') as _fh:
+        _fh.write(jsmin.minify(_fc_src))
+    for _k in FC_DECKS:
+        open(os.path.join(DIST, 'assets', f"q-fc-{_k['slug']}.js"), 'w', encoding='ascii').write(
+            'window.FC_CARDS=' + json.dumps(_k['cards'], ensure_ascii=True, separators=(',', ':')) + ';\n')
 os.makedirs(os.path.join(DIST, 'assets', 'fonts'))
 for f in FONT_FILES:
     shutil.copy(os.path.join(SRC, 'fonts', f), os.path.join(DIST, 'assets', 'fonts', f))

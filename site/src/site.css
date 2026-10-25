@@ -694,3 +694,70 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .trust .cred{font-size:14px;color:var(--muted);margin-bottom:6px}
 #author{scroll-margin-top:80px}
 @media (max-width:480px){.trust{flex-direction:column;align-items:flex-start;gap:10px}}
+
+/* Flashcards (issue #466): one big card, nothing else competing while studying. Phone first. */
+.fc-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:0 0 50px}
+.fc-pick{display:block;border:2px solid var(--ink);border-radius:14px;padding:18px 20px;color:inherit;text-decoration:none;background:var(--paper)}
+.fc-pick:hover{box-shadow:4px 4px 0 var(--ink);text-decoration:none}
+.fc-pick strong{display:block;font-family:var(--head);font-size:21px;color:var(--link)}
+.fc-pick span{color:var(--muted);font-size:15px}
+.fc{padding-bottom:50px}
+.fc-setup{border:2px solid var(--ink);border-radius:16px;padding:20px 22px;background:var(--paper);box-shadow:4px 4px 0 var(--ink)}
+.fc-label{display:block;font-weight:700;margin:0 0 6px}
+.fc-setup select{width:100%;padding:12px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:17px}
+.fc-opts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 18px}
+.fc-opts label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.fc-opts input{width:20px;height:20px;accent-color:var(--navy)}
+.fc-start{width:100%;font-size:18px;padding:15px 22px}
+.fc-help{margin:16px 0 0;font-size:14px;color:var(--muted)}
+.fc-error{margin:12px 0 0;color:var(--bad);font-weight:700}
+.fc-resume{background:var(--wash);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.fc-resume p{margin:0 0 10px}
+.fc-row{display:flex;flex-wrap:wrap;gap:10px}
+.fc-prog{margin:0 0 14px}
+.fc-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.fc-bar span{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+.fc-prog p{margin:6px 0 0;font-size:15px;font-weight:700;color:var(--muted)}
+.fc-stage{perspective:1400px}
+.fc-card{display:block;width:100%;min-height:360px;min-height:clamp(240px,calc(100svh - 360px),420px);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;
+  touch-action:pan-y;-webkit-tap-highlight-color:transparent;transition:transform .2s;user-select:none;-webkit-user-select:none}
+.fc-inner{position:relative;display:block;width:100%;min-height:inherit;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.fc-card.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-card.instant .fc-inner{transition:none}
+.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 24px;
+  border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.fc-front{background:var(--paper)}
+.fc-back{background:var(--wash);transform:rotateY(180deg)}
+.fc-kind{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fc-front .fc-text{font-family:var(--head);font-weight:800;font-size:clamp(28px,7vw,40px);line-height:1.12;letter-spacing:-.01em}
+.fc-back .fc-text{font-size:clamp(19px,4.6vw,23px);line-height:1.5}
+.fc-aka{font-size:14px;color:var(--muted)}
+.fc-aka:empty{display:none}
+.fc-card:focus-visible{outline:none}
+.fc-card:focus-visible .fc-face{outline:3px solid var(--link);outline-offset:4px}
+.fc-card.lean-got .fc-face{border-color:var(--ok);box-shadow:5px 5px 0 var(--ok)}
+.fc-card.lean-learn .fc-face{border-color:var(--bad);box-shadow:5px 5px 0 var(--bad)}
+.fc-card.enter-right{animation:fc-in-r .22s ease-out}
+.fc-card.enter-left{animation:fc-in-l .22s ease-out}
+@keyframes fc-in-r{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes fc-in-l{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.fc-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 12px}
+.fc-actions .btn{min-height:56px;font-size:17px;white-space:nowrap;padding-left:10px;padding-right:10px}
+.fc.studying .page-head{padding:14px 0 10px}
+.fc.studying .page-head h1{font-size:22px;margin:6px 0 0}
+.fc.studying .page-head .lede{display:none}
+.fc-learn{background:var(--paper);color:var(--bad);border-color:var(--bad)}
+.fc-learn:hover{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.fc-got{background:var(--ok);border-color:var(--ok);color:#fff}
+.fc-got:hover{background:var(--ok);border-color:var(--ok);color:#fff;filter:brightness(1.08)}
+:root[data-theme="dark"] .btn.fc-got,:root[data-theme="dark"] .btn.fc-got:hover{background:var(--ok);border-color:var(--ok);color:#0d1330}
+:root[data-theme="dark"] .btn.fc-learn{background:var(--paper);border-color:var(--bad);color:var(--bad)}
+:root[data-theme="dark"] .btn.fc-learn:hover{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.fc-sub{justify-content:space-between}
+.fc-sub .btn{min-height:44px}
+.fc-done{border:2px solid var(--ink);border-radius:16px;padding:24px;background:var(--wash);box-shadow:4px 4px 0 var(--ink)}
+.fc-done h2{font-size:28px;margin:0 0 8px}
+.fc-done h2:focus{outline:none}
+.fc-done p{margin:0 0 18px;font-size:17px}
+@media (prefers-reduced-motion:reduce){.fc-inner,.fc-card,.fc-bar span{transition:none}.fc-card.enter-right,.fc-card.enter-left{animation:none}}
+@media (max-width:520px){.fc-setup,.fc-done{padding:18px 16px}.fc-face{padding:22px 18px}}

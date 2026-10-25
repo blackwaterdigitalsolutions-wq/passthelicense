@@ -122,3 +122,18 @@ file.
 `scripts/fixtures/cards/` holds five sample cards per deck (official sources on state and securities cards). The
 tests use them, and site work (#466, #467) can build against them before the
 first batch merges. They are not in the live banks.
+
+## Study tool (site, #466)
+
+- Pages: `flashcards/<exam slug>/` per exam deck plus a hub at `flashcards/`,
+  built by `site/build.py` once that deck's bank has cards (Secondary cards
+  stay hidden). Series 6 reads the `SEC_Cards.csv` rows tagged `S6`.
+- Launch switch: `flashcards_live` per exam in `site/content/exams.json`
+  (#473). Until it is on, the page is noindex, out of the sitemap and
+  nothing links to it.
+- Code: `site/src/flashcards.js` (shipped minified), `site/templates/flashcards*.html`.
+  Card data ships as `assets/q-fc-<slug>.js` and loads on Start.
+- Deep link: `/flashcards/<slug>/#<card ID>` opens that card first.
+- Preview with the sample cards: `python3 scripts/test_flashcards.py --browser-fixture DIR`,
+  then serve `DIR/site/dist`. Tests: `scripts/test_flashcards.py`,
+  `scripts/test_flashcards_browser.cjs`.

@@ -1,0 +1,56 @@
+<div class="wrap narrow fc" data-fc-deck="{slug}">
+  <div class="page-head">
+    {crumbs}
+    <h1>{name} Flashcards</h1>
+    <p class="lede">Key terms on the front, plain-English meanings on the back. {n} so far.</p>
+  </div>
+  <section class="fc-setup" data-r="setup" aria-label="Choose your cards">
+    <div class="fc-resume" data-r="resume" hidden>
+      <p><strong>Pick up where you left off.</strong> <span data-r="resume-text"></span></p>
+      <div class="fc-row"><button type="button" class="btn go" data-a="resume">Continue</button><button type="button" class="btn ghost" data-a="restart">Start over</button></div>
+    </div>
+    <label class="fc-label" for="fc-topic">Topic</label>
+    <select id="fc-topic" data-r="topic">{topics}</select>
+    <div class="fc-opts">
+      <label><input type="checkbox" data-r="deffirst"> Show definition first</label>
+      <label><input type="checkbox" data-r="shuffle"> Shuffle</label>
+    </div>
+    <button type="button" class="btn go fc-start" data-a="start">Start studying</button>
+    <p class="fc-error" data-r="error" role="alert" hidden></p>
+    <p class="fc-help">Tap a card to flip it. Mark it <strong>Got it</strong> or <strong>Still learning</strong>; cards you are still learning come back until you know them all. On a phone, swipe right for Got it and left for Still learning. On a keyboard: Space flips, Right arrow is Got it, Left arrow is Still learning, Z undoes.</p>
+  </section>
+  <section class="fc-study" data-r="study" aria-label="Flashcards" hidden>
+    <div class="fc-prog">
+      <div class="fc-bar" aria-hidden="true"><span data-r="bar"></span></div>
+      <p data-r="count"></p>
+    </div>
+    <div class="fc-stage">
+      <button type="button" class="fc-card" data-r="card" aria-pressed="false" aria-describedby="fc-flip-hint">
+        <span class="fc-inner">
+          <span class="fc-face fc-front"><span class="fc-kind" data-r="front-kind"></span><span class="fc-text" data-r="front"></span></span>
+          <span class="fc-face fc-back"><span class="fc-kind" data-r="back-kind"></span><span class="fc-text" data-r="back"></span><span class="fc-aka" data-r="aka"></span></span>
+        </span>
+      </button>
+      <p class="sr-only" id="fc-flip-hint">Press to flip the card.</p>
+    </div>
+    <div class="fc-actions">
+      <button type="button" class="btn fc-learn" data-a="learn"><span aria-hidden="true">&larr;</span> Still learning</button>
+      <button type="button" class="btn fc-got" data-a="got">Got it <span aria-hidden="true">&rarr;</span></button>
+    </div>
+    <div class="fc-row fc-sub">
+      <button type="button" class="btn ghost sm" data-a="undo" disabled>Undo</button>
+      <button type="button" class="btn ghost sm" data-a="topics">Change topic</button>
+    </div>
+    <p class="sr-only" data-r="live" aria-live="polite"></p>
+  </section>
+  <section class="fc-done" data-r="done" aria-labelledby="fc-done-h" hidden>
+    <h2 id="fc-done-h" tabindex="-1">Deck complete</h2>
+    <p data-r="summary"></p>
+    <div class="fc-row">
+      <button type="button" class="btn go" data-a="drill" hidden></button>
+      <button type="button" class="btn" data-a="again">Study this deck again</button>
+      <button type="button" class="btn ghost" data-a="topics">Pick another topic</button>
+    </div>
+  </section>
+  <div class="ad-slot" data-ad="cards-below"></div>
+</div>
