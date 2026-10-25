@@ -65,7 +65,8 @@ def guide_page(slug):
 SAMPLE_ID = 'L-073'  # question shown in the home page hero
 # Date shown at the top of each legal page. Change it only when that page's text changes.
 LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 23, 2026', 'terms.html': 'October 14, 2026'}
-FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2']
+FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2',
+              'source-serif-4-latin-600-normal.woff2', 'source-serif-4-latin-700-normal.woff2']  # serif: Guides headlines
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
 OG_DIR = os.path.join(SRC, 'og')
 OG_FILES = set(os.listdir(OG_DIR)) if os.path.isdir(OG_DIR) else set()
@@ -1040,50 +1041,49 @@ for g in GUIDES:
     FILES[g['page']] = page(g['page'], g['title'], g['description'], body, '', [art, crumb_schema(items)], noindex=hide)
     if hide: HIDDEN_PAGES.add(g['page'])
 
-def _tile(href, kind, chip, title, summary, meta, cta):
-    return (f'<a class="gtile" href="{href}"><span class="gtile-art">{guide_thumbs.thumb(kind)}</span>'
-            f'<span class="gtile-body"><span class="gchip">{e(chip)}</span><h3>{e(title)}</h3><span class="gsum">{e(summary)}</span>'
-            f'<span class="gmeta"><span>{meta}</span><span class="gcta">{e(cta)} <i aria-hidden="true">&rarr;</i></span></span></span></a>')
-
-def _guide_tile(g):
+def _guide_row(g):
     step = int(g['step']) if g.get('step') else 0
-    chip = f"Step {step}: {guide_format.TIMELINE[step - 1]}" if 1 <= step <= len(guide_format.TIMELINE) else g['stage']
+    kick = f"Step {step} &middot; {e(guide_format.TIMELINE[step - 1])}" if 1 <= step <= len(guide_format.TIMELINE) else e(g['stage'])
     mins = max(1, round(guide_format.word_count(g) / 220))
     meta = f'{mins} min read' + (' &middot; Printable PDF' if g.get('pdf_ok') else '')
-    return _tile('../' + g['page'], guide_thumbs.kind_for(g), chip, g['h1'], g['summary'], meta, 'Read guide')
+    return (f'<li><a class="gf-row" href="../{g["page"]}"><span class="gf-thumb">{guide_thumbs.thumb(guide_thumbs.kind_for(g), "meet")}</span>'
+            f'<span class="gf-text"><span class="gf-kick">{kick}</span><h3>{e(g["h1"])}</h3><span class="gf-sum">{e(g["summary"])}</span>'
+            f'<span class="gf-meta">{meta}</span></span></a></li>')
 
 _stages = ''
 for _si, st in enumerate(GUIDE_STAGES):
     gs = sorted((g for g in LISTED_GUIDES if g['stage'] == st), key=lambda g: (g['order'], g['h1']))
     if gs:  # stages with no guides stay hidden
-        n = len(gs)
-        _stages += (f'<section class="guide-stage-list" aria-labelledby="stage-{_si}"><h2 id="stage-{_si}">{e(st)} '
-                    f'<span class="count">{n} guide{"" if n == 1 else "s"}</span></h2><div class="guide-grid">'
-                    + ''.join(_guide_tile(g) for g in gs) + '</div></section>')
+        _stages += (f'<section aria-labelledby="stage-{_si}"><h2 class="gf-stage" id="stage-{_si}">{e(st)}</h2>'
+                    '<ul class="gf-list">' + ''.join(_guide_row(g) for g in gs) + '</ul></section>')
 
-# The roadmap in the masthead: one stop per timeline step, linked to the guide for that step when there is one.
+# Side rail: the exam path (one stop per timeline step, linked to that step's guide), the author, and two tools.
 _by_step = {}
 for g in LISTED_GUIDES:
     if g.get('step'): _by_step.setdefault(int(g['step']), g)
-_road = ''
+_path = ''
 for i, name in enumerate(guide_format.TIMELINE, 1):
     g = _by_step.get(i)
-    inner = f'<b class="rn" aria-hidden="true">{i}</b><span class="rl">{e(name)}</span>'
-    _road += (f'<li><a href="../{g["page"]}">{inner}</a></li>' if g else f'<li><span class="stop">{inner}</span></li>')
-_first = min(LISTED_GUIDES, key=lambda g: (int(g['step']) if g.get('step') else 99, g['order'])) if LISTED_GUIDES else None
-_start = f'<p class="gh-cta"><a class="btn go" href="../{_first["page"]}">Start with &ldquo;{e(_first["h1"])}&rdquo;</a></p>' if _first and len(LISTED_GUIDES) > 1 else ''
-_byline = (f'<p class="gh-by">{_avatar("../", 40)}<span>By <strong>{e(GUIDE_AUTHOR["name"])}</strong><br>'
+    if g:
+        _mins = max(1, round(guide_format.word_count(g) / 220))
+        _path += (f'<li><span class="n" aria-hidden="true">{i}</span><a href="../{g["page"]}"><b>{e(name)}</b>'
+                  f'<em>{_mins} min read</em></a></li>')
+if _path:
+    _path = f'<nav class="gf-block" aria-labelledby="path-h"><h2 class="gf-rh" id="path-h">Your exam path</h2><ol class="gf-path">{_path}</ol></nav>'
+_byline = (f'<p class="gf-by">{_avatar("../", 44)}<span>Written by <strong>{e(GUIDE_AUTHOR["name"])}</strong><br>'
            f'<span class="muted">{GUIDE_AUTHOR["credential_html"]}</span></span></p>') if AUTHOR_LIVE else ''
+_author = (f'<section class="gf-block gf-author" aria-labelledby="author-h"><div><h2 class="gf-rh" id="author-h">About the author</h2>'
+           f'<div class="who">{_avatar("../", 48)}<div><p class="nm">{e(GUIDE_AUTHOR["name"])}</p><p class="cred">{GUIDE_AUTHOR["credential_html"]}</p></div></div>'
+           f'<p>{e(GUIDE_AUTHOR["bio"])}</p>'
+           f'<p><a href="../about.html#author">More about {e(GUIDE_AUTHOR["name"].split()[0])}</a></p></div></section>') if AUTHOR_LIVE else ''
 _tools = ''
 if GUIDES_LIVE:
-    _tools = ('<section class="guide-stage-list" aria-labelledby="tools-h"><h2 id="tools-h">Tools <span class="count">check your state, then practice</span></h2><div class="guide-grid">'
-        + _tile('../' + RETAKE_PAGE, 'rules', 'By state', 'Insurance exam retake rules by state',
-                'How long you wait and how many times you can retake the exam in each state, with the source for each rule.', 'Every state', 'See the rules')
-        + _tile('../exams.html', 'practice', 'Free practice', 'Take a practice test',
-                'Free practice questions with an explanation for every answer, for life, health, property and casualty.', 'No sign-up', 'Start practicing')
-        + '</div></section>')
-body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages, roadmap=_road,
-                     start=_start, byline=_byline, tools=_tools)
+    _tools = ('<section class="gf-block" aria-labelledby="tools-h"><h2 class="gf-rh" id="tools-h">Tools</h2><ul class="gf-tools">'
+        f'<li><a href="../{RETAKE_PAGE}">Retake rules by state</a><span>How long you wait and how many times you can retake, with sources.</span></li>'
+        '<li><a href="../exams.html">Take a practice test</a><span>Free questions with an explanation for every answer.</span></li>'
+        '</ul></section>')
+body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages,
+                     path=_path, byline=_byline, author=_author, tools=_tools)
 _ld = [crumb_schema([('guides/index.html', 'Guides')]), {'@context': 'https://schema.org', '@type': 'CollectionPage',
        'name': 'Insurance Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
            {'@type': 'ListItem', 'position': i, 'url': SITE + '/' + g['page'][:-5], 'name': g['h1']}
