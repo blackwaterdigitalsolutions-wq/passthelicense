@@ -956,6 +956,15 @@ def guide_source_hash(path):
         with open(f, 'rb') as fh: h.update(fh.read())
     return h.hexdigest()
 
+GUIDE_THUMB_DIR = os.path.join(SRC, 'img', 'guides')  # card thumbnails (issue #477); see scripts/make_guide_thumbs.py
+
+def guide_thumb(slug):
+    """Thumbnail file for a guide: img/guides/<slug>.(svg|webp|png|jpg), else the shared default.svg."""
+    for ext in ('svg', 'webp', 'png', 'jpg'):
+        if os.path.exists(os.path.join(GUIDE_THUMB_DIR, f'{slug}.{ext}')):
+            return f'{slug}.{ext}'
+    return 'default.svg'
+
 def load_guides():
     guides = []
     for path in sorted(glob.glob(os.path.join(GUIDE_DIR, '*.txt'))):
@@ -963,6 +972,8 @@ def load_guides():
         g = guide_format.parse(path, name)
         g.update(slug=name.lstrip('_'), sample=name.startswith('_'), order=int(g.get('order') or 50), src=path)
         g['page'] = f"guides/{g['slug']}.html"
+        g['mins'] = max(1, round(guide_format.word_count(g) / 220))
+        g['thumb'] = guide_thumb(g['slug'])
         if GUIDES_LIVE and not g['sample'] and g['has_placeholders']:
             raise SystemExit(f"Guide {name}: still has [TREVOR: ...] placeholders; finish or remove them before launch")
         guides.append(g)
@@ -999,8 +1010,22 @@ def _guide_link(p):
         return url, True
     return link
 
+def _thumb(p, g, w=640, h=360, lazy=True):
+    return (f'<img src="{p}assets/guides/thumbs/{g["thumb"]}" alt="" width="{w}" height="{h}"' +
+            (' loading="lazy"' if lazy else '') + ' decoding="async">')
+
 def _guide_card(p, g):
-    return f'<a class="guide-card" href="{p}{g["page"]}"><strong>{e(g["h1"])}</strong><span>{e(g["summary"])}</span></a>'
+    """Small card with a thumbnail, for 'Next in this series' and 'Related guides'."""
+    return (f'<a class="guide-card" href="{p}{g["page"]}">{_thumb(p, g)}<span class="gc-text">'
+            f'<strong>{e(g["h1"])}</strong><span>{e(g["summary"])}</span></span></a>')
+
+def _guide_tile(p, g, lazy=True):
+    """Large card on the Guides index (issue #477): thumbnail, step badge, stage, title, summary, read time."""
+    step = f'<span class="gt-step">Step {int(g["step"])} of {len(guide_format.TIMELINE)}</span>' if g.get('step') else ''
+    meta = f'{g["mins"]} min read' + (' &middot; Printable PDF' if guide_pdf_ok(g) else '')
+    return (f'<a class="guide-tile" href="{p}{g["page"]}"><span class="gt-thumb">{_thumb(p, g, lazy=lazy)}{step}</span>'
+            f'<span class="gt-body"><span class="gt-stage">{e(g["stage"])}</span><strong>{e(g["h1"])}</strong>'
+            f'<span class="gt-sum">{e(g["summary"])}</span><span class="gt-meta">{meta}<span class="gt-go" aria-hidden="true">Read</span></span></span></a>')
 
 for g in GUIDES:
     p = '../'
@@ -1024,7 +1049,7 @@ for g in GUIDES:
     body = body_template('guide.html', crumbs=crumbs(p, items[:1] + [(None, g['h1'])]), stage=e(g['stage']),
         h1=guide_format.h1_html(g), timeline=guide_format.timeline_html(g),
         author=e(GUIDE_AUTHOR['name']), credential=GUIDE_AUTHOR['credential_html'], bio=e(GUIDE_AUTHOR['bio']),
-        updated=date_txt, updated_iso=g['date'].isoformat(), mins=max(1, round(guide_format.word_count(g) / 220)),
+        updated=date_txt, updated_iso=g['date'].isoformat(), mins=g['mins'],
         quick=guide_format.inline(g['quick'], link), toc=toc_html, article=article,
         pdf_btn=pdf_btn, next_box=next_box, related=related, avatar_sm=_avatar(p, 44), avatar_lg=_avatar(p, 52))
     art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['h1'], 'description': g['description'],
@@ -1036,12 +1061,20 @@ for g in GUIDES:
     FILES[g['page']] = page(g['page'], g['title'], g['description'], body, '', [art, crumb_schema(items)], noindex=hide)
     if hide: HIDDEN_PAGES.add(g['page'])
 
-_stages = ''
+_stages, _n = '', 0
 for st in GUIDE_STAGES:
     gs = sorted((g for g in LISTED_GUIDES if g['stage'] == st), key=lambda g: (g['order'], g['h1']))
     if gs:  # stages with no guides stay hidden
-        _stages += f'<section class="guide-stage-list"><h2>{e(st)}</h2>' + ''.join(_guide_card('../', g) for g in gs) + '</section>'
-body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages)
+        _stages += (f'<section class="guide-stage-list" id="{guide_format.slugify(st)}"><h2>{e(st)}</h2><div class="guide-grid">' +
+                    ''.join(_guide_tile('../', g, lazy=(_n := _n + 1) > 2) for g in gs) + '</div></section>')
+# The exam timeline across the masthead links each step to its guide (issue #477); steps with no guide stay plain.
+_by_step = {int(g['step']): g for g in LISTED_GUIDES if g.get('step')}
+_journey = ''.join(
+    (f'<li><a href="../{_by_step[i]["page"]}"><i>{i}</i>{e(t)}</a></li>' if i in _by_step else f'<li><span><i>{i}</i>{e(t)}</span></li>')
+    for i, t in enumerate(guide_format.TIMELINE, 1))
+body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages, journey=_journey,
+    avatar=_avatar('../', 44), author=e(GUIDE_AUTHOR['name']), credential=GUIDE_AUTHOR['credential_html'],
+    cta_page=MAIN['page'] if len(EXAMS) == 1 else 'exams.html')
 FILES['guides/index.html'] = page('guides/index.html', 'Insurance Exam Guides | Pass the License',
     'Plain-English guides for the insurance licensing exam: the week before, test day, and what to do if you fail.',
     body, '', [crumb_schema([('guides/index.html', 'Guides')])], noindex=not GUIDES_LIVE)
@@ -1140,6 +1173,9 @@ open(os.path.join(DIST, 'site.webmanifest'), 'w').write(json.dumps({
               {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=2) + '\n')
 if os.path.exists(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot'])):
     shutil.copy(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot']), os.path.join(DIST, 'assets', GUIDE_AUTHOR['headshot']))
+os.makedirs(os.path.join(DIST, 'assets', 'guides', 'thumbs'))
+for f in sorted({g['thumb'] for g in GUIDES}):  # guide card thumbnails (issue #477)
+    shutil.copy(os.path.join(GUIDE_THUMB_DIR, f), os.path.join(DIST, 'assets', 'guides', 'thumbs', f))
 for g in GUIDES:  # guide PDFs (issue #206); no ads in PDFs
     if guide_pdf_ok(g):
         shutil.copy(os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf'), os.path.join(DIST, 'assets', 'guides', g['slug'] + '.pdf'))

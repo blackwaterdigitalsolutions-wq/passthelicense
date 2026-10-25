@@ -1,8 +1,15 @@
-<div class="wrap narrow">
-  <div class="page-head">
-    {crumbs}
-    <h1>Guides</h1>
-    <p class="lede">Plain-English help for every step of your insurance licensing exam, from the week before to what to do after. Written by a licensed producer.</p>
-  </div>
+<div class="wrap guide guides-index">
+  <div class="guide-crumbs">{crumbs}</div>
+  <header class="mast">
+    <p class="kicker">Guides</p>
+    <h1>Insurance Exam <span class="mk">Guides</span></h1>
+    <p class="mast-lede">Plain-English help for every step of your insurance licensing exam, from the week before to what to do after.</p>
+    <div class="mast-by">{avatar}<span>Written by <strong>{author}</strong><br><span class="cred">{credential}</span></span></div>
+    <nav class="journey" aria-label="Exam timeline"><span class="lab">Exam timeline</span><ol>{journey}</ol></nav>
+  </header>
   {stages}
+  <aside class="guides-cta">
+    <div><h2>Ready to practice?</h2><p>Free practice tests with explanations for every answer, plus state law questions for your state.</p></div>
+    <a class="btn go" href="../{cta_page}">Take a practice test</a>
+  </aside>
 </div>
