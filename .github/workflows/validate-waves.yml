@@ -33,6 +33,7 @@ jobs:
         run: |
           python3 scripts/test_securities.py
           python3 scripts/test_cards.py
+          python3 scripts/test_flashcards.py
           node scripts/test_securities.cjs
           python3 scripts/test_applicability.py
           python3 scripts/test_official_pass.py

@@ -1,0 +1,178 @@
+// Issues #218, #466: the flashcard study tool. Build the fixture, serve it, then run with Playwright:
+//   python3 scripts/test_flashcards.py --browser-fixture /tmp/ptl-fc-fixture
+//   python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/ptl-fc-fixture/site/dist
+//   PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_flashcards_browser.cjs
+// The fixture has 15 synthetic Life and Health cards (live) and a Series 6 deck left as a hidden preview.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8767';
+assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
+const DECK=origin+'/flashcards/life-health.html';
+
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
+  const page=await browser.newPage({viewport:{width:360,height:640}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const text=async sel=>(await page.locator(sel).first().textContent()).replace(/\s+/g,' ').trim();
+  const progress=()=>text('.fc-count');
+  const face=async()=>({lab:await text('.fc-lab'),txt:await text('.fc-text')});
+  const fresh=async()=>{await page.goto(DECK);await page.evaluate(()=>localStorage.clear());await page.reload();await page.waitForSelector('.fc-picks');};
+  const start=async(topic,opts={})=>{
+    if(topic)await page.check(`input[name="fc-topic"][value="${topic}"]`);
+    if(opts.def)await page.check('#fc-def');
+    if(opts.sh)await page.check('#fc-sh');
+    await page.click('[data-act=start]');await page.waitForSelector('.fc-card');
+  };
+  const swipe=async dx=>{
+    const b=await page.locator('.fc-card').boundingBox(),y=b.y+b.height/2,x=b.x+b.width/2;
+    await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+dx/2,y+4,{steps:4});await page.mouse.move(x+dx,y+6,{steps:4});await page.mouse.up();
+    await page.waitForTimeout(260);
+  };
+
+  // ---------- setup screen ----------
+  await fresh();
+  assert.equal(await page.locator('input[name="fc-topic"]').count(),4,'all topics plus three topics');
+  assert.equal(await text('.fc-pick:has(input[value="all"]) b'),'All topics');
+  assert.match(await text('.fc-pick:has(input[value="all"]) small'),/15 cards/);
+  assert.deepEqual(await page.locator('.fc-group').allTextContents(),['Life','Health']);
+  assert.ok(await page.locator('.ad-slot[data-ad="cards-below"]').count()===1,'one ad placeholder');
+  assert.equal(await page.locator('.ad-slot[data-ad="cards-below"]').isVisible(),false,'ad placeholder stays hidden');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'no sideways scroll on setup');
+  assert.equal(await page.locator('.fc-resume').count(),0,'no resume banner on a first visit');
+
+  // ---------- flip, keys, marks, undo ----------
+  await start('life-insurance-basics');   // 6 cards, in deck order
+  assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('fc-studying')),true,'focus mode');
+  assert.equal(await page.locator('.page-head').isVisible(),false,'page head steps aside while studying');
+  assert.equal(await progress(),'0 of 6 learned');
+  assert.deepEqual(await face(),{lab:'Term',txt:'Test term 01'});
+  assert.match(await text('.fc-aka'),/Alt name 1/);
+  const fit=await page.evaluate(()=>{const g=document.querySelector('.fc-got').getBoundingClientRect(),c=document.querySelector('.fc-card').getBoundingClientRect();return {gotBottom:g.bottom,cardTop:c.top,vh:innerHeight};});
+  assert.ok(fit.gotBottom<=fit.vh,'card and both buttons fit on a 360x640 phone without scrolling ('+fit.gotBottom+')');
+  const tap=await page.locator('.fc-got').boundingBox();
+  assert.ok(tap.height>=56&&tap.width>=120,'big tap targets');
+  assert.equal(await page.evaluate(()=>document.activeElement.className),'fc-card','card focused so Space works');
+  await page.locator('.fc-card').click();await page.waitForTimeout(250);
+  assert.deepEqual(await face(),{lab:'Definition',txt:'Synthetic definition number 01 for the browser test.'});
+  await page.keyboard.press('Space');await page.waitForTimeout(250);
+  assert.deepEqual(await face(),{lab:'Term',txt:'Test term 01'},'Space flips back once, not twice');
+  await page.keyboard.press('ArrowRight');await page.waitForTimeout(260);
+  assert.equal(await progress(),'1 of 6 learned');
+  assert.deepEqual(await face(),{lab:'Term',txt:'Test term 02'},'next card starts on the term');
+  await page.keyboard.press('ArrowLeft');await page.waitForTimeout(260);
+  assert.equal(await progress(),'1 of 6 learned, 1 still learning');
+  assert.equal((await face()).txt,'Test term 03');
+  await page.keyboard.press('z');
+  assert.equal(await progress(),'1 of 6 learned');
+  assert.equal((await face()).txt,'Test term 02','Undo brings the card back');
+  assert.equal(await page.locator('.fc-bar').getAttribute('aria-valuenow'),'1');
+  assert.equal(await page.locator('.fc-bar').getAttribute('role'),'progressbar');
+
+  // ---------- swipe and tap ----------
+  await swipe(150);                                  // right = Got it (term 02)
+  assert.equal(await progress(),'2 of 6 learned');
+  await swipe(-150);                                 // left = Still learning (term 03)
+  assert.equal(await progress(),'2 of 6 learned, 1 still learning');
+  await swipe(30);                                   // a small drag is neither a mark nor a flip
+  assert.equal(await progress(),'2 of 6 learned, 1 still learning');
+  assert.equal((await face()).lab,'Term');
+  // ---------- save and resume ----------
+  await page.reload();await page.waitForSelector('.fc-resume');
+  assert.match(await text('.fc-resume'),/Insurance Basics: 4 cards left, 2 of 6 learned/);
+  await page.click('[data-act=resume]');await page.waitForSelector('.fc-card');
+  assert.equal(await progress(),'2 of 6 learned, 1 still learning');
+  assert.equal((await face()).txt,'Test term 04');
+  await page.click('[data-act=undo]');                // undo survives a reload
+  assert.equal((await face()).txt,'Test term 03');
+  // ---------- rounds: missed cards come back until every card is Got it ----------
+  await page.click('[data-act=learn]');await page.waitForTimeout(260); // term 03 goes back to the missed pile
+  await page.click('[data-act=got]');await page.waitForTimeout(260);   // term 04
+  await page.click('[data-act=got]');await page.waitForTimeout(260);   // term 05
+  await page.click('[data-act=got]');await page.waitForTimeout(260);   // term 06, queue empties
+  assert.equal(await page.locator('.fc-round').isVisible(),true,'round banner');
+  assert.match(await text('.fc-round'),/Round 2/);
+  assert.equal((await face()).txt,'Test term 03','the missed card comes back');
+  await page.click('[data-act=learn]');await page.waitForTimeout(260);
+  assert.match(await text('.fc-round'),/Round 3/,'still learning keeps it coming back');
+  await page.click('[data-act=got]');await page.waitForTimeout(260);
+  // ---------- summary ----------
+  assert.equal(await text('#fc-done-h'),'Round complete');
+  assert.match(await text('.fc-sum'),/all 6 cards in Insurance Basics\. 1 card took more than one try/);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'fc-done-h','focus moves to the summary');
+  await page.click('[data-act=undo-done]');await page.waitForSelector('.fc-card');
+  assert.equal((await face()).txt,'Test term 03','the last card can be undone from the summary');
+  await page.click('[data-act=got]');await page.waitForTimeout(260);
+  await page.click('[data-act=drill]');await page.waitForSelector('.fc-card');
+  assert.equal(await progress(),'0 of 1 learned','drill starts with only the missed card');
+  assert.equal((await face()).txt,'Test term 03');
+  await page.click('[data-act=got]');await page.waitForTimeout(260);
+  assert.equal(await text('#fc-done-h'),'Nice work');
+  assert.match(await text('.fc-sum'),/Every one on the first try/);
+  await page.click('[data-act=back]');await page.waitForSelector('.fc-picks');
+  assert.equal(await page.locator('.fc-resume').count(),0,'a finished run leaves no resume banner');
+  assert.match(await text('.fc-pick:has(input[value="life-insurance-basics"]) small'),/6 cards, 6 learned/,'progress is kept per topic');
+  assert.match(await text('.fc-pick:has(input[value="all"]) small'),/15 cards, 6 learned/);
+
+  // ---------- still-learning deck, definition first, shuffle, reset ----------
+  await fresh();
+  await start('life-policy-types');
+  await page.click('[data-act=learn]');await page.waitForTimeout(260);
+  await page.click('[data-act=back]');await page.waitForSelector('.fc-picks');
+  assert.match(await text('.fc-resume'),/4 cards left, 0 of 4 learned/,'leaving mid-run offers to continue');
+  await page.click('[data-act=discard]');await page.waitForSelector('.fc-picks');
+  assert.equal(await page.locator('.fc-resume').count(),0);
+  const learning=page.locator('.fc-pick:has(input[value="learning"])');
+  assert.match(await learning.textContent(),/Just my still-learning cards[\s\S]*1 card/);
+  await page.check('input[value="learning"]');await page.check('#fc-def');
+  await page.click('[data-act=start]');await page.waitForSelector('.fc-card');
+  assert.equal(await progress(),'0 of 1 learned');
+  assert.equal((await face()).lab,'Definition','definition first');
+  await page.locator('.fc-card').click();await page.waitForTimeout(250);
+  assert.equal((await face()).lab,'Term','flipping shows the term');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'no sideways scroll while studying');
+  await page.click('[data-act=back]');await page.waitForSelector('.fc-picks');
+  assert.equal(await page.locator('#fc-def').isChecked(),true,'options are remembered');
+  await page.click('[data-act=discard]').catch(()=>{});
+  await page.check('input[value="all"]');await page.check('#fc-sh');await page.uncheck('#fc-def');
+  await page.click('[data-act=start]');await page.waitForSelector('.fc-card');
+  assert.equal(await progress(),'0 of 15 learned');
+  const seen=new Set();
+  for(let i=0;i<15;i++){seen.add((await face()).txt);await page.keyboard.press('ArrowRight');await page.waitForTimeout(240);}
+  assert.equal(seen.size,15,'a shuffled run still shows every card once');
+  assert.equal(await text('#fc-done-h'),'Nice work');
+  await page.click('[data-act=back]');await page.waitForSelector('.fc-picks');
+  await page.click('[data-act=reset]');
+  assert.match(await text('[data-act=reset]'),/Tap again/,'reset asks for a second tap');
+  await page.click('[data-act=reset]');await page.waitForSelector('.fc-picks');
+  assert.match(await text('.fc-pick:has(input[value="all"]) small'),/^15 cards$/,'reset clears progress');
+
+  // ---------- pages around the tool ----------
+  assert.ok(await page.locator('#in-the-deck li',{hasText:'Insurance Basics'}).count()>0,'deck list is in the page for search engines and no-JS readers');
+  const robots=async u=>{await page.goto(origin+u);return page.locator('meta[name=robots]').count();};
+  assert.equal(await robots('/flashcards/life-health.html'),0,'live deck is indexable');
+  assert.equal(await robots('/flashcards/series-6.html'),1,'a deck that is not live yet is noindex');
+  const sm=await (await page.request.get(origin+'/sitemap.xml')).text();
+  assert.ok(sm.includes('/flashcards/life-health')&&!sm.includes('/flashcards/series-6'),'sitemap lists only live decks');
+  await page.goto(origin+'/flashcards/index.html');
+  assert.deepEqual(await page.locator('.exam h2').allInnerTexts(),['Life and Health'],'hub lists only live decks');
+  const data=await (await page.request.get(origin+'/assets/q-fc-life-health.js')).text();
+  assert.ok(data.startsWith('window.FC=')&&data.includes('"Test term 15"')||data.includes('Test term 15'),'card data file');
+  // Series 6 preview: sections keep their function names
+  await page.goto(origin+'/flashcards/series-6.html');await page.waitForSelector('.fc-picks');
+  assert.ok((await page.locator('.fc-pick b').allInnerTexts()).some(t=>/^F1: /.test(t)),'securities sections are labeled');
+  assert.match(await text('#how-it-works'),/not affiliated with FINRA/);
+
+  // ---------- dark mode and desktop ----------
+  await page.evaluate(()=>localStorage.setItem('ptl-theme','dark'));
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto(DECK);await page.waitForSelector('.fc-picks');
+  await page.click('[data-act=start]');await page.waitForSelector('.fc-card');
+  assert.equal(await page.evaluate(()=>document.documentElement.getAttribute('data-theme')),'dark');
+  const col=await page.evaluate(()=>{const c=document.querySelector('.fc-card'),b=c.getBoundingClientRect();return {w:b.width,left:b.left,right:innerWidth-b.right};});
+  assert.ok(col.w<=680&&Math.abs(col.left-col.right)<4,'desktop: card is centered and no wider than 680px');
+  assert.ok(await page.locator('.fc-hint-keys').isVisible(),'desktop shows the keyboard hint');
+  assert.deepEqual(errors,[],'page errors');
+  await browser.close();
+  console.log('Flashcard setup, flip, swipe, keys, undo, rounds, save and resume, summary, reset and page checks passed.');
+})().catch(e=>{console.error(e);process.exit(1);});
