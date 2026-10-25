@@ -458,6 +458,12 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/glossary.js"></script>\n'
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
         qjs += f'<script defer src="{p}assets/flashcards.js"></script>\n'
+    if 'data-quiz' in body:  # flashcard terms in explanations and a flashcards line on the results (issue #468), live exams only
+        _m = re.search(r'data-exam="([^"]+)"', body)
+        _fd = next((d for d in FC_DECKS if _m and d['slug'] == _m.group(1) and d['cards'] and d['live']), None)
+        if _fd:
+            _cfg = {'deck': _fd['slug'], 'src': f"/assets/q-fc-{_fd['slug']}.js", 'study': f"/flashcards/{_fd['slug']}"}
+            qjs += f'<script>window.PTL_TERMS_CFG={json.dumps(_cfg)};</script>\n<script defer src="{p}assets/termlinks.js"></script>\n'
     if 'data-quiz' in body and guide_page(GUIDE_FAILED):  # quiet results-screen link (issue #211)
         qjs += f'<script>window.PTL_GUIDE_FAILED="/guides/{GUIDE_FAILED}";</script>\n'
     return template('page.html', title=e(title), desc=e(desc),
@@ -1331,6 +1337,10 @@ with open(os.path.join(SRC, 'flashcards.js'), encoding='utf-8') as _fh:  # study
     _fc_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'flashcards.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_fc_src))
+with open(os.path.join(SRC, 'termlinks.js'), encoding='utf-8') as _fh:  # flashcard terms in quiz explanations (issue #468)
+    _tl_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'termlinks.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_tl_src))
 with open(os.path.join(SRC, 'glossary.js'), encoding='utf-8') as _fh:  # glossary search and views (issue #467)
     _gl_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'glossary.js'), 'w', encoding='utf-8') as _fh:

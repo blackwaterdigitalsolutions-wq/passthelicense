@@ -791,6 +791,7 @@
           (safeUrl(q.url)?'<span class="source">Source: <a href="'+esc(safeUrl(q.url))+'" target="_blank" rel="nofollow noopener">'+esc(q.src)+'</a></span>':'')+
           '<button type="button" class="report linkbtn" data-report="'+esc(q.id)+'">Report a problem with this question ('+esc(q.id)+')</button>';
         ex.hidden=false;
+        if(window.PTL_TERMS)window.PTL_TERMS.decorate(ex); // flashcard terms get a quiet underline once the answer is shown (issue #468)
       } else ex.hidden=true;
       var prev=$('[data-act="prev"]'),nx=$('[data-act="next"]'),fb=$('[data-act="flag"]');
       prev.style.visibility=run.i===0?'hidden':'visible';
@@ -832,6 +833,7 @@
           (safeUrl(q.url)?'<p class="cite">Source: <a href="'+esc(safeUrl(q.url))+'" target="_blank" rel="nofollow noopener">'+esc(q.src||'Official source')+'</a></p>':'')+
           '<button type="button" class="report linkbtn" data-report="'+esc(q.id)+'">Report a problem with this question ('+esc(q.id)+')</button></li>';
       }).join('');
+      if(window.PTL_TERMS)[].forEach.call(r('review').querySelectorAll('.re'),window.PTL_TERMS.decorate);
     }
     function finish(timeup){
       clearInterval(timer); run.done=true; clearRun();
@@ -913,6 +915,7 @@
       [].forEach.call(r('brk').querySelectorAll('.bar i[data-w]'),function(i){i.style.width=i.getAttribute('data-w')+'%';});
       var missed=qs.filter(function(x){return x.pick!==x.answer;});
       $('[data-act="retry"]').hidden=!missed.length;
+      if(window.PTL_TERMS)window.PTL_TERMS.results(missed.map(function(x){return x.src;}),ro); // one quiet line to flashcards for missed topics (issue #468)
       r('reviewgo').textContent=missed.length?'Review '+plural(missed.length,'missed answer'):'Review all '+n+' answers';
       r('topicjump').hidden=keys.length<2;
       run.missed=missed.map(function(x){return x.src;});

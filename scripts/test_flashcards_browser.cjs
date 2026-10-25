@@ -172,7 +172,7 @@ const DECK=origin+'/flashcards/life-health.html';
   const sm=await (await page.request.get(origin+'/sitemap.xml')).text();
   assert.ok(sm.includes('/flashcards/life-health')&&!sm.includes('/flashcards/series-6'),'sitemap lists only live decks');
   await page.goto(origin+'/flashcards/index.html');
-  assert.deepEqual(await page.locator('.exam h2').allInnerTexts(),['Life and Health'],'hub lists only live decks');
+  assert.deepEqual(await page.locator('.exam h2').allInnerTexts(),['Life and Health','Property and Casualty'],'hub lists only live decks');
   const data=await (await page.request.get(origin+'/assets/q-fc-life-health.js')).text();
   assert.ok(data.startsWith('window.FC=')&&data.includes('"Test term 15"')||data.includes('Test term 15'),'card data file');
   // Series 6 preview: sections keep their function names

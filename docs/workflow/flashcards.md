@@ -164,3 +164,22 @@ first batch merges. They are not in the live banks.
 - Structured data: `DefinedTermSet` with each term's name and link (definitions are not repeated in the markup).
 - One hidden ad placeholder, `glossary-mid`, after the middle letter section.
 - Tests: `scripts/test_glossary_browser.cjs` runs in CI against the same fixture as the flashcard test.
+
+## Quiz links to the cards (issue #468)
+
+- On a quiz page for an exam whose flashcards are live, `build.py` adds `window.PTL_TERMS_CFG` and
+  `assets/termlinks.js`. Exams that are not live get neither, so nothing about a hidden deck leaks.
+- Nothing changes while a question is being answered. Once the explanation shows (and in the end-of-test review),
+  up to three card terms in it get a quiet dotted underline. Matching is whole words, case-insensitive, on the
+  card's term or any "Also Known As" name; each term is underlined at its first appearance and the more specific
+  (longer) terms win, so very common words do not underline everywhere. Tapping or clicking a term opens a small
+  definition with "Study this card" (`/flashcards/<exam>#card=<ID>`); Escape, Close, a click elsewhere or
+  tapping the term again closes it, and focus returns to the term.
+- The card data file is the same `assets/q-fc-<exam>.js` the flashcard page uses. It is fetched the first time
+  an explanation is shown, not on page load.
+- On the results screen, one quiet line offers flashcards for the topics most missed (up to three), linking to
+  `/flashcards/<exam>#topic=<key>`. General-bank questions map to card topics by line and topic name
+  (`life-annuities`); securities questions by outline section (`f1`). State-law questions have no cards yet, so
+  they add no line.
+- quiz.js has three one-line hooks (`PTL_TERMS.decorate` for the explanation and the review list, and
+  `PTL_TERMS.results`); everything else is in `site/src/termlinks.js`. `scripts/test_termlinks_browser.cjs` runs in CI.
