@@ -69,6 +69,7 @@ jobs:
           PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_flashcards_browser.cjs
           PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_glossary_browser.cjs
           PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_termlinks_browser.cjs
+          PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_flashcards_wiring_browser.cjs
       - name: Run browser regressions
         run: |
           set -euo pipefail
@@ -78,6 +79,7 @@ jobs:
             if [ "$test" = scripts/test_flashcards_browser.cjs ]; then continue; fi
             if [ "$test" = scripts/test_glossary_browser.cjs ]; then continue; fi
             if [ "$test" = scripts/test_termlinks_browser.cjs ]; then continue; fi
+            if [ "$test" = scripts/test_flashcards_wiring_browser.cjs ]; then continue; fi
             echo "Running $test"
             node "$test"
           done
