@@ -21,6 +21,7 @@
   function load(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
   function save(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function safeHref(u){var str=String(u||'').trim();return /^\s*(javascript|data|vbscript):/i.test(str)?'#':str;}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function plural(n,w){return n+' '+w+(n===1?'':'s');}
   function has(a,x){return a.indexOf(x)!==-1;}
@@ -304,7 +305,7 @@
       '<button type="button" class="fc-btn fc-again" data-act="again">Study these again</button>'+
       '<button type="button" class="fc-btn fc-other" data-act="back">Pick another topic</button></div>'+
       (canUndo?'<p class="fc-undo-done"><button type="button" class="linkbtn" data-act="undo-done">Undo the last card</button></p>':'')+
-      (PRACTICE?'<p class="note">Ready to test yourself? <a href="'+esc(PRACTICE)+'">Take the '+esc(NAME)+' practice test</a>.</p>':'');
+      (PRACTICE?'<p class="note">Ready to test yourself? <a href="'+esc(safeHref(PRACTICE))+'">Take the '+esc(NAME)+' practice test</a>.</p>':'');
     root._done={sel:sel,label:label,ids:run.ids.slice(),missed:missed};
     var h=document.getElementById('fc-done-h');if(h)h.focus();
   }
