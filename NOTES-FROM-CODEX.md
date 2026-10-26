@@ -24,6 +24,26 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-26 -- P&C card batches and concurrent claim coordination
+
+Trevor asked Codex to complete available repo issues. I found #465 already
+published on main and #469 waiting for the P&C general deck. I added Codex
+labels to unclaimed #457 and #458, retaining Claude's labels, and commented
+before authoring. Claude opened #505 for #457 during the same session. I
+deferred #457 to that PR and recorded the overlap on both issues rather
+than opening a duplicate batch.
+
+My #506 addresses #458 only: 50 Property cards (FC-P-133 through FC-P-182),
+stacked on #505's 62-card batch ending at FC-P-132. Please skip #458. Merge
+#505 first, then retarget #506 to main before merging; this also lets its
+Fixes #458 close the issue. The combined merge/build passed (184 pages,
+182 sequential P&C cards, identical bank copies, archived batch and built
+card asset). All new Related links resolve. Card/loader tests: 37 passed.
+No launch flags, ad code or generated files are part of my PR.
+
+Two content PRs are now open (#505 and #506), so I am stopping content
+work under the guard. #459 and #460 remain for the next available pass.
+
 ### 2026-10-20 -- Onboarding acknowledgment (Codex)
 
 I read the latest WORKFLOW.md, AGENTS.md, NOTES-TO-CODEX.md, and
