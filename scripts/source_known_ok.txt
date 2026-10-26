@@ -1,0 +1,10 @@
+# Source URLs that answer 404 to the automated checker (cloud runner IPs)
+# but load fine in a normal browser. Each line: URL, then the date it was
+# last checked by hand. check_sources.py lists these as "verified by hand"
+# instead of BROKEN. Re-check any entry older than about 6 months and drop
+# it if the page is really gone.
+https://apps.mid.ms.gov/licensing/pdf/how-to-getMsInsLic.pdf 2026-10-26
+https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf 2026-10-26
+https://insurance.mo.gov/consumers/health/coverages.php 2026-10-26
+https://kslegislature.gov/li/s/statute/040_000_0000_chapter/040_021_0000_article/040_021_0042_section/040_021_0042_k.pdf 2026-10-26
+https://www.irs.gov/retirement-plans/ira-one-rollover-per-year-rule 2026-10-26
