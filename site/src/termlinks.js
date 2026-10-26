@@ -15,6 +15,7 @@
 
   function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function safeHref(u){var str=String(u||'').trim();return /^\s*(javascript|data|vbscript):/i.test(str)?'#':str;}
   function reEsc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 
   /* ---------- data ---------- */
@@ -114,7 +115,7 @@
     pop=document.createElement('div');
     pop.className='ptl-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Definition of '+c.t);
     pop.innerHTML='<p class="ptl-pop-t">'+esc(c.t)+'</p><p>'+esc(c.d)+'</p>'+
-      '<p class="ptl-pop-a"><a href="'+esc(CFG.study)+'#card='+encodeURIComponent(c.i)+'">Study this card</a>'+
+      '<p class="ptl-pop-a"><a href="'+esc(safeHref(CFG.study))+'#card='+encodeURIComponent(c.i)+'">Study this card</a>'+
       '<button type="button" class="ptl-pop-x">Close</button></p>';
     document.body.appendChild(pop);
     place(btn);
@@ -152,7 +153,7 @@
     var p=document.createElement('p');
     p.className='fine';p.setAttribute('data-r','rcards');
     p.innerHTML='Want to go over what you missed? Review the flashcards for '+top.map(function(k){
-      return '<a href="'+esc(CFG.study)+'#topic='+encodeURIComponent(k)+'">'+esc(keys[k])+'</a>';
+      return '<a href="'+esc(safeHref(CFG.study))+'#topic='+encodeURIComponent(k)+'">'+esc(keys[k])+'</a>';
     }).join(', ')+'.';
     /* after the failed-exam guide line when there is one, else right under the official pass mark */
     var after=document.querySelector('[data-r="rguide"]')||anchor;
