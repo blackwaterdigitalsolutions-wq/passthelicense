@@ -31,6 +31,21 @@ BANKS = ([path for _, _, path in banks.all_banks()]  # every exam's state and ge
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/126.0 Safari/537.36')
 BLOCKED_CODES = {401, 403, 405, 406, 429, 503}
+KNOWN_OK_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'source_known_ok.txt')
+
+
+def load_known_ok(path=KNOWN_OK_FILE):
+    """URL -> date checked by hand, for pages that 404 only to the checker."""
+    known = {}
+    try:
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                parts = line.split('#', 1)[0].split()
+                if parts:
+                    known[parts[0]] = parts[1] if len(parts) > 1 else '?'
+    except FileNotFoundError:
+        pass
+    return known
 
 
 def collect():
@@ -85,15 +100,23 @@ def main():
     urls = collect()
     with ThreadPoolExecutor(max_workers=12) as pool:
         results = list(pool.map(check, sorted(urls)))
-    broken = [r for r in results if r[1] == 'BROKEN']
+    known = load_known_ok()
+    hand = [r for r in results if r[1] == 'BROKEN' and r[0] in known]
+    broken = [r for r in results if r[1] == 'BROKEN' and r[0] not in known]
     blocked = [r for r in results if r[1] == 'BLOCKED']
 
     lines = [f'Checked {len(results)} unique source URLs: '
-             f'{len(results) - len(broken) - len(blocked)} OK, '
-             f'{len(broken)} broken, {len(blocked)} blocked by the site.', '']
+             f'{len(results) - len(broken) - len(blocked) - len(hand)} OK, '
+             f'{len(broken)} broken, {len(blocked)} blocked by the site, '
+             f'{len(hand)} verified by hand.', '']
     if broken:
         lines += ['## Broken (fix these)', '', '| URL | Result | Used by |', '|---|---|---|']
         lines += [f'| {u} | {c} | {", ".join(urls[u])} |' for u, _, c in broken]
+        lines.append('')
+    if hand:
+        lines += ['## Error to the checker, verified live by hand (scripts/source_known_ok.txt)', '',
+                  '| URL | Result | Checked | Used by |', '|---|---|---|---|']
+        lines += [f'| {u} | {c} | {known[u]} | {", ".join(urls[u])} |' for u, _, c in hand]
         lines.append('')
     if blocked:
         lines += ['## Blocked automated check (spot-check by hand)', '',
