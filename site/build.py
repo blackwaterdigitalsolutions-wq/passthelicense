@@ -1483,18 +1483,22 @@ open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": [
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 open(os.path.join(DIST, 'ads.txt'), 'w').write(f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
 # CSP: Google's published lists for AdSense and GA4 (issue #277). Everything not listed stays blocked.
+# Cloudflare Web Analytics: Pages auto-injects its beacon from static.cloudflareinsights.com and it
+# posts to cloudflareinsights.com. Without both, the dashboard recorded nothing after Oct 21, 2026.
 CSP_DIRECTIVES = [
     ("default-src", "'self'"),
     ("script-src", "'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://partner.googleadservices.com "
                    "https://tpc.googlesyndication.com https://adservice.google.com https://www.google.com "
-                   "https://*.adtrafficquality.google https://www.googletagmanager.com"),
+                   "https://*.adtrafficquality.google https://www.googletagmanager.com "
+                   "https://static.cloudflareinsights.com"),
     ("style-src", "'self' 'unsafe-inline'"),
     ("img-src", "'self' data: https:"),
     ("font-src", "'self'"),
     ("connect-src", "'self' https://api.buttondown.com https://www.google-analytics.com "
                     "https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com "
                     "https://stats.g.doubleclick.net https://*.g.doubleclick.net https://www.googletagmanager.com "
-                    "https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://www.google.com"),
+                    "https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://www.google.com "
+                    "https://cloudflareinsights.com"),
     ("frame-src", "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com "
                   "https://*.adtrafficquality.google https://www.google.com https://www.googletagmanager.com"),
     ("base-uri", "'self'"),
