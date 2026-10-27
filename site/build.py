@@ -393,9 +393,9 @@ FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel=
 MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/>'
         '<circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/>'
         '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-NAV = [('index.html', 'Home'), ('exams.html', 'Exams'), ('states.html', 'States'), ('topics.html', 'Study topics')] + \
-      ([('guides/index.html', 'Guides')] if GUIDES_LIVE else []) + \
-      ([('flashcards/index.html', 'Flashcards'), ('glossary/index.html', 'Glossary')] if FC_LIVE else []) + [('about.html', 'About')]
+STUDY_NAV = [('topics.html', 'Study topics')] + \
+            ([('flashcards/index.html', 'Flashcards'), ('glossary/index.html', 'Glossary')] if FC_LIVE else []) + \
+            ([('guides/index.html', 'Guides')] if GUIDES_LIVE else [])
 MAIN = EXAMS[0]
 
 def bw_credit(p, big=False, on_dark=False):
@@ -445,7 +445,13 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     og_image = (f'{SITE}/assets/og/{og_name}' if path.startswith(('states/', 'flashcards/', 'glossary/')) and og_name in OG_FILES
                 else f'{SITE}/assets/og-image.png')
     canon = SITE + '/' + ('' if path == 'index.html' else path[:-10] if path.endswith('/index.html') else path[:-5])
-    nav = ''.join(f'<a href="{p}{h}"' + (' aria-current="page"' if h == active else '') + f'>{t}</a>' for h, t in NAV)
+    def nav_link(h, t):
+        return f'<a href="{p}{h}"' + (' aria-current="page"' if h == active or h == path else '') + f'>{t}</a>'
+    study_current = active in dict(STUDY_NAV) or path.startswith(('guides/', 'flashcards/', 'glossary/'))
+    nav = nav_link('exams.html', 'Exams')
+    nav += ('<details class="nav-group study-nav"><summary' + (' class="section-current"' if study_current else '') +
+            '>Study</summary><div class="nav-panel">' + ''.join(nav_link(h, t) for h, t in STUDY_NAV) + '</div></details>')
+    nav += nav_link('states.html', 'States')
     # with more than one exam live, "Practice now" opens the homepage exam picker
     # (issue #231: "#start" alone resolved to a fragment on the current page for
     # root-level pages; "index.html#start" lets clean_links rewrite it to /#start)
@@ -1553,4 +1559,5 @@ print(f'Sitemap lastmod: ' + ('per page from git history' if LM.ok else f'left o
 print(f'State questions live: {N_STATE} across {len(states_js)} states; hidden as unverified: {HIDDEN}')
 print(f'Skipped files: {SKIPPED or "none"}')
 print(f'State licensing facts: {len(FACTS)} states; hidden as unverified: {HIDDEN_FACTS or "none"}')
+
 
