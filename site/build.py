@@ -124,12 +124,13 @@ FC_DECKS = []
 for _d in EXAM_DEFS:
     _cs = flashcards.load_general(DATA, _d['prefix'] + '_Cards.csv', _d['lines'])
     FC_DECKS.append({'slug': _d['slug'], 'name': _d['name'], 'desc': _d['desc'], 'live': bool(_d.get('flashcards_live')),
-                     'cards': _cs, 'topics': flashcards.topics(_cs, _d['lines']), 'practice': _d['slug'], 'securities': False})
+                     'cards': _cs, 'topics': flashcards.topics(_cs, _d['lines']), 'practice': _d['slug'], 'securities': False,
+                     'states': flashcards.load_state(DATA, _d['prefix'] + '_State_Cards.csv')})  # state decks (issue #471)
 for _d in SECURITIES:
     _cs = flashcards.load_securities(DATA, 'SEC_Cards.csv', _d['prefix'], _d['functions'])
     _names = {k: f"{k}: {f['name']}" for k, f in _d['functions'].items()}
     FC_DECKS.append({'slug': _d['slug'], 'name': _d['name'], 'desc': _d['desc'], 'live': bool(_d.get('flashcards_live')),
-                     'cards': _cs, 'topics': flashcards.topics(_cs, names=_names), 'practice': _d['slug'], 'securities': True})
+                     'cards': _cs, 'topics': flashcards.topics(_cs, names=_names), 'practice': _d['slug'], 'securities': True, 'states': {}})
 
 FC_LIVE = [d for d in FC_DECKS if d['live'] and d['cards']]  # decks that are linked from nav, footer and hubs (issue #472)
 
@@ -861,6 +862,22 @@ def other_exams(p, s):
         out += f'<p class="xlink"><b>Studying for {e(ox["name"])}?</b> {msg}</p>'
     return out
 
+FC_BY_SLUG = {d['slug']: d for d in FC_DECKS}
+
+def state_cards_block(s):
+    """Issue #471: 'Key <State> terms' with the state's merged flashcards, and a button into the study tool.
+    Nothing until that exam's deck is live and the state has cards."""
+    fd = FC_BY_SLUG.get(s['exam']['slug'])
+    sd = fd['states'].get(s['code']) if fd and fd['live'] else None
+    if not sd or not sd['cards']: return ''
+    nm, rows = s['name'], ''
+    for t in sd['topics']:
+        rows += f'<h3>{e(t["name"])}</h3><dl class="fc-terms">' + ''.join(
+            f'<div><dt>{e(c["term"])}</dt><dd>{e(c["definition"])}</dd></div>' for c in sd['cards'] if c['topic'] == t['name']) + '</dl>'
+    return (f'<section class="block narrow" id="state-cards"><h2>Key {e(nm)} terms</h2>'
+            f'<p class="sub">{plural(len(sd["cards"]), "plain-English card")} on {e(nm)} insurance law, from the {e(nm)} flashcard deck.</p>{rows}'
+            f'<p><a class="btn go" href="../flashcards/{fd["slug"]}.html#state={s["code"]}">Study the {e(nm)} deck</a></p></section>')
+
 for s in STATES:
     fname, p, x, nm = s['page'], '../', s['exam'], s['name']
     topics = []
@@ -924,7 +941,7 @@ for s in STATES:
         lines_attr=e(','.join(x['lines'])), code=s['code'], pace_attr=pace_attr(x), pass_attr=pass_attr,
         other_exams=other_exams(p, s), facts_block=facts_block, dateline=dateline, sections=sections,
         keep_studying=''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{e(t["line"])}</span></a>' for t in TOPICS if t['line'] in x['lines']),
-        faqs_html=faq_html(faqs))
+        faqs_html=faq_html(faqs), state_cards=state_cards_block(s))
     title = ttl(f"{nm} {x['name']} Practice Exam")
     desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {plural(x['n'] + s['n'], 'question')} including {plural(s['n'], nm + ' state law question')} with explanations and sources."
     FILES[fname] = page(fname, title, desc, body, 'states.html',
@@ -1173,6 +1190,8 @@ for fd in FC_BUILT:
         crumbs=crumbs('../', [('flashcards/index.html', 'Flashcards'), (None, fd['name'])]),
         src=f"../assets/q-fc-{fd['slug']}.js", topics_json=e(json.dumps(meta, separators=(',', ':'))),
         practice=e('../' + prac if prac else ''), deck_list=_fc_deck_list(fd),
+        states_json=e(json.dumps([{'c': c, 'n': STATE_NAMES.get(c, c), 'c_n': len(v['cards'])} for c, v in sorted(fd['states'].items(), key=lambda kv: STATE_NAMES.get(kv[0], kv[0]))],
+                                 separators=(',', ':'))),
         practice_line=(f'Ready to test yourself? <a href="../{prac}">Take the {e(fd["name"])} practice test</a>.' if prac else ''),
         disclaimer='<p>Independent study material. Pass the License is not affiliated with FINRA.</p>' if fd['securities'] else '')
     FILES[fd['page']] = page(fd['page'], ttl(f"{fd['name']} Flashcards"),
@@ -1415,6 +1434,10 @@ for _xd in EXAM_DEFS:
     open(os.path.join(DIST, 'assets', f"q-{_xd['slug']}-index.js"), 'w', encoding='ascii').write(
         'window.GEN_INDEX=window.GEN_INDEX||{};window.GEN_INDEX[' + json.dumps(_xd['slug']) + ']=' +
         json.dumps([[q['id'], q['line']] for q in GEN if q['line'] in _xd['lines']], ensure_ascii=True, separators=(',', ':')) + ';\n')
+for _fd in FC_BUILT:  # state card data, one small file per state (issue #471)
+    for _code, _sd in _fd['states'].items():
+        with open(os.path.join(DIST, 'assets', f"q-fc-{_fd['slug']}-{_code}.js"), 'w', encoding='ascii') as _fh:
+            _fh.write(flashcards.state_payload(_fd['slug'], _code, _sd))
 for _fd in FC_BUILT:  # card data per deck; the q- prefix keeps it under the /assets/q-* rate limit
     with open(os.path.join(DIST, 'assets', f"q-fc-{_fd['slug']}.js"), 'w', encoding='ascii') as _fh:
         _fh.write(flashcards.payload(_fd['slug'], _fd['cards'], _fd['topics']))

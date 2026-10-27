@@ -50,6 +50,21 @@ def lh_cards():
     return out
 
 
+STATE = ['ID', 'State', 'Topic', 'Term', 'Definition', 'Also Known As', 'Source', 'Source URL', 'Source Type']
+
+
+def lh_state_cards():
+    """Synthetic Texas (4 cards, two topics) and Ohio (2 cards) decks for the state picker test (issue #471)."""
+    plan = [('TX', 'Licensing and CE', 2), ('TX', 'Annuities', 2), ('OH', 'Licensing and CE', 2)]
+    out, n = [], {}
+    for st, topic, count in plan:
+        for _ in range(count):
+            n[st] = n.get(st, 0) + 1
+            out.append(dict(zip(STATE, [f'FC-LH-{st}-{n[st]:03d}', st, topic, f'{st} term {n[st]}',
+                                        f'Synthetic {st} definition {n[st]} for the browser test.', '', 'Fixture', 'https://example.com', 'Statute'])))
+    return out
+
+
 def pc_cards():
     """Six synthetic Property and Casualty cards. The terms are real ones that appear in genuine question
     explanations, so the quiz term-link test can use the real question bank."""
@@ -80,6 +95,8 @@ def browser_fixture(target):
     write_csv(target / 'site/data/LH_Cards.csv', LH, lh_cards())
     write_csv(target / 'site/data/SEC_Cards.csv', SEC, s6_cards())
     write_csv(target / 'site/data/PC_Cards.csv', LH, pc_cards())
+    write_csv(target / 'site/data/LH_State_Cards.csv', STATE, lh_state_cards())
+    write_csv(target / 'site/data/PC_State_Cards.csv', STATE, [])
     cfg = target / 'site/content/exams.json'
     data = json.loads(cfg.read_text())
     for d in data['exam_defs']:

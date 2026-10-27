@@ -183,3 +183,10 @@ first batch merges. They are not in the live banks.
   they add no line.
 - quiz.js has three one-line hooks (`PTL_TERMS.decorate` for the explanation and the review list, and
   `PTL_TERMS.results`); everything else is in `site/src/termlinks.js`. `scripts/test_termlinks_browser.cjs` runs in CI.
+
+## State decks on the site (issue #471)
+
+`site/flashcards.py` `load_state` reads `LH_State_Cards.csv` / `PC_State_Cards.csv`. The build writes one file per
+state, `assets/q-fc-<deck>-<ST>.js`. Once an exam's `flashcards_live` flag is on, its state pages show a "Key
+[State] terms" section (only for states with merged cards) and the tool gets an "Add your state" picker
+(`General + state` or `Just state`). Browser test: `scripts/test_flashcards_states_browser.cjs`.

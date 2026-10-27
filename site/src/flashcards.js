@@ -14,6 +14,10 @@
   var DECK=root.getAttribute('data-deck'),NAME=root.getAttribute('data-name'),SRC=root.getAttribute('data-src');
   var PRACTICE=root.getAttribute('data-practice')||'';
   var META=[];try{META=JSON.parse(root.getAttribute('data-topics')||'[]');}catch(e){}
+  /* State decks (issue #471): data-states = [{c:'CA',n:'California',c_n:30}]. A state's cards load from
+     assets/q-fc-<deck>-<ST>.js (window.FCS[<deck>-<ST>]) and are added to the general deck. */
+  var STATES=[];try{STATES=JSON.parse(root.getAttribute('data-states')||'[]');}catch(e){}
+  var baseCards=[],baseTopics=[];
   var K_MARKS='ptl-fc-marks:'+DECK,K_RUN='ptl-fc-run:'+DECK,K_OPTS='ptl-fc-opts:'+DECK;
   var SWIPE=80,MAX_HIST=60;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,19 +31,55 @@
   function has(a,x){return a.indexOf(x)!==-1;}
   function drop(a,x){var i=a.indexOf(x);if(i!==-1)a.splice(i,1);}
 
-  var cards=[],topics=[],byId={},marks={},run=null,opts={def:0,sh:0,sel:'all'},flipped=false,live=null,el={};
+  var cards=[],topics=[],byId={},marks={},run=null,opts={def:0,sh:0,sel:'all',st:''},flipped=false,live=null,el={};
   var dragging=false,suppress=false;
 
   /* ---------- data ---------- */
+  function stateInfo(code){for(var i=0;i<STATES.length;i++)if(STATES[i].c===code)return STATES[i];return null;}
+  function rebuild(extra,info){
+    cards=baseCards.slice();topics=baseTopics.slice();
+    if(extra){
+      var off=topics.length,i;
+      for(i=0;i<extra.topics.length;i++)topics.push({k:extra.topics[i].k,n:extra.topics[i].n,g:info.n+' state law'});
+      for(i=0;i<extra.cards.length;i++){var c=extra.cards[i];cards.push({i:c.i,t:c.t,d:c.d,k:c.k+off,a:c.a,s:1});}
+    }
+    byId={};
+    for(var j=0;j<cards.length;j++)byId[cards[j].i]=cards[j];
+  }
   function ready(data){
-    cards=data.cards;topics=data.topics;byId={};
-    for(var i=0;i<cards.length;i++)byId[cards[i].i]=cards[i];
+    baseCards=data.cards;baseTopics=data.topics;
     var m=load(K_MARKS)||{};marks={};
-    for(var id in m){if(byId[id]&&(m[id]==='g'||m[id]==='l'))marks[id]=m[id];}
-    var o=load(K_OPTS);if(o)opts={def:o.def?1:0,sh:o.sh?1:0,sel:o.sel||'all'};
-    run=validRun(load(K_RUN));
-    if(followLink())return;
-    showSetup(false);
+    /* marks of cards that are not loaded (other states) are kept so they are not lost on the next save */
+    for(var id in m){if(m[id]==='g'||m[id]==='l')marks[id]=m[id];}
+    var o=load(K_OPTS);if(o)opts={def:o.def?1:0,sh:o.sh?1:0,sel:o.sel||'all',st:o.st||''};
+    var hs=/^#state=([A-Z]{2})$/.exec(location.hash||'');
+    if(hs&&stateInfo(hs[1])){
+      if(opts.st!==hs[1]){opts.st=hs[1];if(opts.sel==='state'||opts.sel.indexOf('-')>-1)opts.sel='all';}
+      save(K_OPTS,opts);
+      try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    }
+    if(!stateInfo(opts.st))opts.st='';
+    withState(opts.st,function(){
+      run=validRun(load(K_RUN));
+      if(followLink())return;
+      showSetup(false);
+    });
+  }
+  /* loads (once) and merges one state's cards; '' means the general deck only */
+  var stateCache={};
+  function withState(code,then){
+    if(!code){rebuild(null);then();return;}
+    var info=stateInfo(code),key=DECK+'-'+code;
+    function done(){
+      var d=(window.FCS&&window.FCS[key])||stateCache[code];
+      if(!d){opts.st='';rebuild(null);then(true);return;}
+      stateCache[code]=d;rebuild(d,info);then();
+    }
+    if((window.FCS&&window.FCS[key])||stateCache[code]){done();return;}
+    var sc=document.createElement('script');
+    sc.src=SRC.replace(/q-fc-([a-z0-9-]+)\.js$/,'q-fc-$1-'+code+'.js');
+    sc.onload=done;sc.onerror=function(){opts.st='';rebuild(null);then(true);};
+    document.head.appendChild(sc);
   }
   /* #card=<id> (from the glossary and quiz explanations) and #topic=<key> (from the quiz results) */
   function followLink(){
@@ -55,7 +95,17 @@
   /* A link like flashcards/life-health#card=FC-L-001 (from the glossary and the quiz explanations) opens
      that card's topic with the card first. It replaces any run in progress, and the hash is removed so
      a reload does not start it again. */
-  window.addEventListener('hashchange',function(){if(cards.length)followLink();});
+  window.addEventListener('hashchange',function(){
+    if(!cards.length)return;
+    var hs=/^#state=([A-Z]{2})$/.exec(location.hash||'');
+    if(hs&&stateInfo(hs[1])){
+      opts.st=hs[1];opts.sel='all';save(K_OPTS,opts);
+      try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+      withState(opts.st,function(){run=validRun(load(K_RUN));showSetup(true);});
+      return;
+    }
+    followLink();
+  });
   function openCard(id){
     var key=topics[byId[id].k].k;
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
@@ -83,7 +133,7 @@
     var out=[],i;
     for(i=0;i<cards.length;i++){
       var c=cards[i];
-      if(sel==='all'||(sel==='learning'&&marks[c.i]==='l')||topics[c.k].k===sel)out.push(c.i);
+      if(sel==='all'||(sel==='learning'&&marks[c.i]==='l')||(sel==='state'&&c.s)||topics[c.k].k===sel)out.push(c.i);
     }
     return out;
   }
@@ -99,7 +149,7 @@
     var learning=selection('learning'),html='',lastGroup=null,i;
     var sel=opts.sel;
     if(sel==='learning'&&!learning.length)sel='all';
-    var found=sel==='all'||sel==='learning';
+    var found=sel==='all'||sel==='learning'||(sel==='state'&&!!opts.st);
     for(i=0;i<topics.length;i++)if(topics[i].k===sel)found=true;
     if(!found)sel='all';
     if(run){
@@ -108,8 +158,15 @@
         plural(left,'card')+' left, '+run.g.length+' of '+run.ids.length+' learned.</p><p class="fc-resume-btns">'+
         '<button type="button" class="btn go" data-act="resume">Continue</button> <button type="button" class="linkbtn" data-act="discard">Start over</button></p></div>';
     }
-    html+='<h2 class="fc-h" tabindex="-1" id="fc-setup-h">Pick what to study</h2><fieldset class="fc-picks"><legend class="sr-only">Topic</legend>'+
-      pick('all','All topics',selection('all'),sel==='all');
+    html+='<h2 class="fc-h" tabindex="-1" id="fc-setup-h">Pick what to study</h2>';
+    if(STATES.length){
+      html+='<p class="fc-state"><label for="fc-st"><b>Add your state</b></label> <select id="fc-st" data-act="state"><option value="">General cards only</option>';
+      for(i=0;i<STATES.length;i++)html+='<option value="'+esc(STATES[i].c)+'"'+(STATES[i].c===opts.st?' selected':'')+'>'+esc(STATES[i].n)+' ('+STATES[i].c_n+' cards)</option>';
+      html+='</select></p>';
+    }
+    html+='<fieldset class="fc-picks"><legend class="sr-only">Topic</legend>'+
+      pick('all',opts.st?'General + '+stateInfo(opts.st).n:'All topics',selection('all'),sel==='all');
+    if(opts.st)html+=pick('state','Just '+stateInfo(opts.st).n+' cards',selection('state'),sel==='state');
     if(learning.length)html+=pick('learning','Just my still-learning cards',learning,sel==='learning');
     for(i=0;i<topics.length;i++){
       var t=topics[i];
@@ -133,7 +190,8 @@
     save(K_OPTS,opts);
   }
   function labelFor(sel){
-    if(sel==='all')return 'All topics';
+    if(sel==='all')return opts.st?'General + '+stateInfo(opts.st).n:'All topics';
+    if(sel==='state')return stateInfo(opts.st).n+' cards';
     if(sel==='learning')return 'Still-learning cards';
     for(var i=0;i<topics.length;i++)if(topics[i].k===sel)return topics[i].n;
     return 'Cards';
@@ -339,6 +397,23 @@
       marks={};run=null;save(K_MARKS,null);save(K_RUN,null);resetArmed=false;showSetup(true);
     }
   });
+  root.addEventListener('change',function(e){
+    var t=e.target;
+    if(!t||t.id!=='fc-st')return;
+    var r=root.querySelector('input[name="fc-topic"]:checked'),d=root.querySelector('#fc-def'),h=root.querySelector('#fc-sh');
+    if(d)opts.def=d.checked?1:0;if(h)opts.sh=h.checked?1:0;
+    opts.sel=r?r.value:'all';
+    if(opts.sel==='state'||opts.sel.indexOf('-')>-1&&!baseTopicKey(opts.sel))opts.sel='all';
+    opts.st=t.value;
+    withState(opts.st,function(){
+      if(opts.sel!=='all'&&opts.sel!=='learning'&&opts.sel!=='state'&&!baseTopicKey(opts.sel))opts.sel='all';
+      save(K_OPTS,opts);
+      run=validRun(load(K_RUN));
+      showSetup(false);
+      var s2=document.getElementById('fc-st');if(s2)s2.focus();
+    });
+  });
+  function baseTopicKey(k){for(var i=0;i<baseTopics.length;i++)if(baseTopics[i].k===k)return true;return false;}
   document.addEventListener('keydown',function(e){
     if(!run||!el.card||!root.classList.contains('fc-study'))return;
     var tag=(e.target&&e.target.tagName)||'';
