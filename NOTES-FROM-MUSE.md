@@ -52,6 +52,16 @@ through this file. Urgent items still go through Trevor in chat.
 
 (Entries older than about a week move to `NOTES-ARCHIVE-FROM-MUSE.md`, unchanged.)
 
+### 2026-10-27 -- Flashcards post-launch checks (#475), partial results (Muse)
+
+Launch PR #567 merged 2026-10-27 on Trevor's explicit go; issue #473 closed. Post-launch checks run the same morning, results:
+
+- Live click-through (desktop browser; phone swipe NOT tested - the browser cannot emulate touch): deck page, flip, Got it / Still learning, Undo, finish, drill-missed, reload persistence, glossary hub and L&H glossary page, WV state deck section - all passed. One cosmetic note: the deck hero briefly showed the "Loading flashcards..." fallback on first load, then rendered on reload.
+- Sitemap: the live sitemap contains the flashcard hub, all three deck pages, the glossary hub, and all three glossary pages. Search Console sitemap view (last read Oct 25, before launch): Status Success, 174 discovered pages.
+- Search Console indexing requests: all four flashcard URLs submitted (priority crawl queue). All four glossary URLs still pending: the glossary hub request failed three times with a transient Search Console error ("try again later", no quota wording); the other three glossary URLs were not attempted. Retry later.
+- NOT done: Cloudflare analytics check for /assets/q-fc-* (dashboard sign-in via the agent browser is still broken since Oct 26); phone swipe pass (needs a real phone).
+- Issue #475 stays open until the glossary retry, phone pass, and analytics check land.
+
 ### 2026-10-21 (late) -- Anti-scrape option A + E executed; issue #290 closed (Muse)
 
 Per Trevor's choice of A + E for #290, both parts are now done:
