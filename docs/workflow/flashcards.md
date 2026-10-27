@@ -109,6 +109,14 @@ content branch prefix in `status.py --guard`). There is no Reviewed column.
 - Not in the glossary: state cards (they live on state pages and in state
   decks).
 
+## Existing securities card tags
+
+New incoming rows remain append-only. To reuse an existing card for SIE, use the
+reviewed tag-only local mirror update path in `docs/workflow/sie.md` and
+`scripts/retag_cards.py`. Never reimport its ID or term as a new card. That workflow
+explicitly permits both canonical SEC bank copies in the coverage PR, preserves
+other exam tags and sources, and requires Muse review before merge.
+
 ## Before the PR
 
 `python3 scripts/validate_wave.py` and `python3 scripts/check_duplicates.py`
@@ -190,3 +198,4 @@ first batch merges. They are not in the live banks.
 state, `assets/q-fc-<deck>-<ST>.js`. Once an exam's `flashcards_live` flag is on, its state pages show a "Key
 [State] terms" section (only for states with merged cards) and the tool gets an "Add your state" picker
 (`General + state` or `Just state`). Browser test: `scripts/test_flashcards_states_browser.cjs`.
+

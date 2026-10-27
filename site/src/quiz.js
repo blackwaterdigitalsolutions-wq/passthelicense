@@ -82,7 +82,7 @@
   // History v2 (issue #237) stays on-device. Compare the same selected lines,
   // actual general/state counts, total size and timer limit, never just an exam family.
   var HKEY='ptl-history';
-  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty'],'series-6':['Series 6']};
+  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty'],'series-6':['Series 6'],'sie':['SIE']};
   function loadHist(){try{var a=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&typeof x.exam==='string'&&typeof x.d==='string'&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}).slice(-20):[];}catch(e){return [];}}
   function saveHist(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(-20)));}catch(e){}}
   function clearHist(exam){
@@ -369,7 +369,7 @@
     var h='<div class="card setup" data-v="setup"><h2>'+esc(title)+'</h2><div class="resume" data-r="resume" hidden></div>';
     var timerSeg='<div data-wrap="timer" hidden>'+seg('timer','Timer',[['on','Timed','Generic practice pace (72 sec/question)'],['off','Untimed','No clock']])+'<p class="muted">For timed tests, the clock keeps running while the test is open, including when you switch tabs. Save and leave pauses it. After navigating away, reloading, or closing the tab or browser, resume continues from the last saved time remaining.</p></div>';
     if(fixedSec){
-      h+='<p class="sub">'+GEN.length+' questions on this '+(SEC?'function':'topic')+'. Practice mode shows the answer and explanation after each question.</p>';
+      h+='<p class="sub">'+GEN.length+' questions on this '+(SEC?(SEC.section_label||'function'):'topic')+'. Practice mode shows the answer and explanation after each question.</p>';
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Scored at the end']])+timerSeg;
       h+=seg('count','Questions',[['10','10'],['25','25']].filter(function(it){return +it[0]<=GEN.length;}).concat([['all','All']]));
     } else {
@@ -1263,4 +1263,5 @@
 
   document.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear();});
 })();
+
 

@@ -1,0 +1,127 @@
+"""SIE registry, incoming pipeline, hidden build and safe tag reuse regressions."""
+import csv
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import banks
+import cards
+import merge_wave
+import retag_cards
+import validate_wave as validator
+from test_securities import ROOT, rows, write_csv
+sys.path.insert(0, str(ROOT / 'site'))
+import securities
+
+SECTIONS = [('1', 12), ('2', 33), ('3', 23), ('4', 7)]
+
+
+class SIE(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = os.getcwd()
+        os.chdir(self.tmp.name)
+        self.path = Path('incoming/SIE_Batch_1.csv')
+
+    def tearDown(self):
+        os.chdir(self.old)
+        self.tmp.cleanup()
+
+    def sample(self):
+        return rows('SIE', 'SIE', SECTIONS)
+
+    def validate(self, sample):
+        write_csv(self.path, sample, reviewed=True)
+        validator.errors = []
+        validator.validate(str(self.path))
+        return validator.errors
+
+    def test_merge_and_sources(self):
+        self.assertEqual(self.validate(self.sample()), [])
+        ok, info = merge_wave.merge_one(str(self.path))
+        self.assertTrue(ok, info)
+        self.assertEqual(Path('question-bank/SIE_Bank.csv').read_bytes(), Path('site/data/SIE_Bank.csv').read_bytes())
+        self.assertTrue(Path('question-bank/waves-archive/SIE_Batch_1.csv').exists())
+        with Path('question-bank/SIE_Bank.csv').open() as fh:
+            self.assertEqual(list(csv.DictReader(fh)),self.sample())
+        self.assertEqual(validator.load_bank('SIE', 'general')[1], {'SIE': 75})
+        self.assertFalse(Path('question-bank/LH_General_Bank.csv').exists())
+        self.assertTrue(self.validate(self.sample()))  # duplicate IDs cannot be reimported
+
+    def test_rejects_wrong_section_id_line_batch_source(self):
+        for column, value in [('Section', 'F1'), ('Section', '5'), ('ID', 'S6-001'),
+                              ('Line', 'Series 6'), ('Batch', '2'), ('Source', ''), ('Source URL', 'http://bad'), ('Reviewed', 'yes')]:
+            sample = self.sample()
+            sample[0][column] = value
+            self.assertTrue(self.validate(sample), (column, value))
+
+    def test_secondary_hidden_and_strict_card_sections(self):
+        sample = self.sample()
+        sample[0]['Source Type'] = 'Secondary - not verified'
+        self.assertEqual(self.validate(sample), [])
+        definition = next(d for d in json.loads((ROOT/'site/content/exams.json').read_text())['securities_defs'] if d['prefix']=='SIE')
+        write_csv(Path('SIE_Bank.csv'), sample)
+        self.assertEqual(len(securities.load_bank('.', definition)), 74)
+        self.assertEqual(banks.EXAMS['SIE']['sections'], ('1','2','3','4'))
+        self.assertFalse(definition['live']); self.assertFalse(definition['flashcards_live'])
+
+    def test_retag_preview_preserves_other_fields_and_mirrors(self):
+        sample = {'ID':'FC-SEC-001','Exams':'S6=F3; S7=F3','Term':'Fixture term','Definition':'A temporary definition.',
+                  'Also Known As':'Alias','Related':'','Source':'Official fixture','Source URL':'https://www.finra.org','Source Type':'Official guidance'}
+        for p in banks.card_bank_paths('SEC','general'):
+            path=Path(p);path.parent.mkdir(parents=True,exist_ok=True)
+            with path.open('w',newline='') as f:
+                w=csv.DictWriter(f,fieldnames=banks.CARD_SEC_HEADERS);w.writeheader();w.writerow(sample)
+        qb,data=map(Path,banks.card_bank_paths('SEC','general'));before=qb.read_bytes()
+        self.assertEqual(len(retag_cards.retag(['FC-SEC-001'],'SIE','2')),1)
+        self.assertEqual(qb.read_bytes(),before)
+        retag_cards.retag(['FC-SEC-001'],'SIE','2',write=True)
+        self.assertEqual(qb.read_bytes(),data.read_bytes())
+        with qb.open() as fh:
+            changed=next(csv.DictReader(fh))
+        self.assertEqual(changed.pop('Exams'),'S6=F3; S7=F3; SIE=2')
+        self.assertEqual(changed,{k:v for k,v in sample.items() if k!='Exams'})
+        self.assertEqual(retag_cards.retag(['FC-SEC-001'],'SIE','2',write=True),[])
+        retag_cards.retag(['FC-SEC-001'],'SIE','1',write=True)
+        stable=qb.read_bytes()
+        for ids,section in [(['FC-SEC-999'],'1'),(['FC-SEC-001'],'F1')]:
+            with self.assertRaises(ValueError):retag_cards.retag(ids,'SIE',section,write=True)
+            self.assertEqual(qb.read_bytes(),stable)
+        data.write_text('mismatch')
+        with self.assertRaises(ValueError):retag_cards.retag(['FC-SEC-001'],'SIE','2',write=True)
+        self.assertEqual(qb.read_bytes(),stable)
+
+    def test_card_section_validation(self):
+        path=Path('incoming/FC_SEC_6.csv');path.parent.mkdir(parents=True)
+        row=['FC-SEC-001','SIE=F1','Fixture term','A temporary definition.','','',
+             'Official fixture','https://www.finra.org','Official guidance']
+        for tag, valid in [('SIE=F1',False),('SIE=5',False),('SIE=2',True)]:
+            row[1]=tag
+            with path.open('w',newline='') as fh:
+                w=csv.writer(fh);w.writerow(banks.CARD_SEC_HEADERS);w.writerow(row)
+            cards.reset_validation();cards.validate(str(path))
+            self.assertEqual(not cards.errors,valid,cards.errors)
+
+    def test_hidden_setup_build_has_no_public_sie_quiz(self):
+        target=Path('fixture')
+        shutil.copytree(ROOT/'site',target/'site',ignore=shutil.ignore_patterns('dist','__pycache__'))
+        write_csv(target/'site/data/SIE_Bank.csv',self.sample())
+        subprocess.run([sys.executable,str(target/'site/build.py')],check=True,stdout=subprocess.DEVNULL)
+        dist=target/'site/dist'
+        self.assertFalse((dist/'sie-practice-test.html').exists())
+        self.assertFalse((dist/'assets/q-sie.js').exists())
+        self.assertNotIn('sie-practice-test',(dist/'sitemap.xml').read_text())
+        self.assertNotIn('"sie"',(dist/'assets/q-resume-index.js').read_text())
+        self.assertNotIn('SIE',(dist/'glossary/securities.html').read_text())
+        preview=dist/'flashcards/sie.html'
+        self.assertIn('noindex',preview.read_text())
+        self.assertNotIn('/flashcards/sie<',(dist/'sitemap.xml').read_text())
+
+
+if __name__ == '__main__':
+    unittest.main()

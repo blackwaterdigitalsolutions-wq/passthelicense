@@ -58,6 +58,11 @@ EXAMS['S6'] = {
     'lines': {'Series 6': 'S6'}, 'general_id': re.compile(r'^(S6)-(\d{3})$'),
     'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2', 'F3', 'F4'),
 }
+EXAMS['SIE'] = {
+    'name': 'SIE', 'state_bank': None, 'general_bank': 'SIE_Bank.csv',
+    'lines': {'SIE': 'SIE'}, 'general_id': re.compile(r'^(SIE)-(\d{3})$'),
+    'headers': SECURITIES_HEADERS, 'sections': ('1', '2', '3', '4'),
+}
 DEFAULT_EXAM = 'LH'
 GENERAL_ID = re.compile(r'^([A-Z])-(\d{3})$')
 
@@ -115,7 +120,7 @@ CARD_DECKS = {
             'state_bank': None},
 }
 # Securities exam tags allowed in Exams. Sections are checked only for exams
-# whose question bank defines them in EXAMS (Series 6 today); the others
+# whose question bank defines them in EXAMS (Series 6 and SIE today); the others
 # accept any non-empty section until their setup PR lists the outline.
 SEC_CARD_EXAMS = {'SIE': 'SIE', 'S6': 'S6', 'S7': 'S7', 'S63': 'S63', 'S65': 'S65', 'S66': 'S66'}
 
@@ -137,3 +142,4 @@ def all_card_banks():
         for kind, key in (('general', 'bank'), ('state', 'state_bank')):
             if cfg.get(key):
                 yield deck, kind, card_bank_paths(deck, kind)[0]
+

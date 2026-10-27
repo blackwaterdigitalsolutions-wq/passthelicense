@@ -155,6 +155,47 @@
      "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series6"
     }
    ]
+  },
+  {
+   "slug": "sie",
+   "name": "SIE",
+   "prefix": "SIE",
+   "flashcards_live": false,
+   "bank": "SIE_Bank.csv",
+   "line": "SIE",
+   "live": false,
+   "desc": "Independent practice for foundational securities industry knowledge.",
+   "questions": 75,
+   "minutes": 105,
+   "passing_score": 70,
+   "unscored": 5,
+   "corequisite": "",
+   "verified": "2026-10-27",
+   "source_url": "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam",
+   "outline_url": "https://www.finra.org/sites/default/files/2025-10/SIE_Content_Outline.pdf",
+   "section_label": "section",
+   "sponsorship": "Not required. Open to individuals aged 18 or older.",
+   "registration_note": "Passing the SIE alone does not authorize securities business or registration. A corresponding qualification exam and firm association are also required.",
+   "functions": {
+    "1": {
+     "name": "Knowledge of Capital Markets",
+     "count": 12
+    },
+    "2": {
+     "name": "Understanding Products and Their Risks",
+     "count": 33
+    },
+    "3": {
+     "name": "Understanding Trading, Customer Accounts and Prohibited Activities",
+     "count": 23
+    },
+    "4": {
+     "name": "Overview of the Regulatory Framework",
+     "count": 7
+    }
+   },
+   "fee": "$100",
+   "faqs": []
   }
  ],
  "securities_outlines": {
