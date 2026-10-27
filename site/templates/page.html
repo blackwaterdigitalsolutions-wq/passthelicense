@@ -33,7 +33,7 @@
   <div class="wrap">
     <a class="logo" href="{p}index.html" aria-label="Pass the License home">{MARK}Pass the License</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="main" id="nav" aria-label="Main">{nav}<label class="theme-control" for="theme-choice"><span class="tc-label">Theme</span> <select id="theme-choice" autocomplete="off"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav>
+    <nav class="main" id="nav" aria-label="Main">{nav}<details class="nav-group appearance-nav"><summary aria-label="Appearance" title="Appearance"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span class="appearance-label">Appearance</span></summary><div class="nav-panel"><label class="theme-control" for="theme-choice"><span>Theme</span> <select id="theme-choice" autocomplete="off"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></details></nav>
   </div>
 </header>
 <main id="main">
@@ -71,12 +71,34 @@
 {qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";window.PTL_FEEDBACK_ENDPOINT="{FEEDBACK_ENDPOINT}";
 (function(){var header=document.querySelector('header.top'),button=header&&header.querySelector('.menu-btn'),nav=header&&header.querySelector('nav.main');
 if(!button||!nav)return;
-function setOpen(open){nav.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open));button.textContent=open?'Close':'Menu';}
+var groups=nav.querySelectorAll('.nav-group');
+function closeGroups(except){for(var i=0;i<groups.length;i++){if(groups[i]!==except)groups[i].open=false;}}
+function setOpen(open){nav.classList.toggle('open',open);button.setAttribute('aria-expanded',String(open));button.textContent=open?'Close':'Menu';if(!open)closeGroups();}
 button.addEventListener('click',function(){setOpen(!nav.classList.contains('open'));});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){var inNav=nav.contains(document.activeElement);setOpen(false);if(inNav)button.focus();}});
-document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!header.contains(e.target))setOpen(false);});
+for(var i=0;i<groups.length;i++){
+  groups[i].addEventListener('toggle',function(){if(this.open)closeGroups(this);});
+}
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  for(var i=0;i<groups.length;i++){
+    if(groups[i].open){var inGroup=groups[i].contains(document.activeElement);groups[i].open=false;if(inGroup)groups[i].querySelector('summary').focus();return;}
+  }
+  if(nav.classList.contains('open')){var inNav=nav.contains(document.activeElement);setOpen(false);if(inNav)button.focus();}
+});
+document.addEventListener('click',function(e){
+  for(var i=0;i<groups.length;i++){if(!groups[i].contains(e.target))groups[i].open=false;}
+  if(nav.classList.contains('open')&&!header.contains(e.target))setOpen(false);
+});
+nav.addEventListener('focusout',function(){setTimeout(function(){
+  for(var i=0;i<groups.length;i++){if(!groups[i].contains(document.activeElement))groups[i].open=false;}
+},0);});
+if(window.matchMedia){var narrow=window.matchMedia('(max-width:1080px)');
+  function resetNav(){var focused=nav.contains(document.activeElement);setOpen(false);if(narrow.matches&&focused)button.focus();}
+  if(narrow.addEventListener)narrow.addEventListener('change',resetNav);else if(narrow.addListener)narrow.addListener(resetNav);
+}
 header.classList.add('nav-ready');})();</script>
 <script defer src="{p}assets/quiz.js"></script>
 </body>
 </html>
+
 
