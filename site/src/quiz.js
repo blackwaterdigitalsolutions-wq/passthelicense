@@ -18,7 +18,7 @@
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function safeUrl(u){return /^https?:\/\//i.test(String(u||''))?u:'';}
-  function safeHref(u){return /^(\/|https?:\/\/|#)/i.test(String(u||''))?u:'#';}
+  function safeHref(u){var str=String(u||'').trim();return /^(\/(?!\/)|(?:\.\.\/)+|(?:\.\/)+|https?:\/\/|#)/i.test(str)?u:'#';}
   function label(q){return q.st?(STATES[q.st]||q.st)+' law / '+q.sec:q.line+' / '+q.sec;}
 
   // Saved attempts are untrusted browser data. The same shape check guards discovery, import and resume.

@@ -8,9 +8,18 @@ vm.runInContext(src.slice(a, b) + ';this.api={describeResult,scopeText,resultTon
 const safeUrlFn = (src.match(/function safeUrl\(u\)\{.*?\}/) || [])[0];
 const safeHrefFn = (src.match(/function safeHref\(u\)\{.*?\}/) || [])[0];
 assert(safeUrlFn && safeHrefFn, 'safeUrl / safeHref functions missing in quiz.js');
-vm.runInContext(safeUrlFn + ';' + safeHrefFn + ';this.safeUrl=safeUrl;this.safeHref=safeHref;', ctx);
+
+const fcSrc = fs.readFileSync(__dirname + '/../site/src/flashcards.js', 'utf8');
+const fcSafeHrefFn = (fcSrc.match(/function safeHref\(u\)\{.*?\}/) || [])[0];
+assert(fcSafeHrefFn, 'safeHref function missing in flashcards.js');
+
+const termSrc = fs.readFileSync(__dirname + '/../site/src/termlinks.js', 'utf8');
+const termSafeHrefFn = (termSrc.match(/function safeHref\(u\)\{.*?\}/) || [])[0];
+assert(termSafeHrefFn, 'safeHref function missing in termlinks.js');
+
+vm.runInContext(safeUrlFn + ';' + safeHrefFn + ';this.safeUrl=safeUrl;this.safeHref=safeHref;this.fcSafeHref=' + fcSafeHrefFn.replace('function safeHref', 'function') + ';this.termSafeHref=' + termSafeHrefFn.replace('function safeHref', 'function') + ';', ctx);
 const { describeResult: d, scopeText, resultTone, shareLine, WEAK_TOPIC } = ctx.api;
-const { safeUrl, safeHref } = ctx;
+const { safeUrl, safeHref, fcSafeHref, termSafeHref } = ctx;
 const items = (g, s, st) => [].concat(Array(g).fill({ line: 'Life' }), Array(s).fill({ line: 'Life', st: st || 'CA' }));
 const base = { pct: 100, correct: 5, n: 5, unanswered: 0, kind: 'built', fixedSec: 'x', items: items(5, 0), states: { CA: 'California' }, official: null, scopeOk: false };
 const bad = /exam[- ]ready|ready for the (real )?exam|you (will|should) pass|not passing|you passed|you failed|guarantee/i;
@@ -111,7 +120,16 @@ ok(safeUrl('') === '' && safeUrl(null) === '' && safeUrl(undefined) === '', 'emp
 ok(safeHref('/property-casualty/general-provisions') === '/property-casualty/general-provisions', 'relative pathname allowed');
 ok(safeHref('https://passthelicense.com/topic') === 'https://passthelicense.com/topic', 'absolute http/https URL allowed');
 ok(safeHref('#top') === '#top', 'hash fragment allowed');
-ok(safeHref('javascript:alert(1)') === '#', 'javascript: URI in safeHref blocked and falls back to #');
-ok(safeHref('data:text/html,test') === '#', 'data: URI in safeHref blocked and falls back to #');
+for (const fn of [safeHref, fcSafeHref, termSafeHref]) {
+  ok(fn('/property-casualty/general-provisions') === '/property-casualty/general-provisions', 'relative pathname allowed');
+  ok(fn('../life-health-practice-test.html') === '../life-health-practice-test.html', 'parent-relative path allowed');
+  ok(fn('./test.html') === './test.html', 'current-directory path allowed');
+  ok(fn('https://passthelicense.com/topic') === 'https://passthelicense.com/topic', 'absolute http/https URL allowed');
+  ok(fn('#top') === '#top', 'hash fragment allowed');
+  ok(fn('//evil.com') === '#', 'protocol-relative URL in safeHref blocked');
+  ok(fn('javascript:alert(1)') === '#', 'javascript: URI in safeHref blocked and falls back to #');
+  ok(fn('data:text/html,test') === '#', 'data: URI in safeHref blocked and falls back to #');
+  ok(fn('vbscript:msgbox(1)') === '#', 'vbscript: URI in safeHref blocked and falls back to #');
+}
 
 console.log('results copy: ' + n + ' checks passed');
