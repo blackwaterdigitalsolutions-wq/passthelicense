@@ -4,7 +4,7 @@
    "slug": "life-health",
    "name": "Life and Health",
    "prefix": "LH",
-   "flashcards_live": false,
+   "flashcards_live": true,
    "lines": [
     "Life",
     "Health"
@@ -28,7 +28,7 @@
    "slug": "property-casualty",
    "name": "Property and Casualty",
    "prefix": "PC",
-   "flashcards_live": false,
+   "flashcards_live": true,
    "lines": [
     "Property",
     "Casualty"
@@ -76,7 +76,7 @@
    "slug": "series-6",
    "name": "Series 6",
    "prefix": "S6",
-   "flashcards_live": false,
+   "flashcards_live": true,
    "bank": "S6_Bank.csv",
    "line": "Series 6",
    "live": true,

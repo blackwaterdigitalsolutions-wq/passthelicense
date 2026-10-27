@@ -9,7 +9,7 @@ const OWN='/topics/life-annuities.html',OTHER='/topics/life-policy-types.html';
   const context=await browser.newContext({viewport:{width:480,height:900}}),page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   let requests=[];
-  page.on('request',r=>{const u=new URL(r.url());if(u.origin===origin&&u.pathname.startsWith('/assets/q-'))requests.push(u.pathname);});
+  page.on('request',r=>{const u=new URL(r.url());if(u.origin===origin&&u.pathname.startsWith('/assets/q-')&&!u.pathname.startsWith('/assets/q-fc-'))requests.push(u.pathname);/* q-fc-* is the flashcard term deck for live exams (#468), not question data */});
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const go=async path=>{requests=[];await page.goto(origin+path);await page.locator('[data-act=start]').waitFor();};
   const key=()=>page.evaluate(()=>localStorage.getItem('ptl-run:'+location.pathname));
