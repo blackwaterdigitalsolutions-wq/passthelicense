@@ -155,8 +155,10 @@
     p.innerHTML='Want to go over what you missed? Review the flashcards for '+top.map(function(k){
       return '<a href="'+esc(safeHref(CFG.study))+'#topic='+encodeURIComponent(k)+'">'+esc(keys[k])+'</a>';
     }).join(', ')+'.';
-    /* after the failed-exam guide line when there is one, else right under the official pass mark */
-    var after=document.querySelector('[data-r="rguide"]')||anchor;
+    /* right under the results buttons, so the review action stays in the first phone screen (#473);
+       falls back to after the guide line or the official pass mark */
+    var res=anchor.closest?anchor.closest('[data-v="results"]'):null;
+    var after=(res&&res.querySelector('.results-actions'))||document.querySelector('[data-r="rguide"]')||anchor;
     after.parentNode.insertBefore(p,after.nextSibling);
   }
   function results(questions,anchor){

@@ -89,6 +89,7 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   assert.match(await line.textContent(),/Review the flashcards for Insurance Basics/);
   assert.equal(await line.locator('a').first().getAttribute('href'),'/flashcards/property-casualty#topic=property-insurance-basics');
   assert.equal(await line.getAttribute('class'),'fine','it is a quiet one-liner');
+  assert.ok(await page.evaluate(()=>{const a=document.querySelector('[data-v=results] .results-actions'),l=document.querySelector('[data-r=rcards]');return !!(a&&l&&a.compareDocumentPosition(l)&Node.DOCUMENT_POSITION_FOLLOWING);}),'the line sits below the results buttons (#473)');
   // ---------- and the review list is underlined too ----------
   await page.locator('[data-act=review-go]').click();
   await page.waitForTimeout(200);
