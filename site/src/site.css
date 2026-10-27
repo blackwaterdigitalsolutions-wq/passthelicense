@@ -901,3 +901,11 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 @media print{.ptl-pop{display:none}.ptl-term{text-decoration:none}}
 .fc-links{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
 .fc-links li{font-weight:600}
+
+/* State decks (issue #471): state picker in the flashcard tool, and the "Key <State> terms" list on state pages */
+.fc-state{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px}
+.fc-state select{min-height:44px;max-width:100%;padding:8px 12px;border:2px solid var(--line-strong);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+.fc-terms{margin:0 0 8px}
+.fc-terms > div{padding:10px 0;border-top:1px solid var(--line-strong)}
+.fc-terms dt{font-weight:700}
+.fc-terms dd{margin:2px 0 0}

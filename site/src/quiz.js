@@ -1188,7 +1188,7 @@
       var list=box.querySelectorAll('[data-fc-deck]'),any=false;
       for(var i=0;i<list.length;i++){
         var li=list[i],m=fc[li.getAttribute('data-fc-deck')]||{},g=0,l=0,total=parseInt(li.getAttribute('data-total'),10)||0;
-        Object.keys(m).forEach(function(id){if(m[id]==='g')g++;else l++;});
+        Object.keys(m).forEach(function(id){if(/^FC-(LH|PC)-[A-Z]{2}-/.test(id))return;if(m[id]==='g')g++;else l++;});  // state cards (issue #471) are not in the deck total
         var out=li.querySelector('[data-fc-out]');
         if(!g&&!l){li.hidden=true;continue;}
         out.textContent=g+' of '+total+' known'+(l?', '+l+' still learning':'')+'.';li.hidden=false;any=true;
