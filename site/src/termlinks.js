@@ -15,7 +15,7 @@
 
   function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function safeHref(u){return /^(\/|https?:\/\/|#)/i.test(String(u||''))?u:'#';}
+  function safeHref(u){var str=String(u||'').trim();return /^(\/(?!\/)|(?:\.\.\/)+|(?:\.\/)+|https?:\/\/|#)/i.test(str)?u:'#';}
   function reEsc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 
   /* ---------- data ---------- */

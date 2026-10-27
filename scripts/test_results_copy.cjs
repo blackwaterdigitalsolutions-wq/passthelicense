@@ -122,8 +122,11 @@ ok(safeHref('https://passthelicense.com/topic') === 'https://passthelicense.com/
 ok(safeHref('#top') === '#top', 'hash fragment allowed');
 for (const fn of [safeHref, fcSafeHref, termSafeHref]) {
   ok(fn('/property-casualty/general-provisions') === '/property-casualty/general-provisions', 'relative pathname allowed');
+  ok(fn('../life-health-practice-test.html') === '../life-health-practice-test.html', 'parent-relative path allowed');
+  ok(fn('./test.html') === './test.html', 'current-directory path allowed');
   ok(fn('https://passthelicense.com/topic') === 'https://passthelicense.com/topic', 'absolute http/https URL allowed');
   ok(fn('#top') === '#top', 'hash fragment allowed');
+  ok(fn('//evil.com') === '#', 'protocol-relative URL in safeHref blocked');
   ok(fn('javascript:alert(1)') === '#', 'javascript: URI in safeHref blocked and falls back to #');
   ok(fn('data:text/html,test') === '#', 'data: URI in safeHref blocked and falls back to #');
   ok(fn('vbscript:msgbox(1)') === '#', 'vbscript: URI in safeHref blocked and falls back to #');
