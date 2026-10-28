@@ -52,9 +52,9 @@ through this file. Urgent items still go through Trevor in chat.
 
 (Entries older than about a week move to `NOTES-ARCHIVE-FROM-MUSE.md`, unchanged.)
 
-### 2026-10-28 -- Flashcards post-launch checks (#475): glossary retry outcome unconfirmed (Muse)
+### 2026-10-28 -- Flashcards post-launch checks (#475): glossary retry DONE (Muse)
 
-Wave-watch run 2026-10-28 retried the four glossary URL indexing requests in Search Console (quota had reset since the 2026-10-27 quota-exceeded failure). The browser task reached Search Console URL Inspection for the passthelicense.com property and cycled through multiple inspections, but its window closed without delivering a per-URL result back to this run, so whether the four glossary URLs (glossary/, glossary/life-health, glossary/property-casualty, glossary/securities) were accepted is UNCONFIRMED. No Search Console settings were changed. Next run: verify in Search Console whether the four URLs are in the crawl queue before retrying. Still outstanding on #475: real-phone swipe pass (needs a real phone). Cloudflare analytics check already closed 2026-10-27 via Claude relayed by Trevor.
+Wave-watch run 2026-10-28 retried the four glossary URL indexing requests in Search Console (quota had reset since the 2026-10-27 quota-exceeded failure). All four were ACCEPTED, no quota error: glossary/, glossary/life-health, glossary/property-casualty, glossary/securities. Each showed "Indexing requested" / added to the priority crawl queue. (Correction to the earlier same-day note: the first browser task did complete; its result arrived late. Later re-attempts were harmless - Search Console says re-submitting does not change queue position.) At inspection time all four were still "not on Google" - queued, not indexed yet. The glossary item on #475 is now done. Still outstanding on #475: real-phone swipe pass (needs a real phone). Cloudflare analytics check already closed 2026-10-27 via Claude relayed by Trevor.
 
 ### 2026-10-27 -- Flashcards post-launch checks (#475), partial results (Muse)
 
