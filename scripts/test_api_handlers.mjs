@@ -23,6 +23,7 @@ assert.match(db.writes[1].sql,/INSERT INTO feedback/);
 assert.deepEqual(db.writes[1].values,['/states/california','question report',null,'Question ID: CA-025\nWrong explanation']);
 assert.equal((await run({rating:'question report',question_id:'bad',note:'Problem'})).status,400);
 assert.equal((await run({rating:'good'},database(),'https://evil.example')).status,403);
+assert.equal((await run({rating:'good'},database(),'javascript://passthelicense.com')).status,403);
 assert.equal((await run({rating:'good'},database(20))).status,429);
 db=database();res=await run({rating:'good',score:83,page:'/'},db);
 assert.equal(res.status,200);assert.deepEqual(db.writes[1].values,['/','good',83,'']);
