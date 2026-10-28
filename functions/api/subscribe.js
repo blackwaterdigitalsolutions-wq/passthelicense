@@ -32,7 +32,9 @@ function allowedOrigin(request) {
   const origin = request.headers.get("Origin");
   if (!origin) return true; // some privacy tools strip it; the other checks still apply
   try {
-    const host = new URL(origin).hostname;
+    const u = new URL(origin);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return false;
+    const host = u.hostname;
     return host === "passthelicense.com" || host === "www.passthelicense.com" ||
       host.endsWith(".passthelicense.pages.dev") || host === "passthelicense.pages.dev" ||
       host === "localhost" || host === "127.0.0.1";
