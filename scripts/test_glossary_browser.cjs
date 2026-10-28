@@ -3,7 +3,7 @@
 //   python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/ptl-fc-fixture/site/dist
 //   PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_glossary_browser.cjs
 // The fixture has 15 synthetic Life and Health terms (live) and a securities bank of 8 terms across
-// SIE, Series 6 and Series 7, with no securities exam live yet (a hidden preview that shows every exam).
+// SIE, Series 6 and Series 7, with hidden SIE and Series 6 decks (a preview that shows every exam).
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8767';
@@ -108,12 +108,18 @@ const LH=origin+'/glossary/life-health.html',SEC=origin+'/glossary/securities.ht
   await page.check('input[name="gl-exam"][value=""]');
   assert.deepEqual(await page.locator('.gl-group:not([hidden]) h3').allTextContents(),['SIE','Series 6','Series 7']);
   assert.match(await text('.gl-group[data-exam="S6"] .gl-topic h4'),/F1:/,'Series 6 sections use the function names');
-  // Study links only go to decks that exist: Series 6 cards link out, SIE-only and Series 7-only cards do not
+  // Study links prefer SIE for shared cards; SIE and Series 6 previews exist, Series 7 does not.
   await page.click('#gl-tab-az');
-  assert.equal(await page.locator('#series-term-01 .gl-study').getAttribute('href'),'/flashcards/series-6#card=FC-SEC-001');
-  assert.equal(await page.locator('#series-term-05 .gl-study').count(),0,'no flashcard deck for SIE yet');
+  assert.equal(await page.locator('#series-term-01 .gl-study').getAttribute('href'),'/flashcards/sie#card=FC-SEC-001','shared cards prefer the first available exam deck');
+  assert.equal(await page.locator('#series-term-04 .gl-study').getAttribute('href'),'/flashcards/series-6#card=FC-SEC-004','Series 6 only cards keep their deck');
+  assert.equal(await page.locator('#series-term-05 .gl-study').getAttribute('href'),'/flashcards/sie#card=FC-SEC-005','SIE only cards have a preview deck');
+  assert.equal(await page.locator('#series-term-07 .gl-study').count(),0,'no flashcard deck for Series 7 yet');
   assert.match(await text('#series-term-01 .gl-src'),/Source: FINRA fixture/,'sourced cards show their source');
   assert.match(await text('#gl-next'),/not affiliated with FINRA/);
+  const sieStudy=await page.locator('#series-term-01 .gl-study').getAttribute('href');
+  await page.goto(origin+sieStudy.replace('#','.html#'));
+  await page.waitForSelector('.fc-card');
+  assert.equal((await page.locator('.fc-text').textContent()).trim(),'Series term 01','shared study link opens the matching SIE card');
 
   // ---------- hub, phone width, dark mode ----------
   await page.goto(origin+'/glossary/index.html');
