@@ -745,8 +745,9 @@ def securities_facts(d):
             ('Time', f"{d['minutes'] // 60} hour {d['minutes'] % 60} minutes" if d['minutes'] % 60 else f"{d['minutes'] // 60} hours"),
             ('Passing score', str(d['passing_score'])),
             ('Fee', d.get('fee', '')),
-            ('Corequisite', f"{d['corequisite']} (pass both to be registered)"),
-            ('Sponsorship', 'Required. You must be associated with a FINRA member firm.')]
+            ('Corequisite', f"{d['corequisite']} (pass both to be registered)" if d.get('corequisite') else ''),
+            ('Sponsorship', d.get('sponsorship', 'Required. You must be associated with a FINRA member firm.')),
+            ('Registration', d.get('registration_note', ''))]
     out = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows if v)
     if d.get('permits'):
         out += '<div><dt>What it lets you sell</dt><dd><ul>' + ''.join(f'<li>{e(x)}</li>' for x in d['permits']) + '</ul></dd></div>'
@@ -754,6 +755,7 @@ def securities_facts(d):
 
 for d in LIVE_SECURITIES:
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
+    spec['section_label'] = d.get('section_label', 'function')
     faqs = [(f['q'], f['a'], f.get('source', ''), f.get('url', '')) for f in d.get('faqs', [])]
     vd = datetime.date.fromisoformat(d['verified'])
     body = body_template('securities_test.html', name=e(d['name']), slug=d['slug'],
@@ -762,16 +764,20 @@ for d in LIVE_SECURITIES:
         minutes=d['minutes'], scored=d['questions'], unscored=d['unscored'],
         source_url=e(d['source_url']), outline_url=e(d['outline_url']),
         verified_iso=vd.isoformat(), verified_label=f"{vd.strftime('%B')} {vd.day}, {vd.year}",
-        facts=securities_facts(d), functions=securities_function_links(d), faqs_html=faq_html(faqs))
+        facts=securities_facts(d), functions=securities_function_links(d), faqs_html=faq_html(faqs),
+        section_label=e(d.get('section_label', 'function')),
+        section_description='outline sections' if d.get('section_label') == 'section' else 'job functions',
+        enrollment_note='Check the official enrollment instructions before registering.' if d.get('section_label') == 'section' else 'Confirm with your firm before you register.')
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
         f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
-        f"scores by function and an explanation for every answer.",
+        f"scores by {d.get('section_label', 'function')} and an explanation for every answer.",
         body, 'exams.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name'])]), faq_schema(faqs)])
 
 # Securities function pages (issue #437) reuse the topic-page layout with sources shown on every question.
 for d in LIVE_SECURITIES:
     pages = list(d['function_pages'].items())
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
+    spec['section_label'] = d.get('section_label', 'function')
     for i, (k, fname) in enumerate(pages):
         f = d['functions'][k]
         nk, nf = pages[(i + 1) % len(pages)]
@@ -841,8 +847,8 @@ def securities_topics(p):
         links = ''.join(f'<a href="{p}{fp}">{e(k)}: {e(d["functions"][k]["name"])}<span>{plural(sum(q["sec"] == k for q in d["qs"]), "question")}</span></a>'
                         for k, fp in d['function_pages'].items())
         out += (f'<section class="block exam-sec" id="{d["slug"]}"><h2>{e(d["name"])}</h2>'
-                f'<p class="sub">{plural(len(d["qs"]), "question")} across the exam\'s job functions. Or take the <a href="{p}{d["page"]}">full {e(d["name"])} practice test</a>.</p>'
-                f'<div class="tgroup" id="{d["slug"]}-functions"><h3>Job functions</h3><div class="tlist">{links}</div></div></section>')
+                f'<p class="sub">{plural(len(d["qs"]), "question")} across the exam\'s {e(d.get('section_label', 'function'))}s. Or take the <a href="{p}{d["page"]}">full {e(d["name"])} practice test</a>.</p>'
+                f'<div class="tgroup" id="{d["slug"]}-functions"><h3>{'Outline sections' if d.get('section_label') == 'section' else 'Job functions'}</h3><div class="tlist">{links}</div></div></section>')
     return out
 
 body = body_template('topics.html', crumbs=crumbs('', [(None, 'Study topics')]),

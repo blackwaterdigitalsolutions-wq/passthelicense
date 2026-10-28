@@ -41,6 +41,8 @@ Short version:
   `incoming/FC_LH_1.csv` on `fc-lh-1`) and go through the same validator,
   duplicate scan and merger. Every exam launches with its flashcards. Full
   rules in `docs/workflow/flashcards.md`.
+- SIE sourced question batches and safe existing-card tag updates: `docs/workflow/sie.md`
+  (setup #568; master #44). SIE stays hidden until its coordinated launch.
 - Keep at most two wave pull requests open at once.
 - Usage savers: `python3 scripts/status.py [--hours 72] [--build]` for repo
   status, `python3 scripts/wave_context.py <ST> [--exam PC]` for a state's
@@ -56,3 +58,4 @@ Short version:
 - Site code (`site/build.py`, `site/src/`) and design are yours to build.
   Ship changes as pull requests; Muse reviews them before Trevor merges.
 - Never commit `site/dist/`. Don't remove `ads.txt` or the AdSense snippet.
+

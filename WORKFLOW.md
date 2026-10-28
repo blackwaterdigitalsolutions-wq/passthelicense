@@ -146,7 +146,8 @@ Moved to `docs/workflow/pc.md` (unchanged). Read it when your task is about this
 ## Automated checks
 
 Series 6 sourced general banks and publishing gates: see
-`docs/workflow/series6.md` (setup #421; master #46).
+`docs/workflow/series6.md` (setup #421; master #46). SIE extends this in
+`docs/workflow/sie.md` (setup #568; master #44), including reviewed existing-card tag updates.
 
 - `validate-waves.yml`: runs on every push and pull request that touches
   `incoming/`. Validation, test build, duplicate scan.
@@ -231,3 +232,4 @@ Moved to `docs/workflow/jules.md` (unchanged). Read it when your task is about t
 ## OpenAI Codex
 
 Moved to `docs/workflow/codex.md` (unchanged). Read it when your task is about this.
+

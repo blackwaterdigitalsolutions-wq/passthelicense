@@ -56,7 +56,36 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});
     assert.match(await page.locator('[data-r=count]').innerText(),/of 8$/);
     run=await saved();assert.ok(run.qs.every(a=>{const n=+a[0].slice(3);return n>=13&&n<=20;}),'F2 page drew from another function');
+    // SIE uses numbered sections and its own exam facts; fixture only, never production rows.
+    await page.goto(origin+'/sie-practice-test.html');
+    await page.locator('[data-act=start]').waitFor();
+    const facts=await page.locator('#exam-facts').innerText();
+    assert.match(facts,/Not required/);assert.ok(!facts.includes('Sponsorship\nRequired.'));
+    assert.match(facts,/75 scored plus 5 unscored/);assert.match(facts,/1 hour 45 minutes/);
+    assert.match(await page.locator('#sections').innerText(),/outline sections/);
+    await seg('mode','exam');await seg('count','full');await page.locator('[data-act=start]').click();
+    run=await saved();assert.equal(run.lim,6300);assert.equal(run.qs.length,75);
+    const sectionCounts={};run.qs.forEach(q=>{const n=+q[0].slice(4),s=n<=12?'1':n<=45?'2':n<=68?'3':'4';sectionCounts[s]=(sectionCounts[s]||0)+1;});
+    assert.deepEqual(sectionCounts,{'1':12,'2':33,'3':23,'4':7});
+    const sieIds=run.qs.map(q=>q[0]);assert.equal(new Set(sieIds).size,75);
+    await page.reload();await page.locator('[data-act=resume]').click();
+    assert.deepEqual((await saved()).qs.map(q=>q[0]),sieIds);
+    await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
+    await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
+    for(const section of ['1','2','3','4'])assert.ok((await page.locator('[data-r=brkcard]').innerText()).includes('SIE / '+section));
+    await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
+    await page.evaluate(()=>localStorage.clear());
+    await page.route('**/q-sie.js',async route=>{
+      const response=await route.fetch(),text=await response.text();
+      const qs=JSON.parse(text.slice(text.indexOf('concat(')+7,text.lastIndexOf(');'))).filter(q=>q.id!=='SIE-075');
+      await route.fulfill({response,body:'window.QUESTIONS=(window.QUESTIONS||[]).concat('+JSON.stringify(qs)+');'});
+    });
+    await page.goto(origin+'/sie-practice-test.html');await page.locator('[data-act=start]').waitFor();
+    assert.ok(await page.locator('[data-key=count] [data-val=full]').isDisabled());
+    await seg('count','10');await seg('mode','exam');await seg('timer','on');await page.locator('[data-act=start]').click();
+    assert.equal((await saved()).lim,840,'10 SIE questions use the labeled proportional allowance');
     assert.deepEqual(errors,[]);
     console.log('Series 6 browser: weights, 90-minute clock, resume, results, citations, function breakdown, thin pool, untimed practice and function pages passed.');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
+

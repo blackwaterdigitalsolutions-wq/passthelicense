@@ -13,3 +13,16 @@ assert.equal(ctx.securitiesSet([],spec).length,0);
 assert.equal(ctx.securitiesFull(set.slice(1),spec),false);
 assert.equal(ctx.securitiesFull(set.slice(0,49).concat({id:'extra',sec:'F1'}),spec),false);
 console.log('Series 6 weighted selection and insufficient-bank fixtures passed.');
+
+
+const sie={questions:75,functions:{'1':{count:12},'2':{count:33},'3':{count:23},'4':{count:7}}};
+const siePool=[];
+for(const sec of Object.keys(sie.functions))for(let n=0;n<sie.functions[sec].count+2;n++)siePool.push({id:'SIE-'+sec+'-'+n,sec});
+for(let i=0;i<20;i++){
+ const selected=ctx.securitiesSet(siePool,sie);
+ assert.equal(selected.length,75);assert.equal(new Set(selected.map(q=>q.id)).size,75);
+ assert.ok(ctx.securitiesFull(selected,sie));
+ assert.deepEqual(Object.fromEntries(Object.keys(sie.functions).map(sec=>[sec,selected.filter(q=>q.sec===sec).length])),{'1':12,'2':33,'3':23,'4':7});
+}
+assert.equal(ctx.securitiesSet(siePool.filter(q=>q.sec!=='4'),sie).length,0);
+console.log('SIE numeric section allocation, uniqueness and thin-pool fixtures passed.');

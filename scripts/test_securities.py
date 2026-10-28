@@ -18,13 +18,13 @@ sys.path.insert(0, str(ROOT / 'site'))
 import securities
 
 
-def rows():
+def rows(prefix='S6', line='Series 6', sections=None):
     out = []
-    for section, count in [('F1', 12), ('F2', 8), ('F3', 25), ('F4', 5)]:
+    for section, count in (sections or [('F1', 12), ('F2', 8), ('F3', 25), ('F4', 5)]):
         for _ in range(count):
             n = len(out) + 1
             out.append(dict(zip(banks.SECURITIES_HEADERS, [
-                f'S6-{n:03d}', '1', 'Series 6', section, f'Test fixture {n}?',
+                f'{prefix}-{n:03d}', '1', line, section, f'Test fixture {n}?',
                 'One', 'Two', 'Six', 'Ten', 'A', 'Temporary test explanation.',
                 'FINRA fixture citation', 'https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210',
                 'Regulation'])))
@@ -45,9 +45,11 @@ def browser_fixture(target):
     shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
     config = target / 'site/content/exams.json'
     data = json.loads(config.read_text())
-    data['securities_defs'][0]['live'] = True
+    for definition in data['securities_defs']:
+        definition['live'] = True
     config.write_text(json.dumps(data))
     write_csv(target / 'site/data/S6_Bank.csv', rows())
+    write_csv(target / 'site/data/SIE_Bank.csv', rows('SIE', 'SIE', [('1', 12), ('2', 33), ('3', 23), ('4', 7)]))
     subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
     return target / 'site/dist'
 
@@ -120,3 +122,4 @@ if __name__ == '__main__':
         print(browser_fixture(sys.argv[2]))
     else:
         unittest.main()
+
