@@ -27,6 +27,16 @@ function dbNotReady(e) {
   return /no such table/i.test(String((e && e.message) || e));
 }
 
+// Strip control characters and newlines from page to prevent log/CRLF injection.
+function cleanPage(p) {
+  return String(p || "").replace(/[\x00-\x1F\x7F]/g, " ").trim().slice(0, 200);
+}
+
+// Strip null bytes and non-printable control chars from note (preserve newlines/tabs).
+function cleanNote(n) {
+  return String(n || "").replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "").trim();
+}
+
 function allowedOrigin(request) {
   const origin = request.headers.get("Origin");
   if (!origin) return true;
@@ -58,8 +68,8 @@ export async function onRequestPost({ request, env }) {
 
   const rating = String((body && body.rating) || "").toLowerCase();
   if (!RATINGS.includes(rating)) return reply(400, { ok: false, error: "bad_rating" });
-  let note = String((body && body.note) || "").trim().slice(0, 1000);
-  const page = String((body && body.page) || "").slice(0, 200);
+  let note = cleanNote(body && body.note).slice(0, 1000);
+  const page = cleanPage(body && body.page);
   if (rating === "question report") {
     const id = String((body && body.question_id) || "").trim();
     if (!/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-[0-9]{1,5}$/.test(id) || id.length > 32 || !note)

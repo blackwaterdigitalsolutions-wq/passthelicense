@@ -28,6 +28,11 @@ function dbNotReady(e) {
   return /no such table/i.test(String((e && e.message) || e));
 }
 
+// Strip control characters and newlines from page to prevent log/CRLF injection.
+function cleanPage(p) {
+  return String(p || "").replace(/[\x00-\x1F\x7F]/g, " ").trim().slice(0, 200);
+}
+
 function allowedOrigin(request) {
   const origin = request.headers.get("Origin");
   if (!origin) return true; // some privacy tools strip it; the other checks still apply
@@ -60,7 +65,7 @@ export async function onRequestPost({ request, env }) {
 
   const email = String((body && body.email) || "").trim().toLowerCase();
   if (email.length > 120 || !EMAIL_RE.test(email)) return reply(400, { ok: false, error: "invalid_email" });
-  const page = String((body && body.page) || "").slice(0, 200);
+  const page = cleanPage(body && body.page);
 
   try {
     const now = Math.floor(Date.now() / 1000);

@@ -27,6 +27,9 @@ assert.equal((await run({rating:'good'},database(),'javascript://passthelicense.
 assert.equal((await run({rating:'good'},database(20))).status,429);
 db=database();res=await run({rating:'good',score:83,page:'/'},db);
 assert.equal(res.status,200);assert.deepEqual(db.writes[1].values,['/','good',83,'']);
+// Sanitization of control characters and CRLF in page and null bytes in note
+db=database();res=await run({rating:'good',page:'/states/ca\r\n[INJECTED]',note:'great\x00note'},db);
+assert.equal(res.status,200);assert.deepEqual(db.writes[1].values,['/states/ca  [INJECTED]','good',null,'greatnote']);
 const brokenDb={prepare(){throw new Error('Fatal DB crash');}};
 res=await onRequestPost({request:request({rating:'good'}),env:{DB:brokenDb}});
 assert.equal(res.status,500);

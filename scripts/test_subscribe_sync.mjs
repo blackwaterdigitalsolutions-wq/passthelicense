@@ -3,12 +3,18 @@ import assert from 'node:assert/strict';
 import { onRequestPost, syncToButtondown } from '../functions/api/subscribe.js';
 
 function fakeDB() {
-  const db = { subs: new Map(), hits: [] , updates: [] };
+  const db = { subs: new Map(), hits: [] , updates: [], inserts: [] };
   db.prepare = sql => ({
     bind(...a) { return { sql, a, run: async () => run(sql, a), first: async () => ({ n: 0 }) }; },
   });
-  const run = (sql, a) => { if (/^UPDATE subscribers/.test(sql)) db.updates.push({ status: a[0], error: a[1], email: a[3] }); return {}; };
-  db.batch = async () => [];
+  const run = (sql, a) => {
+    if (/^UPDATE subscribers/.test(sql)) db.updates.push({ status: a[0], error: a[1], email: a[3] });
+    return {};
+  };
+  db.batch = async entries => {
+    entries.forEach(e => { if (/^INSERT INTO subscribers/.test(e.sql)) db.inserts.push(e.a); });
+    return [];
+  };
   return db;
 }
 const req = () => new Request('https://passthelicense.com/api/subscribe', {
@@ -49,6 +55,16 @@ mock({ status: 201 });
 const db = fakeDB(); const orig = db.prepare;
 db.prepare = sql => /^UPDATE/.test(sql) ? { bind: () => ({ run: async () => { throw new Error('no such column: sync_status'); } }) } : orig(sql);
 assert.equal((await onRequestPost({ request: req(), env: { DB: db, BUTTONDOWN_API_KEY: 'k' } })).status, 200);
+
+// Page sanitization test
+mock({ status: 201 });
+const sanitizeDb = fakeDB();
+const sanitizeReq = new Request('https://passthelicense.com/api/subscribe', {
+  method: 'POST', headers: { 'CF-Connecting-IP': '203.0.113.9', Origin: 'https://passthelicense.com' },
+  body: JSON.stringify({ email: 'clean@example.com', page: '/guides/sie\r\n[INJECTED]' }),
+});
+assert.equal((await onRequestPost({ request: sanitizeReq, env: { DB: sanitizeDb, BUTTONDOWN_API_KEY: 'k' } })).status, 200);
+assert.deepEqual(sanitizeDb.inserts[0], ['clean@example.com', '/guides/sie  [INJECTED]']);
 
 // Test unhandled main database error returning 500 server_error
 const brokenDb = { prepare() { throw new Error('Fatal DB failure'); } };
