@@ -195,7 +195,48 @@
     }
    },
    "fee": "$100",
-   "faqs": []
+   "faqs": [
+    {
+     "q": "Who can take the SIE?",
+     "a": "Anyone aged 18 or older, including students. You do not need a firm to sponsor you or to be associated with a FINRA member firm to sit for the SIE.",
+     "source": "FINRA SIE exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam"
+    },
+    {
+     "q": "Does passing the SIE let me work in securities?",
+     "a": "No. The SIE alone does not qualify you for registration. You also need to pass a qualification exam for the business you want to do, such as the Series 6 or Series 7, and you must be associated with a member firm to take that exam.",
+     "source": "FINRA SIE exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam"
+    },
+    {
+     "q": "How long is the exam and what score passes?",
+     "a": "You get 1 hour 45 minutes. FINRA counts 75 scored questions plus 5 unscored pretest items you cannot pick out (80 in all), and a passing score of 70. The fee is $100. Our full practice exam uses 75 questions and leaves the unscored items out.",
+     "source": "FINRA SIE content outline",
+     "url": "https://www.finra.org/sites/default/files/2025-10/SIE_Content_Outline.pdf"
+    },
+    {
+     "q": "What does the SIE cover?",
+     "a": "Four outline sections: knowledge of capital markets, understanding products and their risks, understanding trading, customer accounts and prohibited activities, and an overview of the regulatory framework. Our full practice exam draws 12, 33, 23 and 7 questions from them, matching the scored allocation in the outline.",
+     "source": "FINRA SIE content outline",
+     "url": "https://www.finra.org/sites/default/files/2025-10/SIE_Content_Outline.pdf"
+    },
+    {
+     "q": "How long is a passing SIE result good for?",
+     "a": "FINRA says SIE results are valid for four years. If you are not associated with a member firm and pass a qualification exam within that time, you can rely on the result.",
+     "source": "FINRA SIE exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam"
+    },
+    {
+     "q": "Is my practice score the same as a real score?",
+     "a": "No. FINRA scales and equates real exam scores, so a raw percentage here is not the same thing. Use it to find weak sections, and aim to score comfortably above 70 percent on full practice exams before test day."
+    },
+    {
+     "q": "How long do I wait to retake if I fail?",
+     "a": "Right now FINRA requires 30 days after a first or second failed attempt and 180 days after a third. For retakes on or after January 19, 2027, those drop to 15 days and 60 days.",
+     "source": "FINRA SIE exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam"
+    }
+   ]
   }
  ],
  "securities_outlines": {
