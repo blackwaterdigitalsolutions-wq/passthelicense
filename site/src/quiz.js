@@ -71,7 +71,7 @@
       var p=document.createElement('p'),state=best.route[2]||best.st;
       p.textContent=best.route[1]+(state&&index.states[state]&&best.route[1].indexOf(index.states[state])<0?' / '+index.states[state]:'')+
         ' - '+best.done+' of '+best.total+' answered. Saved on this device.';
-      var a=document.createElement('a');a.className='btn';a.href=best.path;a.textContent='Continue test';
+      var a=document.createElement('a');a.className='btn';a.href=safeHref(best.path);a.textContent='Continue test';
       box.appendChild(h);box.appendChild(p);box.appendChild(a);box.hidden=false;
     };
     document.head.appendChild(script);
@@ -1072,7 +1072,7 @@
       if(note.textContent!==msg)note.textContent=msg;
     }
     f.addEventListener('change',update);
-    f.addEventListener('submit',function(e){e.preventDefault();var t=target();if(t)location.href=t.url;});
+    f.addEventListener('submit',function(e){e.preventDefault();var t=target();if(t&&t.url)location.href=safeHref(t.url);});
     update();
   });
 
