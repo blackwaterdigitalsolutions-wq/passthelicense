@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -121,6 +122,53 @@ class SIE(unittest.TestCase):
         preview=dist/'flashcards/sie.html'
         self.assertIn('noindex',preview.read_text())
         self.assertNotIn('/flashcards/sie<',(dist/'sitemap.xml').read_text())
+
+    def test_section_pages_and_verified_row_threshold(self):
+        target = Path('sections')
+        shutil.copytree(ROOT/'site', target/'site', ignore=shutil.ignore_patterns('dist','__pycache__'))
+        config = target/'site/content/exams.json'
+        data = json.loads(config.read_text())
+        sie = next(d for d in data['securities_defs'] if d['prefix'] == 'SIE')
+        sie['live'] = True
+        config.write_text(json.dumps(data))
+        sample = self.sample()
+        write_csv(target/'site/data/SIE_Bank.csv', sample)
+        def build():
+            subprocess.run([sys.executable, str(target/'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+            return target/'site/dist'
+        dist = build()
+        routes = {}
+        for key, count in SECTIONS:
+            name = sie['functions'][key]['name']
+            route = 'topics/sie-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-') + '.html'
+            routes[key] = route
+            html = (dist/route).read_text()
+            self.assertIn(f'<h1>SIE section {key}: {name}</h1>', html)
+            self.assertIn(f'data-sec="{key}"', html)
+            self.assertIn(f'This section is {count} of the 75', html)
+            self.assertIn(sie['functions'][key]['blurb'], html)
+            self.assertIn('<noscript>', html)
+            self.assertEqual(html.count('FINRA fixture citation'), count)
+            questions = re.findall(r'Test fixture (\d+)\?', html)
+            self.assertEqual(set(questions), {str(int(q['ID'][4:])) for q in sample if q['Section'] == key})
+            self.assertIn(route[:-5], (dist/'sie-practice-test.html').read_text())
+            self.assertIn(route[:-5], (dist/'topics.html').read_text())
+            self.assertIn(route[:-5], (dist/'sitemap.xml').read_text())
+            self.assertIn(route, (dist/'assets/q-resume-index.js').read_text())
+        # One unverified row makes section 4 thin; no empty route or dangling links.
+        sample[-1]['Source Type'] = 'Secondary - fixture gap'
+        write_csv(target/'site/data/SIE_Bank.csv', sample)
+        dist = build()
+        self.assertFalse((dist/routes['4']).exists())
+        for filename in ['sie-practice-test.html','topics.html','sitemap.xml','assets/q-resume-index.js',routes['3']]:
+            self.assertNotIn(routes['4'][:-5], (dist/filename).read_text())
+        self.assertIn(routes['1'][:-5], (dist/routes['3']).read_text())
+        # Hidden launch state removes every SIE question route even with enough content.
+        sie['live'] = False
+        config.write_text(json.dumps(data))
+        dist = build()
+        for route in routes.values():
+            self.assertFalse((dist/route).exists())
 
 
 if __name__ == '__main__':

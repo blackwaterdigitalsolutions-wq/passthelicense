@@ -785,7 +785,8 @@ for d in LIVE_SECURITIES:
         label = f"{k}: {f['name']}"
         body = body_template('securities_function.html', p='../',
             crumbs=crumbs('../', [('exams.html', 'Exams'), (d['page'], d['name']), (None, label)]),
-            name=e(d['name']), key=e(k), fname=e(f['name']), fname_lower=e(f['name'].lower()), blurb=e(f.get('blurb', '')), slug=d['slug'],
+            name=e(d['name']), section_prefix=' section' if d.get('section_label') == 'section' else '',
+            section_label=e(d.get('section_label', 'function')), key=e(k), fname=e(f['name']), fname_lower=e(f['name'].lower()), blurb=e(f.get('blurb', '')), slug=d['slug'],
             spec=e(json.dumps(spec, separators=(',', ':'))), count=len(qs), scored=f['count'], total=d['questions'],
             study_list=study_list(qs, show_source=True), next_page=nf, next_label=e(f"{nk}: {d['functions'][nk]['name']}"),
             hub=d['page'])
