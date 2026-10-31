@@ -110,7 +110,10 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       await page.locator('.explain .ptl-term').click();
       assert.equal(await page.locator('.ptl-pop a').getAttribute('href'),'/flashcards/sie#card=FC-SEC-00'+(i+1));
       await page.keyboard.press('Escape');
-      await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
+      for(let j=0;j<scoped.qs.length;j++){
+        if(j)await page.locator('.choice').filter({hasText:'Two'}).click();
+        await page.locator('[data-act=next]').click();
+      }
       await page.locator('[data-r=rcards] a').waitFor();
       assert.equal(await page.locator('[data-r=rcards] a').first().getAttribute('href'),'/flashcards/sie#topic='+(i+1));
       await page.goto(origin+'/flashcards/sie.html#topic='+(i+1));
