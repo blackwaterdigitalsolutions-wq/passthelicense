@@ -104,7 +104,28 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       assert.ok(scoped.qs.every(q=>{const n=+q[0].slice(4);return n>=bounds[0]&&n<=bounds[1];}));
       await page.reload();await page.locator('[data-act=resume]').click();
       assert.deepEqual((await saved()).qs,scoped.qs);
+      // Numeric sections map to the corresponding shared card and missed-topic link.
+      await page.locator('.choice').first().click();
+      await page.locator('.explain .ptl-term').waitFor();
+      await page.locator('.explain .ptl-term').click();
+      assert.equal(await page.locator('.ptl-pop a').getAttribute('href'),'/flashcards/sie#card=FC-SEC-00'+(i+1));
+      await page.keyboard.press('Escape');
+      for(let j=0;j<scoped.qs.length;j++){
+        if(j)await page.locator('.choice').filter({hasText:'Two'}).click();
+        await page.locator('[data-act=next]').click();
+      }
+      await page.locator('[data-r=rcards] a').waitFor();
+      assert.equal(await page.locator('[data-r=rcards] a').first().getAttribute('href'),'/flashcards/sie#topic='+(i+1));
+      await page.goto(origin+'/flashcards/sie.html#topic='+(i+1));
+      await page.locator('.fc-card').waitFor();
+      assert.equal((await page.locator('.fc-text').innerText()).trim(),'Fixture section '+(i+1)+' term');
     }
+    await page.goto(origin+'/glossary/securities.html');
+    await page.locator('input[name="gl-exam"][value="SIE"]').check();
+    await page.fill('#gl-q','Fixture section 4');
+    assert.equal(await page.locator('.gl-term:not([hidden])').count(),1);
+    await page.locator('#gl-tab-topics').click();
+    assert.deepEqual(await page.locator('.gl-group:not([hidden]) h3').allTextContents(),['SIE']);
     await page.setViewportSize({width:1280,height:900});
     await page.goto(origin+'/'+sectionRoutes[2]);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

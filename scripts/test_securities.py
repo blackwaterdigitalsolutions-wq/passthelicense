@@ -47,9 +47,21 @@ def browser_fixture(target):
     data = json.loads(config.read_text())
     for definition in data['securities_defs']:
         definition['live'] = True
+        definition['flashcards_live'] = True
     config.write_text(json.dumps(data))
     write_csv(target / 'site/data/S6_Bank.csv', rows())
-    write_csv(target / 'site/data/SIE_Bank.csv', rows('SIE', 'SIE', [('1', 12), ('2', 33), ('3', 23), ('4', 7)]))
+    sie_rows = rows('SIE', 'SIE', [('1', 12), ('2', 33), ('3', 23), ('4', 7)])
+    for row in sie_rows:
+        row['Explanation'] = f'Fixture section {row["Section"]} term is used in this synthetic explanation.'
+    write_csv(target / 'site/data/SIE_Bank.csv', sie_rows)
+    with (target / 'site/data/SEC_Cards.csv').open('w', newline='') as fh:
+        writer = csv.DictWriter(fh, fieldnames=banks.CARD_SEC_HEADERS)
+        writer.writeheader()
+        for n in range(1, 5):
+            writer.writerow({'ID': f'FC-SEC-{n:03d}', 'Exams': f'SIE={n}; S6=F{n}',
+                             'Term': f'Fixture section {n} term', 'Definition': f'Synthetic section {n} definition.',
+                             'Also Known As': f'Fixture alias {n}', 'Related': '', 'Source': 'FINRA fixture',
+                             'Source URL': 'https://www.finra.org', 'Source Type': 'Official guidance'})
     subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
     return target / 'site/dist'
 

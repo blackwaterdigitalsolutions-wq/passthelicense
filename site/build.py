@@ -129,7 +129,9 @@ for _d in EXAM_DEFS:
 for _d in SECURITIES:
     _cs = flashcards.load_securities(DATA, 'SEC_Cards.csv', _d['prefix'], _d['functions'])
     _names = {k: f"{k}: {f['name']}" for k, f in _d['functions'].items()}
-    FC_DECKS.append({'slug': _d['slug'], 'name': _d['name'], 'desc': _d['desc'], 'live': bool(_d.get('flashcards_live')),
+    # SIE publishes its practice, cards and glossary together (#583/#584).
+    _card_live = bool(_d.get('flashcards_live') and (_d['prefix'] != 'SIE' or _d in LIVE_SECURITIES))
+    FC_DECKS.append({'slug': _d['slug'], 'name': _d['name'], 'desc': _d['desc'], 'live': _card_live,
                      'cards': _cs, 'topics': flashcards.topics(_cs, names=_names), 'practice': _d['slug'], 'securities': True, 'states': {}})
 
 FC_LIVE = [d for d in FC_DECKS if d['live'] and d['cards']]  # decks that are linked from nav, footer and hubs (issue #472)
@@ -753,6 +755,20 @@ def securities_facts(d):
         out += '<div><dt>What it lets you sell</dt><dd><ul>' + ''.join(f'<li>{e(x)}</li>' for x in d['permits']) + '</ul></dd></div>'
     return out
 
+def securities_study_links(d, p='', section=None):
+    """Link only published decks; numeric section keys match shared card topics."""
+    fd = next((fd for fd in FC_LIVE if fd['slug'] == d['slug']), None)
+    if not fd:
+        return ''
+    topic = next((t for t in fd['topics'] if t['key'] == section), None)
+    card_link = (f'<a class="btn ghost" href="{p}flashcards/{d["slug"]}.html'
+                 f'{"#topic=" + topic["key"] if topic else ""}">'
+                 f'{"Flashcards for this section" if section and topic else d["name"] + " flashcards"}</a>')
+    if section and not topic:
+        card_link = ''
+    return (f'<div class="actions">{card_link}'
+            f'<a class="btn ghost" href="{p}glossary/securities.html">Securities glossary</a></div>')
+
 for d in LIVE_SECURITIES:
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
     spec['section_label'] = d.get('section_label', 'function')
@@ -765,6 +781,7 @@ for d in LIVE_SECURITIES:
         source_url=e(d['source_url']), outline_url=e(d['outline_url']),
         verified_iso=vd.isoformat(), verified_label=f"{vd.strftime('%B')} {vd.day}, {vd.year}",
         facts=securities_facts(d), functions=securities_function_links(d), faqs_html=faq_html(faqs),
+        study_links=securities_study_links(d),
         section_label=e(d.get('section_label', 'function')),
         section_description='outline sections' if d.get('section_label') == 'section' else 'job functions',
         enrollment_note='Check the official enrollment instructions before registering.' if d.get('section_label') == 'section' else 'Confirm with your firm before you register.')
@@ -789,7 +806,7 @@ for d in LIVE_SECURITIES:
             section_label=e(d.get('section_label', 'function')), key=e(k), fname=e(f['name']), fname_lower=e(f['name'].lower()), blurb=e(f.get('blurb', '')), slug=d['slug'],
             spec=e(json.dumps(spec, separators=(',', ':'))), count=len(qs), scored=f['count'], total=d['questions'],
             study_list=study_list(qs, show_source=True), next_page=nf, next_label=e(f"{nk}: {d['functions'][nk]['name']}"),
-            hub=d['page'])
+            hub=d['page'], study_links=securities_study_links(d, '../', k))
         FILES[fname] = page(fname, ttl(f"{d['name']} {k} Practice Questions: {f['name']}"),
             f"{len(qs)} free {d['name']} practice questions on {f['name'].lower()}, with answers, explanations and official sources.",
             body, 'topics.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name']), (fname, label)])])
@@ -1252,7 +1269,7 @@ for _fd in FC_DECKS:
                            'scope': f"{_fd['name']} insurance exam"})
 _sec_all = flashcards.load_securities_all(DATA, 'SEC_Cards.csv')
 if _sec_all:
-    _live_tags = {d['prefix'] for d in SECURITIES if d.get('flashcards_live')}
+    _live_tags = {d['prefix'] for d in SECURITIES if any(fd['slug'] == d['slug'] for fd in FC_LIVE)}
     _cards = []
     for c in _sec_all:
         ex = {t: s for t, s in c['exams'].items() if not _live_tags or t in _live_tags}
