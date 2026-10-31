@@ -179,19 +179,23 @@
    "functions": {
     "1": {
      "name": "Knowledge of Capital Markets",
-     "count": 12
+     "count": 12,
+     "blurb": "Study how issuers, investors and financial intermediaries participate in capital markets. Practice the roles of market participants, offerings and economic factors."
     },
     "2": {
      "name": "Understanding Products and Their Risks",
-     "count": 33
+     "count": 33,
+     "blurb": "Review the features of securities and investment products, then connect each product with its risks. Practice comparing equity, debt, options and packaged products."
     },
     "3": {
      "name": "Understanding Trading, Customer Accounts and Prohibited Activities",
-     "count": 23
+     "count": 23,
+     "blurb": "Practice trading basics, customer account handling and investor protection. Review how orders and transactions work and recognize prohibited conduct."
     },
     "4": {
      "name": "Overview of the Regulatory Framework",
-     "count": 7
+     "count": 7,
+     "blurb": "Review the organizations and rules that govern the securities industry. Practice registration, qualification and continuing obligations within the regulatory framework."
     }
    },
    "fee": "$100",
