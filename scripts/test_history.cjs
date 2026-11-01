@@ -26,6 +26,14 @@ function attempt({exam='life-health', lines=['Life','Health'], state='', size=50
   return Object.assign(copy(ctx.historyScope(pool.concat(qs('',nstate,state)),exam,lines,limit)), {d:'2026-10-20',pct});
 }
 const combined = attempt();
+const sie = attempt({exam:'sie',lines:['SIE'],size:75,limit:6300});
+const series6 = attempt({exam:'series-6',lines:['Series 6'],size:50,limit:5400});
+assert.ok(ctx.histKey(sie));
+assert.notEqual(ctx.histKey(sie),ctx.histKey(series6));
+assert.notEqual(ctx.histKey(sie),ctx.histKey(combined));
+ctx.saveHist([combined,series6,sie]);
+assert.ok(ctx.histHTML('sie').includes('SIE'));
+assert.ok(!ctx.histHTML('sie').includes('Series 6'));
 assert.ok(ctx.histKey(combined));
 assert.equal(ctx.histKey(combined),ctx.histKey(attempt({pct:95})), 'different scores can compare');
 const reordered = copy(combined);
