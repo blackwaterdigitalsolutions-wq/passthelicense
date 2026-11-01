@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -121,6 +122,120 @@ class SIE(unittest.TestCase):
         preview=dist/'flashcards/sie.html'
         self.assertIn('noindex',preview.read_text())
         self.assertNotIn('/flashcards/sie<',(dist/'sitemap.xml').read_text())
+
+    def test_section_pages_and_verified_row_threshold(self):
+        target = Path('sections')
+        shutil.copytree(ROOT/'site', target/'site', ignore=shutil.ignore_patterns('dist','__pycache__'))
+        config = target/'site/content/exams.json'
+        data = json.loads(config.read_text())
+        sie = next(d for d in data['securities_defs'] if d['prefix'] == 'SIE')
+        sie['live'] = True
+        config.write_text(json.dumps(data))
+        sample = self.sample()
+        write_csv(target/'site/data/SIE_Bank.csv', sample)
+        def build():
+            subprocess.run([sys.executable, str(target/'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+            return target/'site/dist'
+        dist = build()
+        routes = {}
+        for key, count in SECTIONS:
+            name = sie['functions'][key]['name']
+            route = 'topics/sie-' + re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-') + '.html'
+            routes[key] = route
+            html = (dist/route).read_text()
+            self.assertIn(f'<h1>SIE section {key}: {name}</h1>', html)
+            self.assertIn(f'data-sec="{key}"', html)
+            self.assertIn(f'This section is {count} of the 75', html)
+            self.assertIn(sie['functions'][key]['blurb'], html)
+            self.assertIn('<noscript>', html)
+            self.assertEqual(html.count('FINRA fixture citation'), count)
+            questions = re.findall(r'Test fixture (\d+)\?', html)
+            self.assertEqual(set(questions), {str(int(q['ID'][4:])) for q in sample if q['Section'] == key})
+            self.assertIn(route[:-5], (dist/'sie-practice-test.html').read_text())
+            self.assertIn(route[:-5], (dist/'topics.html').read_text())
+            self.assertIn(route[:-5], (dist/'sitemap.xml').read_text())
+            self.assertIn(route, (dist/'assets/q-resume-index.js').read_text())
+        # One unverified row makes section 4 thin; no empty route or dangling links.
+        sample[-1]['Source Type'] = 'Secondary - fixture gap'
+        write_csv(target/'site/data/SIE_Bank.csv', sample)
+        dist = build()
+        self.assertFalse((dist/routes['4']).exists())
+        for filename in ['sie-practice-test.html','topics.html','sitemap.xml','assets/q-resume-index.js',routes['3']]:
+            self.assertNotIn(routes['4'][:-5], (dist/filename).read_text())
+        self.assertIn(routes['1'][:-5], (dist/routes['3']).read_text())
+        # Hidden launch state removes every SIE question route even with enough content.
+        sie['live'] = False
+        config.write_text(json.dumps(data))
+        dist = build()
+        for route in routes.values():
+            self.assertFalse((dist/route).exists())
+
+    def test_discovery_cards_glossary_and_resume_launch_matrix(self):
+        target = Path('wiring')
+        shutil.copytree(ROOT/'site', target/'site', ignore=shutil.ignore_patterns('dist','__pycache__'))
+        config = target/'site/content/exams.json'
+        data = json.loads(config.read_text())
+        sie = next(d for d in data['securities_defs'] if d['prefix'] == 'SIE')
+        s6 = next(d for d in data['securities_defs'] if d['prefix'] == 'S6')
+        write_csv(target/'site/data/SIE_Bank.csv', self.sample())
+        write_csv(target/'site/data/S6_Bank.csv', rows())
+        # Shared and SIE-only cards keep their stable global IDs; section keys are numeric.
+        with (target/'site/data/SEC_Cards.csv').open('w', newline='') as fh:
+            writer = csv.DictWriter(fh, fieldnames=banks.CARD_SEC_HEADERS)
+            writer.writeheader()
+            for n in range(1, 5):
+                writer.writerow({'ID': f'FC-SEC-{n:03d}', 'Exams': f'SIE={n}' + ('; S6=F1' if n == 1 else ''),
+                                 'Term': f'Wiring term {n}', 'Definition': f'Synthetic definition {n}.',
+                                 'Also Known As': f'Wiring alias {n}', 'Related': '',
+                                 'Source': 'FINRA fixture', 'Source URL': 'https://www.finra.org',
+                                 'Source Type': 'Official guidance'})
+        for practice, cards_live, other_live in [(False,False,True),(False,True,True),
+                                                (True,False,True),(True,True,True),(True,True,False)]:
+            with self.subTest(practice=practice, cards=cards_live, other=other_live):
+                sie['live'], sie['flashcards_live'] = practice, cards_live
+                s6['live'] = s6['flashcards_live'] = other_live
+                config.write_text(json.dumps(data))
+                subprocess.run([sys.executable, str(target/'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+                dist = target/'site/dist'
+                published = practice and cards_live
+                sitemap = (dist/'sitemap.xml').read_text()
+                for filename in ['index.html','exams.html','topics.html','progress.html','flashcards/index.html']:
+                    html = (dist/filename).read_text()
+                    if not practice:
+                        self.assertNotIn('href="/sie-practice-test"', html)
+                    if not published:
+                        self.assertNotIn('href="/flashcards/sie"', html)
+                        self.assertNotIn('data-fc-deck="sie"', html)
+                self.assertEqual('/sie-practice-test<' in sitemap, practice)
+                self.assertEqual('/flashcards/sie<' in sitemap, published)
+                self.assertEqual('noindex' in (dist/'flashcards/sie.html').read_text(), not published)
+                glossary = (dist/'glossary/securities.html').read_text()
+                self.assertEqual('&quot;t&quot;:&quot;SIE&quot;' in glossary, published)
+                if not published:
+                    self.assertNotIn('Wiring term 2', glossary)
+                else:
+                    self.assertIn('Wiring term 2', glossary)
+                    self.assertIn('/flashcards/sie#card=FC-SEC-002', glossary)
+                if other_live:
+                    self.assertIn('Wiring term 1', glossary)
+                    preferred = 'sie' if published else 'series-6'
+                    self.assertIn('/flashcards/' + preferred + '#card=FC-SEC-001', glossary)
+                    self.assertIn('FC-SEC-001', (dist/'assets/q-fc-series-6.js').read_text())
+                index = (dist/'assets/q-resume-index.js').read_text()
+                payload = json.loads(index.split('=', 1)[1].rstrip(';\n'))
+                self.assertEqual('SIE-001' in payload['ids'], practice)
+                self.assertIn('L-001', payload['ids'])
+                self.assertEqual('S6-001' in payload['ids'], other_live)
+                if practice:
+                    for filename in ['sie-practice-test.html'] + [p.relative_to(dist).as_posix() for p in (dist/'topics').glob('sie-*.html')]:
+                        html = (dist/filename).read_text()
+                        self.assertEqual('window.PTL_TERMS_CFG=' in html, published)
+                        self.assertEqual('Securities glossary</a>' in html, published)
+                        if filename.startswith('topics/') and published:
+                            section = re.search(r'data-sec="(\d)"', html).group(1)
+                            self.assertIn('/flashcards/sie#topic=' + section, html)
+                subprocess.run([sys.executable, str(ROOT/'scripts/check_links.py'), str(dist)],
+                               check=True, stdout=subprocess.DEVNULL)
 
 
 if __name__ == '__main__':

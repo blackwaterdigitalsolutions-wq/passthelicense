@@ -127,6 +127,8 @@ for (const fn of [safeHref, fcSafeHref, termSafeHref]) {
   ok(fn('https://passthelicense.com/topic') === 'https://passthelicense.com/topic', 'absolute http/https URL allowed');
   ok(fn('#top') === '#top', 'hash fragment allowed');
   ok(fn('//evil.com') === '#', 'protocol-relative URL in safeHref blocked');
+  ok(fn('/\\evil.com') === '#', 'backslash protocol-relative URL in safeHref blocked');
+  ok(fn('/\\\\evil.com') === '#', 'double backslash protocol-relative URL in safeHref blocked');
   ok(fn('javascript:alert(1)') === '#', 'javascript: URI in safeHref blocked and falls back to #');
   ok(fn('data:text/html,test') === '#', 'data: URI in safeHref blocked and falls back to #');
   ok(fn('vbscript:msgbox(1)') === '#', 'vbscript: URI in safeHref blocked and falls back to #');
