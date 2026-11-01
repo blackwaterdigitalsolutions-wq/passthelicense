@@ -24,6 +24,16 @@ assert.deepEqual(db.writes[1].values,['/states/california','question report',nul
 assert.equal((await run({rating:'question report',question_id:'bad',note:'Problem'})).status,400);
 assert.equal((await run({rating:'good'},database(),'https://evil.example')).status,403);
 assert.equal((await run({rating:'good'},database(),'javascript://passthelicense.com')).status,403);
+// Strict HTTPS check: reject plaintext http on production domains
+assert.equal((await run({rating:'good'},database(),'http://passthelicense.com')).status,403);
+assert.equal((await run({rating:'good'},database(),'http://www.passthelicense.com')).status,403);
+assert.equal((await run({rating:'good'},database(),'http://preview.passthelicense.pages.dev')).status,403);
+// Local development allows http
+assert.equal((await run({rating:'good'},database(),'http://localhost')).status,200);
+assert.equal((await run({rating:'good'},database(),'http://127.0.0.1')).status,200);
+// Pages deployment subdomains allow valid https
+assert.equal((await run({rating:'good'},database(),'https://preview-123.passthelicense.pages.dev')).status,200);
+assert.equal((await run({rating:'good'},database(),'https://attacker-passthelicense.pages.dev')).status,403);
 assert.equal((await run({rating:'good'},database(20))).status,429);
 db=database();res=await run({rating:'good',score:83,page:'/'},db);
 assert.equal(res.status,200);assert.deepEqual(db.writes[1].values,['/','good',83,'']);
