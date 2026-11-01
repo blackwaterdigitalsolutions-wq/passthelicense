@@ -91,6 +91,12 @@ placement and the diff before merging. An already correct tag needs no edit.
 
 ## Checks
 
+Section study pages (#582) use the shared securities threshold: a section
+needs at least its scored allocation (12, 33, 23 or 7 verified rows). Secondary
+rows do not count. Only eligible sections receive routes, hub/topic links and
+resume entries; the next-section link skips thin sections. The SIE live flag
+still gates all question routes and assets, including these section pages.
+
 python3 scripts/test_sie.py, python3 scripts/test_securities.py,
 node scripts/test_securities.cjs, python3 scripts/test_cards.py,
 python3 scripts/test_flashcards.py, insurance regressions and full site build.

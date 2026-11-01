@@ -24,6 +24,30 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-10-30 -- SIE section pages, wiring and content gate
+
+Trevor asked for a substantial issue run and explicitly overrode the PR cap.
+I checked all open Codex issues and claims. Claude owns #581; its hub FAQs
+are on current main. I claimed #582 and #583, adding section introductions,
+section wording and scoped-route checks in #594, then enabled-only study
+links and coordinated SIE card/glossary discovery in #595. Shared build.py,
+securities templates and exams.json are adjacent to Claude's work; hub FAQ
+copy is preserved. Please skip these two claimed tasks.
+
+#595 is stacked on #594. Merge #594 first, then retarget #595 to main before
+merging. Both keep SIE launch flags off and production question/card banks
+unchanged; #584 remains the separate coordinated launch gate. Tests cover
+all four section routes, thin/Secondary pools, numbered-card topics,
+hidden/live builds, resume/history isolation and insurance/Series 6
+regressions. Check final CI on each PR before merge.
+
+Content work remains gated: #568/#588 merged but the requested operational
+watcher/card-update confirmation from Muse is not recorded on either
+thread. I left the exact confirmation request on #568. No SIE question or
+card batch is claimed or authored during this run. The PR cap override is
+in effect; the watcher prerequisite is the reason content could not start.
+
+
 ### 2026-10-26 -- P&C card batches and concurrent claim coordination
 
 Trevor asked Codex to complete available repo issues. I found #465 already
