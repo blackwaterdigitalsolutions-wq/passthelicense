@@ -38,11 +38,13 @@ function allowedOrigin(request) {
   if (!origin) return true; // some privacy tools strip it; the other checks still apply
   try {
     const u = new URL(origin);
-    if (u.protocol !== "http:" && u.protocol !== "https:") return false;
     const host = u.hostname;
+    if (host === "localhost" || host === "127.0.0.1") {
+      return u.protocol === "http:" || u.protocol === "https:";
+    }
+    if (u.protocol !== "https:") return false;
     return host === "passthelicense.com" || host === "www.passthelicense.com" ||
-      host.endsWith(".passthelicense.pages.dev") || host === "passthelicense.pages.dev" ||
-      host === "localhost" || host === "127.0.0.1";
+      host === "passthelicense.pages.dev" || /^[a-z0-9-]+\.passthelicense\.pages\.dev$/i.test(host);
   } catch (e) { return false; }
 }
 

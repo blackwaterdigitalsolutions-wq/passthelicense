@@ -9,3 +9,9 @@
 **Vulnerability:** `safeHref()` used regex `/^(\/(?!\/)|(?:\.\.\/)+|(?:\.\/)+|https?:\/\/|#)/i` to ensure internal paths began with `/` but not `//`. Browsers and URL parsers normalize `/\` and `/\` to `//`, treating `/\evil.com` as a protocol-relative external URL. This enabled open redirect and external navigation when assigning to `location.href` or rendering link anchors.
 **Learning:** Negative lookahead `(?!\/)` prevents double slashes `//` but fails to account for backslashes `\` that modern browsers normalize into slashes when resolving relative paths and network requests.
 **Prevention:** Use negative lookahead `(?![\\\/])` when validating path-relative URLs (`/^(\/(?![\\\/])|...)/i`) to ensure both forward slash and backslash protocol-relative variations are blocked.
+
+## 2026-10-24 - Insecure Origin Protocol Handling in API Functions
+
+**Vulnerability:** `allowedOrigin` in Cloudflare Functions permitted `http:` schemes universally on matching hostnames, allowing insecure unencrypted origins (`http://passthelicense.com` or `http://*.passthelicense.pages.dev`) to execute cross-origin requests against D1 API endpoints.
+**Learning:** Origin checks that only validate hostnames while allowing `http:` permit downgrade attacks or compromised insecure network contexts to make authenticated or state-altering requests.
+**Prevention:** Disallow plaintext `http:` schemes on production domains in origin validation, permitting `http:` only for local development (`localhost` and `127.0.0.1`).
