@@ -84,6 +84,51 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     assert.ok(await page.locator('[data-key=count] [data-val=full]').isDisabled());
     await seg('count','10');await seg('mode','exam');await seg('timer','on');await page.locator('[data-act=start]').click();
     assert.equal((await saved()).lim,840,'10 SIE questions use the labeled proportional allowance');
+    await page.unroute('**/q-sie.js');
+    // All four section routes: phone layout, keyboard start, section-only draws and reload.
+    await page.goto(origin+'/sie-practice-test.html');
+    const sectionRoutes=await page.locator('.fnlist a').evaluateAll(as=>as.map(a=>a.getAttribute('href')+'.html'));
+    assert.equal(sectionRoutes.length,4);
+    for(let i=0;i<sectionRoutes.length;i++){
+      await page.goto(origin+'/'+sectionRoutes[i]);
+      await page.evaluate(()=>localStorage.clear());await page.reload();
+      await page.locator('[data-act=start]').waitFor();
+      assert.match(await page.locator('h1').innerText(),new RegExp('SIE section '+(i+1)+':'));
+      assert.match(await page.locator('.study').textContent(),/Source:/);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Long section title overflows phone');
+      if(await page.locator('[data-key="count"] [data-val="10"]').count())await seg('count','10');
+      await page.locator('[data-act=start]').focus();await page.keyboard.press('Enter');
+      await page.locator('[data-v=quiz]').waitFor({state:'visible'});
+      const scoped=await saved(),bounds=[[1,12],[13,45],[46,68],[69,75]][i];
+      assert.ok(scoped.qs.length>0);
+      assert.ok(scoped.qs.every(q=>{const n=+q[0].slice(4);return n>=bounds[0]&&n<=bounds[1];}));
+      await page.reload();await page.locator('[data-act=resume]').click();
+      assert.deepEqual((await saved()).qs,scoped.qs);
+      // Numeric sections map to the corresponding shared card and missed-topic link.
+      await page.locator('.choice').first().click();
+      await page.locator('.explain .ptl-term').waitFor();
+      await page.locator('.explain .ptl-term').click();
+      assert.equal(await page.locator('.ptl-pop a').getAttribute('href'),'/flashcards/sie#card=FC-SEC-00'+(i+1));
+      await page.keyboard.press('Escape');
+      for(let j=0;j<scoped.qs.length;j++){
+        if(j)await page.locator('.choice').filter({hasText:'Two'}).click();
+        await page.locator('[data-act=next]').click();
+      }
+      await page.locator('[data-r=rcards] a').waitFor();
+      assert.equal(await page.locator('[data-r=rcards] a').first().getAttribute('href'),'/flashcards/sie#topic='+(i+1));
+      await page.goto(origin+'/flashcards/sie.html#topic='+(i+1));
+      await page.locator('.fc-card').waitFor();
+      assert.equal((await page.locator('.fc-text').innerText()).trim(),'Fixture section '+(i+1)+' term');
+    }
+    await page.goto(origin+'/glossary/securities.html');
+    await page.locator('input[name="gl-exam"][value="SIE"]').check();
+    await page.fill('#gl-q','Fixture section 4');
+    assert.equal(await page.locator('.gl-term:not([hidden])').count(),1);
+    await page.locator('#gl-tab-topics').click();
+    assert.deepEqual(await page.locator('.gl-group:not([hidden]) h3').allTextContents(),['SIE']);
+    await page.setViewportSize({width:1280,height:900});
+    await page.goto(origin+'/'+sectionRoutes[2]);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors,[]);
     console.log('Series 6 browser: weights, 90-minute clock, resume, results, citations, function breakdown, thin pool, untimed practice and function pages passed.');
   }finally{await browser.close();}
