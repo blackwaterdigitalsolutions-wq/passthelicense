@@ -42,7 +42,8 @@ Short version:
   duplicate scan and merger. Every exam launches with its flashcards. Full
   rules in `docs/workflow/flashcards.md`.
 - SIE sourced question batches and safe existing-card tag updates: `docs/workflow/sie.md`
-  (setup #568; master #44). SIE stays hidden until its coordinated launch.
+  (setup #568; master #44). SIE is live after the approved coordinated launch
+  #584; keep live and flashcards_live in sync (rollback details in that doc).
 - Keep at most two wave pull requests open at once.
 - Usage savers: `python3 scripts/status.py [--hours 72] [--build]` for repo
   status, `python3 scripts/wave_context.py <ST> [--exam PC]` for a state's

@@ -38,11 +38,17 @@ and firm association are also required.
 
 ## Publishing and reuse
 
-Both live and flashcards_live remain false. No public SIE quiz, question asset,
-resume route or available exam card is emitted. Existing shared SIE-tagged
-cards build a noindex preview deck; they do not activate public discovery or
-an SIE glossary filter. Launch #584 must enable practice, cards and glossary
-together after the question/card/site tasks and review gates complete.
+SIE is live following the approved coordinated launch #584 (PR #613) and
+post-launch QA #585. Both live and flashcards_live are true on main; practice,
+flashcards and the SIE securities glossary filter are published together.
+Keep both flags in sync. See #584 for the completed readiness decision,
+including the actual question count against the original target.
+
+For a reviewed rollback, set both flags false together. That hidden state
+suppresses public SIE quizzes, question assets, resume routes and available
+exam cards. Shared SIE-tagged cards still build a noindex preview deck, with
+no public discovery or SIE glossary filter. scripts/test_sie.py checks both
+the live build and this hidden rollback path.
 
 Use numeric SIE sections in the existing functions mapping; section_label
 controls SIE's section wording without changing Series 6's job functions.
@@ -50,7 +56,7 @@ History supports the SIE line; insurance state controls never apply.
 
 ## Shared card batches and existing tags
 
-At setup audit, SEC_Cards.csv has 250 cards; 233 already carry valid SIE tags:
+At the setup audit, SEC_Cards.csv had 250 cards; 233 carried valid SIE tags:
 section 1 has 10, section 2 has 89, section 3 has 134, section 4 has 0. This is a
 structural audit, not a source/outline-placement approval. Content authors must
 check relevance and cover gaps rather than duplicate these cards to meet counts.
