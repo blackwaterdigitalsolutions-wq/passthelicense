@@ -1,5 +1,6 @@
 """Series 7 site contracts with temporary banks; production stays hidden."""
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -53,6 +54,35 @@ class Series7Site(unittest.TestCase):
         self.assertIn('not affiliated with FINRA', hub)
         for name in ['sie', 'series-6']:
             self.assertTrue((dist / (name + '-practice-test.html')).exists())
+
+    def test_all_function_routes_sources_thresholds_and_rollback(self):
+        self.enable()
+        dist = self.build()
+        routes = {}
+        for key, function in self.exam['functions'].items():
+            route = 'topics/series-7-' + re.sub(r'[^a-z0-9]+', '-', function['name'].lower()).strip('-') + '.html'
+            routes[key] = route
+            html = (dist / route).read_text()
+            self.assertIn(f'data-sec="{key}"', html)
+            self.assertIn(function['blurb'], html)
+            self.assertIn(f'This function is {function["count"]} of the 125', html)
+            self.assertIn('<noscript>', html)
+            self.assertIn('rel="canonical"', html)
+            expected = {str(int(q['ID'][3:])) for q in self.sample if q['Section'] == key}
+            self.assertEqual(set(re.findall(r'Test fixture (\d+)\?', html)), expected)
+            self.assertEqual(html.count('FINRA fixture citation'), function['count'])
+            for name in ['series-7-practice-test.html', 'topics.html', 'sitemap.xml', 'assets/q-resume-index.js']:
+                self.assertIn(route[:-5], (dist / name).read_text())
+        # A Secondary row cannot satisfy the verified-row page threshold.
+        self.sample[-1]['Source Type'] = 'Secondary - fixture only'
+        dist = self.build()
+        self.assertFalse((dist / routes['F4']).exists())
+        for name in ['series-7-practice-test.html', 'topics.html', 'sitemap.xml', 'assets/q-resume-index.js', routes['F3']]:
+            self.assertNotIn(routes['F4'][:-5], (dist / name).read_text())
+        self.exam['live'] = self.exam['flashcards_live'] = False
+        dist = self.build()
+        for route in routes.values():
+            self.assertFalse((dist / route).exists())
 
 
 if __name__ == '__main__':

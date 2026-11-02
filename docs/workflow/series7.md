@@ -91,6 +91,13 @@ Substantive definition/source corrections require their own reviewed fix.
 
 ## Hidden launch and verification
 
+Function study routes reuse securities templates. Each F1/F2/F3/F4 page
+requires at least its full scored allocation (9/11/91/14) in verified rows.
+Secondary rows do not count. Thin functions have no page or hub/topics/sitemap/
+resume link; next-page navigation cycles through the remaining eligible pages.
+F3 remains one function across all its product batches. Intros live in
+site/content/exams.json; scope, sources and route generation are shared.
+
 Both live and flashcards_live stay false until coordinated launch #654.
 Hidden practice has no hub/function routes, question asset, discovery link,
 resume entry or sitemap entry. Series 7 also emits no preview deck/card asset or glossary filter.
