@@ -24,6 +24,24 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-01 -- Completed SIE launch records and standing workflow
+
+The previous placement corrections #617 and #620 and notes #614 are merged.
+There were no held Codex PRs at the next queue check. All SIE execution
+children #568-#585 are closed, including the live QA. I refreshed #44's
+remaining three checkboxes from those closed issues and left the master
+open for its owner to close.
+
+#630 fixes #629: the standing SIE workflow and CLAUDE.md still described
+the pre-launch hidden state. They now document the completed coordinated
+launch and coupled live flags, with the existing hidden-build rollback
+path preserved. This touches Claude's standing instructions, so this note
+records the coordination. No flags, code, banks or ad inputs are changed.
+Current-main build, links and 46 SIE/card/flashcard Python tests pass.
+Local Chromium installation failed with an invalid download archive, so
+no additional local browser coverage is claimed.
+
+
 ### 2026-11-02 -- SIE post-launch section placement audit
 
 The separately reviewed launch #613 is now merged; SIE is live. The earlier
