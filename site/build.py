@@ -64,7 +64,10 @@ RETAKE_PAGE = 'insurance-exam-retake-rules.html'  # retake rules by state (issue
 def guide_page(slug):
     """'guides/<slug>.html' when the guides are live and that guide exists, else ''."""
     return f'guides/{slug}.html' if GUIDES_LIVE and os.path.exists(os.path.join(CONTENT, 'guides', slug + '.txt')) else ''
-SAMPLE_ID = 'L-073'  # question shown in the home page hero
+SAMPLE_ID = 'L-073'  # insurance question shown in the home page hero
+# Issue #612: one hero sample per field, so a securities visitor is not shown an insurance question.
+# A field whose sample ID is missing from its bank falls back to that bank's first question.
+SAMPLE_IDS = {'Insurance': SAMPLE_ID, 'Securities': 'S6-017'}
 # Date shown at the top of each legal page. Change it only when that page's text changes.
 LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 23, 2026', 'terms.html': 'October 14, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2',
@@ -140,7 +143,9 @@ def securities_pages(d):
     """Issue #438: the hub plus any function study pages (#437, `function_pages` in exams.json, F-key -> page),
     as (page, function key or None). Sitemap lastmod and resume routes read this so new pages wire in on their own."""
     return [(d['page'], None)] + [(pg, k) for k, pg in d.get('function_pages', {}).items()]
-COMING_SOON = [tuple(t) for t in _exams_json['coming_soon'] if t[0] not in {d['name'] for d in LIVE_SECURITIES}]
+# Each coming_soon entry is [name, description, field]; the field groups it on the home and exams pages (issue #612).
+COMING_SOON = [tuple(t[:2]) for t in _exams_json['coming_soon'] if t[0] not in {d['name'] for d in LIVE_SECURITIES}]
+SOON_FIELD = {t[0]: (t[2] if len(t) > 2 else 'Other') for t in _exams_json['coming_soon']}
 STATE_NAMES = load_json('state_names.json')
 TOPIC_BLURB = {(b['line'], b['section']): b['text'] for b in load_json('topic_blurbs.json')}
 FAQS = load_json('faqs.json')  # home, test page and state page FAQ text
@@ -413,12 +418,15 @@ def _quiz_scripts(body, p):
     q-meta.js (states + topic URLs), q-<exam>.js (general bank), q-topic-<slug>.js (one topic), q-state-<CODE>.js (state law).
     Every file appends to window.QUESTIONS, so quiz.js reads it unchanged. Pages with a fixed
     state get that state's file; the exam test pages load state files on demand in quiz.js.
-    The home page inlines its one sample question and loads no question files."""
-    m = re.search(r'data-sample="([^"]+)"', body)
-    if m and 'data-quiz' not in body:
-        sq = next((q for q in GEN if q['id'] == m.group(1)), None)
+    The home page inlines its sample questions (one per field, issue #612) and loads no question files."""
+    sids = re.findall(r'data-sample="([^"]+)"', body)
+    if sids and 'data-quiz' not in body:
+        bank = {q['id']: dict(q, tag=f"{q['line']} / {q['sec']}") for q in GEN}
+        for d in LIVE_SECURITIES:
+            bank.update({q['id']: dict(q, tag=f"{d['name']} / {d['functions'][q['sec']]['name']}") for q in d['qs']})
+        sq = {i: {k: bank[i][k] for k in ('id', 'q', 'c', 'a', 'e', 'tag')} for i in sids if i in bank}
         if sq:
-            return '<script>window.SAMPLE_QUESTION=' + json.dumps(sq, ensure_ascii=True).replace('</', '<\\/') + ';</script>\n'
+            return '<script>window.SAMPLE_QUESTIONS=' + json.dumps(sq, ensure_ascii=True).replace('</', '<\\/') + ';</script>\n'
         return ''
     m = re.search(r'data-exam="([^"]+)"', body)
     if not m:
@@ -597,20 +605,61 @@ def state_law_all(p):
     if len(EXAMS) == 1: return state_law(p, EXAMS[0], az=False)
     return ''.join(f'<div class="xblock"><h3>{e(x["name"])}</h3>{state_law(p, x, az=False)}</div>' for x in EXAMS)
 
-def exam_cards(p, include_soon=True):
-    out = '<div class="exams">'
-    for x in EXAMS:
-        extra = f' Plus state law for {states_phrase(x)}.' if x['states'] else ' State law questions coming soon.'
-        out += (f'<a class="exam" href="{p}{x["page"]}"><span class="pill">Available</span><h2>{e(x["name"])}</h2>'
-                f'<p>{e(x["desc"])} {plural(x["n"], "question")}.{extra}</p><span class="go">Start practicing</span></a>')
-    for d in LIVE_SECURITIES:
-        out += (f'<a class="exam" href="{p}{d["page"]}"><span class="pill">Available</span><h2>{e(d["name"])}</h2>'
-                f'<p>{e(d["desc"])} {plural(len(d["qs"]), "question")}.</p><span class="go">Start practicing</span></a>')
-    if include_soon:
-        soon = [(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] + COMING_SOON
-        for name, d in soon:
-            out += f'<div class="exam dim"><span class="pill soon">Coming soon</span><h2>{e(name)}</h2><p>{e(d)}</p></div>'
-    return out + '</div>'
+# ---------------------------------------------------------------- exam fields (issue #612)
+# Every exam, grouped by field (Insurance, Securities, and any field added later) for the home page
+# hero picker, the home page exam cards and the exams page. Insurance exams have a state step;
+# securities exams are national and go straight to their practice test. Coming-soon exams take their
+# field from the third item of their exams.json `coming_soon` entry.
+def _coverage(x):
+    if complete(x): return f"{plural(x['n'], 'question')}, state law for all 50 states plus DC"
+    return (f"{plural(x['n'], 'question')}, state law for {plural(len(x['states']), 'state')} so far"
+            if x['states'] else f"{plural(x['n'], 'question')}, state law coming soon")
+def _sec_unit(d): return 'outline section' if d.get('section_label') == 'section' else 'job function'
+def _fc_page(slug): return next((f"flashcards/{fd['slug']}.html" for fd in FC_LIVE if fd['slug'] == slug), '')
+def _ins_entry(x):
+    links = [('topics.html#' + x['slug'], 'Topics')]
+    if x['states']: links.append(('states.html#' + x['slug'], 'By state'))
+    if _fc_page(x['slug']): links.append((_fc_page(x['slug']), 'Flashcards'))
+    return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': x['n'],
+            'sub': _coverage(x), 'state_step': True, 'links': links}
+def _sec_entry(d):
+    links = [('topics.html#' + d['slug'], 'Topics')] if d.get('function_pages') else []
+    if _fc_page(d['slug']): links.append((_fc_page(d['slug']), 'Flashcards'))
+    n = len(d['qs'])
+    return {'slug': d['slug'], 'name': d['name'], 'desc': d['desc'], 'page': d['page'], 'n': n,
+            'sub': f"{plural(n, 'question')} across {plural(len(d['functions']), _sec_unit(d))}, no state step",
+            'state_step': False, 'links': links}
+FIELDS = []
+for _name, _live in (('Insurance', [_ins_entry(x) for x in EXAMS]), ('Securities', [_sec_entry(d) for d in LIVE_SECURITIES])):
+    _soon = ([(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] if _name == 'Insurance' else []) + \
+            [t for t in COMING_SOON if SOON_FIELD.get(t[0]) == _name]
+    if _live or _soon: FIELDS.append({'name': _name, 'slug': slugify(_name), 'live': _live, 'soon': _soon})
+_other_soon = [t for t in COMING_SOON if SOON_FIELD.get(t[0]) not in {f['name'] for f in FIELDS}]
+if _other_soon: FIELDS.append({'name': 'More exams', 'slug': 'more-exams', 'live': [], 'soon': _other_soon})
+LIVE_ENTRIES = [x for f in FIELDS for x in f['live']]
+
+def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False):
+    """Exam cards, one group per field. Each live card links its practice test, then its topics,
+    state pages and flashcards where they exist. Coming-soon exams sit in their field as dashed cards,
+    or as one short line under the field with compact_soon (home page, to keep it short on phones)."""
+    out = ''
+    for f in FIELDS:
+        cards = ''
+        for x in f['live']:
+            links = ''.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['links'])
+            cards += (f'<div class="exam"><span class="pill">Available</span><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
+                      f'<p>{e(x["desc"])}</p><p class="exam-meta">{e(x["sub"])}.</p>'
+                      f'<div class="exam-links"><a class="btn small" href="{p}{x["page"]}">Practice test</a>{links}</div></div>')
+        if include_soon and compact_soon and f['soon']:
+            soon = f'<p class="xsoon"><span class="pill soon">Coming soon</span> {e(', '.join(n for n, _ in f["soon"]))}</p>'
+        else: soon = ''
+        if include_soon and not compact_soon:
+            for name, d in f['soon']:
+                cards += f'<div class="exam dim"><span class="pill soon">Coming soon</span><{h}>{e(name)}</{h}><p>{e(d)}</p></div>'
+        if cards or soon:
+            out += (f'<div class="xfield" id="{f["slug"]}-exams"><{field_h} class="xfield-h">{e(f["name"])}</{field_h}>' +
+                    (f'<div class="exams">{cards}</div>' if cards else '') + soon + '</div>')
+    return out
 
 def study_list(qs, show_source=False):
     out = ''
@@ -631,62 +680,100 @@ def fc_study_links(p):
             f'<a href="{p}glossary/index.html">plain-English glossary</a>.</p>')
 
 FILES = {}
-soon_names = [d['name'] for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] + [n for n, _ in COMING_SOON]
 
 # ---------------------------------------------------------------- home
+# Issue #612: the home page covers every field (insurance, securities, and fields added later). The hero
+# picker, exam cards, study rows and FAQ answers are all built from FIELDS, so a new live exam in
+# exams.json shows up here without template changes.
 def _and(names): return names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
+def _or(names): return names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' or ' + names[-1]
 def _state_law_status(x):
     if complete(x): return f"{x['name']} state law questions are available for all 50 states plus DC"
     return (f"{x['name']} state law questions are available for {plural(len(x['states']), 'state')} so far, and more are being added"
             if x['states'] else f"{x['name']} state law questions are coming soon")
-home_faqs = [(f['q'], fill(f['a'], state_law_status='. '.join(_state_law_status(x) for x in EXAMS))) for f in FAQS['home']]
-# Home page study links: one card per Line (Life, Health, Property, Casualty) instead of every topic,
-# pointing at that Line's section of the topics page. Topic pages stay linked from topics.html.
+_field_names = [f['name'].lower() for f in FIELDS if f['live']]
+_soon_all = [n for f in FIELDS for n, _ in f['soon']]
+_sec_names = [d['name'] for d in LIVE_SECURITIES]
+home_faqs = [(f['q'], fill(f['a'],
+    state_law_status='. '.join(_state_law_status(x) for x in EXAMS),
+    exam_list='. '.join(f"{f['name']}: {', '.join(x['name'] for x in f['live'])}" for f in FIELDS if f['live']),
+    soon_list=f"Coming next: {', '.join(_soon_all)}. " if _soon_all else '',
+    securities_state_note=(f" The {_and(_sec_names)} {'is a national exam' if len(_sec_names) == 1 else 'are national exams'} with no state law section, so there is no state step."
+                           if _sec_names else ''))) for f in FAQS['home']]
+# "Study by topic": one row per insurance Line (Life, Health, Property, Casualty) pointing at that Line's
+# section of the topics page, then one row per securities exam pointing at its function list.
 home_topic_links = ''.join(
     f'<a href="topics.html#{slugify(line)}">{e(line)}<span>{plural(len(ts), "topic")}, {plural(sum(t["n"] for t in ts), "question")}</span></a>'
-    for x in EXAMS for line in x['all_lines'] for ts in [[t for t in TOPICS if t['line'] == line]] if ts)
-# Issue #243: the old "Choose your exam" cards repeated the hero's license choice, so they are gone.
-# Each license option in the hero now carries its own question count and state-law coverage line,
-# and the "more exams" note sits under the picker as a secondary link.
-def _coverage(x):
-    if complete(x): return f"{plural(x['n'], 'question')}, state law for all 50 states plus DC"
-    return (f"{plural(x['n'], 'question')}, state law for {plural(len(x['states']), 'state')} so far"
-            if x['states'] else f"{plural(x['n'], 'question')}, state law coming soon")
-more_exams = f'More exams on the way: {e(", ".join(soon_names))}. <a href="exams.html">See all exams</a>' if soon_names else '<a href="exams.html">See all exams</a>'
-# Hero picker: choose the exam, then the state. quiz.js sends you to that exam's state page, or to the
-# exam's general test when that state (or that exam's state law) is not live yet. Routes are clean URLs.
+    for x in EXAMS for line in x['all_lines'] for ts in [[t for t in TOPICS if t['line'] == line]] if ts) + ''.join(
+    f'<a href="topics.html#{d["slug"]}">{e(d["name"])}<span>{plural(len(d["function_pages"]), _sec_unit(d))}, {plural(len(d["qs"]), "question")}</span></a>'
+    for d in LIVE_SECURITIES if d['function_pages'])
+more_exams = f'More exams on the way: {e(_and(_soon_all))}. <a href="exams.html">See all exams</a>' if _soon_all else '<a href="exams.html">See all exams</a>'
+# Hero picker (issue #243, grouped by field in #612): choose the exam, then the state for exams with a
+# state step. quiz.js sends you to that exam's state page, or to the exam's general test when that state
+# (or that exam's state law) is not live yet. Exams without a state step go straight to their test and
+# quiz.js hides the state question. Routes are clean URLs.
 def _clean(page): return '/' + page[:-5]
 _routes = {x['slug']: {'name': x['name'], 'test': _clean(x['page']),
                        'states': {s['code']: _clean(s['page']) for s in STATES if s['exam'] is x}} for x in EXAMS}
+_routes.update({d['slug']: {'name': d['name'], 'test': _clean(d['page']), 'nostate': 1} for d in LIVE_SECURITIES})
 _pick_codes = sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c, c))
 state_opts = ''.join(f'<option value="{c}">{e(STATE_NAMES.get(c, c))}</option>' for c in _pick_codes)
-exam_pick = ('<fieldset class="xpick"><legend><span class="stepn" aria-hidden="true">1</span>Which license?</legend><div class="opts">' +
-             ''.join(f'<label><input type="radio" name="exam" value="{x["slug"]}"{" checked" if x is MAIN else ""}><span><b>{e(x["name"])}</b><small>{e(_coverage(x))}</small></span></label>' for x in EXAMS) +
-             '</div></fieldset>') if len(EXAMS) > 1 else f'<input type="hidden" name="exam" value="{MAIN["slug"]}">'
-# the sample's "keep practicing" link goes to the exam the sample question belongs to
-_sample_exam = next((x for x in EXAMS for q in GEN if q['id'] == SAMPLE_ID and q['line'] in x['lines']), MAIN)
-# Issue #438: securities exams have no state step, so they get their own line under the picker.
-securities_line = ('Studying for a securities license? Try the ' + ' or '.join(f'<a href="{d["page"]}">{e(d["name"])} practice test</a>' for d in LIVE_SECURITIES) + '.'
-                   if LIVE_SECURITIES else '')
-general_links = (f'Or go straight to the <a href="{MAIN["page"]}">general {e(MAIN["name"].lower())} practice test</a>.' if len(EXAMS) == 1 else
-                 'Or go straight to a general practice test: ' + ' or '.join(f'<a href="{x["page"]}">{e(x["name"])}</a>' for x in EXAMS) + '.')
+def _pick_opt(x): return (f'<label><input type="radio" name="exam" value="{x["slug"]}"{" checked" if x["slug"] == MAIN["slug"] else ""}>'
+                          f'<span><b>{e(x["name"])}</b><small>{e(x["sub"])}</small></span></label>')
+_multi_field = sum(1 for f in FIELDS if f['live']) > 1
+exam_pick = ('<fieldset class="xpick"><legend><span class="stepn" aria-hidden="true">1</span>Which exam?</legend>' +
+             ''.join((f'<div class="xgroup"><p class="xgroup-h" aria-hidden="true">{e(f["name"])}</p>' if _multi_field else '') +
+                     '<div class="opts">' + ''.join(_pick_opt(x) for x in f['live']) + '</div>' + ('</div>' if _multi_field else '')
+                     for f in FIELDS if f['live']) +
+             '</fieldset>') if len(LIVE_ENTRIES) > 1 else f'<input type="hidden" name="exam" value="{MAIN["slug"]}">'
+# Hero samples: one question per field with a toggle between them. Each sample's "keep going" link
+# goes to the practice test of the exam the question belongs to.
+def _sample_for(field):
+    if field == 'Insurance':
+        q = next((q for q in GEN if q['id'] == SAMPLE_IDS['Insurance']), GEN[0] if GEN else None)
+        return q and (q['id'], next((x['page'] for x in EXAMS if q['line'] in x['lines']), MAIN['page']))
+    for d in LIVE_SECURITIES:
+        q = next((q for q in d['qs'] if q['id'] == SAMPLE_IDS.get(field)), None)
+        if q: return q['id'], d['page']
+    d = LIVE_SECURITIES[0] if LIVE_SECURITIES else None
+    return d and (d['qs'][0]['id'], d['page'])
+_samples = [(f['name'], s) for f in FIELDS if f['live'] for s in [_sample_for(f['name'])] if s]
+sample_tabs = ('<div class="sample-tabs" role="group" aria-label="Sample question topic">' +
+               ''.join(f'<button type="button" class="chip" data-sample-tab="{i}" aria-pressed="{"true" if i == 0 else "false"}">{e(n)}</button>'
+                       for i, (n, _) in enumerate(_samples)) + '</div>') if len(_samples) > 1 else ''
+samples_html = ''.join(f'<div class="sample" data-sample="{sid}" data-next="{nxt}"{" hidden" if i else ""}></div>'
+                       for i, (_, (sid, nxt)) in enumerate(_samples))
+general_links = (f'Or go straight to the <a href="{MAIN["page"]}">general {e(MAIN["name"].lower())} practice test</a>.' if len(LIVE_ENTRIES) == 1 else
+                 'Or go straight to a practice test: ' + ', '.join(f'<a href="{x["page"]}">{e(x["name"])}</a>' for x in LIVE_ENTRIES) + '.')
+_n_questions = N_GEN + N_STATE + sum(len(d['qs']) for d in LIVE_SECURITIES)
+hero_stats = (f'<ul class="hero-stats"><li><b>{_n_questions:,}</b> practice questions</li>'
+              f'<li><b>{len(LIVE_ENTRIES)}</b> {noun(len(LIVE_ENTRIES), "exam")}</li>' +
+              (f'<li><b>{len(_pick_codes)}</b> state law {noun(len(_pick_codes), "jurisdiction")}</li>' if _pick_codes else '') + '</ul>')
+_fields_phrase = _and(_field_names) if _field_names else 'licensing'
 body = body_template('home.html',
     routes_attr=e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':'))),
+    hero_lede=e(f'Exam-style questions for {_fields_phrase} licenses, with every answer explained.' +
+                (" Insurance tests mix in your state's laws the way the real exam does." if EXAMS and any(x['states'] for x in EXAMS) else '') +
+                ' Free, no account.'),
+    hero_stats=hero_stats,
     exam_pick=exam_pick, state_opts=state_opts,
     other_option='' if ALL_LISTED else '<option value="other">My state is not listed</option>',
-    general_links=general_links, sample_id=SAMPLE_ID, sample_next=_sample_exam['page'],
-    step2='<span class="stepn" aria-hidden="true">2</span>' if len(EXAMS) > 1 else '',
-    more_exams=more_exams, securities_line=f'<p class="small">{securities_line}</p>' if securities_line else '', state_law_all=state_law_all(''),
+    general_links=general_links, sample_tabs=sample_tabs, samples_html=samples_html,
+    step2='<span class="stepn" aria-hidden="true">2</span>' if len(LIVE_ENTRIES) > 1 else '',
+    more_exams=more_exams, exam_cards=exam_cards('', compact_soon=True), state_law_all=state_law_all(''),
     testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
-    topics_scope='the ' + MAIN['name'].lower() + ' exam' if len(EXAMS) == 1 else 'each exam',
+    state_sub=('General questions plus that state' + "'" + 's insurance laws, each one linked to the statute or regulation it comes from.' +
+               (f' Securities exams such as the {_or(_sec_names)} are national, so they have no state version.' if _sec_names else '')),
+    topics_scope='the ' + MAIN['name'].lower() + ' exam' if len(LIVE_ENTRIES) == 1 else 'each exam',
     home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs),
     home_flashcards=(f'<p class="note">Prefer short cards? <a href="flashcards/index.html">Study with flashcards</a> or look a word up in the '
                      f'<a href="glossary/index.html">glossary</a>.</p>' if FC_LIVE else ''),
     home_author=('<section class="block narrow">' + author_box('', 64, 'Who is behind this site',
         'Started Pass the License because good, free practice questions were hard to find when he was studying.', 'about.html#author') + '</section>') if AUTHOR_LIVE else '')
-FILES['index.html'] = page('index.html', ttl('Free Insurance License Practice Tests'),
-    f'Free insurance license practice tests: {", ".join(x["name"].lower() for x in EXAMS)}' +
-    ''.join(f', plus the {d["name"]}' for d in LIVE_SECURITIES) + f'. {N_GEN + N_STATE} exam-style questions with explanations, state law questions, timed exams, and study by topic.',
+_all_names = [x['name'] for x in LIVE_ENTRIES]
+FILES['index.html'] = page('index.html', ttl('Free Licensing Exam Practice Tests'),
+    f'Free {_fields_phrase} license practice tests: {_and(_all_names)}. {_n_questions:,} exam-style questions with explanations, '
+    'state law questions for insurance exams, timed exams, flashcards and study by topic.',
     body, 'index.html', [
         {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Pass the License', 'url': SITE + '/'},
         {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/',
@@ -994,7 +1081,7 @@ FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests 
 
 # ---------------------------------------------------------------- exams
 _fcs = fc_study_links('')
-body = body_template('exams.html', crumbs=crumbs('', [(None, 'All exams')]), exam_cards=exam_cards(''), CONTACT=CONTACT,
+body = body_template('exams.html', crumbs=crumbs('', [(None, 'All exams')]), exam_cards=exam_cards('', field_h='h2', h='h3'), CONTACT=CONTACT,
     flashcards_block=('<section class="block"><h2>Study with flashcards</h2><p class="sub">Short term-and-definition cards for each exam. '
                       'Flip, mark what you know and drill the rest.</p>' + _fcs + '</section>') if _fcs else '')
 FILES['exams.html'] = page('exams.html', 'Insurance and Securities Licensing Exam Practice Tests | Pass the License',

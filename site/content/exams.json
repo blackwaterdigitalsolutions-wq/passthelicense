@@ -52,23 +52,28 @@
  "coming_soon": [
   [
    "SIE",
-   "Securities Industry Essentials, the entry exam for securities careers."
+   "Securities Industry Essentials, the entry exam for securities careers.",
+   "Securities"
   ],
   [
    "Series 6",
-   "Investment company and variable contracts representative."
+   "Investment company and variable contracts representative.",
+   "Securities"
   ],
   [
    "Series 7",
-   "General securities representative."
+   "General securities representative.",
+   "Securities"
   ],
   [
    "Series 63",
-   "Uniform securities agent state law exam."
+   "Uniform securities agent state law exam.",
+   "Securities"
   ],
   [
    "Series 65 and 66",
-   "Investment adviser and combined state law exams."
+   "Investment adviser and combined state law exams.",
+   "Securities"
   ]
  ],
  "securities_defs": [

@@ -59,7 +59,7 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
         report.push({theme,width,label,state,...s,contrast:+contrast.toFixed(2)});
       }
     };
-    await page.goto(origin+'/index.html');await page.locator('[data-sample] .choice').first().waitFor();
+    await page.goto(origin+'/index.html');await page.locator('[data-sample]:not([hidden]) .choice').first().waitFor();
     if(width===320){await focus('.menu-btn');await page.keyboard.press('Enter');}
     await focus('nav.main a');
     if(width===320){await focus('.menu-btn');await page.keyboard.press('Enter');}
@@ -67,12 +67,12 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     await page.keyboard.press('ArrowRight');
     await focus('.state-pick select');
     await focus('.state-pick .btn.go');
-    await focus('[data-sample] .choice');
-    const wrong=await page.evaluate(()=>(window.SAMPLE_QUESTION.a+1)%4);
-    await focus('[data-sample] [data-k="'+wrong+'"]');await page.keyboard.press('Enter');
+    await focus('[data-sample]:not([hidden]) .choice');
+    const wrong=await page.evaluate(()=>((()=>{const b=document.querySelector('[data-sample]:not([hidden])');return window.SAMPLE_QUESTIONS[b.getAttribute('data-sample')].a;})()+1)%4);
+    await focus('[data-sample]:not([hidden]) [data-k="'+wrong+'"]');await page.keyboard.press('Enter');
     await page.waitForTimeout(150);await bubbles('sample');
-    assert.match(await page.locator('[data-sample] .explain').innerText(),/Not quite\. The answer is [A-D]/);
-    await focus('[data-sample] .after a');await shot('sample');
+    assert.match(await page.locator('[data-sample]:not([hidden]) .explain').innerText(),/Not quite\. The answer is [A-D]/);
+    await focus('[data-sample]:not([hidden]) .after a');await shot('sample');
     await focus('.newsletter input[type=email]');await shot('newsletter');
     await focus('.newsletter button');
     await page.goto(origin+'/life-health-practice-test.html');
