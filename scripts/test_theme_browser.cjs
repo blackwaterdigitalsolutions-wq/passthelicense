@@ -33,12 +33,12 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
   assert.equal(s.choice,'dark');assert.equal(s.theme,'dark');
   assert.ok(ratio(s.ink,s.bg)>=4.5);
   assert.ok(ratio(s.link,s.bg)>=4.5);
-  await page.locator('[data-sample] .choice').first().waitFor();
-  const wrong=await page.evaluate(()=>(window.SAMPLE_QUESTION.a+1)%4);
-  await page.locator('[data-sample] [data-k="'+wrong+'"]').click();
+  await page.locator('[data-sample]:not([hidden]) .choice').first().waitFor();
+  const wrong=await page.evaluate(()=>((()=>{const b=document.querySelector('[data-sample]:not([hidden])');return window.SAMPLE_QUESTIONS[b.getAttribute('data-sample')].a;})()+1)%4);
+  await page.locator('[data-sample]:not([hidden]) [data-k="'+wrong+'"]').click();
   await page.waitForTimeout(150); // let the answer-bubble color transition finish
   for(const kind of ['right','wrong']){
-    const bubble=await page.locator('[data-sample] .choice.'+kind+' .k').evaluate(el=>{
+    const bubble=await page.locator('[data-sample]:not([hidden]) .choice.'+kind+' .k').evaluate(el=>{
       const style=getComputedStyle(el);return {fg:style.color,bg:style.backgroundColor};
     });
     assert.ok(ratio(bubble.fg,bubble.bg)>=4.5,kind+' answer contrast in manual dark: '+JSON.stringify(bubble));

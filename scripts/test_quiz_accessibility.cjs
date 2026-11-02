@@ -153,10 +153,32 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   assert.equal(await root.locator('[data-v=quiz]').isVisible(),false);
   // Home sample still accepts pointer selection and offers its continuation link.
   await page.goto(origin+'/index.html');
-  const sample=page.locator('[data-sample]');
+  const sample=page.locator('[data-sample]:not([hidden])');
   await sample.locator('.choice').first().click();
   assert.equal(await sample.locator('.explain').isVisible(),true);
   assert.equal(await sample.locator('.after a').isVisible(),true);
+  // Issue #612: one sample per field with a toggle, and exams without a state step skip the state question.
+  const tabs=page.locator('[data-sample-tab]');
+  if(await tabs.count()>1){
+    await tabs.nth(1).click();
+    assert.equal(await tabs.nth(1).getAttribute('aria-pressed'),'true');
+    assert.equal(await tabs.nth(0).getAttribute('aria-pressed'),'false');
+    assert.equal(await page.locator('[data-sample]:not([hidden])').count(),1);
+    assert.equal(await page.locator('[data-sample]').nth(1).isVisible(),true);
+    await page.locator('[data-sample]:not([hidden]) .choice').first().waitFor();
+  }
+  const routes=JSON.parse(await page.locator('[data-state-pick]').getAttribute('data-routes'));
+  const nostate=Object.keys(routes).find(k=>routes[k].nostate);
+  if(nostate){
+    await page.locator('input[name=exam][value="'+nostate+'"]').check({force:true});
+    assert.equal(await page.locator('#hs').isVisible(),false);
+    assert.equal(await page.locator('#hs').isDisabled(),true);
+    assert.match(await page.locator('[data-pick-note]').innerText(),/no state to pick/);
+    const withState=Object.keys(routes).find(k=>!routes[k].nostate);
+    await page.locator('input[name=exam][value="'+withState+'"]').check({force:true});
+    assert.equal(await page.locator('#hs').isVisible(),true);
+    assert.equal(await page.locator('#hs').evaluate(el=>el.required),true);
+  }
   assert.deepEqual(errors,[]);
   await browser.close();console.log('Quiz accessibility browser regressions passed.');
 })().catch(e=>{console.error(e);process.exit(1);});

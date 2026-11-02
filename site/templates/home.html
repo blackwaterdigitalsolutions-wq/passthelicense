@@ -1,34 +1,41 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>Practice for your insurance license exam</h1>
-      <p class="lede">Exam-style questions with every answer explained, and your state's laws mixed in the way the real test does it. Free, no account.</p>
+      <h1>Practice for your licensing exam</h1>
+      <p class="lede">{hero_lede}</p>
+      {hero_stats}
       <form class="state-pick" id="start" data-state-pick data-routes="{routes_attr}" aria-labelledby="start-h">
         <h2 id="start-h">Start a free practice test</h2>
         {exam_pick}
-        <label for="hs">{step2}Which state are you testing in?</label>
+        <label for="hs" data-state-step>{step2}Which state are you testing in?</label>
         <div class="row">
-          <select id="hs" name="state" required><option value="" disabled selected>Choose your state</option>{state_opts}{other_option}</select>
+          <select id="hs" name="state" required data-state-step><option value="" disabled selected>Choose your state</option>{state_opts}{other_option}</select>
           <button class="btn go" type="submit">Start practicing</button>
         </div>
         <p class="pick-note" data-pick-note aria-live="polite"></p>
       </form>
       <div class="resume home-resume" data-continue hidden role="status" aria-live="polite"></div>
       <p class="small">{general_links}</p>
-      {securities_line}
       <p class="small">{more_exams}</p>
     </div>
     <aside class="sample-wrap" aria-labelledby="sample-h">
       <h2 id="sample-h" class="sample-h">Not sure yet? Try a sample question</h2>
-      <div class="sample" data-sample="{sample_id}" data-next="{sample_next}"></div>
+      {sample_tabs}
+      {samples_html}
     </aside>
   </div>
 </section>
 <div class="wrap">
   <div class="ad-slot" data-ad="home-top"></div>
+  <section class="block" id="exams">
+    <h2>Choose your exam</h2>
+    <p class="sub">Every exam has a full practice test with explanations. Pick one to start, or jump to its topics and flashcards.</p>
+    {exam_cards}
+  </section>
+
   <section class="block">
-    <h2>State practice exams</h2>
-    <p class="sub">General questions plus that state's insurance laws, each one linked to the statute or regulation it comes from.</p>
+    <h2>State insurance practice exams</h2>
+    <p class="sub">{state_sub}</p>
     {state_law_all}
     {testing_elsewhere_note}
   </section>
@@ -37,8 +44,8 @@
     <h2>How to use it</h2>
     <div class="steps">
       <div><b>Learn one topic at a time</b>Use practice mode and read every explanation, even on the ones you get right.</div>
-      <div><b>Drill your state's laws</b>State law is roughly a quarter of the real exam, and it's mostly numbers you have to memorize.</div>
-      <div><b>Take full-length exams</b>Run 100 questions in exam mode, timed or untimed. Our study target is 80 percent or better on longer tests: a sign you have covered the material broadly, not a prediction of your real exam result.</div>
+      <div><b>Drill the numbers</b>State law on insurance exams and rule limits on securities exams are mostly figures you have to memorize. Flashcards make quick work of them.</div>
+      <div><b>Take full-length exams</b>Run a full practice exam in exam mode, timed or untimed. Our study target is 80 percent or better on longer tests: a sign you have covered the material broadly, not a prediction of your real exam result.</div>
     </div>
   </section>
   {home_author}

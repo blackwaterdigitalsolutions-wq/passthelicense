@@ -139,7 +139,7 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 .xpick .opts{display:flex;flex-wrap:wrap;gap:8px}
 .state-pick .xpick label{position:relative;display:flex;flex:1 1 150px;margin:0;font-weight:700}
 .xpick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.xpick > .opts span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px;border-radius:10px;border:2px solid var(--on-navy-muted);color:#fff;text-align:center;line-height:1.25}
+.xpick .opts span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px;border-radius:10px;border:2px solid var(--on-navy-muted);color:#fff;text-align:center;line-height:1.25}
 .xpick span small{display:block;font-weight:400;font-size:13px;line-height:1.35;margin-top:3px;color:var(--on-navy-muted)}
 .xpick input:checked + span small{color:#141b3d}
 .xpick input:checked + span{background:var(--hl);border-color:#141b3d;color:#141b3d;box-shadow:3px 3px 0 #141b3d}
@@ -162,8 +162,8 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 :root:not([data-theme="dark"]) .state-pick{background:#fff;border-color:var(--ink);box-shadow:6px 6px 0 var(--navy)}
 :root:not([data-theme="dark"]) .state-pick h2,:root:not([data-theme="dark"]) .pick-note{color:var(--ink)}
 :root:not([data-theme="dark"]) .state-pick select{border-color:var(--ink);background:var(--paper)}
-:root:not([data-theme="dark"]) .xpick > .opts input:not(:checked) + span{border-color:var(--line-strong);color:var(--ink);background:var(--paper)}
-:root:not([data-theme="dark"]) .xpick > .opts label:hover input:not(:checked) + span{border-color:var(--ink)}
+:root:not([data-theme="dark"]) .xpick .opts input:not(:checked) + span{border-color:var(--line-strong);color:var(--ink);background:var(--paper)}
+:root:not([data-theme="dark"]) .xpick .opts label:hover input:not(:checked) + span{border-color:var(--ink)}
 :root:not([data-theme="dark"]) .xpick input:not(:checked) + span small{color:var(--muted)}
 :root:not([data-theme="dark"]) .pick-note.soon{border-left-color:var(--ink)}
 :root:not([data-theme="dark"]) .sample{border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(29,43,107,.25)}
@@ -924,3 +924,29 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .fc-terms dt{font-weight:700}
 .fc-terms dd{margin:2px 0 0}
 
+
+/* Home page for every exam (issue #612): hero stats, exam picker grouped by field, sample toggle, exam cards by field */
+.hero-stats{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:-6px 0 22px;padding:0;font-size:15px;color:var(--muted)}
+.hero-stats b{font-family:var(--head);font-size:20px;font-weight:800;color:var(--ink);margin-right:4px}
+.state-pick [hidden]{display:none}
+.xgroup + .xgroup{margin-top:10px}
+.xgroup-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sample-tabs{display:flex;gap:8px;margin:0 0 10px}
+.sample-tabs button{min-height:36px;padding:6px 14px;border-radius:99px;border:2px solid var(--line-strong);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sample-tabs button:hover{border-color:var(--ink)}
+.sample-tabs button[aria-pressed="true"]{background:var(--hl);border-color:var(--ink);color:#141b3d}
+.sample[hidden]{display:none}
+.xfield + .xfield{margin-top:30px}
+.xfield-h{font-size:13px;font-family:var(--body);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.exam h3,.exam h4{font-family:var(--head);font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+.exam h3 a,.exam h4 a{color:var(--ink);text-decoration:none}
+.exam h3 a:hover,.exam h4 a:hover{text-decoration:underline;text-decoration-color:var(--hl-2);text-decoration-thickness:4px;text-underline-offset:4px}
+div.exam:hover{background:var(--paper);box-shadow:none}
+div.exam.dim:hover{background:transparent}
+.exam .exam-meta{color:var(--ink);font-weight:600;font-size:14px}
+.exam-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:auto;padding-top:12px}
+.exam-links a{font-weight:700;font-size:15px}
+.exam-links .btn{padding:8px 14px;font-size:15px;color:#fff}
+:root[data-theme="dark"] .hero-stats b{color:var(--ink)}
+.xsoon{margin:14px 0 0;color:var(--muted);font-size:15px}
+.xsoon .pill{margin:0 8px 0 0}

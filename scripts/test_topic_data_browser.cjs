@@ -33,10 +33,10 @@ const OWN='/topics/life-annuities.html',OTHER='/topics/life-policy-types.html';
   assert.equal(await page.evaluate(()=>typeof window.TOPIC_URLS+typeof window.STATES),'objectobject');
 
   // 3. Home page sample question still works with deferred scripts.
-  requests=[];await page.goto(origin+'/');await page.locator('[data-sample] .choice').first().waitFor();
-  assert.equal(await page.evaluate(()=>!!window.SAMPLE_QUESTION),true);
-  await page.locator('[data-sample] .choice').first().click();
-  await page.locator('[data-sample] .explain').waitFor({state:'visible'});
+  requests=[];await page.goto(origin+'/');await page.locator('[data-sample]:not([hidden]) .choice').first().waitFor();
+  assert.equal(await page.evaluate(()=>!!window.SAMPLE_QUESTIONS&&Object.keys(window.SAMPLE_QUESTIONS).length>0),true);
+  await page.locator('[data-sample]:not([hidden]) .choice').first().click();
+  await page.locator('[data-sample]:not([hidden]) .explain').waitFor({state:'visible'});
   assert.deepEqual(requests,[],'home page loads no question files');
 
   // 4. Retry-missed on a topic page, and the topic drill on an exam test page (the drill button needs a

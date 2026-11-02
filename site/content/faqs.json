@@ -2,23 +2,27 @@
  "home": [
   {
    "q": "Is Pass the License really free?",
-   "a": "Yes. Every practice test and study page is free with no account or sign-up. The site is supported by ads."
+   "a": "Yes. Every practice test, flashcard deck and study page is free with no account or sign-up. The site is supported by ads."
   },
   {
-   "q": "What score do I need to pass the insurance exam?",
-   "a": "The passing score differs by state and license, and some states report it as a scaled score instead of a percentage. Check your state's page or your exam provider's candidate handbook for the official requirement. Separately, we suggest aiming for 80 percent or better on longer practice tests. That is our own study target, not an official score, and it does not guarantee a result on the real exam."
+   "q": "Which exams can I practice for?",
+   "a": "{exam_list}. {soon_list}Each exam has its own full-length practice test, study pages by topic, and explanations for every answer."
+  },
+  {
+   "q": "What score do I need to pass?",
+   "a": "It depends on the exam. Insurance passing scores differ by state and license, and some states report a scaled score instead of a percentage, so check your state's page or your exam provider's candidate handbook. For securities exams, the exam sponsor publishes the passing score, and each of our securities practice test pages lists it with a link to the official source. Separately, we suggest aiming for 80 percent or better on longer practice tests. That is our own study target, not an official score, and it does not guarantee a result on the real exam."
   },
   {
    "q": "Does the practice exam include my state's laws?",
-   "a": "{state_law_status}. Pick your exam and state, and your practice exam will mix in state law questions. Mixed sets aim for about a quarter state law where the eligible questions allow."
+   "a": "For insurance exams, yes. {state_law_status}. Pick your exam and state, and your practice exam will mix in state law questions. Mixed sets aim for about a quarter state law where the eligible questions allow.{securities_state_note}"
   },
   {
-   "q": "How many questions are on the insurance license exam?",
-   "a": "It depends on your state, the license, and the testing provider. Combined exams such as life and health or property and casualty often have 100 to 150 scored questions. Check your state's candidate handbook for the exact count and time limit."
+   "q": "How many questions are on the real exam?",
+   "a": "It depends on the exam. For insurance, it varies by state, license and testing provider: combined exams such as life and health or property and casualty often have 100 to 150 scored questions, so check your state's candidate handbook for the exact count and time limit. Securities exams are the same everywhere, and each of our securities practice test pages lists the official question count and time limit."
   },
   {
    "q": "Are these the actual exam questions?",
-   "a": "No. These are original practice questions written to match the concepts on the exam. Real exam questions are confidential, so be wary of anyone claiming to sell them."
+   "a": "No. These are original practice questions written to match the concepts on each exam. Real exam questions are confidential, so be wary of anyone claiming to sell them."
   }
  ],
  "test": [
