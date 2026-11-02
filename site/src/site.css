@@ -115,7 +115,7 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 /* home hero */
 .hero{background:var(--navy);color:var(--on-navy);padding:52px 0 58px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:34px}.sample-wrap{margin-top:0}}
+@media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}.sample-wrap{margin-top:0}}
 @media (max-width:420px){.hero{padding:30px 0 40px}.hero .lede{font-size:17px;margin:12px 0 20px}.state-pick h2{font-size:21px;margin-bottom:12px}.state-pick{padding:18px 14px 16px;box-shadow:4px 4px 0 rgba(0,0,0,.28)}.state-pick .btn.go{flex-basis:100%}}
 .hero h1{font-size:clamp(34px,5.2vw,54px);max-width:14ch}
 .hero .lede{color:var(--on-navy-muted);font-size:19px;margin:16px 0 24px;max-width:40ch}
@@ -220,7 +220,7 @@ section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .az a:hover{border-color:var(--ink);background:var(--wash)}
 
 /* exams */
-.exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
 .exam{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);text-decoration:none;color:var(--ink)}
 a.exam:hover{background:var(--wash)}
 .exam h2{font-size:22px;margin:0}
@@ -244,7 +244,7 @@ a.exam:hover{background:var(--wash)}
 @media (max-width:600px){.fnlist .fn,.fnlist a{flex-direction:column;gap:2px}.fnlist .fn span,.fnlist a span{text-align:left;min-width:0}}
 
 /* how it works: a real sequence, so it is numbered */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px;counter-reset:s}
 .steps div{color:var(--muted)}
 .steps b{display:block;color:var(--ink);font-family:var(--head);font-size:20px;margin-bottom:4px}
 .steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);font-family:var(--head);font-weight:800;margin-bottom:12px}
@@ -985,3 +985,17 @@ div.exam.dim:hover{background:transparent}
   .pc-back .pc-mark{left:auto;right:.14in}
 }
 @page pcards{size:letter;margin:.4in}
+
+/* Issue #623: very narrow screens (under about 340px). The nowrap logo plus the menu button needed about 306px,
+   so the button ran off the right edge. Scale the mark and wordmark down a step, let the wordmark wrap onto two
+   lines if it still does not fit, and trim the menu button, so the header always fits the viewport. */
+@media (max-width:340px){
+  header.top .wrap{gap:8px}
+  .logo{font-size:17px;gap:7px;white-space:normal;line-height:1.05;min-width:0}
+  .logo .mark{width:26px;height:26px}
+  .menu-btn{padding:6px 9px;font-size:14px;flex:none}
+  /* the same widths elsewhere: count labels may wrap and the popular-states grid columns may shrink */
+  .tlist a span,.tlist .fn span,.states .ct,details.sect>summary span{white-space:normal;text-align:right}
+  .spop{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spop a{min-width:0;overflow-wrap:anywhere}
+}
