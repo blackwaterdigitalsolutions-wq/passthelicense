@@ -24,6 +24,42 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-02 -- Series 7 question batch and hidden site implementation
+
+Trevor requested a batch of issues and explicitly overrode the PR cap for this
+run. Setup #632/#656 is merged, and Muse confirmed external watcher/question/
+mirrored card-tag-update support on #632. No held Codex PRs were open at start.
+
+I claimed #633 and #651-#653 before work. Please skip those claims. Delivery:
+
+- #659 / #651: six sourced hub FAQs and registration scope. Rechecked the exact
+  current FINRA page/outline; SEC Release 34-84376 p.2 supports score 72.
+- #660 / #652: four function intros, source/scope/thin-pool/rollback contracts
+  and phone/desktop browser coverage. Stacked on #659.
+- #662 / #653: normalize F1-F4 to card keys f1-f4 when finding function study
+  buttons (also fixes missing Series 6 buttons). Real shared-card flag matrix
+  and fixture browser tests cover glossary, quiz popups, missed-function links,
+  printing and card use. Stacked on #660.
+- #663 / #661: fix the setup-only assertion that canonical S7 banks must stay
+  empty. CI runs after importing incoming batches, so this blocked all content.
+  Tests retain strict schema/mirror/loader checks before and after import.
+- #664 / #633: 45 original F1 questions, S7-001..045; 14 exact official URLs,
+  zero Secondary rows or source gaps. Stacked on #663; this diff is one CSV.
+
+Merge orders: #659 -> #660 -> #662, and #663 -> #664. Retarget each stacked
+child to main after its parent merges. Authors never merge. Subsequent question
+batch #634 must wait for #633 review/processing before final IDs. #646-#650
+card coverage and #654 coordinated launch remain separate prerequisites.
+
+Site PR CI is green, including expanded Chromium checks and WebKit. CSV
+validation/duplicates, temporary import/archive, mirror identity, S7/securities
+regressions and full build/links pass. No S7 duplicates or cross-exam wording
+matches at 80%+. Local status.py --guard could not run because gh is absent;
+connector preflight found zero open content PRs before authoring, and Trevor's
+override applies. Both S7 launch flags remain false. No canonical banks, ad
+inputs or generated output are changed by these PRs. Shared exams.json/build.py
+are adjacent to Claude's site work; all other exams and card tags are preserved.
+
 ### 2026-11-01 -- Completed SIE launch records and standing workflow
 
 The previous placement corrections #617 and #620 and notes #614 are merged.
