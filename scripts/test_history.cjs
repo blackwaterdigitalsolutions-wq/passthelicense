@@ -25,6 +25,11 @@ function attempt({exam='life-health', lines=['Life','Health'], state='', size=50
   const pool = lines.length===1 ? qs(lines[0],ng) : qs(lines[0],Math.ceil(ng/2)).concat(qs(lines[1],Math.floor(ng/2)));
   return Object.assign(copy(ctx.historyScope(pool.concat(qs('',nstate,state)),exam,lines,limit)), {d:'2026-10-20',pct});
 }
+const series7=attempt({exam:'series-7',lines:['Series 7'],size:125,limit:13500});
+assert.ok(ctx.histKey(series7));
+assert.notEqual(ctx.histKey(series7),ctx.histKey(attempt({exam:'series-6',lines:['Series 6'],size:50,limit:5400})));
+ctx.saveHist([series7]);
+assert.ok(ctx.histHTML('series-7').includes('Series 7'));
 const combined = attempt();
 const sie = attempt({exam:'sie',lines:['SIE'],size:75,limit:6300});
 const series6 = attempt({exam:'series-6',lines:['Series 6'],size:50,limit:5400});

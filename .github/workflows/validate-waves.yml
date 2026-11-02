@@ -33,6 +33,7 @@ jobs:
         run: |
           python3 scripts/test_securities.py
           python3 scripts/test_sie.py
+          python3 scripts/test_s7.py
           python3 scripts/test_cards.py
           python3 scripts/test_flashcards.py
           node scripts/test_securities.cjs
@@ -45,4 +46,3 @@ jobs:
           node scripts/test_subscribe_sync.mjs
           node scripts/test_api_handlers.mjs
           python3 scripts/test_api_schema.py
-

@@ -177,7 +177,11 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
     if not rows:
         err(path, 'no question rows found')
         return
-    prefix = banks.exam_for_file(path)
+    try:
+        prefix = banks.exam_for_file(path)
+    except ValueError as exc:
+        err(path, str(exc))
+        return
     exam = banks.EXAMS[prefix]
     name = os.path.basename(path)
     sourced = bool(exam.get('headers'))

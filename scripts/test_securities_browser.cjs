@@ -129,6 +129,57 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.setViewportSize({width:1280,height:900});
     await page.goto(origin+'/'+sectionRoutes[2]);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    // Series 7 setup: actual shared engine, temporary bank, full/short clocks and progress portability.
+    // Production URLs are extensionless; adapt the plain static fixture server without changing stored routes.
+    await page.route('**/series-7-practice-test',async route=>{
+      const response=await route.fetch({url:origin+'/series-7-practice-test.html'});
+      await route.fulfill({response});
+    });
+    for(const width of [390,1280]){
+      await page.setViewportSize({width,height:900});
+      await page.goto(origin+'/series-7-practice-test');
+      await page.evaluate(()=>localStorage.clear());await page.reload();
+      await page.locator('[data-act=start]').waitFor();
+      assert.equal(await page.locator('select[data-key=state]').count(),0);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await seg('mode','exam');await seg('count','full');
+      await page.locator('[data-act=start]').focus();await page.keyboard.press('Enter');
+      run=await saved();assert.equal(run.lim,13500);assert.equal(run.qs.length,125);
+      const s7Counts={};run.qs.forEach(q=>{const n=+q[0].slice(3),k=n<=9?'F1':n<=20?'F2':n<=111?'F3':'F4';s7Counts[k]=(s7Counts[k]||0)+1;});
+      assert.deepEqual(s7Counts,{F1:9,F2:11,F3:91,F4:14});
+      assert.equal(new Set(run.qs.map(q=>q[0])).size,125);
+      await page.reload();await page.locator('[data-act=resume]').click();
+      assert.deepEqual((await saved()).qs,run.qs);
+      // Export includes the saved S7 run and missed S7 IDs; import restores the same selection.
+      await page.evaluate(()=>localStorage.setItem('ptl-missed',JSON.stringify(['S7-001'])));
+      await page.goto(origin+'/progress.html');
+      const downloadPromise=page.waitForEvent('download');await page.locator('[data-pt-save]').click();
+      const download=await downloadPromise,fs=require('node:fs');
+      const exported=fs.readFileSync(await download.path(),'utf8'),progress=JSON.parse(exported);
+      assert.ok(progress.missed.includes('S7-001'));
+      assert.equal(progress.runs['/series-7-practice-test'].qs.length,125);
+      await page.evaluate(()=>localStorage.clear());
+      await page.locator('[data-pt-file]').setInputFiles({name:'progress.json',mimeType:'application/json',buffer:Buffer.from(exported)});
+      await page.waitForFunction(()=>!!localStorage.getItem('ptl-run:/series-7-practice-test'));
+      await page.goto(origin+'/series-7-practice-test');await page.locator('[data-act=resume]').click();
+      assert.deepEqual((await saved()).qs,run.qs);
+      await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
+      await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
+      assert.match(await page.locator('[data-v=results]').innerText(),/not an equivalent scaled score/);
+      assert.match(await page.locator('[data-r=brkcard]').innerText(),/Series 7 \/ F4/);
+      await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
+    }
+    await page.evaluate(()=>localStorage.clear());
+    await page.route('**/q-series-7.js',async route=>{
+      const response=await route.fetch(),text=await response.text();
+      const qs=JSON.parse(text.slice(text.indexOf('concat(')+7,text.lastIndexOf(');'))).filter(q=>q.id!=='S7-125');
+      await route.fulfill({response,body:'window.QUESTIONS=(window.QUESTIONS||[]).concat('+JSON.stringify(qs)+');'});
+    });
+    await page.goto(origin+'/series-7-practice-test');await page.locator('[data-act=start]').waitFor();
+    assert.ok(await page.locator('[data-key=count] [data-val=full]').isDisabled());
+    await seg('count','10');await seg('mode','exam');await seg('timer','on');await page.locator('[data-act=start]').click();
+    assert.equal((await saved()).lim,1080);
+    await page.unroute('**/q-series-7.js');
     assert.deepEqual(errors,[]);
     console.log('Series 6 browser: weights, 90-minute clock, resume, results, citations, function breakdown, thin pool, untimed practice and function pages passed.');
   }finally{await browser.close();}

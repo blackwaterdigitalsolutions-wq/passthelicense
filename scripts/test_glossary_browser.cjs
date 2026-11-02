@@ -3,7 +3,7 @@
 //   python3 -m http.server 8767 --bind 127.0.0.1 --directory /tmp/ptl-fc-fixture/site/dist
 //   PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_glossary_browser.cjs
 // The fixture has 15 synthetic Life and Health terms (live) and a securities bank of 8 terms across
-// SIE, Series 6 and Series 7, with hidden SIE and Series 6 decks (a preview that shows every exam).
+// SIE, Series 6 and Series 7. Hidden SIE/S6 previews remain; unlaunched S7 tags/terms stay absent.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8767';
@@ -89,31 +89,25 @@ const LH=origin+'/glossary/life-health.html',SEC=origin+'/glossary/securities.ht
 
   // ---------- securities: one page, filter by exam ----------
   await page.goto(SEC);await page.waitForSelector('.gl-tools:not([hidden])');
-  assert.equal(await count(),'8 terms');
-  assert.deepEqual(await page.locator('.gl-chip span').allTextContents(),['All exams','SIE','Series 6','Series 7']);
-  assert.match(await text('#series-term-03 .gl-tags'),/Series 6.*Series 7/,'a term shows every exam it is for');
-  await page.check('input[name="gl-exam"][value="S7"]');
-  assert.deepEqual(await visible(),['Series term 03','Series term 06','Series term 07','Series term 08']);
-  assert.equal(await count(),'4 of 8 terms');
-  await page.fill('#gl-q','definition 06');
-  assert.deepEqual(await visible(),['Series term 06'],'search works with the exam filter');
-  await page.fill('#gl-q','definition 02');
-  assert.equal((await visible()).length,0,'a Series 6 only term is hidden under the Series 7 filter');
-  await page.fill('#gl-q','');
+  assert.equal(await count(),'7 terms','unlaunched S7-only terms stay out of the preview');
+  assert.deepEqual(await page.locator('.gl-chip span').allTextContents(),['All exams','SIE','Series 6']);
+  assert.match(await text('#series-term-03 .gl-tags'),/Series 6/);
+  assert.ok(!(await text('#series-term-03 .gl-tags')).includes('Series 7'),'shared terms hide S7 tags before launch');
+  assert.equal(await page.locator('input[name="gl-exam"][value="S7"]').count(),0);
+  assert.equal(await page.locator('#series-term-07').count(),0,'no S7-only term leaks into preview output');
   await page.check('input[name="gl-exam"][value="SIE"]');
   assert.equal((await visible()).length,5);
   await page.click('#gl-tab-topics');
   assert.deepEqual(await page.locator('.gl-group:not([hidden]) h3').allTextContents(),['SIE'],'only the chosen exam outline shows');
   assert.match(await text('.gl-group:not([hidden]) .gl-topic h4'),/Section 1/);
   await page.check('input[name="gl-exam"][value=""]');
-  assert.deepEqual(await page.locator('.gl-group:not([hidden]) h3').allTextContents(),['SIE','Series 6','Series 7']);
+  assert.deepEqual(await page.locator('.gl-group:not([hidden]) h3').allTextContents(),['SIE','Series 6']);
   assert.match(await text('.gl-group[data-exam="S6"] .gl-topic h4'),/F1:/,'Series 6 sections use the function names');
-  // Study links prefer SIE for shared cards; SIE and Series 6 previews exist, Series 7 does not.
+  // SIE/Series 6 retain their preview study links; Series 7 remains absent.
   await page.click('#gl-tab-az');
   assert.equal(await page.locator('#series-term-01 .gl-study').getAttribute('href'),'/flashcards/sie#card=FC-SEC-001','shared cards prefer the first available exam deck');
   assert.equal(await page.locator('#series-term-04 .gl-study').getAttribute('href'),'/flashcards/series-6#card=FC-SEC-004','Series 6 only cards keep their deck');
   assert.equal(await page.locator('#series-term-05 .gl-study').getAttribute('href'),'/flashcards/sie#card=FC-SEC-005','SIE only cards have a preview deck');
-  assert.equal(await page.locator('#series-term-07 .gl-study').count(),0,'no flashcard deck for Series 7 yet');
   assert.match(await text('#series-term-01 .gl-src'),/Source: FINRA fixture/,'sourced cards show their source');
   assert.match(await text('#gl-next'),/not affiliated with FINRA/);
   const sieStudy=await page.locator('#series-term-01 .gl-study').getAttribute('href');

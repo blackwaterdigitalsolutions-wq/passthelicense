@@ -26,3 +26,15 @@ for(let i=0;i<20;i++){
 }
 assert.equal(ctx.securitiesSet(siePool.filter(q=>q.sec!=='4'),sie).length,0);
 console.log('SIE numeric section allocation, uniqueness and thin-pool fixtures passed.');
+
+const s7=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../site/content/exams.json'),'utf8')).securities_defs.find(d=>d.prefix==='S7');
+const s7Pool=[];
+for(const sec of Object.keys(s7.functions))for(let n=0;n<s7.functions[sec].count+2;n++)s7Pool.push({id:'S7-'+sec+'-'+n,sec});
+for(let i=0;i<20;i++){
+ const selected=ctx.securitiesSet(s7Pool,s7);
+ assert.equal(selected.length,125);assert.equal(new Set(selected.map(q=>q.id)).size,125);
+ assert.ok(ctx.securitiesFull(selected,s7));
+ assert.deepEqual(Object.fromEntries(Object.keys(s7.functions).map(sec=>[sec,selected.filter(q=>q.sec===sec).length])),{F1:9,F2:11,F3:91,F4:14});
+}
+assert.equal(ctx.securitiesSet(s7Pool.filter(q=>q.sec!=='F4'),s7).length,0);
+console.log('Series 7: exact 9/11/91/14 weights, uniqueness and thin-pool rejection passed.');

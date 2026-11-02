@@ -178,12 +178,16 @@ def reset_validation():
 
 
 def file_order(path):
-    """Keep question ordering; sort card batch numbers numerically."""
+    """Sort question and card batch numbers numerically within each family."""
     parsed = parse_name(path)
     if parsed:
         deck, kind, number, states = parsed
         return (1, deck, kind, number, '-'.join(states or []))
-    return (0, str(path))
+    name = os.path.basename(path)
+    batch = re.fullmatch(r'([A-Z0-9]+)_Batch_(\d+)\.csv', name)
+    if batch:
+        return (0, batch.group(1) + '_Batch_', int(batch.group(2)))
+    return (0, str(path), 0)
 
 
 def incoming_card_files():

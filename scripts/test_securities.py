@@ -54,6 +54,7 @@ def browser_fixture(target):
     for row in sie_rows:
         row['Explanation'] = f'Fixture section {row["Section"]} term is used in this synthetic explanation.'
     write_csv(target / 'site/data/SIE_Bank.csv', sie_rows)
+    write_csv(target / 'site/data/S7_Bank.csv', rows('S7', 'Series 7', [('F1', 9), ('F2', 11), ('F3', 91), ('F4', 14)]))
     with (target / 'site/data/SEC_Cards.csv').open('w', newline='') as fh:
         writer = csv.DictWriter(fh, fieldnames=banks.CARD_SEC_HEADERS)
         writer.writeheader()
