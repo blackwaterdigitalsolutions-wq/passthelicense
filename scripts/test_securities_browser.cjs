@@ -191,7 +191,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
         await page.evaluate(()=>localStorage.clear());await page.reload();
         await page.locator('[data-act=start]').waitFor();
         assert.match(await page.locator('h1').innerText(),new RegExp('Series 7 F'+(i+1)+':'));
-        assert.match(await page.locator('.study').innerText(),/Source:/);
+        assert.match(await page.locator('.study').textContent(),/Source:/);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         await seg('mode','exam');await seg('timer','on');
         await page.locator('[data-act=start]').focus();await page.keyboard.press('Enter');
