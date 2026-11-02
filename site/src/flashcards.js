@@ -177,7 +177,8 @@
     html+='</fieldset><fieldset class="fc-opts"><legend class="sr-only">Options</legend>'+
       '<label><input type="checkbox" id="fc-def"'+(opts.def?' checked':'')+'> Show the definition first</label>'+
       '<label><input type="checkbox" id="fc-sh"'+(opts.sh?' checked':'')+'> Shuffle the cards</label></fieldset>'+
-      '<p><button type="button" class="btn go fc-start" data-act="start">Start studying</button></p>';
+      '<p><button type="button" class="btn go fc-start" data-act="start">Start studying</button> '+
+      '<button type="button" class="linkbtn fc-print-open" data-act="print-open" aria-expanded="false">Print these cards</button></p><div class="fc-print-panel" hidden></div>';
     if(Object.keys(marks).length)html+='<p class="fc-reset"><button type="button" class="linkbtn" data-act="reset">Reset my progress on this deck</button></p>';
     root.className='fc fc-setup';
     root.innerHTML=html;
@@ -363,11 +364,81 @@
       (missed.length?'<button type="button" class="fc-btn fc-learn" data-act="drill">Drill the ones you missed ('+missed.length+')</button>':'')+
       '<button type="button" class="fc-btn fc-again" data-act="again">Study these again</button>'+
       '<button type="button" class="fc-btn fc-other" data-act="back">Pick another topic</button></div>'+
+      '<p class="fc-print-done"><button type="button" class="linkbtn" data-act="print-open" aria-expanded="false">'+(missed.length?'Print the ones you missed':'Print these cards')+'</button></p><div class="fc-print-panel" hidden></div>'+
       (canUndo?'<p class="fc-undo-done"><button type="button" class="linkbtn" data-act="undo-done">Undo the last card</button></p>':'')+
       (PRACTICE?'<p class="note">Ready to test yourself? <a href="'+esc(safeHref(PRACTICE))+'">Take the '+esc(NAME)+' practice test</a>.</p>':'');
     root._done={sel:sel,label:label,ids:run.ids.slice(),missed:missed};
     var h=document.getElementById('fc-done-h');if(h)h.focus();
   }
+
+  /* ---------- printable cards (issue #474) ----------
+     Sheets are laid out with print CSS and printed (or saved as PDF) from the browser. Each block of cards is a
+     front sheet (terms) followed by a back sheet (definitions) whose columns are mirrored, so the two sides line up
+     when printed double-sided and flipped on the long edge. html.print-cards limits printing to these sheets. */
+  var PRINT_SIZES=[{n:2,label:'2 per sheet',sub:'4 x 6 in'},{n:4,label:'4 per sheet',sub:'3 x 5 in, index card'},{n:8,label:'8 per sheet',sub:'3.5 x 2 in, wallet size'}];
+  var K_PRINT='ptl-fc-print';
+  function printTarget(){
+    var d=root._done;
+    if(root.classList.contains('fc-done')&&d)return {ids:d.missed.length?d.missed:d.ids,label:d.missed.length?'The ones you missed':d.label};
+    readSetup();
+    return {ids:selection(opts.sel),label:labelFor(opts.sel)};
+  }
+  function openPrint(btn){
+    var panel=root.querySelector('.fc-print-panel');
+    if(!panel)return;
+    if(!panel.hidden){panel.hidden=true;btn.setAttribute('aria-expanded','false');return;}
+    var t=printTarget(),size=load(K_PRINT)||4,html='',i;
+    if(!t.ids.length)return;
+    html+='<h3 class="fc-print-h" id="fc-print-h" tabindex="-1">Print: '+esc(t.label)+' ('+plural(t.ids.length,'card')+')</h3>'+
+      '<fieldset class="fc-print-sizes"><legend>Card size</legend>';
+    for(i=0;i<PRINT_SIZES.length;i++){var z=PRINT_SIZES[i];
+      html+='<label><input type="radio" name="fc-psize" value="'+z.n+'"'+(z.n===size?' checked':'')+'> <b>'+z.label+'</b> <small>'+z.sub+'</small></label>';}
+    html+='</fieldset><p class="fc-print-tip">Print double-sided and flip on the long edge, at 100% scale (turn off "fit to page"). '+
+      'Terms print on the front and definitions on the back. Cut along the dashed lines. Or choose Save as PDF.</p>'+
+      '<p><button type="button" class="btn go" data-act="print-go">Print '+plural(t.ids.length,'card')+'</button> '+
+      '<button type="button" class="linkbtn" data-act="print-close">Cancel</button></p>';
+    panel.innerHTML=html;panel.hidden=false;btn.setAttribute('aria-expanded','true');
+    panel._ids=t.ids;
+    var h=document.getElementById('fc-print-h');if(h)h.focus();
+  }
+  function cell(c,side,size){
+    if(!c)return '<div class="pc-card pc-empty"></div>';
+    var mark='<span class="pc-mark">Pass the License</span>';
+    if(side==='f')return '<div class="pc-card pc-front">'+mark+'<span class="pc-deck">'+esc(NAME)+'</span><b class="pc-term">'+esc(c.t)+'</b></div>';
+    return '<div class="pc-card pc-back"><span class="pc-def">'+esc(c.d)+'</span>'+(c.a&&size<8?'<span class="pc-aka">Also: '+esc(c.a)+'</span>':'')+mark+'</div>';
+  }
+  function buildSheets(ids,size){
+    var cols=size===2?1:2,html='',p,r,k;
+    for(p=0;p<ids.length;p+=size){
+      var chunk=[];for(k=0;k<size;k++)chunk.push(byId[ids[p+k]]||null);
+      var front='',back='';
+      for(r=0;r<size/cols;r++){
+        var row=chunk.slice(r*cols,r*cols+cols);
+        for(k=0;k<row.length;k++)front+=cell(row[k],'f',size);
+        for(k=row.length-1;k>=0;k--)back+=cell(row[k],'b',size); /* mirrored for a long-edge flip */
+      }
+      html+='<section class="pc-sheet pc-front-sheet" aria-label="Front, sheet '+(p/size+1)+'">'+front+'</section>'+
+        '<section class="pc-sheet pc-back-sheet" aria-label="Back, sheet '+(p/size+1)+'">'+back+'</section>';
+    }
+    return html;
+  }
+  function clearPrint(){
+    document.documentElement.classList.remove('print-cards','pc-2','pc-4','pc-8');
+    var old=document.getElementById('fc-print');if(old&&old.parentNode)old.parentNode.removeChild(old);
+  }
+  function doPrint(){
+    var panel=root.querySelector('.fc-print-panel'),r=root.querySelector('input[name="fc-psize"]:checked');
+    if(!panel||!panel._ids||!panel._ids.length)return;
+    var size=r?parseInt(r.value,10):4;if(size!==2&&size!==8)size=4;
+    save(K_PRINT,size);
+    clearPrint();
+    var box=document.createElement('div');box.id='fc-print';box.className='pc-print';box.setAttribute('aria-hidden','true');
+    box.innerHTML=buildSheets(panel._ids,size);
+    document.body.appendChild(box);
+    document.documentElement.classList.add('print-cards','pc-'+size);
+    try{window.print();}catch(e){}
+  }
+  window.addEventListener('afterprint',clearPrint);
 
   /* ---------- clicks and keys ---------- */
   var resetArmed=false;
@@ -382,6 +453,9 @@
       if(!ids.length)return;
       startRun(opts.sel,ids,labelFor(opts.sel));
     }else if(act==='resume'){opts.def=run.def;opts.sh=run.sh;showStudy(true);}
+    else if(act==='print-open')openPrint(b);
+    else if(act==='print-close'){var pp=root.querySelector('.fc-print-panel'),ob=root.querySelector('[data-act="print-open"]');if(pp)pp.hidden=true;if(ob){ob.setAttribute('aria-expanded','false');ob.focus();}}
+    else if(act==='print-go')doPrint();
     else if(act==='discard'){run=null;save(K_RUN,null);showSetup(true);}
     else if(act==='back'){if(run&&(run.q.length||run.a.length))persist();else run=null;showSetup(true);}
     else if(act==='undo-done'){if(undoState())showStudy(true);}
@@ -400,6 +474,7 @@
   });
   root.addEventListener('change',function(e){
     var t=e.target;
+    if(t&&t.name==='fc-topic'){var pp=root.querySelector('.fc-print-panel'),ob=root.querySelector('[data-act="print-open"]');if(pp&&!pp.hidden){pp.hidden=true;if(ob)ob.setAttribute('aria-expanded','false');}}
     if(!t||t.id!=='fc-st')return;
     var r=root.querySelector('input[name="fc-topic"]:checked'),d=root.querySelector('#fc-def'),h=root.querySelector('#fc-sh');
     if(d)opts.def=d.checked?1:0;if(h)opts.sh=h.checked?1:0;

@@ -24,6 +24,82 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-02 -- SIE post-launch section placement audit
+
+The separately reviewed launch #613 is now merged; SIE is live. The earlier
+hidden-state statements below describe the prior handoff, not current main.
+
+I claimed #616 and #618 for two focused content-placement corrections:
+- #617 moves SIE-266..273 (private securities transactions and outside
+  business activities) from section 3 to section 4, matching outline 4.2.2.
+  Visible question counts become 74/143/85/43; total 348 / verified 345 stay
+  unchanged. 100 real-bank selections retain unique 12/33/23/7 full sets.
+- #620 moves the SIE tags on FC-SEC-174..194 (retirement accounts) from
+  section 2 to section 3, matching outline 3.2.2. SIE card counts become
+  63/148/190/40; 458 shared / 441 SIE-tagged cards stay unchanged.
+
+These PRs are independent and ready for Muse review. Both canonical
+mirrors are preserved; only the specified Section/Exams cells change.
+No wording, answers, source fields, Series 6/7 tags, archives, launch flags,
+ads or generated output change. The exact IRS source URLs for all 21 card
+terms were rechecked. Current live configuration plus both corrections
+passes 50 Python tests, Node selection fixtures, full build and links.
+Muse's #585 live QA can include section filtering after these merge.
+Claude owns #612/#619 and #474/#615; no duplicate work was started.
+
+
+### 2026-11-01 -- SIE content, card sequence and launch handoff
+
+Trevor directed continued issue work and explicitly overrode the PR cap.
+The setup/watcher prerequisite noted below was cleared by Muse on #568
+(2026-10-31). All seven question batches are now processed on main:
+348 total, 345 verified; verified sections 1/2/3/4 are 74/143/93/35.
+Exact 12/33/23/7 full practice selection is possible. The original plan
+was about 405 rows; the 57-row total shortfall and three hidden Secondary
+rows remain visible for #584's launch decision, not silently waived.
+
+Codex shipped #605/#606 (equity/debt/options and products/risks cards)
+and #607 (35 regulatory questions), all reviewed/merged by Muse.
+All three batches below are now reviewed, merged and processed. The final
+card sequence used actual authored files, not reserved ranges:
+
+| Batch / PR | IDs | SIE sections |
+| --- | --- | --- |
+| FC_SEC_6 / #608 (Claude) | 331-383 | 1 |
+| FC_SEC_9 / #610 (Claude) | 384-421 | 35 section 3, three section 4 |
+| FC_SEC_10 / #609 (Codex) | 422-458 | 37 section 4 |
+
+IDs in this table use the FC-SEC- prefix. Batches 6, 9, 10 were processed in
+that order. The shared bank now has 458 cards, with 441 SIE-tagged terms;
+SIE sections 1/2/3/4 contain 63/169/169/40 terms. #609's original overlapping proposals were removed; it reuses
+#610's FC-SEC-390/391/392 (private securities transaction, selling
+compensation, outside business activity). Claude has corrected these
+three SIE tags to section 4, matching outline 4.2.2. No duplicate cards
+or reimported existing IDs are needed. #609's correct scope is 37 new
+cards plus three reused terms, not 40 new cards.
+
+#609 was refreshed against processed main. The earlier dependency hold is now resolved:
+#608 and #610 are merged/processed through FC-SEC-421, including the three
+corrected tags. The final #609 head was refreshed from processed main
+and retained only the 37-card incoming file. Standalone validation,
+import/build/link checks and current-head CI passed. Muse reviewed and
+merged #609, and the watcher processed it through FC-SEC-458. Authors never merge. The combined local
+import, duplicate scan, build and card/securities regressions pass; SIE
+remains hidden and Series 6/7 term/tag slices are preserved.
+
+Source transition reminders: Rule 3220's ordinary gift cap is $300
+(effective March 30, 2026); Rule 3290 replaces 3270/3280 only on
+October 25, 2027 (Notice 26-20). The current content does not apply
+the future rule early. FC-SEC-274's Treasury bill wording was retained
+after rechecking TreasuryDirect, which explicitly permits face value
+or discount; exact-source clarification is recorded on #605.
+
+Claude owns #581/#584 (launch draft #613); #585 is Muse's live QA.
+The master #44 checkboxes now reflect closed children. Launch still
+requires its existing review/readiness decisions. No launch flags,
+ad inputs or generated output were changed by this handoff.
+
+
 ### 2026-10-30 -- SIE section pages, wiring and content gate
 
 Trevor asked for a substantial issue run and explicitly overrode the PR cap.

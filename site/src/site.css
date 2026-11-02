@@ -950,3 +950,38 @@ div.exam.dim:hover{background:transparent}
 :root[data-theme="dark"] .hero-stats b{color:var(--ink)}
 .xsoon{margin:14px 0 0;color:var(--muted);font-size:15px}
 .xsoon .pill{margin:0 8px 0 0}
+/* Printable flashcards (issue #474): US Letter, term fronts and mirrored definition backs on alternating sheets,
+   dashed cut lines, a small brand mark, no ads. Only html.print-cards prints them; on screen they never show. */
+.fc-print-open{margin-left:10px}
+.fc-print-panel{margin:6px 0 18px;padding:16px 18px;border:1px solid var(--line-strong);border-radius:14px;background:var(--wash)}
+.fc-print-h{font-size:18px;margin:0 0 10px}
+.fc-print-sizes{border:0;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.fc-print-sizes legend{font-weight:700;margin-bottom:6px;padding:0}
+.fc-print-sizes label{display:flex;gap:8px;align-items:baseline;min-height:44px;align-items:center}
+.fc-print-sizes small{color:var(--muted)}
+.fc-print-tip{font-size:14px;color:var(--muted);margin:0 0 12px}
+.fc-print-done{margin-top:12px}
+.pc-print{display:none}
+@media print{
+  html.print-cards body > :not(#fc-print){display:none!important}
+  html.print-cards .pc-print{display:block!important}
+  html.print-cards{--pc-w:3in;--pc-h:5in;--pc-cols:2;--pc-term:20pt;--pc-def:12.5pt}
+  html.print-cards.pc-2{--pc-w:6in;--pc-h:4in;--pc-cols:1;--pc-term:28pt;--pc-def:16pt}
+  html.print-cards.pc-8{--pc-w:3.5in;--pc-h:2in;--pc-cols:2;--pc-term:13pt;--pc-def:8.5pt}
+  html.print-cards body{margin:0;padding:0}
+  .pc-print{page:pcards}
+  .pc-sheet{display:grid;grid-template-columns:repeat(var(--pc-cols),var(--pc-w));grid-auto-rows:var(--pc-h);justify-content:center;align-content:start;
+    break-after:page;page-break-after:always;margin:0}
+  .pc-sheet:last-child{break-after:auto;page-break-after:auto}
+  .pc-card{box-sizing:border-box;width:var(--pc-w);height:var(--pc-h);border:1px dashed #888!important;padding:.22in .24in;position:relative;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;break-inside:avoid}
+  .pc-empty{border-color:transparent!important}
+  .pc-term{font-family:var(--head);font-size:var(--pc-term);line-height:1.15;font-weight:800}
+  .pc-def{font-size:var(--pc-def);line-height:1.35}
+  .pc-aka{font-size:calc(var(--pc-def) * .8);margin-top:.12in;color:#333!important}
+  .pc-mark,.pc-deck{position:absolute;bottom:.1in;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;color:#555!important}
+  .pc-mark{left:.14in}
+  .pc-deck{right:.14in}
+  .pc-back .pc-mark{left:auto;right:.14in}
+}
+@page pcards{size:letter;margin:.4in}
