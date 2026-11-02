@@ -36,7 +36,8 @@ rows remain visible for #584's launch decision, not silently waived.
 
 Codex shipped #605/#606 (equity/debt/options and products/risks cards)
 and #607 (35 regulatory questions), all reviewed/merged by Muse.
-Current card handoff uses actual authored files, not reserved ranges:
+All three batches below are now reviewed, merged and processed. The final
+card sequence used actual authored files, not reserved ranges:
 
 | Batch / PR | IDs | SIE sections |
 | --- | --- | --- |
@@ -44,8 +45,9 @@ Current card handoff uses actual authored files, not reserved ranges:
 | FC_SEC_9 / #610 (Claude) | 384-421 | 35 section 3, three section 4 |
 | FC_SEC_10 / #609 (Codex) | 422-458 | 37 section 4 |
 
-IDs in this table use the FC-SEC- prefix. Process batches 6, 9, 10 in
-that order. #609's original overlapping proposals were removed; it reuses
+IDs in this table use the FC-SEC- prefix. Batches 6, 9, 10 were processed in
+that order. The shared bank now has 458 cards, with 441 SIE-tagged terms;
+SIE sections 1/2/3/4 contain 63/169/169/40 terms. #609's original overlapping proposals were removed; it reuses
 #610's FC-SEC-390/391/392 (private securities transaction, selling
 compensation, outside business activity). Claude has corrected these
 three SIE tags to section 4, matching outline 4.2.2. No duplicate cards
@@ -54,10 +56,10 @@ cards plus three reused terms, not 40 new cards.
 
 #609 was refreshed against processed main. The earlier dependency hold is now resolved:
 #608 and #610 are merged/processed through FC-SEC-421, including the three
-corrected tags. The current #609 head is refreshed from processed main
-and retains only the 37-card incoming file. Its standalone validation and
-import are rechecked before marking ready. Require green current-head CI
-and complete Muse's source review. Authors never merge. The combined local
+corrected tags. The final #609 head was refreshed from processed main
+and retained only the 37-card incoming file. Standalone validation,
+import/build/link checks and current-head CI passed. Muse reviewed and
+merged #609, and the watcher processed it through FC-SEC-458. Authors never merge. The combined local
 import, duplicate scan, build and card/securities regressions pass; SIE
 remains hidden and Series 6/7 term/tag slices are preserved.
 
