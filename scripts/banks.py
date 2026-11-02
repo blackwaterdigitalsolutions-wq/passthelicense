@@ -12,7 +12,7 @@ Incoming file names (in incoming/) decide which exam a file belongs to:
 Flashcard files start with "FC_" and are handled by scripts/cards.py (decks
 are registered at the bottom of this file).
 A file whose name starts with "<PREFIX>_" for a prefix below belongs to that
-exam. Anything else is Life and Health (the original naming). The header row
+exam. Only Wave_ names default to Life and Health; unknown prefixes fail closed. The header row
 decides whether it is a state wave or a general-bank batch.
 """
 import os
@@ -63,6 +63,11 @@ EXAMS['SIE'] = {
     'lines': {'SIE': 'SIE'}, 'general_id': re.compile(r'^(SIE)-(\d{3})$'),
     'headers': SECURITIES_HEADERS, 'sections': ('1', '2', '3', '4'),
 }
+EXAMS['S7'] = {
+    'name': 'Series 7', 'state_bank': None, 'general_bank': 'S7_Bank.csv',
+    'lines': {'Series 7': 'S7'}, 'general_id': re.compile(r'^(S7)-(\d{3})$'),
+    'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2', 'F3', 'F4'),
+}
 DEFAULT_EXAM = 'LH'
 GENERAL_ID = re.compile(r'^([A-Z])-(\d{3})$')
 
@@ -71,7 +76,11 @@ def exam_for_file(path):
     """Exam prefix for an incoming file, from its name."""
     name = os.path.basename(path)
     head = name.split('_', 1)[0].upper()
-    return head if head in EXAMS and '_' in name else DEFAULT_EXAM
+    if head in EXAMS and '_' in name:
+        return head
+    if head == 'WAVE':
+        return DEFAULT_EXAM
+    raise ValueError(f'Unknown question file prefix: {name}')
 
 
 def bank_paths(prefix, kind):
@@ -120,7 +129,7 @@ CARD_DECKS = {
             'state_bank': None},
 }
 # Securities exam tags allowed in Exams. Sections are checked only for exams
-# whose question bank defines them in EXAMS (Series 6 and SIE today); the others
+# whose question bank defines them in EXAMS (Series 6, SIE and Series 7 today); the others
 # accept any non-empty section until their setup PR lists the outline.
 SEC_CARD_EXAMS = {'SIE': 'SIE', 'S6': 'S6', 'S7': 'S7', 'S63': 'S63', 'S65': 'S65', 'S66': 'S66'}
 
@@ -142,4 +151,3 @@ def all_card_banks():
         for kind, key in (('general', 'bank'), ('state', 'state_bank')):
             if cfg.get(key):
                 yield deck, kind, card_bank_paths(deck, kind)[0]
-

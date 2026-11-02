@@ -246,6 +246,49 @@
      "url": "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam"
     }
    ]
+  },
+  {
+   "slug": "series-7",
+   "name": "Series 7",
+   "prefix": "S7",
+   "flashcards_live": false,
+   "bank": "S7_Bank.csv",
+   "line": "Series 7",
+   "live": false,
+   "desc": "Independent practice for general securities representative registration.",
+   "questions": 125,
+   "minutes": 225,
+   "passing_score": 72,
+   "unscored": 5,
+   "corequisite": "SIE",
+   "verified": "2026-11-01",
+   "source_url": "https://www.finra.org/registration-exams-ce/qualification-exams/series7",
+   "outline_url": "https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf",
+   "sponsorship": "Required. Association with and sponsorship by a FINRA member firm or other applicable SRO member firm.",
+   "registration_note": "Passing exams alone does not authorize securities business. Firm association and applicable registration requirements also apply.",
+   "functions": {
+    "F1": {
+     "name": "Seeking business",
+     "count": 9,
+     "blurb": "Review customer communications, promotion and the offering process."
+    },
+    "F2": {
+     "name": "Opening accounts",
+     "count": 11,
+     "blurb": "Practice obtaining customer profiles, evaluating objectives and opening accounts."
+    },
+    "F3": {
+     "name": "Investment information, recommendations and records",
+     "count": 91,
+     "blurb": "Review products, investment analysis, recommendations, asset transfers and customer records."
+    },
+    "F4": {
+     "name": "Transaction instructions and processing",
+     "count": 14,
+     "blurb": "Practice quotes, orders, settlement, dispute resolution and margin requirements."
+    }
+   },
+   "faqs": []
   }
  ],
  "securities_outlines": {
