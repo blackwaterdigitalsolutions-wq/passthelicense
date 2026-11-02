@@ -52,11 +52,12 @@ three SIE tags to section 4, matching outline 4.2.2. No duplicate cards
 or reimported existing IDs are needed. #609's correct scope is 37 new
 cards plus three reused terms, not 40 new cards.
 
-#609 was refreshed against processed main. Until #610 is merged/processed,
-its default-branch validator cannot find the preceding IDs; that is a
-dependency hold, not permission to skip validation or merge red checks.
-After dependencies process, refresh #609 from main, require green CI and
-complete Muse's source review. Authors never merge. The combined local
+#609 was refreshed against processed main. The earlier dependency hold is now resolved:
+#608 and #610 are merged/processed through FC-SEC-421, including the three
+corrected tags. The current #609 head is refreshed from processed main
+and retains only the 37-card incoming file. Its standalone validation and
+import are rechecked before marking ready. Require green current-head CI
+and complete Muse's source review. Authors never merge. The combined local
 import, duplicate scan, build and card/securities regressions pass; SIE
 remains hidden and Series 6/7 term/tag slices are preserved.
 
