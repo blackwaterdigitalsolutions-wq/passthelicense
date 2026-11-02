@@ -1089,9 +1089,17 @@
       note.className='pick-note'+(t&&t.soon?' soon':'');
       if(note.textContent!==msg)note.textContent=msg;
     }
-    f.addEventListener('change',function(){syncStep();update();});
-    f.addEventListener('submit',function(e){e.preventDefault();var t=target();if(t&&t.url)location.href=safeHref(t.url);});
-    syncStep();update();
+    function sync(){syncStep();update();}
+    f.addEventListener('change',sync);
+    // Issue #621: browsers restore the checked exam after this script runs (Back, reload, bfcache) without a
+    // change event, which left the state step shown and required for a securities exam, so Start was blocked
+    // by the required state field. Re-sync once restoration is done, and again whenever Start is pressed,
+    // before the browser's required-field check runs, so the form always matches the checked exam.
+    window.addEventListener('pageshow',sync);
+    setTimeout(sync,0);
+    f.querySelectorAll('[type=submit]').forEach(function(b){b.addEventListener('click',sync);});
+    f.addEventListener('submit',function(e){e.preventDefault();sync();var t=target();if(t&&t.url)location.href=safeHref(t.url);});
+    sync();
   });
 
   // Study topics filter (issue #244). The form ships hidden; with JavaScript it narrows the topic links by
