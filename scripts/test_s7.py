@@ -130,15 +130,42 @@ class Series7(unittest.TestCase):
             for slug in ['sie','series-6']:
                 self.assertTrue((dist/(slug+'-practice-test.html')).exists())
 
-    def test_production_empty_mirrors_and_existing_tags(self):
-        qb=ROOT/'question-bank/S7_Bank.csv'; data=ROOT/'site/data/S7_Bank.csv'
+    def assert_bank_contract(self, root):
+        qb=root/'question-bank/S7_Bank.csv'; data=root/'site/data/S7_Bank.csv'
         self.assertEqual(qb.read_bytes(),data.read_bytes())
         with qb.open() as fh:
-            r=csv.DictReader(fh);self.assertEqual(r.fieldnames,banks.SECURITIES_HEADERS);self.assertEqual(list(r),[])
+            r=csv.DictReader(fh)
+            self.assertEqual(r.fieldnames,banks.SECURITIES_HEADERS)
+            sample=list(r)
+        definition=next(d for d in json.loads((ROOT/'site/content/exams.json').read_text())['securities_defs'] if d['prefix']=='S7')
+        loaded=securities.load_bank(root/'site/data',definition)
+        self.assertEqual([q['id'] for q in loaded],
+                         [q['ID'] for q in sample if not q['Source Type'].startswith('Secondary')])
+
+    def test_production_mirrors_schema_and_existing_tags(self):
+        # Canonical banks may be empty at setup or populated after a reviewed import.
+        self.assert_bank_contract(ROOT)
         with (ROOT/'question-bank/SEC_Cards.csv').open() as fh:
             for row in csv.DictReader(fh):
                 for exam,section in cards.parse_exams(row['Exams']):
                     if exam=='S7':self.assertIn(section,dict(SECTIONS),row['ID'])
+
+    def test_bank_contract_before_and_after_import(self):
+        root=Path.cwd()
+        for path in [root/'question-bank/S7_Bank.csv',root/'site/data/S7_Bank.csv']:
+            write_csv(path,[])
+        self.assert_bank_contract(root)
+        sample=self.sample()
+        sample[-1]['Source Type']='Secondary - fixture gap'
+        write_csv(self.path,sample,reviewed=True)
+        ok,info=merge_wave.merge_one(str(self.path))
+        self.assertTrue(ok,info)
+        self.assert_bank_contract(root)
+        # Validation still rejects malformed processed content.
+        sample[0]['Section']='F5'
+        for path in [root/'question-bank/S7_Bank.csv',root/'site/data/S7_Bank.csv']:
+            write_csv(path,sample)
+        with self.assertRaises(ValueError):self.assert_bank_contract(root)
 
 
 if __name__=='__main__':unittest.main()
