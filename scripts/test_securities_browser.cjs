@@ -130,9 +130,14 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.goto(origin+'/'+sectionRoutes[2]);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     // Series 7 setup: actual shared engine, temporary bank, full/short clocks and progress portability.
+    // Production URLs are extensionless; adapt the plain static fixture server without changing stored routes.
+    await page.route('**/series-7-practice-test',async route=>{
+      const response=await route.fetch({url:origin+'/series-7-practice-test.html'});
+      await route.fulfill({response});
+    });
     for(const width of [390,1280]){
       await page.setViewportSize({width,height:900});
-      await page.goto(origin+'/series-7-practice-test.html');
+      await page.goto(origin+'/series-7-practice-test');
       await page.evaluate(()=>localStorage.clear());await page.reload();
       await page.locator('[data-act=start]').waitFor();
       assert.equal(await page.locator('select[data-key=state]').count(),0);
@@ -152,11 +157,11 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       const download=await downloadPromise,fs=require('node:fs');
       const exported=fs.readFileSync(await download.path(),'utf8'),progress=JSON.parse(exported);
       assert.ok(progress.missed.includes('S7-001'));
-      assert.equal(progress.runs['/series-7-practice-test.html'].qs.length,125);
+      assert.equal(progress.runs['/series-7-practice-test'].qs.length,125);
       await page.evaluate(()=>localStorage.clear());
       await page.locator('[data-pt-file]').setInputFiles({name:'progress.json',mimeType:'application/json',buffer:Buffer.from(exported)});
-      await page.waitForFunction(()=>!!localStorage.getItem('ptl-run:/series-7-practice-test.html'));
-      await page.goto(origin+'/series-7-practice-test.html');await page.locator('[data-act=resume]').click();
+      await page.waitForFunction(()=>!!localStorage.getItem('ptl-run:/series-7-practice-test'));
+      await page.goto(origin+'/series-7-practice-test');await page.locator('[data-act=resume]').click();
       assert.deepEqual((await saved()).qs,run.qs);
       await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
       await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
@@ -170,7 +175,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       const qs=JSON.parse(text.slice(text.indexOf('concat(')+7,text.lastIndexOf(');'))).filter(q=>q.id!=='S7-125');
       await route.fulfill({response,body:'window.QUESTIONS=(window.QUESTIONS||[]).concat('+JSON.stringify(qs)+');'});
     });
-    await page.goto(origin+'/series-7-practice-test.html');await page.locator('[data-act=start]').waitFor();
+    await page.goto(origin+'/series-7-practice-test');await page.locator('[data-act=start]').waitFor();
     assert.ok(await page.locator('[data-key=count] [data-val=full]').isDisabled());
     await seg('count','10');await seg('mode','exam');await seg('timer','on');await page.locator('[data-act=start]').click();
     assert.equal((await saved()).lim,1080);
