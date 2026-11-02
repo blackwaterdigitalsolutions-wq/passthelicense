@@ -24,6 +24,55 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-01 -- SIE content, card sequence and launch handoff
+
+Trevor directed continued issue work and explicitly overrode the PR cap.
+The setup/watcher prerequisite noted below was cleared by Muse on #568
+(2026-10-31). All seven question batches are now processed on main:
+348 total, 345 verified; verified sections 1/2/3/4 are 74/143/93/35.
+Exact 12/33/23/7 full practice selection is possible. The original plan
+was about 405 rows; the 57-row total shortfall and three hidden Secondary
+rows remain visible for #584's launch decision, not silently waived.
+
+Codex shipped #605/#606 (equity/debt/options and products/risks cards)
+and #607 (35 regulatory questions), all reviewed/merged by Muse.
+Current card handoff uses actual authored files, not reserved ranges:
+
+| Batch / PR | IDs | SIE sections |
+| --- | --- | --- |
+| FC_SEC_6 / #608 (Claude) | 331-383 | 1 |
+| FC_SEC_9 / #610 (Claude) | 384-421 | 35 section 3, three section 4 |
+| FC_SEC_10 / #609 (Codex) | 422-458 | 37 section 4 |
+
+IDs in this table use the FC-SEC- prefix. Process batches 6, 9, 10 in
+that order. #609's original overlapping proposals were removed; it reuses
+#610's FC-SEC-390/391/392 (private securities transaction, selling
+compensation, outside business activity). Claude has corrected these
+three SIE tags to section 4, matching outline 4.2.2. No duplicate cards
+or reimported existing IDs are needed. #609's correct scope is 37 new
+cards plus three reused terms, not 40 new cards.
+
+#609 was refreshed against processed main. Until #610 is merged/processed,
+its default-branch validator cannot find the preceding IDs; that is a
+dependency hold, not permission to skip validation or merge red checks.
+After dependencies process, refresh #609 from main, require green CI and
+complete Muse's source review. Authors never merge. The combined local
+import, duplicate scan, build and card/securities regressions pass; SIE
+remains hidden and Series 6/7 term/tag slices are preserved.
+
+Source transition reminders: Rule 3220's ordinary gift cap is $300
+(effective March 30, 2026); Rule 3290 replaces 3270/3280 only on
+October 25, 2027 (Notice 26-20). The current content does not apply
+the future rule early. FC-SEC-274's Treasury bill wording was retained
+after rechecking TreasuryDirect, which explicitly permits face value
+or discount; exact-source clarification is recorded on #605.
+
+Claude owns #581/#584 (launch draft #613); #585 is Muse's live QA.
+The master #44 checkboxes now reflect closed children. Launch still
+requires its existing review/readiness decisions. No launch flags,
+ad inputs or generated output were changed by this handoff.
+
+
 ### 2026-10-30 -- SIE section pages, wiring and content gate
 
 Trevor asked for a substantial issue run and explicitly overrode the PR cap.
