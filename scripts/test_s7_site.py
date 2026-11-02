@@ -85,5 +85,38 @@ class Series7Site(unittest.TestCase):
             self.assertFalse((dist / route).exists())
 
 
+    def test_coupled_discovery_cards_glossary_and_termlinks(self):
+        # Real shared cards stay unchanged; fixture questions are temporary.
+        for practice, cards in [(False, False), (False, True), (True, False), (True, True)]:
+            self.exam['live'], self.exam['flashcards_live'] = practice, cards
+            dist = self.build()
+            published = practice and cards
+            for route in ['series-7-practice-test.html', 'flashcards/series-7.html',
+                          'assets/q-fc-series-7.js', 'assets/q-series-7.js']:
+                self.assertEqual((dist / route).exists(), published)
+            for name in ['index.html', 'exams.html', 'topics.html', 'progress.html',
+                         'flashcards/index.html', 'sitemap.xml', 'assets/q-resume-index.js']:
+                html = (dist / name).read_text()
+                if not published:
+                    self.assertNotIn('series-7-practice-test', html)
+                    self.assertNotIn('/flashcards/series-7', html)
+            glossary = (dist / 'glossary/securities.html').read_text()
+            self.assertEqual('&quot;t&quot;:&quot;S7&quot;' in glossary, published)
+            self.assertIn('&quot;t&quot;:&quot;SIE&quot;', glossary)
+            self.assertIn('&quot;t&quot;:&quot;S6&quot;', glossary)
+            if published:
+                for route in ['series-7-practice-test.html'] + [p.relative_to(dist).as_posix() for p in (dist / 'topics').glob('series-7-*.html')]:
+                    html = (dist / route).read_text()
+                    self.assertIn('window.PTL_TERMS_CFG=', html)
+                    self.assertIn('Securities glossary</a>', html)
+                    if route.startswith('topics/'):
+                        key = re.search(r'data-sec="(F[1-4])"', html).group(1)
+                        self.assertIn('/flashcards/series-7#topic=' + key.lower(), html)
+                payload = (dist / 'assets/q-fc-series-7.js').read_text()
+                self.assertIn('FC-SEC-', payload)
+                for key in self.exam['functions']:
+                    self.assertIn('"k":"' + key.lower() + '"', payload)
+
+
 if __name__ == '__main__':
     unittest.main()
