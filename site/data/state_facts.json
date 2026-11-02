@@ -124,6 +124,7 @@
         {"label": "Pre-licensing education", "value": "20 hours per line of authority, with 7.5 of those hours in a classroom", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
         {"label": "Test day", "value": "Bring proof that you finished pre-licensing. You cannot sit for the exam without it.", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
         {"label": "Exam timing", "value": "Pass the General and State exams within 90 days of each other", "source": "IDOI, How to Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"label": "Retakes", "value": "Wait 24 hours before booking a retake at a test center", "source": "Pearson VUE, Illinois Insurance Candidate Handbook (Aug 2026), pages 14-15", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121400.pdf"},
         {"label": "Continuing education", "value": "24 hours per renewal, including 3 hours of classroom or webinar ethics, done at least 10 business days before renewal", "source": "IDOI, How to Renew Your Resident Producer License", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/renew-resident-producer-license.html"}
       ],
       "faqs": [
@@ -441,6 +442,7 @@
         {"label": "Pre-licensing education", "value": "20 hours per line of authority for first-time applicants", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
         {"label": "Fingerprints", "value": "Required. Electronic fingerprinting at a PSI site costs $66.75.", "source": "Minnesota Commerce, Resident Producers", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"},
         {"label": "Result valid for", "value": "Three years from the exam date", "source": "Minnesota Commerce, Resident Producers", "url": "https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp"},
+        {"label": "Retakes", "value": "You cannot book a new exam on the same day you test", "source": "PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026), page 7", "url": "https://test-takers.psiexams.com/api/content/bulletin/10984"},
         {"label": "Continuing education", "value": "24 hours each licensing period, including 3 hours of ethics", "source": "Minnesota Statutes, Section 60K.56", "url": "https://www.revisor.mn.gov/statutes/cite/60K.56"}
       ],
       "faqs": [
@@ -593,6 +595,7 @@
         {"label": "Pre-licensing education", "value": "Not required", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
         {"label": "Fingerprints", "value": "Required for new resident licensees, by live scan at a Prometric test center in Utah ($6 processing fee)", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
         {"label": "After you pass", "value": "Submit your application and fee within 90 days", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025)", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
+        {"label": "Retakes", "value": "If you do not pass, register, pay and schedule again with Prometric. The bulletin sets no waiting period or limit on attempts.", "source": "Prometric, Utah Insurance Department Licensing Information Bulletin (Sep 2025), page 4", "url": "https://prometric.com/files/ut-insurance/Utah-LIB.pdf"},
         {"label": "Continuing education", "value": "24 hours, including 3 hours of ethics, before each license renewal", "source": "Utah Insurance Department, Continuing Education", "url": "https://insurance.utah.gov/licensees/producers/ce"}
       ],
       "faqs": [
@@ -648,7 +651,8 @@
         {"label": "Pre-licensing education", "value": "Course completion certificate required for each line, shown at every attempt. Certificates are valid for 2 years.", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
         {"label": "Exam fee", "value": "$50 per exam", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
         {"label": "Passing score", "value": "70 percent", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
-        {"label": "Application fee", "value": "$20 electronic resident application fee, paid to NIPR", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"}
+        {"label": "Application fee", "value": "$20 electronic resident application fee, paid to NIPR", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
+        {"label": "Retakes", "value": "Up to three attempts within the 90-day approval period. After three attempts or 90 days, wait four weeks and apply for a new approval to test. You cannot book a retake on the same day you test, and you need valid pre-licensing proof for every attempt.", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin, pages 4, 7 and 8", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"}
       ],
       "faqs": [
         {"q": "Do I need a pre-licensing course in Arkansas?", "a": "Yes. You need a course completion certificate for each line, and you must show it every time you test. Certificates are valid for 2 years.", "source": "PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)", "url": "https://test-takers.psiexams.com/api/content/bulletin/6386"},
