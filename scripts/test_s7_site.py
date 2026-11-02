@@ -1,0 +1,59 @@
+"""Series 7 site contracts with temporary banks; production stays hidden."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from test_securities import ROOT, rows, write_csv
+
+
+class Series7Site(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        shutil.copytree(ROOT / 'site', self.root / 'site',
+                        ignore=shutil.ignore_patterns('dist', '__pycache__'))
+        self.config = self.root / 'site/content/exams.json'
+        self.data = json.loads(self.config.read_text())
+        self.exam = next(d for d in self.data['securities_defs'] if d['prefix'] == 'S7')
+        self.sample = rows('S7', 'Series 7', [('F1', 9), ('F2', 11), ('F3', 91), ('F4', 14)])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def build(self, sample=None):
+        self.config.write_text(json.dumps(self.data))
+        write_csv(self.root / 'site/data/S7_Bank.csv', self.sample if sample is None else sample)
+        subprocess.run([sys.executable, str(self.root / 'site/build.py')],
+                       check=True, stdout=subprocess.DEVNULL)
+        return self.root / 'site/dist'
+
+    def enable(self):
+        self.exam['live'] = self.exam['flashcards_live'] = True
+
+    def test_hub_facts_faq_schema_and_hidden_contract(self):
+        self.assertFalse(self.exam['live'])
+        self.assertFalse(self.exam['flashcards_live'])
+        self.assertFalse((self.build() / 'series-7-practice-test.html').exists())
+        self.enable()
+        dist = self.build()
+        hub = (dist / 'series-7-practice-test.html').read_text()
+        for expected in ['125 scored plus 5 unscored', '3 hour 45 minutes',
+                         'Passing score', '72', 'Sponsorship', 'Series 52',
+                         'SIE', 'November 2, 2026', '34-84376.pdf',
+                         'FAQPage', 'BreadcrumbList', 'rel="canonical"',
+                         'not an equivalent official score', 'unscored pretest']:
+            self.assertIn(expected, hub)
+        self.assertEqual(len(self.exam['faqs']), 6)
+        self.assertIn('series-7-practice-test', (dist / 'sitemap.xml').read_text())
+        self.assertIn('data-ad="test-below"', hub)
+        self.assertIn('not affiliated with FINRA', hub)
+        for name in ['sie', 'series-6']:
+            self.assertTrue((dist / (name + '-practice-test.html')).exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -261,7 +261,7 @@
    "passing_score": 72,
    "unscored": 5,
    "corequisite": "SIE",
-   "verified": "2026-11-01",
+   "verified": "2026-11-02",
    "source_url": "https://www.finra.org/registration-exams-ce/qualification-exams/series7",
    "outline_url": "https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf",
    "sponsorship": "Required. Association with and sponsorship by a FINRA member firm or other applicable SRO member firm.",
@@ -288,7 +288,49 @@
      "blurb": "Practice quotes, orders, settlement, dispute resolution and margin requirements."
     }
    },
-   "faqs": []
+   "faqs": [
+    {
+     "q": "Who can take the Series 7?",
+     "a": "Candidates must be associated with and sponsored by a FINRA member firm or another applicable SRO member firm. The Series 7 is the qualification exam for the General Securities Representative registration.",
+     "source": "FINRA Series 7 exam page: Eligibility",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series7"
+    },
+    {
+     "q": "Do I need to pass the SIE too?",
+     "a": "Yes. The SIE is a corequisite. Passing both exams is required for the General Securities registration; exam results alone do not authorize securities business.",
+     "source": "FINRA Series 7 exam page: Eligibility",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series7"
+    },
+    {
+     "q": "How many questions are on the Series 7 and how long do I get?",
+     "a": "There are 125 scored questions and five unidentified unscored pretest questions, for 130 total. You have 3 hours and 45 minutes. Our full practice set has 125 questions and omits the pretest items.",
+     "source": "FINRA Series 7 content outline, page 2",
+     "url": "https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf"
+    },
+    {
+     "q": "What score passes the Series 7?",
+     "a": "The passing score is 72. FINRA equates exam scores, so a raw practice percentage here is not an equivalent official score or a guarantee of passing.",
+     "source": "SEC Release 34-84376, page 2; FINRA passing-score filing",
+     "url": "https://www.sec.gov/rules/sro/finra/2018/34-84376.pdf"
+    },
+    {
+     "q": "How is the full practice exam weighted?",
+     "a": "It draws 9 questions from F1, 11 from F2, 91 from F3 and 14 from F4. If any function has too few verified questions, a full weighted set is unavailable; use a shorter practice set instead.",
+     "source": "FINRA Series 7 content outline, page 2",
+     "url": "https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf"
+    },
+    {
+     "q": "Does the Series 7 cover municipal underwriting?",
+     "a": "For a new representative, Series 7 covers municipal securities sales to and purchases from customers. Municipal underwriting and other municipal activities beyond those customer transactions require Series 52.",
+     "source": "FINRA Series 7 exam page: Key Questions",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series7"
+    }
+   ],
+   "permits": [
+    "Corporate stocks and bonds, government securities and options",
+    "Investment company products, variable contracts and direct participation programs",
+    "Municipal securities sales to and purchases from customers; new representatives need Series 52 for municipal underwriting activities"
+   ]
   }
  ],
  "securities_outlines": {
