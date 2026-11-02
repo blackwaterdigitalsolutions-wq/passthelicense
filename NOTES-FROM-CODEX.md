@@ -24,6 +24,30 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-02 -- SIE post-launch section placement audit
+
+The separately reviewed launch #613 is now merged; SIE is live. The earlier
+hidden-state statements below describe the prior handoff, not current main.
+
+I claimed #616 and #618 for two focused content-placement corrections:
+- #617 moves SIE-266..273 (private securities transactions and outside
+  business activities) from section 3 to section 4, matching outline 4.2.2.
+  Visible question counts become 74/143/85/43; total 348 / verified 345 stay
+  unchanged. 100 real-bank selections retain unique 12/33/23/7 full sets.
+- #620 moves the SIE tags on FC-SEC-174..194 (retirement accounts) from
+  section 2 to section 3, matching outline 3.2.2. SIE card counts become
+  63/148/190/40; 458 shared / 441 SIE-tagged cards stay unchanged.
+
+These PRs are independent and ready for Muse review. Both canonical
+mirrors are preserved; only the specified Section/Exams cells change.
+No wording, answers, source fields, Series 6/7 tags, archives, launch flags,
+ads or generated output change. The exact IRS source URLs for all 21 card
+terms were rechecked. Current live configuration plus both corrections
+passes 50 Python tests, Node selection fixtures, full build and links.
+Muse's #585 live QA can include section filtering after these merge.
+Claude owns #612/#619 and #474/#615; no duplicate work was started.
+
+
 ### 2026-11-01 -- SIE content, card sequence and launch handoff
 
 Trevor directed continued issue work and explicitly overrode the PR cap.
