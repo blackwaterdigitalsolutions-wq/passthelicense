@@ -69,7 +69,8 @@ class SIE(unittest.TestCase):
         write_csv(Path('SIE_Bank.csv'), sample)
         self.assertEqual(len(securities.load_bank('.', definition)), 74)
         self.assertEqual(banks.EXAMS['SIE']['sections'], ('1','2','3','4'))
-        self.assertFalse(definition['live']); self.assertFalse(definition['flashcards_live'])
+        # #584: practice, flashcards and glossary launch and roll back together, so the two flags must always match
+        self.assertEqual(bool(definition['live']), bool(definition['flashcards_live']))
 
     def test_retag_preview_preserves_other_fields_and_mirrors(self):
         sample = {'ID':'FC-SEC-001','Exams':'S6=F3; S7=F3','Term':'Fixture term','Definition':'A temporary definition.',
@@ -108,10 +109,20 @@ class SIE(unittest.TestCase):
             cards.reset_validation();cards.validate(str(path))
             self.assertEqual(not cards.errors,valid,cards.errors)
 
-    def test_hidden_setup_build_has_no_public_sie_quiz(self):
-        target=Path('fixture')
+    def _fixture_with_flags(self, name, value):
+        target=Path(name)
         shutil.copytree(ROOT/'site',target/'site',ignore=shutil.ignore_patterns('dist','__pycache__'))
+        config=target/'site/content/exams.json'
+        data=json.loads(config.read_text())
+        for d in data['securities_defs']:
+            if d['prefix']=='SIE': d['live']=value; d['flashcards_live']=value
+        config.write_text(json.dumps(data, indent=1))
         write_csv(target/'site/data/SIE_Bank.csv',self.sample())
+        return target
+
+    def test_hidden_setup_build_has_no_public_sie_quiz(self):
+        # Pre-launch state and the #584 rollback path: both flags off hides every public SIE surface.
+        target=self._fixture_with_flags('fixture', False)
         subprocess.run([sys.executable,str(target/'site/build.py')],check=True,stdout=subprocess.DEVNULL)
         dist=target/'site/dist'
         self.assertFalse((dist/'sie-practice-test.html').exists())
@@ -122,6 +133,19 @@ class SIE(unittest.TestCase):
         preview=dist/'flashcards/sie.html'
         self.assertIn('noindex',preview.read_text())
         self.assertNotIn('/flashcards/sie<',(dist/'sitemap.xml').read_text())
+
+    def test_live_flags_publish_sie_practice_cards_and_glossary(self):
+        # #584 launch state: both flags on publishes the hub, sitemap entries, the glossary filter and an indexable deck.
+        target=self._fixture_with_flags('live', True)
+        subprocess.run([sys.executable,str(target/'site/build.py')],check=True,stdout=subprocess.DEVNULL)
+        dist=target/'site/dist'
+        hub=(dist/'sie-practice-test.html').read_text()
+        self.assertNotIn('noindex',hub)
+        sitemap=(dist/'sitemap.xml').read_text()
+        self.assertIn('sie-practice-test',sitemap)
+        self.assertIn('/flashcards/sie',sitemap)
+        self.assertNotIn('noindex',(dist/'flashcards/sie.html').read_text())
+        self.assertIn('SIE',(dist/'glossary/securities.html').read_text())
 
     def test_section_pages_and_verified_row_threshold(self):
         target = Path('sections')
