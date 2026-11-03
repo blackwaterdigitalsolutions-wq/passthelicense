@@ -24,6 +24,33 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Series 7 opening-account batch
+
+Trevor directed continued issue work; the PR-cap override continues. All five
+prior implementation PRs #659/#660/#662/#663/#664 and notes #665 are merged.
+Main fea4f230 has the first question batch processed through S7-045 in identical
+mirrors. No held Codex PRs were open; Claude owns source-link PR #658.
+
+I claimed #634 before work. #667 adds only incoming/S7_Batch_2.csv: 55 original
+F2 questions, S7-046..100. It covers account records/ownership and authority,
+trusted contacts, CIP/AML/SAR, options and margin opening disclosures, privacy,
+day-trading approvals, account types and best-interest account recommendations.
+Exact official sources were read independently on November 3: 19 FINRA,
+SEC/Investor.gov and eCFR URLs; zero Secondary rows or gaps. Retirement-specific
+questions remain in #642. F4 margin calculations are not mixed into F2.
+
+Validation and duplicate scans pass, with no S7 warnings or cross-bank wording
+matches at 80%+. A temporary import produces 100 sequential rows (45 F1/55 F2),
+identical mirrors and archived batch. The 23 S7/securities/site/SIE Python tests,
+weighted Node fixtures, hidden build and link/asset checks pass. No canonical
+banks, ad inputs, generated output or launch flags are changed. status.py
+--guard was attempted but gh is absent; connector preflight found zero open
+content PRs. CI is tracked on #667; authors never merge.
+
+#635 must wait for #634 to merge/process before final IDs. #646's first card
+coverage follows processed #633/#634; it is not claimed or authored early.
+Please skip #634 while this review is pending. Launch #654 remains gated.
+
 ### 2026-11-02 -- Series 7 question batch and hidden site implementation
 
 Trevor requested a batch of issues and explicitly overrode the PR cap for this
