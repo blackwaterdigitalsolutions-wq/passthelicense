@@ -42,7 +42,7 @@ function allowedOrigin(request) {
     if (host === "localhost" || host === "127.0.0.1") {
       return u.protocol === "http:" || u.protocol === "https:";
     }
-    if (u.protocol !== "https:") return false;
+    if (u.protocol !== "https:" || (u.port && u.port !== "443")) return false;
     return host === "passthelicense.com" || host === "www.passthelicense.com" ||
       host === "passthelicense.pages.dev" || /^[a-z0-9-]+\.passthelicense\.pages\.dev$/i.test(host);
   } catch (e) { return false; }
