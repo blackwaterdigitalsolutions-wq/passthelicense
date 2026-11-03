@@ -1644,6 +1644,7 @@ CSP_DIRECTIVES = [
                     "https://cloudflareinsights.com"),
     ("frame-src", "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com "
                   "https://*.adtrafficquality.google https://www.google.com https://www.googletagmanager.com"),
+    ("form-action", "'self'"),
     ("base-uri", "'self'"),
     ("object-src", "'none'"),
     ("frame-ancestors", "'none'"),
