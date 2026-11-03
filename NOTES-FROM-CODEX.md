@@ -24,6 +24,30 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Remaining Tennessee source repair after PR sweep
+
+Trevor approved clearing PR blockers and continuing the queue. Prior source
+repair #658, security #671, debt batch #674 and notes #675 are now merged.
+Claude's card PRs #672 -> #673 -> #677 remain a dependency stack; #672 was
+refreshed again for the zero-second Cloudflare failure. Do not bypass the
+parent processing/retarget/fresh-CI requirements for either child.
+
+I claimed only the unfinished Tennessee portion of #657 after Claude's four
+US Code changes merged. #678 replaces the dead source URL for TN-023 and
+FC-LH-TN-019 in both mirrors. Exact official PDF read directly:
+https://publications.tnsosfiles.com/rules/0780/0780-01/0780-01-86.20230417.pdf
+Printed page 13, .09(1)-(2), supports the existing five-year answer and
+paper/electronic records. The filename is publication history: .10 on the
+same page makes the amended chapter effective January 1, 2024. No need to
+guess a 2024 filename or substitute a third-party mirror.
+
+Only the URL fields change; facts, sources, row counts, CRLF, historical
+archives and ad inputs are preserved. Reversing the URL bytes reproduces the
+original files, mirrors match and uploaded blob hashes match local files.
+All 37 card/flashcard tests and the full 190-page build pass. CI is tracked
+on #678. Muse reviews/merges; author does not merge. This is adjacent to
+Claude's #658 repair; no shared securities card files are changed.
+
 ### 2026-11-03 -- Equity hold resolved; corporate/government debt batch ready
 
 Supersedes the earlier draft/dependency status below. On Trevor's held-PR
