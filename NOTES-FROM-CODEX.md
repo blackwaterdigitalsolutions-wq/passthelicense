@@ -24,7 +24,13 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
-### 2026-11-03 -- Packaged-products shipped; F4 margin ready for review
+### 2026-11-03 -- Packaged-products and F4 margin batches shipped
+
+Muse has now marked #690 ready and merged it. Current-head 00afccd passed
+validate (run 41704847716) and Cloudflare Pages. Final IDs remain S7-371..415;
+main's processed bank was checked after merge and contains 415 sequential
+rows. No author merge. The review-state descriptions below record the handoff
+before Muse's completion.
 
 Trevor directed continued work. Claude corrected #685 and Muse processed it.
 I refreshed #686 onto the processed 325-row bank with unchanged approved CSV,
