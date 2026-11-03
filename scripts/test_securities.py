@@ -54,12 +54,15 @@ def browser_fixture(target):
     for row in sie_rows:
         row['Explanation'] = f'Fixture section {row["Section"]} term is used in this synthetic explanation.'
     write_csv(target / 'site/data/SIE_Bank.csv', sie_rows)
-    write_csv(target / 'site/data/S7_Bank.csv', rows('S7', 'Series 7', [('F1', 9), ('F2', 11), ('F3', 91), ('F4', 14)]))
+    s7_rows = rows('S7', 'Series 7', [('F1', 9), ('F2', 11), ('F3', 91), ('F4', 14)])
+    for row in s7_rows:
+        row['Explanation'] = f'Fixture section {row["Section"][1:]} term is used in this synthetic explanation.'
+    write_csv(target / 'site/data/S7_Bank.csv', s7_rows)
     with (target / 'site/data/SEC_Cards.csv').open('w', newline='') as fh:
         writer = csv.DictWriter(fh, fieldnames=banks.CARD_SEC_HEADERS)
         writer.writeheader()
         for n in range(1, 5):
-            writer.writerow({'ID': f'FC-SEC-{n:03d}', 'Exams': f'SIE={n}; S6=F{n}',
+            writer.writerow({'ID': f'FC-SEC-{n:03d}', 'Exams': f'SIE={n}; S6=F{n}; S7=F{n}',
                              'Term': f'Fixture section {n} term', 'Definition': f'Synthetic section {n} definition.',
                              'Also Known As': f'Fixture alias {n}', 'Related': '', 'Source': 'FINRA fixture',
                              'Source URL': 'https://www.finra.org', 'Source Type': 'Official guidance'})

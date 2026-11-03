@@ -46,10 +46,12 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   await page.goto(origin+'/flashcards/life-health.html');await page.waitForSelector('.fc-resume,.fc-picks');
   if(await page.locator('[data-act=discard]').count())await page.click('[data-act=discard]');
   assert.equal(await page.inputValue('#fc-st'),'TX','state choice is remembered');
-  await page.selectOption('#fc-st','OH');await page.waitForSelector('.fc-pick:has(input[value="state"])');
+  // The old state's pick card stays in the DOM until the new state renders, so wait for the text, not just the selector.
+  const pickHas=(re)=>page.waitForFunction(src=>new RegExp(src).test((document.querySelector('.fc-pick:has(input[value="state"]) small')||{}).textContent||''),re.source,{timeout:10000});
+  await page.selectOption('#fc-st','OH');await page.waitForSelector('.fc-pick:has(input[value="state"])');await pickHas(/2 cards/);
   assert.match(await text('.fc-pick:has(input[value="state"]) small'),/2 cards/);
   assert.match(await text('.fc-pick:has(input[value="all"]) small'),/17 cards/);
-  await page.selectOption('#fc-st','TX');await page.waitForSelector('.fc-pick:has(input[value="state"])');
+  await page.selectOption('#fc-st','TX');await page.waitForSelector('.fc-pick:has(input[value="state"])');await pickHas(/4 cards, 1 learned/);
   assert.match(await text('.fc-pick:has(input[value="state"]) small'),/4 cards, 1 learned/,'Texas mark survived');
   await page.selectOption('#fc-st','');
   assert.equal(await page.locator('input[value="state"]').count(),0);

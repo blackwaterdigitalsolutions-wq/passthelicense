@@ -850,7 +850,7 @@ def securities_study_links(d, p='', section=None):
     fd = next((fd for fd in FC_LIVE if fd['slug'] == d['slug']), None)
     if not fd:
         return ''
-    topic = next((t for t in fd['topics'] if t['key'] == section), None)
+    topic = next((t for t in fd['topics'] if t['key'] == slugify(section or '')), None)
     card_link = (f'<a class="btn ghost" href="{p}flashcards/{d["slug"]}.html'
                  f'{"#topic=" + topic["key"] if topic else ""}">'
                  f'{"Flashcards for this section" if section and topic else d["name"] + " flashcards"}</a>')
@@ -1645,6 +1645,7 @@ CSP_DIRECTIVES = [
     ("frame-src", "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com "
                   "https://*.adtrafficquality.google https://www.google.com https://www.googletagmanager.com"),
     ("base-uri", "'self'"),
+    ("form-action", "'self'"),
     ("object-src", "'none'"),
     ("frame-ancestors", "'none'"),
 ]
