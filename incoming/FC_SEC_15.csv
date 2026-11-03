@@ -1,0 +1,3 @@
+ID,Exams,Term,Definition,Also Known As,Related,Source,Source URL,Source Type
+FC-SEC-480,S7=F3,Books and records format rule,Required FINRA books and records must be kept in a format and medium that meets SEA Rule 17a-4.,,Books and records retention,FINRA Rule 4511(c),https://www.finra.org/rules-guidance/rulebooks/finra-rules/4511,Regulation
+FC-SEC-481,S7=F4,Payment on delivery transaction,A customer order settled through the customer's agent; the member must mark it POD or COD and confirm it by the end of the trade date.,Collect on delivery; POD; COD,Trade confirmation,FINRA Rule 11860(a),https://www.finra.org/rules-guidance/rulebooks/finra-rules/11860,Regulation
