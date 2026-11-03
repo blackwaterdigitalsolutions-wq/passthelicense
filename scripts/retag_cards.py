@@ -47,7 +47,9 @@ def retag(ids, exam, section, write=False):
             changes.append((row['ID'], before, row['Exams']))
     if write and changes:
         out = io.StringIO(newline='')
-        writer = csv.DictWriter(out, fieldnames=banks.CARD_SEC_HEADERS, lineterminator='\n')
+        # Keep the bank's existing line endings so the diff shows only the changed rows.
+        eol = '\r\n' if b'\r\n' in original else '\n'
+        writer = csv.DictWriter(out, fieldnames=banks.CARD_SEC_HEADERS, lineterminator=eol)
         writer.writeheader()
         writer.writerows(rows)
         payload = out.getvalue().encode('utf-8')
