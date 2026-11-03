@@ -31,6 +31,9 @@ assert.equal((await run({rating:'good'},database(),'http://preview.passthelicens
 // Local development allows http
 assert.equal((await run({rating:'good'},database(),'http://localhost')).status,200);
 assert.equal((await run({rating:'good'},database(),'http://127.0.0.1')).status,200);
+// Port check: reject origins with non-standard ports, allow explicit 443 or default
+assert.equal((await run({rating:'good'},database(),'https://passthelicense.com:8443')).status,403);
+assert.equal((await run({rating:'good'},database(),'https://passthelicense.com:443')).status,200);
 // Pages deployment subdomains allow valid https
 assert.equal((await run({rating:'good'},database(),'https://preview-123.passthelicense.pages.dev')).status,200);
 assert.equal((await run({rating:'good'},database(),'https://attacker-passthelicense.pages.dev')).status,403);
