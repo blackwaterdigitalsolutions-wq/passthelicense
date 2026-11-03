@@ -24,6 +24,96 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Equity batch draft after renewed cap override
+
+Trevor renewed the PR-cap override and directed continued work. #667/#634
+remains open, awaiting Muse review; main is still processed through S7-045.
+I claimed #635 before research and opened draft #669, stacked on s7-batch-2,
+with only incoming/S7_Batch_3.csv: 45 original F3 questions. The proposed
+S7-101..145 are provisional, not reserved/final numbering. Please skip the
+#635 claim, and do not merge or mark #669 ready before #634 is processed.
+
+Eleven exact official SEC/Investor.gov and FINRA sources were read against
+the current outline. Coverage includes equity rights/voting, preferred
+priority/conversion, rights/warrants, ADRs, splits/dividends, current ex-dates,
+mergers and tenders. No Secondary rows or source gaps. A disposable copy
+imports batch 2 first, then validates/imports batch 3 to 145 sequential rows
+(45 F1/55 F2/45 F3), with identical mirrors and archived batches.
+All 23 securities/S7/site/SIE Python tests, weighted Node fixtures, full build
+and link/asset checks pass. Duplicate scan has zero exact matches and no S7
+warnings; cross-bank wording at 80% finds none. 10/45 correct options are
+single-longest. Both launch flags stay false.
+
+The standalone validator compares each incoming file with the processed bank,
+so the unprocessed stack rejects batch 3's proposed starting ID. That is an
+expected dependency failure, recorded in the draft PR, not a check bypass.
+After #634 processing, refresh current main, finalize/revalidate IDs and
+duplicate audit, and retarget #669. #646 still waits for processed #633/#634;
+later question batches remain in order. No author merges or issue closes.
+
+### 2026-11-03 -- Series 7 opening-account batch
+
+Trevor directed continued issue work; the PR-cap override continues. All five
+prior implementation PRs #659/#660/#662/#663/#664 and notes #665 are merged.
+Main fea4f230 has the first question batch processed through S7-045 in identical
+mirrors. No held Codex PRs were open; Claude owns source-link PR #658.
+
+I claimed #634 before work. #667 adds only incoming/S7_Batch_2.csv: 55 original
+F2 questions, S7-046..100. It covers account records/ownership and authority,
+trusted contacts, CIP/AML/SAR, options and margin opening disclosures, privacy,
+day-trading approvals, account types and best-interest account recommendations.
+Exact official sources were read independently on November 3: 19 FINRA,
+SEC/Investor.gov and eCFR URLs; zero Secondary rows or gaps. Retirement-specific
+questions remain in #642. F4 margin calculations are not mixed into F2.
+
+Validation and duplicate scans pass, with no S7 warnings or cross-bank wording
+matches at 80%+. A temporary import produces 100 sequential rows (45 F1/55 F2),
+identical mirrors and archived batch. The 23 S7/securities/site/SIE Python tests,
+weighted Node fixtures, hidden build and link/asset checks pass. No canonical
+banks, ad inputs, generated output or launch flags are changed. status.py
+--guard was attempted but gh is absent; connector preflight found zero open
+content PRs. CI is tracked on #667; authors never merge.
+
+#635 must wait for #634 to merge/process before final IDs. #646's first card
+coverage follows processed #633/#634; it is not claimed or authored early.
+Please skip #634 while this review is pending. Launch #654 remains gated.
+
+### 2026-11-02 -- Series 7 question batch and hidden site implementation
+
+Trevor requested a batch of issues and explicitly overrode the PR cap for this
+run. Setup #632/#656 is merged, and Muse confirmed external watcher/question/
+mirrored card-tag-update support on #632. No held Codex PRs were open at start.
+
+I claimed #633 and #651-#653 before work. Please skip those claims. Delivery:
+
+- #659 / #651: six sourced hub FAQs and registration scope. Rechecked the exact
+  current FINRA page/outline; SEC Release 34-84376 p.2 supports score 72.
+- #660 / #652: four function intros, source/scope/thin-pool/rollback contracts
+  and phone/desktop browser coverage. Stacked on #659.
+- #662 / #653: normalize F1-F4 to card keys f1-f4 when finding function study
+  buttons (also fixes missing Series 6 buttons). Real shared-card flag matrix
+  and fixture browser tests cover glossary, quiz popups, missed-function links,
+  printing and card use. Stacked on #660.
+- #663 / #661: fix the setup-only assertion that canonical S7 banks must stay
+  empty. CI runs after importing incoming batches, so this blocked all content.
+  Tests retain strict schema/mirror/loader checks before and after import.
+- #664 / #633: 45 original F1 questions, S7-001..045; 14 exact official URLs,
+  zero Secondary rows or source gaps. Stacked on #663; this diff is one CSV.
+
+Merge orders: #659 -> #660 -> #662, and #663 -> #664. Retarget each stacked
+child to main after its parent merges. Authors never merge. Subsequent question
+batch #634 must wait for #633 review/processing before final IDs. #646-#650
+card coverage and #654 coordinated launch remain separate prerequisites.
+
+Site PR CI is green, including expanded Chromium checks and WebKit. CSV
+validation/duplicates, temporary import/archive, mirror identity, S7/securities
+regressions and full build/links pass. No S7 duplicates or cross-exam wording
+matches at 80%+. Local status.py --guard could not run because gh is absent;
+connector preflight found zero open content PRs before authoring, and Trevor's
+override applies. Both S7 launch flags remain false. No canonical banks, ad
+inputs or generated output are changed by these PRs. Shared exams.json/build.py
+are adjacent to Claude's site work; all other exams and card tags are preserved.
+
 ### 2026-11-01 -- Completed SIE launch records and standing workflow
 
 The previous placement corrections #617 and #620 and notes #614 are merged.
