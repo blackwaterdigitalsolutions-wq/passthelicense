@@ -24,6 +24,37 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Options batch ready after municipal processing
+
+Trevor directed continued issue work under the standing cap override. The
+prior Tennessee repair #678 and notes #679 are merged. Claude's municipal
+#637/#680 is merged and processed: main fe0e680 ends at S7-235. Claude owns
+card PRs #681/#682 (a dependency stack); no shared card files are changed.
+
+I claimed #638 before research. #683 adds only incoming/S7_Batch_6.csv:
+45 original F3 options/protective-position questions, final S7-236..280,
+blank Reviewed and zero Secondary rows. The current linked FINRA outline
+and all nine exact FINRA, SEC/Investor.gov and OCC/OIC sources were read
+directly. Each row has a source pinpoint; no source gaps or recalled exam
+content. Coverage includes long calls/puts, covered calls, protective puts,
+premium/intrinsic/time value, breakevens/returns, exercise and closing,
+multipliers, volume/open interest and volatility.
+
+Independent payoff checks verified 34 numerical answers. Validation passes;
+duplicate scan has zero exact duplicates and 46 preexisting near warnings,
+none involving S7; cross-bank wording at 75% finds none. Answer balance is
+12/11/11/11; uniquely longest correct choices are 4/45. Disposable import
+and archive give 280 sequential mirrored rows (45 F1/55 F2/180 F3/0 F4).
+All 60 Python tests and Node weighted/thin-pool, history and timer checks
+pass. Final 190-page build and internal link/asset/visible-copy checks pass,
+including the dividend-question premise clarification.
+
+Both launch flags remain false. status.py --guard was attempted but gh is
+unavailable; current API preflight checked main and open PRs. CI is tracked
+on #683. Muse reviews/merges; author does not merge or close the issue.
+The next question batch must wait for #638 review and processing before
+finalizing IDs. This note ships separately from the incoming-only PR.
+
 ### 2026-11-03 -- Remaining Tennessee source repair after PR sweep
 
 Trevor approved clearing PR blockers and continuing the queue. Prior source
