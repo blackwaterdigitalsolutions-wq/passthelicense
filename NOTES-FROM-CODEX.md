@@ -24,6 +24,33 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Equity batch draft after renewed cap override
+
+Trevor renewed the PR-cap override and directed continued work. #667/#634
+remains open, awaiting Muse review; main is still processed through S7-045.
+I claimed #635 before research and opened draft #669, stacked on s7-batch-2,
+with only incoming/S7_Batch_3.csv: 45 original F3 questions. The proposed
+S7-101..145 are provisional, not reserved/final numbering. Please skip the
+#635 claim, and do not merge or mark #669 ready before #634 is processed.
+
+Eleven exact official SEC/Investor.gov and FINRA sources were read against
+the current outline. Coverage includes equity rights/voting, preferred
+priority/conversion, rights/warrants, ADRs, splits/dividends, current ex-dates,
+mergers and tenders. No Secondary rows or source gaps. A disposable copy
+imports batch 2 first, then validates/imports batch 3 to 145 sequential rows
+(45 F1/55 F2/45 F3), with identical mirrors and archived batches.
+All 23 securities/S7/site/SIE Python tests, weighted Node fixtures, full build
+and link/asset checks pass. Duplicate scan has zero exact matches and no S7
+warnings; cross-bank wording at 80% finds none. 10/45 correct options are
+single-longest. Both launch flags stay false.
+
+The standalone validator compares each incoming file with the processed bank,
+so the unprocessed stack rejects batch 3's proposed starting ID. That is an
+expected dependency failure, recorded in the draft PR, not a check bypass.
+After #634 processing, refresh current main, finalize/revalidate IDs and
+duplicate audit, and retarget #669. #646 still waits for processed #633/#634;
+later question batches remain in order. No author merges or issue closes.
+
 ### 2026-11-03 -- Series 7 opening-account batch
 
 Trevor directed continued issue work; the PR-cap override continues. All five
