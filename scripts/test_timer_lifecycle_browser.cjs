@@ -12,13 +12,15 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
  assert.match(await page.locator('[data-wrap=timer]').innerText(),/Save and leave pauses it/);
  await page.locator('[data-act=start]').click();await page.locator('[data-k="0"]').click();
  const remaining=async()=>{const t=await page.locator('[data-r=timer]').innerText();const m=/(\d+):(\d+) left/.exec(t);assert.ok(m,t);return +m[1]*60 + +m[2];};
+ // The fake clock keeps running in real time between steps, so a read can land one tick later than the exact value.
+ const withinOneSecond=(got,want,label)=>assert.ok(got<=want&&got>=want-1,label+': expected '+want+' or '+(want-1)+' left, got '+got);
  const snapshot=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
  // A second tab is foregrounded while the timed test stays open.
  const other=await context.newPage();await other.goto(origin+'/');await other.bringToFront();
- const before=await remaining();await page.clock.fastForward(30_000);await page.bringToFront();assert.equal(await remaining(),before-30);await other.close();
+ const before=await remaining();await page.clock.fastForward(30_000);await page.bringToFront();await withinOneSecond(await remaining(),before-30,'foreground');await other.close();
  await page.locator('[data-act=quit]').click();await page.locator('[data-act=leave-save]').click();
  let saved=await snapshot();await page.clock.fastForward((saved.lim+60)*1000);
- await page.locator('[data-act=resume]').click();assert.equal(await remaining(),saved.lim-Math.floor(saved.el/1000));
+ await page.locator('[data-act=resume]').click();await withinOneSecond(await remaining(),saved.lim-Math.floor(saved.el/1000),'resume');
  // Each real lifecycle stashes on pagehide and resumes after a long wall-clock gap.
  for(const life of ['navigation','reload','tab closure','browser closure']){
   if(life==='navigation'){await page.goto(origin+'/');await page.clock.fastForward(3_600_000);await page.goto(origin+path);}
@@ -32,7 +34,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
    context.reopenedBrowser=reopened;
   }
   await page.locator('[data-act=resume]').waitFor();saved=await snapshot();await page.locator('[data-act=resume]').click();
-  assert.equal(await remaining(),saved.lim-Math.floor(saved.el/1000),life);
+  await withinOneSecond(await remaining(),saved.lim-Math.floor(saved.el/1000),life);
  }
  assert.deepEqual(errors,[]);await context.reopenedBrowser.close();console.log('Timer page lifecycle checks passed.');
 })().catch(e=>{console.error(e);process.exit(1);});
