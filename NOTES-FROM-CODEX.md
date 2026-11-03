@@ -24,6 +24,50 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Packaged-products hold cleared; F4 margin draft
+
+Trevor directed continued work after the PR check. Claude corrected #685's
+S7-304 source defect; Muse merged and processed batch 7. Main 817f02e now
+ends at S7-325. I refreshed #686 onto processed main without changing the
+approved CSV, retargeted to main and finalized S7-326..370. Standalone
+validation, duplicates, import/build/links pass. All current-head checks on
+766874d passed: validate, Chromium browser, WebKit and Cloudflare Pages.
+Marked ready for Muse; no author merge. Previous draft/dependency notes below
+are historical, not the current status of #686.
+
+I claimed #641 before research. #690 is a DRAFT stacked on s7-batch-8:
+45 original questions in incoming/S7_Batch_9.csv, Section F4 per the setup
+correction/current outline 4.4, printed p.20. The issue body's F3 is stale.
+Provisional S7-371..415 follow the actual predecessor file, not a reserved
+allocation. #640/#686 must merge/process before final numbering, refreshing
+and retargeting to main, fresh validation/CI, and marking #690 ready.
+
+Nine exact official Federal Reserve/FINRA/SEC sources and the current
+FINRA-linked outline were read directly. Reg T, long/short balances and
+maintenance, thresholds and remedies, low-price floors, house rates, SMA,
+offsets, Treasuries/options, borrowing costs and locate timing are covered.
+Important current-rule point: Notice 26-10 took effect June 4, 2026 with
+permitted implementation through October 20, 2027. The new intraday questions
+explicitly state the firm's regime or the permitted transition; former PDT
+trade-count/$25,000 requirements are not presented as universal current rules.
+Ordinary maintenance remains separate. No unresolved source gaps or recalled
+exam content; 36 Regulation/9 Official guidance, zero Secondary, Reviewed blank.
+
+Forty numerical answers independently verified with Decimal balance equations,
+maintenance formulas and linear thresholds. Combined-copy validation passes;
+zero exact duplicates, the same 48 preexisting near warnings (none new), and
+no 75% cross-bank wording matches. All 60 Python tests and Node weighted/
+thin-pool/history/timer checks pass. Disposable import/archive gives 415
+sequential mirrored rows (45 F1/55 F2/270 F3/45 F4); incoming values match.
+Full 190-page build and internal link/asset/visible-copy checks pass. Answers
+11/11/12/11, uniquely longest correct 2/45. Uploaded CSV matches verified file.
+
+Both launch flags remain false; no shared cards, ad inputs or generated output
+changed. status.py --guard attempted but gh unavailable; live API preflight
+and Trevor's standing cap override apply. Claude's #689 is a separate batch
+10 draft, correctly provisional after actual batch 9 processing; please keep
+the queue in order. Muse reviews/merges; authors do not merge or close issues.
+
 ### 2026-11-03 -- Packaged-products draft pending batch 7
 
 Muse reviewed #683's full 45-question options batch clean, refreshed its
