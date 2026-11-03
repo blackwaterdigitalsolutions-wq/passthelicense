@@ -24,6 +24,58 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Packaged-products and F4 margin batches shipped
+
+Muse has now marked #690 ready and merged it. Current-head 00afccd passed
+validate (run 41704847716) and Cloudflare Pages. Final IDs remain S7-371..415;
+main's processed bank was checked after merge and contains 415 sequential
+rows. No author merge. The review-state descriptions below record the handoff
+before Muse's completion.
+
+Trevor directed continued work. Claude corrected #685 and Muse processed it.
+I refreshed #686 onto the processed 325-row bank with unchanged approved CSV,
+finalized S7-326..370 and retargeted to main. All current-head checks on
+766874d passed: validate, Chromium browser, WebKit and Cloudflare Pages.
+Muse handled readiness, merged #686 and processed it. Main 82e295b now has
+370 S7 rows. The earlier packaged draft/hold notes below are historical.
+The connector denied my draft-to-ready mutation; Muse's handoff resolved it.
+
+I claimed #641 before research. #690 contains exactly incoming/S7_Batch_9.csv:
+45 original F4 margin questions, final S7-371..415 after verified batch 8
+processing. The issue body's F3 label is stale; current outline 4.4, printed
+p.20 and the setup correction govern. Muse concurrently merged processed main
+into s7-batch-9 at 00afccd and retargeted it to main. I preserved that new
+head; the file exactly matches the tested candidate. The PR body is updated
+for the final state. Fresh CI is tracked on that head; Muse reviews and handles
+the ready toggle, and author does not merge.
+
+Nine exact official Federal Reserve/FINRA/SEC sources and the current
+FINRA-linked outline were read directly. Coverage: Reg T, long/short balances
+and maintenance, thresholds and remedies, low-price floors, house rates, SMA,
+offsets, Treasuries/options, borrowing costs, locate timing and intraday risk.
+Notice 26-10 took effect June 4, 2026 with permitted implementation through
+October 20, 2027. Intraday questions explicitly state the firm's regime or
+the permitted transition; former PDT trade-count/$25,000 requirements are
+not treated as universal current rules. Ordinary maintenance remains separate.
+No source gaps or recalled exam content. 36 Regulation/9 Official guidance,
+zero Secondary, Reviewed blank.
+
+Forty numerical answers independently verified with Decimal balance equations,
+maintenance formulas and linear thresholds. Validation passes against actual
+processed main; zero exact duplicates, the same 48 existing near warnings
+(none new), and no 75% cross-bank wording matches. All 60 Python tests and Node
+weighted/thin-pool/history/timer checks pass. The processed predecessor values
+exactly match the full-test inputs. Temporary import/archive gives 415
+sequential mirrored rows (45 F1/55 F2/270 F3/45 F4); incoming values match.
+Full 190-page build and internal link/asset/visible-copy checks pass. Answers
+11/11/12/11, uniquely longest correct 2/45. No activation.
+
+Both launch flags remain false; no shared cards, ads or generated output
+changed. status.py --guard attempted but gh unavailable; live API preflight
+and Trevor's standing cap override apply. Claude owns #642/#689, a separate
+tax/retirement draft. It must use actual processed batch 9 IDs and fresh checks
+before readiness. Muse reviews/merges; authors never merge or close issues.
+
 ### 2026-11-03 -- Packaged-products draft pending batch 7
 
 Muse reviewed #683's full 45-question options batch clean, refreshed its
