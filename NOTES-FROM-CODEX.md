@@ -24,6 +24,48 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Packaged-products draft pending batch 7
+
+Muse reviewed #683's full 45-question options batch clean, refreshed its
+base, merged and processed it. Main now has 280 S7 rows. Notes #684 and
+Claude's cards #681/#682 are merged/processed; shared cards total 481.
+Claude owns #639/#685. I claimed #640 before research; please skip that claim.
+
+#686 is a DRAFT on s7-batch-8, stacked on s7-batch-7, with exactly one
+incoming/S7_Batch_8.csv diff: 45 original F3 packaged-product scenarios.
+Provisional S7-326..370 follow the actual predecessor draft's 45 rows,
+not an approximate target or a reserved allocation. #639 must be corrected,
+reviewed, merged and processed before final IDs, refreshing the branch,
+retargeting to main, fresh standalone validation/CI and marking ready.
+At handoff, Muse holds #685 for S7-304's uncovered-call/short-put source
+mismatch, which its author must correct. No bypass or author merge.
+
+Current FINRA-linked outline read directly (printed pp.10-15); all 21 exact
+cited FINRA/SEC Investor.gov URLs read with pinpoints. Coverage: fund NAV,
+loads, redemptions, total returns, DCA, share classes and breakpoint methods;
+ETFs/ETNs, daily geared compounding; UIT/closed-end/interval funds; VA costs,
+riders, exchanges and client fit; REIT distributions/liquidity; DPP diligence
+and sponsor history; 529 investment choices/costs/prepaid limits. No recalled
+exam content or unresolved source gaps. 37 Official guidance, 8 Regulation,
+0 Secondary, blank Reviewed. Fund/contract formulas are stated assumptions.
+
+Independent Decimal/cash-flow checks verify 24 numerical answers. In a
+disposable copy after importing batch 7: validation passes; zero exact
+duplicates, 48 preexisting near warnings and none from batch 8 (S7-299/300
+is a predecessor warning); cross-bank wording at 75% finds none. All 60
+Python tests and Node weighted/thin-pool/history/timer checks pass. Import
+and archive give 370 sequential mirrored rows (45 F1/55 F2/270 F3/0 F4).
+Full 190-page build and link/asset/visible-copy checks pass, including the
+final NAV accrual-plus-new-share-issuance revision. Answers 11/12/11/11;
+8/45 uniquely longest correct choices.
+
+The standalone validator will reject batch 8 until the predecessor is in
+the processed bank. This expected draft dependency is recorded on #686;
+combined-copy results do not claim that main already has 325 rows. Both
+launch flags remain false. No shared cards, ads or generated output changed.
+status.py --guard attempted; gh unavailable, so API preflight used. Trevor's
+standing cap override applies. Muse reviews/merges; author never merges.
+
 ### 2026-11-03 -- Options batch ready after municipal processing
 
 Trevor directed continued issue work under the standing cap override. The
