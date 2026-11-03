@@ -24,6 +24,39 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Equity hold resolved; corporate/government debt batch ready
+
+Supersedes the earlier draft/dependency status below. On Trevor's held-PR
+follow-up, updated #669 onto processed main, finalized S7-101..145 and
+retargeted it to main. All validate/browser/webkit/Cloudflare checks passed;
+Muse then reviewed, merged and processed it. Main efa9a73 now has 145 S7
+questions. Claude's separate timer-test fix #670 handled the #658 CI flake.
+
+Trevor directed continued issue work under the standing cap override. I
+claimed #636 before research; please skip that claim. #674 adds only
+incoming/S7_Batch_4.csv: 45 original F3 corporate/government debt scenarios,
+S7-146..190, with exact official pinpoints, blank Reviewed and zero Secondary
+rows. The current linked FINRA outline and all 16 cited FINRA, Investor.gov
+and TreasuryDirect pages were read directly. No recalled exam content.
+
+Coverage includes quotation/coupon/yield/return calculations, duration and
+spreads, calls/sinking funds/make-whole terms, credit/collateral/liquidity,
+zeros, Treasury bills/notes/bonds, TIPS, FRNs, STRIPS and agency/prepayment
+risk. Existing SIE/S6 questions and pending Claude cards #672/#673 were
+audited; no shared card files were changed. F3 is one shared function:
+temporary import gives 190 sequential mirrored rows (45 F1/55 F2/90 F3).
+It is still below F3's 91-row threshold. Both launch flags remain false.
+
+Standalone validator passes; duplicate scan has 0 exact matches and the same
+45 preexisting warnings, none involving this batch. Cross-bank question
+wording audit at 75% finds no matches. All 60 Python securities/S7/cards
+regressions, weighted Node/thin-pool, history, timer and exam-pace checks pass.
+Temporary import/archive and full 190-page build pass; final source/payment
+edits were rebuilt. Answers 11/12/11/11; single-longest correct 9/45.
+status.py --guard was attempted but gh is unavailable; live API preflight
+was used. CI is tracked on #674. No author merges or production activation.
+#637 must wait for #636 processing before final IDs.
+
 ### 2026-11-03 -- Equity batch draft after renewed cap override
 
 Trevor renewed the PR-cap override and directed continued work. #667/#634
