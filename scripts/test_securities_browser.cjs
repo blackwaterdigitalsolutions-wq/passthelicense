@@ -180,6 +180,34 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await seg('count','10');await seg('mode','exam');await seg('timer','on');await page.locator('[data-act=start]').click();
     assert.equal((await saved()).lim,1080);
     await page.unroute('**/q-series-7.js');
+    // #652: every S7 function uses its own pool, sources, clock and saved run.
+    await page.goto(origin+'/series-7-practice-test.html');
+    const s7Routes=await page.locator('.fnlist a').evaluateAll(as=>as.map(a=>a.getAttribute('href')+'.html'));
+    assert.equal(s7Routes.length,4);
+    for(const width of [320,1280]){
+      await page.setViewportSize({width,height:900});
+      for(let i=0;i<s7Routes.length;i++){
+        await page.goto(origin+'/'+s7Routes[i]);
+        await page.evaluate(()=>localStorage.clear());await page.reload();
+        await page.locator('[data-act=start]').waitFor();
+        assert.match(await page.locator('h1').innerText(),new RegExp('Series 7 F'+(i+1)+':'));
+        assert.match(await page.locator('.study').textContent(),/Source:/);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await seg('mode','exam');await seg('timer','on');
+        await page.locator('[data-act=start]').focus();await page.keyboard.press('Enter');
+        await page.locator('[data-v=quiz]').waitFor({state:'visible'});
+        const scoped=await saved(),bounds=[[1,9],[10,20],[21,111],[112,125]][i];
+        assert.ok(scoped.qs.length>0);
+        assert.ok(scoped.qs.every(q=>{const n=+q[0].slice(3);return n>=bounds[0]&&n<=bounds[1];}));
+        assert.equal(scoped.lim,scoped.qs.length*108);
+        await page.reload();await page.locator('[data-act=resume]').click();
+        assert.deepEqual((await saved()).qs,scoped.qs);
+        await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
+        await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
+        await page.locator('[data-act=review-go]').click();
+        assert.ok(await page.locator('.cite a').count()>0);
+      }
+    }
     assert.deepEqual(errors,[]);
     console.log('Series 6 browser: weights, 90-minute clock, resume, results, citations, function breakdown, thin pool, untimed practice and function pages passed.');
   }finally{await browser.close();}

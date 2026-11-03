@@ -270,22 +270,22 @@
     "F1": {
      "name": "Seeking business",
      "count": 9,
-     "blurb": "Review customer communications, promotion and the offering process."
+     "blurb": "Study how representatives seek business through customer contact, public communications and new offerings. Practice communication approvals, product advertising and the rules for describing services to prospective customers."
     },
     "F2": {
      "name": "Opening accounts",
      "count": 11,
-     "blurb": "Practice obtaining customer profiles, evaluating objectives and opening accounts."
+     "blurb": "Review the information needed to open an account: financial profile, investment objectives, registration, customer identification and account documentation. Include retirement account types, rollovers and distributions within this function."
     },
     "F3": {
      "name": "Investment information, recommendations and records",
      "count": 91,
-     "blurb": "Review products, investment analysis, recommendations, asset transfers and customer records."
+     "blurb": "Connect product features and risks with customer recommendations. Review equities, bonds, municipal securities, options and packaged products, along with investment analysis, taxation, asset transfers and records."
     },
     "F4": {
      "name": "Transaction instructions and processing",
      "count": 14,
-     "blurb": "Practice quotes, orders, settlement, dispute resolution and margin requirements."
+     "blurb": "Practice obtaining and verifying instructions, quotes, orders, execution, confirmations and settlement. This function also covers complaints and dispute resolution, plus margin requirements and calculations."
     }
    },
    "faqs": [
