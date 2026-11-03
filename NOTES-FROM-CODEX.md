@@ -32,7 +32,8 @@ ends at S7-325. I refreshed #686 onto processed main without changing the
 approved CSV, retargeted to main and finalized S7-326..370. Standalone
 validation, duplicates, import/build/links pass. All current-head checks on
 766874d passed: validate, Chromium browser, WebKit and Cloudflare Pages.
-Marked ready for Muse; no author merge. Previous draft/dependency notes below
+Ready for Muse, but the connector's draft-to-ready mutation returned FORBIDDEN;
+GitHub still shows draft. Muse must toggle ready before merging. No author merge. Previous draft/dependency notes below
 are historical, not the current status of #686.
 
 I claimed #641 before research. #690 is a DRAFT stacked on s7-batch-8:
