@@ -53,6 +53,12 @@ class CheckLinksTests(unittest.TestCase):
         (self.dist / 'assets' / 'logo.svg').unlink()
         self.assertIn('logo.svg', '\n'.join(check(self.dist)))
 
+    def test_csp_headers_contain_form_action(self):
+        headers_path = Path(__file__).resolve().parent.parent / 'site' / 'dist' / '_headers'
+        if headers_path.exists():
+            headers = headers_path.read_text(encoding='utf-8')
+            self.assertIn("form-action 'self'", headers)
+
 
 if __name__ == '__main__':
     unittest.main()

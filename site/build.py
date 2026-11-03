@@ -1645,6 +1645,7 @@ CSP_DIRECTIVES = [
     ("frame-src", "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com "
                   "https://*.adtrafficquality.google https://www.google.com https://www.googletagmanager.com"),
     ("base-uri", "'self'"),
+    ("form-action", "'self'"),
     ("object-src", "'none'"),
     ("frame-ancestors", "'none'"),
 ]
