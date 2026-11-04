@@ -981,6 +981,17 @@ div.exam.dim:hover{background:transparent}
 :root[data-theme="dark"] .hero-stats b{color:var(--ink)}
 .xsoon{margin:14px 0 0;color:var(--muted);font-size:15px}
 .xsoon .pill{margin:0 8px 0 0}
+/* Issue #701: on phones the home page shows each live exam as a compact row (name, then its links); the picker above
+   already carries the descriptions, so the pill, blurb and question count are dropped from these rows. */
+@media (max-width:600px){
+  .exams-home{grid-template-columns:1fr;gap:8px}
+  .exams-home .exam:not(.dim){padding:8px 14px;gap:2px;border-radius:10px;box-shadow:none}
+  .exams-home .exam:not(.dim) .pill,.exams-home .exam:not(.dim) p{display:none}
+  .exams-home .exam h3,.exams-home .exam h4{font-size:18px}
+  .exams-home .exam-links{padding-top:0;gap:2px 14px}
+  .exams-home .exam-links a{font-size:14px;padding:6px 0}
+  .exams-home .exam-links .btn{margin-bottom:0;background:none;border:0;color:var(--link);padding:6px 0;border-radius:0;box-shadow:none;text-decoration:underline}
+}
 /* Printable flashcards (issue #474): US Letter, term fronts and mirrored definition backs on alternating sheets,
    dashed cut lines, a small brand mark, no ads. Only html.print-cards prints them; on screen they never show. */
 .fc-print-open{margin-left:10px}

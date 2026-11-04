@@ -642,10 +642,11 @@ _other_soon = [t for t in COMING_SOON if SOON_FIELD.get(t[0]) not in {f['name'] 
 if _other_soon: FIELDS.append({'name': 'More exams', 'slug': 'more-exams', 'live': [], 'soon': _other_soon})
 LIVE_ENTRIES = [x for f in FIELDS for x in f['live']]
 
-def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False):
+def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, home=False):
     """Exam cards, one group per field. Each live card links its practice test, then its topics,
     state pages and flashcards where they exist. Coming-soon exams sit in their field as dashed cards,
-    or as one short line under the field with compact_soon (home page, to keep it short on phones)."""
+    or as one short line under the field with compact_soon (home page, to keep it short on phones).
+    home=True marks the groups so phones show each live exam as a compact row: name, then its links (issue #701)."""
     out = ''
     for f in FIELDS:
         cards = ''
@@ -662,7 +663,7 @@ def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False):
                 cards += f'<div class="exam dim"><span class="pill soon">Coming soon</span><{h}>{e(name)}</{h}><p>{e(d)}</p></div>'
         if cards or soon:
             out += (f'<div class="xfield" id="{f["slug"]}-exams"><{field_h} class="xfield-h">{e(f["name"])}</{field_h}>' +
-                    (f'<div class="exams">{cards}</div>' if cards else '') + soon + '</div>')
+                    (f'<div class="exams{" exams-home" if home else ""}">{cards}</div>' if cards else '') + soon + '</div>')
     return out
 
 def study_list(qs, show_source=False):
@@ -711,7 +712,6 @@ home_topic_links = ''.join(
     for x in EXAMS for line in x['all_lines'] for ts in [[t for t in TOPICS if t['line'] == line]] if ts) + ''.join(
     f'<a href="topics.html#{d["slug"]}">{e(d["name"])}<span>{plural(len(d["function_pages"]), _sec_unit(d))}, {plural(len(d["qs"]), "question")}</span></a>'
     for d in LIVE_SECURITIES if d['function_pages'])
-more_exams = f'More exams on the way: {e(_and(_soon_all))}. <a href="exams.html">See all exams</a>' if _soon_all else '<a href="exams.html">See all exams</a>'
 # Hero picker (issue #243, grouped by field in #612): choose the exam, then the state for exams with a
 # state step. quiz.js sends you to that exam's state page, or to the exam's general test when that state
 # (or that exam's state law) is not live yet. Exams without a state step go straight to their test and
@@ -747,8 +747,6 @@ sample_tabs = ('<div class="sample-tabs" role="group" aria-label="Sample questio
                        for i, (n, _) in enumerate(_samples)) + '</div>') if len(_samples) > 1 else ''
 samples_html = ''.join(f'<div class="sample" data-sample="{sid}" data-next="{nxt}"{" hidden" if i else ""}></div>'
                        for i, (_, (sid, nxt)) in enumerate(_samples))
-general_links = (f'Or go straight to the <a href="{MAIN["page"]}">general {e(MAIN["name"].lower())} practice test</a>.' if len(LIVE_ENTRIES) == 1 else
-                 'Or go straight to a practice test: ' + ', '.join(f'<a href="{x["page"]}">{e(x["name"])}</a>' for x in LIVE_ENTRIES) + '.')
 _n_questions = N_GEN + N_STATE + sum(len(d['qs']) for d in LIVE_SECURITIES)
 hero_stats = (f'<ul class="hero-stats"><li><b>{_n_questions:,}</b> practice questions</li>'
               f'<li><b>{len(LIVE_ENTRIES)}</b> {noun(len(LIVE_ENTRIES), "exam")}</li>' +
@@ -762,9 +760,9 @@ body = body_template('home.html',
     hero_stats=hero_stats,
     exam_pick=exam_pick, state_opts=state_opts,
     other_option='' if ALL_LISTED else '<option value="other">My state is not listed</option>',
-    general_links=general_links, sample_tabs=sample_tabs, samples_html=samples_html,
+    sample_tabs=sample_tabs, samples_html=samples_html,
     step2='<span class="stepn" aria-hidden="true">2</span>' if len(LIVE_ENTRIES) > 1 else '',
-    more_exams=more_exams, exam_cards=exam_cards('', compact_soon=True), state_law_all=state_law_all(''),
+    exam_cards=exam_cards('', compact_soon=True, home=True), state_law_all=state_law_all(''),
     testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
     state_sub=('General questions plus that state' + "'" + 's insurance laws, each one linked to the statute or regulation it comes from.' +
                (f' Securities exams such as the {_or(_sec_names)} are national, so they have no state version.' if _sec_names else '')),
