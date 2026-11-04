@@ -66,14 +66,24 @@ jobs:
             if curl -fsS http://127.0.0.1:8767/flashcards/life-health.html > /dev/null; then break; fi
             sleep 0.2
           done
-          PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_flashcards_browser.cjs
-          PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_glossary_browser.cjs
-          PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_termlinks_browser.cjs
-          PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_flashcards_wiring_browser.cjs
-          PTL_TEST_ORIGIN=http://127.0.0.1:8767 node scripts/test_flashcards_print_browser.cjs
+          # Run every script and report all failures at the end (issue #676).
+          failed=()
+          for test in test_flashcards_browser test_glossary_browser test_termlinks_browser test_flashcards_wiring_browser test_flashcards_print_browser; do
+            echo "Running scripts/$test.cjs"
+            if ! PTL_TEST_ORIGIN=http://127.0.0.1:8767 node "scripts/$test.cjs"; then
+              echo "::error::scripts/$test.cjs failed"
+              failed+=("$test")
+            fi
+          done
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "Failed scripts: ${failed[*]}"
+            exit 1
+          fi
       - name: Run browser regressions
         run: |
           set -euo pipefail
+          # Run every script and report all failures at the end (issue #676).
+          failed=()
           for test in scripts/test_*_browser.cjs scripts/test_quiz_accessibility.cjs scripts/test_focus_contrast.cjs; do
             if [ "$test" = scripts/test_webkit_browser.cjs ]; then continue; fi
             if [ "$test" = scripts/test_securities_browser.cjs ]; then continue; fi
@@ -83,8 +93,15 @@ jobs:
             if [ "$test" = scripts/test_flashcards_wiring_browser.cjs ]; then continue; fi
             if [ "$test" = scripts/test_flashcards_print_browser.cjs ]; then continue; fi
             echo "Running $test"
-            node "$test"
+            if ! node "$test"; then
+              echo "::error::$test failed"
+              failed+=("$test")
+            fi
           done
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "Failed scripts: ${failed[*]}"
+            exit 1
+          fi
 
   webkit:
     runs-on: ubuntu-latest
