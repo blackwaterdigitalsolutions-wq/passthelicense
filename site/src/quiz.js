@@ -453,12 +453,33 @@
     function r(name){return $('[data-r="'+name+'"]');}
     function focus(el){if(el&&!el.closest('[hidden]'))el.focus();}
     function focusQuestion(){focus(r('text'));}
+    // Keep the study answers out of an active attempt, with an explicit opt-in.
+    // Ad placeholders stay in place and are never controlled by this disclosure.
+    var study=[],studyToggle=document.createElement('button');
+    for(var sibling=root.nextElementSibling;sibling;sibling=sibling.nextElementSibling){
+      if(!sibling.matches('.ad-slot,script,style,noscript')){
+        if(!sibling.id)sibling.id=qid+'-study-'+study.length;
+        study.push({el:sibling,hidden:sibling.hidden});
+      }
+    }
+    studyToggle.type='button';studyToggle.className='linkbtn';studyToggle.hidden=true;
+    studyToggle.setAttribute('data-study-toggle','');
+    studyToggle.setAttribute('aria-controls',study.map(function(s){return s.el.id;}).join(' '));
+    if(study.length)root.insertAdjacentElement('afterend',studyToggle);
+    function setStudyVisible(visible){
+      study.forEach(function(s){s.el.hidden=s.hidden||!visible;});
+      studyToggle.setAttribute('aria-expanded',visible?'true':'false');
+      studyToggle.textContent=visible?'Hide study material':'Show study material';
+    }
+    studyToggle.addEventListener('click',function(){setStudyVisible(studyToggle.getAttribute('aria-expanded')!=='true');});
     function syncHist(){var ex=root.getAttribute('data-exam'),html=histHTML(ex);
       [['hist','hist'],['histcard','histbody']].forEach(function(p){var el=r(p[0]),body=r(p[1]);if(!el||!body)return;body.innerHTML=html;el.hidden=!html;});}
     function view(v){
       r('report').hidden=true;
       if(v==='setup'){syncSaved();syncResume();syncHist();}
       ['setup','quiz','results'].forEach(function(x){$('[data-v="'+x+'"]').hidden=x!==v;});
+      document.body.classList.toggle('quiz-active',v==='quiz');
+      studyToggle.hidden=v!=='quiz';setStudyVisible(v!=='quiz');
       document.documentElement.classList.toggle('print-results',v==='results'); // print mode (issue #356)
       var top=root.getBoundingClientRect().top; if(top<0||top>window.innerHeight*0.5) root.scrollIntoView({block:'start'});
       if(v==='setup')focus($('[data-act="resume"]')||$('[data-act="start"]'));
