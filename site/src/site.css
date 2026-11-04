@@ -567,6 +567,12 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
 .progress-label{margin:0 0 6px;font-size:14px;color:var(--muted)}
 .results-jump{margin:10px 0 0;font-size:15px}
 /* #703: one primary (Review), one secondary (Retry), then Copy and Start over as quiet text links on their own line */
+/* #706: caveats folded under the strip, quiet summary that still meets 44px tap height */
+.results-notes{margin:12px 0 0;border-top:1.5px solid var(--line)}
+.results-notes>summary{padding:12px 0;font-size:15px}
+.results-notes .fine{margin:0 0 10px}
+.results-notes .fine:last-child{margin-bottom:4px}
+@media print{.results-notes>summary{display:none}.results-notes>*{display:block!important}}
 .results-links{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 22px;margin:0}
 .results-links .linkbtn{padding:9px 0;color:var(--ink)}
 details.secondary{padding:0}
@@ -944,6 +950,8 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .fc-terms > div{padding:10px 0;border-top:1px solid var(--line-strong)}
 .fc-terms dt{font-weight:700}
 .fc-terms dd{margin:2px 0 0}
+.fc-more{margin:6px 0 14px}
+.fc-more > summary{cursor:pointer;font-weight:700;color:var(--link);padding:8px 0;min-height:44px;display:flex;align-items:center}
 
 
 /* Home page for every exam (issue #612): hero stats, exam picker grouped by field, sample toggle, exam cards by field */
@@ -1032,4 +1040,27 @@ div.exam.dim:hover{background:transparent}
   .tlist a span,.tlist .fn span,.states .ct,details.sect>summary span{white-space:normal;text-align:right}
   .spop{grid-template-columns:repeat(2,minmax(0,1fr))}
   .spop a{min-width:0;overflow-wrap:anywhere}
+}
+
+/* Keep the default test one action away; optional controls follow in a disclosure. */
+.setup-customize{margin-top:16px}
+.setup-customize > summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}
+.setup-customize[open] > summary{margin-bottom:10px}
+.setup-customize .fine:empty{display:none}
+.setup .setup-summary{margin:12px 0 16px}
+.hero-stats{margin:22px 0 0}
+.hero-lede-short{display:none}
+@media (max-width:600px){
+  .hero-lede-full{display:none}
+  .hero-lede-short{display:inline}
+  .hero{padding-top:24px}
+  .hero h1{font-size:34px;max-width:16ch}
+  .hero .lede{font-size:17px;margin:12px 0 16px}
+  .state-pick .xpick label{flex-basis:calc(50% - 8px)}
+  .state-pick .xpick .opts span{padding:8px}
+  .state-pick .xpick .opts small{display:none}
+}
+@media (min-width:601px){
+  .hero{padding-top:32px}
+  .hero .lede{margin:12px 0 16px}
 }

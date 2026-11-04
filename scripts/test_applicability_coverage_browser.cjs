@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Exercise the real published Texas batch, not injected applicability fixtures.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
@@ -13,7 +14,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
     Property:['PC-TX-001','PC-TX-002','PC-TX-011','PC-TX-013','PC-TX-014'],
     Casualty:['PC-TX-001','PC-TX-002','PC-TX-004','PC-TX-006','PC-TX-007','PC-TX-008']
   };
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
+  const seg=async(k,v)=>(await customize(page),page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click());
   const ids=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)).qs.map(q=>q[0]).sort());
   const submit=async()=>{await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();await page.locator('[data-v=results]').waitFor({state:'visible'});};
   for(const [line,want] of Object.entries(expected)){

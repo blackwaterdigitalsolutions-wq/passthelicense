@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Issue #356: study-sheet and results print modes, light and dark. Build and serve site/dist at localhost:8765, then run with Playwright.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
@@ -25,7 +26,7 @@ const shown=(page,sel)=>page.evaluate(s=>[...document.querySelectorAll(s)].some(
     // results: finish a test, type drafts, print
     await page.emulateMedia({media:'screen'});
     await page.goto(origin+'/life-health-practice-test.html');
-    await page.locator('.seg[data-key=mode] [data-val=exam]').click();
+    await customize(page);await page.locator('.seg[data-key=mode] [data-val=exam]').click();
     await page.locator('[data-act=start]').click();
     await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
     await page.locator('[data-v=results]').waitFor({state:'visible'});
