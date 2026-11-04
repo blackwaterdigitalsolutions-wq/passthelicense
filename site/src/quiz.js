@@ -420,7 +420,7 @@
           '<div class="hint" data-r="hint" id="'+qid+'-help" hidden></div></div>'+
         '</div>'+
       '</div>'+
-      '<div data-v="results" hidden>'+
+      '<div data-v="results" hidden><div class="results-layout"><div class="results-main">'+
         '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl>'+
           '<details class="secondary results-notes" data-r="rnotes"><summary>About this score</summary><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></details></div></div></div>'+
         '<div class="ad-slot" data-ad="results"></div>'+
@@ -434,7 +434,7 @@
           '<button type="button" data-review="all" aria-pressed="false" aria-controls="'+qid+'-review-list"></button></div>'+
         '<p class="review-summary muted" data-r="review-summary" role="status"></p>'+
         '<ol class="review-list" id="'+qid+'-review-list" data-r="review"></ol></div>'+
-        '<div class="card gap" data-r="brkcard"><h3 class="h-gap" data-r="brkhead" tabindex="-1">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div>'+
+        '</div><aside class="results-rail" aria-label="Topic scores"><div class="card gap" data-r="brkcard"><h3 class="h-gap" data-r="brkhead" tabindex="-1">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div></aside></div>'+
         '<details class="card gap secondary" data-r="histcard" hidden><summary>Score history on this device</summary><div data-r="histbody"></div></details>'+
         '<details class="card gap secondary" data-r="fbcard" hidden><summary>How was this test? (optional)</summary>'+
         '<div class="fb-row" data-r="fbbuttons"><button type="button" class="btn ghost" data-act="fb-good">Good</button>'+

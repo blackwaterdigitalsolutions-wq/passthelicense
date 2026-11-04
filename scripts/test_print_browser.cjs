@@ -32,6 +32,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
      review:visible('[data-r=revcard]')};
  });
  assert.deepEqual(result,{results:true,setup:false,controls:false,ads:false,review:true});
+ assert.ok(await page.locator('[data-r=rtitle]').boundingBox(),'result heading has a visible print ancestor');
  const pdf=await page.pdf({printBackground:true});
  assert.ok(pdf.length>5000,'a printable results document is produced');
  await browser.close();console.log('State study list and results print checks passed.');

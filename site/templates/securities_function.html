@@ -1,4 +1,6 @@
-<div class="wrap">
+<div class="wrap study-layout" data-study-layout="topic">
+  <div class="study-main">
+    <a class="rail-skip" href="#study-shortcuts">Skip to study shortcuts</a>
   <div class="page-head">
     {crumbs}
     <h1>{name}{section_prefix} {key}: {fname}</h1>
@@ -18,4 +20,6 @@
     </div>
     {study_links}
   </section>
+  </div>
+  <aside class="study-rail" id="study-shortcuts" tabindex="-1" data-study-rail aria-label="Study shortcuts" hidden><div class="study-rail-inner">{rail}</div></aside>
 </div>
