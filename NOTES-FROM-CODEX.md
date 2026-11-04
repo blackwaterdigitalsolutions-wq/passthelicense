@@ -69,7 +69,11 @@ adjacent to Claude's #700/#703/#706 and pending #714/#719/#720. Preserve the
 new wrappers, print selector and asset copy when refreshing. No bank,
 fact, flag, ad loader or generated-output edits; hidden ad order/visibility
 is preserved. The baseline print selector needed a .study-main exception
-so results would still print; both print regressions now pass.
+so results would still print. CI also exposed native hash-navigation and
+print-media event timing in the new regression: use URL/DOM waits, and
+restore state source links synchronously in beforeprint before capture.
+The strengthened native-PDF/print-restoration regression passed three
+consecutive local runs, plus both existing print suites.
 
 ### 2026-11-03 -- Phone explanation and quiz focus fixes (#699 / #705)
 
