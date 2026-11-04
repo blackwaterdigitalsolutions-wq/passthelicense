@@ -172,7 +172,10 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 :root:not([data-theme="dark"]) .band{background:linear-gradient(180deg,#eef1fb 0%,#f6f8fd 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 :root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .exam,:root:not([data-theme="dark"]) .spop a{box-shadow:4px 4px 0 rgba(29,43,107,.14)}
 :root:not([data-theme="dark"]) a.exam:hover,:root:not([data-theme="dark"]) .spop a:hover{background:#fffbe0;box-shadow:4px 4px 0 var(--hl-2)}
-:root:not([data-theme="dark"]) section.block > h2{background:linear-gradient(transparent 62%,rgba(255,225,77,.7) 62%);display:inline-block;padding:0 4px;margin-left:-4px}
+:root:not([data-theme="dark"]) section.block > h2{background:linear-gradient(transparent 62%,rgba(255,225,77,.7) 62%);display:inline;padding:0 4px;margin-left:-4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* audit #694 item 4: inline so each wrapped line gets its own highlight; inline drops the h2 bottom margin, so the next block carries it */
+:where(:root:not([data-theme="dark"]) section.block > h2) + *{margin-top:10px}
+section.block > h2 + .sub{margin-top:8px}
 :root:not([data-theme="dark"]) .page-head{background:linear-gradient(180deg,#f2f4fd 0%,#fff 100%);padding-left:0}
 :root:not([data-theme="dark"]) header.top{box-shadow:0 3px 0 var(--hl)}
 :root:not([data-theme="dark"]) .steps div::before{background:var(--hl);border-color:var(--ink)}
@@ -187,6 +190,7 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 .crumbs{font-size:14px;color:var(--muted)}
 .crumbs a{color:var(--muted)}
 section.block{margin:56px 0}
+.page-head + section.block{margin-top:24px}
 section.block > h2{margin-bottom:8px}
 section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .band{background:var(--wash);padding:8px 0;margin:56px 0}
@@ -220,7 +224,7 @@ section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .az a:hover{border-color:var(--ink);background:var(--wash)}
 
 /* exams */
-.exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
 .exam{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);text-decoration:none;color:var(--ink)}
 a.exam:hover{background:var(--wash)}
 .exam h2{font-size:22px;margin:0}
@@ -274,7 +278,10 @@ details.faq .cite{display:block}
 .sq{padding:20px 0;border-top:1px solid var(--line)}
 .sq .qt{font-weight:700;margin:0 0 8px}
 .sq ol{margin:0 0 10px;padding-left:24px;list-style:upper-alpha}
-.sq details summary{cursor:pointer;color:var(--link);font-weight:700;font-size:15px}
+.sq details summary{cursor:pointer;color:var(--link);font-weight:700;font-size:15px;list-style:none}
+.sq details summary::-webkit-details-marker{display:none}
+.sq details summary::before{content:"+";display:inline-block;width:1em;font-family:var(--head);font-weight:800}
+.sq details[open] summary::before{content:"\2212"}
 .sq details div{margin-top:10px;padding:12px 14px;border-left:4px solid var(--hl-2);background:var(--wash);font-size:16px}
 .sq details div b{color:var(--ok)}
 .cite{font-size:14px;color:var(--muted);margin-top:6px}
@@ -326,6 +333,13 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .seg button:hover{border-color:var(--muted)}
 .seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--hl);color:#141b3d}
 .seg button[aria-pressed="true"] small{color:#3d4565}
+.seg:not(:has(small)) button{flex:1 1 auto;min-width:56px;padding:11px 12px}
+@media (max-width:480px){
+  .seg:has(small) button{flex:1 1 100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;padding:10px 14px}
+  .seg:has(small) button small{margin-top:0;text-align:right}
+  .seg:not(:has(small)){gap:6px}
+  .seg:not(:has(small)) button{min-width:0;padding:10px 8px}
+}
 .select{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line-strong);background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
 .qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 10px;font-size:15px;color:var(--muted)}
 .qbar .quit{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;padding:0}
@@ -351,8 +365,10 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .explain .source{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 .explain .report{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
 .qnav{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
-.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
-@media (max-width:600px),(hover:none){.hint{display:none}}
+.hintwrap{margin-top:12px;text-align:center}
+.hintbtn{font-size:13px}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+@media (max-width:600px),(hover:none){.hintbtn{display:none}}
 .score{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .ring{--p:0;width:124px;height:124px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--wash) 0);display:grid;place-items:center;flex:none;border:2px solid var(--ink)}
 .ring div{width:96px;height:96px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-family:var(--head);font-size:30px;font-weight:800;border:2px solid var(--ink)}
@@ -550,6 +566,9 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
 /* Results: review first, secondary history and feedback as disclosures; honest progress label (issue #245) */
 .progress-label{margin:0 0 6px;font-size:14px;color:var(--muted)}
 .results-jump{margin:10px 0 0;font-size:15px}
+/* #703: one primary (Review), one secondary (Retry), then Copy and Start over as quiet text links on their own line */
+.results-links{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 22px;margin:0}
+.results-links .linkbtn{padding:9px 0;color:var(--ink)}
 details.secondary{padding:0}
 details.secondary>summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:16px;color:var(--muted);min-height:44px;box-sizing:border-box}
 details.secondary[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
@@ -573,8 +592,8 @@ details.secondary>:last-child{margin-bottom:18px}
 .sdir{margin-top:28px;border:2px solid var(--line);border-radius:14px;background:var(--paper)}
 .sdir > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 16px;cursor:pointer;list-style:none}
 .sdir > summary::-webkit-details-marker{display:none}
-.sdir > summary::before{content:"+";font-weight:700;width:1em;color:var(--link)}
-.sdir[open] > summary::before{content:"-"}
+.sdir > summary::before{content:"+";font-family:var(--head);font-weight:800;width:1em;color:var(--link)}
+.sdir[open] > summary::before{content:"\2212"}
 .sdir-h{font-family:var(--head);font-weight:800;font-size:19px}
 .sdir-sub{color:var(--muted);font-size:15px}
 .sdir > :not(summary){margin-left:16px;margin-right:16px}
@@ -774,6 +793,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .trust .cred{font-size:14px;color:var(--muted);margin-bottom:6px}
 #author{scroll-margin-top:80px}
 @media (max-width:480px){.trust{flex-direction:column;align-items:flex-start;gap:10px}}
+.home-author .trust p:last-child{max-width:70ch}
 
 /* Flashcards (issues #218, #466): phone first, one card on screen, big tap targets.
    While a deck is being studied (html.fc-studying) the page head, the lists below and the ad
@@ -791,7 +811,9 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .fc-pick-body{display:flex;flex-direction:column;gap:3px;height:100%;padding:12px 16px 14px;border:2px solid var(--line-strong);border-radius:14px;background:var(--paper);line-height:1.3}
 .fc-pick-body b{font-family:var(--head);font-size:17px}
 .fc-pick-body small{color:var(--muted);font-size:14px}
-.fc-pick input:checked + .fc-pick-body{border-color:var(--ink);background:var(--hl-soft);color:var(--hl-soft-ink);box-shadow:3px 3px 0 var(--ink)}
+.fc-pick input:checked + .fc-pick-body{border-color:var(--ink);background:var(--hl);color:#141b3d;box-shadow:3px 3px 0 var(--ink)}
+.fc-pick input:checked + .fc-pick-body .fc-mini{background:rgba(20,27,61,.18)}
+.fc-pick input:checked + .fc-pick-body .fc-mini i{background:#141b3d}
 .fc-pick input:checked + .fc-pick-body small{color:inherit}
 .fc-mini{display:block;height:6px;margin-top:6px;border-radius:3px;background:var(--wash);overflow:hidden}
 .fc-mini i{display:block;height:100%;background:var(--navy)}
@@ -815,9 +837,8 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 :root[data-theme="dark"] .fc-round{color:var(--hl)}
 .fc-card{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(260px,46vh,360px);margin:14px 0 8px;padding:34px 24px;
   border:2px solid var(--ink);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--ink);font:inherit;text-align:center;cursor:pointer;
-  touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .15s}
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 60%;will-change:transform}
 .fc-card[data-side="b"]{background:var(--wash)}
-.fc-card.fc-turn{transform:scaleX(.04)}
 .fc-face{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
 .fc-lab{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .fc-text{font-family:var(--head);font-weight:800;font-size:clamp(28px,7.4vw,42px);line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere}
@@ -847,7 +868,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
   .fc-picks{grid-template-columns:1fr}
   .fc-card{padding:28px 18px}
 }
-@media (prefers-reduced-motion:reduce){.fc-card,.fc-bar i{transition:none}.fc-card.fc-turn{transform:none}}
+@media (prefers-reduced-motion:reduce){.fc-card,.fc-bar i{transition:none}}
 @media print{.fc,.fc-hint{display:none!important}}
 
 /* Glossary pages (issues #218, #467). The A-Z list is plain HTML; glossary.js adds search, the exam filter and
@@ -861,7 +882,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .gl-chip{position:relative}
 .gl-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .gl-chip span{display:block;padding:7px 14px;border:2px solid var(--line-strong);border-radius:999px;background:var(--paper);font-size:15px;font-weight:700}
-.gl-chip input:checked + span{border-color:var(--ink);background:var(--hl-soft);color:var(--hl-soft-ink)}
+.gl-chip input:checked + span{border-color:var(--ink);background:var(--hl);color:#141b3d}
 .gl-chip input:focus-visible + span{outline:3px solid #141b3d;outline-offset:3px;box-shadow:0 0 0 3px #fff}
 .gl-tabs{display:flex;gap:6px}
 .gl-tabs button{padding:8px 18px;border:2px solid var(--line-strong);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
@@ -897,7 +918,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .gl-tl{columns:3 200px;column-gap:28px;margin:0;padding-left:18px}
 .gl-tl li{margin:0 0 3px;break-inside:avoid}
 @media (max-width:620px){
-  .gl-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  .gl-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}
   .gl-tabs button{flex:1}
   .gl-name{font-size:19px}
 }
@@ -947,6 +968,8 @@ div.exam.dim:hover{background:transparent}
 .exam-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:auto;padding-top:12px}
 .exam-links a{font-weight:700;font-size:15px}
 .exam-links .btn{padding:8px 14px;font-size:15px;color:#fff}
+.exam{container-type:inline-size}
+@container (max-width:400px){.exam-links .btn{flex-basis:100%;justify-content:center;text-align:center;margin-bottom:4px}}
 :root[data-theme="dark"] .hero-stats b{color:var(--ink)}
 .xsoon{margin:14px 0 0;color:var(--muted);font-size:15px}
 .xsoon .pill{margin:0 8px 0 0}
@@ -954,12 +977,12 @@ div.exam.dim:hover{background:transparent}
    already carries the descriptions, so the pill, blurb and question count are dropped from these rows. */
 @media (max-width:600px){
   .exams-home{grid-template-columns:1fr;gap:8px}
-  .exams-home .exam:not(.dim){padding:10px 14px;gap:2px;border-radius:10px;box-shadow:none}
+  .exams-home .exam:not(.dim){padding:8px 14px;gap:2px;border-radius:10px;box-shadow:none}
   .exams-home .exam:not(.dim) .pill,.exams-home .exam:not(.dim) p{display:none}
   .exams-home .exam h3,.exams-home .exam h4{font-size:18px}
   .exams-home .exam-links{padding-top:0;gap:2px 14px}
   .exams-home .exam-links a{font-size:14px;padding:6px 0}
-  .exams-home .exam-links .btn{background:none;border:0;color:var(--link);padding:6px 0;border-radius:0;box-shadow:none;text-decoration:underline}
+  .exams-home .exam-links .btn{margin-bottom:0;background:none;border:0;color:var(--link);padding:6px 0;border-radius:0;box-shadow:none;text-decoration:underline}
 }
 /* Printable flashcards (issue #474): US Letter, term fronts and mirrored definition backs on alternating sheets,
    dashed cut lines, a small brand mark, no ads. Only html.print-cards prints them; on screen they never show. */
