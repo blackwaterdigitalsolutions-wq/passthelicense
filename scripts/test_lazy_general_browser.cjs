@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Issue #402. State pages load a small ID index of the general bank and fetch the full bank only when
 // a test starts, saved misses are reviewed, or a saved run needs it. Serve site/dist on localhost:8765 first.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
@@ -59,7 +60,7 @@ const PATH='/states/california-life-and-health-practice-exam.html',BANK='/assets
 
   // 5. State-law-only sets never need the general bank.
   await open(true);
-  await page.locator('.seg[data-key=content] [data-val=state]').click();
+  await customize(page);await page.locator('.seg[data-key=content] [data-val=state]').click();
   await page.locator('[data-act=start]').click();
   await page.locator('[data-v=quiz]').waitFor({state:'visible'});
   assert.ok(!fetched.includes(BANK),'state-only set fetched the general bank');

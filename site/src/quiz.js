@@ -367,17 +367,20 @@
         list.map(function(it){return '<button type="button" data-val="'+esc(it[0])+'" aria-pressed="'+(String(opts[key])===it[0])+'">'+esc(it[1])+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</button>';}).join('')+'</div></div>';
     }
     var presentLines=lines.filter(function(l){return lineCount(l)>0;});
-    var h='<div class="card setup" data-v="setup"><h2>'+esc(title)+'</h2><div class="resume" data-r="resume" hidden></div>';
+    var h='<div class="card setup" data-v="setup"><h2>'+esc(title)+'</h2><div class="resume" data-r="resume" hidden></div>'+
+      '<p class="setup-summary" data-r="setup-summary" role="status" aria-live="polite"></p>'+
+      '<button type="button" class="btn block" data-act="start">Start practicing</button>'+
+      '<p class="warn loaderr" data-r="loaderr" role="alert" tabindex="-1" hidden></p>'+
+      '<details class="setup-customize" data-r="customize"><summary>Customize</summary>';
     var timerSeg='<div data-wrap="timer" hidden>'+seg('timer','Timer',[['on','Timed','Generic practice pace (72 sec/question)'],['off','Untimed','No clock']])+'<p class="muted">For timed tests, the clock keeps running while the test is open, including when you switch tabs. Save and leave pauses it. After navigating away, reloading, or closing the tab or browser, resume continues from the last saved time remaining.</p></div>';
     if(fixedSec){
       h+='<p class="sub">'+GEN.length+' questions on this '+(SEC?(SEC.section_label||'function'):'topic')+'. Practice mode shows the answer and explanation after each question.</p>';
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Scored at the end']])+timerSeg;
       h+=seg('count','Questions',[['10','10'],['25','25']].filter(function(it){return +it[0]<=GEN.length;}).concat([['all','All']]));
     } else {
-      h+='<p class="sub">Pick what to study and how you want to be quizzed.</p>';
       if(fixedState){
         var sn=STATES[fixedState]||fixedState, sc=statePool().length;
-        h+=seg('content','Questions from',[['mix','General + state law','General + '+sn+' law'],['state',sn+' law only',sc+' questions'],['general','General only',GEN.length+' questions']]);
+        h+=seg('content','Questions from',[['mix','General + '+sn+' law'],['state',sn+' law only',sc+' questions'],['general','General only',GEN.length+' questions']]);
       }
       if(presentLines.length>1){
         var ll=[['all',presentLines.join(' and '),lineCount('all')+' general questions']];
@@ -386,15 +389,12 @@
       }
       if(!fixedState&&stateCodes.length){
         h+='<div class="field"><label class="l" for="st-'+(mount.n=(mount.n||0)+1)+'">Add state law questions</label><select class="select" id="st-'+mount.n+'" data-key="state"><option value="">None, general questions only</option>'+
-          stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted mix-note">Mixed sets aim for about a quarter state law where eligible questions allow. See your actual mix below.</small></div>';
+          stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted mix-note">Mixed sets aim for about a quarter state law where eligible questions allow. See your actual mix above.</small></div>';
       }
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
       h+=seg('count','Questions',SEC?[['10','10'],['25','25'],['full','Full weighted set ('+SEC.questions+')'],['all','All practice questions']]:[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
     }
-    h+='<p class="setup-summary" data-r="setup-summary" role="status" aria-live="polite"></p>'+
-       '<button type="button" class="btn block" data-act="start">Start '+(fixedSec?'practicing':'test')+'</button>'+
-       '<p class="fine" data-r="availability"></p>'+
-       '<p class="warn loaderr" data-r="loaderr" role="alert" tabindex="-1" hidden></p>'+
+    h+='<p class="fine" data-r="availability"></p></details>'+
        '<div class="saved" data-r="saved" hidden></div><div class="histbox" data-r="hist" hidden></div></div>';
 
     root.innerHTML=h+
@@ -488,7 +488,7 @@
       if(paceLabel)paceLabel.textContent=SEC?'Practice allowance ('+SEC.minutes+' min per '+SEC.questions+' scored questions)':pace.known?'State exam pace ('+pace.seconds+' sec/question)':'Generic practice pace (72 sec/question)';
       if(SEC){var full=$('.seg[data-key="count"] [data-val="full"]');if(full)full.disabled=!securitiesSet(g,SEC).length;}
       var failed=pending&&!r('loaderr').hidden,set=pending?[]:selectedPool(g,s),n=set.length;
-      var msg=selectedLines().join(' and ')+': '+g.length+(SEC?'':' general')+(opts.state&&!fixedSec?' and '+s.length+' eligible state questions.':' questions.'); // issue #393: no state clause until a state is picked
+      var msg='';
       if(pending)msg+=failed?' State coverage could not load. Retry Start or choose another state.':' Loading state coverage...';
       else if(opts.state&&selectedLines().length<family.length){
         var total=SQ.filter(function(q){return q.st===opts.state;}).length;
@@ -497,7 +497,11 @@
         if(!s.length)msg+=' State law is unavailable for this line; mixed tests contain general questions only.';
       }
       r('availability').textContent=msg;
-      $('[data-act="start"]').disabled=!pending&&!n;
+      var start=$('[data-act="start"]');
+      start.disabled=!pending&&!n;
+      start.textContent='Start '+(n?'a '+n+'-question ':'')+
+        (fixedState?((STATES[fixedState]||fixedState)+' '):'')+
+        (opts.mode==='exam'?'exam-mode test':'practice test');
       var c=$('.seg[data-key="content"] [data-val="state"] small');if(c)c.textContent=s.length+' eligible questions';
       c=$('.seg[data-key="content"] [data-val="general"] small');if(c)c.textContent=g.length+' questions';
       var all=$('.seg[data-key="count"] [data-val="all"]');if(all)all.textContent='All ('+(pending?'...':selectedPool(g,s,'all').length)+')';

@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Build site/dist, serve it on localhost:8765, then run with Playwright installed.
 // Optional: PTL_TEST_ORIGIN, PTL_TEST_BROWSER_PATH, PTL_TEST_EVIDENCE_DIR.
 const {chromium}=require('playwright');
@@ -14,7 +15,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const root=page.locator('[data-quiz]'),question=root.locator('[data-r=text]'),radios=root.getByRole('radio');
   const focused=async selector=>assert.equal(await page.evaluate(s=>document.activeElement.matches(s),selector),true,'Focus: '+selector);
-  const seg=async(k,v)=>root.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
+  const seg=async(k,v)=>(await customize(page),root.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click());
   const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
   const qIndex=async()=>{const x=await saved();return x.i;};
   const go=async url=>{await page.goto(origin+url);await root.locator('[data-act=start]').waitFor();};
