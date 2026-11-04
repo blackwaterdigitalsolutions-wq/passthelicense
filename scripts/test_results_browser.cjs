@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Issue #233: results screen in a real browser. Build first, serve site/dist on 127.0.0.1:8765.
 // Optional: PTL_TEST_ORIGIN, PTL_TEST_BROWSER_PATH, PTL_TEST_SCREENSHOT_DIR.
 const {chromium}=require('playwright');
@@ -13,7 +14,7 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&!/ERR_FAILED/.test(m.text())&&errors.push(m.text()));
   await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
   const go=async p=>{await page.goto(origin+p);await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('[data-act=start]').waitFor();};
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();
+  const seg=async(k,v)=>(await customize(page),page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click());
   // #706 folds the caveats into "About this score"; it starts closed, so open it before reading the text
   const text=async()=>{assert.equal(await page.locator('[data-r=rnotes]').evaluate(d=>d.open),false,'caveats start folded');await page.locator('[data-r=rnotes] > summary').click();const t={};for(const k of ['rtitle','rsub','rscope','rtarget','rofficial'])t[k]=(await page.locator('[data-r='+k+']').innerText()).trim();t.all=Object.values(t).join(' | ');t.pct=await page.locator('[data-r=pct]').innerText().catch(()=>'');await page.locator('[data-r=rnotes]').evaluate(d=>{d.open=false;});return t;};
   const submit=async()=>{await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();await page.locator('[data-v=results]').waitFor({state:'visible'});};
@@ -97,7 +98,7 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   // Issue #354: a state chosen on the general route retains the same sourced
   // pass mark across save/resume; short and single-line sets stay non-comparable.
   await go('/life-health-practice-test.html');
-  await page.locator('[data-key=state]').selectOption('CA');
+  await customize(page);await page.locator('[data-key=state]').selectOption('CA');
   await seg('mode','exam');await seg('count','10');await seg('timer','off');
   await page.locator('[data-act=start]').click();
   await page.locator('[data-k="0"]').click();
@@ -112,7 +113,7 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   await page.locator('[data-act=start]').click();await submit();
   assert.equal((await text()).rofficial,t.rofficial,'equivalent short sets show the same official information');
   await go('/life-insurance-practice-test.html');
-  await page.locator('[data-key=state]').selectOption('CA');
+  await customize(page);await page.locator('[data-key=state]').selectOption('CA');
   await seg('mode','exam');await seg('count','25');await seg('timer','off');
   await page.locator('[data-act=start]').click();await submit();t=await text();
   assert.match(t.rofficial,/Official California life and health passing score: 60%\./,t.all);

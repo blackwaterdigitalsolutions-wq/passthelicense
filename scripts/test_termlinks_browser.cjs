@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Issues #218, #468: flashcard terms inside quiz explanations, and the flashcards line on the results screen.
 // Uses the flashcard fixture, where Property and Casualty flashcards are live and Series 6 flashcards are not:
 //   python3 scripts/test_flashcards.py --browser-fixture /tmp/ptl-fc-fixture
@@ -19,7 +20,7 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   // so the queued decorate() pass has run; frames() alone is for steps where the data is already loaded.
   const frames=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   const cardsLoaded=async()=>{await page.waitForFunction(()=>!!(window.FC&&window.FC['property-casualty']),null,{timeout:10000});await frames();};
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();
+  const seg=async(k,v)=>(await customize(page),page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click());
 
   // ---------- an exam without live flashcards gets nothing ----------
   await page.goto(origin+'/series-6-practice-test.html');await page.waitForSelector('[data-act=start]');

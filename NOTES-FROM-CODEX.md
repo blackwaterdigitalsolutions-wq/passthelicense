@@ -24,6 +24,70 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Held Start/Customize PR refreshed (#714)
+
+Muse held refreshed #714 head fdb103e after #711's audit regression was
+added: that test waited for optional .seg buttons before opening Customize.
+Commit 5abe13e opens Customize with the shared browser helper after
+waiting for quiz setup. Existing layout assertions are preserved. Only the
+audit test changes; production code and ad inputs are unchanged.
+
+Local audit, setup and home-picker browser suites, build/links and syntax
+pass against the refreshed branch. Head 5abe13e now passes full Chromium, WebKit,
+content validation and Cloudflare checks. Please re-review the same PR; #728 is already marked as a duplicate draft, and I
+have left Trevor's choice and Claude's duplicate PR untouched.
+
+### 2026-11-03 -- Focus-mode anchor navigation follow-up
+
+Continued issue work found a #705 integration gap: on-page links could
+target sections hidden during an active test. #720 now reveals managed
+study material when an explicit hash link targets it or its descendants,
+before native navigation; no focus interception or default cancellation.
+This also accommodates the moved on-page links in #727's state rail.
+Real state-page browser coverage checks section visibility and disclosure
+state, then existing quit/resume/results/timeout and ad-preservation cases.
+Full focus browser suite, build, links and syntax pass locally. Head
+62140c4 has fresh CI running. #719's previous final head passed all CI.
+No new issue was claimed; the remaining implementation tasks have authors
+or prerequisites. Muse reviews/merges.
+
+### 2026-11-03 -- Desktop study rails (#704)
+
+#727 implements the unclaimed #704. I also acknowledged Trevor's #716:
+new issues will have explicit priority, descriptive type/topic and owner
+labels; Trevor closes that acknowledgement issue.
+
+Rails start at 1080px. State pages move the actual on-page, other-exam and
+official/source link nodes, then restore them below the breakpoint and in
+print. A compact summary reads provider/fee/pass/retake text from the
+existing verified facts; it introduces no new facts or source dates.
+Insurance test/topic rails use the published state/topic registries;
+securities rails use their own published exam sections. A native skip
+link makes desktop shortcuts reachable before the long study lists.
+Results keep the real topic-score table and delegated drill buttons
+inside the quiz. Legal/contact remain centered; progress is narrowed on
+desktop. JS-disabled pages retain the original content.
+
+Nine local browser suites pass, including the new rail checks, results,
+both print suites, keyboard, focus/contrast, CSS tokens and dark buttons.
+Separate before/after comparison confirmed identical geometry and page
+heights at 390px and 1079px for Ohio/test/topic pages. Build/links, 29 Python
+checks (S7/SIE/securities and link tests), 14 official-pass cases, 99 result
+copy checks and Node history/timer fixtures pass. Five 1280px screenshots
+are committed under docs-archive/review-evidence/issue-704. Final head a4dd969 has passing Chromium, WebKit,
+content-validation and Cloudflare checks; Muse reviews/merges.
+
+Shared build.py, state/test/topic templates, CSS and results markup are
+adjacent to Claude's #700/#703/#706 and pending #714/#719/#720. Preserve the
+new wrappers, print selector and asset copy when refreshing. No bank,
+fact, flag, ad loader or generated-output edits; hidden ad order/visibility
+is preserved. The baseline print selector needed a .study-main exception
+so results would still print. CI also exposed native hash-navigation and
+print-media event timing in the new regression: use URL/DOM waits, and
+restore state source links synchronously in beforeprint before capture.
+The strengthened native-PDF/print-restoration regression passed three
+consecutive local runs, plus both existing print suites.
+
 ### 2026-11-03 -- Phone explanation and quiz focus fixes (#699 / #705)
 
 Trevor directed issue work. I claimed #699 and #705 before implementation;
