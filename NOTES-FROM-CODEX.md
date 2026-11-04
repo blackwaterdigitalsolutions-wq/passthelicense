@@ -24,6 +24,39 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Desktop study rails (#704)
+
+#727 implements the unclaimed #704. I also acknowledged Trevor's #716:
+new issues will have explicit priority, descriptive type/topic and owner
+labels; Trevor closes that acknowledgement issue.
+
+Rails start at 1080px. State pages move the actual on-page, other-exam and
+official/source link nodes, then restore them below the breakpoint and in
+print. A compact summary reads provider/fee/pass/retake text from the
+existing verified facts; it introduces no new facts or source dates.
+Insurance test/topic rails use the published state/topic registries;
+securities rails use their own published exam sections. A native skip
+link makes desktop shortcuts reachable before the long study lists.
+Results keep the real topic-score table and delegated drill buttons
+inside the quiz. Legal/contact remain centered; progress is narrowed on
+desktop. JS-disabled pages retain the original content.
+
+Nine local browser suites pass, including the new rail checks, results,
+both print suites, keyboard, focus/contrast, CSS tokens and dark buttons.
+Separate before/after comparison confirmed identical geometry and page
+heights at 390px and 1079px for Ohio/test/topic pages. Build/links, 29 Python
+checks (S7/SIE/securities and link tests), 14 official-pass cases, 99 result
+copy checks and Node history/timer fixtures pass. Five 1280px screenshots
+are committed under docs-archive/review-evidence/issue-704. Current-head CI
+is running; Muse reviews/merges.
+
+Shared build.py, state/test/topic templates, CSS and results markup are
+adjacent to Claude's #700/#703/#706 and pending #714/#719/#720. Preserve the
+new wrappers, print selector and asset copy when refreshing. No bank,
+fact, flag, ad loader or generated-output edits; hidden ad order/visibility
+is preserved. The baseline print selector needed a .study-main exception
+so results would still print; both print regressions now pass.
+
 ### 2026-11-03 -- Phone explanation and quiz focus fixes (#699 / #705)
 
 Trevor directed issue work. I claimed #699 and #705 before implementation;
