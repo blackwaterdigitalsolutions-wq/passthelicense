@@ -62,6 +62,31 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     }
   }
   await page.setViewportSize({width:320,height:900});
+  // Issue #730: state selection is a primary exam-page choice, even with
+  // Customize closed. Selecting a state must affect the actual default set.
+  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    await page.setViewportSize(viewport);
+    for(const route of ['/life-health-practice-test.html','/property-casualty-practice-test.html']){
+      await go(route);
+      const state=page.getByLabel('Add state law questions'),details=page.locator('[data-r=customize]');
+      assert.equal(await details.getAttribute('open'),null);
+      assert.equal(await state.isVisible(),true);
+      assert.equal(await state.evaluate(el=>!!el.closest('details')),false);
+      assert.equal(await state.evaluate(el=>!!(el.compareDocumentPosition(document.querySelector('[data-act=start]'))&Node.DOCUMENT_POSITION_FOLLOWING)),true);
+      await state.selectOption('NY');
+      await page.waitForFunction(()=>/This set:.*New York law/.test(document.querySelector('[data-r=setup-summary]').textContent));
+      assert.equal(await details.getAttribute('open'),null);
+      await verifyStart();
+      await state.selectOption('');
+      assert.ok(!(await summary()).includes('New York law'));
+      assert.equal(await details.getAttribute('open'),null);
+    }
+    for(const route of ['/states/ohio-life-and-health-practice-exam.html','/topics/life-annuities.html','/series-6-practice-test.html']){
+      await go(route);
+      assert.equal(await page.locator('[data-key=state]').count(),0);
+    }
+  }
+  await page.setViewportSize({width:320,height:900});
   await go('/states/new-york-property-and-casualty-practice-exam.html');
   await customize(page);
   assert.equal(await page.locator('.seg[data-key=content] [data-val=mix]').innerText(),

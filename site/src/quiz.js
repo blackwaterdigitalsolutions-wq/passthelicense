@@ -368,9 +368,14 @@
         list.map(function(it){return '<button type="button" data-val="'+esc(it[0])+'" aria-pressed="'+(String(opts[key])===it[0])+'">'+esc(it[1])+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</button>';}).join('')+'</div></div>';
     }
     var presentLines=lines.filter(function(l){return lineCount(l)>0;});
+    var stateField='';
+    if(!fixedSec&&!fixedState&&stateCodes.length){
+      stateField='<div class="field"><label class="l" for="st-'+(mount.n=(mount.n||0)+1)+'">Add state law questions</label><select class="select" id="st-'+mount.n+'" data-key="state"><option value="">None, general questions only</option>'+
+        stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted mix-note">Mixed sets aim for about a quarter state law where eligible questions allow. See your actual mix above.</small></div>';
+    }
     var h='<div class="card setup" data-v="setup"><h2>'+esc(title)+'</h2><div class="resume" data-r="resume" hidden></div>'+
       '<p class="setup-summary" data-r="setup-summary" role="status" aria-live="polite"></p>'+
-      '<button type="button" class="btn block" data-act="start">Start practicing</button>'+
+      stateField+'<button type="button" class="btn block" data-act="start">Start practicing</button>'+
       '<p class="warn loaderr" data-r="loaderr" role="alert" tabindex="-1" hidden></p>'+
       '<details class="setup-customize" data-r="customize"><summary>Customize</summary>';
     var timerSeg='<div data-wrap="timer" hidden>'+seg('timer','Timer',[['on','Timed','Generic practice pace (72 sec/question)'],['off','Untimed','No clock']])+'<p class="muted">For timed tests, the clock keeps running while the test is open, including when you switch tabs. Save and leave pauses it. After navigating away, reloading, or closing the tab or browser, resume continues from the last saved time remaining.</p></div>';
@@ -387,10 +392,6 @@
         var ll=[['all',presentLines.join(' and '),lineCount('all')+' general questions']];
         presentLines.forEach(function(l){ll.push([l,l+' only',lineCount(l)+' general questions']);});
         h+='<div data-wrap="line">'+seg('line','Exam',ll)+'</div>';
-      }
-      if(!fixedState&&stateCodes.length){
-        h+='<div class="field"><label class="l" for="st-'+(mount.n=(mount.n||0)+1)+'">Add state law questions</label><select class="select" id="st-'+mount.n+'" data-key="state"><option value="">None, general questions only</option>'+
-          stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted mix-note">Mixed sets aim for about a quarter state law where eligible questions allow. See your actual mix above.</small></div>';
       }
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
       h+=seg('count','Questions',SEC?[['10','10'],['25','25'],['full','Full weighted set ('+SEC.questions+')'],['all','All practice questions']]:[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
