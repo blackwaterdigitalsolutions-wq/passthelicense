@@ -39,6 +39,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   // No general bank: quiz.js renders an explicit failure instead of an inert Start button.
   await page.route('**/assets/q-life-health.js',r=>r.abort());
   await page.reload();
+  await page.locator('[data-quiz]').filter({hasText:/questions could not load/}).waitFor(); // quiz.js draws the failure after the asset request fails (#676)
   assert.match(await page.locator('[data-quiz]').innerText(),/questions could not load/);
   await page.unroute('**/assets/q-life-health.js');
   // JavaScript disabled: an explanation appears in the page HTML.
@@ -99,6 +100,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   assert.equal(await p.evaluate(()=>localStorage.getItem('ptl-feedback')),'1');
   const report=p.locator('[data-r=review] [data-report]').first();
   const id=await report.getAttribute('data-report');await report.click();
+  await p.locator('[data-r=report-id]').filter({hasText:id}).waitFor();
   assert.equal(await p.locator('[data-r=report-id]').innerText(),id);
   assert.equal(await p.locator('[data-r=report-note]').isVisible(),true);
   await p.locator('[data-r=report-note]').fill('The explanation seems unclear.');
