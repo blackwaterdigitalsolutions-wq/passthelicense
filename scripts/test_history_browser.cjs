@@ -2,6 +2,7 @@
 // Optional: PTL_TEST_ORIGIN, PTL_TEST_BROWSER_PATH, PTL_TEST_SCREENSHOT_DIR.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const fs=require('node:fs');
 const path=require('node:path');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
@@ -15,7 +16,7 @@ if(screenshotDir)fs.mkdirSync(screenshotDir,{recursive:true});
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
   const go=async path=>{await page.goto(origin+path);await page.locator('[data-act=start]').waitFor();};
-  const seg=async(key,val)=>page.locator('.seg[data-key="'+key+'"] button[data-val="'+val+'"]').click();
+  const seg=async(key,val)=>{await openSetup(page);return page.locator('.seg[data-key="'+key+'"] button[data-val="'+val+'"]').click();};
   const finish=async()=>{await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();await page.locator('[data-v=results]').waitFor({state:'visible'});return page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-history')).at(-1));};
   await go('/life-health-practice-test.html');
   await seg('mode','exam');await seg('count','10');await seg('line','Life');await seg('timer','off');

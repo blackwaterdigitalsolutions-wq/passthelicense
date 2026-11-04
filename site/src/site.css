@@ -326,6 +326,15 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .seg button:hover{border-color:var(--muted)}
 .seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--hl);color:#141b3d}
 .seg button[aria-pressed="true"] small{color:#3d4565}
+/* Issue #698: Customize disclosure under Start on state and exam pages */
+.setup .setup-summary{margin:4px 0 12px}
+.setup-more{margin-top:14px;border-top:1px solid var(--line)}
+.setup-more>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 0 0;cursor:pointer;list-style:none;font-weight:700;color:var(--link)}
+.setup-more>summary::-webkit-details-marker{display:none}
+.setup-more>summary::before{content:"+";flex:none;display:inline-block;width:1em;font-family:var(--head);font-weight:800;font-size:22px;line-height:1}
+.setup-more[open]>summary::before{content:"\2212"}
+.setup-opts{padding-top:6px}
+.setup-opts .field:first-child{margin-top:8px}
 .select{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line-strong);background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
 .qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 10px;font-size:15px;color:var(--muted)}
 .qbar .quit{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;padding:0}

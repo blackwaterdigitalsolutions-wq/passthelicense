@@ -1,5 +1,6 @@
 // Issue #241. Build and serve site/dist at localhost:8765 first.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
 const evidence=process.env.PTL_TEST_EVIDENCE_DIR;
@@ -43,7 +44,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   assert.equal(await key(),null);
   await go('/');assert.ok(await page.locator('[data-continue]').isHidden());
   // Completing a run clears its discovery entry as well.
-  await go('/life-health-practice-test.html');await page.locator('.seg[data-key=count] [data-val="10"]').click();
+  await go('/life-health-practice-test.html');await openSetup(page);await page.locator('.seg[data-key=count] [data-val="10"]').click();
   await page.locator('[data-act=start]').click();
   for(let i=0;i<10;i++){await page.locator('[data-k="0"]').click();await page.locator('[data-act=next]').click();}
   await page.locator('[data-v=results]').waitFor({state:'visible'});assert.equal(await key(),null);
@@ -53,7 +54,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   await denied.addInitScript(()=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.startsWith('ptl-run:'))throw new DOMException('quota','QuotaExceededError');return set.call(this,k,v);};});
   const p=await denied.newPage();p.on('pageerror',e=>errors.push(e.message));
   await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
-  await p.goto(origin+'/life-health-practice-test.html');await p.locator('.seg[data-key=count] [data-val="10"]').click();
+  await p.goto(origin+'/life-health-practice-test.html');await openSetup(p);await p.locator('.seg[data-key=count] [data-val="10"]').click();
   await p.locator('[data-act=start]').click();
   const warning=p.locator('[data-r=savewarn]');await warning.waitFor({state:'visible'});assert.equal(await warning.getAttribute('role'),'alert');
   await p.locator('[data-k="0"]').click();await p.locator('[data-act=quit]').click();

@@ -3,6 +3,7 @@
 // PTL_TEST_EVIDENCE_DIR. External requests are blocked; no forms are submitted.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const fs=require('node:fs');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
@@ -77,7 +78,7 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     await focus('.newsletter button');
     await page.goto(origin+'/life-health-practice-test.html');
     await page.locator('[data-act=start]').waitFor();
-    await focus('.seg [aria-pressed=true]');await shot('setup');
+    await openSetup(page);await focus('.seg [aria-pressed=true]');await shot('setup');
     await focus('[data-act=start]');await page.keyboard.press('Enter');
     await focus('[role=radio]');
     const k=await page.evaluate(()=>{
@@ -89,8 +90,8 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     await focus('[data-k="'+k+'"]');await shot('answers');
     await focus('[data-act=quit]');await page.keyboard.press('Enter');
     await focus('[data-act=leave-discard]');await page.keyboard.press('Enter');
-    await focus('.seg[data-key=mode] [data-val=exam]');await page.keyboard.press('Enter');
-    await focus('.seg[data-key=count] [data-val="10"]');await page.keyboard.press('Enter');
+    await openSetup(page);await focus('.seg[data-key=mode] [data-val=exam]');await page.keyboard.press('Enter');
+    await openSetup(page);await focus('.seg[data-key=count] [data-val="10"]');await page.keyboard.press('Enter');
     await focus('[data-act=start]');await page.keyboard.press('Enter');
     await focus('[data-act=flag]');await page.keyboard.press('Enter');await focus('[data-act=flag]');
     await focus('[data-act=grid]');await page.keyboard.press('Enter');

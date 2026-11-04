@@ -1,6 +1,7 @@
 // Build site/dist and serve it at localhost:8765. All API calls are mocked.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
 (async()=>{
@@ -78,9 +79,9 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   newsletterMode='fail';await p.locator('[data-newsletter] button').click();await nl.filter({hasText:/unavailable/}).waitFor();
   newsletterMode='ok';await p.locator('[data-newsletter] button').click();await nl.filter({hasText:/confirmation message/}).waitFor();
   assert.equal(await nl.getAttribute('aria-live'),'polite');
-  await p.locator('.seg[data-key=mode] [data-val=exam]').click();
-  await p.locator('.seg[data-key=count] [data-val="10"]').click();
-  await p.locator('.seg[data-key=timer] [data-val=off]').click();
+  await openSetup(p);await p.locator('.seg[data-key=mode] [data-val=exam]').click();
+  await openSetup(p);await p.locator('.seg[data-key=count] [data-val="10"]').click();
+  await openSetup(p);await p.locator('.seg[data-key=timer] [data-val=off]').click();
   await p.locator('[data-act=start]').click();
   await p.locator('[data-act=grid]').click();
   await p.locator('[data-act=submit]').click();

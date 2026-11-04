@@ -1,5 +1,6 @@
 // Issue #240. Build the site and serve site/dist on localhost:8765 first.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
 const evidence=process.env.PTL_TEST_EVIDENCE_DIR;
@@ -10,7 +11,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   async function go(path){await page.goto(origin+path);await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('[data-act=start]').waitFor();}
-  async function choice(k,v){await page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();}
+  async function choice(k,v){await openSetup(page);await page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();}
   async function state(code){await page.locator('[data-key=state]').selectOption(code);await page.waitForFunction(()=>document.querySelector('[data-r=setup-summary]').textContent.startsWith('This set:'));}
   const summary=()=>page.locator('[data-r=setup-summary]').innerText();
   const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));

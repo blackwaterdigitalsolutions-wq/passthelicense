@@ -1,6 +1,7 @@
 // Build site/dist, serve localhost:8765, run with Playwright installed.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const fs=require('node:fs'),path=require('node:path');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
@@ -18,8 +19,8 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
     return route.continue();
   });
   const root=page.locator('[data-quiz]'),availability=root.locator('[data-r=availability]');
-  const seg=async(k,v)=>root.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
-  const go=async url=>{await page.goto(origin+url);await root.locator('[data-act=start]').waitFor();};
+  const seg=async(k,v)=>{await openSetup(page);return root.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();};
+  const go=async url=>{await page.goto(origin+url);await root.locator('[data-act=start]').waitFor();await openSetup(page);};
   const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
   const ids=async()=> (await saved()).qs.map(q=>q[0]);
   const start=async()=>{await root.locator('[data-act=start]').click();await root.locator('[data-v=quiz]').waitFor({state:'visible'});};

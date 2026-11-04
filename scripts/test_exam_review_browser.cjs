@@ -2,6 +2,7 @@
 // Optional PTL_TEST_BROWSER_PATH and PTL_TEST_EVIDENCE_DIR for screenshots.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const fs=require('node:fs');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
@@ -13,7 +14,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const go=async url=>{await page.goto(origin+url);await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('[data-act=start]').waitFor();};
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
+  const seg=async(k,v)=>{await openSetup(page);return page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();};
   const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
   const key=async(i,correct)=>page.evaluate(({i,correct})=>{
     const d=JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)),a=d.qs[i];

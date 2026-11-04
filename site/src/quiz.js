@@ -374,28 +374,39 @@
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Scored at the end']])+timerSeg;
       h+=seg('count','Questions',[['10','10'],['25','25']].filter(function(it){return +it[0]<=GEN.length;}).concat([['all','All']]));
     } else {
-      h+='<p class="sub">Pick what to study and how you want to be quizzed.</p>';
+      // Issue #698: the set summary and Start come first; the option rows sit in a Customize
+      // disclosure so Start is on the first screen. The state picker on exam pages stays visible.
+      var more='';
       if(fixedState){
         var sn=STATES[fixedState]||fixedState, sc=statePool().length;
-        h+=seg('content','Questions from',[['mix','General + state law','General + '+sn+' law'],['state',sn+' law only',sc+' questions'],['general','General only',GEN.length+' questions']]);
+        more+=seg('content','Questions from',[['mix','General + state law'],['state',sn+' law only',sc+' questions'],['general','General only',GEN.length+' questions']]);
       }
       if(presentLines.length>1){
         var ll=[['all',presentLines.join(' and '),lineCount('all')+' general questions']];
         presentLines.forEach(function(l){ll.push([l,l+' only',lineCount(l)+' general questions']);});
-        h+='<div data-wrap="line">'+seg('line','Exam',ll)+'</div>';
+        more+='<div data-wrap="line">'+seg('line','Exam',ll)+'</div>';
       }
       if(!fixedState&&stateCodes.length){
         h+='<div class="field"><label class="l" for="st-'+(mount.n=(mount.n||0)+1)+'">Add state law questions</label><select class="select" id="st-'+mount.n+'" data-key="state"><option value="">None, general questions only</option>'+
           stateCodes.map(function(c){return '<option value="'+c+'">'+esc(STATES[c])+'</option>';}).join('')+'</select><small class="muted mix-note">Mixed sets aim for about a quarter state law where eligible questions allow. See your actual mix below.</small></div>';
       }
-      h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
-      h+=seg('count','Questions',SEC?[['10','10'],['25','25'],['full','Full weighted set ('+SEC.questions+')'],['all','All practice questions']]:[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
+      more+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
+      more+=seg('count','Questions',SEC?[['10','10'],['25','25'],['full','Full weighted set ('+SEC.questions+')'],['all','All practice questions']]:[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
+      var moreOpen=false;try{moreOpen=localStorage.getItem('ptl-setup-more')==='1';}catch(e){}
+      h+='<p class="setup-summary" data-r="setup-summary" role="status" aria-live="polite"></p>'+
+         '<button type="button" class="btn block" data-act="start">Start test</button>'+
+         '<p class="warn loaderr" data-r="loaderr" role="alert" tabindex="-1" hidden></p>'+
+         '<details class="setup-more" data-r="more"'+(moreOpen?' open':'')+'><summary>Customize: question mix, mode and length</summary>'+
+         '<div class="setup-opts">'+more+'<p class="fine" data-r="availability"></p></div></details>'+
+         '<div class="saved" data-r="saved" hidden></div><div class="histbox" data-r="hist" hidden></div></div>';
     }
+    if(fixedSec){
     h+='<p class="setup-summary" data-r="setup-summary" role="status" aria-live="polite"></p>'+
-       '<button type="button" class="btn block" data-act="start">Start '+(fixedSec?'practicing':'test')+'</button>'+
+       '<button type="button" class="btn block" data-act="start">Start practicing</button>'+
        '<p class="fine" data-r="availability"></p>'+
        '<p class="warn loaderr" data-r="loaderr" role="alert" tabindex="-1" hidden></p>'+
        '<div class="saved" data-r="saved" hidden></div><div class="histbox" data-r="hist" hidden></div></div>';
+    }
 
     root.innerHTML=h+
       '<div data-v="quiz" hidden>'+
@@ -999,6 +1010,8 @@
             'The report was not delivered. Check your connection and try again, or use the email link below.';
             button.disabled=false;});
     }
+    // Issue #698: remember whether this visitor keeps Customize open.
+    root.addEventListener('toggle',function(e){if(e.target===r('more')){try{localStorage.setItem('ptl-setup-more',e.target.open?'1':'0');}catch(x){}}},true);
     root.addEventListener('input',function(e){if(e.target===r('report-note')){reportRevision++;reportMail();}});
     var api={choose:choose,next:next,flag:toggleFlag,isOn:function(){return !$('[data-v="quiz"]').hidden;}};
     // Character shortcuts belong only to the focused question/answer component.

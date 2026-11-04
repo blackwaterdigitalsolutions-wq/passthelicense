@@ -1,6 +1,7 @@
 // Issue #402. State pages load a small ID index of the general bank and fetch the full bank only when
 // a test starts, saved misses are reviewed, or a saved run needs it. Serve site/dist on localhost:8765 first.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
 const PATH='/states/california-life-and-health-practice-exam.html',BANK='/assets/q-life-health.js';
@@ -13,7 +14,7 @@ const PATH='/states/california-life-and-health-practice-exam.html',BANK='/assets
   await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin)return r.abort();if(block&&u.pathname===BANK)return r.abort();return r.continue();});
   // clear=true wipes storage after leaving the previous page, whose pagehide handler may re-save a run
   async function open(clear){if(clear){await page.goto(origin+'/about.html');await page.evaluate(()=>localStorage.clear());}
-    fetched.length=0;await page.goto(origin+PATH);await page.locator('[data-act=start]').waitFor();
+    fetched.length=0;await page.goto(origin+PATH);await page.locator('[data-act=start]').waitFor();await openSetup(page);
     await page.waitForFunction(()=>document.querySelector('[data-r=setup-summary]').textContent.startsWith('This set:'));}
   const summary=()=>page.locator('[data-r=setup-summary]').innerText();
 
@@ -59,7 +60,7 @@ const PATH='/states/california-life-and-health-practice-exam.html',BANK='/assets
 
   // 5. State-law-only sets never need the general bank.
   await open(true);
-  await page.locator('.seg[data-key=content] [data-val=state]').click();
+  await openSetup(page);await page.locator('.seg[data-key=content] [data-val=state]').click();
   await page.locator('[data-act=start]').click();
   await page.locator('[data-v=quiz]').waitFor({state:'visible'});
   assert.ok(!fetched.includes(BANK),'state-only set fetched the general bank');

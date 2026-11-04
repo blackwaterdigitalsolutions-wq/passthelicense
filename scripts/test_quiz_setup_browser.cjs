@@ -1,6 +1,7 @@
 // Issue #239. Build, serve site/dist at localhost:8765, then run with Playwright.
 // Optional PTL_TEST_BROWSER_PATH and PTL_TEST_EVIDENCE_DIR.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
 const evidence=process.env.PTL_TEST_EVIDENCE_DIR;
@@ -10,8 +11,8 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   const page=await browser.newPage({viewport:{width:320,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
-  const go=async url=>{await page.goto(origin+url);await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('[data-act=start]').waitFor();};
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
+  const go=async url=>{await page.goto(origin+url);await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('[data-act=start]').waitFor();await openSetup(page);};
+  const seg=async(k,v)=>{await openSetup(page);return page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();};
   const summary=()=>page.locator('[data-r=setup-summary]').innerText();
   const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
   const shot=async n=>{
@@ -41,8 +42,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     await page.locator('[data-v=setup]').waitFor({state:'visible'});
   }
   await go('/states/new-york-property-and-casualty-practice-exam.html');
-  assert.equal(await page.locator('.seg[data-key=content] [data-val=mix]').innerText(),
-    'General + state law\nGeneral + New York law');
+  assert.equal(await page.locator('.seg[data-key=content] [data-val=mix]').textContent(),'General + state law'); // issue #698: no caption repeating the label
   assert.ok(!(await page.locator('[data-v=setup]').innerText()).includes('Full exam'));
   assert.match(await summary(),/Practice mode: answers as you go, no countdown/);
   assert.equal(await page.locator('[data-r=setup-summary]').getAttribute('role'),'status');
@@ -78,7 +78,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   await page.locator('[data-key=state]').selectOption('NY');
   await page.waitForFunction(()=>document.querySelector('[data-r="setup-summary"]').textContent.startsWith('This set:'));
   await seg('mode','exam');
-  await page.locator('.seg[data-key=count] [data-val="50"]').focus();
+  await openSetup(page);await page.locator('.seg[data-key=count] [data-val="50"]').focus();
   await page.keyboard.press('Enter');assert.match(await summary(),/This set: 50 questions/);
   await verifyStart();
   await page.locator('[data-key=state]').selectOption('');

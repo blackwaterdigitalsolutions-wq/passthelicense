@@ -3,6 +3,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Local build only.');
 const evidence=process.env.PTL_TEST_EVIDENCE_DIR;
@@ -14,7 +15,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const root=page.locator('[data-quiz]'),question=root.locator('[data-r=text]'),radios=root.getByRole('radio');
   const focused=async selector=>assert.equal(await page.evaluate(s=>document.activeElement.matches(s),selector),true,'Focus: '+selector);
-  const seg=async(k,v)=>root.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
+  const seg=async(k,v)=>{await openSetup(page);return root.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();};
   const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
   const qIndex=async()=>{const x=await saved();return x.i;};
   const go=async url=>{await page.goto(origin+url);await root.locator('[data-act=start]').waitFor();};

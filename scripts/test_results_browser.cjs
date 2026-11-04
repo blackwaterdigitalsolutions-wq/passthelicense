@@ -3,6 +3,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Run only against a local build.');
 const shots=process.env.PTL_TEST_SCREENSHOT_DIR;if(shots)fs.mkdirSync(shots,{recursive:true});
@@ -13,7 +14,7 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>m.type()==='error'&&!/ERR_FAILED/.test(m.text())&&errors.push(m.text()));
   await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
   const go=async p=>{await page.goto(origin+p);await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('[data-act=start]').waitFor();};
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();
+  const seg=async(k,v)=>{await openSetup(page);return page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();};
   const text=async()=>{const t={};for(const k of ['rtitle','rsub','rscope','rtarget','rofficial'])t[k]=(await page.locator('[data-r='+k+']').innerText()).trim();t.all=Object.values(t).join(' | ');t.pct=await page.locator('[data-r=pct]').innerText().catch(()=>'');return t;};
   const submit=async()=>{await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();await page.locator('[data-v=results]').waitFor({state:'visible'});};
   // Answer every question correctly by reading the bank from the page's own data when possible; otherwise leave unanswered.

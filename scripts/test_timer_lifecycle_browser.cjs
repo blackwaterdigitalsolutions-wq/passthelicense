@@ -1,6 +1,7 @@
 // Issue #348: actual page lifecycle checks. Build and serve site/dist on localhost:8765.
 require('./test_timer_lifecycle.cjs');
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
 (async()=>{
@@ -8,7 +9,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
  let context=await browser.newContext(),page=await context.newPage();const errors=[];
  async function setup(p,time){p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());await p.clock.install(time?{time:new Date(time)}:undefined);}
  await setup(page);const path='/life-health-practice-test.html';await page.goto(origin+path);
- await page.locator('.seg[data-key=mode] [data-val=exam]').click();
+ await openSetup(page);await page.locator('.seg[data-key=mode] [data-val=exam]').click();
  assert.match(await page.locator('[data-wrap=timer]').innerText(),/Save and leave pauses it/);
  await page.locator('[data-act=start]').click();await page.locator('[data-k="0"]').click();
  const remaining=async()=>{const t=await page.locator('[data-r=timer]').innerText();const m=/(\d+):(\d+) left/.exec(t);assert.ok(m,t);return +m[1]*60 + +m[2];};

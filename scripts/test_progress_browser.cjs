@@ -2,6 +2,7 @@
 // Build first, serve site/dist on 127.0.0.1:8765. Optional: PTL_TEST_ORIGIN, PTL_TEST_BROWSER_PATH.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Run only against a local build.');
 (async()=>{
@@ -9,7 +10,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Run only
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();
+  const seg=async(k,v)=>{await openSetup(page);return page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();};
   const bar=async()=>({
     width:await page.locator('[data-r=prog]').evaluate(el=>parseFloat(el.style.width)||0),
     label:(await page.locator('[data-r=answered]').innerText()).trim(),

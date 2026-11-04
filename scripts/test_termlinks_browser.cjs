@@ -6,6 +6,7 @@
 // The cards are synthetic but their terms (peril, deductible, ...) are real words in the real question bank.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8767';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
 const TOPIC=origin+'/topics/property-insurance-basics.html';
@@ -19,7 +20,7 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   // so the queued decorate() pass has run; frames() alone is for steps where the data is already loaded.
   const frames=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   const cardsLoaded=async()=>{await page.waitForFunction(()=>!!(window.FC&&window.FC['property-casualty']),null,{timeout:10000});await frames();};
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();
+  const seg=async(k,v)=>{await openSetup(page);return page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();};
 
   // ---------- an exam without live flashcards gets nothing ----------
   await page.goto(origin+'/series-6-practice-test.html');await page.waitForSelector('[data-act=start]');

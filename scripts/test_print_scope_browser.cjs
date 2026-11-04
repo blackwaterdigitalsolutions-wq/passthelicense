@@ -1,5 +1,6 @@
 // Issue #356: study-sheet and results print modes, light and dark. Build and serve site/dist at localhost:8765, then run with Playwright.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const openSetup=pg=>pg.evaluate(()=>document.querySelectorAll('details.setup-more:not([open])').forEach(d=>{d.open=true;})); // issue #698: options live under Customize
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
 function pdfText(buf){
@@ -25,7 +26,7 @@ const shown=(page,sel)=>page.evaluate(s=>[...document.querySelectorAll(s)].some(
     // results: finish a test, type drafts, print
     await page.emulateMedia({media:'screen'});
     await page.goto(origin+'/life-health-practice-test.html');
-    await page.locator('.seg[data-key=mode] [data-val=exam]').click();
+    await openSetup(page);await page.locator('.seg[data-key=mode] [data-val=exam]').click();
     await page.locator('[data-act=start]').click();
     await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
     await page.locator('[data-v=results]').waitFor({state:'visible'});
