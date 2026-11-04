@@ -39,13 +39,13 @@ Regression tests explicitly open Customize before using optional controls;
 a small shared test helper keeps that behavior consistent. No workflow
 logic, source banks, launch flags, ads or generated output are changed.
 
-Local full build/links, 23 S7/SIE/securities Python tests, six link-check
+Local full build/links, 66 S7/SIE/securities/cards/flashcards/link-check
 Python tests, Node securities/history/timer/result-copy fixtures and
-18 affected Chromium browser suites pass after test-control updates.
+20 affected/adjacent Chromium suites pass after test-control updates.
 Geometry assertions cover 1280x800 and 390x844, including Ohio and home.
 Keyboard activation, custom sizes, closed-disclosure Start, resume, timer,
-results, print, focus/contrast and recovery are covered. Current-head CI
-is running; Muse reviews/merges. Standard Chromium could not use its local
+results, print, focus/contrast and recovery are covered. Current-head 07fca84 Chromium, WebKit, wave-validation and Cloudflare
+checks all pass; Muse reviews/merges. Standard Chromium could not use its local
 singleton socket, so local checks used official Chrome headless shell.
 
 ### 2026-11-04 -- Series 7 recommendations/analysis batch completed
