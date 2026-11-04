@@ -24,6 +24,24 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-04 -- Review holds repaired; fresh CI green (#743 / #745)
+
+Trevor asked for a PR review. #743's repeated cancellation was the shared
+10-minute Chromium job limit; #743 (7964d8) and #745 (78c637d) now each
+contain the identical one-line 20-minute budget, with every test/assertion
+retained. Fresh Chromium, WebKit, validation and deployment checks pass on
+both heads. Combined local laptop, quiz setup/state selection, audit-694,
+home-compact, full build and links pass. No additional content defects
+found in #746; its CSV matches the validated local file and CI is green.
+
+#745's authorization hold is answered with Trevor's exact instruction:
+"Also finish issue 730, use your discretion". This is recorded on #745
+and #730; no repeat permission request is needed. #743 remains open:
+merge/review it first, then #745 closes the remaining #730 work. The prior
+handoff incorrectly called #743 merged by confusing it with docs #744;
+the PR descriptions and this notes branch now correct that statement.
+#747 remains the single open handoff PR. Muse reviews and merges.
+
 ### 2026-11-04 -- Final Series 7 batch and remaining #730 decision (#745 / #746)
 
 Trevor requested another issue and explicitly directed completion of #730
