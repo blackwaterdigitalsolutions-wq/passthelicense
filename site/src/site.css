@@ -815,9 +815,8 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 :root[data-theme="dark"] .fc-round{color:var(--hl)}
 .fc-card{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(260px,46vh,360px);margin:14px 0 8px;padding:34px 24px;
   border:2px solid var(--ink);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--ink);font:inherit;text-align:center;cursor:pointer;
-  touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .15s}
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 60%;will-change:transform}
 .fc-card[data-side="b"]{background:var(--wash)}
-.fc-card.fc-turn{transform:scaleX(.04)}
 .fc-face{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
 .fc-lab{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .fc-text{font-family:var(--head);font-weight:800;font-size:clamp(28px,7.4vw,42px);line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere}
@@ -847,7 +846,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
   .fc-picks{grid-template-columns:1fr}
   .fc-card{padding:28px 18px}
 }
-@media (prefers-reduced-motion:reduce){.fc-card,.fc-bar i{transition:none}.fc-card.fc-turn{transform:none}}
+@media (prefers-reduced-motion:reduce){.fc-card,.fc-bar i{transition:none}}
 @media print{.fc,.fc-hint{display:none!important}}
 
 /* Glossary pages (issues #218, #467). The A-Z list is plain HTML; glossary.js adds search, the exam filter and
