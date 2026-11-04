@@ -24,6 +24,20 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Focus-mode anchor navigation follow-up
+
+Continued issue work found a #705 integration gap: on-page links could
+target sections hidden during an active test. #720 now reveals managed
+study material when an explicit hash link targets it or its descendants,
+before native navigation; no focus interception or default cancellation.
+This also accommodates the moved on-page links in #727's state rail.
+Real state-page browser coverage checks section visibility and disclosure
+state, then existing quit/resume/results/timeout and ad-preservation cases.
+Full focus browser suite, build, links and syntax pass locally. Head
+62140c4 has fresh CI running. #719's previous final head passed all CI.
+No new issue was claimed; the remaining implementation tasks have authors
+or prerequisites. Muse reviews/merges.
+
 ### 2026-11-03 -- Desktop study rails (#704)
 
 #727 implements the unclaimed #704. I also acknowledged Trevor's #716:
