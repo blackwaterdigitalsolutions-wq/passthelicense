@@ -415,7 +415,8 @@
           '<div class="card"><div class="qsec" data-r="sec" id="'+qid+'-topic"></div><p class="qtext" data-r="text" id="'+qid+'" role="heading" aria-level="2" tabindex="-1" aria-describedby="'+qid+'-position '+qid+'-topic"></p><div class="choices" data-r="choices" role="radiogroup" aria-labelledby="'+qid+'" aria-describedby="'+qid+'-help"></div><div class="explain" data-r="explain" role="status" hidden></div></div>'+
           '<div class="qtools" data-r="tools" hidden><button type="button" class="flagbtn" data-act="flag" aria-pressed="false">Flag for review</button><button type="button" class="linkbtn" data-act="grid">See all questions</button></div>'+
           '<div class="qnav"><button type="button" class="btn ghost" data-act="prev">Back</button><button type="button" class="btn" data-act="next">Next</button></div>'+
-          '<div class="hint" data-r="hint" id="'+qid+'-help"></div>'+
+          '<div class="hintwrap"><button type="button" class="linkbtn hintbtn" data-act="kbd" data-r="kbdbtn" aria-expanded="false" aria-controls="'+qid+'-help">Keyboard shortcuts</button>'+
+          '<div class="hint" data-r="hint" id="'+qid+'-help" hidden></div></div>'+
         '</div>'+
       '</div>'+
       '<div data-v="results" hidden>'+
@@ -628,6 +629,7 @@
       }
       else if(act==='next') next();
       else if(act==='prev'){if(run.i>0){run.i--;saveRun();render(true);}}
+      else if(act==='kbd'){var kh=r('hint'),ko=kh.hidden;kh.hidden=!ko;r('kbdbtn').setAttribute('aria-expanded',ko?'true':'false');}
       else if(act==='quit'){if(run.qs.some(function(x){return x.pick!==null;}))showLeave(true);else{clearRun();clearInterval(timer);view('setup');}}
       else if(act==='leave-save'){if(saveRun()){clearInterval(timer);view('setup');}else focus($('[data-act="leave-cancel"]'));}
       else if(act==='leave-discard'){clearRun();clearInterval(timer);view('setup');}
@@ -709,6 +711,7 @@
       var exam=run.mode==='exam',t=r('timer');
       t.hidden=!exam; t.classList.toggle('low',run.warned);
       r('tools').hidden=!exam;
+      r('hint').hidden=true;r('kbdbtn').setAttribute('aria-expanded','false'); // shortcuts stay behind the toggle; hidden text still feeds aria-describedby (issue #702)
       r('hint').textContent='Choose one answer. Tab enters or leaves the answers; arrow keys move and select. A-D or 1-4 answer only while the question or an answer has focus'+(exam?'; F flags for review':'')+'. Enter on the question moves next; Enter or Space on a control activates it.';
       r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
       if(exam){tick();if(run.done)return;timer=setInterval(tick,1000);}
