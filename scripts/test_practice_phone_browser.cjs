@@ -8,6 +8,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const customize=async()=>{const summary=page.locator('[data-r=customize]:not([open]) > summary');if(await summary.count())await summary.click();};
   for(const motion of ['no-preference','reduce']){
     await page.emulateMedia({reducedMotion:motion});
     await page.addInitScript(()=>{
@@ -15,6 +16,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
       window.scrollTo=(...args)=>{window.practiceScrolls.push(args[0]);return scroll(...args);};
     });
     await page.goto(origin+'/states/ohio-life-and-health-practice-exam.html');
+    await customize();
     await page.locator('.seg[data-key=content] [data-val=state]').click();
     await page.locator('.seg[data-key=count] [data-val=all]').click();
     await page.locator('[data-act=start]').click();
@@ -43,6 +45,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   for(const [width,mode] of [[1280,'practice'],[390,'exam']]){
     await page.setViewportSize({width,height:844});
     await page.goto(origin+'/life-health-practice-test.html');
+    await customize();
     if(mode==='exam')await page.locator('.seg[data-key=mode] [data-val=exam]').click();
     await page.locator('[data-act=start]').click();await page.locator('[data-k="0"]').waitFor();
     await page.evaluate(()=>{window.practiceScrolls=[];const scroll=window.scrollTo.bind(window);window.scrollTo=(...args)=>{window.practiceScrolls.push(args);return scroll(...args);};});
