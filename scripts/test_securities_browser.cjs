@@ -253,7 +253,8 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.check('#fc-sh');await page.locator('[data-act=start]').click();
     await page.locator('.fc-card').waitFor();
     const first=await page.locator('.fc-text').innerText();
-    await page.keyboard.press('ArrowRight');await page.waitForTimeout(260);
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(first=>document.querySelector('.fc-text').textContent!==first,first);
     await page.locator('[data-act=undo]').click();
     assert.equal(await page.locator('.fc-text').innerText(),first);
     // Undo is a button: move focus to the card before testing its Space shortcut.
