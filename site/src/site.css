@@ -1022,3 +1022,26 @@ div.exam.dim:hover{background:transparent}
   .spop{grid-template-columns:repeat(2,minmax(0,1fr))}
   .spop a{min-width:0;overflow-wrap:anywhere}
 }
+
+/* Keep the default test one action away; optional controls follow in a disclosure. */
+.setup-customize{margin-top:16px}
+.setup-customize > summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}
+.setup-customize[open] > summary{margin-bottom:10px}
+.setup-customize .fine:empty{display:none}
+.setup .setup-summary{margin:12px 0 16px}
+.hero-stats{margin:22px 0 0}
+.hero-lede-short{display:none}
+@media (max-width:600px){
+  .hero-lede-full{display:none}
+  .hero-lede-short{display:inline}
+  .hero{padding-top:24px}
+  .hero h1{font-size:34px;max-width:16ch}
+  .hero .lede{font-size:17px;margin:12px 0 16px}
+  .state-pick .xpick label{flex-basis:calc(50% - 8px)}
+  .state-pick .xpick .opts span{padding:8px}
+  .state-pick .xpick .opts small{display:none}
+}
+@media (min-width:601px){
+  .hero{padding-top:32px}
+  .hero .lede{margin:12px 0 16px}
+}
