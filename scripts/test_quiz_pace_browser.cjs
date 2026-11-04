@@ -28,7 +28,9 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   await page.reload();await page.locator('[data-act=resume]').waitFor();
   await page.locator('[data-quiz]').evaluate(el=>el.setAttribute('data-paces','{"NY":{"combined":90}}'));
   await page.locator('[data-act=resume]').click();
-  assert.equal((await saved()).lim,1500);assert.match(await page.locator('[data-r=timer]').innerText(),/23:0[0-9]/);
+  assert.equal((await saved()).lim,1500);await page.waitForFunction(()=>/\d\d:\d\d/.test((document.querySelector('[data-r=timer]')||{}).textContent||''),null,{timeout:5000});
+  // 25:00 allowed less 2:00 already used is 23:00 remaining; the clock counts down in real time, so allow a few seconds of drift either side of the minute (#676)
+  assert.match(await page.locator('[data-r=timer]').innerText(),/23:0[0-9]|22:5[5-9]/);
   // Known single-line pace differs from the combined scope for Washington.
   await go('/life-health-practice-test.html');await state('WA');await choice('line','Life');await choice('mode','exam');
   assert.match(await summary(),/37:30 time allowance \(state exam pace\)/); // 25 x 90 seconds

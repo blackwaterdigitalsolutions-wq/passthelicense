@@ -51,7 +51,7 @@ if(screenshotDir)fs.mkdirSync(screenshotDir,{recursive:true});
   const pc={d:'2026-10-18',exam:'property-casualty',pct:70,n:25};
   const fixture=[pc,legacy,life,health,{...mixed,pct:80},{...mixed,pct:90}];
   await page.evaluate(rows=>localStorage.setItem('ptl-history',JSON.stringify(rows)),fixture);
-  await page.reload();
+  await page.reload();await page.locator('[data-act=start]').waitFor(); // wait for the quiz to finish drawing before reading the history box (#676)
   const box=page.locator('[data-r=hist]');
   assert.ok((await box.innerText()).includes('Average 85% across 2 matching attempts'));
   for(const width of [320,375,768,1280]){
@@ -69,6 +69,7 @@ if(screenshotDir)fs.mkdirSync(screenshotDir,{recursive:true});
   await page.emulateMedia({colorScheme:'dark'});
   if(screenshotDir)await box.screenshot({path:path.join(screenshotDir,'history-dark.png')});
   await box.locator('[data-act=clearhist]').focus();await page.keyboard.press('Enter');
+  await box.waitFor({state:'hidden'});
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-history'))),[pc]);
   assert.equal(await box.isVisible(),false);
   assert.equal(await page.locator('[data-r=histcard]').isVisible(),false);

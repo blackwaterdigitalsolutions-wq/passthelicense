@@ -40,7 +40,10 @@ CONTENT_PREFIXES = ("wave-", "pc-", "sie-", "s7-", "s6-", "nasaa-", "fc-")
 
 
 def api(path):
-    out = subprocess.run(["gh", "api", f"repos/{REPO}/{path}"], capture_output=True, text=True)
+    try:
+        out = subprocess.run(["gh", "api", f"repos/{REPO}/{path}"], capture_output=True, text=True)
+    except FileNotFoundError:
+        sys.exit("gh command not found. Please install the GitHub CLI ('gh') to query GitHub API status.")
     if out.returncode:
         sys.exit(f"gh api {path} failed: {out.stderr.strip()}")
     return json.loads(out.stdout)
