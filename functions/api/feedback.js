@@ -64,6 +64,10 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) return reply(503, { ok: false, error: "not_configured" });
   if (!allowedOrigin(request)) return reply(403, { ok: false, error: "forbidden" });
 
+  // Require explicit JSON content type to block cross-origin simple form submissions (CSRF defense-in-depth).
+  const contentType = request.headers.get("Content-Type") || "";
+  if (!/^application\/json\b/i.test(contentType)) return reply(415, { ok: false, error: "unsupported_media_type" });
+
   let body;
   try { body = await request.json(); } catch (e) { return reply(400, { ok: false, error: "bad_request" }); }
   if (body && body.website) return reply(200, { ok: true });
