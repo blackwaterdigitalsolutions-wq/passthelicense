@@ -3,7 +3,6 @@
     <div>
       <h1>Practice for your licensing exam</h1>
       <p class="lede">{hero_lede}</p>
-      {hero_stats}
       <form class="state-pick" id="start" data-state-pick data-routes="{routes_attr}" aria-labelledby="start-h">
         <h2 id="start-h">Start a free practice test</h2>
         {exam_pick}
@@ -15,8 +14,7 @@
         <p class="pick-note" data-pick-note aria-live="polite"></p>
       </form>
       <div class="resume home-resume" data-continue hidden role="status" aria-live="polite"></div>
-      <p class="small">{general_links}</p>
-      <p class="small">{more_exams}</p>
+      {hero_stats}
     </div>
     <aside class="sample-wrap" aria-labelledby="sample-h">
       <h2 id="sample-h" class="sample-h">Not sure yet? Try a sample question</h2>
@@ -31,6 +29,7 @@
     <h2>Choose your exam</h2>
     <p class="sub">Every exam has a full practice test with explanations. Pick one to start, or jump to its topics and flashcards.</p>
     {exam_cards}
+    <p class="note"><a href="exams.html">See all exams</a></p>
   </section>
 
   <section class="block">

@@ -624,14 +624,15 @@ def _ins_entry(x):
     if x['states']: links.append(('states.html#' + x['slug'], 'By state'))
     if _fc_page(x['slug']): links.append((_fc_page(x['slug']), 'Flashcards'))
     return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': x['n'],
-            'sub': _coverage(x), 'state_step': True, 'links': links}
+            'sub': _coverage(x), 'pick': plural(x['n'], 'question') + (' + state law' if x['states'] else ''),
+            'state_step': True, 'links': links}
 def _sec_entry(d):
     links = [('topics.html#' + d['slug'], 'Topics')] if d.get('function_pages') else []
     if _fc_page(d['slug']): links.append((_fc_page(d['slug']), 'Flashcards'))
     n = len(d['qs'])
     return {'slug': d['slug'], 'name': d['name'], 'desc': d['desc'], 'page': d['page'], 'n': n,
             'sub': f"{plural(n, 'question')} across {plural(len(d['functions']), _sec_unit(d))}, no state step",
-            'state_step': False, 'links': links}
+            'pick': f"{plural(n, 'question')}, no state step", 'state_step': False, 'links': links}
 FIELDS = []
 for _name, _live in (('Insurance', [_ins_entry(x) for x in EXAMS]), ('Securities', [_sec_entry(d) for d in LIVE_SECURITIES])):
     _soon = ([(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] if _name == 'Insurance' else []) + \
@@ -710,7 +711,6 @@ home_topic_links = ''.join(
     for x in EXAMS for line in x['all_lines'] for ts in [[t for t in TOPICS if t['line'] == line]] if ts) + ''.join(
     f'<a href="topics.html#{d["slug"]}">{e(d["name"])}<span>{plural(len(d["function_pages"]), _sec_unit(d))}, {plural(len(d["qs"]), "question")}</span></a>'
     for d in LIVE_SECURITIES if d['function_pages'])
-more_exams = f'More exams on the way: {e(_and(_soon_all))}. <a href="exams.html">See all exams</a>' if _soon_all else '<a href="exams.html">See all exams</a>'
 # Hero picker (issue #243, grouped by field in #612): choose the exam, then the state for exams with a
 # state step. quiz.js sends you to that exam's state page, or to the exam's general test when that state
 # (or that exam's state law) is not live yet. Exams without a state step go straight to their test and
@@ -722,7 +722,7 @@ _routes.update({d['slug']: {'name': d['name'], 'test': _clean(d['page']), 'nosta
 _pick_codes = sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c, c))
 state_opts = ''.join(f'<option value="{c}">{e(STATE_NAMES.get(c, c))}</option>' for c in _pick_codes)
 def _pick_opt(x): return (f'<label><input type="radio" name="exam" value="{x["slug"]}"{" checked" if x["slug"] == MAIN["slug"] else ""}>'
-                          f'<span><b>{e(x["name"])}</b><small>{e(x["sub"])}</small></span></label>')
+                          f'<span><b>{e(x["name"])}</b><small>{e(x.get("pick", x["sub"]))}</small></span></label>')
 _multi_field = sum(1 for f in FIELDS if f['live']) > 1
 exam_pick = ('<fieldset class="xpick"><legend><span class="stepn" aria-hidden="true">1</span>Which exam?</legend>' +
              ''.join((f'<div class="xgroup"><p class="xgroup-h" aria-hidden="true">{e(f["name"])}</p>' if _multi_field else '') +
@@ -746,8 +746,8 @@ sample_tabs = ('<div class="sample-tabs" role="group" aria-label="Sample questio
                        for i, (n, _) in enumerate(_samples)) + '</div>') if len(_samples) > 1 else ''
 samples_html = ''.join(f'<div class="sample" data-sample="{sid}" data-next="{nxt}"{" hidden" if i else ""}></div>'
                        for i, (_, (sid, nxt)) in enumerate(_samples))
-general_links = (f'Or go straight to the <a href="{MAIN["page"]}">general {e(MAIN["name"].lower())} practice test</a>.' if len(LIVE_ENTRIES) == 1 else
-                 'Or go straight to a practice test: ' + ', '.join(f'<a href="{x["page"]}">{e(x["name"])}</a>' for x in LIVE_ENTRIES) + '.')
+# Issue #701: the hero no longer repeats the exam list as links or a coming-soon line; the
+# exam cards below carry both, so the state picker and Start button land on the first screen.
 _n_questions = N_GEN + N_STATE + sum(len(d['qs']) for d in LIVE_SECURITIES)
 hero_stats = (f'<ul class="hero-stats"><li><b>{_n_questions:,}</b> practice questions</li>'
               f'<li><b>{len(LIVE_ENTRIES)}</b> {noun(len(LIVE_ENTRIES), "exam")}</li>' +
@@ -755,15 +755,15 @@ hero_stats = (f'<ul class="hero-stats"><li><b>{_n_questions:,}</b> practice ques
 _fields_phrase = _and(_field_names) if _field_names else 'licensing'
 body = body_template('home.html',
     routes_attr=e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':'))),
-    hero_lede=e(f'Exam-style questions for {_fields_phrase} licenses, with every answer explained.' +
-                (" Insurance tests mix in your state's laws the way the real exam does." if EXAMS and any(x['states'] for x in EXAMS) else '') +
-                ' Free, no account.'),
+    hero_lede=e((f"Exam-style questions with every answer explained, plus your state's laws on insurance tests."
+                 if EXAMS and any(x['states'] for x in EXAMS) else
+                 f'Exam-style questions for {_fields_phrase} licenses, with every answer explained.') + ' Free, no account.'),
     hero_stats=hero_stats,
     exam_pick=exam_pick, state_opts=state_opts,
     other_option='' if ALL_LISTED else '<option value="other">My state is not listed</option>',
-    general_links=general_links, sample_tabs=sample_tabs, samples_html=samples_html,
+    sample_tabs=sample_tabs, samples_html=samples_html,
     step2='<span class="stepn" aria-hidden="true">2</span>' if len(LIVE_ENTRIES) > 1 else '',
-    more_exams=more_exams, exam_cards=exam_cards('', compact_soon=True), state_law_all=state_law_all(''),
+    exam_cards=exam_cards('', compact_soon=True), state_law_all=state_law_all(''),
     testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
     state_sub=('General questions plus that state' + "'" + 's insurance laws, each one linked to the statute or regulation it comes from.' +
                (f' Securities exams such as the {_or(_sec_names)} are national, so they have no state version.' if _sec_names else '')),
