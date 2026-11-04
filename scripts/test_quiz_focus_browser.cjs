@@ -8,6 +8,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const root=page.locator('[data-quiz]'),toggle=page.getByRole('button',{name:/^(Show|Hide) study material$/});
+  const customize=async()=>{const summary=page.locator('[data-r=customize]:not([open]) > summary');if(await summary.count())await summary.click();};
   const start=async()=>{await root.locator('[data-act=start]').click();await root.locator('[data-k="0"]').waitFor();};
   const state=async active=>{
     assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('quiz-active')),active);
@@ -45,6 +46,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   }
   // Exam submission and a timed-out resume use the same cleanup path.
   await page.goto(origin+'/life-health-practice-test.html');
+  await customize();
   await page.locator('.seg[data-key=mode] [data-val=exam]').click();await start();await state(true);
   await root.locator('[data-act=grid]').click();await root.locator('[data-act=submit]').click();await state(false);
   await root.locator('[data-act=again]').click();
