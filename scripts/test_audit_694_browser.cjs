@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Issue #694 part 1: CSS cleanup from the 2026-11-03 UI audit.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -29,6 +30,8 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   await page.close();
   // Item 9: captioned option buttons stack as one-line rows on phones; the count row stays on one line.
   page=await open(390,844,'/states/ohio-life-and-health-practice-exam.html');
+  await page.locator('[data-act=start]').waitFor();
+  await customize(page);
   await page.waitForSelector('.seg button');
   const seg=await page.evaluate(()=>{
     const cap=document.querySelector('.seg:has(small) button'),cnt=[...document.querySelectorAll('.seg')].find(s=>!s.querySelector('small'));
