@@ -550,6 +550,9 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
 /* Results: review first, secondary history and feedback as disclosures; honest progress label (issue #245) */
 .progress-label{margin:0 0 6px;font-size:14px;color:var(--muted)}
 .results-jump{margin:10px 0 0;font-size:15px}
+/* #703: one primary (Review), one secondary (Retry), then Copy and Start over as quiet text links on their own line */
+.results-links{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 22px;margin:0}
+.results-links .linkbtn{padding:9px 0;color:var(--ink)}
 details.secondary{padding:0}
 details.secondary>summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:16px;color:var(--muted);min-height:44px;box-sizing:border-box}
 details.secondary[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
