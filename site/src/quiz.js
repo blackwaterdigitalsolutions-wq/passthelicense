@@ -808,6 +808,17 @@
       it.pick=k; if(run.mode==='practice') record(it.src.id,k===it.answer);
       saveRun(); render();
       if(moveFocus)focus($('[data-k="'+k+'"]'));
+      revealExplanation();
+    }
+    // Issue #699: on phones, scroll just enough after an answer that the explanation's first line and Next are on screen.
+    // Never moves keyboard focus; the explanation is announced as before. Smooth unless the person prefers reduced motion.
+    function revealExplanation(){
+      if(!run||run.mode!=='practice'||!window.matchMedia||!window.matchMedia('(max-width:600px)').matches)return;
+      var ex=r('explain'),nx=$('[data-act="next"]');if(!ex||ex.hidden||!nx)return;
+      var hd=document.querySelector('header.top'),top=(hd?hd.offsetHeight:0)+12,vh=window.innerHeight;
+      var er=ex.getBoundingClientRect(),nr=nx.getBoundingClientRect();
+      var by=Math.min(nr.bottom-(vh-12),er.top-top); // scroll down to show Next, but never past the explanation's first line
+      if(by>1)window.scrollBy({top:by,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     }
     function next(){
       if(!run||run.grid||!r('leave').hidden) return;
