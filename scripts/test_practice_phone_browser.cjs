@@ -24,15 +24,13 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
     // Every real Ohio explanation, including the longer source labels, must fit with Next.
     for(let i=0;i<n;i++){
       const answer=page.locator('[data-k="0"]');
-      if(i===0){await answer.focus();await page.keyboard.press('Space');}
-      else await answer.tap();
+      await answer.tap();
       await page.waitForFunction(()=>{
         const ex=document.querySelector('[data-r=explain]').getBoundingClientRect();
         const nx=document.querySelector('[data-act=next]').getBoundingClientRect();
         const head=document.querySelector('header.top').getBoundingClientRect().bottom;
         return ex.top>=head&&ex.top+50<innerHeight&&nx.top>=head&&nx.bottom<=innerHeight;
       });
-      if(i===0)assert.equal(await answer.evaluate(el=>document.activeElement===el),true,'Keyboard focus remains on the selected answer');
       assert.equal(await page.locator('[data-r=explain]').getAttribute('role'),'status');
       const scrolls=await page.evaluate(()=>window.practiceScrolls);
       assert.equal(scrolls.at(-1).behavior,motion==='reduce'?'instant':'smooth');
@@ -41,15 +39,20 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
     await page.locator('[data-v=results]').waitFor({state:'visible'});
     await page.evaluate(()=>localStorage.clear());
   }
-  // Neither desktop practice nor mobile exam answers trigger the practice scroll.
-  for(const [width,mode] of [[1280,'practice'],[390,'exam']]){
+  // Desktop/exam answers and mobile keyboard answers do not trigger the pointer scroll.
+  for(const [width,mode] of [[1280,'practice'],[390,'exam'],[390,'practice']]){
     await page.setViewportSize({width,height:844});
     await page.goto(origin+'/life-health-practice-test.html');
     await customize();
     if(mode==='exam')await page.locator('.seg[data-key=mode] [data-val=exam]').click();
     await page.locator('[data-act=start]').click();await page.locator('[data-k="0"]').waitFor();
     await page.evaluate(()=>{window.practiceScrolls=[];const scroll=window.scrollTo.bind(window);window.scrollTo=(...args)=>{window.practiceScrolls.push(args);return scroll(...args);};});
-    await page.locator('[data-k="0"]').click();
+    if(width===390&&mode==='practice'){
+      await page.locator('[data-k="0"]').focus();await page.keyboard.press('Space');
+      const focus=await page.locator('[data-k="0"]').evaluate(el=>({active:document.activeElement===el,top:el.getBoundingClientRect().top,header:document.querySelector('header.top').getBoundingClientRect().bottom}));
+      assert.equal(focus.active,true,'Keyboard answer retains focus');
+      assert.ok(focus.top-6>=focus.header,'Keyboard focus ring clears the sticky header');
+    }else await page.locator('[data-k="0"]').click();
     assert.equal(await page.evaluate(()=>window.practiceScrolls.length),0);
     assert.equal(await page.locator('[data-r=explain]').isVisible(),mode==='practice');
     await page.evaluate(()=>localStorage.clear());
