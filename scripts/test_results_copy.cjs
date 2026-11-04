@@ -17,9 +17,13 @@ const termSrc = fs.readFileSync(__dirname + '/../site/src/termlinks.js', 'utf8')
 const termSafeHrefFn = (termSrc.match(/function safeHref\(u\)\{.*?\}/) || [])[0];
 assert(termSafeHrefFn, 'safeHref function missing in termlinks.js');
 
-vm.runInContext(safeUrlFn + ';' + safeHrefFn + ';this.safeUrl=safeUrl;this.safeHref=safeHref;this.fcSafeHref=' + fcSafeHrefFn.replace('function safeHref', 'function') + ';this.termSafeHref=' + termSafeHrefFn.replace('function safeHref', 'function') + ';', ctx);
+const studySrc = fs.readFileSync(__dirname + '/../site/src/study-layout.js', 'utf8');
+const studySafeHrefFn = (studySrc.match(/function safeHref\(u\)\{.*?\}/) || [])[0];
+assert(studySafeHrefFn, 'safeHref function missing in study-layout.js');
+
+vm.runInContext(safeUrlFn + ';' + safeHrefFn + ';this.safeUrl=safeUrl;this.safeHref=safeHref;this.fcSafeHref=' + fcSafeHrefFn.replace('function safeHref', 'function') + ';this.termSafeHref=' + termSafeHrefFn.replace('function safeHref', 'function') + ';this.studySafeHref=' + studySafeHrefFn.replace('function safeHref', 'function') + ';', ctx);
 const { describeResult: d, scopeText, resultTone, shareLine, WEAK_TOPIC } = ctx.api;
-const { safeUrl, safeHref, fcSafeHref, termSafeHref } = ctx;
+const { safeUrl, safeHref, fcSafeHref, termSafeHref, studySafeHref } = ctx;
 const items = (g, s, st) => [].concat(Array(g).fill({ line: 'Life' }), Array(s).fill({ line: 'Life', st: st || 'CA' }));
 const base = { pct: 100, correct: 5, n: 5, unanswered: 0, kind: 'built', fixedSec: 'x', items: items(5, 0), states: { CA: 'California' }, official: null, scopeOk: false };
 const bad = /exam[- ]ready|ready for the (real )?exam|you (will|should) pass|not passing|you passed|you failed|guarantee/i;
@@ -135,5 +139,15 @@ for (const fn of [safeHref, fcSafeHref, termSafeHref]) {
   ok(fn('data:text/html,test') === '#', 'data: URI in safeHref blocked and falls back to #');
   ok(fn('vbscript:msgbox(1)') === '#', 'vbscript: URI in safeHref blocked and falls back to #');
 }
+
+ok(studySafeHref('/states/california-life-and-health-practice-exam.html') === '/states/california-life-and-health-practice-exam.html', 'valid state page path allowed');
+ok(studySafeHref('../states/texas-life-and-health-practice-exam.html') === '../states/texas-life-and-health-practice-exam.html', 'relative state path allowed');
+ok(studySafeHref('javascript:alert(1)') === '', 'javascript URI blocked in study-layout safeHref');
+ok(studySafeHref('data:text/html,test') === '', 'data URI blocked in study-layout safeHref');
+ok(studySafeHref('vbscript:msgbox(1)') === '', 'vbscript URI blocked in study-layout safeHref');
+ok(studySafeHref('//evil.com') === '', 'protocol-relative URL blocked in study-layout safeHref');
+ok(studySafeHref('/\\evil.com') === '', 'backslash protocol-relative URL blocked in study-layout safeHref');
+ok(studySafeHref('/\\\\evil.com') === '', 'double backslash protocol-relative URL blocked in study-layout safeHref');
+ok(studySafeHref('') === '', 'empty string returns empty in study-layout safeHref');
 
 console.log('results copy: ' + n + ' checks passed');
