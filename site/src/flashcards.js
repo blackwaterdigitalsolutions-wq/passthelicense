@@ -34,6 +34,26 @@
 
   var cards=[],topics=[],byId={},marks={},run=null,opts={def:0,sh:0,sel:'all',st:''},flipped=false,live=null,el={};
   var dragging=false,suppress=false;
+  /* ---------- motion ----------
+     All card motion runs through the Web Animations API so each step can be cut short cleanly:
+     a new action (key, tap, swipe, undo) first finishes whatever is still moving, so input is
+     never dropped and the card never shows half-updated content. */
+  var anim=null,SPRING='cubic-bezier(.2,.9,.3,1.15)',EASE_OUT='cubic-bezier(.2,.8,.3,1)';
+  var canAnimate=!reduced&&typeof Element!=='undefined'&&!!Element.prototype.animate;
+  function stopAnim(){
+    while(anim){var a=anim;anim=null;try{a.player.cancel();}catch(x){}if(a.done)a.done();}
+  }
+  function play(frames,ms,ease,done){
+    stopAnim();
+    if(!canAnimate){if(done)done();return;}
+    var player=el.card.animate(frames,{duration:ms,easing:ease,fill:'forwards'}),me={player:player,done:done};
+    anim=me;
+    player.onfinish=function(){if(anim===me){anim=null;if(done)done();try{player.cancel();}catch(x){}}};
+  }
+  function stamps(g,l){
+    var a=el.card.querySelector('.fc-stamp-got'),b=el.card.querySelector('.fc-stamp-learn');
+    a.style.opacity=g;b.style.opacity=l;
+  }
 
   /* ---------- data ---------- */
   function stateInfo(code){for(var i=0;i<STATES.length;i++)if(STATES[i].c===code)return STATES[i];return null;}
@@ -266,9 +286,13 @@
       var c=current(),term=(flipped?run.def:!run.def);
       if(live)live.textContent=(term?'Term: ':'Definition: ')+(term?c.t:c.d)+'.';
     };
-    if(reduced){go();return;}
-    el.card.classList.add('fc-turn');
-    setTimeout(function(){go();el.card.classList.remove('fc-turn');},110);
+    stopAnim();
+    if(!canAnimate){go();return;}
+    var d=flipped?-1:1,P='perspective(1100px) ';
+    play([{transform:P+'rotateY(0deg)'},{transform:P+'rotateY('+(90*d)+'deg)'}],150,'cubic-bezier(.5,0,.9,.6)',function(){
+      go();
+      play([{transform:P+'rotateY('+(-90*d)+'deg)'},{transform:P+'rotateY(0deg)'}],230,SPRING);
+    });
   }
 
   function mark(kind){
@@ -297,32 +321,40 @@
     persist();
     return true;
   }
-  function undo(){if(undoState())render('Undone.');}
-  function animateOut(dir,then){
-    if(reduced){then();return;}
-    el.card.style.transition='transform .16s ease-in,opacity .16s ease-in';
-    el.card.style.transform='translateX('+(dir*120)+'%) rotate('+(dir*10)+'deg)';
-    el.card.style.opacity='0';
-    setTimeout(function(){
-      var st=el.card.querySelectorAll('.fc-stamp');for(var i=0;i<st.length;i++)st[i].style.opacity='';
-      el.card.style.transition='none';el.card.style.transform='';el.card.style.opacity='';
-      void el.card.offsetWidth;el.card.style.transition='';
-      then();
-    },160);
+  function undo(){
+    stopAnim();
+    if(!run||!run.h.length)return;
+    var dir=run.h[run.h.length-1].a==='g'?1:-1;
+    if(undoState()){
+      render('Undone.');
+      play([{transform:'translateX('+(dir*110)+'%) rotate('+(dir*12)+'deg)',opacity:0},{transform:'translateX(0) rotate(0deg)',opacity:1}],260,EASE_OUT);
+    }
   }
   function commit(kind){
-    if(el.card.classList.contains('fc-busy'))return;
-    el.card.classList.add('fc-busy');
-    animateOut(kind==='g'?1:-1,function(){el.card.classList.remove('fc-busy');mark(kind);});
+    stopAnim();
+    if(!current())return;
+    var dir=kind==='g'?1:-1,from=el.card.style.transform||'translateX(0px) rotate(0deg)';
+    el.card.style.transform='';
+    if(kind==='g')stamps(1,0);else stamps(0,1);
+    play([{transform:from,opacity:1},{transform:'translateX('+(dir*115)+'%) rotate('+(dir*14)+'deg)',opacity:0}],190,'cubic-bezier(.4,0,1,1)',function(){
+      stamps('','');
+      mark(kind);
+      if(current())play([{transform:'translateY(18px) scale(.95)',opacity:0},{transform:'translateY(0) scale(1)',opacity:1}],240,EASE_OUT);
+    });
   }
 
   /* ---------- swipe and tap ---------- */
   function bindCard(){
     var sx=0,sy=0,pid=null,card=el.card,stG=card.querySelector('.fc-stamp-got'),stL=card.querySelector('.fc-stamp-learn');
-    function reset(){card.style.transition='transform .15s,opacity .15s';card.style.transform='';stG.style.opacity=0;stL.style.opacity=0;}
+    function reset(){
+      var from=card.style.transform||'translateX(0px) rotate(0deg)';
+      card.style.transform='';card.style.transition='';
+      play([{transform:from},{transform:'translateX(0px) rotate(0deg)'}],320,SPRING,function(){stG.style.opacity='';stL.style.opacity='';});
+      stG.style.opacity=0;stL.style.opacity=0;
+    }
     card.addEventListener('pointerdown',function(e){
       if(e.pointerType==='mouse'&&e.button!==0)return;
-      sx=e.clientX;sy=e.clientY;pid=e.pointerId;dragging=false;card.style.transition='none';
+      stopAnim();sx=e.clientX;sy=e.clientY;pid=e.pointerId;dragging=false;card.style.transition='none';
     });
     card.addEventListener('pointermove',function(e){
       if(pid!==e.pointerId)return;
@@ -340,6 +372,7 @@
       if(dragging){
         suppress=true;setTimeout(function(){suppress=false;},50);
         dragging=false;
+        card.style.transition='';
         if(Math.abs(dx)>=SWIPE)commit(dx>0?'g':'l');
         else reset();
       }

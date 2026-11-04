@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Build first, serve site/dist on localhost:8765, then run this with Playwright installed.
 // Optional: PTL_TEST_ORIGIN, PTL_TEST_BROWSER_PATH, PTL_TEST_SCREENSHOT_DIR.
 const {chromium}=require('playwright');
@@ -15,7 +16,7 @@ if(screenshotDir)fs.mkdirSync(screenshotDir,{recursive:true});
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
   const go=async path=>{await page.goto(origin+path);await page.locator('[data-act=start]').waitFor();};
-  const seg=async(key,val)=>page.locator('.seg[data-key="'+key+'"] button[data-val="'+val+'"]').click();
+  const seg=async(key,val)=>(await customize(page),page.locator('.seg[data-key="'+key+'"] button[data-val="'+val+'"]').click());
   const finish=async()=>{await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();await page.locator('[data-v=results]').waitFor({state:'visible'});return page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-history')).at(-1));};
   await go('/life-health-practice-test.html');
   await seg('mode','exam');await seg('count','10');await seg('line','Life');await seg('timer','off');
@@ -28,7 +29,7 @@ if(screenshotDir)fs.mkdirSync(screenshotDir,{recursive:true});
   await page.reload();await page.locator('[data-act=resume]').click();row=await finish();
   assert.deepEqual(row.lines,original.lines);assert.equal(row.limit,original.limit);
   await page.locator('[data-act=again]').click();await seg('mode','exam');await seg('count','10');
-  await seg('line','all');await page.locator('select[data-key=state]').selectOption('TX');await page.locator('[data-act=start]').click();
+  await seg('line','all');await customize(page);await page.locator('select[data-key=state]').selectOption('TX');await page.locator('[data-act=start]').click();
   row=await finish();assert.equal(row.content,'mixed');assert.equal(row.st,'TX');assert.deepEqual(row.lines,['Life','Health']);
   assert.equal(row.mix.find(x=>x[0]==='state:TX')[1],3);assert.equal(row.mix.reduce((a,x)=>a+x[1],0),10);
   await go('/states/new-york-life-and-health-practice-exam.html');
@@ -86,4 +87,3 @@ if(screenshotDir)fs.mkdirSync(screenshotDir,{recursive:true});
   await browser.close();
   console.log('Browser history checks passed.');
 })().catch(e=>{console.error(e);process.exit(1);});
-

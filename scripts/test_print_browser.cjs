@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Print stylesheet regression on a rendered state study list and results screen.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
@@ -19,7 +20,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
  assert.match(state.breakRule,/avoid/);
  await page.emulateMedia({media:'screen'});
  await page.goto(origin+'/life-health-practice-test.html');
- await page.locator('.seg[data-key=mode] [data-val=exam]').click();
+ await customize(page);await page.locator('.seg[data-key=mode] [data-val=exam]').click();
  await page.locator('[data-act=start]').click();
  await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
  await page.locator('[data-v=results]').waitFor({state:'visible'});
