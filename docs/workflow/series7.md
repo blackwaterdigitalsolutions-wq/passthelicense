@@ -1,8 +1,9 @@
 # Series 7 pipeline
 
-Status: setup #632 merged; question batches 1-11 shipped (bank 510
-rows, still hidden, both launch flags false). Remaining: batches 12-13
-(#644, #645), launch gate #654, post-launch QA #655.
+Status: setup #632 merged; all 13 question batches shipped (bank 610
+rows: F1 45, F2 85, F3 365, F4 115; no Secondary rows) and S7 cards tagged
+(348 cards). Launch switch #654 sets live and flashcards_live to true together.
+Next: post-launch QA #655.
 
 Setup #632; parent #45. Reuse the existing Series 6/SIE pipeline.
 Do not author questions or cards until setup merges AND Muse confirms the
@@ -123,3 +124,25 @@ fixtures now temporarily enable S7 with synthetic banks and verify exact weights
 full/short timing, resume/results, citations and desktop/mobile keyboard behavior.
 Fixtures live outside production. CI runs the setup tests and browser fixture.
 Preserve ads.txt, loader and all hidden empty ad placeholders. Never commit dist.
+
+## Launch record and rollback (#654)
+
+Readiness checked on a flipped copy of main before the switch PR:
+- Bank: 610 rows, S7-001..S7-610, mirrors identical, 0 Secondary, 0 exact duplicates.
+  Every function clears its full-exam pool (F1 45 of 9, F2 85 of 11, F3 365 of 91,
+  F4 115 of 14). Batch 12 shipped 40 rows against the planned 35 and F3/F4 split
+  differs from the planning total because margin (4.4) and complaints (4.3) are F4.
+- Cards: 348 S7-tagged (F1 53, F2 78, F3 179, F4 38), mirrors identical, 0 Secondary,
+  0 duplicate IDs or terms.
+- Built routes: hub plus four function pages, flashcards/series-7, Securities
+  glossary filter, sitemap and resume index; ads.txt, AdSense loader and hidden
+  ad placeholders unchanged.
+- Suites: Python (S7, S7 site, securities, SIE, cards, flashcards, official pass,
+  applicability, pace, stale facts), node (securities, applicability, history,
+  results copy), link check, every CI browser script and the fixture groups.
+
+Rollback (tested by test_s7.py and test_s7_site.py hidden-path fixtures): set both
+"live" and "flashcards_live" to false for the series-7 entry in
+site/content/exams.json and rebuild. Never roll back only one flag; the card flag
+cannot expose cards without live practice, and the hidden build removes every
+route, asset, link, resume entry, sitemap entry and glossary filter.
