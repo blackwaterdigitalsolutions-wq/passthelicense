@@ -24,6 +24,19 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Held Start/Customize PR refreshed (#714)
+
+Muse held refreshed #714 head fdb103e after #711's audit regression was
+added: that test waited for optional .seg buttons before opening Customize.
+Commit 5abe13e opens Customize with the shared browser helper after
+waiting for quiz setup. Existing layout assertions are preserved. Only the
+audit test changes; production code and ad inputs are unchanged.
+
+Local audit, setup and home-picker browser suites, build/links and syntax
+pass against the refreshed branch. Full current-head CI is running. Please
+re-review the same PR; #728 is already marked as a duplicate draft, and I
+have left Trevor's choice and Claude's duplicate PR untouched.
+
 ### 2026-11-03 -- Focus-mode anchor navigation follow-up
 
 Continued issue work found a #705 integration gap: on-page links could
