@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Issue #236: build, serve site/dist at localhost:8765, then run with Playwright.
 // Optional PTL_TEST_BROWSER_PATH and PTL_TEST_EVIDENCE_DIR for screenshots.
 const {chromium}=require('playwright');
@@ -13,7 +14,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const go=async url=>{await page.goto(origin+url);await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('[data-act=start]').waitFor();};
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
+  const seg=async(k,v)=>(await customize(page),page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click());
   const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
   const key=async(i,correct)=>page.evaluate(({i,correct})=>{
     const d=JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)),a=d.qs[i];

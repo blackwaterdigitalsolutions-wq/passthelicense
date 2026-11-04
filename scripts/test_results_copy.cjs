@@ -67,7 +67,9 @@ ok(keys(r) === 'Your score|Official pass mark|Our study target' && r.marks[0].v 
 ok(!r.marks.some(m => bad.test(m.k + ' ' + m.v + ' ' + m.d) || /below|above|pass(ed)?$|fail/i.test(m.d)), 'strip has no verdict words');
 ok(keys(d(broad)) === 'Your score|Our study target', 'no official mark in strip when none is verified');
 ok(keys(d(Object.assign({}, broad, { scopeOk: false, official: { pct: 60, name: 'California life and health' } }))) === 'Your score|Our study target', 'narrow scope keeps the official mark out of the strip');
-ok(d(base).marks.length === 0, 'short sets get no strip');
+// #706: every set gets the strip; short sets show score and target only, and the target says it is for longer tests
+ok(keys(d(base)) === 'Your score|Our study target' && d(base).marks[1].d === 'On longer practice tests', 'short sets get score and target, no official mark: ' + JSON.stringify(d(base).marks));
+ok(!d(base).marks.some(m => bad.test(m.k + ' ' + m.v + ' ' + m.d) || /below|above|pass(ed)?$|fail/i.test(m.d)), 'short-set strip has no verdict words');
 ok(/does not predict a real exam result/.test(r.official), 'no guarantee implied');
 r = d(Object.assign({}, broad, { pct: 55, correct: 55, official: { pct: 60, name: 'California life and health' } }));
 ok(/below that mark/.test(r.official), 'below official');

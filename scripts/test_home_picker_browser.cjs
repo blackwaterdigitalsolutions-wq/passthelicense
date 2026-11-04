@@ -10,12 +10,19 @@ const state=p=>p.evaluate(()=>{const f=document.querySelector('[data-state-pick]
   return {checked:(f.querySelector('[name=exam]:checked')||{}).value,stepHidden:[...f.querySelectorAll('[data-state-step]')].every(e=>e.hidden),
     required:s.required,disabled:s.disabled,note:f.querySelector('[data-pick-note]').textContent};});
 (async()=>{
-  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox']});
   const page=await browser.newPage({viewport:{width:390,height:844}});
   page.setDefaultTimeout(10000);
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const routes=await (async()=>{await page.goto(origin+'/');return page.evaluate(()=>JSON.parse(document.querySelector('[data-state-pick]').getAttribute('data-routes')));})();
+  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
+    await page.setViewportSize(viewport);await page.goto(origin+'/');
+    const bounds=await page.locator('form[data-state-pick] [type=submit]').boundingBox();
+    assert.ok(bounds.y>=0&&bounds.y+bounds.height<=viewport.height,JSON.stringify({viewport,bounds}));
+    assert.ok(await page.locator('.hero-stats').evaluate(el=>el.compareDocumentPosition(document.querySelector('[data-state-pick]'))&Node.DOCUMENT_POSITION_PRECEDING));
+  }
+  await page.setViewportSize({width:390,height:844});
   const secs=Object.keys(routes).filter(k=>routes[k].nostate);
   assert.ok(secs.length>=1,'at least one securities exam is in the picker');
   for(const v of secs){

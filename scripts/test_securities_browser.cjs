@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Use test_securities.py --browser-fixture DIR and serve DIR/site/dist locally.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
@@ -9,7 +10,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
     const go=async()=>{await page.goto(origin+'/series-6-practice-test.html');await page.locator('[data-act=start]').waitFor();};
-    const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
+    const seg=async(k,v)=>(await customize(page),page.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click());
     const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
     await go();
     assert.equal(await page.locator('select[data-key=state]').count(),0,'No insurance state selector');
@@ -25,6 +26,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     assert.deepEqual((await saved()).qs.map(x=>x[0]),ids,'Resume preserves the selected set');
     await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
     await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
+    await page.locator('[data-r=rnotes] > summary').click(); // #706: caveats are folded under "About this score"
     const result=await page.locator('[data-v=results]').innerText();
     assert.match(result,/not an equivalent scaled score/);
     assert.ok(!result.includes('Passing scores differ by state'));
@@ -165,6 +167,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       assert.deepEqual((await saved()).qs,run.qs);
       await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
       await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
+      await page.locator('[data-r=rnotes] > summary').click(); // #706 fold
       assert.match(await page.locator('[data-v=results]').innerText(),/not an equivalent scaled score/);
       assert.match(await page.locator('[data-r=brkcard]').innerText(),/Series 7 \/ F4/);
       await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
@@ -251,10 +254,14 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.check('#fc-sh');await page.locator('[data-act=start]').click();
     await page.locator('.fc-card').waitFor();
     const first=await page.locator('.fc-text').innerText();
-    await page.keyboard.press('ArrowRight');await page.waitForTimeout(260);
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(first=>document.querySelector('.fc-text').textContent!==first,first);
     await page.locator('[data-act=undo]').click();
     assert.equal(await page.locator('.fc-text').innerText(),first);
-    await page.keyboard.press('Space');await page.waitForTimeout(260);
+    // Undo is a button: move focus to the card before testing its Space shortcut.
+    await page.locator('.fc-card').focus();
+    await page.keyboard.press('Space');
+    await page.waitForFunction(()=>/Synthetic section/.test(document.querySelector('.fc-text').textContent));
     assert.match(await page.locator('.fc-text').innerText(),/Synthetic section/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors,[]);
