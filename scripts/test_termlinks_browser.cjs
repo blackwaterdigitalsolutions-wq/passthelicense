@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Issues #218, #468: flashcard terms inside quiz explanations, and the flashcards line on the results screen.
 // Uses the flashcard fixture, where Property and Casualty flashcards are live and Series 6 flashcards are not:
 //   python3 scripts/test_flashcards.py --browser-fixture /tmp/ptl-fc-fixture
@@ -19,7 +20,7 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   // so the queued decorate() pass has run; frames() alone is for steps where the data is already loaded.
   const frames=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
   const cardsLoaded=async()=>{await page.waitForFunction(()=>!!(window.FC&&window.FC['property-casualty']),null,{timeout:10000});await frames();};
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();
+  const seg=async(k,v)=>(await customize(page),page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click());
 
   // ---------- an exam without live flashcards gets nothing ----------
   await page.goto(origin+'/series-6-practice-test.html');await page.waitForSelector('[data-act=start]');
@@ -96,7 +97,9 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   assert.ok(await page.evaluate(()=>{const a=document.querySelector('[data-v=results] .results-actions'),l=document.querySelector('[data-r=rcards]');return !!(a&&l&&a.compareDocumentPosition(l)&Node.DOCUMENT_POSITION_FOLLOWING);}),'the line sits below the results buttons (#473)');
   // ---------- and the review list is underlined too ----------
   await page.locator('[data-act=review-go]').click();
-  await page.waitForSelector('.ritem .re .ptl-term',{timeout:5000}).catch(()=>{});
+  // The whole topic contains known terms; randomized misses need not contain one.
+  await page.locator('[data-review="all"]').click();
+  await page.waitForSelector('.ritem .re .ptl-term',{timeout:5000});
   assert.ok(await page.locator('.ritem .re .ptl-term').count()>=1,'review explanations carry the terms');
   // a deep link from the results lands on that topic
   await page.goto(origin+'/flashcards/property-casualty.html#topic=property-insurance-basics');

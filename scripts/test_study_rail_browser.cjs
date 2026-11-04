@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Issue #704: responsive rails, native keyboard controls, print and live result drills.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
@@ -36,8 +37,8 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     assert.equal(await rail.locator('.xlink').count(),1);
     for(const label of ['Exam provider','Exam fee','Passing score','Retakes'])
       assert.ok((await rail.locator('.rail-facts dt').allTextContents()).includes(label));
-    const sources=await rail.locator('.sources a').count();assert.ok(sources>0);
-    await page.evaluate(()=>{window.railNav=document.querySelector('.onpage');window.railSource=document.querySelector('.sources a');});
+    const sources=await rail.locator('.olinks a').count();assert.ok(sources>0);
+    await page.evaluate(()=>{window.railNav=document.querySelector('.onpage');window.railSource=document.querySelector('.olinks a');});
     await shot('state');
     await page.evaluate(()=>scrollTo({top:500,behavior:'instant'}));
     assert.ok(Math.abs((await rail.boundingBox()).y-88)<2,'rail sticks below the header');
@@ -47,8 +48,8 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     await rail.locator('.onpage a').first().focus();
     await page.setViewportSize({width:1079,height:800});await rail.waitFor({state:'hidden'});
     assert.ok(await page.evaluate(()=>window.railNav===document.querySelector('.page-head .onpage')));
-    assert.ok(await page.evaluate(()=>window.railSource===document.querySelector('#licensing .sources a')));
-    assert.equal(await page.locator('#licensing .sources a').count(),sources);
+    assert.ok(await page.evaluate(()=>window.railSource===document.querySelector('#licensing .olinks a')));
+    assert.equal(await page.locator('#licensing .olinks a').count(),sources);
     assert.ok(await page.locator('.onpage a').first().evaluate(el=>el===document.activeElement));
     for(const width of [390,1079,1080,1280]){
       await page.setViewportSize({width,height:800});
@@ -57,14 +58,14 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
       assert.equal(await page.locator('.onpage').count(),1);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow at '+width);
     }
-    await page.evaluate(()=>addEventListener('beforeprint',()=>{window.sourcesAtPrint=document.querySelectorAll('#licensing .sources a').length;}));
+    await page.evaluate(()=>addEventListener('beforeprint',()=>{window.sourcesAtPrint=document.querySelectorAll('#licensing .olinks a').length;}));
     await page.pdf({printBackground:true});
     assert.equal(await page.evaluate(()=>window.sourcesAtPrint),sources,'native print restores sources before capture');
     await page.emulateMedia({media:'print'});
-    await page.waitForFunction(n=>document.querySelectorAll('#licensing .sources a').length===n,sources);
+    await page.waitForFunction(n=>document.querySelectorAll('#licensing .olinks a').length===n,sources);
     assert.equal(await rail.isVisible(),false);
     await page.emulateMedia({media:'screen'});
-    await page.waitForFunction(n=>document.querySelectorAll('[data-study-rail] .sources a').length===n,sources);
+    await page.waitForFunction(n=>document.querySelectorAll('[data-study-rail] .olinks a').length===n,sources);
     await rail.waitFor({state:'visible'});
     for(const [name,path] of [['test','/life-health-practice-test.html'],['topic','/topics/life-annuities.html'],['securities','/series-6-practice-test.html']]){
       await go(path);await rail.waitFor({state:'visible'});await beside(page.locator('.study-main'),rail);
@@ -80,6 +81,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     }
     // Real result table remains in the quiz, so topic drills retain delegated handlers.
     await go('/life-health-practice-test.html');
+    await customize(page);
     await page.locator('.seg[data-key=mode] [data-val=exam]').click();
     await page.locator('[data-act=start]').click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});
     await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
