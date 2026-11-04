@@ -9,7 +9,14 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   try{
     const page=await browser.newPage({viewport:{width:1280,height:800}}),errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+    await page.route('**/*',async r=>{
+      const url=new URL(r.request().url());if(url.origin!==origin)return r.abort();
+      // Mirror Pages' clean-URL mapping when the test server only serves .html files.
+      if(r.request().isNavigationRequest()&&!url.pathname.endsWith('/')&&!url.pathname.includes('.')){
+        url.pathname+='.html';const response=await r.fetch({url:url.href});return r.fulfill({response});
+      }
+      return r.continue();
+    });
     const go=async path=>{await page.goto(origin+path);await page.locator('[data-act=start]').waitFor();};
     const rail=page.locator('[data-study-rail]');
     const shot=async name=>{if(evidence)await page.screenshot({path:evidence+'/'+name+'-1280.jpg',type:'jpeg',quality:75});};
@@ -21,7 +28,8 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     await go('/states/ohio-life-and-health-practice-exam.html');
     await rail.waitFor({state:'visible'});await beside(page.locator('.study-main'),rail);
     await page.locator('.rail-skip').focus();await page.keyboard.press('Enter');
-    assert.ok(await rail.evaluate(el=>el===document.activeElement));
+    await page.waitForURL(url=>url.hash==='#study-shortcuts');
+    await page.waitForFunction(()=>document.activeElement===document.querySelector('[data-study-rail]'));
     await page.keyboard.press('Tab');assert.ok(await rail.locator('a').first().evaluate(el=>el===document.activeElement));
     assert.equal(await page.locator('.onpage').count(),1);
     assert.equal(await rail.locator('.onpage').count(),1);
@@ -31,10 +39,10 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     const sources=await rail.locator('.sources a').count();assert.ok(sources>0);
     await page.evaluate(()=>{window.railNav=document.querySelector('.onpage');window.railSource=document.querySelector('.sources a');});
     await shot('state');
-    await page.evaluate(()=>scrollTo(0,500));
+    await page.evaluate(()=>scrollTo({top:500,behavior:'instant'}));
     assert.ok(Math.abs((await rail.boundingBox()).y-88)<2,'rail sticks below the header');
     await rail.locator('.onpage a').first().focus();
-    await page.keyboard.press('Enter');assert.equal(new URL(page.url()).hash,'#practice');
+    await page.keyboard.press('Enter');await page.waitForURL(url=>url.hash==='#practice');
     // The same links return to their original parents, with focus preserved.
     await rail.locator('.onpage a').first().focus();
     await page.setViewportSize({width:1079,height:800});await rail.waitFor({state:'hidden'});
@@ -59,6 +67,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
         const select=rail.locator('select');await select.selectOption({label:'Ohio'});await select.focus();
         await page.keyboard.press('Tab');assert.ok(await rail.locator('button').evaluate(el=>el===document.activeElement));
         await page.keyboard.press('Enter');await page.waitForURL(/ohio-life-and-health-practice-exam/);
+        assert.match(await page.locator('h1').innerText(),/Ohio life and health practice exam/);
         await go(path);await rail.waitFor({state:'visible'});
       }
       await shot(name);
