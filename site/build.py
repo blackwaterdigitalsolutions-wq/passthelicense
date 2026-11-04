@@ -627,14 +627,15 @@ def _ins_entry(x):
     if x['states']: links.append(('states.html#' + x['slug'], 'By state'))
     if _fc_page(x['slug']): links.append((_fc_page(x['slug']), 'Flashcards'))
     return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': x['n'],
-            'sub': _coverage(x), 'state_step': True, 'links': links}
+            'sub': _coverage(x), 'pick': plural(x['n'], 'question') + (' + state law' if x['states'] else ''),
+            'state_step': True, 'links': links}
 def _sec_entry(d):
     links = [('topics.html#' + d['slug'], 'Topics')] if d.get('function_pages') else []
     if _fc_page(d['slug']): links.append((_fc_page(d['slug']), 'Flashcards'))
     n = len(d['qs'])
     return {'slug': d['slug'], 'name': d['name'], 'desc': d['desc'], 'page': d['page'], 'n': n,
             'sub': f"{plural(n, 'question')} across {plural(len(d['functions']), _sec_unit(d))}, no state step",
-            'state_step': False, 'links': links}
+            'pick': plural(n, 'question'), 'state_step': False, 'links': links}
 FIELDS = []
 for _name, _live in (('Insurance', [_ins_entry(x) for x in EXAMS]), ('Securities', [_sec_entry(d) for d in LIVE_SECURITIES])):
     _soon = ([(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] if _name == 'Insurance' else []) + \
@@ -725,7 +726,7 @@ _routes.update({d['slug']: {'name': d['name'], 'test': _clean(d['page']), 'nosta
 _pick_codes = sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c, c))
 state_opts = ''.join(f'<option value="{c}">{e(STATE_NAMES.get(c, c))}</option>' for c in _pick_codes)
 def _pick_opt(x): return (f'<label><input type="radio" name="exam" value="{x["slug"]}"{" checked" if x["slug"] == MAIN["slug"] else ""}>'
-                          f'<span><b>{e(x["name"])}</b><small>{e(x["sub"])}</small></span></label>')
+                          f'<span><b>{e(x["name"])}</b><small>{e(x["pick"])}</small></span></label>')
 _multi_field = sum(1 for f in FIELDS if f['live']) > 1
 exam_pick = ('<fieldset class="xpick"><legend><span class="stepn" aria-hidden="true">1</span>Which exam?</legend>' +
              ''.join((f'<div class="xgroup"><p class="xgroup-h" aria-hidden="true">{e(f["name"])}</p>' if _multi_field else '') +
