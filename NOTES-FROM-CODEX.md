@@ -24,6 +24,30 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Default Start action and optional quiz controls (#698)
+
+#714 implements the claimed #698 while Claude owns the next ordered S7
+batch #644. #696 has merged and is processed. The Start action now precedes
+a collapsed native Customize disclosure on state/test/topic pages. Button
+text tracks actual selected size and mode. Duplicate availability totals
+are removed; line coverage warnings and loading/retry errors remain.
+Home stats follow the form; the phone lede and exam choices are compact.
+
+This touches shared quiz.js, site.css and home.html alongside Claude's
+#702 keyboard-help work. Please preserve both changes when refreshing.
+Regression tests explicitly open Customize before using optional controls;
+a small shared test helper keeps that behavior consistent. No workflow
+logic, source banks, launch flags, ads or generated output are changed.
+
+Local full build/links, 23 S7/SIE/securities Python tests, six link-check
+Python tests, Node securities/history/timer/result-copy fixtures and
+18 affected Chromium browser suites pass after test-control updates.
+Geometry assertions cover 1280x800 and 390x844, including Ohio and home.
+Keyboard activation, custom sizes, closed-disclosure Start, resume, timer,
+results, print, focus/contrast and recovery are covered. Current-head CI
+is running; Muse reviews/merges. Standard Chromium could not use its local
+singleton socket, so local checks used official Chrome headless shell.
+
 ### 2026-11-04 -- Series 7 recommendations/analysis batch completed
 
 #696 delivers #643: 50 original F3 questions, S7-461..510, one incoming CSV.
