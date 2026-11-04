@@ -990,13 +990,24 @@ def state_cards_block(s):
     fd = FC_BY_SLUG.get(s['exam']['slug'])
     sd = fd['states'].get(s['code']) if fd and fd['live'] else None
     if not sd or not sd['cards']: return ''
-    nm, rows = s['name'], ''
-    for t in sd['topics']:
-        rows += f'<h3>{e(t["name"])}</h3><dl class="fc-terms">' + ''.join(
-            f'<div><dt>{e(c["term"])}</dt><dd>{e(c["definition"])}</dd></div>' for c in sd['cards'] if c['topic'] == t['name']) + '</dl>'
+    # Issue #700: show the first few terms, fold the rest. Every term stays in the page source for search.
+    nm, SHOW = s['name'], 4
+    ordered = [c for t in sd['topics'] for c in sd['cards'] if c['topic'] == t['name']]
+    def groups(cards):
+        out, cur = '', None
+        for c in cards:
+            if c['topic'] != cur:
+                if cur is not None: out += '</dl>'
+                cur = c['topic']; out += f'<h3>{e(cur)}</h3><dl class="fc-terms">'
+            out += f'<div><dt>{e(c["term"])}</dt><dd>{e(c["definition"])}</dd></div>'
+        return out + ('</dl>' if cur is not None else '')
+    rest = ordered[SHOW:] if len(ordered) > SHOW + 2 else []
+    shown = ordered if not rest else ordered[:SHOW]
+    more = (f'<details class="sect fc-terms-more"><summary><h3>Show all {len(ordered)} terms</h3>'
+            f'<span>{plural(len(rest), "more term")}</span></summary>{groups(rest)}</details>' if rest else '')
     return (f'<section class="block narrow" id="state-cards"><h2>Key {e(nm)} terms</h2>'
-            f'<p class="sub">{plural(len(sd["cards"]), "plain-English card")} on {e(nm)} insurance law, from the {e(nm)} flashcard deck.</p>{rows}'
-            f'<p><a class="btn go" href="../flashcards/{fd["slug"]}.html#state={s["code"]}">Study the {e(nm)} deck</a></p></section>')
+            f'<p class="sub">{plural(len(sd["cards"]), "plain-English card")} on {e(nm)} insurance law, from the {e(nm)} flashcard deck.</p>{groups(shown)}'
+            f'{more}<p><a class="btn go" href="../flashcards/{fd["slug"]}.html#state={s["code"]}">Study the {e(nm)} deck</a></p></section>')
 
 for s in STATES:
     fname, p, x, nm = s['page'], '../', s['exam'], s['name']
@@ -1027,13 +1038,6 @@ for s in STATES:
                               if GUIDES_LIVE and h)
         rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}{retake_more if f["label"] == "Retakes" else ""}</dd></div>'
                        for f in st['facts'])
-        src_items, seen_src = [], set()
-        for f in st['facts']:
-            if f.get('url') and f['url'] not in seen_src:
-                seen_src.add(f['url'])
-                src_items.append(f'<li><a href="{e(f["url"])}" target="_blank" rel="nofollow noopener">{e(f["source"])}</a></li>')
-        sources = (f'<div class="sources"><h3>Sources</h3><ul>{"".join(src_items)}</ul></div>'
-                   if src_items else '')
         dept = st.get('dept') or {}
         dept_link = (f'the <a href="{e(dept["url"])}" target="_blank" rel="noopener">{e(dept["name"])}</a>'
                      if dept.get('url') else f'the {e(nm)} insurance department')
@@ -1043,12 +1047,18 @@ for s in STATES:
             link_items.append(f'<li><a href="{e(dept["url"])}" target="_blank" rel="noopener">{e(dept["name"])}</a> - official state insurance department</li>')
         if prov:
             link_items.append(f'<li><a href="{e(prov["url"])}" target="_blank" rel="nofollow noopener">{e(prov["source"])}</a> - exam provider information</li>')
-        olinks = (f'<div class="olinks"><h3>Official links</h3><ul>{"".join(link_items)}</ul></div>'
+        # Issue #700: one list. Official links first, then the other fact sources, each URL once
+        # (the candidate handbook used to appear in both lists).
+        listed = {u for u in [dept.get('url') if dept.get('name') else None, prov['url'] if prov else None] if u}
+        for f in st['facts']:
+            if f.get('url') and f['url'] not in listed:
+                listed.add(f['url'])
+                link_items.append(f'<li><a href="{e(f["url"])}" target="_blank" rel="nofollow noopener">{e(f["source"])}</a></li>')
+        olinks = (f'<div class="olinks"><h3>Official links and sources</h3><ul>{"".join(link_items)}</ul></div>'
                   if link_items else '')
         dateline = f'<p class="dateline">Licensing facts checked on <time datetime="{d.isoformat()}">{d.strftime("%B")} {d.day}, {d.year}</time></p>'
         facts_block = body_template('state_facts.html', nm=e(nm), exam_name_lower=e(x['name'].lower()),
-            summary=e(st.get('summary', '')), rows=rows, olinks=olinks, verified_month=d.strftime('%B'),
-            verified_day=d.day, verified_year=d.year, verified_iso=d.isoformat(), dept_link=dept_link, sources=sources)
+            summary=e(st.get('summary', '')), rows=rows, olinks=olinks, dept_link=dept_link)
         faqs = [(f['q'], f['a'], f['source'], f['url']) for f in st['faqs']] + faqs
     pass_attr = (lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))
     # Issue #244: on-page shortcuts. Licensing facts only when the verified facts block is shown.
