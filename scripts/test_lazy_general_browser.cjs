@@ -22,6 +22,7 @@ const PATH='/states/california-life-and-health-practice-exam.html',BANK='/assets
   await open(true);
   assert.ok(fetched.includes('/assets/q-life-health-index.js'),fetched.join());
   assert.ok(!fetched.includes(BANK),'general bank loaded before Start');
+  await customize(page);
   const general=await page.locator('.seg[data-key=content] [data-val=general] small').innerText();
   assert.match(general,/^[1-9]\d* questions$/);
   assert.match(await summary(),/This set: 25 questions \(\d+ general, \d+ California law\)/);

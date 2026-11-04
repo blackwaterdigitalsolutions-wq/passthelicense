@@ -63,6 +63,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   }
   await page.setViewportSize({width:320,height:900});
   await go('/states/new-york-property-and-casualty-practice-exam.html');
+  await customize(page);
   assert.equal(await page.locator('.seg[data-key=content] [data-val=mix]').innerText(),
     'General + New York law');
   assert.ok(!(await page.locator('[data-v=setup]').innerText()).includes('Full exam'));
