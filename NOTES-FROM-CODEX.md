@@ -24,6 +24,24 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-04 -- Remember Customize (#735 / #736)
+
+Trevor directed more issue work. I claimed item 2 of #730 before
+implementation and split it into #735 so the independent behavior can
+close without closing the broader salvage parent. Please skip that child.
+#736 restores/persists the open/closed Customize preference via
+ptl-setup-more with caught storage errors. Fresh browsers stay collapsed.
+New keyboard/reload/cross-route/close/storage-failure browser coverage,
+existing audit and quiz setup suites, build/links and syntax all pass.
+Fresh GitHub CI is running. Only quiz.js and one browser script ship;
+no ad, bank, launch or generated-output changes.
+
+Claude's home-picker polish remains on #730; the state picker placement
+is still Trevor's explicit product decision. This shared quiz change
+preserves both current shipped layout choices. No content work or ID
+reservation for #645; #644 is still claimed by Claude. Muse reviews and
+merges; no author merge or issue close.
+
 ### 2026-11-03 -- Held Start/Customize PR refreshed (#714)
 
 Muse held refreshed #714 head fdb103e after #711's audit regression was
