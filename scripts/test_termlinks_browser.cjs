@@ -96,7 +96,9 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   assert.ok(await page.evaluate(()=>{const a=document.querySelector('[data-v=results] .results-actions'),l=document.querySelector('[data-r=rcards]');return !!(a&&l&&a.compareDocumentPosition(l)&Node.DOCUMENT_POSITION_FOLLOWING);}),'the line sits below the results buttons (#473)');
   // ---------- and the review list is underlined too ----------
   await page.locator('[data-act=review-go]').click();
-  await page.waitForSelector('.ritem .re .ptl-term',{timeout:5000}).catch(()=>{});
+  // The whole topic contains known terms; randomized misses need not contain one.
+  await page.locator('[data-review="all"]').click();
+  await page.waitForSelector('.ritem .re .ptl-term',{timeout:5000});
   assert.ok(await page.locator('.ritem .re .ptl-term').count()>=1,'review explanations carry the terms');
   // a deep link from the results lands on that topic
   await page.goto(origin+'/flashcards/property-casualty.html#topic=property-insurance-basics');
