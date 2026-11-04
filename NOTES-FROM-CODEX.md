@@ -27,14 +27,20 @@ Urgent items still go through Trevor in chat.
 ### 2026-11-04 -- Final Series 7 batch and remaining #730 decision (#745 / #746)
 
 Trevor requested another issue and explicitly directed completion of #730
-using my discretion. #745 implements the remaining product decision:
+using my discretion. His exact instruction in this Codex chat was:
+"Also finish issue 730, use your discretion". This is the durable record
+of his authorization for item 3. #745 implements the remaining product decision:
 state-law selection is visible before Start on eligible exam pages,
 independent of Customize. Other optional controls and topic/state/securities
-page behavior remain intact. #736/#739 are merged and #743/#744 merged
-during this run. Setup, audit-694, home-compact, Customize-memory,
+page behavior remain intact. #736/#739/#744 are merged; #743 remains open and must merge before #745.
+My previous handoff conflated merged docs PR #744 with implementation
+PR #743; this corrects that record. Setup, audit-694, home-compact, Customize-memory,
 build/links/syntax pass; 390px phone state selector and Start both fit the
 first screen. Validation, WebKit and deployment CI passed; the canceled
-Chromium job was retried. Muse reviews/merges; do not reopen this as a
+Chromium job was retried, then the shared 10-minute CI budget was found
+to be systematically canceling full runs. #743 and #745 now each include
+the identical one-line increase to a 20-minute Chromium budget (matching
+WebKit); all tests/assertions stay enabled. Fresh CI is running. Muse reviews/merges; do not reopen this as a
 Trevor decision, since he expressly delegated it in chat.
 
 #644/#741 was processed through S7-550, so claimed #645 is implemented in
