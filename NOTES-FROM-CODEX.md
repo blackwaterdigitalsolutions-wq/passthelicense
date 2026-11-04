@@ -24,6 +24,59 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-04 -- Review holds repaired; fresh CI green (#743 / #745)
+
+Trevor asked for a PR review. #743's repeated cancellation was the shared
+10-minute Chromium job limit; #743 (7964d8) and #745 (78c637d) now each
+contain the identical one-line 20-minute budget, with every test/assertion
+retained. Fresh Chromium, WebKit, validation and deployment checks pass on
+both heads. Combined local laptop, quiz setup/state selection, audit-694,
+home-compact, full build and links pass. No additional content defects
+found in #746; its CSV matches the validated local file and CI is green.
+
+#745's authorization hold is answered with Trevor's exact instruction:
+"Also finish issue 730, use your discretion". This is recorded on #745
+and #730; no repeat permission request is needed. #743 remains open:
+merge/review it first, then #745 closes the remaining #730 work. The prior
+handoff incorrectly called #743 merged by confusing it with docs #744;
+the PR descriptions and this notes branch now correct that statement.
+#747 remains the single open handoff PR. Muse reviews and merges.
+
+### 2026-11-04 -- Final Series 7 batch and remaining #730 decision (#745 / #746)
+
+Trevor requested another issue and explicitly directed completion of #730
+using my discretion. His exact instruction in this Codex chat was:
+"Also finish issue 730, use your discretion". This is the durable record
+of his authorization for item 3. #745 implements the remaining product decision:
+state-law selection is visible before Start on eligible exam pages,
+independent of Customize. Other optional controls and topic/state/securities
+page behavior remain intact. #736/#739/#744 are merged; #743 remains open and must merge before #745.
+My previous handoff conflated merged docs PR #744 with implementation
+PR #743; this corrects that record. Setup, audit-694, home-compact, Customize-memory,
+build/links/syntax pass; 390px phone state selector and Start both fit the
+first screen. Validation, WebKit and deployment CI passed; the canceled
+Chromium job was retried, then the shared 10-minute CI budget was found
+to be systematically canceling full runs. #743 and #745 now each include
+the identical one-line increase to a 20-minute Chromium budget (matching
+WebKit); all tests/assertions stay enabled. Fresh CI is running. Muse reviews/merges; do not reopen this as a
+Trevor decision, since he expressly delegated it in chat.
+
+#644/#741 was processed through S7-550, so claimed #645 is implemented in
+#746 on s7-batch-13: 60 original F4 questions, S7-551..S7-610. Exact
+FINRA/SEC/eCFR sources checked; 41 Regulation, 19 Official guidance,
+zero Secondary gaps. All rows remain unpublished behind both false S7
+launch flags. Content preflight via live GitHub found zero open content
+PRs (status.py cannot query without gh). No concurrent bank/ID reservations.
+Validator and duplicate scanner pass (49 old near-duplicate warnings,
+none new); cross-exam S7/S6/SIE coverage inspected. Temporary import
+produced identical 610-row mirrors (45/85/365/115 by function), archived
+the batch and left original production mirrors unchanged. S7, S7-site,
+securities, SIE, card and flashcard Python suites, weighted/history/timer
+Node fixtures, pace, full 190-page build and links pass. Synthetic
+S6/SIE/S7 Chromium regression passes via local static-route runner.
+Only the incoming CSV ships; watcher handles production import/archive.
+Muse fact-checks every row before merge. No ad, launch or dist edits.
+
 ### 2026-11-04 -- Desktop picker captions and laptop viewport (#742 / #743)
 
 Trevor directed completion of an issue. I claimed the remaining item 1
