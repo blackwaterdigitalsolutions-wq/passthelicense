@@ -415,13 +415,15 @@
           '<div class="card"><div class="qsec" data-r="sec" id="'+qid+'-topic"></div><p class="qtext" data-r="text" id="'+qid+'" role="heading" aria-level="2" tabindex="-1" aria-describedby="'+qid+'-position '+qid+'-topic"></p><div class="choices" data-r="choices" role="radiogroup" aria-labelledby="'+qid+'" aria-describedby="'+qid+'-help"></div><div class="explain" data-r="explain" role="status" hidden></div></div>'+
           '<div class="qtools" data-r="tools" hidden><button type="button" class="flagbtn" data-act="flag" aria-pressed="false">Flag for review</button><button type="button" class="linkbtn" data-act="grid">See all questions</button></div>'+
           '<div class="qnav"><button type="button" class="btn ghost" data-act="prev">Back</button><button type="button" class="btn" data-act="next">Next</button></div>'+
-          '<div class="hint" data-r="hint" id="'+qid+'-help"></div>'+
+          '<div class="hintwrap"><button type="button" class="linkbtn hintbtn" data-act="kbd" data-r="kbdbtn" aria-expanded="false" aria-controls="'+qid+'-help">Keyboard shortcuts</button>'+
+          '<div class="hint" data-r="hint" id="'+qid+'-help" hidden></div></div>'+
         '</div>'+
       '</div>'+
       '<div data-v="results" hidden>'+
         '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></div></div></div>'+
         '<div class="ad-slot" data-ad="results"></div>'+
-        '<div class="actions gap results-actions"><button type="button" class="btn" data-act="review-go" data-r="reviewgo"></button><button type="button" class="btn ghost" data-act="retry">Retry missed questions</button><button type="button" class="btn ghost" data-act="copyscore">Copy my score</button><button type="button" class="btn ghost" data-act="again">Start over</button></div>'+
+        '<div class="actions gap results-actions"><button type="button" class="btn" data-act="review-go" data-r="reviewgo"></button><button type="button" class="btn ghost" data-act="retry">Retry missed questions</button>'+
+          '<p class="results-links"><button type="button" class="linkbtn" data-act="copyscore">Copy my score</button><button type="button" class="linkbtn" data-act="again">Start over</button></p></div>'+
         '<p class="results-jump" data-r="topicjump"><button type="button" class="linkbtn" data-act="topics-go">Jump to topic scores and drills</button></p>'+
         '<div class="gap" data-r="sharewrap"><p class="fine" data-r="copystatus" role="status"></p><input type="text" class="share-box" data-r="sharebox" readonly hidden aria-label="Score line to copy"></div>'+
         '<div class="card gap" data-r="revcard"><h3 class="h-gap" data-r="revhead" tabindex="-1">Review your answers</h3>'+
@@ -628,6 +630,7 @@
       }
       else if(act==='next') next();
       else if(act==='prev'){if(run.i>0){run.i--;saveRun();render(true);}}
+      else if(act==='kbd'){var kh=r('hint'),ko=kh.hidden;kh.hidden=!ko;r('kbdbtn').setAttribute('aria-expanded',ko?'true':'false');}
       else if(act==='quit'){if(run.qs.some(function(x){return x.pick!==null;}))showLeave(true);else{clearRun();clearInterval(timer);view('setup');}}
       else if(act==='leave-save'){if(saveRun()){clearInterval(timer);view('setup');}else focus($('[data-act="leave-cancel"]'));}
       else if(act==='leave-discard'){clearRun();clearInterval(timer);view('setup');}
@@ -709,6 +712,7 @@
       var exam=run.mode==='exam',t=r('timer');
       t.hidden=!exam; t.classList.toggle('low',run.warned);
       r('tools').hidden=!exam;
+      r('hint').hidden=true;r('kbdbtn').setAttribute('aria-expanded','false'); // shortcuts stay behind the toggle; hidden text still feeds aria-describedby (issue #702)
       r('hint').textContent='Choose one answer. Tab enters or leaves the answers; arrow keys move and select. A-D or 1-4 answer only while the question or an answer has focus'+(exam?'; F flags for review':'')+'. Enter on the question moves next; Enter or Space on a control activates it.';
       r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
       if(exam){tick();if(run.done)return;timer=setInterval(tick,1000);}

@@ -498,7 +498,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
                     col_states=col_states, col_topics=col_topics, year=TODAY.year,
                     col_guides=(f'<a href="{p}guides/index.html">Guides</a>' if GUIDES_LIVE else '') +
                     (f'<a href="{p}flashcards/index.html">Flashcards</a><a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else ''),
-                    bw_credit_footer=bw_credit(p, on_dark=True), qjs=qjs,
+                    bw_credit_footer='Blackwater Digital Solutions', qjs=qjs,
                     EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
 
 GUIDE_AUTHOR = load_json('guides/author.json')  # one author record for guides, Home and About
@@ -772,7 +772,7 @@ body = body_template('home.html',
     home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs),
     home_flashcards=(f'<p class="note">Prefer short cards? <a href="flashcards/index.html">Study with flashcards</a> or look a word up in the '
                      f'<a href="glossary/index.html">glossary</a>.</p>' if FC_LIVE else ''),
-    home_author=('<section class="block narrow">' + author_box('', 64, 'Who is behind this site',
+    home_author=('<section class="block home-author">' + author_box('', 64, 'Who is behind this site',
         'Started Pass the License because good, free practice questions were hard to find when he was studying.', 'about.html#author') + '</section>') if AUTHOR_LIVE else '')
 _all_names = [x['name'] for x in LIVE_ENTRIES]
 FILES['index.html'] = page('index.html', ttl('Free Licensing Exam Practice Tests'),

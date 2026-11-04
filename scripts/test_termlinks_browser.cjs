@@ -15,6 +15,10 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   const page=await browser.newPage({viewport:{width:1024,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  // Wait on real conditions, not fixed sleeps (issue #676): the card data script must have loaded, then two frames
+  // so the queued decorate() pass has run; frames() alone is for steps where the data is already loaded.
+  const frames=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  const cardsLoaded=async()=>{await page.waitForFunction(()=>!!(window.FC&&window.FC['property-casualty']),null,{timeout:10000});await frames();};
   const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();
 
   // ---------- an exam without live flashcards gets nothing ----------
@@ -35,12 +39,12 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   for(let i=0;i<40;i++){
     await page.locator('.choice').first().click();
     await page.waitForSelector('.explain:not([hidden])');
-    await page.waitForTimeout(120);   // the card data loads the first time an explanation is shown
+    await cardsLoaded();   // the card data loads the first time an explanation is shown
     const c=await page.locator('.explain .ptl-term').count();n++;
     if(c){withTerms++;maxPer=Math.max(maxPer,c);if(!firstTerm)firstTerm=await page.locator('.explain .ptl-term').first().evaluate(el=>el.textContent);}
     if(await page.locator('[data-act=next]').textContent().then(t=>/See results/.test(t)))break;
     await page.locator('[data-act=next]').click();
-    await page.waitForFunction(()=>!document.querySelector('.explain .ptl-term')||true);
+    await frames();
   }
   assert.ok(withTerms>=2,'several explanations in this topic mention card terms ('+withTerms+' of '+n+')');
   assert.ok(maxPer<=3,'at most three terms per explanation ('+maxPer+')');
@@ -48,7 +52,7 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
 
   // ---------- the popup, on the last explanation that had a term ----------
   // go back through the questions to one with a term, using the quiz's own Previous button
-  for(let i=0;i<40&&!(await page.locator('.explain .ptl-term').count());i++){await page.locator('[data-act=prev]').click();await page.waitForTimeout(80);}
+  for(let i=0;i<40&&!(await page.locator('.explain .ptl-term').count());i++){await page.locator('[data-act=prev]').click();await frames();}
   const term=page.locator('.explain .ptl-term').first();
   assert.ok(await term.count(),'found an explanation with a term');
   assert.equal(await term.getAttribute('aria-expanded'),'false');
@@ -92,7 +96,10 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   assert.ok(await page.evaluate(()=>{const a=document.querySelector('[data-v=results] .results-actions'),l=document.querySelector('[data-r=rcards]');return !!(a&&l&&a.compareDocumentPosition(l)&Node.DOCUMENT_POSITION_FOLLOWING);}),'the line sits below the results buttons (#473)');
   // ---------- and the review list is underlined too ----------
   await page.locator('[data-act=review-go]').click();
-  await page.waitForTimeout(200);
+  // The review opens on the missed questions only, and which ones are missed depends on the random question order, so a
+  // run can miss only explanations without card terms. Show every question so the check does not depend on chance.
+  await page.locator('[data-review=all]').click();
+  await page.waitForSelector('.ritem .re .ptl-term',{timeout:5000}).catch(()=>{});
   assert.ok(await page.locator('.ritem .re .ptl-term').count()>=1,'review explanations carry the terms');
   // a deep link from the results lands on that topic
   await page.goto(origin+'/flashcards/property-casualty.html#topic=property-insurance-basics');
@@ -104,7 +111,7 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   await page.goto(TOPIC);await page.waitForSelector('[data-act=start]');
   await seg('count','all');await page.locator('[data-act=start]').click();await page.waitForSelector('.choice');
   for(let i=0;i<40;i++){
-    await page.locator('.choice').first().click();await page.waitForSelector('.explain:not([hidden])');await page.waitForTimeout(120);
+    await page.locator('.choice').first().click();await page.waitForSelector('.explain:not([hidden])');await cardsLoaded();
     if(await page.locator('.explain .ptl-term').count())break;
     await page.locator('[data-act=next]').click();
   }
