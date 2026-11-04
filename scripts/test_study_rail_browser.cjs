@@ -57,9 +57,15 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
       assert.equal(await page.locator('.onpage').count(),1);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no horizontal overflow at '+width);
     }
-    await page.emulateMedia({media:'print'});await rail.waitFor({state:'hidden'});
-    assert.equal(await page.locator('#licensing .sources a').count(),sources);
-    await page.emulateMedia({media:'screen'});await rail.waitFor({state:'visible'});
+    await page.evaluate(()=>addEventListener('beforeprint',()=>{window.sourcesAtPrint=document.querySelectorAll('#licensing .sources a').length;}));
+    await page.pdf({printBackground:true});
+    assert.equal(await page.evaluate(()=>window.sourcesAtPrint),sources,'native print restores sources before capture');
+    await page.emulateMedia({media:'print'});
+    await page.waitForFunction(n=>document.querySelectorAll('#licensing .sources a').length===n,sources);
+    assert.equal(await rail.isVisible(),false);
+    await page.emulateMedia({media:'screen'});
+    await page.waitForFunction(n=>document.querySelectorAll('[data-study-rail] .sources a').length===n,sources);
+    await rail.waitFor({state:'visible'});
     for(const [name,path] of [['test','/life-health-practice-test.html'],['topic','/topics/life-annuities.html'],['securities','/series-6-practice-test.html']]){
       await go(path);await rail.waitFor({state:'visible'});await beside(page.locator('.study-main'),rail);
       assert.ok(await rail.locator('nav a').count()>0);

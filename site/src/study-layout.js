@@ -6,7 +6,7 @@
   document.querySelectorAll('[data-study-layout]').forEach(function(layout){
     var rail=layout.querySelector('[data-study-rail]'),inner=rail&&rail.querySelector('.study-rail-inner');
     if(!inner)return;
-    var moved=[],state=layout.getAttribute('data-study-layout')==='state';
+    var printPreview=false,moved=[],state=layout.getAttribute('data-study-layout')==='state';
     if(state){
       var facts=layout.querySelector('#licensing .facts'),brief=document.createElement('section');
       brief.className='rail-facts';
@@ -30,7 +30,7 @@
       });
     }
     function sync(){
-      var active=wide.matches&&!print.matches,focused=document.activeElement;
+      var active=wide.matches&&!print.matches&&!printPreview,focused=document.activeElement;
       // Keep the existing focused link when resize/print moves its node.
       if(active){
         moved.forEach(function(item){
@@ -45,6 +45,9 @@
       }
       if(focused&&focused!==document.activeElement&&focused.isConnected&&focused.closest('[data-study-layout]')&&(active||!rail.contains(focused)))focused.focus({preventScroll:true});
     }
+    // Native print captures need the links restored synchronously before rendering.
+    window.addEventListener('beforeprint',function(){printPreview=true;sync();});
+    window.addEventListener('afterprint',function(){printPreview=false;sync();});
     [wide,print].forEach(function(media){if(media.addEventListener)media.addEventListener('change',sync);else media.addListener(sync);});
     sync();
   });
