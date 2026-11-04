@@ -457,6 +457,11 @@
     function r(name){return $('[data-r="'+name+'"]');}
     function focus(el){if(el&&!el.closest('[hidden]'))el.focus();}
     function focusQuestion(){focus(r('text'));}
+    var customize=r('customize');
+    try{customize.open=localStorage.getItem('ptl-setup-more')==='1';}catch(e){}
+    customize.addEventListener('toggle',function(){
+      try{localStorage.setItem('ptl-setup-more',customize.open?'1':'0');}catch(e){}
+    });
     // Keep the study answers out of an active attempt, with an explicit opt-in.
     // Ad placeholders stay in place and are never controlled by this disclosure.
     var study=[],studyToggle=document.createElement('button');
