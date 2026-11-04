@@ -212,11 +212,12 @@
     if(!o.official) official='Passing scores differ by state and license. Check your exam provider\'s candidate handbook for the official requirement.';
     else if(!comparable) official='Official '+o.official.name+' passing score: '+o.official.pct+'%. Short, narrow, and review sets are not comparable to the full exam, so your score is not compared to it.';
     else official='Official '+o.official.name+' passing score: '+o.official.pct+'%. Your '+o.pct+'% on this set is '+(o.pct>=o.official.pct?'at or above':'below')+' that mark. A '+noun+' does not predict a real exam result.';
-    // Issue #292: a scannable strip of plain numbers, only on broad sets where they mean something.
-    // The official mark appears in it only when it is comparable; the sentences below keep the caveats.
-    var marks=broad?[{k:'Your score',v:o.pct+'%',d:o.correct+' of '+o.n+' on this set'}]:[];
+    // Issue #292, widened by #706: a scannable strip of plain numbers on every set. The official mark appears
+    // in it only when it is comparable (#233); on short or narrow sets the target says it is for longer tests.
+    // The folded "About this score" notes keep the full caveats.
+    var marks=[{k:'Your score',v:o.pct+'%',d:o.correct+' of '+o.n+' on this set'}];
     if(broad&&comparable) marks.push({k:'Official pass mark',v:o.official.pct+'%',d:o.official.name});
-    if(broad) marks.push({k:'Our study target',v:STUDY_TARGET+'%',d:'Our benchmark, not official'});
+    marks.push({k:'Our study target',v:STUDY_TARGET+'%',d:broad?'Our benchmark, not official':'On longer practice tests'});
     return {tone:tone,noun:noun,broad:broad,comparable:comparable,marks:marks,
       headline:{strong:'Strong score on this ',building:'Building momentum on this ',review:'More review will help on this '}[tone]+noun,
       color:{strong:'var(--ok)',building:'var(--link)',review:'var(--muted)'}[tone],
@@ -420,7 +421,8 @@
         '</div>'+
       '</div>'+
       '<div data-v="results" hidden>'+
-        '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></div></div></div>'+
+        '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl>'+
+          '<details class="secondary results-notes" data-r="rnotes"><summary>About this score</summary><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></details></div></div></div>'+
         '<div class="ad-slot" data-ad="results"></div>'+
         '<div class="actions gap results-actions"><button type="button" class="btn" data-act="review-go" data-r="reviewgo"></button><button type="button" class="btn ghost" data-act="retry">Retry missed questions</button>'+
           '<p class="results-links"><button type="button" class="linkbtn" data-act="copyscore">Copy my score</button><button type="button" class="linkbtn" data-act="again">Start over</button></p></div>'+
@@ -921,7 +923,7 @@
         dt.textContent=m.k;dd.textContent=m.v;sm.textContent=m.d;dd.appendChild(sm);div.appendChild(dt);div.appendChild(dd);rm.appendChild(div);
       });
       run.shareLine=shareLine({pct:pct,n:n,noun:res.noun,items:qs.map(function(x){return x.src;}),states:STATES,scope:run.scope});
-      r('copystatus').textContent='';r('sharebox').hidden=true;
+      r('copystatus').textContent='';r('sharebox').hidden=true;r('rnotes').open=false;
       var ro=r('rofficial'); ro.textContent=res.official;
       if(official&&official.src&&/^https:\/\//.test(official.url)){
         var a=document.createElement('a');a.href=official.url;a.target='_blank';a.rel='nofollow noopener';a.textContent=official.src;
@@ -935,7 +937,7 @@
       if(typeof gu==='string'&&/^\/guides\/[a-z0-9-]+$/.test(gu)&&pct<(official?official.pct:70)){
         gl=document.createElement('p');gl.className='fine';gl.setAttribute('data-r','rguide');
         var ga=document.createElement('a');ga.href=gu;ga.textContent='Didn\'t pass? Here\'s what your score report is telling you.';
-        gl.appendChild(ga);ro.parentNode.insertBefore(gl,ro.nextSibling);
+        gl.appendChild(ga);var rn=r('rnotes');rn.parentNode.insertBefore(gl,rn.nextSibling);
       }
       var secs={};
       qs.forEach(function(x){var k=label(x.src);secs[k]=secs[k]||{c:0,t:0,sec:x.src.sec,line:x.src.line||'',st:x.src.st||''};secs[k].t++;if(x.pick===x.answer)secs[k].c++;});

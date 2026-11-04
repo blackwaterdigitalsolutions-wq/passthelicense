@@ -15,7 +15,8 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
   const go=async p=>{await page.goto(origin+p);await page.evaluate(()=>localStorage.clear());await page.reload();await page.locator('[data-act=start]').waitFor();};
   const seg=async(k,v)=>(await customize(page),page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click());
-  const text=async()=>{const t={};for(const k of ['rtitle','rsub','rscope','rtarget','rofficial'])t[k]=(await page.locator('[data-r='+k+']').innerText()).trim();t.all=Object.values(t).join(' | ');t.pct=await page.locator('[data-r=pct]').innerText().catch(()=>'');return t;};
+  // #706 folds the caveats into "About this score"; it starts closed, so open it before reading the text
+  const text=async()=>{assert.equal(await page.locator('[data-r=rnotes]').evaluate(d=>d.open),false,'caveats start folded');await page.locator('[data-r=rnotes] > summary').click();const t={};for(const k of ['rtitle','rsub','rscope','rtarget','rofficial'])t[k]=(await page.locator('[data-r='+k+']').innerText()).trim();t.all=Object.values(t).join(' | ');t.pct=await page.locator('[data-r=pct]').innerText().catch(()=>'');await page.locator('[data-r=rnotes]').evaluate(d=>{d.open=false;});return t;};
   const submit=async()=>{await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();await page.locator('[data-v=results]').waitFor({state:'visible'});};
   // Answer every question correctly by reading the bank from the page's own data when possible; otherwise leave unanswered.
   const shot=async n=>{if(shots)await page.screenshot({path:shots+'/'+n+'.png',fullPage:true});};
@@ -92,7 +93,7 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   assert.match(t.rofficial,/60%\. Short, narrow, and review sets are not comparable/,t.all);
   assert.ok(!/below that mark|at or above/.test(t.rofficial),t.all);
   assert.match(t.rscope,/California law questions?\. No general questions were included\./,t.all);
-  assert.equal(await page.locator('[data-r=rmarks]').isVisible(),false,'short narrow set has no strip');
+  assert.deepEqual(await marks(),['Your score=0%','Our study target=80%'],'short narrow set: strip without the official mark (#706, #233)');
   await shot('california-state-only');
   // Issue #354: a state chosen on the general route retains the same sourced
   // pass mark across save/resume; short and single-line sets stay non-comparable.
@@ -127,6 +128,12 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   assert.match(t.rofficial,/Passing scores differ by state and license/,t.all);assert.ok(!bad.test(t.all),t.all);
   assert.deepEqual(await marks(),['Your score=0%','Our study target=80%']);
   await shot('unknown-threshold');
+  // #706: on a 390px phone the first screen of results shows the score and the Review button
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('[data-act=again]').click();await seg('mode','exam');await seg('count','10');await seg('timer','off');
+  await page.locator('[data-act=start]').click();await submit();
+  await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-v=results]').getBoundingClientRect().top+scrollY-8));
+  for(const sel of ['[data-r=ring]','[data-act=review-go]']){const b=await page.locator(sel).boundingBox();assert.ok(b&&b.y>=0&&b.y+b.height<=844,sel+' in the first 390x844 screen: '+JSON.stringify(b));}
   // 6. layout at 320 and 1280: no horizontal overflow on results
   for(const w of [320,1280]){await page.setViewportSize({width:w,height:900});
     const d=await page.evaluate(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth}));assert.ok(d.s<=d.c,JSON.stringify(d)+' at '+w);}
