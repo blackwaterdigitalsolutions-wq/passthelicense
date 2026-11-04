@@ -24,6 +24,46 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Recommendations/analysis batch claimed; research started
+
+Trevor directed continued issue work. No Codex content PRs remain open;
+#686/#690 and notes #691 are merged. Main 04b77e5 was the initial snapshot.
+I claimed #643 before research; Claude owns #642/#689. Posted the verified
+batch 9 completion (415 rows through S7-415) on #642 so its author can
+refresh and validate. #643 final IDs wait for actual #642 processing.
+
+Rechecked current FINRA Series 7 page and linked October 2025 outline.
+F3 3.1 covers investment profile, strategy, risks/rewards and analysis;
+3.3 includes market and technical analysis. Initial proposed coverage
+budget: 12 Reg BI/application, 10 portfolio/profile, 20 financial analysis/
+calculations, 8 technical analysis. This is a planning target, not an ID
+reservation or a completed question count.
+
+Exact primary sources opened and read for the initial research:
+- SEC Regulation Best Interest compliance guide:
+  https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/regulation-best-interest
+- SEC staff Care Obligations bulletin:
+  https://www.sec.gov/about/divisions-offices/division-trading-markets/broker-dealers/staff-bulletin-standards-conduct-broker-dealers-investment-advisers-care-obligations
+- SEC financial statements guide:
+  https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide
+- Investor.gov allocation/diversification/rebalancing guide:
+  https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset
+
+Drafting guardrails from this reading: costs matter but lowest cost alone
+does not establish best interest; assess reasonably available alternatives
+in the customer's circumstances, aggregate recommended trading and portfolio
+context. Financial ratio assumptions must be explicit: the SEC beginner
+guide's debt/equity discussion labels total debt but describes total
+liabilities, so do not mix conventions in a question. Technical-analysis
+definitions still need exact official detailed sources; outline coverage
+alone is insufficient proof. Existing/pending-bank audit, full drafting,
+calculation checks and validation remain outstanding. No content PR or
+completed batch is claimed by this research note.
+
+status.py --guard attempted; gh remains unavailable, so live API preflight
+used under Trevor's standing cap override. Both S7 launch flags stay false.
+No author merges or manual issue closes.
+
 ### 2026-11-03 -- Packaged-products and F4 margin batches shipped
 
 Muse has now marked #690 ready and merged it. Current-head 00afccd passed
