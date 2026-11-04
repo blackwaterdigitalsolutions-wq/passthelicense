@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Build site/dist and serve it at localhost:8765. All API calls are mocked.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -78,9 +79,9 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   newsletterMode='fail';await p.locator('[data-newsletter] button').click();await nl.filter({hasText:/unavailable/}).waitFor();
   newsletterMode='ok';await p.locator('[data-newsletter] button').click();await nl.filter({hasText:/confirmation message/}).waitFor();
   assert.equal(await nl.getAttribute('aria-live'),'polite');
-  await p.locator('.seg[data-key=mode] [data-val=exam]').click();
-  await p.locator('.seg[data-key=count] [data-val="10"]').click();
-  await p.locator('.seg[data-key=timer] [data-val=off]').click();
+  await customize(p);await p.locator('.seg[data-key=mode] [data-val=exam]').click();
+  await customize(p);await p.locator('.seg[data-key=count] [data-val="10"]').click();
+  await customize(p);await p.locator('.seg[data-key=timer] [data-val=off]').click();
   await p.locator('[data-act=start]').click();
   await p.locator('[data-act=grid]').click();
   await p.locator('[data-act=submit]').click();
