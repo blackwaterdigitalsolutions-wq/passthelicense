@@ -256,7 +256,10 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.keyboard.press('ArrowRight');await page.waitForTimeout(260);
     await page.locator('[data-act=undo]').click();
     assert.equal(await page.locator('.fc-text').innerText(),first);
-    await page.keyboard.press('Space');await page.waitForTimeout(260);
+    // Undo is a button: move focus to the card before testing its Space shortcut.
+    await page.locator('.fc-card').focus();
+    await page.keyboard.press('Space');
+    await page.waitForFunction(()=>/Synthetic section/.test(document.querySelector('.fc-text').textContent));
     assert.match(await page.locator('.fc-text').innerText(),/Synthetic section/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors,[]);

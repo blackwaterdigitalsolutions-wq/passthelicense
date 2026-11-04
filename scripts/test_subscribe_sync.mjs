@@ -17,10 +17,13 @@ function fakeDB() {
   };
   return db;
 }
-const req = () => new Request('https://passthelicense.com/api/subscribe', {
-  method: 'POST', headers: { 'CF-Connecting-IP': '203.0.113.9', Origin: 'https://passthelicense.com' },
-  body: JSON.stringify({ email: 'A@Example.com', page: '/' }),
-});
+const req = (body = { email: 'A@Example.com', page: '/' }, contentType = 'application/json') => {
+  const headers = { 'CF-Connecting-IP': '203.0.113.9', Origin: 'https://passthelicense.com' };
+  if (contentType !== null) headers['Content-Type'] = contentType;
+  return new Request('https://passthelicense.com/api/subscribe', {
+    method: 'POST', headers, body: JSON.stringify(body),
+  });
+};
 const realFetch = globalThis.fetch, realTimeout = globalThis.setTimeout;
 globalThis.setTimeout = (fn) => realTimeout(fn, 0);
 let calls;
@@ -59,10 +62,7 @@ assert.equal((await onRequestPost({ request: req(), env: { DB: db, BUTTONDOWN_AP
 // Page sanitization test
 mock({ status: 201 });
 const sanitizeDb = fakeDB();
-const sanitizeReq = new Request('https://passthelicense.com/api/subscribe', {
-  method: 'POST', headers: { 'CF-Connecting-IP': '203.0.113.9', Origin: 'https://passthelicense.com' },
-  body: JSON.stringify({ email: 'clean@example.com', page: '/guides/sie\r\n[INJECTED]' }),
-});
+const sanitizeReq = req({ email: 'clean@example.com', page: '/guides/sie\r\n[INJECTED]' });
 assert.equal((await onRequestPost({ request: sanitizeReq, env: { DB: sanitizeDb, BUTTONDOWN_API_KEY: 'k' } })).status, 200);
 assert.deepEqual(sanitizeDb.inserts[0], ['clean@example.com', '/guides/sie  [INJECTED]']);
 
@@ -71,6 +71,23 @@ const brokenDb = { prepare() { throw new Error('Fatal DB failure'); } };
 const errRes = await onRequestPost({ request: req(), env: { DB: brokenDb } });
 assert.equal(errRes.status, 500);
 assert.deepEqual(await errRes.json(), { ok: false, error: 'server_error' });
+
+// Content-Type validation checks
+const noCtRes = await onRequestPost({ request: req({ email: 'a@example.com' }, null), env: { DB: fakeDB() } });
+assert.equal(noCtRes.status, 415);
+assert.deepEqual(await noCtRes.json(), { ok: false, error: 'unsupported_media_type' });
+
+const wrongCtRes = await onRequestPost({ request: req({ email: 'a@example.com' }, 'text/plain'), env: { DB: fakeDB() } });
+assert.equal(wrongCtRes.status, 415);
+assert.deepEqual(await wrongCtRes.json(), { ok: false, error: 'unsupported_media_type' });
+
+const formCtRes = await onRequestPost({ request: req({ email: 'a@example.com' }, 'application/x-www-form-urlencoded'), env: { DB: fakeDB() } });
+assert.equal(formCtRes.status, 415);
+assert.deepEqual(await formCtRes.json(), { ok: false, error: 'unsupported_media_type' });
+
+mock({ status: 201 });
+const charsetCtRes = await onRequestPost({ request: req({ email: 'a@example.com' }, 'application/json; charset=utf-8'), env: { DB: fakeDB(), BUTTONDOWN_API_KEY: 'k' } });
+assert.equal(charsetCtRes.status, 200);
 
 globalThis.fetch = realFetch; globalThis.setTimeout = realTimeout;
 console.log('subscribe sync tests passed');

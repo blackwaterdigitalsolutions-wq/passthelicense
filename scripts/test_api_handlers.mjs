@@ -2,9 +2,13 @@
 import assert from 'node:assert/strict';
 import {onRequestPost} from '../functions/api/feedback.js';
 
-const request=(body,origin='https://passthelicense.com')=>new Request('https://passthelicense.com/api/feedback',{
-  method:'POST',headers:{Origin:origin,'CF-Connecting-IP':'203.0.113.10'},body:JSON.stringify(body)
-});
+const request=(body,origin='https://passthelicense.com',contentType='application/json')=>{
+  const headers={Origin:origin,'CF-Connecting-IP':'203.0.113.10'};
+  if (contentType!==null) headers['Content-Type']=contentType;
+  return new Request('https://passthelicense.com/api/feedback',{
+    method:'POST',headers,body:JSON.stringify(body)
+  });
+};
 function database(count=0){
   const db={writes:[],queries:[]};
   db.prepare=sql=>({bind(...values){
@@ -47,4 +51,21 @@ const brokenDb={prepare(){throw new Error('Fatal DB crash');}};
 res=await onRequestPost({request:request({rating:'good'}),env:{DB:brokenDb}});
 assert.equal(res.status,500);
 assert.deepEqual(await res.json(),{ok:false,error:'server_error'});
+
+// Content-Type validation checks
+const noCtRes = await onRequestPost({request:request({rating:'good'},'https://passthelicense.com',null),env:{DB:database()}});
+assert.equal(noCtRes.status,415);
+assert.deepEqual(await noCtRes.json(),{ok:false,error:'unsupported_media_type'});
+
+const wrongCtRes = await onRequestPost({request:request({rating:'good'},'https://passthelicense.com','text/plain'),env:{DB:database()}});
+assert.equal(wrongCtRes.status,415);
+assert.deepEqual(await wrongCtRes.json(),{ok:false,error:'unsupported_media_type'});
+
+const formCtRes = await onRequestPost({request:request({rating:'good'},'https://passthelicense.com','application/x-www-form-urlencoded'),env:{DB:database()}});
+assert.equal(formCtRes.status,415);
+assert.deepEqual(await formCtRes.json(),{ok:false,error:'unsupported_media_type'});
+
+const charsetCtRes = await onRequestPost({request:request({rating:'good'},'https://passthelicense.com','application/json; charset=utf-8'),env:{DB:database()}});
+assert.equal(charsetCtRes.status,200);
+
 console.log('Feedback API validation, origin, rate limit and D1 writes passed.');
