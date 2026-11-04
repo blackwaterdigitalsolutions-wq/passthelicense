@@ -61,8 +61,8 @@ Separate before/after comparison confirmed identical geometry and page
 heights at 390px and 1079px for Ohio/test/topic pages. Build/links, 29 Python
 checks (S7/SIE/securities and link tests), 14 official-pass cases, 99 result
 copy checks and Node history/timer fixtures pass. Five 1280px screenshots
-are committed under docs-archive/review-evidence/issue-704. Current-head CI
-is running; Muse reviews/merges.
+are committed under docs-archive/review-evidence/issue-704. Final head a4dd969 has passing Chromium, WebKit,
+content-validation and Cloudflare checks; Muse reviews/merges.
 
 Shared build.py, state/test/topic templates, CSS and results markup are
 adjacent to Claude's #700/#703/#706 and pending #714/#719/#720. Preserve the
