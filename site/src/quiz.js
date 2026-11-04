@@ -472,6 +472,14 @@
       studyToggle.textContent=visible?'Hide study material':'Show study material';
     }
     studyToggle.addEventListener('click',function(){setStudyVisible(studyToggle.getAttribute('aria-expanded')!=='true');});
+    // Following an on-page study link is also an explicit request to reveal it.
+    document.addEventListener('click',function(event){
+      if(studyToggle.hidden)return;
+      var link=event.target.closest('a[href^="#"]');if(!link)return;
+      var id;try{id=decodeURIComponent(link.getAttribute('href').slice(1));}catch(e){return;}
+      var target=document.getElementById(id);
+      if(target&&study.some(function(s){return s.el===target||s.el.contains(target);}))setStudyVisible(true);
+    });
     function syncHist(){var ex=root.getAttribute('data-exam'),html=histHTML(ex);
       [['hist','hist'],['histcard','histbody']].forEach(function(p){var el=r(p[0]),body=r(p[1]);if(!el||!body)return;body.innerHTML=html;el.hidden=!html;});}
     function view(v){

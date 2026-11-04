@@ -23,6 +23,12 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
     await state(false);
     const ads=await page.locator('.ad-slot').evaluateAll(els=>els.map(el=>el.outerHTML));
     await start();await state(true);
+    if(route.includes('/states/')){
+      await page.locator('a[href="#state-law"]').first().click();
+      assert.equal(await page.locator('#state-law').isVisible(),true,'On-page navigation reveals the study target');
+      assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+      await toggle.click();await state(true);
+    }
     // The disclosure is usable by keyboard and never exposes hidden ad slots.
     await toggle.focus();await page.keyboard.press('Space');
     assert.equal(await toggle.getAttribute('aria-expanded'),'true');
