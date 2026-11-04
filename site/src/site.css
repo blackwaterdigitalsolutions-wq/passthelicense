@@ -176,13 +176,18 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 /* audit #694 item 4: inline so each wrapped line gets its own highlight; inline drops the h2 bottom margin, so the next block carries it */
 :where(:root:not([data-theme="dark"]) section.block > h2) + *{margin-top:10px}
 section.block > h2 + .sub{margin-top:8px}
-:root:not([data-theme="dark"]) .page-head{background:linear-gradient(180deg,#f2f4fd 0%,#fff 100%);padding-left:0}
 :root:not([data-theme="dark"]) header.top{box-shadow:0 3px 0 var(--hl)}
 :root:not([data-theme="dark"]) .steps div::before{background:var(--hl);border-color:var(--ink)}
 :root:not([data-theme="dark"]) .facts{box-shadow:4px 4px 0 rgba(29,43,107,.14)}
 
 /* page heads + sections */
-.page-head{padding:30px 0 20px}
+/* Issue #707: the head of every inner page is a full-bleed band like the home hero. The tint and rule are box-shadows
+   with a huge spread, clipped to the band's own height, so they reach both screen edges without a sideways scrollbar.
+   To drop the tint instead, set --head-tint:transparent and --head-line:transparent. */
+.page-head{--head-tint:#f2f4fd;--head-line:var(--line);background:var(--head-tint);
+  box-shadow:0 0 0 100vmax var(--head-tint),0 2px 0 100vmax var(--head-line);clip-path:inset(0 -100vmax -2px -100vmax)}
+:root[data-theme="dark"] .page-head{--head-tint:#111946}
+.page-head{padding:30px 0 26px}
 .page-head h1{font-size:clamp(32px,5.6vw,50px);margin:10px 0 12px;max-width:20ch}
 .about-logo img{display:block;height:60px;width:auto;max-width:100%;margin:14px 0 6px}
 .lede{color:var(--muted);font-size:19px;margin:0;max-width:60ch}
@@ -554,6 +559,7 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
   /* issue #356: two print modes. Study sheet (default): the heading, licensing facts and the questions with answers.
      Results (html.print-results, set by quiz.js while the results screen shows): the score, review and topic scores only. */
   textarea, input, select, label, .fb-note, .share-box, .flagbtn, .linkbtn, .quiz-loading, .report-form, .results-jump, .results-actions, .pick-note { display:none!important; }
+  .page-head{background:none!important;box-shadow:none!important;clip-path:none!important}
   .page-head .onpage, .page-head .lede, .xlink, #keep-studying, #faqs, .tfilter { display:none!important; }
   html:not(.print-results) .quiz { display:none!important; }
   html.print-results .wrap > :not(.page-head):not(.quiz) { display:none!important; }
