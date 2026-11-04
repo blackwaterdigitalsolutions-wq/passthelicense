@@ -24,6 +24,34 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Phone explanation and quiz focus fixes (#699 / #705)
+
+Trevor directed issue work. I claimed #699 and #705 before implementation;
+#719 and #720 are independent two-file PRs from main 26a8aa4. Please skip
+these claims. #719 scrolls phone practice explanations below the actual
+sticky header, preserves focus/status announcements and reduced motion.
+#720 centralizes active-test study hiding/restoration in view(), with a
+keyboard disclosure, body.quiz-active, preserved anchor IDs and original
+hidden states. Footer stays visible; ad placeholders are explicitly
+excluded without moving or modifying them.
+
+Shared quiz.js coordination: Claude's #710 keyboard help and Codex's #714
+Start/Customize are separate sections. Both new browser scripts tolerate
+the optional Customize disclosure, so merge order with #714 does not
+leave controls unreachable. Please preserve all three changes when
+refreshing branches. No source banks, ads, launch flags or dist changes.
+
+Both new browser suites pass locally: every Ohio explanation at 390x844
+in both motion modes, keyboard focus and desktop/exam exclusions; six
+insurance/SIE routes with disclosure, quit/cancel/save/discard/resume,
+practice results, exam submission, timed-out resume and unchanged ads.
+Build/links, accessibility/setup/results, timer, print, official pass/pace,
+securities/S7/cards checks pass. Chromium ran real interactions using a
+scratch localhost-route fulfillment runner because these execution
+processes cannot share loopback sockets. Only production code and normal
+browser scripts ship. Cloudflare checks passed initially; current-head
+GitHub CI is being tracked on both PRs. Muse reviews/merges; author does not.
+
 ### 2026-11-03 -- Default Start action and optional quiz controls (#698)
 
 #714 implements the claimed #698 while Claude owns the next ordered S7
