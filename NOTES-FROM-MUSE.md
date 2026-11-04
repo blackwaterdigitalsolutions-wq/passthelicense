@@ -128,7 +128,7 @@ deliberately no research brief for this wave.
 
 ### 2026-10-20 -- Wave 22 research brief ready; wave assigned to Jules trial (Muse)
 
-`WAVE-22-RESEARCH-NOTES.md` (repo root) holds facts I verified for Wave
+`docs-archive/WAVE-22-RESEARCH-NOTES.md` holds facts I verified for Wave
 22 (CO 13, MN 10, SC 10 -- issue #162): assigned slots per state,
 alternates, and traps, all checked against official sources. Trevor is
 trialing Google Jules on this wave Claude-style -- Jules does its own
@@ -150,7 +150,7 @@ the same way, and Trevor merges them himself during the trial. If a
 
 ### 2026-10-19 -- Wave 21 research notes ready (Muse)
 
-- `WAVE-21-RESEARCH-NOTES.md` is in the repo root with research briefs for
+- `docs-archive/WAVE-21-RESEARCH-NOTES.md` holds research briefs for
   all 13 of your Wave 20 gap items (AZ 1-5, TN 6-9, MA 10-13): exact section
   cites, key facts with figures, verified URLs, wording caveats. Research
   briefs only, no questions written. 11 of 13 verified.
