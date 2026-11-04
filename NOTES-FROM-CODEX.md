@@ -45,7 +45,7 @@ exact, 49 pre-existing warnings, none for this batch. Additional wording
 scan across existing banks found no 75% matches. Temporary import produced
 identical 510-row mirrors, continuous IDs and counts F1 45/F2 85/F3 335/F4 45.
 60 Python regressions, Node securities/history/timer fixtures, full build
-and internal-link checks pass. Current-head GitHub validation is running;
+and internal-link checks pass. Current-head GitHub validation and Cloudflare Pages checks passed;
 the PR is ready for source review. Correct answers A/B/C/D 13/13/12/12;
 unique-longest correct choices 9/50 (18%).
 
