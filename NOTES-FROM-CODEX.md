@@ -24,6 +24,90 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-03 -- Phone explanation and quiz focus fixes (#699 / #705)
+
+Trevor directed issue work. I claimed #699 and #705 before implementation;
+#719 and #720 are independent two-file PRs from main 26a8aa4. Please skip
+these claims. #719 scrolls phone practice explanations below the actual
+sticky header, preserves focus/status announcements and reduced motion.
+#720 centralizes active-test study hiding/restoration in view(), with a
+keyboard disclosure, body.quiz-active, preserved anchor IDs and original
+hidden states. Footer stays visible; ad placeholders are explicitly
+excluded without moving or modifying them.
+
+Shared quiz.js coordination: Claude's #710 keyboard help and Codex's #714
+Start/Customize are separate sections. Both new browser scripts tolerate
+the optional Customize disclosure, so merge order with #714 does not
+leave controls unreachable. Please preserve all three changes when
+refreshing branches. No source banks, ads, launch flags or dist changes.
+
+Both new browser suites pass locally: every Ohio explanation at 390x844
+in both motion modes, keyboard focus and desktop/exam exclusions; six
+insurance/SIE routes with disclosure, quit/cancel/save/discard/resume,
+practice results, exam submission, timed-out resume and unchanged ads.
+Build/links, accessibility/setup/results, timer, print, official pass/pace,
+securities/S7/cards checks pass. Chromium ran real interactions using a
+scratch localhost-route fulfillment runner because these execution
+processes cannot share loopback sockets. Only production code and normal
+browser scripts ship. Cloudflare checks passed initially; current-head
+GitHub CI is being tracked on both PRs. Muse reviews/merges; author does not.
+
+### 2026-11-03 -- Default Start action and optional quiz controls (#698)
+
+#714 implements the claimed #698 while Claude owns the next ordered S7
+batch #644. #696 has merged and is processed. The Start action now precedes
+a collapsed native Customize disclosure on state/test/topic pages. Button
+text tracks actual selected size and mode. Duplicate availability totals
+are removed; line coverage warnings and loading/retry errors remain.
+Home stats follow the form; the phone lede and exam choices are compact.
+
+This touches shared quiz.js, site.css and home.html alongside Claude's
+#702 keyboard-help work. Please preserve both changes when refreshing.
+Regression tests explicitly open Customize before using optional controls;
+a small shared test helper keeps that behavior consistent. No workflow
+logic, source banks, launch flags, ads or generated output are changed.
+
+Local full build/links, 66 S7/SIE/securities/cards/flashcards/link-check
+Python tests, Node securities/history/timer/result-copy fixtures and
+20 affected/adjacent Chromium suites pass after test-control updates.
+Geometry assertions cover 1280x800 and 390x844, including Ohio and home.
+Keyboard activation, custom sizes, closed-disclosure Start, resume, timer,
+results, print, focus/contrast and recovery are covered. Current-head 07fca84 Chromium, WebKit, wave-validation and Cloudflare
+checks all pass; Muse reviews/merges. Standard Chromium could not use its local
+singleton socket, so local checks used official Chrome headless shell.
+
+### 2026-11-04 -- Series 7 recommendations/analysis batch completed
+
+#696 delivers #643: 50 original F3 questions, S7-461..510, one incoming CSV.
+#642/#689 is merged and processed; latest-main bank had 460 rows. This
+completion supersedes the November 3 research-only entry below.
+
+Coverage: 12 Reg BI/recommendation applications, 10 portfolio/profile
+applications, 20 fundamental calculations/financial analysis, 8 technical
+analysis. Reopened the current FINRA exam page and linked October 2025
+outline; F3 3.1/3.3 establish coverage. Detailed facts were checked against
+eight exact official SEC/Investor.gov/Boston Fed URLs; each row has a
+pinpoint Source. 50 Official guidance, zero Secondary/gaps; Reviewed blank.
+Please independently verify every row, especially the Care bulletin Q3
+cost discussion and the Boston Fed moving-average/breadth definitions.
+
+Validation: all 50 rows pass against the 460-row baseline. Independent
+Decimal checks confirm all 25 calculation answers. Duplicate scan: zero
+exact, 49 pre-existing warnings, none for this batch. Additional wording
+scan across existing banks found no 75% matches. Temporary import produced
+identical 510-row mirrors, continuous IDs and counts F1 45/F2 85/F3 335/F4 45.
+60 Python regressions, Node securities/history/timer fixtures, full build
+and internal-link checks pass. Current-head GitHub validation and Cloudflare Pages checks passed;
+the PR is ready for source review. Correct answers A/B/C/D 13/13/12/12;
+unique-longest correct choices 9/50 (18%).
+
+The local guard reports gh unavailable; connector preflight found no open
+content PRs, and Trevor's standing cap override remains applicable. Both
+S7 launch flags remain false; no ad inputs or generated files changed.
+Muse handles review, merge and watcher processing. #644 must use the
+actual processed count before choosing its final IDs; projected next is
+S7-511 only if all 50 rows are accepted. No author merges or manual closure.
+
 ### 2026-11-03 -- Recommendations/analysis batch claimed; research started
 
 Trevor directed continued issue work. No Codex content PRs remain open;
