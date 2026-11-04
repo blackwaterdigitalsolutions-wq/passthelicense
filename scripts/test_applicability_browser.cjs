@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Build site/dist, serve localhost:8765, run with Playwright installed.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -18,13 +19,13 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
     return route.continue();
   });
   const root=page.locator('[data-quiz]'),availability=root.locator('[data-r=availability]');
-  const seg=async(k,v)=>root.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
+  const seg=async(k,v)=>(await customize(page),root.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click());
   const go=async url=>{await page.goto(origin+url);await root.locator('[data-act=start]').waitFor();};
   const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
   const ids=async()=> (await saved()).qs.map(q=>q[0]);
   const start=async()=>{await root.locator('[data-act=start]').click();await root.locator('[data-v=quiz]').waitFor({state:'visible'});};
   const submit=async()=>{await root.locator('[data-act=grid]').click();await root.locator('[data-act=submit]').click();await root.locator('[data-v=results]').waitFor({state:'visible'});};
-  const state=async code=>{await root.locator('select[data-key=state]').selectOption(code);await page.waitForFunction(()=>!document.querySelector('[data-r=availability]').textContent.includes('Loading'));};
+  const state=async code=>{await customize(page);await root.locator('select[data-key=state]').selectOption(code);await page.waitForFunction(()=>!document.querySelector('[data-r=availability]').textContent.includes('Loading'));};
   for(const [line,url,expected] of [
     ['Life','/life-insurance-practice-test.html',['CA-003','CA-011','CA-012','CA-013','CA-014']],
     ['Health','/health-insurance-practice-test.html',['CA-003','CA-025']],
@@ -33,9 +34,9 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   ]){
     await go(url);
     const before=await availability.innerText(); // issue #393: no state clause before a state is picked
-    assert.match(before,/: \d+ general questions\./);assert.doesNotMatch(before,/eligible state|\b0 eligible/);
+    assert.equal(before,'');
     await state('CA');await seg('count','all');
-    assert.match(await availability.innerText(),new RegExp(expected.length+' eligible state questions'));
+    assert.match(await root.locator('[data-r=setup-summary]').innerText(),new RegExp(expected.length+' California law'));
     await start();
     const actual=await ids();assert.deepEqual(actual.filter(id=>id.includes('CA-')).sort(),expected.sort());
     const bad=await page.evaluate(d=>{const qs=Object.fromEntries(window.QUESTIONS.map(q=>[q.id,q]));return d.ids.some(id=>!qs[id].st&&qs[id].line!==d.line);},{ids:actual,line});

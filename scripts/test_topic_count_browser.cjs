@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Build and serve site/dist locally. CI discovers this browser regression automatically.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
@@ -15,7 +16,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
     await page.goto(origin+'/topics/life-annuities.html');
     await page.evaluate(()=>localStorage.clear());await page.reload();
     const count=page.locator('.seg[data-key=count]');
-    await count.waitFor();
+    await customize(page);await count.waitFor();
     for(const n of [10,25])assert.equal(await count.locator('[data-val="'+n+'"]').count(),n<=size?1:0);
     assert.equal(await count.locator('[data-val=all]').getAttribute('aria-pressed'),'true');
     assert.equal(await count.locator('[data-val=all]').innerText(),'All ('+size+')');

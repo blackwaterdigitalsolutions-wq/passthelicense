@@ -11,7 +11,7 @@ Rules (from claude/HANDOFF-question-data-for-site.md):
   - New Line values and new State codes get filters and pages automatically.
 Run: python3 build.py
 """
-import csv, json, os, re, shutil, html, datetime, glob, posixpath
+import collections, csv, json, os, re, shutil, html, datetime, glob, posixpath
 from state_applicability import validate as validate_applicability, coverage as applicability_coverage
 import lastmod
 import guide_format
@@ -187,7 +187,8 @@ for path in sorted(glob.glob(os.path.join(DATA, '*.csv'))):
             GEN.append(q)
 validate_applicability(APPLICABILITY, STATE_ROWS, {x['prefix']: x['lines'] for x in EXAM_DEFS})
 ids = [q['id'] for q in GEN + STATEQ]
-dupes = sorted({i for i in ids if ids.count(i) > 1})
+# Performance optimization: use Counter (O(N)) instead of quadratic ids.count(i) across all IDs
+dupes = sorted(i for i, cnt in collections.Counter(ids).items() if cnt > 1)
 if dupes: raise SystemExit(f'Duplicate question IDs: {dupes[:10]}')
 
 # State licensing facts and FAQs. data/state_facts.json is for the Life and Health exam; facts for
@@ -497,7 +498,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
                     col_states=col_states, col_topics=col_topics, year=TODAY.year,
                     col_guides=(f'<a href="{p}guides/index.html">Guides</a>' if GUIDES_LIVE else '') +
                     (f'<a href="{p}flashcards/index.html">Flashcards</a><a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else ''),
-                    bw_credit_footer=bw_credit(p, on_dark=True), qjs=qjs,
+                    bw_credit_footer='Blackwater Digital Solutions', qjs=qjs,
                     EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
 
 GUIDE_AUTHOR = load_json('guides/author.json')  # one author record for guides, Home and About
@@ -771,7 +772,7 @@ body = body_template('home.html',
     home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs),
     home_flashcards=(f'<p class="note">Prefer short cards? <a href="flashcards/index.html">Study with flashcards</a> or look a word up in the '
                      f'<a href="glossary/index.html">glossary</a>.</p>' if FC_LIVE else ''),
-    home_author=('<section class="block narrow">' + author_box('', 64, 'Who is behind this site',
+    home_author=('<section class="block home-author">' + author_box('', 64, 'Who is behind this site',
         'Started Pass the License because good, free practice questions were hard to find when he was studying.', 'about.html#author') + '</section>') if AUTHOR_LIVE else '')
 _all_names = [x['name'] for x in LIVE_ENTRIES]
 FILES['index.html'] = page('index.html', ttl('Free Licensing Exam Practice Tests'),
@@ -1498,7 +1499,8 @@ FILES = {f: clean_links(f, c) for f, c in FILES.items()}
 if os.path.exists(DIST): shutil.rmtree(DIST)
 for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'glossary', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
 for f, c in FILES.items():
-    if any(ord(ch) > 127 for ch in c):
+    # Performance optimization: str.isascii() runs in C without Python-level generator or ord() loop overhead
+    if not c.isascii():
         bad = sorted({ch for ch in c if ord(ch) > 127})
         raise SystemExit(f'Non-ASCII characters in {f}: {bad}')
     open(os.path.join(DIST, f), 'w', encoding='ascii').write(c)
