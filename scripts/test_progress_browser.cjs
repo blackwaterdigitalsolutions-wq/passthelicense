@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Issue #245: the quiz progress bar measures answered questions; position is shown separately.
 // Build first, serve site/dist on 127.0.0.1:8765. Optional: PTL_TEST_ORIGIN, PTL_TEST_BROWSER_PATH.
 const {chromium}=require('playwright');
@@ -9,12 +10,12 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Run only
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
-  const seg=async(k,v)=>page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click();
+  const seg=async(k,v)=>(await customize(page),page.locator('.seg[data-key="'+k+'"] button[data-val="'+v+'"]').click());
   const bar=async()=>({
     width:await page.locator('[data-r=prog]').evaluate(el=>parseFloat(el.style.width)||0),
     label:(await page.locator('[data-r=answered]').innerText()).trim(),
     pos:(await page.locator('[data-r=count]').innerText()).trim()});
-  const pick=async k=>page.locator('[data-k="'+k+'"]').click();
+  const pick=async k=>(await customize(page),page.locator('[data-k="'+k+'"]').click());
   await page.goto(origin+'/life-health-practice-test.html');await page.evaluate(()=>localStorage.clear());await page.reload();
   await page.locator('[data-act=start]').waitFor();
   await seg('mode','exam');await seg('count','10');await seg('line','Life');await seg('timer','off');
