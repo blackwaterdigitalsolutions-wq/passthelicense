@@ -4,7 +4,7 @@ const src=fs.readFileSync(__dirname+'/../site/src/quiz.js','utf8');
 const block=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
 let now=1_000_000,stored=null,finished=false;
 const elements={};
-const el=k=>elements[k]||(elements[k]={hidden:true,textContent:'',classList:{toggle(){},add(){}}});
+const el=k=>elements[k]||(elements[k]={hidden:true,textContent:'',classList:{toggle(){},add(){}},setAttribute(){}});
 const q={id:'L-001',c:['A','B','C','D'],a:0};
 const ctx=vm.createContext({Date:{now:()=>now},JSON,Math,STATES:{},RUNKEY:'test',BYID:{'L-001':q},fixedSec:'',family:['Life','Health'],exam:'life-health',_resumeTried:{},GEN_IDX:null,genReady:()=>true,
  localStorage:{getItem:()=>stored,setItem:(k,v)=>{stored=v;},removeItem:()=>{stored=null;}},
