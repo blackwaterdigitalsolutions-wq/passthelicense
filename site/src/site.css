@@ -110,6 +110,15 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 :root[data-theme="dark"] footer.site{background:#080d26;border-top:2px solid var(--line-strong)}
 :root[data-theme="dark"] a.exam,:root[data-theme="dark"] .exam{border:1px solid var(--line-strong);background:var(--wash)}
 :root[data-theme="dark"] .exam.dim{border-style:dashed;background:transparent}
+/* Issue #708: depth on inner pages in dark mode. Cards and panels sit on a slightly lighter surface with 1px borders
+   instead of heavy light outlines, section headings get the same yellow underline as light mode, and the page-head
+   band (issue #707) gets a soft yellow rule. Text pairs are unchanged: --ink and --muted on #131a3f stay above WCAG AA. */
+:root[data-theme="dark"]{--surface:#131a3f}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .facts,:root[data-theme="dark"] .rail.box{background:var(--surface);border:1px solid var(--line-strong);box-shadow:none}
+:root[data-theme="dark"] a.exam,:root[data-theme="dark"] .exam:not(.dim){background:var(--surface)}
+:root[data-theme="dark"] details.sect,:root[data-theme="dark"] .states,:root[data-theme="dark"] .tlist{border-top-width:1px;border-top-color:var(--line-strong)}
+:root[data-theme="dark"] section.block > h2{background:linear-gradient(transparent 66%,rgba(255,225,77,.38) 66%);display:inline-block;padding:0 4px;margin-left:-4px}
+:root[data-theme="dark"] .page-head{--head-line:rgba(255,225,77,.45)} /* soft yellow rule under the band: full width, so no visible box edge */
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 
 /* home hero */
