@@ -1,3 +1,4 @@
+const {customize}=require('./test_quiz_controls.cjs');
 // Build site/dist, serve it on localhost:8765, then run with Playwright installed.
 // Optional: PTL_TEST_ORIGIN, PTL_TEST_BROWSER_PATH, PTL_TEST_EVIDENCE_DIR.
 const {chromium}=require('playwright');
@@ -14,7 +15,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const root=page.locator('[data-quiz]'),question=root.locator('[data-r=text]'),radios=root.getByRole('radio');
   const focused=async selector=>assert.equal(await page.evaluate(s=>document.activeElement.matches(s),selector),true,'Focus: '+selector);
-  const seg=async(k,v)=>root.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click();
+  const seg=async(k,v)=>(await customize(page),root.locator('.seg[data-key="'+k+'"] [data-val="'+v+'"]').click());
   const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
   const qIndex=async()=>{const x=await saved();return x.i;};
   const go=async url=>{await page.goto(origin+url);await root.locator('[data-act=start]').waitFor();};
@@ -178,6 +179,29 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     await page.locator('input[name=exam][value="'+withState+'"]').check({force:true});
     assert.equal(await page.locator('#hs').isVisible(),true);
     assert.equal(await page.locator('#hs').evaluate(el=>el.required),true);
+  }
+  // Issue #702: desktop exam mode keeps the keyboard help behind a "Keyboard shortcuts" toggle.
+  {
+    await page.setViewportSize({width:1280,height:900});
+    await go('/life-health-practice-test.html');
+    await seg('mode','exam');await seg('count','10');await seg('timer','off');
+    await root.locator('[data-act=start]').click();
+    const help=root.locator('[data-r=hint]'),toggle=root.locator('[data-act=kbd]');
+    await toggle.waitFor({state:'visible'});
+    assert.equal(await help.isVisible(),false,'keyboard help is not shown by default');
+    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+    assert.equal(await toggle.getAttribute('aria-controls'),await help.getAttribute('id'));
+    const describedBy=await root.getByRole('radiogroup').getAttribute('aria-describedby');
+    assert.equal(describedBy,await help.getAttribute('id'),'answers stay described by the help text');
+    assert.match(await help.evaluate(el=>el.textContent),/Tab enters or leaves the answers/,'help text stays in the DOM for screen readers');
+    await toggle.focus();await page.keyboard.press('Enter');
+    assert.equal(await help.isVisible(),true,'toggle reveals the help');
+    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+    await toggle.click();
+    assert.equal(await help.isVisible(),false,'toggle hides it again');
+    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+    await page.setViewportSize({width:375,height:812});
+    assert.equal(await toggle.isVisible(),false,'touch/narrow screens show no keyboard help control');
   }
   assert.deepEqual(errors,[]);
   await browser.close();console.log('Quiz accessibility browser regressions passed.');
