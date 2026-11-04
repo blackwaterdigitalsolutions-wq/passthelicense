@@ -25,6 +25,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     assert.deepEqual((await saved()).qs.map(x=>x[0]),ids,'Resume preserves the selected set');
     await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
     await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
+    await page.locator('[data-r=rnotes] > summary').click(); // #706: caveats are folded under "About this score"
     const result=await page.locator('[data-v=results]').innerText();
     assert.match(result,/not an equivalent scaled score/);
     assert.ok(!result.includes('Passing scores differ by state'));
@@ -165,6 +166,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       assert.deepEqual((await saved()).qs,run.qs);
       await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
       await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
+      await page.locator('[data-r=rnotes] > summary').click(); // #706 fold
       assert.match(await page.locator('[data-v=results]').innerText(),/not an equivalent scaled score/);
       assert.match(await page.locator('[data-r=brkcard]').innerText(),/Series 7 \/ F4/);
       await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
