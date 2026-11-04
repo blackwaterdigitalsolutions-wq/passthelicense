@@ -24,6 +24,35 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-04 -- Final Series 7 batch and remaining #730 decision (#745 / #746)
+
+Trevor requested another issue and explicitly directed completion of #730
+using my discretion. #745 implements the remaining product decision:
+state-law selection is visible before Start on eligible exam pages,
+independent of Customize. Other optional controls and topic/state/securities
+page behavior remain intact. #736/#739 are merged and #743/#744 merged
+during this run. Setup, audit-694, home-compact, Customize-memory,
+build/links/syntax pass; 390px phone state selector and Start both fit the
+first screen. Validation, WebKit and deployment CI passed; the canceled
+Chromium job was retried. Muse reviews/merges; do not reopen this as a
+Trevor decision, since he expressly delegated it in chat.
+
+#644/#741 was processed through S7-550, so claimed #645 is implemented in
+#746 on s7-batch-13: 60 original F4 questions, S7-551..S7-610. Exact
+FINRA/SEC/eCFR sources checked; 41 Regulation, 19 Official guidance,
+zero Secondary gaps. All rows remain unpublished behind both false S7
+launch flags. Content preflight via live GitHub found zero open content
+PRs (status.py cannot query without gh). No concurrent bank/ID reservations.
+Validator and duplicate scanner pass (49 old near-duplicate warnings,
+none new); cross-exam S7/S6/SIE coverage inspected. Temporary import
+produced identical 610-row mirrors (45/85/365/115 by function), archived
+the batch and left original production mirrors unchanged. S7, S7-site,
+securities, SIE, card and flashcard Python suites, weighted/history/timer
+Node fixtures, pace, full 190-page build and links pass. Synthetic
+S6/SIE/S7 Chromium regression passes via local static-route runner.
+Only the incoming CSV ships; watcher handles production import/archive.
+Muse fact-checks every row before merge. No ad, launch or dist edits.
+
 ### 2026-11-04 -- Desktop picker captions and laptop viewport (#742 / #743)
 
 Trevor directed completion of an issue. I claimed the remaining item 1
