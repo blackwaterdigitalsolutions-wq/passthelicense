@@ -11,7 +11,7 @@ Rules (from claude/HANDOFF-question-data-for-site.md):
   - New Line values and new State codes get filters and pages automatically.
 Run: python3 build.py
 """
-import csv, json, os, re, shutil, html, datetime, glob, posixpath
+import collections, csv, json, os, re, shutil, html, datetime, glob, posixpath
 from state_applicability import validate as validate_applicability, coverage as applicability_coverage
 import lastmod
 import guide_format
@@ -187,7 +187,8 @@ for path in sorted(glob.glob(os.path.join(DATA, '*.csv'))):
             GEN.append(q)
 validate_applicability(APPLICABILITY, STATE_ROWS, {x['prefix']: x['lines'] for x in EXAM_DEFS})
 ids = [q['id'] for q in GEN + STATEQ]
-dupes = sorted({i for i in ids if ids.count(i) > 1})
+# Performance optimization: use Counter (O(N)) instead of quadratic ids.count(i) across all IDs
+dupes = sorted(i for i, cnt in collections.Counter(ids).items() if cnt > 1)
 if dupes: raise SystemExit(f'Duplicate question IDs: {dupes[:10]}')
 
 # State licensing facts and FAQs. data/state_facts.json is for the Life and Health exam; facts for
@@ -1487,7 +1488,8 @@ FILES = {f: clean_links(f, c) for f, c in FILES.items()}
 if os.path.exists(DIST): shutil.rmtree(DIST)
 for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'glossary', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
 for f, c in FILES.items():
-    if any(ord(ch) > 127 for ch in c):
+    # Performance optimization: str.isascii() runs in C without Python-level generator or ord() loop overhead
+    if not c.isascii():
         bad = sorted({ch for ch in c if ord(ch) > 127})
         raise SystemExit(f'Non-ASCII characters in {f}: {bad}')
     open(os.path.join(DIST, f), 'w', encoding='ascii').write(c)
