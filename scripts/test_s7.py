@@ -106,7 +106,9 @@ class Series7(unittest.TestCase):
         shutil.copytree(ROOT/'site',target/'site',ignore=shutil.ignore_patterns('dist','__pycache__'))
         config=target/'site/content/exams.json'; data=json.loads(config.read_text())
         definition=next(d for d in data['securities_defs'] if d['prefix']=='S7')
-        self.assertFalse(definition['live']);self.assertFalse(definition['flashcards_live'])
+        # Production flags must stay coupled (launch #654); force the hidden state here to exercise the rollback path.
+        self.assertEqual(definition['live'],definition['flashcards_live'])
+        definition['live']=definition['flashcards_live']=False
         write_csv(target/'site/data/S7_Bank.csv',self.sample())
         sample=self.sample();sample[-1]['Source Type']='Secondary - fixture'
         write_csv(Path('S7_Bank.csv'),sample)

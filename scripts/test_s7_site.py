@@ -36,8 +36,9 @@ class Series7Site(unittest.TestCase):
         self.exam['live'] = self.exam['flashcards_live'] = True
 
     def test_hub_facts_faq_schema_and_hidden_contract(self):
-        self.assertFalse(self.exam['live'])
-        self.assertFalse(self.exam['flashcards_live'])
+        # Production flags must stay coupled (launch #654); force the hidden state to exercise the rollback path.
+        self.assertEqual(self.exam['live'], self.exam['flashcards_live'])
+        self.exam['live'] = self.exam['flashcards_live'] = False
         self.assertFalse((self.build() / 'series-7-practice-test.html').exists())
         self.enable()
         dist = self.build()
