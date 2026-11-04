@@ -51,10 +51,12 @@
     [wide,print].forEach(function(media){if(media.addEventListener)media.addEventListener('change',sync);else media.addListener(sync);});
     sync();
   });
+  // Block protocol-relative URLs (//, /\) and dangerous schemes (javascript:, data:)
+  function safeHref(u){var str=String(u||'').trim();return /^(\/(?![\\\/])|(?:\.\.\/)+|(?:\.\/)+|https?:\/\/|#)/i.test(str)?u:'';}
   document.querySelectorAll('[data-rail-state-form]').forEach(function(form){
     form.addEventListener('submit',function(event){
-      event.preventDefault();var url=form.querySelector('select').value;
-      if(url&&url.indexOf('://')===-1&&url.indexOf('//')!==0)window.location.href=url;
+      event.preventDefault();var url=safeHref(form.querySelector('select').value);
+      if(url)window.location.href=url;
     });
   });
 })();
