@@ -68,6 +68,7 @@ const DECK=origin+'/flashcards/life-health.html';
   assert.equal((await face()).txt,'Test term 02','Undo brings the card back');
   assert.equal(await page.locator('.fc-bar').getAttribute('aria-valuenow'),'1');
   assert.equal(await page.locator('.fc-bar').getAttribute('role'),'progressbar');
+  await page.waitForTimeout(300);                    // let the undo animation bring the card back before swiping it
 
   // ---------- swipe and tap ----------
   await swipe(150);                                  // right = Got it (term 02)
