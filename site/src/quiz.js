@@ -808,6 +808,13 @@
       it.pick=k; if(run.mode==='practice') record(it.src.id,k===it.answer);
       saveRun(); render();
       if(moveFocus)focus($('[data-k="'+k+'"]'));
+      // Phone practice: reveal the teaching text without moving keyboard focus.
+      if(run.mode==='practice'&&window.matchMedia('(max-width:600px)').matches){
+        var ex=r('explain'),header=document.querySelector('header.top');
+        var inset=(header?header.getBoundingClientRect().height:0)+16;
+        window.scrollTo({top:Math.max(0,window.scrollY+ex.getBoundingClientRect().top-inset),
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      }
     }
     function next(){
       if(!run||run.grid||!r('leave').hidden) return;
