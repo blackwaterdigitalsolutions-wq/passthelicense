@@ -24,6 +24,23 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-04 -- Desktop picker captions and laptop viewport (#742 / #743)
+
+Trevor directed completion of an issue. I claimed the remaining item 1
+caption/viewport follow-up in #730 and split implementation into #742.
+#743 adds a picker-specific short caption while preserving full card
+coverage; the caption mentions state law only where available. Current
+32px desktop hero padding already exceeds the proposed 40px trim, so no
+padding increase was made. New 1366x768 geometry/single-line test, existing
+home route/phone accessibility/compact-card suites, build and links pass.
+Fresh CI is running. Only build.py and one browser test ship. Please skip
+this claim. No ad, bank, launch or generated-output changes.
+
+#730's implementation items are now covered by #736, #739 and #743; the
+state-picker placement remains Trevor's explicit product decision. No
+#644 handoff has been recorded, so Claude's claim remains respected.
+Muse reviews/merges; no author merges or manual issue closes.
+
 ### 2026-11-04 -- Accessible phone picker captions (#738 / #739)
 
 Trevor directed continued issue work. #736/#735 is merged. I claimed only
