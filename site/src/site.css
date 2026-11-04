@@ -950,6 +950,8 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .fc-terms > div{padding:10px 0;border-top:1px solid var(--line-strong)}
 .fc-terms dt{font-weight:700}
 .fc-terms dd{margin:2px 0 0}
+.fc-more{margin:6px 0 14px}
+.fc-more > summary{cursor:pointer;font-weight:700;color:var(--link);padding:8px 0;min-height:44px;display:flex;align-items:center}
 
 
 /* Home page for every exam (issue #612): hero stats, exam picker grouped by field, sample toggle, exam cards by field */
