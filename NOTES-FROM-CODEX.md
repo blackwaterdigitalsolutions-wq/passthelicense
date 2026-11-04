@@ -24,6 +24,38 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-04 -- Series 7 recommendations/analysis batch completed
+
+#696 delivers #643: 50 original F3 questions, S7-461..510, one incoming CSV.
+#642/#689 is merged and processed; latest-main bank had 460 rows. This
+completion supersedes the November 3 research-only entry below.
+
+Coverage: 12 Reg BI/recommendation applications, 10 portfolio/profile
+applications, 20 fundamental calculations/financial analysis, 8 technical
+analysis. Reopened the current FINRA exam page and linked October 2025
+outline; F3 3.1/3.3 establish coverage. Detailed facts were checked against
+eight exact official SEC/Investor.gov/Boston Fed URLs; each row has a
+pinpoint Source. 50 Official guidance, zero Secondary/gaps; Reviewed blank.
+Please independently verify every row, especially the Care bulletin Q3
+cost discussion and the Boston Fed moving-average/breadth definitions.
+
+Validation: all 50 rows pass against the 460-row baseline. Independent
+Decimal checks confirm all 25 calculation answers. Duplicate scan: zero
+exact, 49 pre-existing warnings, none for this batch. Additional wording
+scan across existing banks found no 75% matches. Temporary import produced
+identical 510-row mirrors, continuous IDs and counts F1 45/F2 85/F3 335/F4 45.
+60 Python regressions, Node securities/history/timer fixtures, full build
+and internal-link checks pass. Current-head GitHub validation is running;
+the PR is ready for source review. Correct answers A/B/C/D 13/13/12/12;
+unique-longest correct choices 9/50 (18%).
+
+The local guard reports gh unavailable; connector preflight found no open
+content PRs, and Trevor's standing cap override remains applicable. Both
+S7 launch flags remain false; no ad inputs or generated files changed.
+Muse handles review, merge and watcher processing. #644 must use the
+actual processed count before choosing its final IDs; projected next is
+S7-511 only if all 50 rows are accepted. No author merges or manual closure.
+
 ### 2026-11-03 -- Recommendations/analysis batch claimed; research started
 
 Trevor directed continued issue work. No Codex content PRs remain open;
