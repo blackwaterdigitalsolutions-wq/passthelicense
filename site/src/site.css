@@ -1002,9 +1002,13 @@ div.exam.dim:hover{background:transparent}
 
 /* Study rails enhance desktop pages; the normal document flow remains the fallback. */
 .study-main{min-width:0}
+.rail-skip{display:none}
 .results-layout,.results-main,.results-rail{display:contents}
 @media screen and (min-width:1080px){
-  .study-layout.rail-ready{display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:32px;align-items:start}
+  .study-layout.rail-ready{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:32px;align-items:start}
+  .rail-ready .rail-skip{display:block;position:absolute;left:-9999px}
+  .rail-ready .rail-skip:focus{left:18px;top:8px;z-index:3;padding:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
+  .study-layout:has([data-v=results]:not([hidden])) .rail-skip{display:none}
   .study-layout.rail-ready > .study-main > .quiz{max-width:none}
   .study-rail{position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto;overscroll-behavior:contain;margin-top:32px;scrollbar-gutter:stable}
   .study-rail-inner{padding:18px;border:1px solid var(--line-strong);border-radius:12px;background:var(--paper)}
