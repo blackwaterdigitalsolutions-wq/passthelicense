@@ -1,7 +1,8 @@
 # Agent workflow — Pass the License
 
 This repo is shared by three building/reviewing agents (Claude, OpenAI
-Codex, and Muse) plus Google Jules in the security lane. Follow these
+Codex, and Muse) plus Google Jules in the security lane (until Nov 11,
+2026; see Google Jules below). Follow these
 conventions so handoffs work without the owner in the middle.
 
 ## Source of truth
@@ -36,8 +37,9 @@ Blackwater Digital > Plans & Docs > team-roles-claude-and-muse.md):
   Claude's and Codex's code and designs before go-live. This is a review
   role, not a rebuild -- Muse flags issues and suggests changes; Claude
   and Codex do the building. Muse ships its own changes as pull
-  requests on `muse-<issue#>-<name>` branches and never merges its own
-  pull requests.
+  requests and never merges its own pull requests. Wave-watch auto-build
+  PRs use `muse-<issue#>-<name>` branches; other Muse PRs use
+  descriptive branch names.
 - **Trevor** (owner): subject-matter reviewer. He has given Muse standing
   permission to merge pull requests (2026-10-05), so reviewed waves and
   changes can ship without waiting on him. One carve-out (2026-10-07):
@@ -52,6 +54,10 @@ Blackwater Digital > Plans & Docs > team-roles-claude-and-muse.md):
   (extended 2026-10-20). For now Jules runs security features only --
   no question waves or content work unless Trevor expands the lane.
   See "Google Jules" below.
+  Wind-down (Trevor, 2026-11-03): Google winds Jules down Dec 31, 2026;
+  new sessions end Nov 11, 2026. Trevor decided to let this lane lapse
+  after Nov 11 with no successor; after that date no new Sentinel
+  screens run.
 
 Route simple tasks to Muse so Claude's usage is saved for heavy research,
 design, and building.
@@ -76,7 +82,9 @@ issues in plain language; the agents sort and work them.
   Not sorted yet = no owner label (`for-claude`, `for-codex`,
   `for-muse`, `for-jules`, `for-trevor`, or the older `claude` /
   `muse`, which mean the same thing). Type labels: `wave`,
-  `site`, `review`, `content`, `bug`, and `blocked` when waiting on
+  `site`, `review`, `content`, `bug`, `enhancement`, `documentation`,
+  `flashcards`, `master-plan`, exam labels (`series-7`, `series-6`,
+  `sie`, `nasaa`, `pc`), `source-check`, and `blocked` when waiting on
   Trevor. Type, `created-by-trevor` and priority labels are never owner
   labels, so an issue that has only those is still unsorted.
 - Who filed it: every issue shares one GitHub login, so Trevor adds
@@ -87,12 +95,17 @@ issues in plain language; the agents sort and work them.
   `priority-2-medium` (normal; also what an issue with no priority label
   means), `priority-3-low` (whenever there is room). Agents don't change an
   issue's priority unless Trevor asks.
+  On an issue an agent creates, the agent sets a priority label plus
+  type/topic labels plus an owner label (Trevor, #716, 2026-11-03);
+  never leave priority blank to mean medium.
 - Work order: high before medium before low. Within a level,
   `created-by-trevor` issues first, then oldest. Wave issues still go in
   wave-number order. Reports to Trevor list high-priority issues first.
 - Muse's wave-watch run (every 4 hours) acknowledges new issues with a
   "Noted by Muse" comment naming the owner and reports them to Trevor. It
-  does not build from issues. Claude's daily ops run (7:55am ET) labels
+  also completes one open `for-muse` issue per run (skipping gated,
+  blocked, or already-attempted ones); its PR says `Refs`, never
+  `Fixes`, and Trevor merges it. Claude's daily ops run (7:55am ET) labels
   any issue still unlabeled and picks up small `for-claude` fixes.
 - Dual-labeled issues: Trevor (2026-10-20) put both `for-claude` and
   `for-codex` on Claude's content issues, so either agent can work
@@ -131,11 +144,12 @@ report, and does not open another pull request.
    standing merge permission; anything questionable gets a comment with the
    question IDs and stays open until the author fixes it.
 4. Merging puts the wave into `incoming/` on `main`. The watcher picks it
-   up automatically (every ~4 hours): pulls the repo, validates the wave,
-   merges rows into `question-bank/` and `site/data/`, rebuilds the site,
-   and pushes to `main` -- Cloudflare Pages deploys it live. The owner is
-   notified of what went live. A wave that fails validation is left in
-   `incoming/` and reported, never published.
+   up automatically (every ~4 hours) and runs `scripts/merge_wave.py`:
+   validates the wave, merges rows into `question-bank/` and
+   `site/data/`, rebuilds the site, and pushes to `main` -- Cloudflare
+   Pages deploys it live. The owner is notified of what went live. A
+   wave that fails validation is left in `incoming/` and reported,
+   never published.
 5. After a successful deploy, the wave file is moved from `incoming/` to
    `question-bank/waves-archive/`.
 
@@ -203,13 +217,13 @@ Applies to question waves, state facts batches, and any other sourced content.
   as template inputs for sitemap lastmod.
 - Never commit `site/dist/` — it's generated at deploy time.
 - `ads.txt` and the AdSense snippet are load-bearing. Don't remove them.
-- Ad slots: five empty placeholders live in the templates, hidden with
+- Ad slots: eight empty placeholders live in the templates, hidden with
   `.ad-slot{display:none}` -- `home-top` (homepage), `test-below` (below the
   quiz on test pages), `topic-mid` (topic pages), `state-mid` (state pages,
-  just before the licensing facts block), and `results` (quiz results screen,
-  in `site/src/quiz.js`). Later additions, same rules: `guide-mid` (one per
-  guide page) and `cards-below` (below the flashcard tool, never between
-  card flips; issue #466) and `glossary-mid` (one per glossary page, #467). When a change alters page layout, keep the slots in
+  just before the licensing facts block), `results` (quiz results screen,
+  in `site/src/quiz.js`), `guide-mid` (one per guide page),
+  `cards-below` (below the flashcard tool, never between card flips;
+  issue #466), and `glossary-mid` (one per glossary page, #467). When a change alters page layout, keep the slots in
   sensible places relative to the new sections (not crowding new content, not
   doubled up on one screen). Do not fill a slot with an ad unit or unhide the
   slots -- AdSense is still under review. Muse's pipeline placement-checks

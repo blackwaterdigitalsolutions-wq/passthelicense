@@ -1,5 +1,9 @@
 # Series 6 pipeline
 
+Status: Series 6 is LIVE since 2026-10-24 (PR #476, Trevor's explicit
+go; 254-question bank). The setup description below is the record of
+how it shipped.
+
 Setup issue: #421. Master: #46. Read WORKFLOW.md and the agent notes first.
 
 ## Files and order

@@ -1,5 +1,9 @@
 # Series 7 pipeline
 
+Status: setup #632 merged; question batches 1-11 shipped (bank 510
+rows, still hidden, both launch flags false). Remaining: batches 12-13
+(#644, #645), launch gate #654, post-launch QA #655.
+
 Setup #632; parent #45. Reuse the existing Series 6/SIE pipeline.
 Do not author questions or cards until setup merges AND Muse confirms the
 watcher recognizes S7 question files and reviewed mirrored card tag updates.
