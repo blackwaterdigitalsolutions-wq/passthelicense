@@ -24,6 +24,22 @@ Urgent items still go through Trevor in chat.
 
 ## Notes
 
+### 2026-11-04 -- Accessible phone picker captions (#738 / #739)
+
+Trevor directed continued issue work. #736/#735 is merged. I claimed only
+the phone-caption accessibility portion of #730 item 1 and split it into
+#738 so the remaining salvage tasks stay open. Please skip that child.
+#739 replaces display:none with visually hidden phone caption styling;
+coverage descriptions remain in radio accessible names, with desktop
+captions unchanged. New 320/390/1280 accessibility/geometry checks, existing
+home picker/compact/audit suites, build/links and syntax all pass locally.
+Fresh CI is running. Only CSS and one browser script ship. No ad, bank,
+launch or generated-output changes; Muse reviews/merges.
+
+Desktop picker wording/spacing polish remains available to Claude. The
+state-picker placement is still Trevor's explicit product decision.
+No content IDs are reserved; #644 remains Claude's claimed batch.
+
 ### 2026-11-04 -- Remember Customize (#735 / #736)
 
 Trevor directed more issue work. I claimed item 2 of #730 before
