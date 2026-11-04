@@ -540,7 +540,8 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
   textarea, input, select, label, .fb-note, .share-box, .flagbtn, .linkbtn, .quiz-loading, .report-form, .results-jump, .results-actions, .pick-note { display:none!important; }
   .page-head .onpage, .page-head .lede, .xlink, #keep-studying, #faqs, .tfilter { display:none!important; }
   html:not(.print-results) .quiz { display:none!important; }
-  html.print-results .wrap > :not(.page-head):not(.quiz) { display:none!important; }
+  html.print-results .wrap > :not(.page-head):not(.quiz):not(.study-main),
+  html.print-results .study-main > :not(.page-head):not(.quiz) { display:none!important; }
   html.print-results .page-head > :not(h1) { display:none!important; }
   html.print-results .quiz [data-v="setup"], html.print-results .quiz [data-v="quiz"],
   html.print-results [data-r="sharewrap"], html.print-results [data-r="histcard"], html.print-results [data-r="fbcard"], html.print-results [data-r="report"] { display:none!important; }
@@ -997,4 +998,47 @@ div.exam.dim:hover{background:transparent}
   .tlist a span,.tlist .fn span,.states .ct,details.sect>summary span{white-space:normal;text-align:right}
   .spop{grid-template-columns:repeat(2,minmax(0,1fr))}
   .spop a{min-width:0;overflow-wrap:anywhere}
+}
+
+/* Study rails enhance desktop pages; the normal document flow remains the fallback. */
+.study-main{min-width:0}
+.results-layout,.results-main,.results-rail{display:contents}
+@media screen and (min-width:1080px){
+  .study-layout.rail-ready{display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:32px;align-items:start}
+  .study-layout.rail-ready > .study-main > .quiz{max-width:none}
+  .study-rail{position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto;overscroll-behavior:contain;margin-top:32px;scrollbar-gutter:stable}
+  .study-rail-inner{padding:18px;border:1px solid var(--line-strong);border-radius:12px;background:var(--paper)}
+  .study-rail h2,.study-rail h3{font-size:20px;line-height:1.2;margin:0 0 12px}
+  .study-rail nav + section,.study-rail section + p,.study-rail nav + nav,.study-rail form + nav,.study-rail .olinks,.study-rail .sources{margin-top:24px}
+  .study-rail ul{list-style:none;padding:0;margin:0}
+  .study-rail li + li{margin-top:10px}
+  .study-rail a{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+  .study-rail .onpage{margin:0;display:grid;gap:8px}
+  .study-rail .onpage a{display:block;padding:8px 10px;border-radius:8px}
+  .study-rail .xlink{font-size:14px;margin:20px 0 0;padding:10px}
+  .rail-facts dl{margin:0 0 12px}
+  .rail-facts dl > div + div{margin-top:12px}
+  .rail-facts dt{font-weight:700;font-size:14px}
+  .rail-facts dd{margin:3px 0 0;font-size:14px;line-height:1.5}
+  .study-rail form label{display:block;font-weight:700;margin-bottom:10px}
+  .study-rail form select{width:100%;min-height:44px;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line-strong);border-radius:8px;color:var(--ink);background:var(--paper)}
+  .study-rail form button{margin-top:10px;width:100%;font-size:14px}
+  .study-layout:has([data-v=results]:not([hidden])){display:block}
+  .study-layout:has([data-v=results]:not([hidden])) > .study-rail{display:none}
+  .study-layout:has([data-v=results]:not([hidden])) .quiz{max-width:none}
+  .results-layout:has([data-r=brkcard]:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start}
+  .results-main{display:block;min-width:0}
+  .results-rail{display:block;position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto;overscroll-behavior:contain}
+  .results-rail:has([data-r=brkcard][hidden]){display:none}
+  .results-rail .card{margin-top:0;padding:16px}
+  .results-rail h3{font-size:21px}
+  .results-rail .brk{font-size:14px}
+  .results-rail .brk td:first-child{overflow-wrap:anywhere}
+  .results-rail .brk .btn{font-size:13px}
+  .single-column{max-width:736px}
+}
+@media print{
+  .study-rail{display:none!important}
+  .study-layout,.study-main{display:block}
+  .results-layout,.results-main,.results-rail{display:contents}
 }

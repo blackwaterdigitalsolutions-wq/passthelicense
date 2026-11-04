@@ -478,6 +478,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     states_h = 'State exams'
     col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
+    if 'data-study-layout' in body:
+        qjs += f'<script defer src="{p}assets/study-layout.js"></script>\n'
     if 'data-glossary' in body:  # search, exam filter and the A-Z / By topic switch (issue #467)
         qjs += f'<script defer src="{p}assets/glossary.js"></script>\n'
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
@@ -792,6 +794,26 @@ def test_faqs(x):
             (f[1]['q'], fill(f[1]['a_with_states'] if x['states'] else f[1]['a_no_states'], **fk)),
             (f[2]['q'], f[2]['a']),
             (f[3]['q'], f[3]['a'])]
+def study_rail(p, x, lines=None):
+    """Desktop shortcuts use the same published state/topic registry as the page."""
+    states = sorted([s for s in STATES if s['exam'] is x], key=lambda s: s['name'])
+    picker = ''
+    if states:
+        options = ''.join(f'<option value="{p}{st["page"]}">{e(st["name"])}</option>' for st in states)
+        picker = (f'<form data-rail-state-form><label for="rail-state">Practice for your state</label>'
+                  f'<select id="rail-state" required><option value="">Choose your state</option>{options}</select>'
+                  '<button class="btn ghost" type="submit">Go to state practice</button></form>')
+    topics = ''.join(f'<li><a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}</a></li>'
+                     for t in TOPICS if t['line'] in (lines or x['lines']))
+    return picker + f'<nav aria-label="Study topics"><h2>Study topics</h2><ul>{topics}</ul></nav>'
+
+
+def securities_rail(d, p=''):
+    links = ''.join(f'<li><a href="{p}{path}">{e(k)}: {e(d["functions"][k]["name"])}</a></li>'
+                    for k, path in d['function_pages'].items())
+    return f'<nav aria-label="Exam sections"><h2>Study sections</h2><ul>{links}</ul></nav>'
+
+
 def test_page(fname, x, lines, label, h1, title, desc, intro):
     tops = [t for t in TOPICS if t['line'] in lines]
     link = lambda t: f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{plural(t["n"], "question")}</span></a>'
@@ -806,7 +828,7 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
     base_faqs = test_faqs(x)
     body = body_template('test.html', crumbs=crumbs('', [(None, label)]), h1=e(h1), intro=e(intro),
         exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x), pass_map_attr=pass_map_attr(x),
-        label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs))
+        label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs), rail=study_rail('', x, lines))
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)]), faq_schema(base_faqs)])
 
 for x in EXAMS:
@@ -871,7 +893,7 @@ for d in LIVE_SECURITIES:
         source_url=e(d['source_url']), outline_url=e(d['outline_url']),
         verified_iso=vd.isoformat(), verified_label=f"{vd.strftime('%B')} {vd.day}, {vd.year}",
         facts=securities_facts(d), functions=securities_function_links(d), faqs_html=faq_html(faqs),
-        study_links=securities_study_links(d),
+        study_links=securities_study_links(d), rail=securities_rail(d),
         section_label=e(d.get('section_label', 'function')),
         section_description='outline sections' if d.get('section_label') == 'section' else 'job functions',
         enrollment_note='Check the official enrollment instructions before registering.' if d.get('section_label') == 'section' else 'Confirm with your firm before you register.')
@@ -896,7 +918,7 @@ for d in LIVE_SECURITIES:
             section_label=e(d.get('section_label', 'function')), key=e(k), fname=e(f['name']), fname_lower=e(f['name'].lower()), blurb=e(f.get('blurb', '')), slug=d['slug'],
             spec=e(json.dumps(spec, separators=(',', ':'))), count=len(qs), scored=f['count'], total=d['questions'],
             study_list=study_list(qs, show_source=True), next_page=nf, next_label=e(f"{nk}: {d['functions'][nk]['name']}"),
-            hub=d['page'], study_links=securities_study_links(d, '../', k))
+            hub=d['page'], study_links=securities_study_links(d, '../', k), rail=securities_rail(d, '../'))
         FILES[fname] = page(fname, ttl(f"{d['name']} {k} Practice Questions: {f['name']}"),
             f"{len(qs)} free {d['name']} practice questions on {f['name'].lower()}, with answers, explanations and official sources.",
             body, 'topics.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name']), (fname, label)])])
@@ -921,7 +943,7 @@ for t in TOPICS:
         crumbs=crumbs(p, [('topics.html', 'Study topics'), (f"topics.html#{x['slug']}", x['name']), (None, t['sec'])]),
         sec=e(t['sec']), slug=t['slug'], blurb=e(blurb), exam_slug=x['slug'], line=e(t['line']), sec_lower=e(t['sec'].lower()),
         study_list=study_list(qs), p=p, next_slug=nxt['slug'], next_sec=e(nxt['sec']), full=full,
-        full_label_lower=e(full_label.lower()), fc_link=_fc_topic_link(x, t, p))
+        full_label_lower=e(full_label.lower()), fc_link=_fc_topic_link(x, t, p), rail=study_rail(p, x, [t['line']]))
     FILES[fname] = page(fname, ttl(f"{t['sec']} Practice Questions | {t['line']} Exam"),
         f"{t['n']} free {t['line'].lower()} insurance exam practice {noun(t['n'], 'question')} on {t['sec'].lower()}, with answers and explanations.",
         body, 'topics.html', [crumb_schema([('topics.html', 'Study topics'), (fname, t['sec'])])])
@@ -1510,6 +1532,7 @@ with open(os.path.join(SRC, 'glossary.js'), encoding='utf-8') as _fh:  # glossar
 with open(os.path.join(DIST, 'assets', 'glossary.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_gl_src))
 shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.js'))
+shutil.copy(os.path.join(SRC, 'study-layout.js'), os.path.join(DIST, 'assets', 'study-layout.js'))
 os.makedirs(os.path.join(DIST, 'assets', 'fonts'))
 for f in FONT_FILES:
     shutil.copy(os.path.join(SRC, 'fonts', f), os.path.join(DIST, 'assets', 'fonts', f))
