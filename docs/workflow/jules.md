@@ -1,5 +1,11 @@
 # Google Jules
 
+Status (Trevor, 2026-11-03): Google winds down Jules Dec 31, 2026;
+new Jules sessions end Nov 11, 2026. Trevor decided to let this lane
+lapse after Nov 11 with no successor. After Nov 11, no new Sentinel
+screens run; security work goes to the normal lanes. The rules below
+still apply to any Jules PR opened before the cutoff.
+
 Part of the shared workflow. Moved out of `WORKFLOW.md` on 2026-10-21 so
 every run reads only the rules its job needs; the content is unchanged.
 The core rules in `WORKFLOW.md` still apply.

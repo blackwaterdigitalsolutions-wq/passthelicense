@@ -1,5 +1,9 @@
 # Existing Series 7 card tag audit (#632)
 
+Status note (2026-11-03): this is the 2026-11-01 audit snapshot. The
+SEC deck has since grown to 481 rows, 348 S7-tagged; coverage batches
+#646-#650 are closed.
+
 Checked against the 2025 FINRA Series 7 outline on 2026-11-01:
 https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf
 

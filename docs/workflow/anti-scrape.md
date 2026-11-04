@@ -23,9 +23,9 @@ action, so the closest equivalents were set: more than 10 requests per
 only this one rate limiting rule (1/1 used); more rules need a plan
 upgrade. Weekly analytics check on /assets/q-* still applies.
 
-- Rate limiting rule on `/assets/q-*`: more than 60 requests per minute from
-  one IP -> managed challenge for 10 minutes. (A normal quiz loads 2 to 4
-  files, so this is far above real use.)
+- Rate limiting rule on `/assets/q-*`: more than 10 requests per 10
+  seconds from one IP -> Block for 10 seconds. (A normal quiz loads 2
+  to 4 files, so this is far above real use.)
 - Bot Fight Mode (free) on. Leave verified bots (Googlebot, Bingbot) allowed so
   SEO is not hurt. Do not challenge `/sitemap.xml`, `/robots.txt` or page URLs.
 - Check Cloudflare analytics weekly for heavy hits on `/assets/q-*`. If real
