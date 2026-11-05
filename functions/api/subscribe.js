@@ -3,7 +3,8 @@
 // "website" is a hidden honeypot field: real people leave it empty, bots fill it.
 
 const LIMIT_PER_HOUR = 5;
-const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[A-Za-z]{2,}$/;
+// Disallow whitespace, quotes/delimiters, ASCII control chars, and null bytes to prevent injection down the line.
+const EMAIL_RE = /^[^\s@<>,;"\x00-\x1F\x7F]+@[^\s@<>,;"\x00-\x1F\x7F]+\.[A-Za-z]{2,}$/;
 
 function reply(status, body) {
   return new Response(JSON.stringify(body), {
