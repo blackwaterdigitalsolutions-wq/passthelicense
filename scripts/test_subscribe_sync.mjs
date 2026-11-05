@@ -89,5 +89,12 @@ mock({ status: 201 });
 const charsetCtRes = await onRequestPost({ request: req({ email: 'a@example.com' }, 'application/json; charset=utf-8'), env: { DB: fakeDB(), BUTTONDOWN_API_KEY: 'k' } });
 assert.equal(charsetCtRes.status, 200);
 
+// Security test: email addresses containing null bytes or control characters must be rejected
+for (const badEmail of ['user\x00@example.com', 'user\x1b@example.com', 'user\x07@example.com', 'user\x7f@example.com', 'user@ex\x00ample.com']) {
+  const badRes = await onRequestPost({ request: req({ email: badEmail }), env: { DB: fakeDB(), BUTTONDOWN_API_KEY: 'k' } });
+  assert.equal(badRes.status, 400, `email with control char ${JSON.stringify(badEmail)} must return 400`);
+  assert.deepEqual(await badRes.json(), { ok: false, error: 'invalid_email' });
+}
+
 globalThis.fetch = realFetch; globalThis.setTimeout = realTimeout;
 console.log('subscribe sync tests passed');

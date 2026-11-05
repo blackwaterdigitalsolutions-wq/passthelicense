@@ -33,3 +33,9 @@
 **Vulnerability:** In `site/src/study-layout.js`, state picker redirection relied on `url.indexOf('://') === -1 && url.indexOf('//') !== 0` before assigning `window.location.href = url`. This naive substring check failed against scheme URIs lacking `://` (such as `javascript:alert(1)`) leading to DOM XSS, and failed against backslash-prefixed paths (such as `/\evil.com`) which browsers normalize to `//evil.com`, enabling open redirect.
 **Learning:** Ad-hoc blacklist checks like checking for `://` or `//` prefix fail to protect against script execution schemes (`javascript:`, `vbscript:`, `data:`) and alternate protocol-relative normalization (`/\`, `\\`).
 **Prevention:** Always use standardized path whitelist validation regex (`/^(\/(?![\\\/])|(?:\.\.\/)+|(?:\.\/)+|https?:\/\/|#)/i`) or `safeHref()` helper across all client-side navigation handlers before assigning to `window.location.href`.
+
+## 2026-11-04 - Control Character and Null Byte Permitted in Email Validation
+
+**Vulnerability:** In `functions/api/subscribe.js`, `EMAIL_RE` regex used `[^\s@<>,;"]+` which excluded standard whitespace (`\s`) and punctuation, but permitted ASCII control characters (`\x00-\x1F` and `\x7F`), including null bytes (`\x00`), escape sequences, and terminal/log control characters. These characters could be persisted into the database and forwarded downstream to external newsletter sync APIs and reporting exports.
+**Learning:** The regex whitespace shorthand `\s` only matches spaces, tabs, and newline characters (` \f\n\r\t\v\u00a0\u1680...`), leaving other non-printable ASCII control characters and the null byte (`\x00`) unblocked in character negation classes.
+**Prevention:** Explicitly exclude ASCII control characters and null bytes (`\x00-\x1F\x7F`) when defining character classes for textual inputs in public API validation.
