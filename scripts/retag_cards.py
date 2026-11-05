@@ -15,7 +15,7 @@ import cards
 def retag(ids, exam, section, write=False):
     if exam not in banks.SEC_CARD_EXAMS or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]*', section):
         raise ValueError('Invalid exam or section')
-    allowed = banks.EXAMS.get(exam, {}).get('sections')
+    allowed = banks.card_sections(exam)
     if allowed and section not in allowed:
         raise ValueError('Section must be one of ' + ', '.join(allowed))
     paths = [Path(p) for p in banks.card_bank_paths('SEC', 'general')]

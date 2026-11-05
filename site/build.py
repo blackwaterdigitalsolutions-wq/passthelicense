@@ -115,7 +115,7 @@ GEN_INDEX_EXAMS = {d['slug'] for d in _exams_json['exam_defs']}
 SECURITIES_DEFS = _exams_json.get('securities_defs', [])
 SECURITIES = [dict(d, qs=securities.load_bank(DATA, d), page=d['slug'] + '-practice-test.html') for d in SECURITIES_DEFS]
 LIVE_SECURITIES = [d for d in SECURITIES if d.get('live') and d['qs']
-                   and (d['prefix'] != 'S7' or d.get('flashcards_live'))]
+                   and (not (d['prefix'] == 'S7' or d.get('shared_bank')) or d.get('flashcards_live'))]
 # Function study pages (issue #437): one per function once the exam is live and the function has at least
 # as many questions as its scored allocation. The hub links only the pages that exist.
 for _d in LIVE_SECURITIES:
@@ -134,8 +134,8 @@ for _d in SECURITIES:
     _cs = flashcards.load_securities(DATA, 'SEC_Cards.csv', _d['prefix'], _d['functions'])
     _names = {k: f"{k}: {f['name']}" for k, f in _d['functions'].items()}
     # SIE and Series 7 publish practice, cards and glossary together.
-    _card_live = bool(_d.get('flashcards_live') and (_d['prefix'] not in ('SIE', 'S7') or _d in LIVE_SECURITIES))
-    if _d['prefix'] == 'S7' and not _card_live:
+    _card_live = bool(_d.get('flashcards_live') and (not (_d['prefix'] in ('SIE', 'S7') or _d.get('shared_bank')) or _d in LIVE_SECURITIES))
+    if (_d['prefix'] == 'S7' or _d.get('shared_bank')) and not _card_live:
         continue  # Series 7 setup publishes neither preview routes nor card assets before launch.
     FC_DECKS.append({'slug': _d['slug'], 'name': _d['name'], 'desc': _d['desc'], 'live': _card_live,
                      'cards': _cs, 'topics': flashcards.topics(_cs, names=_names), 'practice': _d['slug'], 'securities': True, 'states': {}})
@@ -857,7 +857,7 @@ def securities_function_links(d):
 def securities_facts(d):
     rows = [('Questions', f"{d['questions']} scored plus {d['unscored']} unscored"),
             ('Time', f"{d['minutes'] // 60} hour {d['minutes'] % 60} minutes" if d['minutes'] % 60 else f"{d['minutes'] // 60} hours"),
-            ('Passing score', str(d['passing_score'])),
+            ('Passing score', f"{d['passing_count']} of {d['questions']} scored questions" if d.get('passing_count') else str(d['passing_score'])),
             ('Fee', d.get('fee', '')),
             ('Corequisite', f"{d['corequisite']} (pass both to be registered)" if d.get('corequisite') else ''),
             ('Sponsorship', d.get('sponsorship', 'Required. You must be associated with a FINRA member firm.')),
@@ -884,6 +884,8 @@ def securities_study_links(d, p='', section=None):
 for d in LIVE_SECURITIES:
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
     spec['section_label'] = d.get('section_label', 'function')
+    if d.get('passing_count'):
+        spec['passing_count'] = d['passing_count']
     faqs = [(f['q'], f['a'], f.get('source', ''), f.get('url', '')) for f in d.get('faqs', [])]
     vd = datetime.date.fromisoformat(d['verified'])
     body = body_template('securities_test.html', name=e(d['name']), slug=d['slug'],
@@ -896,6 +898,8 @@ for d in LIVE_SECURITIES:
         study_links=securities_study_links(d), rail=securities_rail(d),
         section_label=e(d.get('section_label', 'function')),
         section_description='outline sections' if d.get('section_label') == 'section' else 'job functions',
+        section_count=len(d['functions']),
+        score_note='A practice result is not an official exam result or a guarantee of passing.' if d.get('passing_count') else "Our raw percentage is not the same as FINRA's scaled score.",
         enrollment_note='Check the official enrollment instructions before registering.' if d.get('section_label') == 'section' else 'Confirm with your firm before you register.')
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
         f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
@@ -907,6 +911,8 @@ for d in LIVE_SECURITIES:
     pages = list(d['function_pages'].items())
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
     spec['section_label'] = d.get('section_label', 'function')
+    if d.get('passing_count'):
+        spec['passing_count'] = d['passing_count']
     for i, (k, fname) in enumerate(pages):
         f = d['functions'][k]
         nk, nf = pages[(i + 1) % len(pages)]
@@ -1395,7 +1401,7 @@ if _sec_all:
     _live_tags = {d['prefix'] for d in SECURITIES if any(fd['slug'] == d['slug'] for fd in FC_LIVE)}
     _cards = []
     for c in _sec_all:
-        ex = {t: s for t, s in c['exams'].items() if (not _live_tags or t in _live_tags) and (t != 'S7' or t in _live_tags)}
+        ex = {t: s for t, s in c['exams'].items() if (not _live_tags or t in _live_tags) and (t not in ('S7', 'S63', 'S65', 'S66') or t in _live_tags)}
         if ex: _cards.append(dict(c, exams=ex))
     if _cards:
         _tags = [t for t in SEC_ORDER if any(t in c['exams'] for c in _cards)]
@@ -1622,7 +1628,15 @@ for x in EXAMS:
             _resume_route('topics/' + t['slug'] + '.html', x['slug'], t['line'] + ' / ' + t['sec'])
 resume_ids = {q['id']: [q['x'] if q.get('st') else next(x['slug'] for x in EXAMS if q['line'] in x['lines']), len(q['c']), q.get('st', '')]
               for q in GEN + STATEQ}
-resume_ids.update({q['id']: [d['slug'], len(q['c']), ''] for d in LIVE_SECURITIES for q in d['qs']})
+for d in LIVE_SECURITIES:
+    for q in d['qs']:
+        if d.get('shared_bank'):
+            # Shared IDs may belong to multiple exams. Keep every live membership;
+            # a dict comprehension would overwrite 63/65 with the last exam, 66.
+            entry = resume_ids.setdefault(q['id'], [[], len(q['c']), ''])
+            entry[0].append(d['slug'])
+        else:
+            resume_ids[q['id']] = [d['slug'], len(q['c']), '']
 open(os.path.join(DIST, 'assets', 'q-resume-index.js'), 'w', encoding='ascii').write(
     'window.PTL_RESUME_INDEX=' + json.dumps({'routes': resume_routes, 'ids': resume_ids, 'states': states_js},
                                              ensure_ascii=True, separators=(',', ':')) + ';\n')

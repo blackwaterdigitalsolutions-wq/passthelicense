@@ -35,6 +35,7 @@ jobs:
           python3 scripts/test_sie.py
           python3 scripts/test_s7.py
           python3 scripts/test_s7_site.py
+          python3 scripts/test_nasaa.py
           python3 scripts/test_cards.py
           python3 scripts/test_flashcards.py
           node scripts/test_securities.cjs

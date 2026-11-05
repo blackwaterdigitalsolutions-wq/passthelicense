@@ -331,6 +331,148 @@
     "Investment company products, variable contracts and direct participation programs",
     "Municipal securities sales to and purchases from customers; new representatives need Series 52 for municipal underwriting activities"
    ]
+  },
+  {
+   "slug": "series-63",
+   "name": "Series 63",
+   "prefix": "S63",
+   "bank": "NASAA_Bank.csv",
+   "shared_bank": true,
+   "line": "Series 63",
+   "live": false,
+   "flashcards_live": false,
+   "desc": "Independent practice for the NASAA Series 63 examination.",
+   "questions": 60,
+   "minutes": 75,
+   "passing_score": 71.66666666666667,
+   "passing_count": 43,
+   "unscored": 5,
+   "fee": "$147",
+   "corequisite": "",
+   "sponsorship": "Not required to sit for the exam.",
+   "registration_note": "Passing an exam alone does not authorize securities business; state registration requirements also apply.",
+   "verified": "2026-11-05",
+   "source_url": "https://www.nasaa.org/exams/general-exam-information/series-63-exam-content-outline/",
+   "outline_url": "https://www.nasaa.org/wp-content/uploads/2023/02/Series-63-Outline-June-2023.pdf",
+   "section_label": "section",
+   "functions": {
+    "I": {
+     "name": "Regulations of Investment Advisers, Including State-Registered and Federal Covered Advisers",
+     "count": 3
+    },
+    "II": {
+     "name": "Regulations of Investment Adviser Representatives",
+     "count": 3
+    },
+    "III": {
+     "name": "Regulations of Broker-Dealers",
+     "count": 7
+    },
+    "IV": {
+     "name": "Regulations of Agents of Broker-Dealers",
+     "count": 8
+    },
+    "V": {
+     "name": "Regulations of Securities and Issuers",
+     "count": 5
+    },
+    "VI": {
+     "name": "Remedies and Administrative Provisions",
+     "count": 7
+    },
+    "VII": {
+     "name": "Communication with Customers and Prospects",
+     "count": 12
+    },
+    "VIII": {
+     "name": "Ethical Practices and Obligations",
+     "count": 15
+    }
+   }
+  },
+  {
+   "slug": "series-65",
+   "name": "Series 65",
+   "prefix": "S65",
+   "bank": "NASAA_Bank.csv",
+   "shared_bank": true,
+   "line": "Series 65",
+   "live": false,
+   "flashcards_live": false,
+   "desc": "Independent practice for the NASAA Series 65 examination.",
+   "questions": 130,
+   "minutes": 180,
+   "passing_score": 70.76923076923077,
+   "passing_count": 92,
+   "unscored": 10,
+   "fee": "$187",
+   "corequisite": "",
+   "sponsorship": "Not required to sit for the exam.",
+   "registration_note": "Passing an exam alone does not authorize securities business; state registration requirements also apply.",
+   "verified": "2026-11-05",
+   "source_url": "https://www.nasaa.org/exams/general-exam-information/series-65-exam-content-outline/",
+   "outline_url": "https://www.nasaa.org/wp-content/uploads/2023/02/Series-65-Outline-June-2023.pdf",
+   "section_label": "section",
+   "functions": {
+    "I": {
+     "name": "Economic Factors and Business Information",
+     "count": 20
+    },
+    "II": {
+     "name": "Investment Vehicle Characteristics",
+     "count": 32
+    },
+    "III": {
+     "name": "Client Investment Recommendations and Strategies",
+     "count": 39
+    },
+    "IV": {
+     "name": "Laws, Regulations, and Guidelines Including Prohibition on Unethical Business Practices",
+     "count": 39
+    }
+   }
+  },
+  {
+   "slug": "series-66",
+   "name": "Series 66",
+   "prefix": "S66",
+   "bank": "NASAA_Bank.csv",
+   "shared_bank": true,
+   "line": "Series 66",
+   "live": false,
+   "flashcards_live": false,
+   "desc": "Independent practice for the NASAA Series 66 examination.",
+   "questions": 100,
+   "minutes": 150,
+   "passing_score": 73.0,
+   "passing_count": 73,
+   "unscored": 10,
+   "fee": "$177",
+   "corequisite": "Series 7",
+   "sponsorship": "Not required to sit for the exam.",
+   "registration_note": "The Series 7 is a corequisite; either exam may be taken first. A valid SIE and Series 7 are required when using Series 66 for registration. Passing exams alone does not grant state registration.",
+   "verified": "2026-11-05",
+   "source_url": "https://www.finra.org/registration-exams-ce/qualification-exams/series66",
+   "outline_url": "https://www.nasaa.org/wp-content/uploads/2023/02/Series-66-Outline-June-2023.pdf",
+   "section_label": "section",
+   "functions": {
+    "I": {
+     "name": "Economic Factors and Business Information",
+     "count": 8
+    },
+    "II": {
+     "name": "Investment Vehicle Characteristics",
+     "count": 17
+    },
+    "III": {
+     "name": "Client/Customer Investment Recommendations and Strategies",
+     "count": 30
+    },
+    "IV": {
+     "name": "Laws, Regulations, and Guidelines Including Prohibition on Unethical Business Practice",
+     "count": 45
+    }
+   }
   }
  ],
  "securities_outlines": {
@@ -356,13 +498,35 @@
    }
   },
   "S63": {
-   "name": "Series 63"
+   "name": "Series 63",
+   "sections": {
+    "I": "Regulations of Investment Advisers, Including State-Registered and Federal Covered Advisers",
+    "II": "Regulations of Investment Adviser Representatives",
+    "III": "Regulations of Broker-Dealers",
+    "IV": "Regulations of Agents of Broker-Dealers",
+    "V": "Regulations of Securities and Issuers",
+    "VI": "Remedies and Administrative Provisions",
+    "VII": "Communication with Customers and Prospects",
+    "VIII": "Ethical Practices and Obligations"
+   }
   },
   "S65": {
-   "name": "Series 65"
+   "name": "Series 65",
+   "sections": {
+    "I": "Economic Factors and Business Information",
+    "II": "Investment Vehicle Characteristics",
+    "III": "Client Investment Recommendations and Strategies",
+    "IV": "Laws, Regulations, and Guidelines Including Prohibition on Unethical Business Practices"
+   }
   },
   "S66": {
-   "name": "Series 66"
+   "name": "Series 66",
+   "sections": {
+    "I": "Economic Factors and Business Information",
+    "II": "Investment Vehicle Characteristics",
+    "III": "Client/Customer Investment Recommendations and Strategies",
+    "IV": "Laws, Regulations, and Guidelines Including Prohibition on Unethical Business Practice"
+   }
   }
  }
 }
