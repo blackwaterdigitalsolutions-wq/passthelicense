@@ -8,8 +8,8 @@ Status: DRAFT. Issue #47 is still OPEN and still labeled `blocked`.
   This guide is preparation only. It does not unpack #47, does not start
   any batch, and does not change any label.
 
-Bank counts in this guide were verified against origin/main on 2026-11-03
-(S7 bank 510 rows, SIE bank 348 rows, Series 6 bank 254 rows, shared
+Bank counts in this guide were verified against origin/main on 2026-11-05
+(S7 bank 610 rows, SIE bank 348 rows, Series 6 bank 254 rows, shared
 securities card bank 481 rows). Recheck counts, open PRs, and incoming/
 before you act on any of them: they move as Series 7 finishes.
 
@@ -19,7 +19,7 @@ docs/workflow/series7.md, scripts/banks.py, scripts/cards.py, and the
 existing banks). No major new research was done for this draft. Anything
 that could not be verified from #47 or the repo is marked UNCONFIRMED.
 Do not present an UNCONFIRMED item as fact, and do not fill it by
-guessing. Resolve it from an official source during setup (see section 9)
+guessing. Resolve it from an official source during setup (see section 10)
 or leave the affected rows hidden as Secondary.
 
 Conventions in this guide:
@@ -32,30 +32,7 @@ Conventions in this guide:
 
 ---
 
-## 1. How to use this guide
-
-You are Claude or Codex, and Trevor has just removed the `blocked`
-label from #47 (or has told you to run side by side with Series 7 --
-see the box below). You have not worked NASAA before, or you have not
-worked it in a while. Read this guide first, then read WORKFLOW.md,
-docs/workflow/sie.md, and docs/workflow/series6.md. Those three files
-are the working pattern this guide summarizes; where this guide and
-those files disagree, stop and ask Muse, because this guide is a
-prep draft and those files are the live workflow.
-
-Work in #47 order: setup first, then NASAA 1 through NASAA 11 in
-order, then the card batches next to the question batches. Do not
-skip setup. Do not start a batch whose predecessor is still open
-beyond the two-open-PR cap (section 6). Use the reuse map in
-section 3 before you research anything: a large part of NASAA 8,
-9, 10, and 11 is already covered by verified SIE, Series 7, and
-Series 6 material, and re-researching it burns the exact time and
-usage this guide exists to save. The genuinely new work is mostly
-NASAA 1 through 4 and NASAA 7: Uniform Securities Act and state
-administrator material, state registration, administrator powers,
-and federal adviser law.
-
-### DO-NOT-START box (read before you do anything)
+## DO-NOT-START gates (read before you do anything)
 
 - GATE 1 -- the label. DO NOT start while #47 still carries the
   `blocked` label. Only Trevor removing the label opens this gate.
@@ -71,12 +48,10 @@ and federal adviser law.
   run after the label is removed, in #47 order. This guide does not
   replace that step.
 - DO NOT start a question batch before the Part 0 setup PR has
-  merged AND Muse has confirmed the watcher recognizes the new bank
-  files and the merge path. Series 6 and SIE both required that
-  confirmation before content started, and their setup PRs claimed
-  no watcher scheduling and no publication.
+  merged AND Muse has confirmed the watcher -- the scheduled automation that picks up merged incoming/ files on main, validates, merges, rebuilds, and pushes (see Publishing in section 5) -- recognizes the new bank files and the merge path. Series 6 and SIE both required that
+  confirmation before content started, and their setup PRs stated that no watcher scheduling change was needed and that setup published nothing.
 - DO NOT publish anything. New exam flags default to false (live
-  false, flashcards_live false). No NASAA page, question asset,
+  false, flashcards_live false, separately for each of Series 63, Series 65, and Series 66). No NASAA page, question asset,
   resume route, or exam card is emitted until a reviewed follow-up
   enables publication after content is ready. Never publish
   synthetic test rows.
@@ -93,6 +68,30 @@ and federal adviser law.
   still open. Before you treat #47 as started, confirm BOTH gates
   above: the `blocked` label removed by Trevor, AND Series 7 done
   (or Trevor ordered side by side for Gate 2).
+
+## 1. How to use this guide
+
+You are Claude or Codex, and Trevor has just removed the `blocked`
+label from #47 (or has told you to run side by side with Series 7 --
+see the DO-NOT-START gates above). You have not worked NASAA before, or you have not
+worked it in a while. Read this guide first, then read WORKFLOW.md,
+docs/workflow/sie.md, docs/workflow/series6.md, and
+docs/workflow/series7.md. Those four files
+are the working pattern this guide summarizes; where this guide and
+those files disagree, stop and ask Muse, because this guide is a
+prep draft and those files are the live workflow.
+
+Work in #47 order: setup first, then NASAA 1 through NASAA 11 in
+order, then the card batches next to the question batches. Do not
+skip setup. Do not start a batch whose predecessor is still open
+beyond the two-open-PR cap (section 6). Use the reuse map in
+section 3 before you research anything: a large part of NASAA 8,
+9, 10, and 11 is already covered by verified SIE, Series 7, and
+Series 6 material, and re-researching it burns the exact time and
+usage this guide exists to save. The genuinely new work is mostly
+NASAA 1 through 4 and NASAA 7: Uniform Securities Act and state
+administrator material, state registration, administrator powers,
+and federal adviser law.
 
 ---
 
@@ -152,7 +151,7 @@ Bank size vs exam size (verified pattern -- do not confuse them):
 practice banks are much larger than one exam sitting, because one
 bank must supply many distinct practice sets without replacement.
 SIE bank 348 rows for a 75-scored-question exam; Series 6 bank 254 rows
-for a 50-scored-question exam; Series 7 bank 510 rows for a
+for a 50-scored-question exam; Series 7 bank 610 rows for a
 125-scored-question exam. NASAA at full build is about 550 questions
 (see section 4), which is the practice bank, not one exam sitting.
 
@@ -162,7 +161,7 @@ recompute after setup confirms tags):
   questions.
 - Series 65: every batch carries tag 65, so all 550 questions.
 - Series 66: every batch carries tag 66, so all 550 questions.
-These are bank sizes, not exam sittings. Full practice sets still
+These are bank sizes, not exam sittings. These filtered sizes also overlap: one question tagged 63;65;66 counts toward all three exams' banks. Do not add them; the shared bank is about 550 questions total. Full practice sets still
 select each exam's scored count without replacement, weighted by
 that exam's verified outline, following the SIE and Series 6
 pattern (section 6).
@@ -192,7 +191,7 @@ source, source URL) before you reuse anything from it.
 
 Current card counts by exam tag (verified): SIE-tagged 441,
 S6-tagged 250, S7-tagged 348, S63/S65/S66-tagged 0. No NASAA work
-has been tagged yet. New card IDs continue FC-SEC-NNN across
+has been tagged yet. These counts overlap: one card carries several exam tags, so the tag counts sum to more than the 481 cards in the bank. Do not treat them as exclusive buckets, and do not add them to get a card total. New card IDs continue FC-SEC-NNN across
 every securities exam; the bank is continuous FC-SEC-001 through
 FC-SEC-481, so the next new card is FC-SEC-482 (recheck before
 you assign IDs; see section 7).
@@ -219,7 +218,7 @@ Strong card reuse (check relevance, then retag -- see section 7):
   SIMPLE IRA plan, 401(k) plan, IRA one-rollover-per-year rule,
   qualified Roth IRA distribution, retirement account
   beneficiary, 2026 IRA contribution and catch-up limits, 401(k)
-  elective deferral limit (2026); Asset allocation,
+  elective deferral limit (2026 -- year-sensitive: re-verify the current-year IRS limits at authoring time; a 2026 figure carried into a later-year bank is a wrong fact); Asset allocation,
   Diversification, Fund portfolio.
 - General registration concepts (federal angle only -- see gaps):
   FC-SEC-361 Shelf registration, FC-SEC-367 Section 12(g)
@@ -420,28 +419,27 @@ batch; extend it if setup finds more):
    full-set option when any section is too thin (Series 6/SIE
    pattern), and keep practice percentages clearly labeled as
    practice percentages, never as equated scaled scores.
-5. Add the "Series 66 or Series 63 + 65?" paths guide page from
+5. Define and record the NASAA route table, following the existing pattern in site/build.py (practice page is slug + '-practice-test.html'; section pages are topics/{slug}-{section}.html): practice pages series-63-practice-test.html, series-65-practice-test.html, series-66-practice-test.html; per-section study pages under topics/ for each verified outline section; flashcard deck pages keyed by the same slugs; Securities glossary filter values S63, S65, S66. RECOMMENDED slugs are series-63, series-65, series-66, following sie, series-6, and series-7 -- setup must confirm them. No route is emitted while its exam's live flag is false.
+6. Add the "Series 66 or Series 63 + 65?" paths guide page from
    official NASAA and FINRA pages, with citations.
-6. Extend the checks: every row must have a valid `Exams` tag;
+7. Extend the checks: every row must have a valid `Exams` tag;
    section labels must match the verified outlines once they are
    listed; Secondary rows stay hidden and do not count toward
    section thresholds; both live flags default to false.
-7. Test build (full site build plus the securities browser
+8. Test build (full site build plus the securities browser
    fixture pattern from series6.md: build a temporary test site
    with synthetic rows, serve it locally, run the browser checks
    with PTL_TEST_ORIGIN; never add the fixture directory to git).
-8. Muse confirms the watcher recognizes the new bank files and
-   can run scripts/merge_wave.py with a NASAA batch file, and
-   confirms the reviewed card tag-update path (section 7).
-   Setup claims no watcher scheduling and no publication.
-9. If setup confirms U20, write or extend the per-exam workflow
-   doc following docs/workflow/sie.md and docs/workflow/series6.md
-   (exam contract, publishing and reuse, shared card batches,
-   checks).
-   This starter pack is prep; the workflow doc is the live
-   setup record. Do not treat this starter pack as a substitute
-   for it.
-10. Only after 1-9 are merged and confirmed: batches may start,
+9. Muse confirms the watcher can validate and merge a NASAA batch file (scripts/merge_wave.py) against the new bank files, and confirms the reviewed card tag-update path (section 7).
+   Setup states that no watcher scheduling change is needed and publishes nothing.
+10. If setup confirms U20, write or extend the per-exam workflow
+    doc following docs/workflow/sie.md and docs/workflow/series6.md
+    (exam contract, publishing and reuse, shared card batches,
+    checks).
+    This starter pack is prep; the workflow doc is the live
+    setup record. Do not treat this starter pack as a substitute
+    for it.
+11. Only after 1-10 are merged and confirmed: batches may start,
     in order, one PR per batch.
 
 ### Part 1 -- Question batches (in order)
@@ -498,7 +496,7 @@ or near-duplicates to hit a number.
 - Canonical question banks (mirrors, kept identical):
   question-bank/<Bank>.csv and site/data/<Bank>.csv.
   Existing examples: question-bank/S7_Bank.csv and
-  site/data/S7_Bank.csv (510 rows each, identical); SIE_Bank.csv
+  site/data/S7_Bank.csv (610 rows each, identical); SIE_Bank.csv
   (348 rows); S6_Bank.csv (254 rows).
 - Incoming batches (one file per batch, one PR per batch):
   incoming/<BatchFile>.csv. Existing patterns: incoming/S7_Batch_N.csv
@@ -528,6 +526,8 @@ Securities question banks, canonical (verified from
 scripts/banks.py SECURITIES_HEADERS and the live banks):
 ID, Batch, Line, Section, Question, Choice A, Choice B, Choice C,
 Choice D, Answer, Explanation, Source, Source URL, Source Type
+
+With the recommended `Exams` placement (appended after Source Type -- see 'The `Exams` column' below), the full header line is: ID, Batch, Line, Section, Question, Choice A, Choice B, Choice C, Choice D, Answer, Explanation, Source, Source URL, Source Type, Exams. If setup places `Exams` elsewhere, replace this line with the chosen order and record the choice in docs/workflow/nasaa.md.
 
 Incoming question files add one column at the end:
 ... Source, Source URL, Source Type, Reviewed
@@ -563,7 +563,23 @@ append-only rule and the retag exception).
   outlines, not from FINRA functions. Do not reuse F1-F4 or 1-4
   for NASAA unless setup explicitly maps them to NASAA outline
   sections (not recommended -- it invites cross-exam confusion
-  in filters and section pages).
+  in filters and section pages.
+
+Section mapping table (setup fills this in from the verified outlines -- U3, U13 -- and records it in docs/workflow/nasaa.md; until then, do not invent section labels):
+
+| NASAA batch | Exams tags | Official NASAA outline section (UNCONFIRMED) | Question Section value | Card Exams value |
+| --- | --- | --- | --- | --- |
+| NASAA 1 | 63;65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
+| NASAA 2 | 63;65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
+| NASAA 3 | 63;65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
+| NASAA 4 | 63;65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
+| NASAA 5 | 63;65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
+| NASAA 6 | 63;65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
+| NASAA 7 | 65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
+| NASAA 8 | 65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
+| NASAA 9 | 65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
+| NASAA 10 | 65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
+| NASAA 11 | 65;66 | UNCONFIRMED | UNCONFIRMED | UNCONFIRMED |
 
 ### The `Exams` column (setup decision -- do not guess)
 
@@ -658,6 +674,7 @@ Before opening the PR:
     human to look at. State questions compare within exam and
     state; general questions within the exam's general bank.
     Card terms and definitions are scanned the same way.
+    Scope note for NASAA: the scanner compares rows only within one exam's bank group, so it will NOT flag a NASAA row that copies or near-copies an existing SIE, Series 6, or Series 7 row. Authors must check every new NASAA row against those three banks themselves (keyword search over the banks before opening the PR), and Muse checks cross-bank originality in review. Setup must confirm this scope in docs/workflow/nasaa.md; do not assume the scanner covers it.
   python3 site/build.py (full site build, run from the repo root
   as used in batch PR checks; confirm the build summary is clean.)
   Relevant regression tests, following the SIE checks list:
@@ -768,13 +785,13 @@ PR format (per batch):
   practice/cards/glossary switch, following the SIE launch
   pattern (readiness audit, then post-launch QA). NASAA launch
   also requires the flashcard deck and glossary entries
-  (section 7) -- no exceptions per #47.
+  (section 7) -- no exceptions per #47. NASAA has three exams, not one: the live / flashcards_live pair exists per exam entry in site/content/exams.json (as on the series-6, SIE, and Series 7 entries). Setup adds one pair per NASAA exam (63, 65, 66 separately) and must state whether the three launch together as one coordinated switch or independently per exam, and whether a shared tagged card may be visible in one exam's deck while another exam stays hidden. Do not assume one switch covers all three; record the decision in the setup PR and in docs/workflow/nasaa.md.
 - Section readiness (SIE pattern, to be confirmed for NASAA in
   setup): a section gets routes, hub/topic links, and resume
   entries only when it holds at least its scored allocation in
   verified rows. Secondary rows do not count. Thin sections are
   skipped by next-section links, and the full-set option is
-  disabled when any section is too thin.
+  disabled when any section is too thin. Routes are the ones in the setup route table (section 4); a section with no verified rows gets no route, hub link, or resume entry.
 - Missing or unclear facts (WORKFLOW.md, Trevor 2026-10-17):
   first try to fill the gap yourself from other official pages,
   the current content outline, statutes, and rules. Anything
@@ -821,6 +838,18 @@ pack does not replace them).
   (per #47). "About 250" is the shared-bank target, not 250 per
   exam: each exam's deck pulls its own tagged cards from the
   one bank.
+
+Card-batch table (RECOMMENDATION for setup to confirm -- five batches of about 50, mirroring the Series 6 / SIE / Series 7 pattern of five card batches per exam; file numbers follow the global FC_SEC_N sequence, next FC_SEC_16):
+
+| Card batch | Covers (question batches) | About | Mainly new or retag |
+| --- | --- | --- | --- |
+| Cards 1 (FC_SEC_16) | NASAA 1-2: USA definitions, administrator, registration of persons | 50 | Mostly new (zero USA / administrator / broker-dealer card terms today) |
+| Cards 2 (FC_SEC_17) | NASAA 3-4: registration of securities, administrator powers and remedies | 50 | Mostly new (federal registration cards reusable as background only) |
+| Cards 3 (FC_SEC_18) | NASAA 5-6: BD/agent ethics, adviser ethics | 50 | Mixed (Reg BI and suitability cards retag; fiduciary duty and custody are new) |
+| Cards 4 (FC_SEC_19) | NASAA 7-8: federal adviser law, economics and business information | 50 | Mixed (advertising and records cards as background; Form ADV and quantitative terms are new) |
+| Cards 5 (FC_SEC_20) | NASAA 9-11: vehicles 1 and 2, recommendations and strategies | 50 | Mostly retag (options, bonds, equities, REIT, annuity, and retirement terms already exist) |
+
+Setup confirms the split and the file numbers in docs/workflow/nasaa.md before the first card batch; do not claim a file number until rechecked.
 - Bank and headers (verified): question-bank/SEC_Cards.csv and
   site/data/SEC_Cards.csv, kept identical. Headers, exactly:
   ID, Exams, Term, Definition, Also Known As, Related, Source,
@@ -921,6 +950,8 @@ pack does not replace them).
   USA/state-law sources, not against FINRA/SEC federal
   material alone. If the state rule differs from the federal
   rule, the question must say which rule it tests.
+- USA version: the Uniform Securities Act has been revised over time and states adopted different versions. A NASAA 1-4 question must cite the version it tests (or the specific state statute where the state deviates), not 'the USA' without a version. Setup must confirm the version list from an official source (nasaa.org or the Uniform Law Commission) before any NASAA 1-4 batch starts; commonly cited versions include 1956, 1985, and 2002, but do not cite a version year in any question until setup has verified it.
+
 - Shared-bank truth trap: one question tagged for all three
   exams must be correct for all three. If a rule differs by
   exam or path, scope the question explicitly (for example by
@@ -938,11 +969,12 @@ pack does not replace them).
 - Current rules only: T+1 settlement, Reg BI, and other current
   rules. Do not write around superseded rules, and recheck
   effective dates on every rule-based source.
+- Year-sensitive figures: IRA and 401(k) limits, tax figures, and any dated dollar amount must be re-verified for the year the batch is written. Do not carry a prior-year figure forward; cite the current IRS or official source for that year.
 - Original questions only. Never recall or copy exam questions.
   Never copy an existing bank question and change the numbers,
   names, or choices. The duplicate scan catches exact and
   near-duplicate wording (90%+ similar is a warning for a
-  human to look at; exact duplicates fail the check).
+  human to look at; exact duplicates fail the check). The duplicate scan compares within one exam's bank only; cross-bank copying from SIE, Series 6, or Series 7 is caught by author and reviewer checks, not by the scanner.
 - Thin sections and filler: do not pad a thin section with
   filler or near-duplicates to hit an "about" count. A thin
   section disables the full-set option (correct behavior);
@@ -983,6 +1015,8 @@ pack does not replace them).
 ---
 
 ## 9. Per-batch starter checklists (copy-paste ready)
+
+Do not use these checklists until setup has resolved the section 10 items that affect your batch (outline sections, tags, and file mechanics). A checklist item that depends on an unresolved U-item stays unchecked.
 
 Use one checklist per batch. Replace the bracketed items. Do not
 delete checklist lines to make a batch look done; leave an item
@@ -1098,7 +1132,7 @@ pointers from section 3):
   the one-PR-per-batch rule.
 
 Card batches (next to the question batches, about 50 per batch
-by outline section, about 250 total -- section 7):
+by outline section, about 250 total -- table in section 7):
 
 - [ ] Check the existing bank for each term before writing it.
   Retag where only the tag is missing (section 7 retag path).
@@ -1177,6 +1211,7 @@ resolve them by copying another exam's values.
 - U20. Whether setup creates docs/workflow/nasaa.md following
   the sie.md / series6.md pattern (RECOMMENDED in section 4
   -- #47 does not name it, so setup must confirm).
+- U21. Which version(s) of the Uniform Securities Act the bank cites, and whether a question cites the Act version, the state statute, or both (see section 8, 'USA version').
 
 ---
 
