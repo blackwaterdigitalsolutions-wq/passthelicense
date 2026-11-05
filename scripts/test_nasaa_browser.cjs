@@ -1,0 +1,77 @@
+// Run against scripts/test_nasaa.py --browser-fixture DIR, never production.
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {customize}=require('./test_quiz_controls.cjs');
+const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8768';
+assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),args:['--no-sandbox']});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  const specs=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../site/content/exams.json'))).securities_defs.filter(d=>d.shared_bank);
+  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)));
+  for(const spec of specs){
+   const route='/'+spec.slug+'-practice-test.html';
+   await page.goto(origin+route);await page.evaluate(()=>localStorage.clear());await page.reload();
+   await page.locator('[data-act=start]').waitFor();
+   assert.equal(await page.locator('select[data-key=state]').count(),0);
+   assert.match(await page.locator('#exam-facts').innerText(),new RegExp(spec.passing_count+' of '+spec.questions));
+   assert.equal(await page.locator('.fnlist a').count(),Object.keys(spec.functions).length);
+   await customize(page);
+   await page.locator('[data-key=mode] [data-val=exam]').click();
+   await page.locator('[data-key=count] [data-val=full]').click();
+   await page.locator('[data-act=start]').click();
+   let run=await saved();assert.equal(run.qs.length,spec.questions);assert.equal(run.lim,spec.minutes*60);
+   const ids=run.qs.map(q=>q[0]);assert.equal(new Set(ids).size,spec.questions);
+   const count=await page.evaluate(ids=>{
+    const c={};for(const id of ids){const q=window.QUESTIONS.find(q=>q.id===id);c[q.sec]=(c[q.sec]||0)+1;}return c;
+   },ids);
+   assert.deepEqual(count,Object.fromEntries(Object.entries(spec.functions).map(([s,f])=>[s,f.count])));
+   await page.reload();await page.locator('[data-act=resume]').click();assert.deepEqual((await saved()).qs.map(q=>q[0]),ids);
+   // Home continuation must recognize IDs tagged for more than one live exam.
+   await page.goto(origin+'/');await page.locator('[data-continue] a').waitFor();
+   assert.deepEqual(await page.evaluate(()=>window.PTL_RESUME_INDEX.ids['NASAA-001'][0]),['series-63','series-65','series-66']);
+   assert.equal(await page.locator('[data-continue] a').getAttribute('href'),route);
+   await page.locator('[data-continue] a').click();await page.locator('[data-act=resume]').click();
+   // Fixture answers are A. Modify only the temporary saved answers, then resume.
+   await page.goto(origin+'/');
+   await page.evaluate(({correct,route})=>{
+    const key='ptl-run:'+route,d=JSON.parse(localStorage.getItem(key));
+    d.qs.forEach((q,i)=>{q[2]=q[1].indexOf(i<correct?0:1);});localStorage.setItem(key,JSON.stringify(d));
+   },{correct:spec.passing_count,route});
+   await page.goto(origin+route);await page.locator('[data-act=resume]').click();
+   await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
+   await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
+   assert.equal(await page.locator('[data-r=rtitle]').innerText(),'Practice threshold met');
+   await page.locator('[data-r=rnotes] > summary').click();
+   const results=await page.locator('[data-v=results]').innerText();
+   assert.match(results,/NASAA requires/);assert.ok(!results.includes('FINRA lists a passing score'));
+   assert.match(results,new RegExp(spec.passing_count+' of '+spec.questions+' correct'));
+   assert.ok(!results.includes('Official pass mark'));
+   const history=await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-history')));
+   assert.equal(history.at(-1).exam,spec.slug);assert.deepEqual(history.at(-1).lines,[spec.name]);
+   await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
+   // Section practice remains scoped to this exam, with proportional timing.
+   await page.goto(origin+route);
+   const sectionURL=new URL(await page.locator('.fnlist a').first().getAttribute('href'),page.url());
+   if(!sectionURL.pathname.endsWith('.html'))sectionURL.pathname+='.html';
+   await page.goto(sectionURL.href);
+   await page.locator('[data-act=start]').waitFor();await page.locator('[data-act=start]').click();
+   run=await saved();assert.ok(run.qs.length>0);
+   const sections=await page.evaluate(ids=>[...new Set(ids.map(id=>window.QUESTIONS.find(q=>q.id===id).sec))],run.qs.map(q=>q[0]));
+   assert.deepEqual(sections,[Object.keys(spec.functions)[0]]);
+  }
+  // A thin NASAA section disables a full set without borrowing from other exams.
+  await page.evaluate(()=>localStorage.clear());
+  await page.route('**/q-series-65.js',async route=>{
+   const response=await route.fetch(),body=await response.text(),start=body.indexOf('concat(')+7;
+   const qs=JSON.parse(body.slice(start,body.lastIndexOf(');'))).filter(q=>q.sec!=='IV');
+   await route.fulfill({response,body:'window.QUESTIONS='+JSON.stringify(qs)+';'});
+  });
+  await page.goto(origin+'/series-65-practice-test.html');await page.locator('[data-act=start]').waitFor();await customize(page);
+  assert.ok(await page.locator('[data-key=count] [data-val=full]').isDisabled());
+  assert.deepEqual(errors,[]);
+  console.log('NASAA browser: three weighted exams, timers, resume/home continuation, raw thresholds, history, sources, scoped practice and thin pools passed.');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exit(1);});

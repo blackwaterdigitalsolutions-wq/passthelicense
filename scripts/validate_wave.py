@@ -41,6 +41,7 @@ import cards  # noqa: E402
 STATE_WAVE_HEADERS = banks.STATE_HEADERS + ['Reviewed']
 GENERAL_WAVE_HEADERS = banks.GENERAL_HEADERS + ['Reviewed']
 SECURITIES_WAVE_HEADERS = banks.SECURITIES_HEADERS + ['Reviewed']
+NASAA_WAVE_HEADERS = banks.NASAA_HEADERS + ['Reviewed']
 # Kept for older callers: the Life and Health state wave header.
 EXPECTED_HEADERS = STATE_WAVE_HEADERS
 errors = []
@@ -117,7 +118,7 @@ def kind_of(header):
     """'state', 'general', or None from a file's header row."""
     if header == STATE_WAVE_HEADERS:
         return 'state'
-    if header in (GENERAL_WAVE_HEADERS, SECURITIES_WAVE_HEADERS):
+    if header in (GENERAL_WAVE_HEADERS, SECURITIES_WAVE_HEADERS, NASAA_WAVE_HEADERS):
         return 'general'
     return None
 
@@ -185,7 +186,7 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
     exam = banks.EXAMS[prefix]
     name = os.path.basename(path)
     sourced = bool(exam.get('headers'))
-    expected = SECURITIES_WAVE_HEADERS if sourced else (STATE_WAVE_HEADERS if kind == 'state' else GENERAL_WAVE_HEADERS)
+    expected = exam['headers'] + ['Reviewed'] if sourced else (STATE_WAVE_HEADERS if kind == 'state' else GENERAL_WAVE_HEADERS)
     if header != expected:
         err(path, 'headers for this exam must be exactly: ' + ', '.join(expected))
         return
@@ -255,6 +256,11 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
         else:
             nxt[key] = n
         if sourced:
+            if prefix == 'NASAA':
+                try:
+                    banks.parse_nasaa_exams(q['Exams'].strip())
+                except ValueError as exc:
+                    err(path, f'{tag}: {exc}')
             if q['Section'].strip() not in exam['sections']:
                 err(path, f'{tag}: Section must be one of {exam["sections"]}')
             for col in ('Source', 'Source URL', 'Source Type'):

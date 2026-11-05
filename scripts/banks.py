@@ -17,6 +17,10 @@ decides whether it is a state wave or a general-bank batch.
 """
 import os
 import re
+import sys
+
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site'))
+from nasaa import SECTIONS as NASAA_SECTIONS, parse_exams as parse_nasaa_exams
 
 QB = 'question-bank'
 DATA = 'site/data'
@@ -27,6 +31,7 @@ STATE_HEADERS = ['ID', 'State', 'Topic', 'Question', 'Choice A', 'Choice B',
 SECURITIES_HEADERS = ['ID', 'Batch', 'Line', 'Section', 'Question', 'Choice A',
                       'Choice B', 'Choice C', 'Choice D', 'Answer', 'Explanation',
                       'Source', 'Source URL', 'Source Type']
+NASAA_HEADERS = SECURITIES_HEADERS + ['Exams']
 GENERAL_HEADERS = ['ID', 'Batch', 'Line', 'Section', 'Question', 'Choice A',
                    'Choice B', 'Choice C', 'Choice D', 'Answer', 'Explanation']
 
@@ -69,6 +74,11 @@ EXAMS['S7'] = {
     'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2', 'F3', 'F4'),
 }
 DEFAULT_EXAM = 'LH'
+EXAMS['NASAA'] = {
+    'name': 'NASAA', 'state_bank': None, 'general_bank': 'NASAA_Bank.csv',
+    'lines': {'NASAA': 'NASAA'}, 'general_id': re.compile(r'^(NASAA)-(\d{3})$'),
+    'headers': NASAA_HEADERS, 'sections': ('Shared',),
+}
 GENERAL_ID = re.compile(r'^([A-Z])-(\d{3})$')
 
 
@@ -132,6 +142,11 @@ CARD_DECKS = {
 # whose question bank defines them in EXAMS (Series 6, SIE and Series 7 today); the others
 # accept any non-empty section until their setup PR lists the outline.
 SEC_CARD_EXAMS = {'SIE': 'SIE', 'S6': 'S6', 'S7': 'S7', 'S63': 'S63', 'S65': 'S65', 'S66': 'S66'}
+
+
+def card_sections(exam):
+    """NASAA shares a question bank, but each exam has its own card sections."""
+    return NASAA_SECTIONS.get(exam) or EXAMS.get(exam, {}).get('sections')
 
 
 def is_card_file(path):

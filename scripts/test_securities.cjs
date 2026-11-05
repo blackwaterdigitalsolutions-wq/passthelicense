@@ -38,3 +38,23 @@ for(let i=0;i<20;i++){
 }
 assert.equal(ctx.securitiesSet(s7Pool.filter(q=>q.sec!=='F4'),s7).length,0);
 console.log('Series 7: exact 9/11/91/14 weights, uniqueness and thin-pool rejection passed.');
+
+const nasaa=JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../site/content/exams.json'),'utf8')).securities_defs.filter(d=>d.shared_bank);
+const expected={S63:[3,3,7,8,5,7,12,15],S65:[20,32,39,39],S66:[8,17,30,45]};
+for(const spec of nasaa){
+ assert.deepEqual(Object.values(spec.functions).map(f=>f.count),expected[spec.prefix]);
+ const pool=[];
+ for(const sec of Object.keys(spec.functions))for(let n=0;n<spec.functions[sec].count+2;n++)pool.push({id:spec.prefix+'-'+sec+'-'+n,sec});
+ for(let i=0;i<20;i++){
+  const selected=ctx.securitiesSet(pool,spec);
+  assert.equal(selected.length,spec.questions);assert.equal(new Set(selected.map(q=>q.id)).size,spec.questions);
+  assert.ok(ctx.securitiesFull(selected,spec));
+  assert.deepEqual(Object.keys(spec.functions).map(sec=>selected.filter(q=>q.sec===sec).length),expected[spec.prefix]);
+  assert.equal(ctx.securitiesPassing(spec.passing_count-1,selected,spec),false);
+  assert.equal(ctx.securitiesPassing(spec.passing_count,selected,spec),true);
+  assert.equal(ctx.securitiesPassing(spec.passing_count+1,selected,spec),true);
+  assert.equal(ctx.securitiesPassing(10,selected.slice(0,10),spec),null,'Short sets have no full-exam passing verdict');
+ }
+ assert.equal(ctx.securitiesSet(pool.filter(q=>q.sec!=='IV'),spec).length,0);
+}
+console.log('NASAA: three exact allocations, unique draws, thin pools and raw passing-count boundaries passed.');

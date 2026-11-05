@@ -63,7 +63,7 @@
         var path=key.slice(8).replace(/#\d+$/,''),route=index.routes[path],d;
         if(!route)return;
         try{d=JSON.parse(localStorage.getItem(key)||'null');}catch(e){return;}
-        if(!validSavedRun(d,function(a){var shape=Array.isArray(a)&&index.ids[a[0]];return shape&&shape[0]===route[0]&&
+        if(!validSavedRun(d,function(a){var shape=Array.isArray(a)&&index.ids[a[0]];return shape&&(Array.isArray(shape[0])?shape[0].indexOf(route[0])>-1:shape[0]===route[0])&&
           (!route[2]||!shape[2]||shape[2]===route[2])?shape[1]:0;}))return;
         if(!best||d.at>best.at)best={path:path,route:route,at:d.at,done:d.qs.filter(function(q){return q[2]!==null;}).length,total:d.qs.length,st:d.st||(d.history&&d.history.st)};
       });
@@ -83,7 +83,7 @@
   // History v2 (issue #237) stays on-device. Compare the same selected lines,
   // actual general/state counts, total size and timer limit, never just an exam family.
   var HKEY='ptl-history';
-  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty'],'series-6':['Series 6'],'sie':['SIE'],'series-7':['Series 7']};
+  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty'],'series-6':['Series 6'],'sie':['SIE'],'series-7':['Series 7'],'series-63':['Series 63'],'series-65':['Series 65'],'series-66':['Series 66']};
   function loadHist(){try{var a=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&typeof x.exam==='string'&&typeof x.d==='string'&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}).slice(-20):[];}catch(e){return [];}}
   function saveHist(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(-20)));}catch(e){}}
   function clearHist(exam){
@@ -275,6 +275,10 @@
   function securitiesFull(items,spec){
     if(items.length!==spec.questions)return false;
     return Object.keys(spec.functions).every(function(key){return items.filter(function(q){return q.sec===key;}).length===spec.functions[key].count;});
+  }
+  function securitiesPassing(correct,items,spec){
+    // NASAA states raw correct-count requirements. Never compare rounded percentages.
+    return Number.isInteger(spec.passing_count)&&securitiesFull(items,spec)?correct>=spec.passing_count:null;
   }
   /* securities:end */
 
@@ -917,6 +921,15 @@
       if(SEC){
         var full=securitiesFull(qs.map(function(x){return x.src;}),SEC);
         res.official='FINRA lists a passing score of '+SEC.passing_score+' and uses equating. Your raw practice percentage is not an equivalent scaled score and does not predict an exam result.';
+        if(SEC.passing_count){
+          res.official='NASAA requires '+SEC.passing_count+' of '+SEC.questions+' scored questions correct on the official exam. This practice result is not an official result or a guarantee of passing.';
+          var met=securitiesPassing(correct,qs.map(function(x){return x.src;}),SEC);
+          if(met!==null){
+            res.headline=met?'Practice threshold met':'Below the practice threshold';
+            res.color=met?'var(--ok)':'var(--muted)';res.seal=false;
+            res.target='Full practice threshold: '+SEC.passing_count+' of '+SEC.questions+' correct; evaluated from the correct count, not the rounded percentage.';
+          }
+        }
         res.scope=(full?'Full weighted practice set. ':'General practice set; not a full exam simulation. ')+n+' scored practice questions; no unscored items.';
       }
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',res.color);
@@ -1194,7 +1207,7 @@
   // checks the file and merges it in. Nothing is replaced, duplicate scores are skipped, and for an
   // unfinished test saved on both devices the newer one wins. No personal data is in either side.
   var PROGRESS_FMT='passthelicense-progress';
-  var ID_RE=/^(?:S6|S7|SIE|[A-Z]{1,2}(?:-[A-Z]{2})?)-\d{1,4}$/,RUN_RE=/^ptl-run:\/[a-z0-9\/-]*(?:#\d+)?$/;
+  var ID_RE=/^(?:S6|S7|SIE|NASAA|[A-Z]{1,2}(?:-[A-Z]{2})?)-\d{1,4}$/,RUN_RE=/^ptl-run:\/[a-z0-9\/-]*(?:#\d+)?$/;
   function okRun(d){return validSavedRun(d,function(a){return Array.isArray(a)&&ID_RE.test(a[0])&&Array.isArray(a[1])?a[1].length:0;});}
   function okHist(x){return x&&typeof x==='object'&&typeof x.exam==='string'&&typeof x.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}
   // Flashcard marks (issue #472): ptl-fc-marks:<deck> holds {cardId:'g'|'l'} (Got it / Still learning).

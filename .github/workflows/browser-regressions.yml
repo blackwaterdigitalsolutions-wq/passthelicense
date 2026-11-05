@@ -57,6 +57,16 @@ jobs:
             sleep 0.2
           done
           PTL_TEST_ORIGIN=http://127.0.0.1:8766 node scripts/test_securities_browser.cjs
+      - name: NASAA hidden-setup browser fixture
+        run: |
+          set -euo pipefail
+          python3 scripts/test_nasaa.py --browser-fixture /tmp/ptl-nasaa-fixture
+          python3 -m http.server 8768 --bind 127.0.0.1 --directory /tmp/ptl-nasaa-fixture/site/dist > /tmp/ptl-nasaa-server.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8768/series-63-practice-test.html > /dev/null; then break; fi
+            sleep 0.2
+          done
+          PTL_TEST_ORIGIN=http://127.0.0.1:8768 node scripts/test_nasaa_browser.cjs
       - name: Flashcards, glossary and quiz term-link browser fixture
         run: |
           set -euo pipefail
@@ -87,6 +97,7 @@ jobs:
           for test in scripts/test_*_browser.cjs scripts/test_quiz_accessibility.cjs scripts/test_focus_contrast.cjs; do
             if [ "$test" = scripts/test_webkit_browser.cjs ]; then continue; fi
             if [ "$test" = scripts/test_securities_browser.cjs ]; then continue; fi
+            if [ "$test" = scripts/test_nasaa_browser.cjs ]; then continue; fi
             if [ "$test" = scripts/test_flashcards_browser.cjs ]; then continue; fi
             if [ "$test" = scripts/test_glossary_browser.cjs ]; then continue; fi
             if [ "$test" = scripts/test_termlinks_browser.cjs ]; then continue; fi

@@ -315,7 +315,7 @@ def validate(path, used_ids=None):
                 elif not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]*', sec):
                     err(path, f'{tag}: malformed outline section for {t}')
                 else:
-                    secs = banks.EXAMS.get(t, {}).get('sections')
+                    secs = banks.card_sections(t)
                     if secs and sec not in secs:
                         err(path, f'{tag}: {t} section must be one of {", ".join(secs)}')
             if len({t for t, _ in tags}) != len(tags):
