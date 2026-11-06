@@ -2,6 +2,7 @@
 // Saves test feedback to the D1 database bound as DB (issue #91). No email app, no account.
 
 const LIMIT_PER_HOUR = 20;
+const MAX_BODY = 16384; // 16 KB payload limit prevents memory exhaustion DoS
 const RATINGS = ["good", "needs work", "question report"];
 
 function reply(status, body) {
@@ -68,8 +69,14 @@ export async function onRequestPost({ request, env }) {
   const contentType = request.headers.get("Content-Type") || "";
   if (!/^application\/json\b/i.test(contentType)) return reply(415, { ok: false, error: "unsupported_media_type" });
 
+  const contentLength = parseInt(request.headers.get("Content-Length"), 10);
+  if (contentLength > MAX_BODY) return reply(413, { ok: false, error: "payload_too_large" });
+
+  const text = await request.text();
+  if (text.length > MAX_BODY) return reply(413, { ok: false, error: "payload_too_large" });
+
   let body;
-  try { body = await request.json(); } catch (e) { return reply(400, { ok: false, error: "bad_request" }); }
+  try { body = JSON.parse(text); } catch (e) { return reply(400, { ok: false, error: "bad_request" }); }
   if (body && body.website) return reply(200, { ok: true });
 
   const rating = String((body && body.rating) || "").toLowerCase();

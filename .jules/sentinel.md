@@ -39,3 +39,9 @@
 **Vulnerability:** In `functions/api/subscribe.js`, `EMAIL_RE` regex used `[^\s@<>,;"]+` which excluded standard whitespace (`\s`) and punctuation, but permitted ASCII control characters (`\x00-\x1F` and `\x7F`), including null bytes (`\x00`), escape sequences, and terminal/log control characters. These characters could be persisted into the database and forwarded downstream to external newsletter sync APIs and reporting exports.
 **Learning:** The regex whitespace shorthand `\s` only matches spaces, tabs, and newline characters (` \f\n\r\t\v\u00a0\u1680...`), leaving other non-printable ASCII control characters and the null byte (`\x00`) unblocked in character negation classes.
 **Prevention:** Explicitly exclude ASCII control characters and null bytes (`\x00-\x1F\x7F`) when defining character classes for textual inputs in public API validation.
+
+## 2026-11-05 - Missing Request Body Size Limits on Serverless Function Endpoints
+
+**Vulnerability:** In `functions/api/feedback.js` and `functions/api/subscribe.js`, incoming HTTP POST requests called `await request.json()` directly without verifying request size or checking `Content-Length`. Attackers could transmit massive JSON bodies to consume serverless worker memory and CPU during parsing, posing a Denial-of-Service (DoS) threat.
+**Learning:** Truncating or validating individual properties after `request.json()` parses does not protect against resource exhaustion during the initial JSON parsing phase. Serverless functions must check `Content-Length` and read request bodies with size caps before parsing JSON.
+**Prevention:** Enforce a strict `MAX_BODY` limit (e.g. 16 KB) checking `Content-Length` and verifying `text.length <= MAX_BODY` on `await request.text()` before passing to `JSON.parse()`, returning HTTP 413 `payload_too_large` if exceeded.

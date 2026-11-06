@@ -3,6 +3,7 @@
 // "website" is a hidden honeypot field: real people leave it empty, bots fill it.
 
 const LIMIT_PER_HOUR = 5;
+const MAX_BODY = 16384; // 16 KB payload limit prevents memory exhaustion DoS
 // Disallow whitespace, quotes/delimiters, ASCII control chars, and null bytes to prevent injection down the line.
 const EMAIL_RE = /^[^\s@<>,;"\x00-\x1F\x7F]+@[^\s@<>,;"\x00-\x1F\x7F]+\.[A-Za-z]{2,}$/;
 
@@ -66,8 +67,14 @@ export async function onRequestPost({ request, env }) {
   const contentType = request.headers.get("Content-Type") || "";
   if (!/^application\/json\b/i.test(contentType)) return reply(415, { ok: false, error: "unsupported_media_type" });
 
+  const contentLength = parseInt(request.headers.get("Content-Length"), 10);
+  if (contentLength > MAX_BODY) return reply(413, { ok: false, error: "payload_too_large" });
+
+  const text = await request.text();
+  if (text.length > MAX_BODY) return reply(413, { ok: false, error: "payload_too_large" });
+
   let body;
-  try { body = await request.json(); } catch (e) { return reply(400, { ok: false, error: "bad_request" }); }
+  try { body = JSON.parse(text); } catch (e) { return reply(400, { ok: false, error: "bad_request" }); }
   if (body && body.website) return reply(200, { ok: true }); // honeypot: pretend it worked
 
   const email = String((body && body.email) || "").trim().toLowerCase();

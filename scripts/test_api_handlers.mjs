@@ -68,4 +68,24 @@ assert.deepEqual(await formCtRes.json(),{ok:false,error:'unsupported_media_type'
 const charsetCtRes = await onRequestPost({request:request({rating:'good'},'https://passthelicense.com','application/json; charset=utf-8'),env:{DB:database()}});
 assert.equal(charsetCtRes.status,200);
 
+// Payload size limit tests (MAX_BODY = 16384)
+const bigPayload = {rating:'good',note:'A'.repeat(16385)};
+const bigPayloadRes = await onRequestPost({request:request(bigPayload),env:{DB:database()}});
+assert.equal(bigPayloadRes.status,413);
+assert.deepEqual(await bigPayloadRes.json(),{ok:false,error:'payload_too_large'});
+
+const headerOversizedReq = new Request('https://passthelicense.com/api/feedback',{
+  method:'POST',
+  headers:{
+    Origin:'https://passthelicense.com',
+    'CF-Connecting-IP':'203.0.113.10',
+    'Content-Type':'application/json',
+    'Content-Length':'20000'
+  },
+  body:JSON.stringify({rating:'good'})
+});
+const headerOversizedRes = await onRequestPost({request:headerOversizedReq,env:{DB:database()}});
+assert.equal(headerOversizedRes.status,413);
+assert.deepEqual(await headerOversizedRes.json(),{ok:false,error:'payload_too_large'});
+
 console.log('Feedback API validation, origin, rate limit and D1 writes passed.');
