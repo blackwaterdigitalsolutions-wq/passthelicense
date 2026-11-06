@@ -47,6 +47,12 @@ Blackwater Digital > Plans & Docs > team-roles-claude-and-muse.md):
   2026-10-20 to Codex's pull requests when Trevor promoted Codex.
   Muse never merges its own pull requests; Trevor reviews and merges
   Muse's PRs himself.
+- **Review at Muse's discretion (Trevor, Nov 5, 2026):** Muse reviews
+  Claude and Codex work, merges it when it is good, and reports the
+  outcome to Trevor. Claude and Codex do not ask Trevor for input on
+  their tasks -- questions go to Muse. If a decision is genuinely
+  Trevor's (money, legal terms, business strategy), Muse brings him a
+  recommendation, not the raw question.
 - **Google Jules** (team member since 2026-10-20; trial the same day):
   security lane. Runs the scheduled Sentinel security screens (daily
   4:30 AM) and opens small security pull requests. Muse reviews and
