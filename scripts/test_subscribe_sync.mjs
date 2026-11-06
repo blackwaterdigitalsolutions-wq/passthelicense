@@ -96,5 +96,25 @@ for (const badEmail of ['user\x00@example.com', 'user\x1b@example.com', 'user\x0
   assert.deepEqual(await badRes.json(), { ok: false, error: 'invalid_email' });
 }
 
+// Payload size limit tests (MAX_BODY = 16384)
+const bigSubscribePayload = { email: 'valid@example.com', page: 'A'.repeat(16385) };
+const bigSubscribeRes = await onRequestPost({ request: req(bigSubscribePayload), env: { DB: fakeDB(), BUTTONDOWN_API_KEY: 'k' } });
+assert.equal(bigSubscribeRes.status, 413);
+assert.deepEqual(await bigSubscribeRes.json(), { ok: false, error: 'payload_too_large' });
+
+const headerOversizedSubscribeReq = new Request('https://passthelicense.com/api/subscribe', {
+  method: 'POST',
+  headers: {
+    Origin: 'https://passthelicense.com',
+    'CF-Connecting-IP': '203.0.113.9',
+    'Content-Type': 'application/json',
+    'Content-Length': '20000'
+  },
+  body: JSON.stringify({ email: 'valid@example.com' })
+});
+const headerOversizedSubscribeRes = await onRequestPost({ request: headerOversizedSubscribeReq, env: { DB: fakeDB(), BUTTONDOWN_API_KEY: 'k' } });
+assert.equal(headerOversizedSubscribeRes.status, 413);
+assert.deepEqual(await headerOversizedSubscribeRes.json(), { ok: false, error: 'payload_too_large' });
+
 globalThis.fetch = realFetch; globalThis.setTimeout = realTimeout;
 console.log('subscribe sync tests passed');
