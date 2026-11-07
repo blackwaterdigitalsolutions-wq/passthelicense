@@ -150,4 +150,8 @@ ok(studySafeHref('/\\evil.com') === '', 'backslash protocol-relative URL blocked
 ok(studySafeHref('/\\\\evil.com') === '', 'double backslash protocol-relative URL blocked in study-layout safeHref');
 ok(studySafeHref('') === '', 'empty string returns empty in study-layout safeHref');
 
+// Ensure guide link in quiz.js sets href through safeHref
+ok(src.indexOf('ga.href=safeHref(gu);') !== -1, 'failed exam guide link in quiz.js sanitized with safeHref');
+ok(safeHref('/guides/what-your-score-report-is-telling-you') === '/guides/what-your-score-report-is-telling-you', 'valid guide path allowed by safeHref');
+
 console.log('results copy: ' + n + ' checks passed');
