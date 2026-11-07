@@ -963,7 +963,7 @@
       var gu=window.PTL_GUIDE_FAILED;
       if(typeof gu==='string'&&/^\/guides\/[a-z0-9-]+$/.test(gu)&&pct<(official?official.pct:70)){
         gl=document.createElement('p');gl.className='fine';gl.setAttribute('data-r','rguide');
-        var ga=document.createElement('a');ga.href=gu;ga.textContent='Didn\'t pass? Here\'s what your score report is telling you.';
+        var ga=document.createElement('a');ga.href=safeHref(gu);ga.textContent='Didn\'t pass? Here\'s what your score report is telling you.';
         gl.appendChild(ga);var rn=r('rnotes');rn.parentNode.insertBefore(gl,rn.nextSibling);
       }
       var secs={};
