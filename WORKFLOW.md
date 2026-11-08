@@ -131,6 +131,15 @@ issues in plain language; the agents sort and work them.
   start and when you finish.
 - Agents never close issues. An issue closes when Trevor closes it or when
   a merged pull request references it: put `Fixes #N` in the PR body.
+- **Close finished issues when the work is done (Trevor, Nov 8, 2026).**
+  The line above does not mean leaving finished work open: when an
+  issue's acceptance criteria are verifiably met -- merged PR, posted
+  verdict, completed deliverable -- the agent who did the work closes
+  it right then with a closing comment citing the evidence. Do not
+  leave a finished issue open for a sweep. If completion is uncertain
+  or depends on someone else's decision, leave it open and say what
+  remains. Trevor's own issues (`for-trevor` / `created-by-trevor`)
+  still close only by Trevor or by a merged PR with `Fixes #N`.
 - Paper trail: everything gets a GitHub record, and project files stay in
   sync in both the GitHub repo and the Blackwater Digital Drive folder.
 
