@@ -7,6 +7,17 @@ on:
   pull_request:
     paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*', '.github/workflows/browser-regressions.yml']
 
+# Cancel a run when a newer push lands on the same branch: rapid pushes
+# (fix commits, main-merges) each used to start a full ~9 min run.
+concurrency:
+  group: browser-regressions-${{ github.ref }}
+  cancel-in-progress: true
+
+# Single source for the Playwright version: the cache keys below must
+# change whenever this does, or a stale browser will be restored.
+env:
+  PLAYWRIGHT_VERSION: '1.62.1'
+
 jobs:
   browser:
     runs-on: ubuntu-latest
@@ -19,10 +30,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ env.PLAYWRIGHT_VERSION }}
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-playwright-${{ env.PLAYWRIGHT_VERSION }}
       - name: Install Playwright and Chromium
         run: |
-          npm install --no-save --no-package-lock playwright@1.62.1
-          npx playwright install --with-deps chromium
+          npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT_VERSION }}
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = 'true' ]; then
+            # Browsers restored from cache; only the OS dependencies
+            # still need installing on this fresh runner.
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
       - name: Check API handlers and schema
         run: |
           node scripts/test_subscribe_sync.mjs
@@ -115,6 +143,9 @@ jobs:
           fi
 
   webkit:
+    # WebKit is one smoke script; it runs on merges to main only, not on
+    # every PR push. Chromium still gates every PR.
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -125,10 +156,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-webkit-${{ env.PLAYWRIGHT_VERSION }}
+      - name: Cache npm
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-playwright-${{ env.PLAYWRIGHT_VERSION }}
       - name: Install Playwright and WebKit
         run: |
-          npm install --no-save --no-package-lock playwright@1.62.1
-          npx playwright install --with-deps webkit
+          npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT_VERSION }}
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = 'true' ]; then
+            # Browsers restored from cache; only the OS dependencies
+            # still need installing on this fresh runner.
+            npx playwright install-deps webkit
+          else
+            npx playwright install --with-deps webkit
+          fi
       - name: Build site
         run: python3 site/build.py
       - name: Start local site
