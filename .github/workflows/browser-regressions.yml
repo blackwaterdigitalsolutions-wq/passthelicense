@@ -143,6 +143,9 @@ jobs:
           fi
 
   webkit:
+    # WebKit is one smoke script; it runs on merges to main only, not on
+    # every PR push. Chromium still gates every PR.
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
