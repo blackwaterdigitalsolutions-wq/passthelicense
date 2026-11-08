@@ -74,6 +74,13 @@ GitHub Issues is the live task board (Trevor, 2026-10-07). Trevor files
 issues in plain language; the agents sort and work them.
 
 - One issue per piece of work (each wave, each site task, each fix).
+- **Follow-up work gets its own issue (Trevor, Nov 8, 2026).** When
+  a review, an audit, or any follow-up is needed -- spotted in a PR
+  review, a comment, or a check -- open a NEW issue for it with the
+  owner label of the agent who should do it (priority + type/topic +
+  owner labels at creation, per #716). Do not leave it as a comment
+  on a PR or issue: comments cannot be tracked. A comment may link
+  the new issue, but the issue is the record.
 - Ownership is a label, because there is only one GitHub login (assignees
   don't work): `for-claude` = Claude's (research, design, code, heavy
   building), `for-codex` = OpenAI Codex's queue (same lane as Claude:
