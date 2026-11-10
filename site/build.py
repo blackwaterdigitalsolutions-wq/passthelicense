@@ -33,6 +33,21 @@ ADSENSE_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/page
 # Google Analytics 4 (issue #213; property created 2026-10-20 under the
 # Blackwater Digital Solutions Google account). Cloudflare Web Analytics
 # stays on as well -- Trevor's call, 2026-10-20.
+# PostHog product analytics (Trevor's call, 2026-11-10; project "Pass the
+# License", US Cloud, free plan, account blackwaterdigitalsolutions@gmail.com).
+# GA4 and Cloudflare Web Analytics measure page visits; PostHog measures what
+# visitors do in the quizzes (pageviews, clicks, exam starts and finishes).
+# The phc_ key below is PostHog's public project key, meant for website code.
+POSTHOG_KEY = 'phc_xVhjzxrUCU7YPQCoNFuwhyDF4edhfbM2XHCGpr8jXsQz'
+POSTHOG_HOST = 'https://us.i.posthog.com'
+POSTHOG_SCRIPT = ('<!-- PostHog -->\\n'
+             '<script>\\n'
+             '    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);\\n'
+             f"    posthog.init('{POSTHOG_KEY}', {{\\n"
+             f"        api_host: '{POSTHOG_HOST}',\\n"
+             "        defaults: '2026-08-30',\\n"
+             '    })\\n'
+             '</script>')
 GA_MEASUREMENT_ID = 'G-2CVVR2BTSH'
 GA_SCRIPT = ('<!-- Google tag (gtag.js) -->\n'
              f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>\n'
@@ -496,7 +511,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     return template('page.html', title=e(title), desc=e(desc),
                     robots_or_canonical='<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">',
                     canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
-                    GA_SCRIPT=GA_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
+                    GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
                     col_states=col_states, col_topics=col_topics, year=TODAY.year,
                     col_guides=(f'<a href="{p}guides/index.html">Guides</a>' if GUIDES_LIVE else '') +
                     (f'<a href="{p}flashcards/index.html">Flashcards</a><a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else ''),
@@ -1682,7 +1697,7 @@ CSP_DIRECTIVES = [
     ("script-src", "'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://partner.googleadservices.com "
                    "https://tpc.googlesyndication.com https://adservice.google.com https://www.google.com "
                    "https://*.adtrafficquality.google https://www.googletagmanager.com "
-                   "https://static.cloudflareinsights.com"),
+                   "https://static.cloudflareinsights.com https://*.posthog.com"),
     ("style-src", "'self' 'unsafe-inline'"),
     ("img-src", "'self' data: https:"),
     ("font-src", "'self'"),
@@ -1690,7 +1705,10 @@ CSP_DIRECTIVES = [
                     "https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com "
                     "https://stats.g.doubleclick.net https://*.g.doubleclick.net https://www.googletagmanager.com "
                     "https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://www.google.com "
-                    "https://cloudflareinsights.com"),
+                    "https://cloudflareinsights.com https://*.posthog.com"),
+    # PostHog session replay (off for now) loads its recorder in a worker; allow it
+    # so turning replay on later does not need another CSP change.
+    ("worker-src", "'self' blob: data:"),
     ("frame-src", "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com "
                   "https://*.adtrafficquality.google https://www.google.com https://www.googletagmanager.com"),
     ("base-uri", "'self'"),
