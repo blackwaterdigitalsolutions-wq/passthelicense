@@ -1565,6 +1565,9 @@ with open(os.path.join(SRC, 'glossary.js'), encoding='utf-8') as _fh:  # glossar
 with open(os.path.join(DIST, 'assets', 'glossary.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_gl_src))
 shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.js'))
+# Rollbar error tracking (Trevor's call, 2026-11-10): the documented snippet,
+# copied verbatim (see the header comment in site/src/rollbar.js).
+shutil.copy(os.path.join(SRC, 'rollbar.js'), os.path.join(DIST, 'assets', 'rollbar.js'))
 shutil.copy(os.path.join(SRC, 'study-layout.js'), os.path.join(DIST, 'assets', 'study-layout.js'))
 os.makedirs(os.path.join(DIST, 'assets', 'fonts'))
 for f in FONT_FILES:
@@ -1697,7 +1700,7 @@ CSP_DIRECTIVES = [
     ("script-src", "'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://partner.googleadservices.com "
                    "https://tpc.googlesyndication.com https://adservice.google.com https://www.google.com "
                    "https://*.adtrafficquality.google https://www.googletagmanager.com "
-                   "https://static.cloudflareinsights.com https://*.posthog.com"),
+                   "https://static.cloudflareinsights.com https://*.posthog.com https://cdn.rollbar.com"),
     ("style-src", "'self' 'unsafe-inline'"),
     ("img-src", "'self' data: https:"),
     ("font-src", "'self'"),
@@ -1705,7 +1708,7 @@ CSP_DIRECTIVES = [
                     "https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com "
                     "https://stats.g.doubleclick.net https://*.g.doubleclick.net https://www.googletagmanager.com "
                     "https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://www.google.com "
-                    "https://cloudflareinsights.com https://*.posthog.com"),
+                    "https://cloudflareinsights.com https://*.posthog.com https://api.rollbar.com"),
     # PostHog session replay (off for now) loads its recorder in a worker; allow it
     # so turning replay on later does not need another CSP change.
     ("worker-src", "'self' blob: data:"),
