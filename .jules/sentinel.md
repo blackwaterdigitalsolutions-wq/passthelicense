@@ -45,3 +45,9 @@
 **Vulnerability:** In `functions/api/feedback.js` and `functions/api/subscribe.js`, incoming HTTP POST requests called `await request.json()` directly without verifying request size or checking `Content-Length`. Attackers could transmit massive JSON bodies to consume serverless worker memory and CPU during parsing, posing a Denial-of-Service (DoS) threat.
 **Learning:** Truncating or validating individual properties after `request.json()` parses does not protect against resource exhaustion during the initial JSON parsing phase. Serverless functions must check `Content-Length` and read request bodies with size caps before parsing JSON.
 **Prevention:** Enforce a strict `MAX_BODY` limit (e.g. 16 KB) checking `Content-Length` and verifying `text.length <= MAX_BODY` on `await request.text()` before passing to `JSON.parse()`, returning HTTP 413 `payload_too_large` if exceeded.
+
+## 2026-11-10 - Automatic Insecure Resource Upgrades in Content Security Policy
+
+**Vulnerability:** The Content Security Policy in `site/dist/_headers` lacked the `upgrade-insecure-requests` directive. While `img-src 'self' data: https:` and other directives permitted HTTPS sources, any incidental HTTP subresource link or request could trigger mixed content warnings or fail to automatically upgrade to HTTPS before transmission.
+**Learning:** In CSP, boolean directives like `upgrade-insecure-requests` take no value argument and instruct modern user agents to rewrite all insecure HTTP URL schemes to HTTPS prior to fetching. Omitting it leaves mixed-content defense dependent entirely on source URLs without browser-enforced transport upgrading.
+**Prevention:** Always declare `upgrade-insecure-requests` in production Content-Security-Policy configurations and ensure CSP serializer handles valueless/boolean directives without malformed spacing.

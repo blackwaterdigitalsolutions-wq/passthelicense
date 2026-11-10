@@ -58,6 +58,7 @@ class CheckLinksTests(unittest.TestCase):
         if headers_path.exists():
             headers = headers_path.read_text(encoding='utf-8')
             self.assertIn("form-action 'self'", headers)
+            self.assertIn("upgrade-insecure-requests;", headers)
 
 
 if __name__ == '__main__':

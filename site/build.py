@@ -1697,6 +1697,7 @@ CSP_DIRECTIVES = [
     ("form-action", "'self'"),
     ("object-src", "'none'"),
     ("frame-ancestors", "'none'"),
+    ("upgrade-insecure-requests", ""),
 ]
 headers_content = (
     "/*\n"
@@ -1706,7 +1707,7 @@ headers_content = (
     "  Referrer-Policy: strict-origin-when-cross-origin\n"
     "  Permissions-Policy: geolocation=(), microphone=(), camera=()\n"
     "  Cross-Origin-Opener-Policy: same-origin\n"
-    "  Content-Security-Policy: " + "; ".join(f"{k} {v}" for k, v in CSP_DIRECTIVES) + ";\n"
+    "  Content-Security-Policy: " + "; ".join(f"{k} {v}".strip() for k, v in CSP_DIRECTIVES) + ";\n"
 )
 open(os.path.join(DIST, '_headers'), 'w').write(headers_content)
 
