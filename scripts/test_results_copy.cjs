@@ -153,5 +153,7 @@ ok(studySafeHref('') === '', 'empty string returns empty in study-layout safeHre
 // Ensure guide link in quiz.js sets href through safeHref
 ok(src.indexOf('ga.href=safeHref(gu);') !== -1, 'failed exam guide link in quiz.js sanitized with safeHref');
 ok(safeHref('/guides/what-your-score-report-is-telling-you') === '/guides/what-your-score-report-is-telling-you', 'valid guide path allowed by safeHref');
+// Ensure official passing score source in quiz.js sets href through safeUrl
+ok(src.indexOf('a.href=safeUrl(official.url);') !== -1, 'official score source link in quiz.js sanitized with safeUrl');
 
 console.log('results copy: ' + n + ' checks passed');

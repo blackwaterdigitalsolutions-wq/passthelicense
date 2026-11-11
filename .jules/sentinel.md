@@ -51,3 +51,9 @@
 **Vulnerability:** The Content Security Policy in `site/dist/_headers` lacked the `upgrade-insecure-requests` directive. While `img-src 'self' data: https:` and other directives permitted HTTPS sources, any incidental HTTP subresource link or request could trigger mixed content warnings or fail to automatically upgrade to HTTPS before transmission.
 **Learning:** In CSP, boolean directives like `upgrade-insecure-requests` take no value argument and instruct modern user agents to rewrite all insecure HTTP URL schemes to HTTPS prior to fetching. Omitting it leaves mixed-content defense dependent entirely on source URLs without browser-enforced transport upgrading.
 **Prevention:** Always declare `upgrade-insecure-requests` in production Content-Security-Policy configurations and ensure CSP serializer handles valueless/boolean directives without malformed spacing.
+
+## 2026-11-11 - Dynamic Source Link Validation in Client-Side Quiz Results
+
+**Vulnerability:** In `site/src/quiz.js`, the official passing score source link (`a.href=official.url`) used a naive protocol regex check (`/^https:\/\//.test(official.url)`) before setting `a.href = official.url` rather than using the centralized `safeUrl()` helper.
+**Learning:** Ad-hoc regex checks for specific protocols across disparate client view rendering functions create inconsistent URL validation behavior compared to the project-standard `safeUrl()` sanitizer.
+**Prevention:** Consistently route all dynamic link target URLs in client-side scripts through established URL sanitizer functions (`safeUrl` / `safeHref`) before assigning to `a.href`.
