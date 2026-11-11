@@ -952,8 +952,8 @@
       run.shareLine=shareLine({pct:pct,n:n,noun:res.noun,items:qs.map(function(x){return x.src;}),states:STATES,scope:run.scope});
       r('copystatus').textContent='';r('sharebox').hidden=true;r('rnotes').open=false;
       var ro=r('rofficial'); ro.textContent=res.official;
-      if(official&&official.src&&/^https:\/\//.test(official.url)){
-        var a=document.createElement('a');a.href=official.url;a.target='_blank';a.rel='nofollow noopener';a.textContent=official.src;
+      if(official&&official.src&&safeUrl(official.url)){
+        var a=document.createElement('a');a.href=safeUrl(official.url);a.target='_blank';a.rel='nofollow noopener';a.textContent=official.src;
         ro.appendChild(document.createTextNode(' Source: '));ro.appendChild(a);
       }
       // Issue #211: one quiet line to the failed-exam guide under a score below passing. build.py sets
