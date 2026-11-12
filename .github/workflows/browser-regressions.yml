@@ -43,14 +43,24 @@ jobs:
           key: ${{ runner.os }}-npm-playwright-${{ env.PLAYWRIGHT_VERSION }}
       - name: Install Playwright and Chromium
         run: |
+          set -euo pipefail
           npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT_VERSION }}
+          install_cmd=(npx playwright install --with-deps chromium)
           if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = 'true' ]; then
             # Browsers restored from cache; only the OS dependencies
             # still need installing on this fresh runner.
-            npx playwright install-deps chromium
-          else
-            npx playwright install --with-deps chromium
+            install_cmd=(npx playwright install-deps chromium)
           fi
+          for attempt in 1 2 3; do
+            if "${install_cmd[@]}"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Playwright Chromium install failed on attempt $attempt. Retrying in 15 seconds..."
+            sleep 15
+          done
       - name: Check API handlers and schema
         run: |
           node scripts/test_subscribe_sync.mjs
@@ -169,14 +179,24 @@ jobs:
           key: ${{ runner.os }}-npm-playwright-${{ env.PLAYWRIGHT_VERSION }}
       - name: Install Playwright and WebKit
         run: |
+          set -euo pipefail
           npm install --no-save --no-package-lock playwright@${{ env.PLAYWRIGHT_VERSION }}
+          install_cmd=(npx playwright install --with-deps webkit)
           if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = 'true' ]; then
             # Browsers restored from cache; only the OS dependencies
             # still need installing on this fresh runner.
-            npx playwright install-deps webkit
-          else
-            npx playwright install --with-deps webkit
+            install_cmd=(npx playwright install-deps webkit)
           fi
+          for attempt in 1 2 3; do
+            if "${install_cmd[@]}"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            echo "Playwright WebKit install failed on attempt $attempt. Retrying in 15 seconds..."
+            sleep 15
+          done
       - name: Build site
         run: python3 site/build.py
       - name: Start local site
@@ -190,4 +210,3 @@ jobs:
           exit 1
       - name: Run WebKit smoke
         run: node scripts/test_webkit_browser.cjs
-
