@@ -721,7 +721,7 @@ home_faqs = [(f['q'], fill(f['a'],
     state_law_status='. '.join(_state_law_status(x) for x in EXAMS),
     exam_list='. '.join(f"{f['name']}: {', '.join(x['name'] for x in f['live'])}" for f in FIELDS if f['live']),
     soon_list=f"Coming next: {', '.join(_soon_all)}. " if _soon_all else '',
-    securities_state_note=(f" The {_and(_sec_names)} {'is a national exam' if len(_sec_names) == 1 else 'are national exams'} with no state law section, so there is no state step."
+    securities_state_note=(f" The {_and(_sec_names)} {'has' if len(_sec_names) == 1 else 'have'} no state-selection step, so you go straight to the practice test."
                            if _sec_names else ''))) for f in FAQS['home']]
 # "Study by topic": one row per insurance Line (Life, Health, Property, Casualty) pointing at that Line's
 # section of the topics page, then one row per securities exam pointing at its function list.
