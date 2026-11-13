@@ -902,7 +902,7 @@
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
       var pct=Math.round(correct/n*100);
       // Scope is captured at start and survives resume, rather than using today's setup selections.
-      if(run.mode==='exam'&&!fixedSec){
+      if(run.mode==='exam'&&(!fixedSec||outlineSection)){
         var entry=histKey(run.history)?Object.assign({},run.history):{exam:exam,st:(qs.filter(function(x){return x.src.st;})[0]||{src:{}}).src.st||''};
         Object.assign(entry,{d:localDate(),pct:pct,n:n});
         var history=loadHist();history.push(entry);saveHist(history);
