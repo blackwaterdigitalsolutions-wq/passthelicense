@@ -62,9 +62,12 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
    if(!sectionURL.pathname.endsWith('.html'))sectionURL.pathname+='.html';
    await page.goto(sectionURL.href);
    await page.locator('[data-act=start]').waitFor();
-   await page.locator('[data-r=customize] > summary').focus();
-   await page.keyboard.press('Enter');
-   await page.locator('[data-key=mode] [data-val=exam]').click();
+   const examModeButton=page.locator('[data-key=mode] [data-val=exam]');
+   if(!await examModeButton.isVisible()){
+    await page.locator('[data-r=customize] > summary').click();
+   }
+   await examModeButton.waitFor({state:'visible'});
+   await examModeButton.click();
    await page.locator('[data-act=start]').click();
    run=await saved();assert.ok(run.qs.length>0);
    assert.equal(run.lim,Math.round(run.qs.length*spec.minutes*60/spec.questions));
