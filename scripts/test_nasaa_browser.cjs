@@ -49,18 +49,51 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
    assert.match(results,/NASAA requires/);assert.ok(!results.includes('FINRA lists a passing score'));
    assert.match(results,new RegExp(spec.passing_count+' of '+spec.questions+' correct'));
    assert.ok(!results.includes('Official pass mark'));
+   assert.equal(await page.locator('[data-r=brk] a').count(),Object.keys(spec.functions).length);
    const history=await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-history')));
    assert.equal(history.at(-1).exam,spec.slug);assert.deepEqual(history.at(-1).lines,[spec.name]);
    await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
    // Section practice remains scoped to this exam, with proportional timing.
    await page.goto(origin+route);
-   const sectionURL=new URL(await page.locator('.fnlist a').first().getAttribute('href'),page.url());
+   const sectionLinks=page.locator('.fnlist a');
+   const otherURL=new URL(await sectionLinks.nth(1).getAttribute('href'),page.url());
+   if(!otherURL.pathname.endsWith('.html'))otherURL.pathname+='.html';
+   const sectionURL=new URL(await sectionLinks.first().getAttribute('href'),page.url());
    if(!sectionURL.pathname.endsWith('.html'))sectionURL.pathname+='.html';
    await page.goto(sectionURL.href);
-   await page.locator('[data-act=start]').waitFor();await page.locator('[data-act=start]').click();
+   await page.locator('[data-act=start]').waitFor();
+   await page.locator('[data-r=customize] > summary').focus();
+   await page.keyboard.press('Enter');
+   await page.locator('[data-key=mode] [data-val=exam]').click();
+   await page.locator('[data-act=start]').click();
    run=await saved();assert.ok(run.qs.length>0);
+   assert.equal(run.lim,Math.round(run.qs.length*spec.minutes*60/spec.questions));
+   const sectionKey=Object.keys(spec.functions)[0];
+   assert.equal(run.history.section,sectionKey);
+   assert.equal(await page.locator('.study .cite a').count(),run.qs.length);
+   assert.equal(await page.locator('.ad-slot[data-ad=topic-mid]').isVisible(),false);
+   await page.reload();await page.locator('[data-act=resume]').click();
+   assert.deepEqual((await saved()).qs,run.qs);
    const sections=await page.evaluate(ids=>[...new Set(ids.map(id=>window.QUESTIONS.find(q=>q.id===id).sec))],run.qs.map(q=>q[0]));
-   assert.deepEqual(sections,[Object.keys(spec.functions)[0]]);
+   assert.deepEqual(sections,[sectionKey]);
+   await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
+   await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
+   await page.locator('[data-r=rnotes] > summary').click();
+   assert.match(await page.locator('[data-r=rscope]').innerText(),new RegExp('Section '+sectionKey+' practice set'));
+   assert.doesNotMatch(await page.locator('[data-r=rtarget]').textContent(),/Full practice threshold/);
+   const scopedHistory=await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-history')).at(-1));
+   assert.equal(scopedHistory.exam,spec.slug);assert.equal(scopedHistory.section,sectionKey);
+
+   // A valid saved question stamped for one section must not resume on a different section.
+   await page.evaluate(({run,wrong})=>{
+    localStorage.clear();localStorage.setItem('ptl-run:'+wrong,JSON.stringify({...run,at:Date.now()}));
+   },{run,wrong:otherURL.pathname});
+   await page.goto(origin+'/');
+   await page.waitForFunction(()=>!!window.PTL_RESUME_INDEX);
+   assert.equal(await page.locator('[data-continue] a').count(),0);
+   await page.goto(otherURL.href);
+   await page.locator('[data-r=resume]').waitFor({state:'visible'});
+   assert.match(await page.locator('[data-r=resume]').innerText(),/cannot be resumed/);
   }
   // A thin NASAA section disables a full set without borrowing from other exams.
   await page.evaluate(()=>localStorage.clear());

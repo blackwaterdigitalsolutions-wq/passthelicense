@@ -170,6 +170,29 @@ class NASAA(unittest.TestCase):
                 for exam, sec in cards.parse_exams(existing['Exams']):
                     if exam in banks.NASAA_SECTIONS: self.assertIn(sec, banks.NASAA_SECTIONS[exam])
 
+    def test_thin_sections_do_not_publish_routes_or_next_links(self):
+        target = Path('fixture')
+        dist = fixture(target)
+        d = definitions()[0]
+        sections = list(d['functions'])
+        keep = sections[1]
+        rows = samples()
+        for row in rows:
+            mapping = banks.parse_nasaa_exams(row['Exams'])
+            if mapping.get('S63') != keep and 'S63' in mapping:
+                row['Source Type'] = 'Secondary - test thin section'
+        write(target / 'site/data/NASAA_Bank.csv', rows)
+        subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+        topic_paths = list((dist / 'topics').glob(d['slug'] + '-*.html'))
+        self.assertEqual(len(topic_paths), 1)
+        remaining = topic_paths[0]
+        self.assertIn(f'data-sec="{keep}"', remaining.read_text())
+        self.assertNotIn('>Next:', remaining.read_text())
+        hub = (dist / (d['slug'] + '-practice-test.html')).read_text()
+        self.assertIn('Section practice opens at', hub)
+        for path in ('assets/q-resume-index.js', 'sitemap.xml', 'assets/q-meta.js'):
+            self.assertIn(remaining.stem, (dist / path).read_text())
+
     def test_hidden_and_independent_coupled_flags(self):
         target = Path('fixture'); fixture(target)
         config = target / 'site/content/exams.json'; data = json.loads(config.read_text())

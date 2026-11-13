@@ -866,6 +866,8 @@ def securities_function_links(d):
         n = sum(q['sec'] == k for q in d['qs'])
         inner = f'{e(k)}: {e(f["name"])}<span>{f["count"]} on the exam, {plural(n, "practice question")}</span>'
         href = d.get('function_pages', {}).get(k)
+        if not href and d.get('shared_bank'):
+            inner += f'<span>Section practice opens at {plural(f["count"], "verified question")}.</span>'
         out += f'<a href="{href}">{inner}</a>' if href else f'<div class="fn">{inner}</div>'
     return out
 
@@ -926,11 +928,17 @@ for d in LIVE_SECURITIES:
     pages = list(d['function_pages'].items())
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
     spec['section_label'] = d.get('section_label', 'function')
+    if d.get('shared_bank'):
+        spec['shared_bank'] = True
     if d.get('passing_count'):
         spec['passing_count'] = d['passing_count']
     for i, (k, fname) in enumerate(pages):
         f = d['functions'][k]
-        nk, nf = pages[(i + 1) % len(pages)]
+        next_link = ''
+        if len(pages) > 1 or not d.get('shared_bank'):
+            nk, nf = pages[(i + 1) % len(pages)]
+            next_label = e(f"{nk}: {d['functions'][nk]['name']}")
+            next_link = f'<a class="btn" href="../{nf}">Next: {next_label}</a>'
         qs = [q for q in d['qs'] if q['sec'] == k]
         label = f"{k}: {f['name']}"
         body = body_template('securities_function.html', p='../',
@@ -938,7 +946,7 @@ for d in LIVE_SECURITIES:
             name=e(d['name']), section_prefix=' section' if d.get('section_label') == 'section' else '',
             section_label=e(d.get('section_label', 'function')), key=e(k), fname=e(f['name']), fname_lower=e(f['name'].lower()), blurb=e(f.get('blurb', '')), slug=d['slug'],
             spec=e(json.dumps(spec, separators=(',', ':'))), count=len(qs), scored=f['count'], total=d['questions'],
-            study_list=study_list(qs, show_source=True), next_page=nf, next_label=e(f"{nk}: {d['functions'][nk]['name']}"),
+            study_list=study_list(qs, show_source=True), next_link=next_link,
             hub=d['page'], study_links=securities_study_links(d, '../', k), rail=securities_rail(d, '../'))
         FILES[fname] = page(fname, ttl(f"{d['name']} {k} Practice Questions: {f['name']}"),
             f"{len(qs)} free {d['name']} practice questions on {f['name'].lower()}, with answers, explanations and official sources.",
@@ -1596,6 +1604,10 @@ for lg in (BW_LOGO, BW_LOGO_DARK):
         shutil.copy(os.path.join(SRC, lg), os.path.join(DIST, 'assets', lg))
 states_js = {c: STATE_NAMES.get(c, c) for c in sorted({q['st'] for q in STATEQ})}
 topic_urls = {f"{t['line']} / {t['sec']}": f"/topics/{t['slug']}" for t in TOPICS}
+for d in LIVE_SECURITIES:
+    if d.get('shared_bank'):
+        topic_urls.update({f"{d['line']} / {k}": '/' + pg.removesuffix('.html')
+                           for k, pg in d['function_pages'].items()})
 def _qfile(name, qs):
     open(os.path.join(DIST, 'assets', name), 'w', encoding='ascii').write(
         'window.QUESTIONS=(window.QUESTIONS||[]).concat(' +
@@ -1628,12 +1640,13 @@ for _code in sorted(_sq_by_state):
 # Small, non-personal index loaded on the homepage only when a saved attempt exists.
 # It lets the continuation shortcut reject removed questions without loading question banks.
 resume_routes = {}
-def _resume_route(path, exam, label, state=''):
+def _resume_route(path, exam, label, state='', section=None):
     for url in ('/' + path, '/' + path.removesuffix('.html')):
-        resume_routes[url] = [exam, label, state]
+        resume_routes[url] = [exam, label, state] + ([section] if section else [])
 for d in LIVE_SECURITIES:
     for pg, k in securities_pages(d):
-        _resume_route(pg, d['slug'], d['name'] + (' / ' + d['functions'][k]['name'] if k else ' practice test'))
+        _resume_route(pg, d['slug'], d['name'] + (' / ' + d['functions'][k]['name'] if k else ' practice test'),
+                      section=k if d.get('shared_bank') else None)
 for x in EXAMS:
     _resume_route(x['page'], x['slug'], x['name'] + ' general test')
     for line, lp in x['lp'].items():
@@ -1651,8 +1664,9 @@ for d in LIVE_SECURITIES:
         if d.get('shared_bank'):
             # Shared IDs may belong to multiple exams. Keep every live membership;
             # a dict comprehension would overwrite 63/65 with the last exam, 66.
-            entry = resume_ids.setdefault(q['id'], [[], len(q['c']), ''])
+            entry = resume_ids.setdefault(q['id'], [[], len(q['c']), '', {}])
             entry[0].append(d['slug'])
+            entry[3][d['slug']] = q['sec']
         else:
             resume_ids[q['id']] = [d['slug'], len(q['c']), '']
 open(os.path.join(DIST, 'assets', 'q-resume-index.js'), 'w', encoding='ascii').write(
