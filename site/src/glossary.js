@@ -97,5 +97,6 @@
     if(t&&az.hidden&&az.contains(t))setView('az');
   });
   setView('az');
+  apply();
   if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView({block:'start'});}
 })();
