@@ -10,11 +10,17 @@
   var jumps=[].slice.call(root.querySelectorAll('.gl-jump a')),links=[].slice.call(tp.querySelectorAll('.gl-tl a'));
   var count=root.querySelector('.gl-count'),empty=root.querySelector('.gl-empty'),total=terms.length;
   var EXAMS=[];try{EXAMS=JSON.parse(root.getAttribute('data-exams')||'[]');}catch(e){}
-  var q='',exam='',view='az';
+  var q='',requested=new URLSearchParams(location.search).get('exam'),view='az';
+  var exam=EXAMS.length>1&&EXAMS.some(function(x){return x.t===requested;})?requested:'';
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   terms.forEach(function(t){
     var n=t.querySelector('.gl-name'),a=t.querySelector('.gl-aka'),d=t.querySelector('dd p');
     t._text=((n?n.textContent:'')+' '+(a?a.textContent:'')+' '+(d?d.textContent:'')).toLowerCase();
+    var study=t.querySelector('[data-study-exams]');
+    if(study){
+      t._study=study;t._studyDefault=study.getAttribute('href');
+      t._studyExams=JSON.parse(study.getAttribute('data-study-exams'));
+    }
     t._exams=' '+(t.getAttribute('data-exams')||'')+' ';
   });
 
@@ -30,6 +36,7 @@
     '<button type="button" role="tab" id="gl-tab-topics" aria-controls="gl-topics" aria-selected="false" tabindex="-1">By topic</button></div>';
   tools.innerHTML=html;tools.hidden=false;
   var box=tools.querySelector('#gl-q'),tabA=tools.querySelector('#gl-tab-az'),tabT=tools.querySelector('#gl-tab-topics');
+  [].forEach.call(tools.querySelectorAll('[name=gl-exam]'),function(input){input.checked=input.value===exam;});
   tp.querySelector('h2').hidden=true; /* the tab names this view; the heading stays for readers without scripts */
 
   /* ---------- filtering ---------- */
@@ -38,6 +45,7 @@
     terms.forEach(function(t){
       var ok=(!exam||t._exams.indexOf(' '+exam+' ')!==-1)&&words.every(function(w){return t._text.indexOf(w)!==-1;});
       t.hidden=!ok;if(ok)n++;
+      if(t._study)t._study.href=exam&&t._studyExams[exam]||t._studyDefault;
     });
     letters.forEach(function(s){s.hidden=!s.querySelector('.gl-term:not([hidden])');});
     jumps.forEach(function(a){

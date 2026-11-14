@@ -12,6 +12,7 @@ jump_html(...)          -> the letter links
 structured_data(...)    -> DefinedTermSet markup
 """
 import html
+import json
 import re
 
 from flashcards import slug
@@ -55,7 +56,9 @@ def _term_html(t, by_term, study_url, exam_names):
     links = []
     su = study_url(t)
     if su:
-        links.append(f'<a class="gl-study" href="{e(su)}">Study this card</a>')
+        urls = f' data-study-exams="{e(json.dumps(su))}"' if isinstance(su, dict) else ''
+        href = next(iter(su.values())) if urls else su
+        links.append(f'<a class="gl-study" href="{e(href)}"{urls}>Study this card</a>')
     if t.get('src') and t.get('url'):
         links.append(f'<span class="gl-src">Source: <a href="{e(t["url"])}" target="_blank" rel="nofollow noopener">{e(t["src"])}</a></span>')
     elif t.get('src'):
