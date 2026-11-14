@@ -895,8 +895,10 @@ def securities_study_links(d, p='', section=None):
                  f'{"Flashcards for this section" if section and topic else d["name"] + " flashcards"}</a>')
     if section and not topic:
         card_link = ''
+    glossary_url = (f"/glossary/securities?exam={d['prefix']}" if d.get('shared_bank')
+                    else f'{p}glossary/securities.html')
     return (f'<div class="actions">{card_link}'
-            f'<a class="btn ghost" href="{p}glossary/securities.html">Securities glossary</a></div>')
+            f'<a class="btn ghost" href="{glossary_url}">Securities glossary</a></div>')
 
 for d in LIVE_SECURITIES:
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
@@ -1444,11 +1446,9 @@ for gl in GLOSSARIES:
     def _study(t, gl=gl):
         if not gl['securities']:
             return f"../flashcards/{gl['slug']}.html#card={t['id']}"
-        for tag in SEC_ORDER:
-            slug_ = next((d['slug'] for d in SECURITIES if d['prefix'] == tag), None)
-            if tag in t['exams'] and slug_ in _deck_pages:
-                return f"../flashcards/{slug_}.html#card={t['id']}"
-        return ''
+        return {tag: f"/flashcards/{d['slug']}#card={t['id']}"
+                for tag in SEC_ORDER for d in SECURITIES
+                if d['prefix'] == tag and tag in t['exams'] and d['slug'] in _deck_pages}
     names = {x['t']: x['n'] for x in gl['exams']}
     anchors = {t['id']: t for t in gl['items']}
     ad = '<div class="ad-slot" data-ad="glossary-mid"></div>'
@@ -1759,5 +1759,3 @@ print(f'Sitemap lastmod: ' + ('per page from git history' if LM.ok else f'left o
 print(f'State questions live: {N_STATE} across {len(states_js)} states; hidden as unverified: {HIDDEN}')
 print(f'Skipped files: {SKIPPED or "none"}')
 print(f'State licensing facts: {len(FACTS)} states; hidden as unverified: {HIDDEN_FACTS or "none"}')
-
-
