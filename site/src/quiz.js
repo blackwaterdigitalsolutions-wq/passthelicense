@@ -64,7 +64,7 @@
         if(!route)return;
         try{d=JSON.parse(localStorage.getItem(key)||'null');}catch(e){return;}
         if(!validSavedRun(d,function(a){var shape=Array.isArray(a)&&index.ids[a[0]];return shape&&(Array.isArray(shape[0])?shape[0].indexOf(route[0])>-1:shape[0]===route[0])&&
-          (!route[2]||!shape[2]||shape[2]===route[2])?shape[1]:0;}))return;
+          (!route[2]||!shape[2]||shape[2]===route[2])&&(!route[3]||shape[3]&&shape[3][route[0]]===route[3])?shape[1]:0;}))return;
         if(!best||d.at>best.at)best={path:path,route:route,at:d.at,done:d.qs.filter(function(q){return q[2]!==null;}).length,total:d.qs.length,st:d.st||(d.history&&d.history.st)};
       });
       if(!best)return;
@@ -96,7 +96,7 @@
     }catch(e){return false;}
   }
   function localDate(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-  function historyScope(qs,exam,lines,limit){
+  function historyScope(qs,exam,lines,limit,section){
     var counts={};
     qs.forEach(function(q){var k=q.st?'state:'+q.st:'general:'+q.line;counts[k]=(counts[k]||0)+1;});
     var mix=Object.keys(counts).sort().map(function(k){return [k,counts[k]];});
@@ -104,7 +104,7 @@
     var general=mix.length>states.length;
     return {v:2,selection:1,exam:exam,lines:(HISTORY_LINES[exam]||[]).filter(function(l){return lines.indexOf(l)>-1;}),
       st:states.length===1?states[0][0].slice(6):'',content:states.length?(general?'mixed':'state'):'general',
-      mix:mix,n:qs.length,timed:limit>0,limit:limit};
+      mix:mix,n:qs.length,timed:limit>0,limit:limit,section:section||undefined};
   }
   // Missing/invalid metadata stays unspecified, including legacy history and old saved runs.
   function histKey(x){
@@ -126,12 +126,12 @@
     if(total!==x.n||x.content!==(hasState?(hasGeneral?'mixed':'state'):'general'))return '';
     if(hasState&&x.lines.length===1&&x.selection!==1)return ''; // pre-fix state pools were not line-safe
     return JSON.stringify([x.exam,allowed.filter(function(l){return x.lines.indexOf(l)>-1;}),x.content,
-      x.mix.slice().sort(function(a,b){return a[0]<b[0]?-1:1;}),x.n,x.timed,x.limit]);
+      x.mix.slice().sort(function(a,b){return a[0]<b[0]?-1:1;}),x.n,x.timed,x.limit,x.section||'']);
   }
   function histFor(exam){return loadHist().filter(function(x){return x.exam===exam;}).slice(-5);}
   function histScopeLabel(x){
     var names=x.lines.length===1?x.lines[0]+' only':x.lines.join(' + ');
-    return names+' / '+({'general':'General only','mixed':'General + state law','state':'State law only'}[x.content]);
+    return names+(x.section?' / Section '+x.section:'')+' / '+({'general':'General only','mixed':'General + state law','state':'State law only'}[x.content]);
   }
   function histMixLabel(x){
     return x.mix.map(function(it){var key=it[0],name=key.indexOf('state:')===0?(STATES[key.slice(6)]||key.slice(6))+' law':key.slice(8);return it[1]+' '+name;}).join(', ');
@@ -140,8 +140,8 @@
     var seconds=Math.round(x.limit),m=Math.floor(seconds/60),s=seconds%60;
     return x.timed?'Timed ('+m+' min'+(s?' '+s+' sec':'')+' limit)':'Untimed';
   }
-  function histHTML(exam){
-    var hs=histFor(exam);
+  function histHTML(exam,section){
+    var hs=section?loadHist().filter(function(x){return x.exam===exam&&x.section===section;}).slice(-5):histFor(exam);
     if(!hs.length) return '';
     var latest=hs[hs.length-1],key=histKey(latest),summary='';
     var matching=key?loadHist().filter(function(x){return histKey(x)===key;}).slice(-5):[];
@@ -291,6 +291,7 @@
     var exam=root.getAttribute('data-exam')||'';
     var SEC=null;try{SEC=JSON.parse(root.getAttribute('data-securities')||'null');}catch(e){}
     if(SEC)HISTORY_LINES[exam]=lines.slice();
+    var outlineSection=SEC&&SEC.shared_bank?fixedSec:null;
     var SQ=ALL.filter(function(q){return q.st&&(!exam||q.x===exam);});
     var title=root.getAttribute('data-title')||'Build your test';
     // State pages ship only an ID index of the general bank (issue #402). Its stubs give setup its counts and
@@ -494,7 +495,7 @@
       var target=document.getElementById(id);
       if(target&&study.some(function(s){return s.el===target||s.el.contains(target);}))setStudyVisible(true);
     });
-    function syncHist(){var ex=root.getAttribute('data-exam'),html=histHTML(ex);
+    function syncHist(){var ex=root.getAttribute('data-exam'),html=histHTML(ex,outlineSection);
       [['hist','hist'],['histcard','histbody']].forEach(function(p){var el=r(p[0]),body=r(p[1]);if(!el||!body)return;body.innerHTML=html;el.hidden=!html;});}
     function view(v){
       r('report').hidden=true;
@@ -551,20 +552,21 @@
       var summary=r('setup-summary');
       if(pending){summary.textContent=failed?'State questions could not load. Set size and mix are unavailable; retry Start or choose another state.':'Loading state questions. Set size and mix will appear here when ready.';return;}
       if(SEC){
-        summary.textContent=n?(opts.count==='full'?'Full weighted practice set: ':fixedSec?'Practice set: ':'General practice set: ')+n+' questions. '+(opts.mode==='practice'?'Answers as you go; no countdown.':opts.timer==='off'?'Scored at the end; untimed.':'Scored at the end; '+fmt(n*pace.seconds)+' practice allowance. The clock includes no unscored items.'):
-          'A full weighted set is unavailable until each function has enough questions. Choose a shorter practice set.';
+        summary.textContent=n?(opts.count==='full'?'Full weighted practice set: ':fixedSec?'Practice set: ':'General practice set: ')+n+' questions. '+(opts.mode==='practice'?'Answers as you go; no countdown.':opts.timer==='off'?'Scored at the end; untimed.':'Scored at the end; '+fmt(allowance(n))+' practice allowance. The clock includes no unscored items.'):
+          'A full weighted set is unavailable until each '+(SEC.section_label||'function')+' has enough questions. Choose a shorter practice set.';
         return;
       }
       var state=set.filter(function(q){return !!q.st;}).length,general=n-state;
       var mix=general+' general'+(opts.state?', '+state+' '+(STATES[opts.state]||opts.state)+' law':'');
       var timing=opts.mode==='practice'?'Practice mode: answers as you go, no countdown.':
-        opts.timer==='off'?'Exam mode: untimed.':'Exam mode: timed, '+fmt(n*pace.seconds)+' time allowance'+(pace.known?' (state exam pace)':' (generic practice pace)')+'.';
+        opts.timer==='off'?'Exam mode: untimed.':'Exam mode: timed, '+fmt(allowance(n))+' time allowance'+(pace.known?' (state exam pace)':' (generic practice pace)')+'.';
       summary.textContent=(n?'This set: '+n+' questions ('+mix+'). '+timing:
         'No eligible '+(opts.content==='state'&&opts.state?(STATES[opts.state]||opts.state)+' law ':'')+'questions for this selection. Choose another line or question source.')+
         (n&&opts.count!=='all'&&n<+opts.count?' Requested '+opts.count+'; only '+n+' eligible, so Start uses '+n+'.':'')+
         (opts.content==='mix'&&opts.state&&!state?' No eligible state law questions for this line; the set contains general questions only.':'');
     }
 
+    function allowance(n){var seconds=n*paceInfo().seconds;return SEC?Math.round(seconds):seconds;}
     function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=('0'+s%60).slice(-2);return h?h+':'+('0'+m).slice(-2)+':'+x:m+':'+x;}
     function elapsed(){return run?Date.now()-run.t0:0;}
     function saveRun(){
@@ -585,7 +587,7 @@
     function idState(id){var m=/^(?:PC-)?([A-Z]{2})-\d+$/.exec(id||'');return m?m[1]:'';}
     // Returns the saved run, null, or {pending:code} when it needs a state file that isn't loaded yet.
     // A save is only cleared when its questions are really gone, never because a file failed to load.
-    function loadRun(){
+    function loadRun(section, sectionLine){
       var d=null; try{d=JSON.parse(localStorage.getItem(RUNKEY)||'null');}catch(e){}
       if(!d) return null;
       if(!validSavedRun(d,function(a){return Array.isArray(a)&&a[1]&&a[1].length;}))return {invalid:true};
@@ -596,20 +598,20 @@
       for(var i=0;i<d.qs.length;i++){
         var a=d.qs[i],q=BYID[a[0]];
         if(!q){var sc=idState(a[0]);if(sc&&!stateLoaded(sc)&&!_resumeTried[sc])return {pending:sc};}
-        if(!q||!Array.isArray(q.c)||!validSavedTuple(a,q.c.length)||a[4]!==questionStamp(q))return {invalid:true};
+        if(!q||(section&&(q.line!==sectionLine||q.sec!==section))||!Array.isArray(q.c)||!validSavedTuple(a,q.c.length)||a[4]!==questionStamp(q))return {invalid:true};
         qs.push({src:q,order:a[1],choices:a[1].map(function(j){return q.c[j];}),answer:a[1].indexOf(q.a),pick:a[2]===null||a[2]===undefined?null:a[2],flag:!!a[3]});
       }
       var history=d.history;
-      if(!histKey(history)||histKey(history)!==histKey(historyScope(qs.map(function(x){return x.src;}),exam,history.lines,d.lim||0)))history=null;
+      if(!histKey(history)||histKey(history)!==histKey(historyScope(qs.map(function(x){return x.src;}),exam,history.lines,d.lim||0,history.section?section:null)))history=null;
       var resolved=resumeScope(d,qs.map(function(x){return x.src;}),family);
-      if(history&&histKey(history)!==histKey(historyScope(qs.map(function(x){return x.src;}),exam,resolved.scope,d.lim||0)))history=null;
+      if(history&&histKey(history)!==histKey(historyScope(qs.map(function(x){return x.src;}),exam,resolved.scope,d.lim||0,history.section?section:null)))history=null;
       var kind=['built','drill','retry','saved'].indexOf(d.kind)>-1?d.kind:''; // older saves have no kind and stay neutral
       return {qs:qs,i:Math.min(d.i||0,qs.length-1),mode:d.mode==='exam'?'exam':'practice',lim:d.lim||0,el:d.el||0,st:d.st||'',history:history,kind:kind,scope:resolved.scope,scopeNote:resolved.note};
     }
     var _resumeTried={};  // state files already loaded for a saved run, so a missing question isn't retried forever
     function syncResume(){
       var box=r('resume'); if(!box) return;
-      var s=loadRun();
+      var s=loadRun(outlineSection,lines[0]);
       if(s&&s.invalid){
         box.hidden=false;
         box.innerHTML='<p><b>This saved test cannot be resumed.</b> It is outdated, damaged, or its questions changed. Start a new test to replace it, or discard this copy.</p>'+
@@ -680,7 +682,7 @@
       else if(act==='leave-save'){if(saveRun()){clearInterval(timer);view('setup');}else focus($('[data-act="leave-cancel"]'));}
       else if(act==='leave-discard'){clearRun();clearInterval(timer);view('setup');}
       else if(act==='leave-cancel') showLeave(false);
-      else if(act==='resume'){var sv=loadRun();if(sv&&!sv.pending&&!sv.invalid)begin(sv);else syncResume();}
+      else if(act==='resume'){var sv=loadRun(outlineSection,lines[0]);if(sv&&!sv.pending&&!sv.invalid)begin(sv);else syncResume();}
       else if(act==='discard'){clearRun();syncResume();focus($('[data-act="start"]'));}
       else if(act==='flag') toggleFlag();
       else if(act==='grid') showGrid(true);
@@ -745,9 +747,9 @@
     // misses), so the results screen describes what was measured instead of calling every set an exam.
     function start(list,mode,kind,scope,note){
       if(!list.length){var el=r('loaderr');el.textContent='No questions are available for this selection. Choose another option or reload this page.';el.hidden=false;focus(el);return;}
-      var lim=(mode==='exam'&&opts.timer!=='off')?list.length*paceInfo().seconds:0;
+      var lim=(mode==='exam'&&opts.timer!=='off')?allowance(list.length):0;
       var selected=scope||selectedLines();
-      begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0,history:historyScope(list,exam,selected,lim),kind:kind||'',scope:selected,scopeNote:note||''});
+      begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0,history:historyScope(list,exam,selected,lim,outlineSection),kind:kind||'',scope:selected,scopeNote:note||''});
     }
     // runs a fresh or resumed test; a resumed one restarts the clock from the time already used
     function begin(st){
@@ -900,7 +902,7 @@
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
       var pct=Math.round(correct/n*100);
       // Scope is captured at start and survives resume, rather than using today's setup selections.
-      if(run.mode==='exam'&&!fixedSec){
+      if(run.mode==='exam'&&(!fixedSec||outlineSection)){
         var entry=histKey(run.history)?Object.assign({},run.history):{exam:exam,st:(qs.filter(function(x){return x.src.st;})[0]||{src:{}}).src.st||''};
         Object.assign(entry,{d:localDate(),pct:pct,n:n});
         var history=loadHist();history.push(entry);saveHist(history);
@@ -919,18 +921,18 @@
         kind:run.kind||'',fixedSec:!!fixedSec,items:qs.map(function(x){return x.src;}),states:STATES,official:official,
         scopeOk:!!(hs&&hs.content==='mixed'&&Array.isArray(hs.lines)&&hs.lines.length===family.length)});
       if(SEC){
-        var full=securitiesFull(qs.map(function(x){return x.src;}),SEC);
+        var full=!outlineSection&&securitiesFull(qs.map(function(x){return x.src;}),SEC);
         res.official='FINRA lists a passing score of '+SEC.passing_score+' and uses equating. Your raw practice percentage is not an equivalent scaled score and does not predict an exam result.';
         if(SEC.passing_count){
           res.official='NASAA requires '+SEC.passing_count+' of '+SEC.questions+' scored questions correct on the official exam. This practice result is not an official result or a guarantee of passing.';
-          var met=securitiesPassing(correct,qs.map(function(x){return x.src;}),SEC);
+          var met=outlineSection?null:securitiesPassing(correct,qs.map(function(x){return x.src;}),SEC);
           if(met!==null){
             res.headline=met?'Practice threshold met':'Below the practice threshold';
             res.color=met?'var(--ok)':'var(--muted)';res.seal=false;
             res.target='Full practice threshold: '+SEC.passing_count+' of '+SEC.questions+' correct; evaluated from the correct count, not the rounded percentage.';
           }
         }
-        res.scope=(full?'Full weighted practice set. ':'General practice set; not a full exam simulation. ')+n+' scored practice questions; no unscored items.';
+        res.scope=(full?'Full weighted practice set. ':outlineSection?'Section '+outlineSection+' practice set. ':'General practice set; not a full exam simulation. ')+n+' scored practice questions; no unscored items.';
       }
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',res.color);
       r('pct').textContent=pct+'%';
