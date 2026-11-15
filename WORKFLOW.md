@@ -237,6 +237,12 @@ Applies to question waves, state facts batches, and any other sourced content.
   Question and state-fact logic (exam pace, passing score, state law share)
   stays in `build.py`. `site/lastmod.py` counts `templates/` and `content/`
   as template inputs for sitemap lastmod.
+- Installable app (issue #803): `site/src/sw.js` (network-first service worker; keeps pages, question and
+  card data the visitor has opened so they work offline) is written to `/sw.js` by the build, with
+  `site/src/pwa.js` (registration and the footer install link) at `assets/pwa.js`. The manifest and the
+  self-contained `/offline.html` are written by `build.py`; `/sw.js` is served `no-cache`. The worker only
+  handles same-origin GET requests and skips `/api/*`, `ads.txt`, `robots.txt` and `sitemap.xml`, so the AdSense
+  loader and analytics are untouched. Browser test: `scripts/test_pwa_browser.cjs`.
 - Never commit `site/dist/` — it's generated at deploy time.
 - `ads.txt` and the AdSense snippet are load-bearing. Don't remove them.
 - Ad slots: eight empty placeholders live in the templates, hidden with
