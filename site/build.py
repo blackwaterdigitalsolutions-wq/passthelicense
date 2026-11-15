@@ -859,6 +859,7 @@ for x in EXAMS:
                   f"{plural(v['n'], 'question')} built for the {l.lower()} portion of your producer exam, each with an explanation.")
 
 # Securities use the existing quiz engine without insurance-only state and topic flows.
+NASAA_PATHS_PAGE = 'series-66-or-63-and-65.html'  # built further down once all three NASAA exams are live (issue #770)
 # Hub page (issue #436): exam facts, function breakdown and FAQs come from content/exams.json.
 def securities_function_links(d):
     out = ''
@@ -919,11 +920,38 @@ for d in LIVE_SECURITIES:
         section_description='outline sections' if d.get('section_label') == 'section' else 'job functions',
         section_count=len(d['functions']),
         score_note='A practice result is not an official exam result or a guarantee of passing.' if d.get('passing_count') else "Our raw percentage is not the same as FINRA's scaled score.",
-        enrollment_note='Check the official enrollment instructions before registering.' if d.get('section_label') == 'section' else 'Confirm with your firm before you register.')
+        enrollment_note='Check the official enrollment instructions before registering.' if d.get('section_label') == 'section' else 'Confirm with your firm before you register.',
+        path_guide=(f'<p class="note">Not sure whether to take the Series 66 or the Series 63 and Series 65? <a href="{NASAA_PATHS_PAGE}">Compare the paths</a>.</p>'
+                    if d['prefix'] in ('S63', 'S65', 'S66') and {'S63', 'S65', 'S66'} <= {x['prefix'] for x in LIVE_SECURITIES} else ''))
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
         f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
         f"scores by {d.get('section_label', 'function')} and an explanation for every answer.",
         body, 'exams.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name'])]), faq_schema(faqs)])
+
+# NASAA paths guide (issue #770): "Series 66 or Series 63 + 65?". Built only once all three NASAA exams are live,
+# so nothing about it exists while they are hidden. Exam numbers come from exams.json.
+_nasaa_live = {d['prefix']: d for d in LIVE_SECURITIES if d['prefix'] in ('S63', 'S65', 'S66')}
+if len(_nasaa_live) == 3:
+    _n63, _n65, _n66 = (_nasaa_live[k] for k in ('S63', 'S65', 'S66'))
+    _s7 = next(d for d in SECURITIES if d['prefix'] == 'S7')
+    _mins = lambda m: f"{m // 60} hours {m % 60} minutes" if m % 60 else f"{m // 60} hours"
+    _also = {'S63': 'No corequisite exam', 'S65': 'No corequisite exam',
+             'S66': 'Series 7 corequisite; valid SIE and Series 7 at registration'}
+    _rows = ''.join(
+        f"<tr><th scope=\"row\">{e(d['name'])}</th><td>{d['questions']}</td><td>{_mins(d['minutes'])}</td>"
+        f"<td>{d['passing_count']} correct</td><td>{e(d['fee'])}</td><td>{e(_also[d['prefix']])}</td></tr>"
+        for d in (_n63, _n65, _n66))
+    _fee = lambda d: int(d['fee'].lstrip('$').replace(',', ''))
+    _vd = min(datetime.date.fromisoformat(d['verified']) for d in (_n63, _n65, _n66))
+    _practice = ''.join(f'<a class="btn ghost" href="{d["page"]}">{e(d["name"])} practice test</a>' for d in (_n63, _n65, _n66))
+    body = content('nasaa_paths.html', crumbs=crumbs('', [('exams.html', 'Exams'), (None, 'Series 66 or Series 63 and 65?')]),
+        table_rows=_rows, verified_label=f"{_vd.strftime('%B')} {_vd.day}, {_vd.year}",
+        combined_questions=_n63['questions'] + _n65['questions'], combined_time=_mins(_n63['minutes'] + _n65['minutes']),
+        combined_fee=f"${_fee(_n63) + _fee(_n65)}", q66=_n66['questions'], t66=_mins(_n66['minutes']), fee66=e(_n66['fee']),
+        practice_links=_practice, s7_url=e(_s7['source_url']))
+    FILES[NASAA_PATHS_PAGE] = page(NASAA_PATHS_PAGE, ttl('Series 66 or Series 63 and 65? How the Exam Paths Compare'),
+        'Compare the Series 66 path with taking the Series 63 and Series 65: scored questions, time, fees, the Series 7 corequisite and what passing does and does not mean.',
+        body, 'exams.html', [crumb_schema([('exams.html', 'Exams'), (NASAA_PATHS_PAGE, 'Series 66 or Series 63 and 65?')])])
 
 # Securities function pages (issue #437) reuse the topic-page layout with sources shown on every question.
 for d in LIVE_SECURITIES:

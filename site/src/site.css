@@ -1127,3 +1127,11 @@ div.exam.dim:hover{background:transparent}
   .hero{padding-top:32px}
   .hero .lede{margin:12px 0 16px}
 }
+/* NASAA exam paths comparison (issue #770) */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.compare{width:100%;border-collapse:collapse;font-size:15px}
+table.compare caption{text-align:left;color:var(--muted);font-size:14px;margin-bottom:8px}
+table.compare th,table.compare td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
+table.compare thead th{font-size:14px;color:var(--muted);border-bottom:2px solid var(--ink)}
+table.compare tbody th{font-weight:700;white-space:nowrap}
+@media (max-width:640px){table.compare{min-width:560px}}
