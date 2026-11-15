@@ -7,6 +7,7 @@ const origin = process.env.PTL_TEST_ORIGIN || 'http://127.0.0.1:8765';
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 } });
   const page = await ctx.newPage();
+  await page.addInitScript(() => { window.PTL_FORCE_SW = true; }); // automated browsers skip the worker unless a test opts in
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
 

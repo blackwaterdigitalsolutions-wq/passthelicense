@@ -14,7 +14,10 @@
     slot.hidden=false;
   }
 
-  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  /* Automated browsers (webdriver) skip the worker unless a test opts in: a worker answers requests before the
+     page's own request stubs can see them, which would hide stubbed question data from existing tests. */
+  var automated=navigator.webdriver===true&&!window.PTL_FORCE_SW;
+  if(!automated&&'serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
     window.addEventListener('load',function(){
       navigator.serviceWorker.register('/sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(reg){
         var urls=[location.href];
