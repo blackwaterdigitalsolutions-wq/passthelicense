@@ -136,8 +136,30 @@ STEP_KIND = {1: 'calendar', 2: 'examday', 3: 'report', 4: 'retry'}
 STAGE_KIND = {'Getting started': 'book', 'Studying': 'book', 'Exam week': 'calendar', 'After the exam': 'retry'}
 
 
+_PHOTO_N = [0]
+
+
+@_kind
+def _photo():
+    """Author photo cover (cover: photo in the guide header), for guides told from Trevor's own
+    experience. The headshot sits in a yellow ring, with the site's check badge. It is the same
+    file the byline uses, loaded from /assets/, so it needs no extra image."""
+    _PHOTO_N[0] += 1
+    cid = f'gthumb-photo-{_PHOTO_N[0]}'
+    return (f'<defs><clipPath id="{cid}"><circle cx="160" cy="90" r="60"/></clipPath></defs>'
+            f'<circle cx="160" cy="90" r="67" fill="{YELLOW}"/>'
+            f'<circle cx="160" cy="90" r="61" fill="{PAPER}"/>'
+            f'<image href="/assets/trevor-headshot.webp" x="100" y="30" width="120" height="120" '
+            f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})"/>'
+            f'<circle cx="212" cy="138" r="18" fill="{YELLOW}" stroke="{INK}" stroke-width="2.5"/>'
+            f'<path d="M204 138l5.5 6 10.5-12" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
 def kind_for(g):
-    """Picture for a parsed guide (see guide_format.parse)."""
+    """Picture for a parsed guide (see guide_format.parse). A "cover:" header line naming a
+    kind (for example cover: photo) wins over the step and stage defaults."""
+    if g.get('cover') in KINDS:
+        return g['cover']
     step = g.get('step')
     if step and int(step) in STEP_KIND:
         return STEP_KIND[int(step)]
@@ -145,7 +167,7 @@ def kind_for(g):
 
 
 def thumb(kind, fit='slice'):
-    """Inline SVG for a kind: calendar, examday, report, retry, rules, practice or book.
+    """Inline SVG for a kind: calendar, examday, report, retry, rules, practice, book or photo.
     fit='slice' fills the box (cards on the index); fit='meet' shows the whole picture
     in a small or narrow box (next and related cards)."""
     return _frame(KINDS[kind](), fit)

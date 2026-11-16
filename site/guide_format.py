@@ -13,6 +13,7 @@ A guide is one plain-text file in content/guides/<slug>.txt:
     summary: one line for cards and the index
     description: meta description
     quick: the quick answer, 2-3 sentences
+    cover: thumbnail picture from guide_thumbs, e.g. photo for the author photo (optional)
     short: short title for the PDF footer (optional)
     next: slug of the next guide (optional)
     related: slug, slug (optional)

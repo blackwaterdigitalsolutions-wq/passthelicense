@@ -7,6 +7,7 @@ updated: 2026-11-16
 summary: A simple 6-week plan built around a full-time job: two to three hours on weekdays, a longer weekend session, and a printable weekly schedule.
 description: A 6-week insurance exam study plan for people with a full-time job: how to fit in two to three hours a day, what to cover each week, how to use practice tests, and a printable weekly schedule.
 quick: Plan on two to three hours on most weekdays, split between a lunch break and the evening, plus one longer session on the weekend, for about six weeks. Learn the material in weeks 1 to 4, switch to mostly practice tests in week 5, and keep week 6 light. Protect your sleep. A tired brain does not hold onto anything.
+cover: photo
 short: Study plan for working adults
 next: insurance-exam-week-before
 related: how-long-to-study-insurance-exam
