@@ -71,7 +71,8 @@ rebuilding. Any per-exam stagger needs a recorded owner decision.
 - 17 hidden Secondary rows (NASAA-547..563: theory/performance math,
   ownership/per stirpes/UTMA, dollar-cost averaging, QDIA) need official
   sources before they can count.
-- Known build issue: the general-bank path in `site/build.py` does not hide
-  Secondary rows the way the state path does. Fix before launch.
+- No build fix needed: `site/securities.load_bank` skips any Source Type starting
+  with Secondary before building questions (covered by `test_nasaa.py`), so none
+  of NASAA-547..563 can reach practice, card or glossary pages.
 - Launch authorization is not inferred from the unpacking request; verify
   Trevor's current authorization on the launch PR.
