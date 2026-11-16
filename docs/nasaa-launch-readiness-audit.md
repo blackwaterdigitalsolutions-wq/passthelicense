@@ -4,13 +4,13 @@ Status: audit and gap fill only. Nothing is flipped live. S63, S65 and S66
 stay `live: false` and `flashcards_live: false` in `site/content/exams.json`
 until Trevor gives explicit launch authorization on the launch PR.
 
-## Bank counts (after batch 12 merges)
+## Bank counts (after batch 11 and batch 12 merge)
 
 - Shared bank rows: 589 (NASAA-001..589). Verified (non-Secondary): 572.
   Hidden `Secondary - <gap>` rows: 17 (NASAA-547..563, from batch 11).
 - Tagged counts overlap and must not be added. Planned total stays 550 unique.
 - Verified rows per exam (all sections overlap across exams):
-  S63 267, S65 540+, S66 ~490 (see section table; union is the shared bank).
+  S63 257, S65 524, S66 476. Union of verified tagged rows: 572.
 
 ## Full-set draw readiness (verified rows vs official draw, no borrowing)
 
