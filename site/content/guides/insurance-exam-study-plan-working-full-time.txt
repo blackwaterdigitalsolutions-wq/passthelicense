@@ -1,0 +1,96 @@
+title: Insurance Exam Study Plan When You Work Full Time | Pass the License
+h1: An Insurance Exam Study Plan When You Work Full Time
+mark: Work Full Time
+stage: Studying
+order: 2
+updated: 2026-11-16
+summary: A simple 6-week plan built around a full-time job: an hour on weekdays, a longer weekend session, and a printable weekly schedule.
+description: A 6-week insurance exam study plan for people with a full-time job: how to fit in an hour a day, what to cover each week, how to use practice tests, and a printable weekly schedule.
+quick: Plan on about an hour on most weekdays and one longer session on the weekend, for about six weeks. Learn the material in weeks 1 to 4, switch to mostly practice tests in week 5, and keep week 6 light. Protect your sleep. A tired brain does not hold onto anything.
+short: Study plan for working adults
+next: insurance-exam-week-before
+related: how-long-to-study-insurance-exam
+---
+Most people studying for an insurance exam are not doing it full time. They have a job, a family, or both. That is fine. You do not need eight hours a day. You need a plan you can actually stick to for about six weeks.
+
+[TREVOR: A sentence or two on how you fit studying around work. When in the day did you study, and what made it stick?]
+
+## The basic weekly rhythm
+
+- **Weekdays:** about 1 hour, most days. Morning before work, lunch break, or right after dinner. Pick one time and keep it.
+- **One weekend day:** a longer session, 2 to 3 hours. This is where you take full practice tests later on.
+- **One day off a week.** Seriously. You will retain more.
+
+::: rail box | Find the small minutes
+Short gaps add up. Listen to a podcast or video on your commute. Do 10 flashcards while you wait somewhere. I used a lot of podcasts and YouTube, especially for the securities exams. It does not replace real study, but it keeps the material in your head between sessions.
+:::
+
+## The 6-week plan
+
+This assumes one insurance exam, like Life and Health or Property and Casualty. If your state requires a pre-licensing course, use weeks 1 to 4 to work through it.
+
+**Weeks 1 and 2: the foundation.**
+
+- Basics first: insurance terms, contract law, and how policies are sold and regulated. These show up on every exam.
+- At the end of each session, do 10 to 20 practice questions on what you just covered.
+- Start your notes in your own words, and start a list of things you keep forgetting. That list becomes your dump sheet later.
+
+**Weeks 3 and 4: the main policy material.**
+
+- Work through the policy types, provisions and riders for your exam.
+- Keep doing short question sets after each session.
+- On your weekend session, take a mixed set of questions from everything so far.
+- Add your state law section in week 4. Every state adds its own rules, and those questions are easy points if you study them. Your state page shows what your state covers.
+
+**Week 5: practice tests.**
+
+- Take a full-length, timed practice test on the weekend.
+- On weekdays, review every missed question and go back to your notes on those topics.
+- Use more than one question bank. Each one words things differently, which is the best way to make sure you know the content and not just one company's wording.
+
+**Week 6: sharpen, then rest.**
+
+- One or two more timed practice tests early in the week.
+- Focus only on your two or three weakest topics.
+- Practice writing your dump sheet from memory.
+- Keep the last day or two light. See [the week before your exam](/guides/insurance-exam-week-before).
+
+::: rail quote
+If you do not know it by the day before, cramming will not fix it. Keep it light and get some sleep.
+-- Trevor J. Phillips
+:::
+
+## When life gets in the way
+
+You will miss days. Everyone does. What matters is not missing a whole week.
+
+- **Missed a day?** Do not double up the next day. Just keep going.
+- **Missed a week?** Push your exam date back a week rather than cramming to catch up. Check the reschedule rules first so you do not lose your fee.
+- **Exhausted after work?** Do 20 practice questions instead of reading. It still counts.
+
+## Make it easier on yourself
+
+- Tell the people you live with what your study time is.
+- Put your phone in another room during study sessions.
+- Keep everything in one place: your book, notes and logins.
+- Use free tools to fill gaps. Our [practice tests](/exams), [flashcards](/flashcards) and [topic pages](/topics) are free.
+
+::: wide printme
+## My weekly study schedule
+
+Print this and fill in your times. Check off each session as you finish it.
+
+- [ ] Monday: ______ (1 hour)
+- [ ] Tuesday: ______ (1 hour)
+- [ ] Wednesday: ______ (1 hour)
+- [ ] Thursday: ______ (1 hour)
+- [ ] Friday: ______ (1 hour or day off)
+- [ ] Saturday: ______ (2 to 3 hours, practice test from week 5 on)
+- [ ] Sunday: ______ (day off or short review)
+
+This week's focus: ______________________________
+
+My two weakest topics right now: ______________________________
+
+Exam date: ______________
+:::
