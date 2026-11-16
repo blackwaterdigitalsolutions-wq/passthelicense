@@ -4,21 +4,24 @@ mark: Work Full Time
 stage: Studying
 order: 2
 updated: 2026-11-16
-summary: A simple 6-week plan built around a full-time job: an hour on weekdays, a longer weekend session, and a printable weekly schedule.
-description: A 6-week insurance exam study plan for people with a full-time job: how to fit in an hour a day, what to cover each week, how to use practice tests, and a printable weekly schedule.
-quick: Plan on about an hour on most weekdays and one longer session on the weekend, for about six weeks. Learn the material in weeks 1 to 4, switch to mostly practice tests in week 5, and keep week 6 light. Protect your sleep. A tired brain does not hold onto anything.
+summary: A simple 6-week plan built around a full-time job: two to three hours on weekdays, a longer weekend session, and a printable weekly schedule.
+description: A 6-week insurance exam study plan for people with a full-time job: how to fit in two to three hours a day, what to cover each week, how to use practice tests, and a printable weekly schedule.
+quick: Plan on two to three hours on most weekdays, split between a lunch break and the evening, plus one longer session on the weekend, for about six weeks. Learn the material in weeks 1 to 4, switch to mostly practice tests in week 5, and keep week 6 light. Protect your sleep. A tired brain does not hold onto anything.
 short: Study plan for working adults
 next: insurance-exam-week-before
 related: how-long-to-study-insurance-exam
 ---
-Most people studying for an insurance exam are not doing it full time. They have a job, a family, or both. That is fine. You do not need eight hours a day. You need a plan you can actually stick to for about six weeks.
+Most people studying for an insurance exam are not doing it full time. They have a job, a family, or both. That is fine. You do not need eight hours a day, but you do need real time. Realistically, that is two to three hours a day if you want to be ready in about six weeks.
 
-[TREVOR: A sentence or two on how you fit studying around work. When in the day did you study, and what made it stick?]
+::: rail quote
+I was working full time when I studied for Life and Health. I studied on my lunch break and again in the evenings. It was a personal goal. I wanted those licenses so I could start a new career, so I kept my head down and grinded through it, knowing there was more waiting for me at the end.
+-- Trevor J. Phillips
+:::
 
 ## The basic weekly rhythm
 
-- **Weekdays:** about 1 hour, most days. Morning before work, lunch break, or right after dinner. Pick one time and keep it.
-- **One weekend day:** a longer session, 2 to 3 hours. This is where you take full practice tests later on.
+- **Weekdays:** 2 to 3 hours, most days. Split it up: your lunch break plus a session in the evening works well. Pick your times and keep them.
+- **One weekend day:** a longer session, 3 to 4 hours. This is where you take full practice tests later on.
 - **One day off a week.** Seriously. You will retain more.
 
 ::: rail box | Find the small minutes
@@ -80,12 +83,12 @@ You will miss days. Everyone does. What matters is not missing a whole week.
 
 Print this and fill in your times. Check off each session as you finish it.
 
-- [ ] Monday: ______ (1 hour)
-- [ ] Tuesday: ______ (1 hour)
-- [ ] Wednesday: ______ (1 hour)
-- [ ] Thursday: ______ (1 hour)
-- [ ] Friday: ______ (1 hour or day off)
-- [ ] Saturday: ______ (2 to 3 hours, practice test from week 5 on)
+- [ ] Monday: ______ (2 to 3 hours)
+- [ ] Tuesday: ______ (2 to 3 hours)
+- [ ] Wednesday: ______ (2 to 3 hours)
+- [ ] Thursday: ______ (2 to 3 hours)
+- [ ] Friday: ______ (2 to 3 hours, or day off)
+- [ ] Saturday: ______ (3 to 4 hours, practice test from week 5 on)
 - [ ] Sunday: ______ (day off or short review)
 
 This week's focus: ______________________________

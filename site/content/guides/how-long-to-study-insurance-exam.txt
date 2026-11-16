@@ -6,7 +6,7 @@ order: 1
 updated: 2026-11-16
 summary: Realistic study timelines for the Life and Health and Property and Casualty exams, what changes the number, and how to know you are ready.
 description: How long to study for the life and health or property and casualty insurance exam: realistic week-by-week timelines, what makes it take longer, and the signs you are ready to schedule.
-quick: Plan on about four to six weeks of steady study for one insurance exam if you study most days. It can be shorter if you study full time and longer if you work a full-time job. The better test is not the calendar but your practice scores across more than one question bank.
+quick: Plan on about four to six weeks for one insurance exam if you study two to three hours most days, even with a full-time job. It can be shorter if you study full time and longer if you study less. The better test is not the calendar but your practice scores across more than one question bank.
 short: How long to study
 next: insurance-exam-study-plan-working-full-time
 related: how-to-get-insurance-license
@@ -21,7 +21,7 @@ I passed every exam I took on the first try. These are the study times, not coun
 - **Property and Casualty:** about 4 weeks. Same approach. It went faster because some of the basics carried over from Life and Health.
 - **SIE:** about 5 weeks. **Series 7:** about 4 weeks, plus a 3-day online class. **Series 66:** about 5 weeks.
 
-[TREVOR: About how many hours a day or a week did you study for Life and Health? And were you working full time then?]
+For Life and Health, I was working full time. I studied on my lunch break and again in the evenings after work, about four to five hours a day.
 
 ::: rail quote
 Do not cram. Pace yourself. Steady study over a few weeks beats long nights right before the exam.
@@ -33,8 +33,8 @@ Do not cram. Pace yourself. Steady study over a few weeks beats long nights righ
 For one insurance exam, most people land somewhere in here:
 
 - **Studying full time, several hours a day:** about 2 to 3 weeks.
-- **Studying most days around a job, an hour or two a day:** about 4 to 6 weeks.
-- **Studying a few days a week:** 6 to 8 weeks or more.
+- **Studying most days around a job, two to three hours a day:** about 4 to 6 weeks.
+- **Studying an hour a day or only a few days a week:** 8 weeks or more.
 
 If your state requires a pre-licensing course, the course hours count toward this, but the course alone is usually not enough. Plan on extra time for practice questions after you finish it.
 

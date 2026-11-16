@@ -25,7 +25,7 @@ Many states require an approved course before you can sit for the exam. The hour
 - **Florida** requires a 60-hour course for life and health.
 - **Ohio** requires 20 hours for life and 20 for accident and health, and the certificate is only good for 180 days.
 - **California** requires a 12-hour ethics and Insurance Code course.
-- **Texas** does not require a course for the general lines license, and **Pennsylvania** dropped its course requirement in 2024.
+- **Texas** does not require a course for the general lines license, and **Pennsylvania** removed its course requirement for first-time applicants (Act 142 of 2024).
 
 If your state requires a course, you will usually need to show the certificate on test day. Some states want a paper copy. Your state page lists what applies to you.
 
@@ -55,7 +55,7 @@ Passing the exam does not license you. You still have to apply, and there is usu
 - You pay a license fee, which is separate from the exam fee.
 - Do not wait. Texas and West Virginia, for example, give you one year from passing to get licensed, or you start over. Virginia gives you 183 days. New York gives you two years.
 
-[TREVOR: Anything about your own application step? How long it took to get your license number after you applied, or anything that slowed it down.]
+When I applied for my licenses, it was all brand new to me. The person I worked alongside got his license many years ago, and the process had changed a lot since then. So it was trial and error on my end, with no real guidance. That is a big reason I wrote this guide.
 
 ## 6. Fingerprints and background check
 
