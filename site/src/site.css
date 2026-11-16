@@ -1135,3 +1135,7 @@ table.compare th,table.compare td{text-align:left;vertical-align:top;padding:10p
 table.compare thead th{font-size:14px;color:var(--muted);border-bottom:2px solid var(--ink)}
 table.compare tbody th{font-weight:700;white-space:nowrap}
 @media (max-width:640px){table.compare{min-width:560px}}
+
+/* Installable app link in the footer (issue #803) */
+.pwa-install[hidden]{display:none}
+.pwa-install .linklike{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}

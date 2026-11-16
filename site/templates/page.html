@@ -67,9 +67,11 @@
       </form>
       <p class="nl-status" data-nl-status role="status" aria-live="polite" hidden></p>
     </div>
+    <p class="fine pwa-install" data-pwa-install hidden></p>
     <p class="fine">&copy; <span data-year>{year}</span> Pass the License. A {bw_credit_footer} site.</p>
   </div>
 </footer>
+<script defer src="{p}assets/pwa.js"></script>
 {qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";window.PTL_FEEDBACK_ENDPOINT="{FEEDBACK_ENDPOINT}";
 (function(){var header=document.querySelector('header.top'),button=header&&header.querySelector('.menu-btn'),nav=header&&header.querySelector('nav.main');
 if(!button||!nav)return;
