@@ -32,7 +32,9 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     // the list: every guide has a cover picture, kicker, serif title, summary and reading time, and links to a real page
     const rows=page.locator('.gf-row');
     const n=await rows.count();
-    assert.equal(n,4,label+': four guides listed');
+    // every guide file not starting with '_' is listed
+    const want=require('node:fs').readdirSync(require('node:path').join(__dirname,'..','site','content','guides')).filter(f=>f.endsWith('.txt')&&!f.startsWith('_')).length;
+    assert.equal(n,want,label+': all '+want+' guides listed');
     for(let i=0;i<n;i++){
       const r=rows.nth(i);
       assert.equal(await r.locator('.gf-thumb svg[aria-hidden="true"]').count(),1,label+': row '+i+' picture');
@@ -42,7 +44,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       assert.match(await r.locator('.gf-meta').textContent(),/\d+ min read/,label+': row '+i+' reading time');
       assert.equal(await reachable(await r.getAttribute('href')),200,label+': row '+i+' link');
     }
-    assert.deepEqual(await page.locator('.gf-stage').allTextContents(),['Exam week','After the exam'],label+': stage headings');
+    assert.deepEqual(await page.locator('.gf-stage').allTextContents(),['Getting started','Studying','Exam week','After the exam'],label+': stage headings');
     // the rail: four path stops that link to guides, the author, and two working tools
     const stops=page.locator('.gf-path li');
     assert.equal(await stops.count(),4,label+': exam path stops');
