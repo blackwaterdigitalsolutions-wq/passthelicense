@@ -87,7 +87,7 @@ SAMPLE_IDS = {'Insurance': SAMPLE_ID, 'Securities': 'S6-017'}
 LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 23, 2026', 'terms.html': 'October 14, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2',
               'source-serif-4-latin-600-normal.woff2', 'source-serif-4-latin-700-normal.woff2']  # serif: Guides headlines
-IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
+IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
 OG_DIR = os.path.join(SRC, 'og')
 OG_FILES = set(os.listdir(OG_DIR)) if os.path.isdir(OG_DIR) else set()
 # Pass the License logo files (Check Seal, brand/pass-the-license/), copied to /assets/
@@ -1588,12 +1588,34 @@ if OG_FILES:
     for f in OG_FILES: shutil.copy(os.path.join(OG_DIR, f), os.path.join(DIST, 'assets', 'og', f))
 for f in BRAND_FILES:
     shutil.copy(os.path.join(SRC, 'img', f), os.path.join(DIST, 'assets', f))
-# web app manifest: name and icons for "Add to Home Screen" on phones
+# Installable web app (issue #803): manifest, offline page, service worker and its registration script.
 open(os.path.join(DIST, 'site.webmanifest'), 'w').write(json.dumps({
-    'name': 'Pass the License', 'short_name': 'Pass the License', 'start_url': '/', 'display': 'browser',
+    'id': '/', 'name': 'Pass the License', 'short_name': 'Pass the License',
+    'description': 'Free practice tests for insurance and securities licensing exams.',
+    'start_url': '/', 'scope': '/', 'display': 'standalone', 'lang': 'en-US', 'categories': ['education'],
     'background_color': '#ffffff', 'theme_color': '#1d2b6b',
-    'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
-              {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=2) + '\n')
+    'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+              {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+              {'src': '/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, indent=2) + '\n')
+# The offline page is self-contained (inline styles, root links) because the service worker serves it at any URL.
+OFFLINE_HTML = (
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    '<meta name="robots" content="noindex"><meta name="theme-color" content="#1d2b6b"><title>You are offline | Pass the License</title>'
+    '<style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#14183a;line-height:1.5}'
+    'main{max-width:34rem;margin:0 auto;padding:12vh 20px 40px}h1{font-size:1.6rem;margin:0 0 12px}'
+    'a.btn{display:inline-block;margin-top:12px;padding:12px 18px;border-radius:10px;background:#1d2b6b;color:#fff;text-decoration:none;font-weight:700}'
+    '@media (prefers-color-scheme:dark){body{background:#0d1330;color:#e9ecff}a.btn{background:#ffe14d;color:#14183a}}</style></head>'
+    '<body><main><h1>You are offline</h1>'
+    '<p>This page was not saved on your device. Pages, practice tests and flashcards you opened while online still work without a connection.</p>'
+    '<p>Reconnect and try again, or go back to a page you have already opened.</p>'
+    '<a class="btn" href="/">Back to the home page</a></main></body></html>\n')
+open(os.path.join(DIST, 'offline.html'), 'w').write(OFFLINE_HTML)
+with open(os.path.join(SRC, 'sw.js'), encoding='utf-8') as _fh: _sw_src = _fh.read()
+import hashlib
+_sw_version = hashlib.sha256((_sw_src + OFFLINE_HTML).encode('utf-8')).hexdigest()[:10]
+open(os.path.join(DIST, 'sw.js'), 'w').write(_sw_src.replace('__VERSION__', _sw_version))
+with open(os.path.join(SRC, 'pwa.js'), encoding='utf-8') as _fh:
+    with open(os.path.join(DIST, 'assets', 'pwa.js'), 'w', encoding='utf-8') as _out: _out.write(jsmin.minify(_fh.read()))
 if os.path.exists(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot'])):
     shutil.copy(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot']), os.path.join(DIST, 'assets', GUIDE_AUTHOR['headshot']))
 for g in GUIDES:  # guide PDFs (issue #206); no ads in PDFs
@@ -1743,6 +1765,10 @@ headers_content = (
     "  Permissions-Policy: geolocation=(), microphone=(), camera=()\n"
     "  Cross-Origin-Opener-Policy: same-origin\n"
     "  Content-Security-Policy: " + "; ".join(f"{k} {v}".strip() for k, v in CSP_DIRECTIVES) + ";\n"
+    "\n/sw.js\n"
+    "  Cache-Control: no-cache\n"
+    "\n/site.webmanifest\n"
+    "  Content-Type: application/manifest+json\n"
 )
 open(os.path.join(DIST, '_headers'), 'w').write(headers_content)
 
