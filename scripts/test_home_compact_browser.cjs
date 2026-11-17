@@ -13,7 +13,9 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Local bu
   const text=await page.locator('body').innerText();
   assert.equal(/Or go straight to/i.test(text),false,'the "Or go straight to a practice test" line is gone');
   assert.equal(await page.locator('.hero').getByText(/Coming soon|More exams on the way/i).count(),0,'no coming-soon line in the hero');
-  assert.ok(await page.locator('#exams .xsoon').count()>=1,'coming-soon exams are still listed once, under the cards');
+  // Once every exam is live (issue #773) there is nothing left to list, and no empty coming-soon heading may remain.
+  const soon=await page.locator('#exams .xsoon').count();
+  assert.ok(soon>=1||(await page.locator('#exams').getByText(/Coming soon/i).count())===0,'coming-soon exams are listed once under the cards, or the section is gone');
   assert.equal(await page.locator('#exams a[href="/exams"]').count(),1,'the cards section links to the full exam list');
   // every exam in the hero picker is also reachable from the cards
   const picker=await page.locator('.state-pick input[name=exam]').evaluateAll(els=>els.map(el=>el.value));
