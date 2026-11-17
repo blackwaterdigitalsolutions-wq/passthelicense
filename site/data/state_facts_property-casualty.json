@@ -562,7 +562,7 @@
     },
     "NC": {
       "verified": "2026-10-17",
-      "dept": {"name": "North Carolina Department of Insurance", "url": "https://www.ncdoi.gov/licensees/agent-and-adjuster-licensing/become-insurance-agent/prelicensing"},
+      "dept": {"name": "North Carolina Department of Insurance", "url": "https://www.ncdoi.gov/licensees/insurance-producer-and-adjuster-licensing"},
       "summary": "North Carolina gives property and casualty as separate two-part Pearson VUE exams, $45 per attempt. Since October 2025, pre-licensing education no longer has to come before the exam.",
       "facts": [
         {"label": "Exam provider", "value": "Pearson VUE", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"},
@@ -624,7 +624,7 @@
     },
     "VA": {
       "verified": "2026-10-17",
-      "dept": {"name": "Virginia Bureau of Insurance", "url": "https://appspre.scc.virginia.gov/boi/pro/index.aspx"},
+      "dept": {"name": "Virginia Bureau of Insurance", "url": "https://www.scc.virginia.gov/pages/Bureau-of-Insurance"},
       "summary": "Virginia's property and casualty exam (11-03) has 135 scored questions in 2.5 hours and costs $35 through Prometric. The property and casualty license includes personal lines, so you do not apply for both.",
       "facts": [
         {"label": "Exam provider", "value": "Prometric", "source": "Prometric, Virginia Bureau of Insurance Licensing Information Bulletin (Dec 2024)", "url": "https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf"},
