@@ -177,7 +177,7 @@
     },
     "NC": {
       "verified": "2026-10-07",
-      "dept": {"name": "North Carolina Department of Insurance", "url": "https://www.ncdoi.gov/licensees/agent-and-adjuster-licensing/become-insurance-agent/prelicensing"},
+      "dept": {"name": "North Carolina Department of Insurance", "url": "https://www.ncdoi.gov/licensees/insurance-producer-and-adjuster-licensing"},
       "summary": "Since October 1, 2025, North Carolina no longer requires pre-licensing education to be finished before the exam. Life and accident and health are separate Pearson VUE exams, and every license requirement must be finished within six months of applying.",
       "facts": [
         {"label": "Exam provider", "value": "Pearson VUE", "source": "NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)", "url": "https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open"},
@@ -238,7 +238,7 @@
     },
     "VA": {
       "verified": "2026-10-08",
-      "dept": {"name": "Virginia Bureau of Insurance", "url": "https://appspre.scc.virginia.gov/boi/pro/index.aspx"},
+      "dept": {"name": "Virginia Bureau of Insurance", "url": "https://www.scc.virginia.gov/pages/Bureau-of-Insurance"},
       "summary": "Virginia exams are given by Prometric. The combined life, annuities and health exam costs the same $35 as a single-line exam. After a third failed attempt, state law sets a 30-day wait before you can test again.",
       "facts": [
         {"label": "Exam provider", "value": "Prometric", "source": "Prometric, Virginia Bureau of Insurance Licensing Information Bulletin", "url": "https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf"},

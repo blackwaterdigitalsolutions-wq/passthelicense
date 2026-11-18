@@ -8,6 +8,8 @@ Writes a Markdown report to source-report.md and prints a summary.
     timed out. Many state legislature sites block automated requests from
     cloud servers, so these are warnings to spot-check, not failures.
   - OK: everything else that loads.
+  - URLs listed in scripts/source_known_ok.txt (checked live by hand) are
+    reported as verified by hand instead of BROKEN or BLOCKED.
 
 Exit 1 if anything is BROKEN, else 0.
 Run from the repo root: python3 scripts/check_sources.py
@@ -35,12 +37,21 @@ KNOWN_OK_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'source
 
 
 def load_known_ok(path=KNOWN_OK_FILE):
-    """URL -> date checked by hand, for pages that 404 only to the checker."""
+    """URL -> date checked by hand, for pages that error or block the
+    automated checker but load fine in a normal browser.
+
+    Lines are 'URL date'. A '#' starts a comment only at the start of a
+    line: URLs themselves may contain a '#' fragment, which is part of
+    the URL and must be kept.
+    """
     known = {}
     try:
         with open(path, encoding='utf-8') as f:
             for line in f:
-                parts = line.split('#', 1)[0].split()
+                line = line.strip()
+                if not line or line.startswith('#'):
+                    continue
+                parts = line.split()
                 if parts:
                     known[parts[0]] = parts[1] if len(parts) > 1 else '?'
     except FileNotFoundError:
@@ -101,9 +112,9 @@ def main():
     with ThreadPoolExecutor(max_workers=12) as pool:
         results = list(pool.map(check, sorted(urls)))
     known = load_known_ok()
-    hand = [r for r in results if r[1] == 'BROKEN' and r[0] in known]
+    hand = [r for r in results if r[1] in ('BROKEN', 'BLOCKED') and r[0] in known]
     broken = [r for r in results if r[1] == 'BROKEN' and r[0] not in known]
-    blocked = [r for r in results if r[1] == 'BLOCKED']
+    blocked = [r for r in results if r[1] == 'BLOCKED' and r[0] not in known]
 
     lines = [f'Checked {len(results)} unique source URLs: '
              f'{len(results) - len(broken) - len(blocked) - len(hand)} OK, '
@@ -114,7 +125,7 @@ def main():
         lines += [f'| {u} | {c} | {", ".join(urls[u])} |' for u, _, c in broken]
         lines.append('')
     if hand:
-        lines += ['## Error to the checker, verified live by hand (scripts/source_known_ok.txt)', '',
+        lines += ['## Error or blocked to the checker, verified live by hand (scripts/source_known_ok.txt)', '',
                   '| URL | Result | Checked | Used by |', '|---|---|---|---|']
         lines += [f'| {u} | {c} | {known[u]} | {", ".join(urls[u])} |' for u, _, c in hand]
         lines.append('')
