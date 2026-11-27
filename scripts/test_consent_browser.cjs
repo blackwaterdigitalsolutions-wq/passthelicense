@@ -9,7 +9,9 @@ const origin = process.env.PTL_TEST_ORIGIN || 'http://127.0.0.1:8765';
 // the real CMP does and runs later pushes immediately.
 function fakeCmp(applies) {
   window.__revoked = 0;
-  window.__tcfapi = (cmd, ver, cb) => { if (cmd === 'getTCData') cb({ gdprApplies: applies }, true); };
+  window.__tcfapi = (cmd, ver, cb) => {
+    if (cmd === 'getTCData' || cmd === 'addEventListener') cb({ gdprApplies: applies, eventStatus: 'cmpuishown', purpose: { consents: {} } }, true);
+  };
   const fc = window.googlefc;
   fc.showRevocationMessage = () => { window.__revoked++; };
   const run = (item) => {

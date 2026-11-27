@@ -43,17 +43,52 @@ POSTHOG_HOST = 'https://us.i.posthog.com'
 POSTHOG_SCRIPT = ('<!-- PostHog -->\n'
              '<script>\n'
              '    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);\n'
-             f"    posthog.init('{POSTHOG_KEY}', {{\n"
-             f"        api_host: '{POSTHOG_HOST}',\n"
-             "        defaults: '2026-08-30',\n"
-             '    })\n'
+             # Issue #853: init (which is what fetches PostHog's script) runs through ptlPosthogInit.
+             # Outside the consent regions it runs right away, as before. Inside them consent.js
+             # runs it only after the visitor consents through the CMP.
+             '    window.ptlPosthogInit = function () {\n'
+             '        if (window.ptlPosthogStarted) return;\n'
+             '        window.ptlPosthogStarted = true;\n'
+             f"        posthog.init('{POSTHOG_KEY}', {{\n"
+             f"            api_host: '{POSTHOG_HOST}',\n"
+             "            defaults: '2026-08-30',\n"
+             '        });\n'
+             '    };\n'
+             '    if (!window.ptlConsentRegion) window.ptlPosthogInit();\n'
              '</script>')
 GA_MEASUREMENT_ID = 'G-2CVVR2BTSH'
+# EEA/UK consent for analytics (issue #853). Two signals, both set before any tracker runs:
+# 1. GA4 Google Consent Mode: storage defaults to denied only for visitors Google places in
+#    CONSENT_COUNTRIES (by IP), so GA4 sends cookieless pings there until consent.js reports consent.
+#    Everywhere else there is no default, so US visitors are measured exactly as before.
+# 2. ptlConsentRegion, a guess from the browser time zone (no request, nothing stored), decides whether
+#    PostHog starts right away or waits for consent. It errs wide: any Europe/ zone, EU and UK overseas
+#    zones, and UTC or an unknown zone all count, and the CMP's own gdprApplies answer then settles it.
+# Keep CONSENT_COUNTRIES in step with the regions the AdSense consent message targets.
+CONSENT_COUNTRIES = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
+                     'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+                     'IS', 'LI', 'NO', 'GB', 'CH',
+                     'AX', 'GF', 'GP', 'MQ', 'RE', 'YT', 'MF', 'GI', 'JE', 'GG', 'IM']
+CONSENT_TZ_EXTRA = ['Asia/Nicosia', 'Asia/Famagusta', 'Atlantic/Azores', 'Atlantic/Madeira', 'Atlantic/Canary',
+                    'Atlantic/Reykjavik', 'Atlantic/Faroe', 'Arctic/Longyearbyen', 'America/Cayenne',
+                    'America/Guadeloupe', 'America/Martinique', 'America/Marigot', 'America/St_Barthelemy',
+                    'Indian/Reunion', 'Indian/Mayotte', 'UTC', 'GMT']
+CONSENT_HEAD = ('<script>\n'
+                '(function () {\n'
+                '    var tz = "";\n'
+                '    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}\n'
+                f'    var extra = {json.dumps(CONSENT_TZ_EXTRA)};\n'
+                "    window.ptlConsentRegion = !tz || tz.indexOf('Europe/') === 0 || tz.indexOf('Etc/') === 0 || extra.indexOf(tz) !== -1;\n"
+                '})();\n'
+                '</script>')
 GA_SCRIPT = ('<!-- Google tag (gtag.js) -->\n'
              f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>\n'
              '<script>\n'
              'window.dataLayer = window.dataLayer || [];\n'
              'function gtag(){dataLayer.push(arguments);}\n'
+             "gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', "
+             f"analytics_storage: 'denied', wait_for_update: 500, region: {json.dumps(CONSENT_COUNTRIES)}}});\n"
+             "gtag('set', 'ads_data_redaction', true);\n"
              "gtag('js', new Date());\n"
              f"gtag('config', '{GA_MEASUREMENT_ID}');\n"
              '</script>')
@@ -515,7 +550,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     return template('page.html', title=e(title), desc=e(desc),
                     robots_or_canonical='<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">',
                     canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
-                    GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
+                    CONSENT_HEAD=CONSENT_HEAD, GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
                     col_states=col_states, col_topics=col_topics, year=TODAY.year,
                     col_guides=(f'<a href="{p}guides/index.html">Guides</a>' if GUIDES_LIVE else '') +
                     (f'<a href="{p}flashcards/index.html">Flashcards</a><a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else ''),
