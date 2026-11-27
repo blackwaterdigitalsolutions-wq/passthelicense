@@ -45,6 +45,7 @@ jobs:
           node scripts/test_applicability.cjs
           node scripts/test_history.cjs
           node scripts/test_results_copy.cjs
+          node scripts/test_planner.cjs
           node scripts/test_subscribe_sync.mjs
           node scripts/test_api_handlers.mjs
           python3 scripts/test_api_schema.py

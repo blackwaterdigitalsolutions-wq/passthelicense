@@ -419,7 +419,7 @@ FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel=
 MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/>'
         '<circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/>'
         '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-STUDY_NAV = [('topics.html', 'Study topics')] + \
+STUDY_NAV = [('topics.html', 'Study topics'), ('study-plan.html', 'Study plan')] + \
             ([('flashcards/index.html', 'Flashcards'), ('glossary/index.html', 'Glossary')] if FC_LIVE else []) + \
             ([('guides/index.html', 'Guides')] if GUIDES_LIVE else [])
 MAIN = EXAMS[0]
@@ -498,6 +498,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
     if 'data-study-layout' in body:
         qjs += f'<script defer src="{p}assets/study-layout.js"></script>\n'
+    if 'data-planner' in body:  # study plan generator (issue #848); the plan data loads from the page itself
+        qjs += f'<script defer src="{p}assets/plan-data.js"></script>\n<script defer src="{p}assets/planner.js"></script>\n'
     if 'data-glossary' in body:  # search, exam filter and the A-Z / By topic switch (issue #467)
         qjs += f'<script defer src="{p}assets/glossary.js"></script>\n'
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
@@ -827,13 +829,15 @@ def study_rail(p, x, lines=None):
                   '<button class="btn ghost" type="submit">Go to state practice</button></form>')
     topics = ''.join(f'<li><a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}</a></li>'
                      for t in TOPICS if t['line'] in (lines or x['lines']))
-    return picker + f'<nav aria-label="Study topics"><h2>Study topics</h2><ul>{topics}</ul></nav>'
+    plan = f'<p class="rail-plan"><a href="/study-plan?exam={x["slug"]}">Build a study plan</a></p>'
+    return picker + f'<nav aria-label="Study topics"><h2>Study topics</h2><ul>{topics}</ul></nav>' + plan
 
 
 def securities_rail(d, p=''):
     links = ''.join(f'<li><a href="{p}{path}">{e(k)}: {e(d["functions"][k]["name"])}</a></li>'
                     for k, path in d['function_pages'].items())
-    return f'<nav aria-label="Exam sections"><h2>Study sections</h2><ul>{links}</ul></nav>'
+    plan = f'<p class="rail-plan"><a href="/study-plan?exam={d["slug"]}">Build a study plan</a></p>'
+    return f'<nav aria-label="Exam sections"><h2>Study sections</h2><ul>{links}</ul></nav>' + plan
 
 
 def test_page(fname, x, lines, label, h1, title, desc, intro):
@@ -1212,10 +1216,47 @@ FILES['contact.html'] = page('contact.html', 'Contact | Pass the License', 'Cont
 
 # ---------------------------------------------------------------- move progress (issue #296)
 _fcp = ''.join(f'<li data-fc-deck="{e(d["slug"])}" data-total="{len(d["cards"])}" hidden>{e(d["name"])}: <span data-fc-out></span></li>' for d in FC_LIVE)
-body = body_template('progress.html', crumbs=crumbs('', [(None, 'Move your progress')]), fc_progress=_fcp)
+body = body_template('progress.html', crumbs=crumbs('', [(None, 'Move your progress')]), fc_progress=_fcp, p='')
 FILES['progress.html'] = page('progress.html', 'Move Your Progress to Another Device | Pass the License',
     'Save your Pass the License practice progress to a file and load it on another phone or computer. No account needed.',
     body, '', [crumb_schema([('progress.html', 'Move your progress')])])
+
+# ---------------------------------------------------------------- study plan (issue #848)
+# Exam topics, their weights and the question IDs in each, so the planner can size topics and read the
+# on-device missed list. IDs only (no question text), so this file is small and safe to cache.
+def _plan_exams():
+    out = []
+    for x in EXAMS:
+        gen = [q for q in GEN if q['line'] in x['lines']]
+        tops = []
+        for t in TOPICS:
+            if t['line'] in x['lines']:
+                ids = [q['id'] for q in gen if q['sec'] == t['sec'] and q['line'] == t['line']]
+                tops.append({'id': t['slug'], 'name': f"{t['line']}: {t['sec']}" if len(x['lines']) > 1 else t['sec'],
+                             'w': len(ids), 'n': len(ids), 'url': f"/topics/{t['slug']}", 'ids': ids})
+        sids = [q['id'] for q in STATEQ if q['x'] == x['slug']]
+        if sids and tops:  # one block for the visitor's own state, sized like an average topic
+            tops.append({'id': 'state-law', 'name': 'State law for your state', 'w': max(1, round(sum(t['w'] for t in tops) / len(tops))),
+                         'n': len(sids), 'url': f"/states#{x['slug']}", 'ids': sids})
+        fc = next((d for d in FC_DECKS if d['slug'] == x['slug'] and d['cards'] and d['live']), None)
+        out.append({'slug': x['slug'], 'name': x['name'], 'url': '/' + x['page'].removesuffix('.html'),
+                    'fc': f"/flashcards/{x['slug']}" if fc else '', 'topics': tops})
+    for d in LIVE_SECURITIES:
+        tops = []
+        for k, f in d['functions'].items():
+            ids = [q['id'] for q in d['qs'] if q['sec'] == k]
+            pg = d.get('function_pages', {}).get(k)
+            tops.append({'id': k, 'name': f"{k}: {f['name']}", 'w': f['count'], 'n': len(ids),
+                         'url': '/' + pg.removesuffix('.html') if pg else '/' + d['page'].removesuffix('.html'), 'ids': ids})
+        fc = next((c for c in FC_DECKS if c['slug'] == d['slug'] and c['cards'] and c['live']), None)
+        out.append({'slug': d['slug'], 'name': d['name'], 'url': '/' + d['page'].removesuffix('.html'),
+                    'fc': f"/flashcards/{d['slug']}" if fc else '', 'topics': tops})
+    return [e_ for e_ in out if e_['topics']]
+PLAN_EXAMS = _plan_exams()
+body = body_template('study_plan.html', crumbs=crumbs('', [(None, 'Study plan')]), p='')
+FILES['study-plan.html'] = page('study-plan.html', 'Free Study Plan Generator for Your Licensing Exam | Pass the License',
+    'Pick your exam and exam date to get a day-by-day study plan across the exam topics. No account needed; the plan stays on your device.',
+    body, 'study-plan.html', [crumb_schema([('study-plan.html', 'Study plan')])])
 
 # ---------------------------------------------------------------- legal
 upd = f"{TODAY.strftime('%B')} {TODAY.day}, {TODAY.year}"
@@ -1612,6 +1653,12 @@ with open(os.path.join(SRC, 'glossary.js'), encoding='utf-8') as _fh:  # glossar
     _gl_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'glossary.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_gl_src))
+with open(os.path.join(SRC, 'planner.js'), encoding='utf-8') as _fh:  # study plan generator (issue #848)
+    _pl_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'planner.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_pl_src))
+with open(os.path.join(DIST, 'assets', 'plan-data.js'), 'w', encoding='ascii') as _fh:
+    _fh.write('window.PTL_PLAN=' + json.dumps({'exams': PLAN_EXAMS}, ensure_ascii=True, separators=(',', ':')) + ';\n')
 shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.js'))
 # Rollbar error tracking (Trevor's call, 2026-11-10): the documented snippet,
 # copied verbatim (see the header comment in site/src/rollbar.js).
