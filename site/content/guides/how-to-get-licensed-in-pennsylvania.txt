@@ -1,0 +1,50 @@
+title: How to Get a Pennsylvania Life and Health Insurance License | Pass the License
+h1: How to Get a Pennsylvania Life and Health Insurance License
+mark: Pennsylvania
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Pennsylvania path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Pennsylvania life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Pennsylvania tests life and accident and health as two separate PSI exams, each with its own fee. Fingerprinting comes last: you register with IdentoGO only after you pass and apply.
+short: Pennsylvania license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Pennsylvania. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [Pennsylvania Insurance Department](https://www.pa.gov/agencies/insurance/licensing/licensees) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Pennsylvania Insurance Department](https://www.pa.gov/agencies/insurance/licensing/licensees) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** PSI. Schedule on the PID PSI site or at 1-888-818-5822. ([source](https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process))
+- **Exam fee:** $45 per exam. Life and accident and health are separate exams. ([source](https://test-takers.psiexams.com/api/content/bulletin/7286))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/7286))
+- **Retakes:** No limit on attempts. You cannot retest the same day. ([source](https://test-takers.psiexams.com/api/content/bulletin/7286))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required for new resident licenses, at an IdentoGO center. Register only after you pass the exam and apply. ([source](https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process))
+
+## 4. Apply for the license
+
+- **License fee:** $55 for a Pennsylvania resident. ([source](https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** At least 24 credit hours to maintain the license. ([source](https://test-takers.psiexams.com/api/content/bulletin/7286))
+- **License term and renewal:** Two-year term. Renewal is $55 for a resident, or $165 for a lapsed license, and you renew online through Sircon or NIPR. A late renewal starts a one-year lapsed period. ([source](https://www.pa.gov/agencies/insurance/licensing/licensees/apply-for-or-renew-your-producer-agent-license))
+
+## Practice for the Pennsylvania exam
+
+Practice with Pennsylvania state law questions in the [Pennsylvania Life and Health practice exam](/states/pennsylvania-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Pennsylvania Insurance Department](https://www.pa.gov/agencies/insurance/licensing/licensees)
+- [PID, Initial Insurance Producer Licensing Process](https://www.pa.gov/agencies/insurance/licensing/licensees/initial-insurance-producer-licensing-process)
+- [PSI, Pennsylvania Insurance Candidate Information Bulletin (Jan 2026)](https://test-takers.psiexams.com/api/content/bulletin/7286)
+- [Pennsylvania Insurance Department, Apply for or Renew Your Producer/Agent License](https://www.pa.gov/agencies/insurance/licensing/licensees/apply-for-or-renew-your-producer-agent-license)

@@ -1,0 +1,56 @@
+title: How to Get a Florida Life and Health Insurance License | Pass the License
+h1: How to Get a Florida Life and Health Insurance License
+mark: Florida
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Florida path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Florida life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Florida's 2-15 Health and Life (including Annuities and Variable Contracts) license requires 60 hours of approved pre-licensing study. The exam is taken in person at a Pearson VUE test center, and a passing score is good for one year.
+short: Florida license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Florida. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [Florida Department of Financial Services](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/qualifications) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 60-hour approved life and health course (including variable annuities), completed within 4 years of applying. ([source](https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-15-resident-health-life-agent-license.pdf))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a physical test center only (no online proctoring for new reservations). ([source](https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams))
+- **Exam fee:** $44, paid to the exam vendor. ([source](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees))
+- **Passing score:** 70 percent. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf))
+- **Questions:** 150 scored questions plus 15 pretest questions on the 2-15 Health and Life exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121003.pdf))
+- **Time limit:** 2 hours, 45 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf))
+- **Retakes:** Up to 5 attempts at the same exam in a 12-month period. ([source](https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required. $52.50, paid to the fingerprinting vendor. ([source](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees))
+
+## 4. Apply for the license
+
+- **Application fee:** $50, plus a $5 license ID fee. ([source](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees))
+- **Score valid for:** 1 year from the date you pass. ([source](https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years, due by the end of your birth month. ([source](https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-15-resident-health-life-agent-license.pdf))
+- **Keeping the license active:** The license stays in force as long as an insurer keeps you appointed. Appointments renew every 24 months in your birth month, and a license expires after 48 months without an appointment. ([source](https://myfloridacfo.com/division/agents/licensing/faq))
+
+## Practice for the Florida exam
+
+Practice with Florida state law questions in the [Florida Life and Health practice exam](/states/florida-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Florida Department of Financial Services](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/qualifications)
+- [Florida DFS, Examinations](https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams)
+- [Pearson VUE, Florida Insurance Examination Content Outlines](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121003.pdf)
+- [Pearson VUE, Florida Insurance Candidate Handbook (Aug 2024)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf)
+- [Florida DFS, Fees and Payment Methods](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees)
+- [Florida DFS, 2-15 Resident Health and Life license requirements](https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-15-resident-health-life-agent-license.pdf)
+- [Florida Department of Financial Services, Licensing FAQ](https://myfloridacfo.com/division/agents/licensing/faq)

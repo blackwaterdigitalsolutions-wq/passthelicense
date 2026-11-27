@@ -1,0 +1,35 @@
+{
+  "_about": "Extra sourced facts for the how-to-get-licensed state guides (issue #844). scripts/gen_state_guides.py combines these with site/data/state_facts.json. Each fact needs a label, a section (fingerprints, apply or renew), a value, a source name and an official source URL. Plain ASCII only. Anything not found on an official page goes in gaps, not in a fact, and is left out of the guide.",
+  "states": {
+    "CA": {
+      "extra": [
+        {"label": "License renewal fee", "section": "renew", "value": "$188 for a Life-Only or Accident and Health agent license", "source": "California Department of Insurance, Licensing Fees", "url": "https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm"}
+      ],
+      "gaps": ["License term: the CDI fee page does not state it for a life agent license. Find it on the CDI renewal requirements page for Life and Accident and Health agents."]
+    },
+    "TX": {
+      "extra": [
+        {"label": "License term and renewal", "section": "renew", "value": "Two-year term. Renew on Sircon.com for $50, plus a $25 late fee if you miss the deadline. TDI renews the license only after both your continuing education and the fee are complete.", "source": "Texas Department of Insurance, Life, accident, and health agent license management", "url": "https://www.tdi.texas.gov/agent/life-agent-manage.html"}
+      ],
+      "gaps": []
+    },
+    "FL": {
+      "extra": [
+        {"label": "Keeping the license active", "section": "renew", "value": "The license stays in force as long as an insurer keeps you appointed. Appointments renew every 24 months in your birth month, and a license expires after 48 months without an appointment.", "source": "Florida Department of Financial Services, Licensing FAQ", "url": "https://myfloridacfo.com/division/agents/licensing/faq"}
+      ],
+      "gaps": ["Fee to renew an appointment: the FAQ gives a $60 statutory appointment fee and a $25 late fee, paid by the appointing company; confirm the current amounts on the Fees page."]
+    },
+    "NY": {
+      "extra": [
+        {"label": "How to renew", "section": "renew", "value": "Renew online in NY LINX, up to 180 days before the license expires. Finish your continuing education first. An expired license cannot be renewed, and if you have been inactive more than 2 years you need an appointment from a New York licensed insurer before renewal is available.", "source": "New York Department of Financial Services, Renew a License", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/renewal_of_license"}
+      ],
+      "gaps": ["Fingerprints and background check: not stated on the DFS FAQ page. Check the DFS resident license application instructions.", "Renewal fee: not listed on the DFS renewal page. Check the DFS fee schedule."]
+    },
+    "PA": {
+      "extra": [
+        {"label": "License term and renewal", "section": "renew", "value": "Two-year term. Renewal is $55 for a resident, or $165 for a lapsed license, and you renew online through Sircon or NIPR. A late renewal starts a one-year lapsed period.", "source": "Pennsylvania Insurance Department, Apply for or Renew Your Producer/Agent License", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/apply-for-or-renew-your-producer-agent-license"}
+      ],
+      "gaps": ["Pre-licensing education: state_facts.json marks the no-course-required fact Secondary (fiscal note only). The guide leaves it off until the enacted Act is confirmed on an official page."]
+    }
+  }
+}

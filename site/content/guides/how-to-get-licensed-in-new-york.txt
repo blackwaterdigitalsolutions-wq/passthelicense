@@ -1,0 +1,55 @@
+title: How to Get a New York Life and Health Insurance License | Pass the License
+h1: How to Get a New York Life and Health Insurance License
+mark: New York
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The New York path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a New York life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: New York's combined life, accident, and health agent license takes 40 hours of pre-licensing education and a 150-question PSI exam. New York's continuing education rules also differ from most states: 15 credits per licensing period, with set hours on insurance law, ethics, and diversity.
+short: New York license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in New York. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [New York State Department of Financial Services](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 40 hours for life, accident and health combined. 20 hours for life only or accident and health only. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/prelicensing_education))
+
+## 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
+- **Exam fee:** $40, forfeited if you do not test within 1 year. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
+- **Exam length:** Combined life, accident and health: 150 questions in 2.5 hours. Life or accident and health alone: 100 questions in 2 hours. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
+- **Retakes:** No new appointment on the same day. Call PSI the next day; you may retest as soon as the following day. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [New York State Department of Financial Services](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers) what your application needs.
+
+## 4. Apply for the license
+
+- **License fee:** $80. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/fee_schedules/life))
+- **Exam valid for:** Apply within 2 years of the exam. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_la_lb_inst))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 15 credits per licensing period, including 1 hour of insurance law, 1 hour of ethics, and 1 hour of diversity, inclusion, and elimination of bias. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/continuing_education))
+- **How to renew:** Renew online in NY LINX, up to 180 days before the license expires. Finish your continuing education first. An expired license cannot be renewed, and if you have been inactive more than 2 years you need an appointment from a New York licensed insurer before renewal is available. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/renewal_of_license))
+
+## Practice for the New York exam
+
+Practice with New York state law questions in the [New York Life and Health practice exam](/states/new-york-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [New York State Department of Financial Services](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers)
+- [PSI, New York Insurance Candidate Information Bulletin](https://test-takers.psiexams.com/api/content/bulletin/7228)
+- [NY DFS, Life/A&H Agents and Broker Fee Schedules](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/fee_schedules/life)
+- [NY DFS, Agent and Broker Prelicensing Education](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/prelicensing_education)
+- [NY DFS, Licensing Application Instructions (LA/LB)](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_la_lb_inst)
+- [NY DFS, Continuing Education](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/continuing_education)
+- [New York Department of Financial Services, Renew a License](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/renewal_of_license)
