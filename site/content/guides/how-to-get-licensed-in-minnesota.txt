@@ -1,0 +1,52 @@
+title: How to Get a Minnesota Life and Health Insurance License | Pass the License
+h1: How to Get a Minnesota Life and Health Insurance License
+mark: Minnesota
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The Minnesota path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Minnesota life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Minnesota requires 20 hours of pre-licensing education per line before your first exam. The combined life, accident and health exam takes 3 hours, and a passing result is valid for three years.
+short: Minnesota license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Minnesota. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Minnesota Department of Commerce](https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 20 hours per line of authority for first-time applicants. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+
+## 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+- **Exam fee:** $45 for the combined life, accident and health exam. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+- **Exam length:** Combined life, accident and health: 3 hours. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+- **Retakes:** You cannot book a new exam on the same day you test. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required. Electronic fingerprinting at a PSI site costs $66.75. ([source](https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp))
+
+## 4. Apply for the license
+
+- **Result valid for:** Three years from the exam date. ([source](https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp))
+- **License fee:** $50 per line of authority for an initial individual license. A technology surcharge of up to $40 can also apply. ([source](https://www.revisor.mn.gov/statutes/cite/60K.55))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours each licensing period, including 3 hours of ethics. ([source](https://www.revisor.mn.gov/statutes/cite/60K.56))
+- **License term and renewal:** Two-year term. An individual license expires on the last day of your birth month, and the renewal fee is $50 per line of authority. ([source](https://mn.gov/elicense/a-z/?id=1083-231667))
+
+## Practice for the Minnesota exam
+
+Practice with Minnesota state law questions in the [Minnesota Life and Health practice exam](/states/minnesota-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Minnesota Department of Commerce](https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp)
+- [PSI, Minnesota Insurance Licensing Candidate Information Bulletin (Oct 2026)](https://test-takers.psiexams.com/api/content/bulletin/10984)
+- [Minnesota Statutes, Section 60K.56](https://www.revisor.mn.gov/statutes/cite/60K.56)
+- [Minnesota Statutes, Section 60K.55](https://www.revisor.mn.gov/statutes/cite/60K.55)
+- [Minnesota Department of Commerce, Insurance license fees and terms (MN eLicense)](https://mn.gov/elicense/a-z/?id=1083-231667)

@@ -113,6 +113,43 @@
         {"label": "How to apply", "section": "apply", "value": "After you pass, wait 48 to 72 hours and apply through NIPR. You must disclose administrative actions in any state, child support or tax delinquencies, and criminal charges or convictions. An application missing its required documents after 90 days is closed as expired.", "source": "Wisconsin Office of the Commissioner of Insurance, Apply for a license", "url": "https://oci.wi.gov/Pages/Agents/ApplyForALicense.aspx"}
       ],
       "gaps": ["License fee, license term, renewal timing and renewal fee: the OCI page points to an Insurance License Types and Fees page that was not included in what I could read."]
+    },
+    "CO": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "$44 per line of authority for a new resident license or an added line. Fees are non-refundable, and an application left incomplete for 30 days is closed and the fee is forfeited.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
+        {"label": "License term and renewal", "section": "renew", "value": "Licenses are continued every two years on the last day of your birth month. The first term can run 13 to 24 months. The resident renewal fee is $27 per line of authority, and there is no grace period.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"}
+      ],
+      "gaps": ["Fingerprints and background check: not stated in the Pearson VUE candidate handbook or on the DOI agents page (doi.colorado.gov/insurance-industry/for-producers/agents). Check the Colorado Division of Insurance resident producer application instructions or Regulation 1-2-xx and confirm whether Colorado fingerprints new producers."]
+    },
+    "MN": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "$50 per line of authority for an initial individual license. A technology surcharge of up to $40 can also apply.", "source": "Minnesota Statutes, Section 60K.55", "url": "https://www.revisor.mn.gov/statutes/cite/60K.55"},
+        {"label": "License term and renewal", "section": "renew", "value": "Two-year term. An individual license expires on the last day of your birth month, and the renewal fee is $50 per line of authority.", "source": "Minnesota Department of Commerce, Insurance license fees and terms (MN eLicense)", "url": "https://mn.gov/elicense/a-z/?id=1083-231667"}
+      ],
+      "gaps": []
+    },
+    "SC": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Required. An applicant must furnish a complete set of fingerprints and the required fee, and the application goes through a SLED state check and an FBI national check.", "source": "South Carolina Code of Laws, Title 38, Chapter 43, Section 38-43-100", "url": "https://www.scstatehouse.gov/Archives/CodeofLaws2021/t38c043.php"},
+        {"label": "License fee", "section": "apply", "value": "$25 for an initial producer license.", "source": "South Carolina Code of Laws, Title 38, Chapter 43, Section 38-43-80", "url": "https://www.scstatehouse.gov/Archives/CodeofLaws2021/t38c043.php"},
+        {"label": "License term and renewal", "section": "renew", "value": "Two-year term. An individual license renews by the last day of your birth month, in the odd or even year set by your birth year. Renewal needs your continuing education and the $25 biennial renewal fee.", "source": "South Carolina Code of Laws, Title 38, Chapter 43, Section 38-43-110", "url": "https://www.scstatehouse.gov/Archives/CodeofLaws2021/t38c043.php"}
+      ],
+      "gaps": ["Pre-licensing rule: the current DOI Producer License page (doi.sc.gov/664/Producer-License) does not list a course, but the older DOI page online.doi.sc.gov/Eng/Public/Agents/Unlimitedreq.aspx (copyright 2005-2020) still lists a 40 hour Pre-Licensing Certificate (Form 3536), a $20 license fee and a SLED report. Confirm with the SC DOI whether the 40 hour course is still required and update those two pages.", "Fingerprint fee amount: not stated on any official page we reached. Ask SC DOI or its fingerprint vendor."]
+    },
+    "AL": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Required for every resident applicant, including when you add a line of authority. Fingerprints must be processed through Fieldprint, because the Department accepts no other prints. Get them after you pass the exam and the day before you apply. The results stay in the system for only 30 days, so apply within that window or be fingerprinted again.", "source": "Alabama Department of Insurance, Fingerprinting", "url": "https://aldoi.gov/Licensing/Fingerprinting.aspx"},
+        {"label": "License fee", "section": "apply", "value": "$80 total initial license fee per insurer. The Notice of Appointment fee of $40 is listed separately.", "source": "Alabama Department of Insurance, Producer Requirements (Individuals)", "url": "https://aldoi.gov/Licensing/ProducerReq.aspx"},
+        {"label": "License term and renewal", "section": "renew", "value": "Renew every two years based on your birth month. The biennial renewal fee is $70, and there is a 30-day grace period with a $50 late fee plus the renewal fee.", "source": "Alabama Department of Insurance, Producer Requirements (Individuals)", "url": "https://aldoi.gov/Licensing/ProducerReq.aspx"}
+      ],
+      "gaps": ["Fingerprint fee amount: the Fingerprinting page says to pay the required fee but gives no amount. Check fieldprintalabama.com."]
+    },
+    "LA": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "$75 for a first-time applicant in the life, health and accident lines.", "source": "Louisiana Revised Statutes 22:821 (producer fees)", "url": "https://www.legis.la.gov/Legis/LawPrint.aspx?d=507599"},
+        {"label": "License term and renewal", "section": "renew", "value": "Renew every two years. The statute sets the producer renewal fee at $75, and a late renewal adds $50 per license.", "source": "Louisiana Revised Statutes 22:821 (producer fees)", "url": "https://www.legis.la.gov/Legis/LawPrint.aspx?d=507599"}
+      ],
+      "gaps": ["Renewal fee conflict: LDI's renewals page (ldi.la.gov/industry/producer-adjuster/renewals) lists $50 for one line and $55 for two or more (effective January 2018), but R.S. 22:821 now prints $75. Confirm the current amount with LDI.", "License term wording: the LDI renewals page says licenses renew on the last day of the birth month, with the year set by an even or odd license number. Add it once confirmed as current."]
     }
   }
 }
