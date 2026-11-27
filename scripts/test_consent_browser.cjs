@@ -46,6 +46,17 @@ function fakeCmp(applies) {
     await page.waitForLoadState('load');
     await page.evaluate(fakeCmp, true);
     assert(await link.isVisible(), `visible when gdprApplies is true (${width}px)`);
+    // Styled like the footer links beside it, not a default browser button (review on #851).
+    const look = await link.evaluate((el) => {
+      const b = getComputedStyle(el);
+      const a = getComputedStyle(el.parentElement.querySelector('a'));
+      return { bg: b.backgroundColor, border: b.borderTopWidth, font: b.fontFamily === a.fontFamily && b.fontSize === a.fontSize, color: b.color === a.color, display: b.display };
+    });
+    assert.strictEqual(look.bg, 'rgba(0, 0, 0, 0)', 'no button background');
+    assert.strictEqual(look.border, '0px', 'no button border');
+    assert(look.font, 'same font as the footer links');
+    assert(look.color, 'same color as the footer links');
+    assert.strictEqual(look.display, 'block', 'stacks like the footer links');
     await link.click();
     assert.strictEqual(await page.evaluate(() => window.__revoked), 1, 'click reopens the consent message');
     await ctx.close();

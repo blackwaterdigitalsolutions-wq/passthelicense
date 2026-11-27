@@ -1138,7 +1138,10 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 
 /* Installable app link in the footer (issue #803) */
 .pwa-install[hidden]{display:none}
-.pwa-install .linklike{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.pwa-install .linklike,button.linklike{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.fcols button.linklike{display:block;text-decoration:none;padding:3px 0;text-align:left}
+.fcols button.linklike:hover,.fcols button.linklike:focus-visible{color:#fff;text-decoration:underline}
+[data-privacy-choices][hidden]{display:none}
 /* Issue #773: with all six securities exams live, three options per row keeps the exam picker, state select and Start button on the first laptop screen. */
 @media (min-width:861px){.state-pick .xpick label{flex-basis:calc(33.333% - 6px)}.state-pick .xpick .opts span{padding:8px 10px}}
 @media (min-width:861px) and (max-height:860px){.hero h1{font-size:44px}.hero .lede{max-width:56ch;font-size:18px;margin:10px 0 16px}.state-pick{padding-top:18px}.state-pick h2{margin-bottom:12px}}
