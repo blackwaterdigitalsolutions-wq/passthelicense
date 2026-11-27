@@ -64,10 +64,10 @@ The two also overlap. The SIE covers what the products are and how customer acco
 - **You are not with a firm yet, or you want a head start.** Take the SIE. You do not need a sponsor. One warning from FINRA: passing the SIE alone does not register you or let you sell. You still need a qualification exam and a firm.
 - **You sell insurance and want to offer variable annuities or variable life.** FINRA lists both under the Series 6. You also need a firm to sponsor you, and your state and company have their own rules, so ask them first.
 - **You want to sell stocks, bonds and the full range of products.** That is the Series 7, not the Series 6. It has 125 questions in 3 hours and 45 minutes, a 72% passing score, and the same SIE corequisite and firm sponsorship rule.
-- **You are not sure.** Ask your firm or the one you want to join which exam they will sponsor. Your firm will tell you which exam it needs you to take.
+- **You are not sure.** Ask your firm or the one you want to join which exam they will sponsor.
 
 ::: rail quote
-My order was the SIE, then the Series 7, then the Series 66.
+My order was Life and Health, Property and Casualty, the SIE, the Series 7, then the Series 66.
 -- Trevor J. Phillips
 :::
 
