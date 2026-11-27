@@ -1395,11 +1395,11 @@ if GUIDES_LIVE:
 body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages,
                      path=_path, byline=_byline, author=_author, tools=_tools)
 _ld = [crumb_schema([('guides/index.html', 'Guides')]), {'@context': 'https://schema.org', '@type': 'CollectionPage',
-       'name': 'Insurance Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
+       'name': 'Licensing Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
            {'@type': 'ListItem', 'position': i, 'url': SITE + '/' + g['page'][:-5], 'name': g['h1']}
            for i, g in enumerate(sorted(LISTED_GUIDES, key=lambda g: (int(g['step']) if g.get('step') else 99, g['order'])), 1)]}}]
-FILES['guides/index.html'] = page('guides/index.html', 'Insurance Exam Guides | Pass the License',
-    'Plain-English guides for the insurance licensing exam: the week before, test day, and what to do if you fail.',
+FILES['guides/index.html'] = page('guides/index.html', 'Insurance and Securities Exam Guides | Pass the License',
+    'Plain-English guides for insurance and securities licensing exams: which exam to take, how to study, test day, and what to do if you fail.',
     body, '', _ld, noindex=not GUIDES_LIVE)
 if not GUIDES_LIVE: HIDDEN_PAGES.add('guides/index.html')
 
