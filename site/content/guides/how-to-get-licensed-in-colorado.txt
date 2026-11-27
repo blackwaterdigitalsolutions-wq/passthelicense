@@ -1,0 +1,49 @@
+title: How to Get a Colorado Life and Health Insurance License | Pass the License
+h1: How to Get a Colorado Life and Health Insurance License
+mark: Colorado
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The Colorado path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Colorado life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Colorado requires pre-licensing training before the life or accident and health exam, and the training is good for one year. Exams are given by Pearson VUE, and passing scores are valid for one year.
+short: Colorado license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Colorado. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Colorado Division of Insurance](https://doi.colorado.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Required. The training is valid for one year, so pass the exam within that year or retrain. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf))
+- **Exam fee:** $41 per licensing exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf))
+- **Exam format:** Each exam has a general section (50 scored + 5 pretest questions) and a Colorado section (30 scored questions plus pretest questions). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf))
+- **Retakes:** Wait 24 hours before booking a retake. You cannot book it at the test center. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Colorado Division of Insurance](https://doi.colorado.gov/) what your application needs.
+
+## 4. Apply for the license
+
+- **Score valid for:** One year from the exam date. Your license application must reach Pearson within that year. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf))
+- **License fee:** $44 per line of authority for a new resident license or an added line. Fees are non-refundable, and an application left incomplete for 30 days is closed and the fee is forfeited. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years after your first renewal, including 3 hours of ethics and at least 18 hours for your license type. ([source](https://doi.colorado.gov/sites/doi/files/documents/Regulations-1-2-04-Continuing-Education-Requirements-For-Licensed-Insurance-Producers-Including-Public-Adjusters.pdf))
+- **License term and renewal:** Licenses are continued every two years on the last day of your birth month. The first term can run 13 to 24 months. The resident renewal fee is $27 per line of authority, and there is no grace period. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf))
+
+## Practice for the Colorado exam
+
+Practice with Colorado state law questions in the [Colorado Life and Health practice exam](/states/colorado-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Colorado Division of Insurance](https://doi.colorado.gov/)
+- [Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf)
+- [Colorado DOI, Regulation 1-2-04: Continuing Education Requirements](https://doi.colorado.gov/sites/doi/files/documents/Regulations-1-2-04-Continuing-Education-Requirements-For-Licensed-Insurance-Producers-Including-Public-Adjusters.pdf)
