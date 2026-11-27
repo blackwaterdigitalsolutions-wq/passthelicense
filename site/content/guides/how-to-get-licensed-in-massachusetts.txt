@@ -1,0 +1,48 @@
+title: How to Get a Massachusetts Life and Health Insurance License | Pass the License
+h1: How to Get a Massachusetts Life and Health Insurance License
+mark: Massachusetts
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Massachusetts path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Massachusetts life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Massachusetts moved its insurance exams to Pearson VUE in July 2026. Each exam has a general section and a Massachusetts law section, and testing is in person only.
+short: Massachusetts license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Massachusetts. Each fact links to the official page it came from, and the facts were checked on October 8, 2026. Rules and fees change, so confirm the details with the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE, in person at a test center (no remote testing). ([source](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education))
+- **Exam fee:** $37 per exam (life, or accident and health). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
+- **Exam format:** Each exam has a general section (50 scored + 5 pretest questions) and a Massachusetts section (30 scored + 5 pretest questions). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
+- **Retakes:** Reapply and pay a new exam fee after a failed attempt. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education) what your application needs.
+
+## 4. Apply for the license
+
+Apply through the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education), usually online.
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 60 credits, including 3 ethics, for your first renewal. Then 45 credits, including 3 ethics, every 3 years. ([source](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education))
+
+## Practice for the Massachusetts exam
+
+Practice with Massachusetts state law questions in the [Massachusetts Life and Health practice exam](/states/massachusetts-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education)
+- [Pearson VUE, Massachusetts Division of Insurance Candidate Handbook (Jun 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf)

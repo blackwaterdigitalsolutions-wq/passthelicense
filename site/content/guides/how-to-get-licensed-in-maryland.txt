@@ -1,0 +1,51 @@
+title: How to Get a Maryland Life and Health Insurance License | Pass the License
+h1: How to Get a Maryland Life and Health Insurance License
+mark: Maryland
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Maryland path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Maryland life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Maryland exams are given by Prometric, and the combined life and health exam costs the same $65 as a single-line exam. If you fail, you wait four days before retaking.
+short: Maryland license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Maryland. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Prometric. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
+- **Exam fee:** $65 for life, accident and health, or the combined exam. ([source](https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf))
+- **Passing score:** 70 percent. ([source](https://www.prometric.com/files/mia/MDInsuranceExamFAQ.pdf))
+- **Retakes:** Wait 4 days before retaking the same exam. ([source](https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) what your application needs.
+
+## 4. Apply for the license
+
+- **License fee:** $54. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
+- **How to apply:** Pass the Maryland exam, then pay the $54 fee and submit the NAIC Uniform Individual Application online through NIPR, or mail a paper application. Complete applications are usually verified in 1 to 7 business days, with a final decision in 7 to 10. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours per renewal period, including 3 hours of ethics. ([source](https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf))
+- **License term:** 2 years, expiring on the last day of your birth month. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
+- **How to renew:** The renewal fee is $69 ($54 plus a $15 fraud prevention fee). Finish continuing education no later than 15 days before the license expires. Within one year after expiration you can reinstate with a $100 reinstatement fee; after that you must reapply. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
+
+## Practice for the Maryland exam
+
+Practice with Maryland state law questions in the [Maryland Life and Health practice exam](/states/maryland-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx)
+- [Prometric, Maryland Insurance Exam FAQ](https://www.prometric.com/files/mia/MDInsuranceExamFAQ.pdf)
+- [Prometric, Maryland Insurance Administration Licensing Information Bulletin (Oct 2026)](https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf)

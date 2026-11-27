@@ -86,6 +86,33 @@
         {"label": "Application fee", "section": "apply", "value": "$50 application and filing fee, submitted online through NIPR", "source": "Tennessee Department of Commerce and Insurance, Producer licensing procedure with exams", "url": "https://www.tn.gov/commerce/insurance/agent-producer-resources/licensing-packets-instructions-forms/producer-with-exams.html"}
       ],
       "gaps": ["Pre-licensing rule for life and health: the TN procedure page names a 30-hour course only for the title line and does not say anything about life or health. Confirm with the department.", "License term and renewal fee: not on the TN procedure page."]
+    },
+    "MA": {
+      "extra": [],
+      "gaps": ["Fingerprints, pre-licensing rule, application fee, renewal fee and deadline: the mass.gov exams and CE page does not state them (it gives a 60 credit first renewal, then 45 credits per three-year renewal). Check the Division of Insurance producer licensing pages."]
+    },
+    "IN": {
+      "extra": [],
+      "gaps": ["Fingerprints, application fee, license term, renewal timing and fee: the IDOI exam page does not state them. It links to a Waiver of Pre-Licensing Education Requirements page under resident licensing guidelines; check the IDOI resident licensing pages."]
+    },
+    "MO": {
+      "extra": [
+        {"label": "How to apply", "section": "apply", "value": "After passing the exam, submit the application through NIPR and pay the $100 fee. You must be 18 or older.", "source": "Missouri Department of Commerce and Insurance, Resident producer licensing application requirements", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"}
+      ],
+      "gaps": ["Fingerprints and background check: not on the DCI application requirements page.", "Renewal fee and how to renew: the page's Updating Your Resident License section was not included in what I could read."]
+    },
+    "MD": {
+      "extra": [
+        {"label": "How to apply", "section": "apply", "value": "Pass the Maryland exam, then pay the $54 fee and submit the NAIC Uniform Individual Application online through NIPR, or mail a paper application. Complete applications are usually verified in 1 to 7 business days, with a final decision in 7 to 10.", "source": "Maryland Insurance Administration, Producer initial and renewal licenses", "url": "https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx"},
+        {"label": "How to renew", "section": "renew", "value": "The renewal fee is $69 ($54 plus a $15 fraud prevention fee). Finish continuing education no later than 15 days before the license expires. Within one year after expiration you can reinstate with a $100 reinstatement fee; after that you must reapply.", "source": "Maryland Insurance Administration, Producer initial and renewal licenses", "url": "https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx"}
+      ],
+      "gaps": ["Fingerprints and background check, and any pre-licensing rule: the MIA page mentions neither."]
+    },
+    "WI": {
+      "extra": [
+        {"label": "How to apply", "section": "apply", "value": "After you pass, wait 48 to 72 hours and apply through NIPR. You must disclose administrative actions in any state, child support or tax delinquencies, and criminal charges or convictions. An application missing its required documents after 90 days is closed as expired.", "source": "Wisconsin Office of the Commissioner of Insurance, Apply for a license", "url": "https://oci.wi.gov/Pages/Agents/ApplyForALicense.aspx"}
+      ],
+      "gaps": ["License fee, license term, renewal timing and renewal fee: the OCI page points to an Insurance License Types and Fees page that was not included in what I could read."]
     }
   }
 }
