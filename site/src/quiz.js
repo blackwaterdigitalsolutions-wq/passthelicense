@@ -1098,6 +1098,10 @@
 
   document.querySelectorAll('[data-quiz]').forEach(mount);
   showHomeContinue();
+  // remember the last full practice test page (exam or state, not a topic quiz) so the header's
+  // "Practice now" button can take a returning visitor straight back to it (theme.js reads this)
+  (function(){var z=document.querySelector('[data-quiz]:not([data-sec]):not([data-topic])'),h=document.querySelector('h1');
+    if(!z||!h)return;try{localStorage.setItem('ptl-last-exam',JSON.stringify({path:location.pathname,name:h.textContent.trim().slice(0,80)}));}catch(e){}})();
 
   // home page: one live sample question per field in the hero (issue #612), with a toggle between them
   document.querySelectorAll('[data-sample]').forEach(function(box){
@@ -1123,6 +1127,15 @@
       tabs.forEach(function(t,k){t.setAttribute('aria-pressed',k===i?'true':'false');});
       boxes.forEach(function(x,k){x.hidden=k!==i;});
     });
+  });
+
+  // home page state grids: one exam at a time once tabs are wired (the h3 repeats the tab, so it hides with tabs on)
+  document.querySelectorAll('[data-xtabs]').forEach(function(bar){
+    var tabs=bar.querySelectorAll('[data-xtab]'),panels=document.querySelectorAll('[data-xpanel]');
+    function show(i){tabs.forEach(function(t,k){t.setAttribute('aria-pressed',k===i?'true':'false');});
+      panels.forEach(function(x,k){x.hidden=k!==i;var h=x.querySelector('h3');if(h)h.hidden=true;});}
+    tabs.forEach(function(b,i){b.addEventListener('click',function(){show(i);});});
+    bar.hidden=false;show(0);
   });
 
   // home page: pick an exam and a state, go to that state's page for that exam. When that state (or that

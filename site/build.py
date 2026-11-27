@@ -493,6 +493,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     col_states += f'<a href="{p}states.html">All states</a>'
     states_h = 'State exams'
     col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
+    col_topics += ''.join(f'<a href="{p}topics.html#{d["slug"]}">{e(d["name"])} topics</a>' for d in LIVE_SECURITIES)  # securities too, not just insurance
+    col_topics += f'<a href="{p}topics.html">All topics</a>'
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
     if 'data-study-layout' in body:
         qjs += f'<script defer src="{p}assets/study-layout.js"></script>\n'
@@ -624,7 +626,12 @@ def state_law_all(p):
     """State law for pages that are not tied to one exam (home): one labeled block per exam,
     a picker where state questions exist and a coming-soon note where they do not."""
     if len(EXAMS) == 1: return state_law(p, EXAMS[0], az=False)
-    return ''.join(f'<div class="xblock"><h3>{e(x["name"])}</h3>{state_law(p, x, az=False)}</div>' for x in EXAMS)
+    # one exam's grid at a time on the home page: tabs (hidden until quiz.js wires them) switch the grids;
+    # without JavaScript both grids stay visible with their own headings
+    tabs = ('<div class="sample-tabs xtabs" role="group" aria-label="Exam" data-xtabs hidden>' +
+            ''.join(f'<button type="button" data-xtab="{i}" aria-pressed="{"true" if i == 0 else "false"}">{e(x["name"])}</button>'
+                    for i, x in enumerate(EXAMS)) + '</div>')
+    return tabs + ''.join(f'<div class="xblock" data-xpanel="{i}"><h3>{e(x["name"])}</h3>{state_law(p, x, az=False)}</div>' for i, x in enumerate(EXAMS))
 
 # ---------------------------------------------------------------- exam fields (issue #612)
 # Every exam, grouped by field (Insurance, Securities, and any field added later) for the home page
@@ -841,9 +848,14 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
     states_block = (f'''<section class="block"><h2>Practice for your state</h2><p class="sub">State pages mix these questions with that state's insurance laws.</p>{state_quick('', x)}</section>''' if x['states'] else
                     f'''<section class="block"><h2>State law</h2>{state_soon('', x)}</section>''')
     base_faqs = test_faqs(x)
+    fc = _fc_page(x['slug'])  # flashcards from the exam page itself, like the securities hubs
+    fc_note = (f'<p class="note">Prefer short cards? <a href="{fc}">Study {e(x["name"])} flashcards</a> or look a word up in the '
+               f'<a href="glossary/index.html">glossary</a>.</p>') if fc else ''
+    fc_rail = (f'<nav aria-label="Flashcards"><h2>Flashcards</h2><ul><li><a href="{fc}">{e(x["name"])} flashcards</a></li></ul></nav>') if fc else ''
     body = body_template('test.html', crumbs=crumbs('', [(None, label)]), h1=e(h1), intro=e(intro),
         exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x), pass_map_attr=pass_map_attr(x),
-        label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs), rail=study_rail('', x, lines))
+        label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs), rail=study_rail('', x, lines) + fc_rail,
+        fc_note=fc_note)
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)]), faq_schema(base_faqs)])
 
 for x in EXAMS:

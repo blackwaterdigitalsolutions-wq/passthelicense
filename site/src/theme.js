@@ -40,6 +40,15 @@
     else if(media.addListener) media.addListener(function(){if(choice==='system')apply();});
   }
   document.addEventListener('DOMContentLoaded',function(){
+    /* Returning visitors: point "Practice now" at the last practice test they opened (set by quiz.js). */
+    try{
+      var last=JSON.parse(localStorage.getItem('ptl-last-exam')||'null');
+      var cta=document.querySelector('nav.main a.cta');
+      if(cta&&last&&typeof last.path==='string'&&/^\/(?!\/)[A-Za-z0-9\/._-]*$/.test(last.path)&&last.path!==location.pathname){
+        cta.href=last.path;cta.textContent='Back to practice';
+        if(typeof last.name==='string'&&last.name)cta.title=last.name;
+      }
+    }catch(e){}
     var select=document.getElementById('theme-choice');
     if(!select)return;
     select.value=choice;
