@@ -1,0 +1,54 @@
+title: How to Get a Alabama Life and Health Insurance License | Pass the License
+h1: How to Get a Alabama Life and Health Insurance License
+mark: Alabama
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Alabama path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Alabama life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Alabama exams are given by the University of Alabama for the Department of Insurance, and a pre-licensing certificate is no longer required. The combined life and health exam is 150 questions in 180 minutes.
+short: Alabama license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Alabama. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Alabama Department of Insurance](https://aldoi.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** No longer required as of January 1, 2024. ([source](https://training.ua.edu/insurance-testing/))
+
+## 2. The state exam
+
+- **Exam provider:** University of Alabama, as exam administrator for the Department of Insurance. ([source](https://aldoi.gov/PDF/Licensing/2025InsExamReport.pdf))
+- **Exam fee:** Single-line exam: $50. Combined exam: $75. ([source](https://training.ua.edu/insurance-testing/))
+- **Passing score:** Combined: 105 correct. Life only: 87 correct. Health only: 70 correct. ([source](https://aldoi.gov/PDF/Licensing/LHOutline.pdf))
+- **Exam length:** Combined life and health: 150 questions, 180 minutes. Life only: 125 questions, 150 minutes. Health only: 100 questions, 120 minutes. ([source](https://aldoi.gov/PDF/Licensing/LHOutline.pdf))
+- **Retakes:** No wait after a first or third failed attempt. Wait 90 days after a second, and 180 days after a fourth. ([source](https://training.ua.edu/insurance-testing/))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required for every resident applicant, including when you add a line of authority. Fingerprints must be processed through Fieldprint, because the Department accepts no other prints. Get them after you pass the exam and the day before you apply. The results stay in the system for only 30 days, so apply within that window or be fingerprinted again. ([source](https://aldoi.gov/Licensing/Fingerprinting.aspx))
+
+## 4. Apply for the license
+
+- **License fee:** $80 total initial license fee per insurer. The Notice of Appointment fee of $40 is listed separately. ([source](https://aldoi.gov/Licensing/ProducerReq.aspx))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years, including 3 hours of ethics. ([source](https://aldoi.gov/ContinuingEd/FAQ.aspx))
+- **License term and renewal:** Renew every two years based on your birth month. The biennial renewal fee is $70, and there is a 30-day grace period with a $50 late fee plus the renewal fee. ([source](https://aldoi.gov/Licensing/ProducerReq.aspx))
+
+## Practice for the Alabama exam
+
+Practice with Alabama state law questions in the [Alabama Life and Health practice exam](/states/alabama-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Alabama Department of Insurance](https://aldoi.gov/)
+- [Alabama DOI, 2025 Alabama Insurance Examination Report](https://aldoi.gov/PDF/Licensing/2025InsExamReport.pdf)
+- [University of Alabama, Insurance Testing (exam administrator for the Alabama DOI)](https://training.ua.edu/insurance-testing/)
+- [Alabama DOI, Life and Health Producer Examination Content Outline](https://aldoi.gov/PDF/Licensing/LHOutline.pdf)
+- [Alabama DOI, Continuing Education FAQ](https://aldoi.gov/ContinuingEd/FAQ.aspx)
+- [Alabama Department of Insurance, Fingerprinting](https://aldoi.gov/Licensing/Fingerprinting.aspx)
+- [Alabama Department of Insurance, Producer Requirements (Individuals)](https://aldoi.gov/Licensing/ProducerReq.aspx)
