@@ -25,7 +25,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.evaluate(t=>localStorage.setItem('ptl-theme',t),theme);
     await page.reload();
     assert.equal(await page.evaluate(()=>document.documentElement.getAttribute('data-theme')),theme,label+': theme applied');
-    assert.equal((await page.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Insurance exam guides',label+': h1');
+    assert.equal((await page.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Licensing exam guides',label+': h1');
     // headlines use the serif and the masthead is quiet (no navy block)
     assert.match(await page.evaluate(()=>getComputedStyle(document.querySelector('h1')).fontFamily),/Source Serif 4/,label+': serif headline');
     assert.equal(await page.locator('.gf-head').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)',label+': masthead has no filled block');

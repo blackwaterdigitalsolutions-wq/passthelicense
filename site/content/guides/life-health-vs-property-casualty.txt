@@ -1,0 +1,73 @@
+title: Life and Health vs Property and Casualty: Which Exam? | Pass the License
+h1: Life and Health vs Property and Casualty: Which Exam?
+mark: Which Exam?
+stage: Getting started
+order: 5
+updated: 2026-11-27
+summary: How the Life and Health and Property and Casualty exams compare, what each one covers, how hard they are, and which one you need.
+description: Life and Health or Property and Casualty? What each insurance exam covers, how the two compare on length and content using Texas as an official example, how hard they are, and which one fits the job you want.
+quick: Life and Health covers life insurance, annuities and health coverage. Property and Casualty covers insurance on things and liability, like home, auto and business. The exams are built the same way, with a general part and a state law part, so the better question is which one your job needs first. States set their own question counts, passing scores and fees.
+cover: photo
+short: Life and Health vs Property and Casualty
+related: which-insurance-license-first, how-long-to-study-insurance-exam
+---
+Both exams are insurance producer exams, and both are built the same way. What changes is what you are tested on and what the license lets you sell. This guide compares the exams themselves. If you are deciding based on the job you want, read [which insurance license to get first](/guides/which-insurance-license-first) too.
+
+P&C felt harder to me than Life and Health.
+
+## The short version
+
+- **Life and Health** is two lines of authority. The NAIC, the group that writes model insurance laws for the states, defines life as coverage on human lives, including endowments and annuities, and accident and health as coverage for sickness, bodily injury or accidental death.
+- **Property and Casualty** is also two lines. The NAIC model law defines property as coverage for loss or damage to property of every kind, and casualty as coverage against legal liability, including for death, injury or disability.
+- **Your state** decides how the exams are built, how long they are and what you must score.
+
+::: rail box | Example: Texas
+@@html
+<table>
+<tr><th></th><th>Life, Accident and Health</th><th>Property and Casualty</th></tr>
+<tr><td>Scored questions</td><td>130</td><td>130</td></tr>
+<tr><td>General part</td><td>100</td><td>100</td></tr>
+<tr><td>Texas law part</td><td>30</td><td>30</td></tr>
+<tr><td>Time</td><td>150 min</td><td>150 min</td></tr>
+<tr><td>Exam fee</td><td>$49</td><td>$49</td></tr>
+</table>
+@@
+From the Texas Insurance Candidate Handbook (Pearson VUE, Oct 2024). Other states differ, so check yours on our [state pages](/states).
+:::
+
+## What each exam covers
+
+Every state splits its exam into a general part, which is the same idea everywhere, and a state law part. Texas shows how that looks.
+
+**Life, Accident and Health, general part:** types of policies, policy riders, provisions, options and exclusions, completing applications, underwriting and delivering policies, retirement and other insurance concepts, social insurance, and field underwriting. The Texas law part covers rules common to life and health, rules for life only, rules for accident and health only, and health maintenance organizations.
+
+**Property and Casualty, general part:** types of policies, insurance terms and related concepts, and policy provisions and contract law. The Texas law part covers the rules for property and casualty insurance.
+
+In plain terms, the life and health exam is about people: their lives, their health and their retirement. The property and casualty exam is about things and risk: what a policy pays for, what it excludes, and who is legally responsible.
+
+Texas also offers a smaller Personal Lines exam for home and auto sold to individuals. It has 100 scored questions, 120 minutes and a $39 fee. Not every state offers that license, so ask your state.
+
+## How hard are they?
+
+It depends on you and on your state. In Texas the two exams are the same length and cost the same, so the length gives no clue. What changes is the material. Life and Health has a lot of policy types, riders and provisions to keep straight. Property and Casualty has a lot of coverage forms, exclusions and contract law. The one that matches your background is usually the easier one to start.
+
+We do not quote pass rates. The state sets the passing score, and the Texas handbook leaves that to the Texas Department of Insurance, so look up your own state's score before you plan. How long you should study is covered in [how long to study for the insurance exam](/guides/how-long-to-study-insurance-exam).
+
+## Who needs which
+
+- **You will sell life insurance, annuities or health plans.** You need Life and Health. It is also the license that leads most naturally into financial services.
+- **You will sell home, auto or business insurance.** You need Property and Casualty. Home and auto agencies are a common place to use it.
+- **You will sell only to families for home and auto.** Ask if your state has a personal lines license. In Texas that exam is smaller than the full Property and Casualty exam.
+- **You are not sure.** Ask the agency or company you want to join which license they need first. They usually decide, and you can add the other one later.
+
+> **Bottom line.** Take the exam your job needs first. The two are built the same way, so the second one usually goes faster.
+
+## Next steps
+
+- Try a free [Life and Health practice test](/life-health-practice-test) or [Property and Casualty practice test](/property-casualty-practice-test).
+- Look up your state's exam rules on our [state pages](/states).
+- Read [how getting an insurance license works](/guides/how-to-get-insurance-license) so you know every step, not just the exam.
+
+## Sources
+
+The line definitions are from the NAIC [Producer Licensing Model Act](https://content.naic.org/sites/default/files/model-law-218.pdf), Section 7(A). It is a model law, and each state writes its own. The Texas figures are from the [Texas Insurance Candidate Handbook](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf) from Pearson VUE, the testing vendor the Texas Department of Insurance uses. Checked November 2026.
