@@ -1,0 +1,32 @@
+<div class="wrap single-column">
+  <div class="page-head">
+    {crumbs}
+    <h1>Build your study plan</h1>
+    <p class="lede">Pick your exam and your exam date. You get a day-by-day schedule across that exam's topics, with the topics you miss the most placed first. No account needed: the plan stays in this browser.</p>
+  </div>
+  <section class="block narrow" data-planner>
+    <p data-plan-nojs>The study plan needs JavaScript. Without it you can still work through the <a href="{p}topics.html">study topics</a> one at a time.</p>
+    <div data-plan-js hidden>
+      <form class="plan-form" data-plan-form novalidate>
+        <div class="plan-field"><label for="plan-exam">Exam</label><select id="plan-exam" data-plan-exam required></select></div>
+        <div class="plan-field"><label for="plan-date">Exam date</label><input id="plan-date" type="date" data-plan-date required></div>
+        <div class="plan-field"><label for="plan-days">Study days each week</label>
+          <select id="plan-days" data-plan-days><option value="7">Every day</option><option value="6">Six days (one rest day)</option><option value="5">Five days (two rest days)</option></select></div>
+        <button type="submit" class="btn">Build my plan</button>
+      </form>
+      <p class="muted plan-weak" data-plan-weak></p>
+      <p class="plan-msg" data-plan-msg role="status" aria-live="polite"></p>
+      <div class="plan-out" data-plan-out hidden></div>
+    </div>
+  </section>
+  <section class="block narrow">
+    <h2>How the plan is built</h2>
+    <ul class="plan-how">
+      <li>Every day from today to the day before your exam is used. The last day is a light review, and a full practice test in Exam mode is placed about once a week in the later part of the plan.</li>
+      <li>Topics get days in proportion to their weight. For the securities exams that is the number of scored questions the official exam outline gives each section. For the insurance exams it is the number of practice questions in each topic, plus one block for your state's law.</li>
+      <li>Questions you have missed on this device make a topic count for more, up to three times as much, and those topics come first. Rebuild the plan after more practice to refresh this.</li>
+      <li>If you have fewer study days than topics, each day covers more than one topic.</li>
+    </ul>
+    <p class="note">A plan is a schedule, not a guarantee. It does not predict whether you will pass, and following it does not make a result more or less likely. Your plan is saved only on this device and is not sent anywhere. Clearing your browser data deletes it.</p>
+  </section>
+</div>
