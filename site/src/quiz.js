@@ -1205,7 +1205,7 @@
   });
 
   // Move progress between devices with a file (issue #296). No accounts: "Save my progress" downloads what
-  // this browser has saved (missed IDs, score history, unfinished runs, the feedback flag); "Load progress"
+  // this browser has saved (missed IDs, score history, unfinished runs, the feedback flag, flashcard marks, the study plan); "Load progress"
   // checks the file and merges it in. Nothing is replaced, duplicate scores are skipped, and for an
   // unfinished test saved on both devices the newer one wins. No personal data is in either side.
   var PROGRESS_FMT='passthelicense-progress';
@@ -1225,12 +1225,24 @@
     return out;
   }
   function fcTotal(fc){var n=0;Object.keys(fc).forEach(function(d){n+=Object.keys(fc[d]).length;});return n;}
+  // Study plan (issues #848, #856): one plan per browser under ptl-plan. Only its settings, a missed-count snapshot and the
+  // ticked days travel; the study plan page rebuilds everything else, so nothing from a file becomes a link or text there.
+  var PLAN_KEY='ptl-plan',PLAN_ID_RE=/^[a-z0-9-]{1,80}$/i;
+  function validYmd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof s==='string'?s:'');if(!m)return false;var d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3];}
+  function cleanPlan(d){
+    if(!d||typeof d!=='object'||Array.isArray(d)||d.v!==1||typeof d.exam!=='string'||!FC_DECK_RE.test(d.exam)||!validYmd(d.date)||!validYmd(d.start)||(d.days!==5&&d.days!==6&&d.days!==7))return null;
+    var miss={},done={},n=0,m=0;
+    if(d.miss&&typeof d.miss==='object'&&!Array.isArray(d.miss))Object.keys(d.miss).forEach(function(k){var v=d.miss[k];if(n<200&&PLAN_ID_RE.test(k)&&typeof v==='number'&&isFinite(v)&&v>=0&&v<=100000&&Math.floor(v)===v){miss[k]=v;n++;}});
+    if(d.done&&typeof d.done==='object'&&!Array.isArray(d.done))Object.keys(d.done).forEach(function(k){if(m<400&&validYmd(k)&&d.done[k]===1){done[k]=1;m++;}});
+    return {v:1,exam:d.exam,date:d.date,start:d.start,days:d.days,miss:miss,done:done};
+  }
+  function loadPlan(){try{return cleanPlan(JSON.parse(localStorage.getItem(PLAN_KEY)||'null'));}catch(e){return null;}}
   function collectProgress(){
     var runs={},feedback=false;
     try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&RUN_RE.test(k)){var d=null;try{d=JSON.parse(localStorage.getItem(k));}catch(e){}if(okRun(d))runs[k.slice(8)]=d;}}
       feedback=!!localStorage.getItem('ptl-feedback');}catch(e){}
     return {format:PROGRESS_FMT,v:1,saved:new Date().toISOString(),
-      missed:loadMissed().filter(function(id){return typeof id==='string'&&ID_RE.test(id);}),history:loadHist(),runs:runs,feedback:feedback,fc:loadFcMarks()};
+      missed:loadMissed().filter(function(id){return typeof id==='string'&&ID_RE.test(id);}),history:loadHist(),runs:runs,feedback:feedback,fc:loadFcMarks(),plan:loadPlan()};
   }
   // Returns {added:{...}} or throws a plain-English message.
   function mergeProgress(text){
@@ -1238,7 +1250,7 @@
     try{d=JSON.parse(text);}catch(e){throw 'This file could not be read. Pick the .json file you saved with "Save my progress".';}
     if(!d||d.format!==PROGRESS_FMT)throw 'This is not a Pass the License progress file. Pick the file you saved with "Save my progress".';
     if(d.v!==1)throw 'This progress file is from a newer version of the site. Reload this page and try again.';
-    var added={missed:0,history:0,runs:0,skippedRuns:0,fc:0},failed=false;
+    var added={missed:0,history:0,runs:0,skippedRuns:0,fc:0,plan:0,skippedPlan:0},failed=false;
     function put(k,v){try{localStorage.setItem(k,v);if(localStorage.getItem(k)!==v)failed=true;}catch(e){failed=true;}}
     // missed: union, newest kept within the 500 cap
     var have=loadMissed(),inMissed={};have.forEach(function(id){inMissed[id]=1;});
@@ -1270,6 +1282,18 @@
       Object.keys(inc).forEach(function(id){if(FC_ID_RE.test(id)&&(inc[id]==='g'||inc[id]==='l')&&!cur[id]){cur[id]=inc[id];n++;}});
       if(n){put(k,JSON.stringify(cur));added.fc+=n;}
     });
+    // study plan: the file's plan is taken when this device has none or the file's was built later; the very same plan
+    // merges its ticked days; a plan whose exam date has passed is not loaded (the plan page would clear it)
+    var pin=cleanPlan(d.plan);
+    if(pin){
+      var pcur=loadPlan();
+      if(pin.date<=localDate())added.skippedPlan=1;
+      else if(!pcur||pin.start>pcur.start){put(PLAN_KEY,JSON.stringify(pin));added.plan=1;}
+      else if(pin.start===pcur.start&&pin.exam===pcur.exam&&pin.date===pcur.date&&pin.days===pcur.days){
+        var nt=0;Object.keys(pin.done).forEach(function(k){if(!pcur.done[k]){pcur.done[k]=1;nt++;}});
+        if(nt){put(PLAN_KEY,JSON.stringify(pcur));added.plan=1;}
+      }else added.skippedPlan=1;
+    }
     if(d.feedback===true){var had=false;try{had=!!localStorage.getItem('ptl-feedback');}catch(e){}if(!had)put('ptl-feedback','1');}
     if(failed)throw 'This browser would not save the progress (storage may be full, blocked, or in a private window). Nothing you had before was removed.';
     return added;
@@ -1292,14 +1316,14 @@
     function showCount(){
       var p=collectProgress(),n=Object.keys(p.runs).length,nf=fcTotal(p.fc);
       showFc(p.fc);
-      count.textContent=(p.missed.length||p.history.length||n||nf)?'On this device: '+plural(p.missed.length,'missed question')+', '+plural(p.history.length,'recent score')+', '+plural(n,'unfinished test')+(nf?', '+plural(nf,'marked flashcard'):'')+'.':'Nothing is saved on this device yet. Take a practice test first.';
+      count.textContent=(p.missed.length||p.history.length||n||nf||p.plan)?'On this device: '+plural(p.missed.length,'missed question')+', '+plural(p.history.length,'recent score')+', '+plural(n,'unfinished test')+(nf?', '+plural(nf,'marked flashcard'):'')+(p.plan?', a study plan':'')+'.':'Nothing is saved on this device yet. Take a practice test first.';
     }
     var storageOk=true;try{localStorage.setItem('ptl-probe','1');localStorage.removeItem('ptl-probe');}catch(e){storageOk=false;}
     if(!storageOk)say('This browser is blocking saved data (often a private window or a privacy setting), so progress cannot be saved or loaded here.',true);
     showCount();
     box.querySelector('[data-pt-save]').addEventListener('click',function(){
       var p=collectProgress(),n=Object.keys(p.runs).length;
-      if(!p.missed.length&&!p.history.length&&!n&&!fcTotal(p.fc)){say('Nothing to save yet. Take a practice test on this device first.',true);return;}
+      if(!p.missed.length&&!p.history.length&&!n&&!fcTotal(p.fc)&&!p.plan){say('Nothing to save yet. Take a practice test on this device first.',true);return;}
       try{
         var blob=new Blob([JSON.stringify(p)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
         a.href=url;a.download='pass-the-license-progress-'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();
@@ -1314,9 +1338,10 @@
       rd.onload=function(){
         try{
           var a=mergeProgress(String(rd.result||''));
-          var parts=[plural(a.missed,'missed question'),plural(a.history,'score'),plural(a.runs,'unfinished test')];if(a.fc)parts.push(plural(a.fc,'flashcard mark'));
+          var parts=[plural(a.missed,'missed question'),plural(a.history,'score'),plural(a.runs,'unfinished test')];if(a.fc)parts.push(plural(a.fc,'flashcard mark'));if(a.plan)parts.push(plural(a.plan,'study plan'));
           var skipped=a.skippedRuns?' '+plural(a.skippedRuns,'unfinished test')+(a.skippedRuns===1?' was':' were')+' skipped (older than 30 days or damaged).':'';
-          say((a.missed||a.history||a.runs||a.fc?'Loaded. Added '+parts.join(', ')+'.':'This device already had everything in that file, so nothing new was added.')+skipped);
+          if(a.skippedPlan)skipped+=' The study plan in the file was not loaded: this device already has a newer one, or its exam date has passed.';
+          say((a.missed||a.history||a.runs||a.fc||a.plan?'Loaded. Added '+parts.join(', ')+'.':'This device already had everything in that file, so nothing new was added.')+skipped);
         }catch(err){say(typeof err==='string'?err:'This file could not be loaded.',true);}
         file.value='';showCount();
       };
