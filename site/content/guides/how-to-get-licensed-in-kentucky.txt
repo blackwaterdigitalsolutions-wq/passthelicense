@@ -1,0 +1,52 @@
+title: How to Get a Kentucky Life and Health Insurance License | Pass the License
+h1: How to Get a Kentucky Life and Health Insurance License
+mark: Kentucky
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The Kentucky path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Kentucky life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Kentucky requires a 20-hour pre-licensing course for the lines you want before you can take the exam. If you fail, you can pay a $50 retake fee and reschedule through the Department's eServices.
+short: Kentucky license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Kentucky. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Kentucky Department of Insurance](https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 20-hour classroom or self-study course for the lines of authority you want. ([source](https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72))
+
+## 2. The state exam
+
+- **Exam fee:** $50 per examination. ([source](https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2))
+- **Passing score:** 70 percent. ([source](https://apps.legislature.ky.gov/law/kar/titles/806/009/025/))
+- **Exam scheduling:** Scheduled through the Department's eServices after your application is processed; exams are given at DOI testing sites statewide. ([source](https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2))
+- **Missed appointments:** Give 24 hours' notice to change an exam, or you may lose the $50 fee. ([source](https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2))
+- **Retakes:** Pay the $50 retake fee and reschedule through eServices as soon as the next business day. ([source](https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2))
+
+## 3. Fingerprints and background check
+
+- **Background check:** Kentucky asks for a criminal background report instead of fingerprints. Order it online from the Kentucky Administrative Office of the Courts and upload it in your eServices account. The report is valid for 60 days. ([source](https://insurance.ky.gov/ppc/Documents/CHECKLIST%20apply%20for%20a%20license%20(1).pdf))
+
+## 4. Apply for the license
+
+- **License fee:** $40 per license class, plus $40 for each additional line of authority. The renewal fee is the same amount, and it is $0 while you hold an active insurer appointment. ([source](https://insurance.ky.gov/ppc/Documents/FeeSchedule.pdf))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours each 2-year CE period, including at least 3 hours of ethics. ([source](https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72))
+- **License term and renewal:** Renew by the last day of your birth month, in odd years if you were born in an odd year and in even years if you were born in an even year. Finish your continuing education before that day, because late continuing education ends the license. ([source](https://insurance.ky.gov/PPC/Documents/ALFAQ081419.pdf))
+
+## Practice for the Kentucky exam
+
+Practice with Kentucky state law questions in the [Kentucky Life and Health practice exam](/states/kentucky-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Kentucky Department of Insurance](https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=72)
+- [Kentucky DOI, Testing Sites and Schedules](https://insurance.ky.gov/ppc/newstatic_info.aspx?static_id=71&MenuID=32&divid=2)
+- [Kentucky Administrative Regulations, 806 KAR 9:025 (Licensing process)](https://apps.legislature.ky.gov/law/kar/titles/806/009/025/)
+- [Kentucky Department of Insurance, Checklist: apply for a license](https://insurance.ky.gov/ppc/Documents/CHECKLIST%20apply%20for%20a%20license%20(1).pdf)
+- [Kentucky Department of Insurance, Fee Schedule (revised April 2021)](https://insurance.ky.gov/ppc/Documents/FeeSchedule.pdf)
+- [Kentucky Department of Insurance, Agent Licensing FAQ](https://insurance.ky.gov/PPC/Documents/ALFAQ081419.pdf)
