@@ -1,0 +1,49 @@
+title: How to Get a Mississippi Life and Health Insurance License | Pass the License
+h1: How to Get a Mississippi Life and Health Insurance License
+mark: Mississippi
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The Mississippi path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Mississippi life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Mississippi requires 20 hours of pre-licensing education per line, or 40 hours for life and health together. The passing score for life and health exams is 65 percent.
+short: Mississippi license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Mississippi. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Mississippi Insurance Department](https://www.mid.ms.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 20 hours per line, or 40 hours for the combined life, accident and health exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://apps.mid.ms.gov/licensing/pdf/how-to-getMsInsLic.pdf))
+- **Exam fee:** $50 per exam, single or combined. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf))
+- **Passing score:** 65 percent for life, accident and health, and the combined exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf))
+- **Exam length:** Combined life, accident and health: 150 minutes. Single line: 120 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf))
+- **Retakes:** Wait one day before scheduling a retake at a test center. Online (OnVUE), wait 14 days after a first failed attempt. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Mississippi Insurance Department](https://www.mid.ms.gov/) what your application needs.
+
+## 4. Apply for the license
+
+- **License fee:** $100 license fee for a resident producer. Electronic applications through Sircon or NIPR can add their own fees. ([source](https://www.mid.ms.gov/licensing/pdf/instructions/ip_instructions.pdf))
+
+## 5. Renew and keep it active
+
+- **License term and renewal:** Licenses expire every two years on the last day of your birth month, with a first term of 13 to 24 months. The renewal fee is $100. ([source](https://www.mid.ms.gov/licensing/pdf/instructions/ip_instructions.pdf))
+
+## Practice for the Mississippi exam
+
+Practice with Mississippi state law questions in the [Mississippi Life and Health practice exam](/states/mississippi-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Mississippi Insurance Department](https://www.mid.ms.gov/)
+- [Mississippi Insurance Department, How to Get a Mississippi Resident Insurance License](https://apps.mid.ms.gov/licensing/pdf/how-to-getMsInsLic.pdf)
+- [Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf)
+- [Mississippi Insurance Department, Individual producer application instructions](https://www.mid.ms.gov/licensing/pdf/instructions/ip_instructions.pdf)

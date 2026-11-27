@@ -1,0 +1,50 @@
+title: How to Get a Nevada Life and Health Insurance License | Pass the License
+h1: How to Get a Nevada Life and Health Insurance License
+mark: Nevada
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The Nevada path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Nevada life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Nevada's combined life and health exam allows 3 hours 35 minutes and costs $47 through Pearson VUE. After you pass, apply for your license within one year.
+short: Nevada license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Nevada. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Nevada Division of Insurance](https://doi.nv.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. You must pass the Nevada exam for each line of authority within one year before you apply. ([source](https://doi.nv.gov/Licensing/License_Types/Producer/Individuals))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a test center or online (OnVUE, 2 attempts per exam). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf))
+- **Exam fee:** Single line: $37. Combined life and health: $47. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf))
+- **Exam format:** General sections of 50 scored + 5 pretest questions per line, plus a Nevada section of 44 scored + 5 pretest questions. Combined exam: 3 hours 35 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf))
+- **Retakes:** Wait 24 hours before booking a retake at a test center. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Submit fingerprints within 90 days of applying. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf))
+
+## 4. Apply for the license
+
+- **After you pass:** Apply for your license online within one year. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf))
+- **License fee:** $185 state licensing fee. Adding a line of authority later costs $50. Vendors may add their own transaction fees. ([source](https://doi.nv.gov/Licensing/License_Types/Producer/Individuals))
+
+## 5. Renew and keep it active
+
+- **License term and renewal:** Three-year term. The first renewal date is the last day of the month three years after the license was issued, and later renewal dates are three years apart. A renewal request up to 30 days late carries a penalty of 50 percent of the renewal fees, and after that the license expires. ([source](https://www.leg.state.nv.us/NRS/NRS-683A.html))
+
+## Practice for the Nevada exam
+
+Practice with Nevada state law questions in the [Nevada Life and Health practice exam](/states/nevada-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Nevada Division of Insurance](https://doi.nv.gov/)
+- [Pearson VUE, Nevada Insurance Licensing Candidate Handbook (Oct 2024)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122900.pdf)
+- [Nevada Division of Insurance, Individual Producers](https://doi.nv.gov/Licensing/License_Types/Producer/Individuals)
+- [Nevada Revised Statutes, Section 683A.261](https://www.leg.state.nv.us/NRS/NRS-683A.html)

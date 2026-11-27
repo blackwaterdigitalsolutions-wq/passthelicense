@@ -1,0 +1,51 @@
+title: How to Get a Kansas Life and Health Insurance License | Pass the License
+h1: How to Get a Kansas Life and Health Insurance License
+mark: Kansas
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The Kansas path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Kansas life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Kansas has no pre-licensing education requirement, and exam scores are valid for two years. If you fail, wait at least 7 days before retaking the Pearson VUE exam.
+short: Kansas license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Kansas. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Kansas Insurance Department](https://www.insurance.kansas.gov/licensing/producer-examinations) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://www.insurance.kansas.gov/licensing/producer-examinations))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://www.insurance.kansas.gov/licensing/producer-examinations))
+- **Passing score:** 70 percent. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf))
+- **Exam length:** Combined life and accident and health: 150 minutes. Single line: 90 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf))
+- **Retakes:** Wait at least 7 calendar days after a failed attempt. No limit on attempts. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required for every resident applicant. You also submit an online Fingerprint Waiver and an FBI Privacy Act Statement. Livescan is free at the Department in Topeka and at six Department of Children and Families offices, and law enforcement agencies and Pearson VUE sites may charge. Fingerprints are valid for six months, and results usually come back in 5 to 10 business days. ([source](https://www.insurance.kansas.gov/licensing/fingerprint-faq))
+
+## 4. Apply for the license
+
+- **Score valid for:** Two years. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf))
+- **License fee:** $10 application fee plus a $60 criminal background check fee, both paid when you apply and non-refundable. ([source](https://www.insurance.kansas.gov/licensing/resident-producer-licensing))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 18 hours every 2 years for one or two major lines, including 3 hours of ethics. ([source](https://www.insurance.kansas.gov/licensing/continuing-education))
+- **License term and renewal:** Two-year term. Renewal is due on the last day of your birth month, in an odd year if you were born in an odd year and an even year if you were born in an even year. The biennial renewal fee is $4, paid through NIPR with your continuing education. ([source](https://www.insurance.kansas.gov/licensing/resident-producer-licensing))
+
+## Practice for the Kansas exam
+
+Practice with Kansas state law questions in the [Kansas Life and Health practice exam](/states/kansas-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Kansas Insurance Department](https://www.insurance.kansas.gov/licensing/producer-examinations)
+- [Pearson VUE, Kansas Insurance Licensing Candidate Handbook (Jul 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121700.pdf)
+- [Kansas Insurance Department, Continuing Education](https://www.insurance.kansas.gov/licensing/continuing-education)
+- [Kansas Insurance Department, Fingerprint FAQ](https://www.insurance.kansas.gov/licensing/fingerprint-faq)
+- [Kansas Insurance Department, Resident Producer Licensing](https://www.insurance.kansas.gov/licensing/resident-producer-licensing)
