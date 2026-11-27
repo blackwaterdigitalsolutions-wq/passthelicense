@@ -379,6 +379,8 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .explain .source{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 .explain .report{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
 .qnav{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+/* phones: Back/Next stay in reach at the bottom of the screen while a long question or explanation scrolls */
+@media (max-width:640px){.qnav{position:sticky;bottom:0;z-index:3;margin:18px -18px 0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}.qnav .btn{flex:1;min-height:48px}}
 .hintwrap{margin-top:12px;text-align:center}
 .hintbtn{font-size:13px}
 .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
@@ -487,6 +489,8 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
 .jump a:hover{background:var(--hl);color:#141b3d}
 .exam-sec + .exam-sec{border-top:2px solid var(--line);padding-top:48px}
 .xblock + .xblock{margin-top:36px}
+.xtabs{margin:0 0 16px}
+.xtabs ~ .xblock{margin-top:0}
 .xblock > h3{font-size:24px;font-weight:800;margin:0 0 14px}
 .xcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 44px}
 .xcols .xblock + .xblock{margin-top:0}
