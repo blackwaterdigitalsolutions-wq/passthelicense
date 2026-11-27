@@ -42,13 +42,18 @@ const OWN='/topics/life-annuities.html',OTHER='/topics/life-policy-types.html';
   // 4. Retry-missed on a topic page, and the topic drill on an exam test page (the drill button needs a
   // multi-topic breakdown, so it only exists there). Answer everything wrong.
   async function answerAllWrong(count){
-    for(let i=0;i<count;i++){
-      const text=await page.locator('[data-r=text]').innerText();
-      const k=await page.evaluate(t=>{const q=window.QUESTIONS.find(x=>x.q===t);
-        return [...document.querySelectorAll('.choice')].findIndex(b=>b.lastElementChild.textContent!==q.c[q.a]);},text);
-      await page.locator('[data-k="'+k+'"]').click();
-      await page.locator('[data-act=next]').click();
-    }
+    // In-page loop (same click handlers, no per-click Playwright waits): this used to take most of a minute.
+    const done=await page.evaluate(count=>{
+      for(let i=0;i<count;i++){
+        const t=document.querySelector('[data-r=text]').innerText,q=window.QUESTIONS.find(x=>x.q===t);
+        if(!q)return 'question not found: '+t;
+        const k=[...document.querySelectorAll('.choice')].findIndex(b=>b.lastElementChild.textContent!==q.c[q.a]);
+        document.querySelector('[data-k="'+k+'"]').click();
+        document.querySelector('[data-act=next]').click();
+      }
+      return 'ok';
+    },count);
+    assert.equal(done,'ok');
     await page.locator('[data-v=results]').waitFor({state:'visible'});
   }
   await go(OWN);

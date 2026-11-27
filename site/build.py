@@ -114,6 +114,18 @@ RETAKE_PAGE = 'insurance-exam-retake-rules.html'  # retake rules by state (issue
 def guide_page(slug):
     """'guides/<slug>.html' when the guides are live and that guide exists, else ''."""
     return f'guides/{slug}.html' if GUIDES_LIVE and os.path.exists(os.path.join(CONTENT, 'guides', slug + '.txt')) else ''
+
+# Comparison guides (issue #852), linked from the exam pages they compare. Keys are securities
+# prefixes or insurance exam slugs.
+COMPARE_GUIDES = [('sie-vs-series-6', 'SIE vs Series 6', {'SIE', 'S6'}),
+                  ('series-65-vs-series-66', 'Series 65 vs Series 66', {'S65', 'S66'}),
+                  ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty', {'life-health', 'property-casualty'})]
+
+def compare_note(key, p=''):
+    """'Deciding between exams?' note for an exam page, or '' when no live guide compares it."""
+    links = [f'<a href="{p}{guide_page(slug)}">{name}</a>' for slug, name, keys in COMPARE_GUIDES
+             if key in keys and guide_page(slug)]
+    return f'<p class="note">Deciding between exams? Read {" and ".join(links)}.</p>' if links else ''
 SAMPLE_ID = 'L-073'  # insurance question shown in the home page hero
 # Issue #612: one hero sample per field, so a securities visitor is not shown an insurance question.
 # A field whose sample ID is missing from its bank falls back to that bank's first question.
@@ -681,6 +693,24 @@ def _coverage(x):
             if x['states'] else f"{plural(x['n'], 'question')}, state law coming soon")
 def _sec_unit(d): return 'outline section' if d.get('section_label') == 'section' else 'job function'
 def _fc_page(slug): return next((f"flashcards/{fd['slug']}.html" for fd in FC_LIVE if fd['slug'] == slug), '')
+# Printable cheat sheets (issue #850): one page per live exam, listed by flashcard ID in content/cheat_sheets.json.
+# Each entry prints that card's term and definition word for word, so a sheet can only carry facts already in the
+# bank. An ID that is not a visible card in that exam's live deck stops the build. Exams not live yet get no sheet.
+_LIVE_EXAM_PAGES = {x['slug']: x['page'] for x in EXAMS} | {d['slug']: d['page'] for d in LIVE_SECURITIES}
+CHEAT_SHEETS = {}
+for _slug, _secs in load_json('cheat_sheets.json').items():
+    if _slug.startswith('_'): continue
+    _fd = next((fd for fd in FC_LIVE if fd['slug'] == _slug), None)
+    if not _fd or _slug not in _LIVE_EXAM_PAGES: continue
+    _by, _seen, _out = {c['id']: c for c in _fd['cards']}, set(), []
+    for _h, _ids in _secs:
+        for _i in _ids:
+            if _i not in _by: raise ValueError(f'Cheat sheet {_slug}: {_i} is not a visible card in the {_fd["name"]} deck')
+            if _i in _seen: raise ValueError(f'Cheat sheet {_slug}: {_i} is listed twice')
+            _seen.add(_i)
+        _out.append((_h, [_by[_i] for _i in _ids]))
+    CHEAT_SHEETS[_slug] = {'deck': _fd, 'sections': _out, 'page': f'cheat-sheets/{_slug}.html', 'exam_page': _LIVE_EXAM_PAGES[_slug]}
+def cheat_page(slug): return CHEAT_SHEETS[slug]['page'] if slug in CHEAT_SHEETS else ''
 def _ins_entry(x):
     links = [('topics.html#' + x['slug'], 'Topics')]
     if x['states']: links.append(('states.html#' + x['slug'], 'By state'))
@@ -891,10 +921,14 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
     fc_note = (f'<p class="note">Prefer short cards? <a href="{fc}">Study {e(x["name"])} flashcards</a> or look a word up in the '
                f'<a href="glossary/index.html">glossary</a>.</p>') if fc else ''
     fc_rail = (f'<nav aria-label="Flashcards"><h2>Flashcards</h2><ul><li><a href="{fc}">{e(x["name"])} flashcards</a></li></ul></nav>') if fc else ''
+    cs = cheat_page(x['slug'])  # issue #850
+    if cs:
+        fc_note += f'<p class="note cs-link">Want the key facts on paper? <a href="{cs}">Print cheat sheet</a></p>'
+        fc_rail += f'<nav aria-label="Cheat sheet"><h2>Cheat sheet</h2><ul><li><a href="{cs}">Print cheat sheet</a></li></ul></nav>'
     body = body_template('test.html', crumbs=crumbs('', [(None, label)]), h1=e(h1), intro=e(intro),
         exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x), pass_map_attr=pass_map_attr(x),
         label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs), rail=study_rail('', x, lines) + fc_rail,
-        fc_note=fc_note)
+        fc_note=fc_note + compare_note(x['slug']))
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)]), faq_schema(base_faqs)])
 
 for x in EXAMS:
@@ -949,8 +983,10 @@ def securities_study_links(d, p='', section=None):
         card_link = ''
     glossary_url = (f"/glossary/securities?exam={d['prefix']}" if d.get('shared_bank')
                     else f'{p}glossary/securities.html')
+    cs = cheat_page(d['slug']) if section is None else ''  # issue #850: the exam hub only
+    cs_link = f'<a class="btn ghost" href="{p}{cs}">Print cheat sheet</a>' if cs else ''
     return (f'<div class="actions">{card_link}'
-            f'<a class="btn ghost" href="{glossary_url}">Securities glossary</a></div>')
+            f'<a class="btn ghost" href="{glossary_url}">Securities glossary</a>{cs_link}</div>')
 
 for d in LIVE_SECURITIES:
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
@@ -973,7 +1009,8 @@ for d in LIVE_SECURITIES:
         score_note='A practice result is not an official exam result or a guarantee of passing.' if d.get('passing_count') else "Our raw percentage is not the same as FINRA's scaled score.",
         enrollment_note='Check the official enrollment instructions before registering.' if d.get('section_label') == 'section' else 'Confirm with your firm before you register.',
         path_guide=(f'<p class="note">Not sure whether to take the Series 66 or the Series 63 and Series 65? <a href="{NASAA_PATHS_PAGE}">Compare the paths</a>.</p>'
-                    if d['prefix'] in ('S63', 'S65', 'S66') and {'S63', 'S65', 'S66'} <= {x['prefix'] for x in LIVE_SECURITIES} else ''))
+                    if d['prefix'] in ('S63', 'S65', 'S66') and {'S63', 'S65', 'S66'} <= {x['prefix'] for x in LIVE_SECURITIES} else '') +
+                   compare_note(d['prefix']))
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
         f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
         f"scores by {d.get('section_label', 'function')} and an explanation for every answer.",
@@ -1348,6 +1385,11 @@ for g in GUIDES:
     for r in ([g['next']] if g.get('next') else []) + g['related']:
         if r not in _gby: raise SystemExit(f"Guide {g['slug']}: links to unknown guide '{r}'")
 
+def guide_pdf_pages(slug):
+    """Page count of a built guide PDF (counts its /Type /Page objects)."""
+    with open(os.path.join(GUIDE_PDF_DIR, slug + '.pdf'), 'rb') as f:
+        return len(re.findall(rb'/Type\s*/Page(?![a-zA-Z])', f.read()))
+
 def guide_pdf_ok(g):
     pdf = os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf')
     if g['sample'] or not os.path.exists(pdf): return False
@@ -1360,12 +1402,16 @@ def guide_pdf_ok(g):
         return False
     return True
 
+# A guide can name a securities practice test before that exam is live (or after it is switched off). Those
+# links show as plain text until the exam's page is published, so a guide never points at a missing page.
+_UNPUBLISHED_SECURITIES = {d['page'] for d in SECURITIES} - {d['page'] for d in LIVE_SECURITIES}
 def _guide_link(p):
     def link(url):
         if url.startswith('/'):
             path, frag = (url[1:].split('#', 1) + [''])[:2]
             if path.endswith('/'): path += 'index'
             if path and '.' not in path.rsplit('/', 1)[-1]: path += '.html'
+            if path in _UNPUBLISHED_SECURITIES: return None, False
             return p + (path or 'index.html') + ('#' + frag if frag else ''), False
         if url.startswith(SITE + '/'):
             return link(url[len(SITE):])[0], False
@@ -1394,7 +1440,7 @@ for g in GUIDES:
     related = ('<div class="related"><h2>Related guides</h2>' + ''.join(_guide_card(p, r) for r in rel) + '</div>') if rel else ''
     g['pdf_ok'] = guide_pdf_ok(g)
     pdf_btn = (f'<p class="pdf-dl"><a class="btn ghost" href="{p}assets/guides/{g["slug"]}.pdf" download>Download the PDF</a>'
-               f'<span class="muted">Printable, 3 pages</span></p>' if g['pdf_ok'] else '')
+               f'<span class="muted">Printable, {plural(guide_pdf_pages(g["slug"]), "page")}</span></p>' if g['pdf_ok'] else '')
     date_txt = f"{g['date'].strftime('%B')} {g['date'].day}, {g['date'].year}"
     items = [('guides/index.html', 'Guides'), (g['page'], g['h1'])]
     # Issue #844: state guides are compiled from official sources, so they carry no personal byline.
@@ -1470,11 +1516,11 @@ if GUIDES_LIVE:
 body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages,
                      path=_path, byline=_byline, author=_author, tools=_tools)
 _ld = [crumb_schema([('guides/index.html', 'Guides')]), {'@context': 'https://schema.org', '@type': 'CollectionPage',
-       'name': 'Insurance Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
+       'name': 'Licensing Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
            {'@type': 'ListItem', 'position': i, 'url': SITE + '/' + g['page'][:-5], 'name': g['h1']}
            for i, g in enumerate(sorted(LISTED_GUIDES, key=lambda g: (int(g['step']) if g.get('step') else 99, g['order'])), 1)]}}]
-FILES['guides/index.html'] = page('guides/index.html', 'Insurance Exam Guides | Pass the License',
-    'Plain-English guides for the insurance licensing exam: the week before, test day, and what to do if you fail.',
+FILES['guides/index.html'] = page('guides/index.html', 'Insurance and Securities Exam Guides | Pass the License',
+    'Plain-English guides for insurance and securities licensing exams: which exam to take, how to study, test day, and what to do if you fail.',
     body, '', _ld, noindex=not GUIDES_LIVE)
 if not GUIDES_LIVE: HIDDEN_PAGES.add('guides/index.html')
 
@@ -1526,6 +1572,26 @@ if FC_BUILT:
         'Free plain-English flashcards for insurance and securities licensing exams. Flip, mark what you know and drill what you do not.',
         body, 'flashcards/index.html', [crumb_schema([('flashcards/index.html', 'Flashcards')])], noindex=not _live)
     if not _live: HIDDEN_PAGES.add('flashcards/index.html')
+
+# ---------------------------------------------------------------- cheat sheet pages (issue #850)
+# No ad slots on these pages. The print stylesheet fits each one on a single Letter page; on screen it reads as
+# one column on a phone. Source links show on screen only, the printed footer points back to this page.
+for _slug, cs in CHEAT_SHEETS.items():
+    fd, pth = cs['deck'], cs['page']
+    _secs = ''.join(
+        f'<section class="cs-sec"><h2>{e(h)}</h2><dl>' + ''.join(
+            f'<div class="cs-item"><dt>{e(c["term"])}</dt><dd>{e(c["definition"])}' +
+            (f' <a class="cs-src" href="{e(c["url"])}" rel="nofollow">Source</a>' if c['url'] else '') + '</dd></div>'
+            for c in cards) + '</dl></section>'
+        for h, cards in cs['sections'])
+    n = sum(len(cards) for _, cards in cs['sections'])
+    body = body_template('cheat_sheet.html', name=e(fd['name']), count=n, sections=_secs, path=pth[:-5],
+        crumbs=crumbs('../', [(cs['exam_page'], fd['name']), (None, 'Cheat sheet')]),
+        deck=f"../{fd['page']}", practice_link=f' <a href="../{cs["exam_page"]}">Take the practice test</a>',
+        regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state insurance department or any insurer')
+    FILES[pth] = page(pth, ttl(f"{fd['name']} Cheat Sheet (Printable)"),
+        f"Free printable {fd['name']} cheat sheet: {n} must-know terms, numbers and rules on one page, taken from our {fd['name']} flashcards.",
+        body, '', [crumb_schema([(cs['exam_page'], fd['name']), (pth, 'Cheat sheet')])])
 
 # ---------------------------------------------------------------- glossary pages (issues #218, #467)
 # One page per exam family from the same card banks as the flashcards: Life and Health, Property and Casualty, and
@@ -1659,7 +1725,7 @@ FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Wa
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
-for _slug in (GUIDE_FAILED, GUIDE_RETAKE):  # never link a guide page that was not built (issue #211)
+for _slug in (GUIDE_FAILED, GUIDE_RETAKE, *(c[0] for c in COMPARE_GUIDES)):  # never link a guide page that was not built (issue #211)
     if guide_page(_slug) and guide_page(_slug) not in FILES: raise SystemExit(f'Guide link to missing page: {_slug}')
 
 # ---------------------------------------------------------------- clean links
@@ -1680,7 +1746,7 @@ FILES = {f: clean_links(f, c) for f, c in FILES.items()}
 
 # ---------------------------------------------------------------- write
 if os.path.exists(DIST): shutil.rmtree(DIST)
-for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'glossary', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
+for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'glossary', 'cheat-sheets', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
 for f, c in FILES.items():
     # Performance optimization: str.isascii() runs in C without Python-level generator or ord() loop overhead
     if not c.isascii():

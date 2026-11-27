@@ -1,0 +1,84 @@
+title: SIE vs Series 6: Which Exam Do You Need? | Pass the License
+h1: SIE vs Series 6: Which Exam Do You Need?
+mark: Which Exam Do You Need?
+stage: Getting started
+order: 3
+updated: 2026-11-27
+summary: What the SIE and the Series 6 cover, how they compare on length, passing score and rules, and which one you need first.
+description: SIE or Series 6? How the two FINRA exams compare on questions, time, passing score and fees, who is allowed to take each one, and which you need for the work you want to do.
+quick: The SIE is the entry exam. Anyone 18 or older can take it, with no firm needed. The Series 6 lets you sell a short list of products, like mutual funds and variable annuities, and you must be sponsored by a firm to take it. FINRA treats the SIE as a corequisite, so you need to pass both to get the Series 6 registration.
+cover: photo
+short: SIE vs Series 6
+related: which-insurance-license-first, series-65-vs-series-66
+---
+If you are looking at securities licenses for the first time, the SIE and the Series 6 are the first two names you will see. They are not rivals. They do different jobs, and you need both to get the Series 6 registration. Here is how they compare.
+
+I studied about 3 weeks for the SIE, and it felt faster to get through than the insurance exams did.
+
+## The short version
+
+- **The SIE** tests how the securities industry works. It is open to anyone 18 or older, and FINRA says you do not need to be with a firm to take it. A passing result is good for four years.
+- **The Series 6** tests whether you can sell one group of products and follow the rules that go with them. To take it you must be associated with and sponsored by a FINRA member firm.
+- **Together:** FINRA lists the SIE as a corequisite of the Series 6, not a prerequisite. You must pass both to get the Series 6 registration.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>SIE</th><th>Series 6</th></tr>
+<tr><td>Questions</td><td>75</td><td>50</td></tr>
+<tr><td>Time</td><td>1 hr 45 min</td><td>1 hr 30 min</td></tr>
+<tr><td>Passing score</td><td>70%</td><td>70%</td></tr>
+<tr><td>Fee</td><td>$100</td><td>$100</td></tr>
+<tr><td>Firm needed to sit</td><td>No</td><td>Yes</td></tr>
+</table>
+@@
+From FINRA's exam pages, checked November 2026. Fees and rules can change, so confirm on FINRA before you register.
+:::
+
+## What each exam covers
+
+The SIE covers four areas, and nearly half of it is about products:
+
+- Knowledge of capital markets (12 questions)
+- Understanding products and their risks (33 questions)
+- Understanding trading, customer accounts and prohibited activities (23 questions)
+- Overview of the regulatory framework (7 questions)
+
+The Series 6 is narrower and more practical. Half of it is about giving customers information and recommendations, moving assets and keeping records:
+
+- Seeking business from customers (12 questions)
+- Opening accounts after reviewing a customer's financial profile and goals (8 questions)
+- Providing investment information, making recommendations, transferring assets and keeping records (25 questions)
+- Taking and checking purchase and sale instructions and processing transactions (5 questions)
+
+The products you can sell with a Series 6, according to FINRA, are mutual funds (closed-end funds only in their initial offering), variable annuities, variable life insurance, unit investment trusts, and municipal fund securities such as 529 savings plans. Stocks, bonds and options are not on that list. They need the Series 7.
+
+## How hard are they?
+
+Honestly, it depends on you. FINRA does not list a pass rate on its exam pages, so we will not quote one. What you can compare is the setup. Both need a 70%. The SIE is longer and wider, with 75 questions across the whole industry. The Series 6 is shorter, with 50 questions, but every question is about the rules for selling those specific products.
+
+The two also overlap. The SIE covers what the products are and how customer accounts work, and the Series 6 builds on both when it asks how to sell those products.
+
+## Who needs which
+
+- **You are not with a firm yet, or you want a head start.** Take the SIE. You do not need a sponsor. One warning from FINRA: passing the SIE alone does not register you or let you sell. You still need a qualification exam and a firm.
+- **You sell insurance and want to offer variable annuities or variable life.** FINRA lists both under the Series 6. You also need a firm to sponsor you, and your state and company have their own rules, so ask them first.
+- **You want to sell stocks, bonds and the full range of products.** That is the Series 7, not the Series 6. It has 125 questions in 3 hours and 45 minutes, a 72% passing score, and the same SIE corequisite and firm sponsorship rule.
+- **You are not sure.** Ask your firm or the one you want to join which exam they will sponsor.
+
+::: rail quote
+My order was Life and Health, Property and Casualty, the SIE, the Series 7, then the Series 66.
+-- Trevor J. Phillips
+:::
+
+> **Bottom line.** Take the SIE if you want to start now. Take the Series 6 when a firm sponsors you and your job involves the products it covers.
+
+## Next steps
+
+- Try a free [SIE practice test](/sie-practice-test) to see the style of the questions.
+- If a firm is sponsoring you for the Series 6, start with the [Series 6 practice test](/series-6-practice-test).
+- Not sure which license to start with? Read [which insurance license to get first](/guides/which-insurance-license-first).
+
+## Sources
+
+All exam facts are from FINRA: the [SIE exam page](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam), the [Series 6 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series6) and the [Series 7 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series7). Checked November 2026.

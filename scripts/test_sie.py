@@ -15,7 +15,7 @@ import cards
 import merge_wave
 import retag_cards
 import validate_wave as validator
-from test_securities import ROOT, rows, write_csv
+from test_securities import ROOT, disable_cheat_sheets, rows, write_csv
 sys.path.insert(0, str(ROOT / 'site'))
 import securities
 
@@ -112,6 +112,7 @@ class SIE(unittest.TestCase):
     def _fixture_with_flags(self, name, value):
         target=Path(name)
         shutil.copytree(ROOT/'site',target/'site',ignore=shutil.ignore_patterns('dist','__pycache__'))
+        disable_cheat_sheets(target)
         config=target/'site/content/exams.json'
         data=json.loads(config.read_text())
         for d in data['securities_defs']:
@@ -150,6 +151,7 @@ class SIE(unittest.TestCase):
     def test_section_pages_and_verified_row_threshold(self):
         target = Path('sections')
         shutil.copytree(ROOT/'site', target/'site', ignore=shutil.ignore_patterns('dist','__pycache__'))
+        disable_cheat_sheets(target)
         config = target/'site/content/exams.json'
         data = json.loads(config.read_text())
         sie = next(d for d in data['securities_defs'] if d['prefix'] == 'SIE')
@@ -197,6 +199,7 @@ class SIE(unittest.TestCase):
     def test_discovery_cards_glossary_and_resume_launch_matrix(self):
         target = Path('wiring')
         shutil.copytree(ROOT/'site', target/'site', ignore=shutil.ignore_patterns('dist','__pycache__'))
+        disable_cheat_sheets(target)
         config = target/'site/content/exams.json'
         data = json.loads(config.read_text())
         sie = next(d for d in data['securities_defs'] if d['prefix'] == 'SIE')

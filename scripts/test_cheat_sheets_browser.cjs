@@ -1,0 +1,76 @@
+// Printable cheat sheets (issue #850). For every live exam's sheet:
+//   prints on exactly one Letter page (Chromium PDF), with the page chrome and source links hidden;
+//   reads on a 390px phone with no sideways scroll; carries no ad slots; the print button prints.
+// And every exam page links its sheet with "Print cheat sheet" while keeping its own ad slots.
+const assert = require('assert');
+const { chromium } = require('playwright');
+const origin = process.env.PTL_TEST_ORIGIN || 'http://127.0.0.1:8765';
+
+const SHEETS = {
+  'life-health': ['life-health-practice-test.html', 'life-insurance-practice-test.html', 'health-insurance-practice-test.html'],
+  'property-casualty': ['property-casualty-practice-test.html', 'property-insurance-practice-test.html', 'casualty-insurance-practice-test.html'],
+  sie: ['sie-practice-test.html'],
+  'series-6': ['series-6-practice-test.html'],
+  'series-7': ['series-7-practice-test.html'],
+  'series-63': ['series-63-practice-test.html'],
+  'series-65': ['series-65-practice-test.html'],
+  'series-66': ['series-66-practice-test.html'],
+};
+
+const pdfPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) || []).length;
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.PTL_TEST_BROWSER_PATH || undefined });
+  const errors = [];
+  const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 } });
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(e.message));
+  const phoneCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await phoneCtx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+  const phone = await phoneCtx.newPage();
+
+  for (const [slug, examPages] of Object.entries(SHEETS)) {
+    const url = `${origin}/cheat-sheets/${slug}.html`;
+    await page.goto(url);
+    await page.waitForLoadState('load');
+    const items = await page.locator('.cs-item').count();
+    assert(items >= 20, `${slug}: has its entries (${items})`);
+    assert.strictEqual(await page.locator('.ad-slot').count(), 0, `${slug}: no ad slots`);
+
+    // Print button calls the browser's print.
+    await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
+    await page.locator('[data-print-sheet]').click();
+    assert.strictEqual(await page.evaluate(() => window.__printed), 1, `${slug}: print button prints`);
+
+    // One printed page, chrome and source links hidden in print.
+    await page.emulateMedia({ media: 'print' });
+    const hidden = await page.evaluate(() => ['header.top', 'footer.site', '.cs-page .page-head', '.cs-src']
+      .map((s) => [...document.querySelectorAll(s)].every((el) => getComputedStyle(el).display === 'none')));
+    assert(hidden.every(Boolean), `${slug}: page chrome and source links hidden in print`);
+    await page.emulateMedia({ media: null });
+    const pages = pdfPages(await page.pdf({ preferCSSPageSize: true }));
+    assert.strictEqual(pages, 1, `${slug}: prints on one page (got ${pages})`);
+
+    // Readable on a phone before printing.
+    await phone.goto(url);
+    await phone.waitForLoadState('load');
+    const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert(overflow <= 0, `${slug}: no sideways scroll at 390px (${overflow}px)`);
+    const size = await phone.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.cs-item dd')).fontSize));
+    assert(size >= 15, `${slug}: body text readable on a phone (${size}px)`);
+
+    // Linked from each exam page, whose own ad slots stay put.
+    for (const exam of examPages) {
+      await page.goto(`${origin}/${exam}`);
+      await page.waitForLoadState('load');
+      const link = page.locator(`a[href$="cheat-sheets/${slug}"]`, { hasText: 'Print cheat sheet' });
+      assert(await link.count() >= 1, `${exam}: links the ${slug} cheat sheet`);
+      assert(await page.locator('.ad-slot').count() >= 1, `${exam}: keeps its ad slots`);
+    }
+  }
+
+  assert.deepStrictEqual(errors, [], 'no page errors');
+  await browser.close();
+  console.log('cheat sheet checks passed');
+})().catch((e) => { console.error(e); process.exit(1); });

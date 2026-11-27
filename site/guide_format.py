@@ -94,12 +94,14 @@ def timeline_html(g):
 
 
 def inline(s, link):
-    """**bold** and [text](url); link(url) returns the href to use."""
+    """**bold** and [text](url); link(url) returns the href to use, or None to show the text unlinked."""
     s = e(s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     def a(m):
         url = html.unescape(m.group(2))
         href, external = link(url)
+        if href is None:  # the target page is not published in this build: keep the words, drop the link
+            return m.group(1)
         extra = ' target="_blank" rel="nofollow noopener"' if external else ''
         return f'<a href="{e(href)}"{extra}>{m.group(1)}</a>'
     return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', a, s)

@@ -1,0 +1,62 @@
+{
+  "_about": "Issue #850: one printable page per live exam. Each entry is a flashcard ID; the build prints that card's term and definition word for word and refuses any ID that is not a visible card in that exam's deck. Pick only facts already in the bank. To change a sheet, change the IDs here, then run scripts/test_cheat_sheets_browser.cjs to confirm it still prints on one page.",
+  "life-health": [
+    ["Contracts and the agent", ["FC-L-023", "FC-L-022", "FC-L-024", "FC-L-027", "FC-L-026", "FC-L-030", "FC-L-033"]],
+    ["Underwriting and delivery", ["FC-L-014", "FC-L-042", "FC-L-049"]],
+    ["Life policies and provisions", ["FC-L-057", "FC-L-072", "FC-L-073", "FC-L-068", "FC-L-112", "FC-L-113", "FC-L-114", "FC-L-115", "FC-L-116", "FC-L-122", "FC-L-123", "FC-L-108"]],
+    ["Annuities", ["FC-L-083", "FC-L-093", "FC-L-096"]],
+    ["Taxes", ["FC-L-135", "FC-L-139", "FC-L-150"]],
+    ["Health and disability", ["FC-H-023", "FC-H-016", "FC-H-041", "FC-H-062", "FC-H-063", "FC-H-050", "FC-H-011"]],
+    ["Medicare and long-term care", ["FC-H-085", "FC-H-086", "FC-H-087", "FC-H-088", "FC-H-091"]]
+  ],
+  "property-casualty": [
+    ["Contracts", ["FC-P-023", "FC-P-026", "FC-P-027", "FC-P-035", "FC-P-047"]],
+    ["Valuing a loss", ["FC-P-042", "FC-P-043", "FC-P-045", "FC-P-087", "FC-P-046"]],
+    ["Dwelling and homeowners", ["FC-P-064", "FC-P-073", "FC-P-074", "FC-P-076", "FC-P-086", "FC-P-070"]],
+    ["Flood and earthquake", ["FC-P-109", "FC-P-112", "FC-P-114", "FC-P-118"]],
+    ["Liability basics", ["FC-C-003", "FC-C-009", "FC-C-010", "FC-C-006"]],
+    ["Personal auto", ["FC-C-021", "FC-C-032", "FC-C-033", "FC-C-034", "FC-C-038"]],
+    ["Commercial lines", ["FC-C-069", "FC-C-087", "FC-C-088", "FC-C-090", "FC-C-073", "FC-C-053", "FC-C-060", "FC-C-126", "FC-C-135"]]
+  ],
+  "sie": [
+    ["Regulators and protection", ["FC-SEC-331", "FC-SEC-337", "FC-SEC-344", "FC-SEC-346"]],
+    ["Offerings", ["FC-SEC-363", "FC-SEC-364", "FC-SEC-039", "FC-SEC-049", "FC-SEC-356", "FC-SEC-358", "FC-SEC-357"]],
+    ["Products", ["FC-SEC-106", "FC-SEC-286", "FC-SEC-287", "FC-SEC-382", "FC-SEC-272", "FC-SEC-273", "FC-SEC-415"]],
+    ["Trading, margin and settlement", ["FC-SEC-417", "FC-SEC-420", "FC-SEC-419", "FC-SEC-203", "FC-SEC-413"]],
+    ["Customers and conduct", ["FC-SEC-001", "FC-SEC-002", "FC-SEC-080", "FC-SEC-399", "FC-SEC-452", "FC-SEC-171", "FC-SEC-193", "FC-SEC-410", "FC-SEC-384"]]
+  ],
+  "series-6": [
+    ["Communications", ["FC-SEC-001", "FC-SEC-002", "FC-SEC-006"]],
+    ["Funds and pricing", ["FC-SEC-101", "FC-SEC-103", "FC-SEC-106", "FC-SEC-107", "FC-SEC-110", "FC-SEC-112", "FC-SEC-113", "FC-SEC-114", "FC-SEC-118", "FC-SEC-121", "FC-SEC-122", "FC-SEC-123", "FC-SEC-125"]],
+    ["Variable contracts", ["FC-SEC-133", "FC-SEC-141", "FC-SEC-142", "FC-SEC-143", "FC-SEC-149"]],
+    ["Customers and accounts", ["FC-SEC-055", "FC-SEC-056", "FC-SEC-062", "FC-SEC-080", "FC-SEC-082", "FC-SEC-093"]],
+    ["Rules, taxes and retirement", ["FC-SEC-151", "FC-SEC-160", "FC-SEC-171", "FC-SEC-187", "FC-SEC-189", "FC-SEC-193", "FC-SEC-190", "FC-SEC-203", "FC-SEC-199"]]
+  ],
+  "series-7": [
+    ["Options and equity", ["FC-SEC-286", "FC-SEC-287", "FC-SEC-289", "FC-SEC-297", "FC-SEC-468", "FC-SEC-469", "FC-SEC-415", "FC-SEC-413"]],
+    ["Debt", ["FC-SEC-462", "FC-SEC-463", "FC-SEC-465", "FC-SEC-464", "FC-SEC-272", "FC-SEC-273", "FC-SEC-276", "FC-SEC-279"]],
+    ["Funds", ["FC-SEC-106", "FC-SEC-121"]],
+    ["Margin and settlement", ["FC-SEC-417", "FC-SEC-418", "FC-SEC-419", "FC-SEC-420", "FC-SEC-203", "FC-SEC-421"]],
+    ["Retirement (2026 limits)", ["FC-SEC-472", "FC-SEC-473", "FC-SEC-474", "FC-SEC-193"]],
+    ["Customers and conduct", ["FC-SEC-151", "FC-SEC-161", "FC-SEC-070", "FC-SEC-071", "FC-SEC-399", "FC-SEC-001", "FC-SEC-002"]]
+  ],
+  "series-63": [
+    ["Who is who", ["FC-SEC-484", "FC-SEC-485", "FC-SEC-486", "FC-SEC-487", "FC-SEC-489", "FC-SEC-491", "FC-SEC-493", "FC-SEC-494", "FC-SEC-495"]],
+    ["Registration", ["FC-SEC-509", "FC-SEC-510", "FC-SEC-512", "FC-SEC-514", "FC-SEC-515", "FC-SEC-529", "FC-SEC-530", "FC-SEC-531", "FC-SEC-522"]],
+    ["Exemptions", ["FC-SEC-545", "FC-SEC-549", "FC-SEC-550", "FC-SEC-553", "FC-SEC-554"]],
+    ["Enforcement and liability", ["FC-SEC-564", "FC-SEC-567", "FC-SEC-571"]],
+    ["Ethics", ["FC-SEC-577", "FC-SEC-578", "FC-SEC-591", "FC-SEC-593", "FC-SEC-594", "FC-SEC-595", "FC-SEC-604", "FC-SEC-607"]]
+  ],
+  "series-65": [
+    ["Economics and analysis", ["FC-SEC-655", "FC-SEC-656", "FC-SEC-657", "FC-SEC-380", "FC-SEC-382"]],
+    ["Investments", ["FC-SEC-462", "FC-SEC-463", "FC-SEC-666", "FC-SEC-106", "FC-SEC-665", "FC-SEC-673", "FC-SEC-674", "FC-SEC-675", "FC-SEC-676", "FC-SEC-286", "FC-SEC-287"]],
+    ["Taxes and retirement", ["FC-SEC-193", "FC-SEC-687", "FC-SEC-690", "FC-SEC-693", "FC-SEC-694"]],
+    ["Laws, rules and ethics", ["FC-SEC-509", "FC-SEC-510", "FC-SEC-526", "FC-SEC-594", "FC-SEC-607", "FC-SEC-617", "FC-SEC-615", "FC-SEC-634", "FC-SEC-635", "FC-SEC-604"]]
+  ],
+  "series-66": [
+    ["Economics and analysis", ["FC-SEC-655", "FC-SEC-656", "FC-SEC-657"]],
+    ["Investments", ["FC-SEC-106", "FC-SEC-463", "FC-SEC-666", "FC-SEC-665", "FC-SEC-673", "FC-SEC-674", "FC-SEC-675", "FC-SEC-676", "FC-SEC-286", "FC-SEC-287"]],
+    ["Taxes and retirement", ["FC-SEC-193", "FC-SEC-687", "FC-SEC-690", "FC-SEC-693"]],
+    ["Laws, rules and ethics", ["FC-SEC-484", "FC-SEC-485", "FC-SEC-489", "FC-SEC-493", "FC-SEC-494", "FC-SEC-495", "FC-SEC-509", "FC-SEC-510", "FC-SEC-512", "FC-SEC-526", "FC-SEC-594", "FC-SEC-595", "FC-SEC-604", "FC-SEC-607", "FC-SEC-615", "FC-SEC-617", "FC-SEC-577", "FC-SEC-578"]]
+  ]
+}

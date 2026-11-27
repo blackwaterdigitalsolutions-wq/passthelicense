@@ -90,6 +90,7 @@ def browser_fixture(target):
     """Copy the site to `target`, add synthetic cards, turn Life and Health flashcards on, and build."""
     target = Path(target)
     shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+    (target / 'site/content/cheat_sheets.json').write_text('{}\n')
     for rel in ('scripts', 'question-bank'):  # build.py reads nothing from these, but keep paths intact
         pass
     write_csv(target / 'site/data/LH_Cards.csv', LH, lh_cards())
