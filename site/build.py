@@ -1654,6 +1654,8 @@ with open(os.path.join(SRC, 'sw.js'), encoding='utf-8') as _fh: _sw_src = _fh.re
 import hashlib
 _sw_version = hashlib.sha256((_sw_src + OFFLINE_HTML).encode('utf-8')).hexdigest()[:10]
 open(os.path.join(DIST, 'sw.js'), 'w').write(_sw_src.replace('__VERSION__', _sw_version))
+with open(os.path.join(SRC, 'consent.js'), encoding='utf-8') as _fh:
+    with open(os.path.join(DIST, 'assets', 'consent.js'), 'w', encoding='utf-8') as _out: _out.write(jsmin.minify(_fh.read()))
 with open(os.path.join(SRC, 'pwa.js'), encoding='utf-8') as _fh:
     with open(os.path.join(DIST, 'assets', 'pwa.js'), 'w', encoding='utf-8') as _out: _out.write(jsmin.minify(_fh.read()))
 if os.path.exists(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot'])):
@@ -1769,6 +1771,9 @@ open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": [
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 open(os.path.join(DIST, 'ads.txt'), 'w').write(f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
 # CSP: Google's published lists for AdSense and GA4 (issue #277). Everything not listed stays blocked.
+# EEA/UK consent banner (issue #843): Google's Privacy & messaging CMP is injected by the AdSense
+# loader and loads its script, data and frames from fundingchoicesmessages.google.com. Without it the
+# banner is blocked, and Google then serves no ads at all to EEA/UK visitors.
 # Cloudflare Web Analytics: Pages auto-injects its beacon from static.cloudflareinsights.com and it
 # posts to cloudflareinsights.com. Without both, the dashboard recorded nothing after Oct 21, 2026.
 CSP_DIRECTIVES = [
@@ -1776,7 +1781,7 @@ CSP_DIRECTIVES = [
     ("script-src", "'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://partner.googleadservices.com "
                    "https://tpc.googlesyndication.com https://adservice.google.com https://www.google.com "
                    "https://*.adtrafficquality.google https://www.googletagmanager.com "
-                   "https://static.cloudflareinsights.com https://*.posthog.com https://cdn.rollbar.com"),
+                   "https://static.cloudflareinsights.com https://*.posthog.com https://cdn.rollbar.com https://fundingchoicesmessages.google.com"),
     ("style-src", "'self' 'unsafe-inline'"),
     ("img-src", "'self' data: https:"),
     ("font-src", "'self'"),
@@ -1784,12 +1789,12 @@ CSP_DIRECTIVES = [
                     "https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com "
                     "https://stats.g.doubleclick.net https://*.g.doubleclick.net https://www.googletagmanager.com "
                     "https://pagead2.googlesyndication.com https://*.adtrafficquality.google https://www.google.com "
-                    "https://cloudflareinsights.com https://*.posthog.com https://api.rollbar.com"),
+                    "https://cloudflareinsights.com https://*.posthog.com https://api.rollbar.com https://fundingchoicesmessages.google.com"),
     # PostHog session replay (off for now) loads its recorder in a worker; allow it
     # so turning replay on later does not need another CSP change.
     ("worker-src", "'self' blob: data:"),
     ("frame-src", "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com "
-                  "https://*.adtrafficquality.google https://www.google.com https://www.googletagmanager.com"),
+                  "https://*.adtrafficquality.google https://www.google.com https://www.googletagmanager.com https://fundingchoicesmessages.google.com"),
     ("base-uri", "'self'"),
     ("form-action", "'self'"),
     ("object-src", "'none'"),
