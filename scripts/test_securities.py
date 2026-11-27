@@ -39,10 +39,16 @@ def write_csv(path, items, reviewed=False):
         writer.writerows(items)
 
 
+def disable_cheat_sheets(target):
+    """Keep production card IDs out of fixtures that use synthetic cards."""
+    (Path(target) / 'site/content/cheat_sheets.json').write_text('{}\n')
+
+
 def browser_fixture(target):
     """Build a complete site with clearly synthetic rows, outside the working repo."""
     target = Path(target)
     shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+    disable_cheat_sheets(target)
     config = target / 'site/content/exams.json'
     data = json.loads(config.read_text())
     for definition in data['securities_defs']:
@@ -138,4 +144,3 @@ if __name__ == '__main__':
         print(browser_fixture(sys.argv[2]))
     else:
         unittest.main()
-

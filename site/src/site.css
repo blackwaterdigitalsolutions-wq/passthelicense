@@ -1181,3 +1181,36 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .plan-how li{margin:0 0 8px}
 .rail-plan{margin:14px 0 0;font-weight:700}
 @media print{.plan-form,.plan-weak,.plan-msg,.plan-acts,.plan-how,.plan-day .plan-check input{display:none!important}.plan-day{break-inside:avoid;border-color:#000;opacity:1!important;box-shadow:none!important}}
+/* Printable cheat sheets (issue #850). Screen: one readable column on a phone, two from 900px.
+   Print: page chrome hidden, three dense columns on a single Letter page. */
+.cs-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 0}
+.cs{margin:22px 0 40px}
+.cs-head{display:none}
+.cs-cols{column-gap:32px}
+@media (min-width:900px){.cs-cols{columns:2}}
+.cs-sec{break-inside:avoid-column;margin:0 0 22px}
+.cs-sec h2{font-size:18px;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line-strong)}
+.cs-sec dl{margin:0}
+.cs-item{break-inside:avoid;margin:0 0 10px}
+.cs-item dt{font-weight:700}
+.cs-item dd{margin:0;overflow-wrap:anywhere}
+.cs-src{font-size:13px;color:var(--muted)}
+.cs-foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:8px 0 0}
+@page cheat{size:Letter;margin:7mm 8mm}
+@media print{
+  .cs-page{page:cheat}
+  .cs-page .page-head{display:none!important}
+  .cs{margin:0}
+  .cs-head{display:flex!important;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #000;margin:0 0 4px;padding:0 0 2px}
+  .cs-title{margin:0;font-weight:700;font-size:12pt}
+  .cs-site{margin:0;font-size:7pt}
+  .cs-cols{columns:3!important;column-gap:14px;column-fill:balance;font-size:7.6pt;line-height:1.26}
+  .cs-sec{margin:0 0 4px;break-inside:auto}
+  .cs-sec h2{font-size:8.6pt;margin:2px 0 2px;padding:0 0 1px;border-bottom-width:1px;break-after:avoid}
+  .cs-item{margin:0 0 3px;break-inside:avoid}
+  .cs-item dt{display:inline}
+  .cs-item dt::after{content:": "}
+  .cs-item dd{display:inline}
+  .cs-src{display:none!important}
+  .cs-foot{font-size:6.6pt;margin:3px 0 0;padding-top:2px}
+}

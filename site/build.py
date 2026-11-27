@@ -693,6 +693,24 @@ def _coverage(x):
             if x['states'] else f"{plural(x['n'], 'question')}, state law coming soon")
 def _sec_unit(d): return 'outline section' if d.get('section_label') == 'section' else 'job function'
 def _fc_page(slug): return next((f"flashcards/{fd['slug']}.html" for fd in FC_LIVE if fd['slug'] == slug), '')
+# Printable cheat sheets (issue #850): one page per live exam, listed by flashcard ID in content/cheat_sheets.json.
+# Each entry prints that card's term and definition word for word, so a sheet can only carry facts already in the
+# bank. An ID that is not a visible card in that exam's live deck stops the build. Exams not live yet get no sheet.
+_LIVE_EXAM_PAGES = {x['slug']: x['page'] for x in EXAMS} | {d['slug']: d['page'] for d in LIVE_SECURITIES}
+CHEAT_SHEETS = {}
+for _slug, _secs in load_json('cheat_sheets.json').items():
+    if _slug.startswith('_'): continue
+    _fd = next((fd for fd in FC_LIVE if fd['slug'] == _slug), None)
+    if not _fd or _slug not in _LIVE_EXAM_PAGES: continue
+    _by, _seen, _out = {c['id']: c for c in _fd['cards']}, set(), []
+    for _h, _ids in _secs:
+        for _i in _ids:
+            if _i not in _by: raise ValueError(f'Cheat sheet {_slug}: {_i} is not a visible card in the {_fd["name"]} deck')
+            if _i in _seen: raise ValueError(f'Cheat sheet {_slug}: {_i} is listed twice')
+            _seen.add(_i)
+        _out.append((_h, [_by[_i] for _i in _ids]))
+    CHEAT_SHEETS[_slug] = {'deck': _fd, 'sections': _out, 'page': f'cheat-sheets/{_slug}.html', 'exam_page': _LIVE_EXAM_PAGES[_slug]}
+def cheat_page(slug): return CHEAT_SHEETS[slug]['page'] if slug in CHEAT_SHEETS else ''
 def _ins_entry(x):
     links = [('topics.html#' + x['slug'], 'Topics')]
     if x['states']: links.append(('states.html#' + x['slug'], 'By state'))
@@ -903,6 +921,10 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
     fc_note = (f'<p class="note">Prefer short cards? <a href="{fc}">Study {e(x["name"])} flashcards</a> or look a word up in the '
                f'<a href="glossary/index.html">glossary</a>.</p>') if fc else ''
     fc_rail = (f'<nav aria-label="Flashcards"><h2>Flashcards</h2><ul><li><a href="{fc}">{e(x["name"])} flashcards</a></li></ul></nav>') if fc else ''
+    cs = cheat_page(x['slug'])  # issue #850
+    if cs:
+        fc_note += f'<p class="note cs-link">Want the key facts on paper? <a href="{cs}">Print cheat sheet</a></p>'
+        fc_rail += f'<nav aria-label="Cheat sheet"><h2>Cheat sheet</h2><ul><li><a href="{cs}">Print cheat sheet</a></li></ul></nav>'
     body = body_template('test.html', crumbs=crumbs('', [(None, label)]), h1=e(h1), intro=e(intro),
         exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x), pass_map_attr=pass_map_attr(x),
         label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs), rail=study_rail('', x, lines) + fc_rail,
@@ -961,8 +983,10 @@ def securities_study_links(d, p='', section=None):
         card_link = ''
     glossary_url = (f"/glossary/securities?exam={d['prefix']}" if d.get('shared_bank')
                     else f'{p}glossary/securities.html')
+    cs = cheat_page(d['slug']) if section is None else ''  # issue #850: the exam hub only
+    cs_link = f'<a class="btn ghost" href="{p}{cs}">Print cheat sheet</a>' if cs else ''
     return (f'<div class="actions">{card_link}'
-            f'<a class="btn ghost" href="{glossary_url}">Securities glossary</a></div>')
+            f'<a class="btn ghost" href="{glossary_url}">Securities glossary</a>{cs_link}</div>')
 
 for d in LIVE_SECURITIES:
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
@@ -1532,6 +1556,26 @@ if FC_BUILT:
         body, 'flashcards/index.html', [crumb_schema([('flashcards/index.html', 'Flashcards')])], noindex=not _live)
     if not _live: HIDDEN_PAGES.add('flashcards/index.html')
 
+# ---------------------------------------------------------------- cheat sheet pages (issue #850)
+# No ad slots on these pages. The print stylesheet fits each one on a single Letter page; on screen it reads as
+# one column on a phone. Source links show on screen only, the printed footer points back to this page.
+for _slug, cs in CHEAT_SHEETS.items():
+    fd, pth = cs['deck'], cs['page']
+    _secs = ''.join(
+        f'<section class="cs-sec"><h2>{e(h)}</h2><dl>' + ''.join(
+            f'<div class="cs-item"><dt>{e(c["term"])}</dt><dd>{e(c["definition"])}' +
+            (f' <a class="cs-src" href="{e(c["url"])}" rel="nofollow">Source</a>' if c['url'] else '') + '</dd></div>'
+            for c in cards) + '</dl></section>'
+        for h, cards in cs['sections'])
+    n = sum(len(cards) for _, cards in cs['sections'])
+    body = body_template('cheat_sheet.html', name=e(fd['name']), count=n, sections=_secs, path=pth[:-5],
+        crumbs=crumbs('../', [(cs['exam_page'], fd['name']), (None, 'Cheat sheet')]),
+        deck=f"../{fd['page']}", practice_link=f' <a href="../{cs["exam_page"]}">Take the practice test</a>',
+        regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state insurance department or any insurer')
+    FILES[pth] = page(pth, ttl(f"{fd['name']} Cheat Sheet (Printable)"),
+        f"Free printable {fd['name']} cheat sheet: {n} must-know terms, numbers and rules on one page, taken from our {fd['name']} flashcards.",
+        body, '', [crumb_schema([(cs['exam_page'], fd['name']), (pth, 'Cheat sheet')])])
+
 # ---------------------------------------------------------------- glossary pages (issues #218, #467)
 # One page per exam family from the same card banks as the flashcards: Life and Health, Property and Casualty, and
 # a single securities glossary for every securities exam. Built once a bank has cards; noindex, out of the sitemap
@@ -1685,7 +1729,7 @@ FILES = {f: clean_links(f, c) for f, c in FILES.items()}
 
 # ---------------------------------------------------------------- write
 if os.path.exists(DIST): shutil.rmtree(DIST)
-for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'glossary', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
+for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'glossary', 'cheat-sheets', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
 for f, c in FILES.items():
     # Performance optimization: str.isascii() runs in C without Python-level generator or ord() loop overhead
     if not c.isascii():
