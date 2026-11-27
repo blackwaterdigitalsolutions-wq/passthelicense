@@ -28,6 +28,10 @@ jobs:
           rm -rf /tmp/testbuild && cp -r . /tmp/testbuild && cd /tmp/testbuild
           python3 scripts/merge_wave.py
           cd site && python3 build.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check internal links in the test build
+        working-directory: /tmp/testbuild
+        # Browser regressions skip guide-text-only PRs, so links are checked here too.
+        run: python3 scripts/check_links.py site/dist
       - name: Selection, history and result fixtures
         working-directory: /tmp/testbuild
         run: |

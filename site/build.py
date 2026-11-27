@@ -114,6 +114,18 @@ RETAKE_PAGE = 'insurance-exam-retake-rules.html'  # retake rules by state (issue
 def guide_page(slug):
     """'guides/<slug>.html' when the guides are live and that guide exists, else ''."""
     return f'guides/{slug}.html' if GUIDES_LIVE and os.path.exists(os.path.join(CONTENT, 'guides', slug + '.txt')) else ''
+
+# Comparison guides (issue #852), linked from the exam pages they compare. Keys are securities
+# prefixes or insurance exam slugs.
+COMPARE_GUIDES = [('sie-vs-series-6', 'SIE vs Series 6', {'SIE', 'S6'}),
+                  ('series-65-vs-series-66', 'Series 65 vs Series 66', {'S65', 'S66'}),
+                  ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty', {'life-health', 'property-casualty'})]
+
+def compare_note(key, p=''):
+    """'Deciding between exams?' note for an exam page, or '' when no live guide compares it."""
+    links = [f'<a href="{p}{guide_page(slug)}">{name}</a>' for slug, name, keys in COMPARE_GUIDES
+             if key in keys and guide_page(slug)]
+    return f'<p class="note">Deciding between exams? Read {" and ".join(links)}.</p>' if links else ''
 SAMPLE_ID = 'L-073'  # insurance question shown in the home page hero
 # Issue #612: one hero sample per field, so a securities visitor is not shown an insurance question.
 # A field whose sample ID is missing from its bank falls back to that bank's first question.
@@ -894,7 +906,7 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
     body = body_template('test.html', crumbs=crumbs('', [(None, label)]), h1=e(h1), intro=e(intro),
         exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x), pass_map_attr=pass_map_attr(x),
         label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs), rail=study_rail('', x, lines) + fc_rail,
-        fc_note=fc_note)
+        fc_note=fc_note + compare_note(x['slug']))
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)]), faq_schema(base_faqs)])
 
 for x in EXAMS:
@@ -973,7 +985,8 @@ for d in LIVE_SECURITIES:
         score_note='A practice result is not an official exam result or a guarantee of passing.' if d.get('passing_count') else "Our raw percentage is not the same as FINRA's scaled score.",
         enrollment_note='Check the official enrollment instructions before registering.' if d.get('section_label') == 'section' else 'Confirm with your firm before you register.',
         path_guide=(f'<p class="note">Not sure whether to take the Series 66 or the Series 63 and Series 65? <a href="{NASAA_PATHS_PAGE}">Compare the paths</a>.</p>'
-                    if d['prefix'] in ('S63', 'S65', 'S66') and {'S63', 'S65', 'S66'} <= {x['prefix'] for x in LIVE_SECURITIES} else ''))
+                    if d['prefix'] in ('S63', 'S65', 'S66') and {'S63', 'S65', 'S66'} <= {x['prefix'] for x in LIVE_SECURITIES} else '') +
+                   compare_note(d['prefix']))
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
         f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
         f"scores by {d.get('section_label', 'function')} and an explanation for every answer.",
@@ -1348,6 +1361,11 @@ for g in GUIDES:
     for r in ([g['next']] if g.get('next') else []) + g['related']:
         if r not in _gby: raise SystemExit(f"Guide {g['slug']}: links to unknown guide '{r}'")
 
+def guide_pdf_pages(slug):
+    """Page count of a built guide PDF (counts its /Type /Page objects)."""
+    with open(os.path.join(GUIDE_PDF_DIR, slug + '.pdf'), 'rb') as f:
+        return len(re.findall(rb'/Type\s*/Page(?![a-zA-Z])', f.read()))
+
 def guide_pdf_ok(g):
     pdf = os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf')
     if g['sample'] or not os.path.exists(pdf): return False
@@ -1360,12 +1378,16 @@ def guide_pdf_ok(g):
         return False
     return True
 
+# A guide can name a securities practice test before that exam is live (or after it is switched off). Those
+# links show as plain text until the exam's page is published, so a guide never points at a missing page.
+_UNPUBLISHED_SECURITIES = {d['page'] for d in SECURITIES} - {d['page'] for d in LIVE_SECURITIES}
 def _guide_link(p):
     def link(url):
         if url.startswith('/'):
             path, frag = (url[1:].split('#', 1) + [''])[:2]
             if path.endswith('/'): path += 'index'
             if path and '.' not in path.rsplit('/', 1)[-1]: path += '.html'
+            if path in _UNPUBLISHED_SECURITIES: return None, False
             return p + (path or 'index.html') + ('#' + frag if frag else ''), False
         if url.startswith(SITE + '/'):
             return link(url[len(SITE):])[0], False
@@ -1394,7 +1416,7 @@ for g in GUIDES:
     related = ('<div class="related"><h2>Related guides</h2>' + ''.join(_guide_card(p, r) for r in rel) + '</div>') if rel else ''
     g['pdf_ok'] = guide_pdf_ok(g)
     pdf_btn = (f'<p class="pdf-dl"><a class="btn ghost" href="{p}assets/guides/{g["slug"]}.pdf" download>Download the PDF</a>'
-               f'<span class="muted">Printable, 3 pages</span></p>' if g['pdf_ok'] else '')
+               f'<span class="muted">Printable, {plural(guide_pdf_pages(g["slug"]), "page")}</span></p>' if g['pdf_ok'] else '')
     date_txt = f"{g['date'].strftime('%B')} {g['date'].day}, {g['date'].year}"
     items = [('guides/index.html', 'Guides'), (g['page'], g['h1'])]
     # Issue #844: state guides are compiled from official sources, so they carry no personal byline.
@@ -1470,11 +1492,11 @@ if GUIDES_LIVE:
 body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages,
                      path=_path, byline=_byline, author=_author, tools=_tools)
 _ld = [crumb_schema([('guides/index.html', 'Guides')]), {'@context': 'https://schema.org', '@type': 'CollectionPage',
-       'name': 'Insurance Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
+       'name': 'Licensing Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
            {'@type': 'ListItem', 'position': i, 'url': SITE + '/' + g['page'][:-5], 'name': g['h1']}
            for i, g in enumerate(sorted(LISTED_GUIDES, key=lambda g: (int(g['step']) if g.get('step') else 99, g['order'])), 1)]}}]
-FILES['guides/index.html'] = page('guides/index.html', 'Insurance Exam Guides | Pass the License',
-    'Plain-English guides for the insurance licensing exam: the week before, test day, and what to do if you fail.',
+FILES['guides/index.html'] = page('guides/index.html', 'Insurance and Securities Exam Guides | Pass the License',
+    'Plain-English guides for insurance and securities licensing exams: which exam to take, how to study, test day, and what to do if you fail.',
     body, '', _ld, noindex=not GUIDES_LIVE)
 if not GUIDES_LIVE: HIDDEN_PAGES.add('guides/index.html')
 
@@ -1659,7 +1681,7 @@ FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Wa
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
-for _slug in (GUIDE_FAILED, GUIDE_RETAKE):  # never link a guide page that was not built (issue #211)
+for _slug in (GUIDE_FAILED, GUIDE_RETAKE, *(c[0] for c in COMPARE_GUIDES)):  # never link a guide page that was not built (issue #211)
     if guide_page(_slug) and guide_page(_slug) not in FILES: raise SystemExit(f'Guide link to missing page: {_slug}')
 
 # ---------------------------------------------------------------- clean links
