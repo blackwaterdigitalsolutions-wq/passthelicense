@@ -112,10 +112,10 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       await page.locator('.explain .ptl-term').click();
       assert.equal(await page.locator('.ptl-pop a').getAttribute('href'),'/flashcards/sie#card=FC-SEC-00'+(i+1));
       await page.keyboard.press('Escape');
-      for(let j=0;j<scoped.qs.length;j++){
-        if(j)await page.locator('.choice').filter({hasText:'Two'}).click();
-        await page.locator('[data-act=next]').click();
-      }
+      // In-page loop (same click handlers, no per-click Playwright waits). Question 1 is already answered.
+      assert.equal(await page.evaluate(n=>{for(let j=0;j<n;j++){
+        if(j){const c=[...document.querySelectorAll('.choice')].find(b=>b.textContent.includes('Two'));if(!c)return 'no Two choice at '+j;c.click();}
+        document.querySelector('[data-act=next]').click();}return 'ok';},scoped.qs.length),'ok');
       await page.locator('[data-r=rcards] a').waitFor();
       assert.equal(await page.locator('[data-r=rcards] a').first().getAttribute('href'),'/flashcards/sie#topic='+(i+1));
       await page.goto(origin+'/flashcards/sie.html#topic='+(i+1));
@@ -226,10 +226,10 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       assert.equal(await page.locator('.ptl-pop a').getAttribute('href'),'/flashcards/series-7#card=FC-SEC-00'+(i+1));
       await page.keyboard.press('Escape');
       const run=await saved();
-      for(let j=0;j<run.qs.length;j++){
-        if(j)await page.locator('.choice').filter({hasText:'Two'}).click();
-        await page.locator('[data-act=next]').click();
-      }
+      // In-page loop (same click handlers, no per-click Playwright waits). Question 1 is already answered.
+      assert.equal(await page.evaluate(n=>{for(let j=0;j<n;j++){
+        if(j){const c=[...document.querySelectorAll('.choice')].find(b=>b.textContent.includes('Two'));if(!c)return 'no Two choice at '+j;c.click();}
+        document.querySelector('[data-act=next]').click();}return 'ok';},run.qs.length),'ok');
       await page.locator('[data-r=rcards] a').waitFor();
       assert.equal(await page.locator('[data-r=rcards] a').first().getAttribute('href'),'/flashcards/series-7#topic=f'+(i+1));
       await page.goto(origin+'/flashcards/series-7.html#topic=f'+(i+1));
