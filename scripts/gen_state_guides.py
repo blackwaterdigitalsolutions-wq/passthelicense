@@ -80,7 +80,6 @@ def build(code):
         f'mark: {nm}',
         'stage: Getting started',
         'group: state',
-        'byline: sources',
         'order: 60',
         f'updated: {UPDATED}',
         f"summary: The {nm} path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.",

@@ -3,7 +3,6 @@ h1: How to Get a North Carolina Life and Health Insurance License
 mark: North Carolina
 stage: Getting started
 group: state
-byline: sources
 order: 60
 updated: 2026-11-27
 summary: The North Carolina path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.

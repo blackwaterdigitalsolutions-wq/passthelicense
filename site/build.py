@@ -1443,13 +1443,9 @@ for g in GUIDES:
                f'<span class="muted">Printable, {plural(guide_pdf_pages(g["slug"]), "page")}</span></p>' if g['pdf_ok'] else '')
     date_txt = f"{g['date'].strftime('%B')} {g['date'].day}, {g['date'].year}"
     items = [('guides/index.html', 'Guides'), (g['page'], g['h1'])]
-    # Issue #844: state guides are compiled from official sources, so they carry no personal byline.
-    src_by = g.get('byline') == 'sources'
-    by = (dict(name='Pass the License', cred='Compiled from official state sources',
-               bio=f'Every fact in this guide links to the state insurance department or the exam provider it came from. Found a mistake? Email {CONTACT}.',
-               lbl='About this guide', av_sm='', av_lg='')
-          if src_by else dict(name=GUIDE_AUTHOR['name'], cred=GUIDE_AUTHOR['credential_html'], bio=GUIDE_AUTHOR['bio'],
-                              lbl='About the author', av_sm=_avatar(p, 44), av_lg=_avatar(p, 52)))
+    # Every guide, state guides included, carries Trevor's byline and author box (Trevor, issue #884).
+    by = dict(name=GUIDE_AUTHOR['name'], cred=GUIDE_AUTHOR['credential_html'], bio=GUIDE_AUTHOR['bio'],
+              lbl='About the author', av_sm=_avatar(p, 44), av_lg=_avatar(p, 52))
     body = body_template('guide.html', crumbs=crumbs(p, items[:1] + [(None, g['h1'])]), stage=e(g['stage']),
         h1=guide_format.h1_html(g), timeline=guide_format.timeline_html(g),
         author=e(by['name']), credential=by['cred'], bio=e(by['bio']), author_lbl=by['lbl'],
@@ -1458,8 +1454,7 @@ for g in GUIDES:
         pdf_btn=pdf_btn, next_box=next_box, related=related, avatar_sm=by['av_sm'], avatar_lg=by['av_lg'])
     art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['h1'], 'description': g['description'],
            'datePublished': g['date'].isoformat(), 'dateModified': g['date'].isoformat(),
-           'author': ({'@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/'} if src_by else
-                      {'@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'jobTitle': GUIDE_AUTHOR['credential']}),
+           'author': {'@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'jobTitle': GUIDE_AUTHOR['credential']},
            'publisher': {'@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/'},
            'mainEntityOfPage': SITE + '/' + g['page'][:-5]}
     hide = g['sample'] or not GUIDES_LIVE
