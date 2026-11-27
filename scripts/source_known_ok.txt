@@ -3,6 +3,7 @@
 # last checked by hand. check_sources.py lists these as "verified by hand"
 # instead of BROKEN or BLOCKED. Re-check any entry older than about 6 months
 # and drop it if the page is really gone.
+https://alison.legislature.state.al.us/code-of-alabama?section=27-44-3 2026-11-27
 https://apps.legislature.ky.gov/law/kar/titles/806/012/080/ 2026-11-17
 https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=17173 2026-11-17
 https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=17200 2026-11-17
@@ -83,6 +84,8 @@ https://law.justia.com/codes/wisconsin/chapter-632/section-632-73/ 2026-11-17
 https://ldi.la.gov/docs/default-source/documents/legaldocs/Regulations/Reg70-Cur-ReplacementOfLifeIns 2026-11-17
 https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements 2026-11-17
 https://lwdsupport.tn.gov/hc/en-us/articles/201324114-Which-employers-are-required-to-provide-workers-compensation-benefits 2026-11-17
+https://nmonesource.com/nmos/nmsa/en/item/4422/index.do 2026-11-27
+https://regulations.delaware.gov/AdminCode/title18/900/902.shtml 2026-11-27
 https://regulations.justia.com/states/new-jersey/title-11/chapter-4/subchapter-41/section-11-4-41-3/ 2026-11-17
 https://regulations.justia.com/states/pennsylvania/title-31/part-iv/chapter-81/section-81-6 2026-11-17
 https://regulations.justia.com/states/west-virginia/agency-114/title-114/series-114-08/section-114-8-6 2026-11-17
