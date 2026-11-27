@@ -1,0 +1,47 @@
+title: How to Get a Arkansas Life and Health Insurance License | Pass the License
+h1: How to Get a Arkansas Life and Health Insurance License
+mark: Arkansas
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The Arkansas path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Arkansas life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Arkansas requires a pre-licensing course certificate for each line, and you must show it at every exam attempt. Exams are given by PSI at $50 each.
+short: Arkansas license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Arkansas. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Arkansas Insurance Department](https://insurance.arkansas.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Course completion certificate required for each line, shown at every attempt. Certificates are valid for 2 years. ([source](https://test-takers.psiexams.com/api/content/bulletin/6386))
+
+## 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/6386))
+- **Exam fee:** $50 per exam. ([source](https://test-takers.psiexams.com/api/content/bulletin/6386))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/6386))
+- **Exam length:** Life: 2.5 hours. Health: 2.5 hours. They can be taken together. ([source](https://test-takers.psiexams.com/api/content/bulletin/6386))
+- **Retakes:** Up to three attempts within the 90-day approval period. After three attempts or 90 days, wait four weeks and apply for a new approval to test. You cannot book a retake on the same day you test, and you need valid pre-licensing proof for every attempt. ([source](https://test-takers.psiexams.com/api/content/bulletin/6386))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Not required. Arkansas does not require fingerprinting for insurance license applicants. ([source](https://insurance.arkansas.gov/industry-regulation/licensing/license-application-information))
+
+## 4. Apply for the license
+
+- **Application fee:** $20 electronic resident application fee, paid to NIPR. ([source](https://test-takers.psiexams.com/api/content/bulletin/6386))
+
+## 5. Renew and keep it active
+
+
+## Practice for the Arkansas exam
+
+Practice with Arkansas state law questions in the [Arkansas Life and Health practice exam](/states/arkansas-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Arkansas Insurance Department](https://insurance.arkansas.gov/)
+- [PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)](https://test-takers.psiexams.com/api/content/bulletin/6386)
+- [Arkansas Insurance Department, License application information](https://insurance.arkansas.gov/industry-regulation/licensing/license-application-information)

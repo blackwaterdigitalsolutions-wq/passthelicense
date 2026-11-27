@@ -113,6 +113,42 @@
         {"label": "How to apply", "section": "apply", "value": "After you pass, wait 48 to 72 hours and apply through NIPR. You must disclose administrative actions in any state, child support or tax delinquencies, and criminal charges or convictions. An application missing its required documents after 90 days is closed as expired.", "source": "Wisconsin Office of the Commissioner of Insurance, Apply for a license", "url": "https://oci.wi.gov/Pages/Agents/ApplyForALicense.aspx"}
       ],
       "gaps": ["License fee, license term, renewal timing and renewal fee: the OCI page points to an Insurance License Types and Fees page that was not included in what I could read."]
+    },
+    "IA": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Required for an initial Iowa resident producer license, and again at renewal, reinstatement or reissuance. Apply in NIPR first to get your IID Fieldprint Code, then book at a Fieldprint site. The fee is $37.35 at an Iowa site and $39.35 outside Iowa, and prints taken for any other purpose do not count.", "source": "Iowa Insurance Division, Producer fingerprinting and criminal history checks", "url": "https://iid.iowa.gov/producer-fingerprinting-and-criminal-history-checks"},
+        {"label": "License fee", "section": "apply", "value": "$50 license fee for an individual producer license.", "source": "Iowa Code, Section 522B.5", "url": "https://www.legis.iowa.gov/docs/code/2023/522B.5.pdf"},
+        {"label": "License term and renewal", "section": "renew", "value": "Three-year term. The first term ends on the last day of your birth month in the year the license was issued, and each renewal term is three years. A license ends automatically if you do not renew it.", "source": "Iowa Administrative Code, Rule 191-10.6", "url": "https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.191.10.6.pdf"}
+      ],
+      "gaps": ["Pre-licensing rule: the IID new-license page and Iowa Code 522B.5 mention only the exam, so we cannot say whether a course is required. Check Iowa Administrative Code chapter 10 or ask IID.", "Renewal fee: not on the IID renewal page. Rule 191-10.8 (renewal) may list it.", "License fee source: the $50 figure is from the 2023 Iowa Code text. Confirm it is current on the IID or NIPR fee page."]
+    },
+    "NV": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "$185 state licensing fee. Adding a line of authority later costs $50. Vendors may add their own transaction fees.", "source": "Nevada Division of Insurance, Individual Producers", "url": "https://doi.nv.gov/Licensing/License_Types/Producer/Individuals"},
+        {"label": "License term and renewal", "section": "renew", "value": "Three-year term. The first renewal date is the last day of the month three years after the license was issued, and later renewal dates are three years apart. A renewal request up to 30 days late carries a penalty of 50 percent of the renewal fees, and after that the license expires.", "source": "Nevada Revised Statutes, Section 683A.261", "url": "https://www.leg.state.nv.us/NRS/NRS-683A.html"}
+      ],
+      "gaps": ["Renewal fee: not stated on the DOI Individual Producers page or the Licensing FAQ, which says the fee is on the renewal notice. Check the Nevada DOI fee schedule."]
+    },
+    "AR": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Not required. Arkansas does not require fingerprinting for insurance license applicants.", "source": "Arkansas Insurance Department, License application information", "url": "https://insurance.arkansas.gov/industry-regulation/licensing/license-application-information"}
+      ],
+      "gaps": ["License term and renewal: no official page we reached states the term or the renewal fee. Check the Arkansas Insurance Department renewal page or Ark. Code 23-64-5."]
+    },
+    "MS": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "$100 license fee for a resident producer. Electronic applications through Sircon or NIPR can add their own fees.", "source": "Mississippi Insurance Department, Individual producer application instructions", "url": "https://www.mid.ms.gov/licensing/pdf/instructions/ip_instructions.pdf"},
+        {"label": "License term and renewal", "section": "renew", "value": "Licenses expire every two years on the last day of your birth month, with a first term of 13 to 24 months. The renewal fee is $100.", "source": "Mississippi Insurance Department, Individual producer application instructions", "url": "https://www.mid.ms.gov/licensing/pdf/instructions/ip_instructions.pdf"}
+      ],
+      "gaps": ["Fingerprints and background check: not stated in the MID instructions or the Producer Individual Licensing page. Ask licensing@mid.ms.gov or check the application form."]
+    },
+    "KS": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Required for every resident applicant. You also submit an online Fingerprint Waiver and an FBI Privacy Act Statement. Livescan is free at the Department in Topeka and at six Department of Children and Families offices, and law enforcement agencies and Pearson VUE sites may charge. Fingerprints are valid for six months, and results usually come back in 5 to 10 business days.", "source": "Kansas Insurance Department, Fingerprint FAQ", "url": "https://www.insurance.kansas.gov/licensing/fingerprint-faq"},
+        {"label": "License fee", "section": "apply", "value": "$10 application fee plus a $60 criminal background check fee, both paid when you apply and non-refundable.", "source": "Kansas Insurance Department, Resident Producer Licensing", "url": "https://www.insurance.kansas.gov/licensing/resident-producer-licensing"},
+        {"label": "License term and renewal", "section": "renew", "value": "Two-year term. Renewal is due on the last day of your birth month, in an odd year if you were born in an odd year and an even year if you were born in an even year. The biennial renewal fee is $4, paid through NIPR with your continuing education.", "source": "Kansas Insurance Department, Resident Producer Licensing", "url": "https://www.insurance.kansas.gov/licensing/resident-producer-licensing"}
+      ],
+      "gaps": []
     }
   }
 }

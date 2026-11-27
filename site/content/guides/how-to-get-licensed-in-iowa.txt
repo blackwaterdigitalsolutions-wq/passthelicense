@@ -1,0 +1,52 @@
+title: How to Get a Iowa Life and Health Insurance License | Pass the License
+h1: How to Get a Iowa Life and Health Insurance License
+mark: Iowa
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The Iowa path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Iowa life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Iowa gives life and accident and health as separate 2-hour Pearson VUE exams, $44 each. After you pass, you have 90 days to complete your application.
+short: Iowa license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Iowa. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Iowa Insurance Division](https://iid.iowa.gov/obtaining-a-new-license-or-authority) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Iowa Insurance Division](https://iid.iowa.gov/obtaining-a-new-license-or-authority) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
+- **Exam fee:** $44 per exam (life, or accident and health). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
+- **Exam format:** Life: 50 general + 27 Iowa scored questions. Accident and health: 50 general + 30 Iowa scored questions. Each adds 10 pretest questions and allows 2 hours. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
+- **Retakes:** Wait 24 hours before booking a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required for an initial Iowa resident producer license, and again at renewal, reinstatement or reissuance. Apply in NIPR first to get your IID Fieldprint Code, then book at a Fieldprint site. The fee is $37.35 at an Iowa site and $39.35 outside Iowa, and prints taken for any other purpose do not count. ([source](https://iid.iowa.gov/producer-fingerprinting-and-criminal-history-checks))
+
+## 4. Apply for the license
+
+- **After you pass:** Complete the application within 90 days. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
+- **License fee:** $50 license fee for an individual producer license. ([source](https://www.legis.iowa.gov/docs/code/2023/522B.5.pdf))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 36 credits each CE term, including 3 credits of ethics. ([source](https://iid.iowa.gov/summary-resident-iowa-continuing-education))
+- **License term and renewal:** Three-year term. The first term ends on the last day of your birth month in the year the license was issued, and each renewal term is three years. A license ends automatically if you do not renew it. ([source](https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.191.10.6.pdf))
+
+## Practice for the Iowa exam
+
+Practice with Iowa state law questions in the [Iowa Life and Health practice exam](/states/iowa-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Iowa Insurance Division](https://iid.iowa.gov/obtaining-a-new-license-or-authority)
+- [Pearson VUE, Iowa Insurance Content Outlines (Jan 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf)
+- [Iowa Insurance Division, Summary of Resident Iowa Continuing Education](https://iid.iowa.gov/summary-resident-iowa-continuing-education)
+- [Iowa Insurance Division, Producer fingerprinting and criminal history checks](https://iid.iowa.gov/producer-fingerprinting-and-criminal-history-checks)
+- [Iowa Code, Section 522B.5](https://www.legis.iowa.gov/docs/code/2023/522B.5.pdf)
+- [Iowa Administrative Code, Rule 191-10.6](https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.191.10.6.pdf)
