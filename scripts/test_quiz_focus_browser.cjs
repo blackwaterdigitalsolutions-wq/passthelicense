@@ -43,9 +43,15 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
     await root.locator('[data-act=quit]').click();await root.locator('[data-act=leave-discard]').click();await state(false);
     await start();
     // Complete a real practice run: all answers/study sections return on results.
-    while(await root.locator('[data-v=quiz]').isVisible()){
-      await root.locator('[data-k="0"]').click();await root.locator('[data-act=next]').click();
-    }
+    // First answer through Playwright; the rest in-page (same click handlers, no per-click
+    // actionability waits). Topic pages run every question in the topic, which took over a minute.
+    await root.locator('[data-k="0"]').click();await root.locator('[data-act=next]').click();
+    const left=await page.evaluate(()=>{
+      const r=document.querySelector('[data-quiz]'),quiz=()=>{const v=r.querySelector('[data-v=quiz]');return v&&!v.hidden&&v.offsetParent;};
+      let n=0;while(quiz()&&n<1000){r.querySelector('[data-k="0"]').click();r.querySelector('[data-act=next]').click();n++;}
+      return quiz()?-1:n;
+    });
+    assert.ok(left>=0,'Practice run reaches results');
     await state(false);
     assert.deepEqual(await page.locator('.ad-slot').evaluateAll(els=>els.map(el=>el.outerHTML)),ads,'Ad markup preserved');
     await page.evaluate(()=>localStorage.clear());

@@ -5,7 +5,10 @@ on:
     branches: [main]
     paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*', 'scripts/check_links.py', '.github/workflows/browser-regressions.yml']
   pull_request:
-    paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*', '.github/workflows/browser-regressions.yml']
+    # Guide text and guide PDFs only: skip. The validate workflow still builds the site
+    # (placeholders, unknown guide links) and checks internal links on those PRs.
+    paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*', '.github/workflows/browser-regressions.yml',
+            '!site/content/guides/**', '!site/src/guides/**', '!site/print/**']
 
 # Cancel a run when a newer push lands on the same branch: rapid pushes
 # (fix commits, main-merges) each used to start a full ~9 min run.
