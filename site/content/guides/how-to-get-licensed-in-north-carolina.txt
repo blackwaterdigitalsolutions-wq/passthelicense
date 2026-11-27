@@ -1,0 +1,54 @@
+title: How to Get a North Carolina Life and Health Insurance License | Pass the License
+h1: How to Get a North Carolina Life and Health Insurance License
+mark: North Carolina
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The North Carolina path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a North Carolina life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Since October 1, 2025, North Carolina no longer requires pre-licensing education to be finished before the exam. Life and accident and health are separate Pearson VUE exams, and every license requirement must be finished within six months of applying.
+short: North Carolina license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in North Carolina. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [North Carolina Department of Insurance](https://www.ncdoi.gov/licensees/insurance-producer-and-adjuster-licensing) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** No longer required before the exam, effective October 1, 2025. ([source](https://www.ncdoi.gov/documents/agent-services/ple-packet-october-2025/open))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open))
+- **Exam fee:** $45 per attempt. ([source](https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/123400.pdf))
+- **Exam length:** Life and accident and health are separate exams. Each is a two-part exam with 1 hour 15 minutes for both parts, scored together. ([source](https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open))
+- **Retakes:** Wait 24 hours before scheduling a retake. ([source](https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required for a state and federal criminal history check. ([source](https://www.ncdoi.gov/documents/agent-services/resident-prelicensing-requirements-and-exemptions-chart/open))
+
+## 4. Apply for the license
+
+- **Application processing fee:** $44 per NIPR application, plus the state license fee. ([source](https://ncdoi.gov/documents/agent-services/licensing-checklist-new-resident/download?attachment=))
+- **Deadline:** Finish all license requirements within 6 months of applying, or the fees are forfeited. ([source](https://ncdoi.gov/documents/agent-services/licensing-checklist-new-resident/download?attachment=))
+
+## 5. Renew and keep it active
+
+- **Renewal requirement:** Resident licensees must meet the continuing education requirements for each license they hold before renewing. ([source](https://www.ncdoi.gov/licensees/insurance-producer-and-adjuster-licensing/renew-your-insurance-producer-or-adjuster-license))
+
+## Practice for the North Carolina exam
+
+Practice with North Carolina state law questions in the [North Carolina Life and Health practice exam](/states/north-carolina-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [North Carolina Department of Insurance](https://www.ncdoi.gov/licensees/insurance-producer-and-adjuster-licensing)
+- [NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)](https://www.ncdoi.gov/documents/company-licensing/nc-insurance-licensing-examination-candidate-guide/open)
+- [NCDOI, North Carolina Insurance Licensing Candidate Handbook (Oct 2025)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/123400.pdf)
+- [NCDOI, Pre-Licensing Education Information Packet (Oct 2025)](https://www.ncdoi.gov/documents/agent-services/ple-packet-october-2025/open)
+- [NCDOI, Resident Pre-Licensing Requirements and Exemptions Chart](https://www.ncdoi.gov/documents/agent-services/resident-prelicensing-requirements-and-exemptions-chart/open)
+- [NCDOI, Checklist for Obtaining a License (Oct 2025)](https://ncdoi.gov/documents/agent-services/licensing-checklist-new-resident/download?attachment=)
+- [North Carolina Department of Insurance, Renew Your Insurance Producer or Adjuster License](https://www.ncdoi.gov/licensees/insurance-producer-and-adjuster-licensing/renew-your-insurance-producer-or-adjuster-license)

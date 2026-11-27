@@ -1,0 +1,50 @@
+title: How to Get a Ohio Life and Health Insurance License | Pass the License
+h1: How to Get a Ohio Life and Health Insurance License
+mark: Ohio
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Ohio path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Ohio life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Ohio's state application fee is only $10 per line, but you need 20 hours of pre-licensing for each line and a BCI and FBI background check. The combined exam is 150 questions through PSI.
+short: Ohio license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Ohio. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [Ohio Department of Insurance](https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 20 hours for life and 20 hours for accident and health. Certificates are valid 180 days and must be shown on test day. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+
+## 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+- **Exam fee:** $49, good for 1 year from payment. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+- **Passing score:** 70 percent. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+- **Exam length:** Life, accident and health (Series 11-35): 150 questions in 2.5 hours. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+- **Retakes:** No limit on attempts. You cannot book a new appointment the same day. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+
+## 3. Fingerprints and background check
+
+- **Background check:** BCI and FBI check through a WebCheck vendor, required for all resident applicants. Combined fees are capped at $72.25. ([source](https://insurance.ohio.gov/agents-and-agencies/agent-education/background-check))
+
+## 4. Apply for the license
+
+- **Application fee:** $10 per line (life, accident and health). ([source](https://insurance.ohio.gov/agents-and-agencies/ohio-license-fees-appliction-fee-chart))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 credits every 2 years, including 3 ethics credits. ([source](https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual))
+
+## Practice for the Ohio exam
+
+Practice with Ohio state law questions in the [Ohio Life and Health practice exam](/states/ohio-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Ohio Department of Insurance](https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual)
+- [PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf)
+- [ODI, Ohio License Fees - Application Fee Chart](https://insurance.ohio.gov/agents-and-agencies/ohio-license-fees-appliction-fee-chart)
+- [ODI, Background Check](https://insurance.ohio.gov/agents-and-agencies/agent-education/background-check)

@@ -1,0 +1,52 @@
+title: How to Get a Illinois Life and Health Insurance License | Pass the License
+h1: How to Get a Illinois Life and Health Insurance License
+mark: Illinois
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Illinois path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Illinois life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Illinois splits each line into two Pearson VUE exams, a General exam and a State exam, and you must pass both within 90 days of each other. Pre-licensing is 20 hours per line, with part of it in a classroom.
+short: Illinois license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Illinois. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [Illinois Department of Insurance](https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 20 hours per line of authority, with 7.5 of those hours in a classroom. ([source](https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. Each line has a separate General exam and State exam. ([source](https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html))
+- **Exam fee:** $92 per exam. Booking the General and State exams for the same line on one order gets a $92 discount. ([source](https://idoi.illinois.gov/producers/licensescertificationsfaqs/faqs-producer-licensing-exam-changes-pearsonvuetesting.html))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121400.pdf))
+- **Test day:** Bring proof that you finished pre-licensing. You cannot sit for the exam without it. ([source](https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html))
+- **Retakes:** Wait 24 hours before booking a retake at a test center. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121400.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Illinois Department of Insurance](https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html) what your application needs.
+
+## 4. Apply for the license
+
+- **Exam timing:** Pass the General and State exams within 90 days of each other. ([source](https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html))
+- **How to apply:** Illinois requires you to submit your license application online through NIPR. Your license expires on the last day of your birth month, and the first fee is prorated to that date. ([source](https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours per renewal, including 3 hours of classroom or webinar ethics, done at least 10 business days before renewal. ([source](https://idoi.illinois.gov/producers/licensescertificationsfaqs/renew-resident-producer-license.html))
+- **How to renew:** Renew online through the NIPR Licensing Center. You must be continuing education compliant at least 10 business days before your renewal date. ([source](https://idoi.illinois.gov/producers/licensescertificationsfaqs/renew-resident-producer-license.html))
+
+## Practice for the Illinois exam
+
+Practice with Illinois state law questions in the [Illinois Life and Health practice exam](/states/illinois-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Illinois Department of Insurance](https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html)
+- [Pearson VUE, Illinois Insurance Candidate Handbook (Aug 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121400.pdf)
+- [IDOI, Producer Licensing Exam Changes FAQ](https://idoi.illinois.gov/producers/licensescertificationsfaqs/faqs-producer-licensing-exam-changes-pearsonvuetesting.html)
+- [IDOI, How to Renew Your Resident Producer License](https://idoi.illinois.gov/producers/licensescertificationsfaqs/renew-resident-producer-license.html)
