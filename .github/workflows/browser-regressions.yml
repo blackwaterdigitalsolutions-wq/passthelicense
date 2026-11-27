@@ -25,6 +25,14 @@ env:
 
 jobs:
   browser:
+    # Two machines at once (issue #876). Shard 1: API, applicability and link checks, the three
+    # fixture steps, and every 4th main-loop script. Shard 2: the rest of the main loop. Both
+    # take about the same time; each runs its scripts 2 at a time.
+    name: browser (${{ matrix.shard }}/2)
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -67,17 +75,20 @@ jobs:
             sleep 15
           done
       - name: Check API handlers and schema
+        if: matrix.shard == 1
         run: |
           node scripts/test_subscribe_sync.mjs
           node scripts/test_api_handlers.mjs
           python3 scripts/test_api_schema.py
       - name: Check state applicability and report coverage
+        if: matrix.shard == 1
         run: |
           python3 scripts/test_applicability.py
           python3 scripts/applicability_report.py
       - name: Build site
         run: python3 site/build.py
       - name: Check internal links, assets, and page text
+        if: matrix.shard == 1
         run: |
           python3 scripts/test_check_links.py
           python3 scripts/check_links.py site/dist
@@ -91,6 +102,7 @@ jobs:
           cat /tmp/ptl-browser-server.log
           exit 1
       - name: Series 6 browser fixture
+        if: matrix.shard == 1
         run: |
           set -euo pipefail
           python3 scripts/test_securities.py --browser-fixture /tmp/ptl-s6-fixture
@@ -101,6 +113,7 @@ jobs:
           done
           PTL_TEST_ORIGIN=http://127.0.0.1:8766 node scripts/test_securities_browser.cjs
       - name: NASAA hidden-setup browser fixture
+        if: matrix.shard == 1
         run: |
           set -euo pipefail
           python3 scripts/test_nasaa.py --browser-fixture /tmp/ptl-nasaa-fixture
@@ -111,6 +124,7 @@ jobs:
           done
           PTL_TEST_ORIGIN=http://127.0.0.1:8768 node scripts/test_nasaa_browser.cjs
       - name: Flashcards, glossary and quiz term-link browser fixture
+        if: matrix.shard == 1
         run: |
           set -euo pipefail
           python3 scripts/test_flashcards.py --browser-fixture /tmp/ptl-fc-fixture
@@ -122,7 +136,8 @@ jobs:
           # Two at a time, every failure listed at the end (issues #676, #876).
           PTL_TEST_ORIGIN=http://127.0.0.1:8767 scripts/run_browser_tests.sh \
             scripts/test_flashcards_browser.cjs scripts/test_glossary_browser.cjs scripts/test_termlinks_browser.cjs \
-            scripts/test_flashcards_wiring_browser.cjs scripts/test_flashcards_print_browser.cjs
+            scripts/test_flashcards_wiring_browser.cjs scripts/test_flashcards_print_browser.cjs \
+            scripts/test_flashcards_states_browser.cjs
       - name: Run browser regressions
         run: |
           set -euo pipefail
@@ -133,11 +148,18 @@ jobs:
             case "$test" in
               scripts/test_webkit_browser.cjs|scripts/test_securities_browser.cjs|scripts/test_nasaa_browser.cjs|\
               scripts/test_flashcards_browser.cjs|scripts/test_glossary_browser.cjs|scripts/test_termlinks_browser.cjs|\
-              scripts/test_flashcards_wiring_browser.cjs|scripts/test_flashcards_print_browser.cjs) continue ;;
+              scripts/test_flashcards_wiring_browser.cjs|scripts/test_flashcards_print_browser.cjs|\
+              scripts/test_flashcards_states_browser.cjs) continue ;;
             esac
             tests+=("$test")
           done
-          scripts/run_browser_tests.sh "${tests[@]}"
+          # Split the main loop: shard 1 takes every 4th script (it also ran the fixtures).
+          mine=()
+          for i in "${!tests[@]}"; do
+            if [ $(( i % 4 == 0 ? 1 : 2 )) -eq "${{ matrix.shard }}" ]; then mine+=("${tests[$i]}"); fi
+          done
+          echo "Shard ${{ matrix.shard }}/2: ${#mine[@]} of ${#tests[@]} main-loop scripts"
+          scripts/run_browser_tests.sh "${mine[@]}"
 
   webkit:
     # WebKit is one smoke script; it runs on merges to main only, not on
