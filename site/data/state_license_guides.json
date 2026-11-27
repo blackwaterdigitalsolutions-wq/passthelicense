@@ -30,6 +30,34 @@
         {"label": "License term and renewal", "section": "renew", "value": "Two-year term. Renewal is $55 for a resident, or $165 for a lapsed license, and you renew online through Sircon or NIPR. A late renewal starts a one-year lapsed period.", "source": "Pennsylvania Insurance Department, Apply for or Renew Your Producer/Agent License", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/apply-for-or-renew-your-producer-agent-license"}
       ],
       "gaps": ["Pre-licensing education: state_facts.json marks the no-course-required fact Secondary (fiscal note only). The guide leaves it off until the enacted Act is confirmed on an official page."]
+    },
+    "IL": {
+      "extra": [
+        {"label": "How to apply", "section": "apply", "value": "Illinois requires you to submit your license application online through NIPR. Your license expires on the last day of your birth month, and the first fee is prorated to that date.", "source": "Illinois Department of Insurance, Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
+        {"label": "How to renew", "section": "renew", "value": "Renew online through the NIPR Licensing Center. You must be continuing education compliant at least 10 business days before your renewal date.", "source": "Illinois Department of Insurance, How to Renew Your Resident Producer License", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/renew-resident-producer-license.html"}
+      ],
+      "gaps": ["Fingerprints and background check: not on the IDOI become-a-producer page; it points to Company Bulletin 2022-14 on background questions. Check that bulletin and the IDOI fingerprint instructions.", "Application fee amount and renewal fee: not listed on the IDOI pages (paid through NIPR). Check the NIPR Illinois fee schedule or the IDOI Fee Schedule page.", "License term length: the IDOI pages give only the birth-month expiration date."]
+    },
+    "OH": {
+      "extra": [],
+      "gaps": ["License term, renewal date and renewal fee: insurance.ohio.gov pages (major-lines-resident-individual, the fee chart, the CE fact sheet) returned fetch errors on Nov 27, 2026. Muse can open them in a browser."]
+    },
+    "GA": {
+      "extra": [
+        {"label": "License term", "section": "renew", "value": "Agent licenses must be renewed every two years by the last day of your birth month.", "source": "Georgia Office of Commissioner of Insurance, Get an Insurance Agent License", "url": "https://oci.georgia.gov/get-insurance-agent-license"},
+        {"label": "How to renew", "section": "renew", "value": "Renew online through the Georgia licensing portal (Sircon) starting 60 days before the license expires. The renewal fee is $100 without variable authority or $200 with it, plus a $5 processing fee. Processing averages 14 business days.", "source": "Georgia Office of Commissioner of Insurance, Renew an Agent License", "url": "https://oci.georgia.gov/renew-agent-license"}
+      ],
+      "gaps": ["Term wording: the Renew an Agent License page says licenses renew annually or biannually depending on when first issued, while the Get an Insurance Agent License page says every two years. Muse to confirm which applies to a new life and health license."]
+    },
+    "NC": {
+      "extra": [
+        {"label": "Renewal requirement", "section": "renew", "value": "Resident licensees must meet the continuing education requirements for each license they hold before renewing.", "source": "North Carolina Department of Insurance, Renew Your Insurance Producer or Adjuster License", "url": "https://www.ncdoi.gov/licensees/insurance-producer-and-adjuster-licensing/renew-your-insurance-producer-or-adjuster-license"}
+      ],
+      "gaps": ["License term and renewal fee: the NCDOI renewal page is ambiguous (some producer licenses do not renew, others use April 1 and September 1 cycles) and links to separate fee documents. Confirm the cycle for a new life and health license and the fee."]
+    },
+    "MI": {
+      "extra": [],
+      "gaps": ["Fingerprints: the DIFS producer pages say only that DIFS performs several background checks; confirm whether fingerprints are required.", "License term, renewal timing and renewal fee: not on the DIFS how-to-become-licensed or background-question pages. Check the DIFS producer renewal page."]
     }
   }
 }

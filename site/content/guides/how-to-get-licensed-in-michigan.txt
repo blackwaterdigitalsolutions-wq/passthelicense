@@ -1,0 +1,50 @@
+title: How to Get a Michigan Life and Health Insurance License | Pass the License
+h1: How to Get a Michigan Life and Health Insurance License
+mark: Michigan
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Michigan path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Michigan life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Michigan's combined PSI exam has a 75 percent cut score, higher than the 70 percent many states use. Pre-licensing is a 20-hour course per line, and you have 180 days from applying to pass.
+short: Michigan license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Michigan. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [Michigan Department of Insurance and Financial Services](https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Approved 20-hour course per line, classroom or self-study. Each certificate is valid 12 months. ([source](https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer))
+
+## 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/2736))
+- **Exam fee:** $41. ([source](https://test-takers.psiexams.com/api/content/bulletin/2736))
+- **Passing score:** 75 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/2736))
+- **Exam length:** Combined life, accident and health (16-80): 150 questions in 2.5 hours. ([source](https://test-takers.psiexams.com/api/content/bulletin/2736))
+- **Retakes:** You cannot book a new appointment on the same day you test. ([source](https://test-takers.psiexams.com/api/content/bulletin/2736))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Michigan Department of Insurance and Financial Services](https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer) what your application needs.
+
+## 4. Apply for the license
+
+- **License fee:** $10, plus a $5 transaction fee. ([source](https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer))
+- **Deadline:** Pass the exam within 180 days of your application. ([source](https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 credits every 2 years, including at least 3 in ethics. ([source](https://www.michigan.gov/difs/news-and-outreach/faq/insurance/ins-licensee-continuing-education))
+
+## Practice for the Michigan exam
+
+Practice with Michigan state law questions in the [Michigan Life and Health practice exam](/states/michigan-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Michigan Department of Insurance and Financial Services](https://www.michigan.gov/difs/industry/licensing-ins/agnt-ins/general-info/how-to-become-licensed-as-a-resident-producer)
+- [PSI, Michigan Insurance Candidate Information Bulletin (Jun 2025)](https://test-takers.psiexams.com/api/content/bulletin/2736)
+- [DIFS, Insurance Licensee Continuing Education FAQ](https://www.michigan.gov/difs/news-and-outreach/faq/insurance/ins-licensee-continuing-education)

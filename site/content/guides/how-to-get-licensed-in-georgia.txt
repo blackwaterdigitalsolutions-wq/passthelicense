@@ -1,0 +1,52 @@
+title: How to Get a Georgia Life and Health Insurance License | Pass the License
+h1: How to Get a Georgia Life and Health Insurance License
+mark: Georgia
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Georgia path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Georgia life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Georgia's pre-licensing is short at 8 hours per line, but its retake rules are strict: a 14-day wait after each of your first two failed attempts and 60 days after that. Exams are given by Pearson VUE.
+short: Georgia license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Georgia. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [Georgia Office of Insurance and Safety Fire Commissioner](https://oci.georgia.gov/get-insurance-agent-license) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 8-hour course per line. The combined exam needs both 8-hour courses, taken within the last 12 months. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://oci.georgia.gov/get-insurance-agent-license))
+- **Exam fee:** $67. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf))
+- **Passing score:** 70 percent. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf))
+- **Exam length:** Life or accident and sickness alone: 2 hours. Combined life, accident and sickness: 2.5 hours. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf))
+- **Retakes:** Wait 14 days after your first and second failed attempts, then 60 days after each later attempt. No limit on attempts. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required, submitted electronically through the GBI-approved vendor after you apply. ([source](https://oci.georgia.gov/get-insurance-agent-license))
+
+## 4. Apply for the license
+
+- **Application fee:** $120. ([source](https://oci.georgia.gov/get-insurance-agent-license))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years, including 3 hours of ethics, due by the end of your birth month (20 hours after 20 years of service). ([source](https://oci.georgia.gov/agents-agency-licensing/agent-licensing-renewals/continuing-education))
+- **License term:** Agent licenses must be renewed every two years by the last day of your birth month. ([source](https://oci.georgia.gov/get-insurance-agent-license))
+- **How to renew:** Renew online through the Georgia licensing portal (Sircon) starting 60 days before the license expires. The renewal fee is $100 without variable authority or $200 with it, plus a $5 processing fee. Processing averages 14 business days. ([source](https://oci.georgia.gov/renew-agent-license))
+
+## Practice for the Georgia exam
+
+Practice with Georgia state law questions in the [Georgia Life and Health practice exam](/states/georgia-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Georgia Office of Insurance and Safety Fire Commissioner](https://oci.georgia.gov/get-insurance-agent-license)
+- [Pearson VUE, Georgia Insurance Candidate Handbook (Oct 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121100.pdf)
+- [Georgia OCI, Continuing Education](https://oci.georgia.gov/agents-agency-licensing/agent-licensing-renewals/continuing-education)
+- [Georgia Office of Commissioner of Insurance, Renew an Agent License](https://oci.georgia.gov/renew-agent-license)
