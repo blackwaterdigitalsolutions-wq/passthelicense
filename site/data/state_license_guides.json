@@ -58,6 +58,43 @@
     "MI": {
       "extra": [],
       "gaps": ["Fingerprints: the DIFS producer pages say only that DIFS performs several background checks; confirm whether fingerprints are required.", "License term, renewal timing and renewal fee: not on the DIFS how-to-become-licensed or background-question pages. Check the DIFS producer renewal page."]
+    },
+    "KY": {
+      "extra": [
+        {"label": "Background check", "section": "fingerprints", "value": "Kentucky asks for a criminal background report instead of fingerprints. Order it online from the Kentucky Administrative Office of the Courts and upload it in your eServices account. The report is valid for 60 days.", "source": "Kentucky Department of Insurance, Checklist: apply for a license", "url": "https://insurance.ky.gov/ppc/Documents/CHECKLIST%20apply%20for%20a%20license%20(1).pdf"},
+        {"label": "License fee", "section": "apply", "value": "$40 per license class, plus $40 for each additional line of authority. The renewal fee is the same amount, and it is $0 while you hold an active insurer appointment.", "source": "Kentucky Department of Insurance, Fee Schedule (revised April 2021)", "url": "https://insurance.ky.gov/ppc/Documents/FeeSchedule.pdf"},
+        {"label": "License term and renewal", "section": "renew", "value": "Renew by the last day of your birth month, in odd years if you were born in an odd year and in even years if you were born in an even year. Finish your continuing education before that day, because late continuing education ends the license.", "source": "Kentucky Department of Insurance, Agent Licensing FAQ", "url": "https://insurance.ky.gov/PPC/Documents/ALFAQ081419.pdf"}
+      ],
+      "gaps": ["Fingerprints: Kentucky uses an AOC criminal background report, and no official page we reached mentions fingerprints. Confirm that with the DOI."]
+    },
+    "OR": {
+      "extra": [
+        {"label": "License term and renewal", "section": "renew", "value": "Two-year term. An individual license expires in the month of your birthday anniversary. You cannot renew until your continuing education appears on your transcript, and most renewals are done online at NIPR.", "source": "Oregon Division of Financial Regulation, Renew a license", "url": "https://dfr.oregon.gov/business/licensing/insurance/Pages/renew-license.aspx"}
+      ],
+      "gaps": ["License fee: DFR's Fees and forms page (dfr.oregon.gov/business/licensing/insurance/pages/fees-and-forms.aspx) lists $105 for an initial application, $60 to renew and $120 if late, but the Secretary of State license directory (apps.oregon.gov/SOS/LicenseDirectory/LicenseDetail/688, updated 3/17/2026) lists $75, and DFR rule order ID 15-2026 (effective September 1, 2026) amends producer fees in OAR 836-009-0007. Confirm the current producer amounts with DFR before adding a fee."]
+    },
+    "OK": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "$60 for a resident producer license. The Department's fee schedule lists the same amount for renewal.", "source": "Oklahoma Insurance Department, Producer License Fees", "url": "https://www.oid.ok.gov/wp-content/uploads/2019/11/102813_New-Fees-11012013.pdf"},
+        {"label": "License term and renewal", "section": "renew", "value": "Licenses renew every two years.", "source": "Oklahoma Insurance Department, Producer License Fees", "url": "https://www.oid.ok.gov/wp-content/uploads/2019/11/102813_New-Fees-11012013.pdf"}
+      ],
+      "gaps": ["Fingerprints and background check: not mentioned on the OID pages or the PSI bulletin we reached. Check licensing.oid.ok.gov for the resident application requirements.", "Fee schedule date: the OID fee schedule is marked Rev 11/01/2013. Confirm the $60 resident fee and the two-year term are still current on licensing.oid.ok.gov."]
+    },
+    "CT": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Not required for this license type.", "source": "Connecticut Insurance Department, Producer (Individual)", "url": "https://portal.ct.gov/cid/licensing/producer-individual"},
+        {"label": "License fee", "section": "apply", "value": "$140 initial license fee, plus a non-refundable $50 application fee.", "source": "Connecticut Insurance Department, Producer (Individual)", "url": "https://portal.ct.gov/cid/licensing/producer-individual"},
+        {"label": "License term and renewal", "section": "renew", "value": "Two-year term. Renew by the last day of your birth month. The first license can be shorter than two years, and the renewal fee is $160.", "source": "Connecticut Insurance Department, Producer (Individual)", "url": "https://portal.ct.gov/cid/licensing/producer-individual"}
+      ],
+      "gaps": []
+    },
+    "UT": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "$70 for a full-line individual producer license, and $25 for each additional line of authority.", "source": "Utah Insurance Department, Fee Schedule (FY2027)", "url": "https://insurance.utah.gov/wp-content/uploads/UIDFeeSchedule.pdf"},
+        {"label": "License term and renewal", "section": "renew", "value": "Licenses renew every two years, and the full-line renewal fee is $70, the same as the initial fee.", "source": "Utah Insurance Department, Fee Schedule (FY2027)", "url": "https://insurance.utah.gov/wp-content/uploads/UIDFeeSchedule.pdf"},
+        {"label": "Missed renewal", "section": "renew", "value": "If you miss the expiration date, you can reinstate online through Sircon or NIPR for one year. All continuing education must be posted first, and fingerprints are not required.", "source": "Utah Insurance Department, Renewals and reinstatements", "url": "https://insurance.utah.gov/licensee/producers/renewals"}
+      ],
+      "gaps": []
     }
   }
 }

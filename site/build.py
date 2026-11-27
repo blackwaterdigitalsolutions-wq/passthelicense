@@ -1208,7 +1208,9 @@ for s in STATES:
         # Issue #844: link to the state's how-to-get-licensed guide (Life and Health pages only)
         _sg = guide_page('how-to-get-licensed-in-' + slugify(nm)) if x['slug'] == 'life-health' else ''
         guide_more = f'<br><a href="{p}{_sg}">How to get licensed in {e(nm)}, step by step</a>' if GUIDES_LIVE and _sg else ''
-        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}{retake_more if f["label"] == "Retakes" else ""}{guide_more if f["label"] == "Exam provider" else ""}</dd></div>'
+        # The guide link sits on the Exam provider row; a state with no such row (KY) gets it on its first row.
+        _gl = 'Exam provider' if any(f['label'] == 'Exam provider' for f in st['facts']) else st['facts'][0]['label']
+        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}{retake_more if f["label"] == "Retakes" else ""}{guide_more if f["label"] == _gl else ""}</dd></div>'
                        for f in st['facts'])
         dept = st.get('dept') or {}
         dept_link = (f'the <a href="{e(dept["url"])}" target="_blank" rel="noopener">{e(dept["name"])}</a>'

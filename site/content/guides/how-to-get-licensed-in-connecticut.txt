@@ -1,0 +1,52 @@
+title: How to Get a Connecticut Life and Health Insurance License | Pass the License
+h1: How to Get a Connecticut Life and Health Insurance License
+mark: Connecticut
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Connecticut path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Connecticut life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Connecticut requires 20 hours of pre-licensing training for a single line or 40 hours for life and health together. The combined exam is 2.5 hours through Pearson VUE, and results are valid for one year.
+short: Connecticut license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Connecticut. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Connecticut Insurance Department](https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 20 hours for a single line, 40 hours for multiple lines. ([source](https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing))
+- **Exam fee:** $105 for the combined life, accident and health exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf))
+- **Passing score:** 70 percent. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf))
+- **Exam length:** Combined life, accident and health: 2.5 hours. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf))
+- **Retakes:** No overall limit. Wait 24 hours before booking each retake. ([source](https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Not required for this license type. ([source](https://portal.ct.gov/cid/licensing/producer-individual))
+
+## 4. Apply for the license
+
+- **Result valid for:** One year. Apply within that year or repeat the course and the exam. ([source](https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing))
+- **License fee:** $140 initial license fee, plus a non-refundable $50 application fee. ([source](https://portal.ct.gov/cid/licensing/producer-individual))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours each compliance period, including 3 hours of laws, regulations and ethics. ([source](https://portal.ct.gov/cid/knowledge-base/articles/continuing-education))
+- **License term and renewal:** Two-year term. Renew by the last day of your birth month. The first license can be shorter than two years, and the renewal fee is $160. ([source](https://portal.ct.gov/cid/licensing/producer-individual))
+
+## Practice for the Connecticut exam
+
+Practice with Connecticut state law questions in the [Connecticut Life and Health practice exam](/states/connecticut-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Connecticut Insurance Department](https://portal.ct.gov/cid/knowledge-base/articles/exam---testing-and-pre-licensing)
+- [Pearson VUE, Connecticut Insurance Candidate Handbook (Mar 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120700.pdf)
+- [Connecticut Insurance Department, Continuing Education](https://portal.ct.gov/cid/knowledge-base/articles/continuing-education)
+- [Connecticut Insurance Department, Producer (Individual)](https://portal.ct.gov/cid/licensing/producer-individual)
