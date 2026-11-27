@@ -1,0 +1,48 @@
+title: How to Get a Virginia Life and Health Insurance License | Pass the License
+h1: How to Get a Virginia Life and Health Insurance License
+mark: Virginia
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Virginia path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Virginia life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Virginia exams are given by Prometric. The combined life, annuities and health exam costs the same $35 as a single-line exam.
+short: Virginia license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Virginia. Each fact links to the official page it came from, and the facts were checked on October 8, 2026. Rules and fees change, so confirm the details with the [Virginia Bureau of Insurance](https://www.scc.virginia.gov/pages/Bureau-of-Insurance) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Virginia Bureau of Insurance](https://www.scc.virginia.gov/pages/Bureau-of-Insurance) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Prometric. ([source](https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf))
+- **Exam fee:** $35 for life and annuities, health, or the combined exam. ([source](https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf))
+- **Exam length:** Life and annuities: 120 minutes. Health: 120 minutes. Combined life, annuities and health: 150 minutes. ([source](https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf))
+- **Retakes:** Wait 24 hours before booking a retake. After a third failed attempt, wait 30 calendar days. ([source](https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required for everyone applying for a resident license. ([source](https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf))
+
+## 4. Apply for the license
+
+- **Result valid for:** 183 calendar days for your license application. ([source](https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years for agents licensed in more than one line, with at least 8 in each line and 3 in ethics. One line only: 16 hours. ([source](https://law.lis.virginia.gov/vacode/title38.2/chapter18/section38.2-1866/))
+
+## Practice for the Virginia exam
+
+Practice with Virginia state law questions in the [Virginia Life and Health practice exam](/states/virginia-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Virginia Bureau of Insurance](https://www.scc.virginia.gov/pages/Bureau-of-Insurance)
+- [Prometric, Virginia Bureau of Insurance Licensing Information Bulletin](https://www.prometric.com/files/virginia/INSVA-CIB-FINAL.pdf)
+- [Code of Virginia, Section 38.2-1866](https://law.lis.virginia.gov/vacode/title38.2/chapter18/section38.2-1866/)

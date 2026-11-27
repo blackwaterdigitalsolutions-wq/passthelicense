@@ -1,0 +1,49 @@
+title: How to Get a Arizona Life and Health Insurance License | Pass the License
+h1: How to Get a Arizona Life and Health Insurance License
+mark: Arizona
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Arizona path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Arizona life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Arizona allows up to four attempts at an exam within one year. After a fourth failed attempt, you wait a full year before testing again.
+short: Arizona license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Arizona. Each fact links to the official page it came from, and the facts were checked on October 8, 2026. Rules and fees change, so confirm the details with the [Arizona Department of Insurance and Financial Institutions](https://difi.az.gov/producers) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Arizona Department of Insurance and Financial Institutions](https://difi.az.gov/producers) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/12137))
+- **Exam fee:** Life or accident and health alone: $50. Combined life, accident and health: $59. ([source](https://test-takers.psiexams.com/api/content/bulletin/12137))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/12137))
+- **Retakes:** Up to 4 attempts per line within one year. After a fourth failed attempt, wait one year. ([source](https://test-takers.psiexams.com/api/content/bulletin/12137))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required, submitted through the department's electronic fingerprinting process. ([source](https://test-takers.psiexams.com/api/content/bulletin/12137))
+
+## 4. Apply for the license
+
+- **License fee:** $120 per license class. ([source](https://test-takers.psiexams.com/api/content/bulletin/12137))
+- **After you pass:** The department must receive your full application and fees within one year. ([source](https://test-takers.psiexams.com/api/content/bulletin/12137))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 48 credit hours per license period, including 6 hours of ethics. ([source](https://www.azleg.gov/ars/20/02902.htm))
+
+## Practice for the Arizona exam
+
+Practice with Arizona state law questions in the [Arizona Life and Health practice exam](/states/arizona-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Arizona Department of Insurance and Financial Institutions](https://difi.az.gov/producers)
+- [PSI, Arizona Insurance Candidate Information Bulletin (rev. Jun 2026)](https://test-takers.psiexams.com/api/content/bulletin/12137)
+- [Arizona Revised Statutes, Section 20-2902](https://www.azleg.gov/ars/20/02902.htm)

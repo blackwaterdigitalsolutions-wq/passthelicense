@@ -1,0 +1,53 @@
+title: How to Get a Washington Life and Health Insurance License | Pass the License
+h1: How to Get a Washington Life and Health Insurance License
+mark: Washington
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Washington path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Washington life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Washington calls the health line disability. The combined life and disability exam is 150 questions in 195 minutes, and pre-license education is required before a full-line producer exam.
+short: Washington license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Washington. Each fact links to the official page it came from, and the facts were checked on October 8, 2026. Rules and fees change, so confirm the details with the [Washington Office of the Insurance Commissioner](https://www.insurance.wa.gov/producer-full-and-limited-lines) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Required before you take a full-line producer exam. ([source](https://test-takers.psiexams.com/api/content/bulletin/6616))
+
+## 2. The state exam
+
+- **Exam provider:** PSI, at a test center or by remote proctoring. ([source](https://test-takers.psiexams.com/api/content/bulletin/6616))
+- **Exam fee:** Life or disability alone: $38. Combined life and disability: $55. ([source](https://test-takers.psiexams.com/api/content/bulletin/6616))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/6616))
+- **Exam length:** Life or disability alone: 100 questions, 150 minutes. Combined: 150 questions, 195 minutes. ([source](https://test-takers.psiexams.com/api/content/bulletin/6616))
+- **Retakes:** No limit on attempts. You cannot book a new exam on the same day you test. ([source](https://test-takers.psiexams.com/api/content/bulletin/6616))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required for residents, taken after you apply for the license, not before the exam. ([source](https://test-takers.psiexams.com/api/content/bulletin/6616))
+
+## 4. Apply for the license
+
+- **After you pass:** Submit all application requirements within 180 days or you must retake the exam. ([source](https://test-takers.psiexams.com/api/content/bulletin/6616))
+- **License fee:** $55 for a new individual full-lines producer license (life and disability). ([source](https://www.insurance.wa.gov/producers-adjusters/licensing/get-licensed/producer-and-adjuster-licensing-fees))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 credit hours per renewal, including 3 hours of ethics. ([source](https://www.insurance.wa.gov/continuing-education-ce-requirements))
+- **How to renew:** Renew online through NIPR. The on-time renewal fee is $55. You can renew up to 90 days before the license expires and up to 60 days after, with late fees after the expiration date. After that you must apply to reinstate. ([source](https://www.insurance.wa.gov/producers-adjusters/licensing/renew-or-reinstate-your-license))
+
+## Practice for the Washington exam
+
+Practice with Washington state law questions in the [Washington Life and Health practice exam](/states/washington-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Washington Office of the Insurance Commissioner](https://www.insurance.wa.gov/producer-full-and-limited-lines)
+- [PSI, Washington OIC Insurance Candidate Information Bulletin (rev. Aug 2026)](https://test-takers.psiexams.com/api/content/bulletin/6616)
+- [Washington OIC, Continuing Education Requirements](https://www.insurance.wa.gov/continuing-education-ce-requirements)
+- [Washington Office of the Insurance Commissioner, Producer and adjuster licensing fees](https://www.insurance.wa.gov/producers-adjusters/licensing/get-licensed/producer-and-adjuster-licensing-fees)
+- [Washington Office of the Insurance Commissioner, Renew or reinstate your license](https://www.insurance.wa.gov/producers-adjusters/licensing/renew-or-reinstate-your-license)
