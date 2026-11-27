@@ -1,0 +1,75 @@
+title: Series 65 vs Series 66: Which Exam Do You Need? | Pass the License
+h1: Series 65 vs Series 66: Which Exam Do You Need?
+mark: Which Exam Do You Need?
+stage: Getting started
+order: 4
+updated: 2026-11-27
+summary: How the Series 65 and Series 66 compare on length, passing score, fees and content, and which one fits the work you do.
+description: Series 65 or Series 66? How the two NASAA state exams compare on questions, time, passing score and fees, what each one covers, and why the Series 66 comes with the Series 7.
+quick: The Series 65 is the standalone exam for investment adviser representatives. The Series 66 covers both investment adviser and broker-dealer state law in one shorter exam, but the Series 7 is a corequisite and the Series 7 needs a firm to sponsor you. If you only give advice, the Series 65 is usually the simpler path. If you will also sell securities through a firm, the Series 66 may fit better.
+cover: photo
+short: Series 65 vs Series 66
+related: sie-vs-series-6
+---
+The Series 65 and the Series 66 are both state exams, and both can qualify you to give investment advice. The difference is what else comes with each one. This guide compares them side by side so you know what to ask your firm or your state.
+
+[TREVOR: One or two sentences on taking the Series 66: what the law-heavy sections were like, and what you wish you had known before you started.]
+
+## The short version
+
+- **The Series 65** is designed to qualify you as an investment adviser representative. It stands on its own.
+- **The Series 66** qualifies you as a representative of both a broker-dealer and an investment adviser. FINRA lists the Series 7 as a corequisite, and a valid SIE is needed when you use the Series 66 for registration.
+- **Neither exam** requires a firm to sponsor you to sit, according to NASAA's exam FAQ. The Series 7 you need with the 66 does.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>Series 65</th><th>Series 66</th></tr>
+<tr><td>Scored questions</td><td>130</td><td>100</td></tr>
+<tr><td>Extra unscored questions</td><td>10</td><td>10</td></tr>
+<tr><td>Time</td><td>3 hours</td><td>2 hr 30 min</td></tr>
+<tr><td>Passing score</td><td>92 correct</td><td>73 correct</td></tr>
+<tr><td>Fee</td><td>$187</td><td>$177</td></tr>
+<tr><td>Also needed</td><td>Nothing</td><td>Series 7 (and SIE)</td></tr>
+</table>
+@@
+From NASAA and FINRA, checked November 2026. Confirm fees and rules before you register.
+:::
+
+## What each exam covers
+
+Both exams use the same four sections, but they weigh them differently.
+
+Questions on each outline, Series 65 then Series 66:
+
+- Economic factors and business information: 20 and 8
+- Investment vehicle characteristics: 32 and 17
+- Client recommendations and strategies: 39 and 30
+- Laws, regulations and guidelines, including unethical practices: 39 and 45
+
+Notice the shape. The Series 65 spends about 70 percent of its questions on investments, portfolios and client advice, and 30 percent on law. The Series 66 flips that toward law: 45 of its 100 questions are about laws, regulations and ethics, because it covers broker-dealer rules as well. If numbers and portfolio math are your weak spot, the 65 asks for more of it. If rules and definitions are your weak spot, the 66 asks for more of those.
+
+## How hard are they?
+
+NASAA and FINRA do not list pass rates on their exam pages, so we will not quote one. Here is what you can compare. The Series 65 is longer, with 130 scored questions over three hours, and you need 92 right, about 71 percent. The Series 66 is shorter, with 100 scored questions over two and a half hours, and you need 73 right, which is 73 percent. A shorter exam with a slightly higher bar is not automatically easier. And do not forget the Series 7 that comes with the 66.
+
+## Who needs which
+
+- **You give advice and do not sell securities through a broker-dealer.** The Series 65 is the exam built for that role, and it stands alone with no other exam attached.
+- **You work at a firm that is both a broker-dealer and an adviser, and you do both jobs.** The Series 66 covers both capacities. You will also need the Series 7, which means a firm has to sponsor you first.
+- **You already hold or plan to take the Series 7.** The Series 66 is the natural pair. NASAA's model rule accepts the Series 66 plus the Series 7 as the investment adviser representative exam requirement. It also accepts the Series 65 alone.
+- **You hold a professional designation like the CFP or CFA.** NASAA's model rule waives the exam requirement for several designations, as long as the designation is current. States can adopt the rule differently, so check yours.
+
+Not sure whether the 66 beats taking the Series 63 and the Series 65 separately? We compare those paths on our page [Series 66, or Series 63 and Series 65](/series-66-or-63-and-65).
+
+> **Bottom line.** Advice only, no firm yet: look at the Series 65. Both roles, with a firm and the Series 7 on the way: look at the Series 66. Either way, confirm with your state regulator and your firm first, because states set the rules.
+
+## Next steps
+
+- Try a free [Series 65 practice test](/series-65-practice-test) or [Series 66 practice test](/series-66-practice-test).
+- Read about [how the SIE and Series 6 compare](/guides/sie-vs-series-6) if you are also planning FINRA exams.
+- Ask your firm or state which exam they require before you pay for either one.
+
+## Sources
+
+NASAA: the [Series 65 exam page](https://www.nasaa.org/exams/general-exam-information/series-65-exam-content-outline/), the [Series 65 outline](https://www.nasaa.org/wp-content/uploads/2023/02/Series-65-Outline-June-2023.pdf), the [Series 66 outline](https://www.nasaa.org/wp-content/uploads/2023/02/Series-66-Outline-June-2023.pdf), and the [IAR examination requirements model rule](https://www.nasaa.org/wp-content/uploads/2024/05/Examination-Requirements-for-Investment-Adviser-Representatives_5-6-2024.pdf). FINRA: the [Series 66 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series66). Checked November 2026.
