@@ -1,0 +1,16 @@
+<div class="wrap cs-page">
+  <div class="page-head">
+    {crumbs}
+    <h1>{name} cheat sheet</h1>
+    <p class="lede">The {count} must-know terms, numbers and rules for the {name} exam, on one printable page. Every entry is a card from our {name} flashcards.</p>
+    <p class="cs-actions"><button type="button" class="btn" data-print-sheet>Print cheat sheet</button> <a href="{deck}">Study all {name} flashcards</a>{practice_link}</p>
+  </div>
+  <article class="cs" aria-label="{name} cheat sheet">
+    <header class="cs-head"><p class="cs-title">{name} cheat sheet</p><p class="cs-site">passthelicense.com/{path}</p></header>
+    <div class="cs-cols">{sections}</div>
+    <p class="cs-foot">Independent study aid from Pass the License; not affiliated with any exam vendor{regulator}. Rules and limits change, so confirm anything you rely on with the official source. Sources for each entry are on the web version of this page.</p>
+  </article>
+</div>
+<script>
+(function(){var b=document.querySelector('[data-print-sheet]');if(b)b.addEventListener('click',function(){window.print();});})();
+</script>

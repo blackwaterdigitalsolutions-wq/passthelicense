@@ -26,7 +26,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   for(const t of [...new Set(topics)]){
     await pg.goto(origin+(t.endsWith('.html')?t:t+'.html'));
     const l=await hrefs('a.btn');
-    if(l.some(x=>/flashcards\/life-health.*#topic=/.test(x)))found++;
+    if(l.some(x=>/flashcards\/life-health.*#topic=/.test(x))){found++;break;} // one is enough; opening every topic page was slow
   }
   assert.ok(found>0,'at least one topic page links its flashcards');
   // progress page: per-deck progress and save / load

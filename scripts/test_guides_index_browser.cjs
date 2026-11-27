@@ -25,7 +25,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.evaluate(t=>localStorage.setItem('ptl-theme',t),theme);
     await page.reload();
     assert.equal(await page.evaluate(()=>document.documentElement.getAttribute('data-theme')),theme,label+': theme applied');
-    assert.equal((await page.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Insurance exam guides',label+': h1');
+    assert.equal((await page.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Licensing exam guides',label+': h1');
     // headlines use the serif and the masthead is quiet (no navy block)
     assert.match(await page.evaluate(()=>getComputedStyle(document.querySelector('h1')).fontFamily),/Source Serif 4/,label+': serif headline');
     assert.equal(await page.locator('.gf-head').evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)',label+': masthead has no filled block');
@@ -33,8 +33,14 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     const rows=page.locator('.gf-row');
     const n=await rows.count();
     // every guide file not starting with '_' is listed
-    const want=require('node:fs').readdirSync(require('node:path').join(__dirname,'..','site','content','guides')).filter(f=>f.endsWith('.txt')&&!f.startsWith('_')).length;
+    // State guides (header "group: state", issue #844) are one compact list, not cover rows.
+    const fs=require('node:fs'),gdir=require('node:path').join(__dirname,'..','site','content','guides');
+    const files=fs.readdirSync(gdir).filter(f=>f.endsWith('.txt')&&!f.startsWith('_'));
+    const isState=f=>/^group:\s*state\s*$/m.test(fs.readFileSync(require('node:path').join(gdir,f),'utf8').split('\n---')[0]);
+    const want=files.filter(f=>!isState(f)).length,wantStates=files.filter(isState).length;
     assert.equal(n,want,label+': all '+want+' guides listed');
+    assert.equal(await page.locator('.gf-states li a').count(),wantStates,label+': all '+wantStates+' state guides in the by-state list');
+    for(const a of await page.locator('.gf-states li a').all())assert.equal(await reachable(await a.getAttribute('href')),200,label+': state guide link works');
     for(let i=0;i<n;i++){
       const r=rows.nth(i);
       assert.equal(await r.locator('.gf-thumb svg[aria-hidden="true"]').count(),1,label+': row '+i+' picture');
@@ -44,7 +50,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       assert.match(await r.locator('.gf-meta').textContent(),/\d+ min read/,label+': row '+i+' reading time');
       assert.equal(await reachable(await r.getAttribute('href')),200,label+': row '+i+' link');
     }
-    assert.deepEqual(await page.locator('.gf-stage').allTextContents(),['Getting started','Studying','Exam week','After the exam'],label+': stage headings');
+    assert.deepEqual(await page.locator('.gf-stage').allTextContents(),['Getting started','Studying','Exam week','After the exam'].concat(wantStates?['How to get licensed, by state']:[]),label+': stage headings');
     // the rail: four path stops that link to guides, the author, and two working tools
     const stops=page.locator('.gf-path li');
     assert.equal(await stops.count(),4,label+': exam path stops');
