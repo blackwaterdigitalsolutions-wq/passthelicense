@@ -58,6 +58,34 @@
     "MI": {
       "extra": [],
       "gaps": ["Fingerprints: the DIFS producer pages say only that DIFS performs several background checks; confirm whether fingerprints are required.", "License term, renewal timing and renewal fee: not on the DIFS how-to-become-licensed or background-question pages. Check the DIFS producer renewal page."]
+    },
+    "NJ": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "The DOBI licensing steps list fingerprinting through Live Scan as part of the process. The page explains the Live Scan rule in detail only for business entity officers and owners, so confirm the individual steps with DOBI.", "source": "New Jersey Department of Banking and Insurance, Producer FAQs", "url": "https://www.nj.gov/dobi/insliced/prodfaqs.htm"},
+        {"label": "Late renewal", "section": "renew", "value": "A late renewal can be filed within one year after the license expires, with proof of your continuing education. If you do not renew within 30 days after expiration, a late fee of $100 applies for a major line license. Paper renewals carry an extra $20 processing fee.", "source": "New Jersey Department of Banking and Insurance, Producer FAQs", "url": "https://www.nj.gov/dobi/insliced/prodfaqs.htm"}
+      ],
+      "gaps": ["Fingerprints: the DOBI FAQ lists Live Scan as a step but gives no fee or individual detail. Check the DOBI Live Scan instructions."]
+    },
+    "VA": {
+      "extra": [],
+      "gaps": ["Application fee, renewal fee and term, and pre-licensing rule: scc.virginia.gov pages (application-fees, license-renewals, applying-for-a-individual-va-insurance-license) are blocked to the fetch tool by robots rules on Nov 27, 2026. Muse can open them in a browser."]
+    },
+    "WA": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "$55 for a new individual full-lines producer license (life and disability)", "source": "Washington Office of the Insurance Commissioner, Producer and adjuster licensing fees", "url": "https://www.insurance.wa.gov/producers-adjusters/licensing/get-licensed/producer-and-adjuster-licensing-fees"},
+        {"label": "How to renew", "section": "renew", "value": "Renew online through NIPR. The on-time renewal fee is $55. You can renew up to 90 days before the license expires and up to 60 days after, with late fees after the expiration date. After that you must apply to reinstate.", "source": "Washington Office of the Insurance Commissioner, Renew or reinstate your license", "url": "https://www.insurance.wa.gov/producers-adjusters/licensing/renew-or-reinstate-your-license"}
+      ],
+      "gaps": ["Reinstatement window: the renewal page says both 365 days and 61 days to a year. License term length is not stated on the page."]
+    },
+    "AZ": {
+      "extra": [],
+      "gaps": ["Pre-licensing rule, license term, renewal timing and renewal fee: the difi.az.gov producers page does not state them and the Renewal Application Requirements PDF returned a fetch error on Nov 27, 2026. Muse can open it in a browser."]
+    },
+    "TN": {
+      "extra": [
+        {"label": "Application fee", "section": "apply", "value": "$50 application and filing fee, submitted online through NIPR", "source": "Tennessee Department of Commerce and Insurance, Producer licensing procedure with exams", "url": "https://www.tn.gov/commerce/insurance/agent-producer-resources/licensing-packets-instructions-forms/producer-with-exams.html"}
+      ],
+      "gaps": ["Pre-licensing rule for life and health: the TN procedure page names a 30-hour course only for the title line and does not say anything about life or health. Confirm with the department.", "License term and renewal fee: not on the TN procedure page."]
     }
   }
 }

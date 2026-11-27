@@ -1,0 +1,50 @@
+title: How to Get a New Jersey Life and Health Insurance License | Pass the License
+h1: How to Get a New Jersey Life and Health Insurance License
+mark: New Jersey
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The New Jersey path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a New Jersey life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: New Jersey requires pre-licensing education before the exam: 20 hours for life, 20 for health, or 40 for both. You bring the course certificate to the exam.
+short: New Jersey license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in New Jersey. Each fact links to the official page it came from, and the facts were checked on October 8, 2026. Rules and fees change, so confirm the details with the [New Jersey Department of Banking and Insurance](https://www.nj.gov/dobi/inslic.htm) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Life: 20 hours. Health: 20 hours. Life and health combined: 40 hours. Bring your course completion certificate to the exam. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
+
+## 2. The state exam
+
+- **Exam provider:** PSI, at a test center or online with remote proctoring. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
+- **Exam fee:** $38. ([source](https://test-takers.psiexams.com/api/content/bulletin/1640))
+- **Passing score:** 70 percent. ([source](https://proctor2.psionline.com/programs/NJINS/LifeProducerInstructornov.pdf))
+- **Retakes:** You cannot book a new exam on the same day you take one. ([source](https://test-takers.psiexams.com/api/content/bulletin/1640))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** The DOBI licensing steps list fingerprinting through Live Scan as part of the process. The page explains the Live Scan rule in detail only for business entity officers and owners, so confirm the individual steps with DOBI. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
+
+## 4. Apply for the license
+
+- **License fee:** $150 for a 2-year license per major line. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 credits every 2 years, including 3 credits of ethics. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
+- **Late renewal:** A late renewal can be filed within one year after the license expires, with proof of your continuing education. If you do not renew within 30 days after expiration, a late fee of $100 applies for a major line license. Paper renewals carry an extra $20 processing fee. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
+
+## Practice for the New Jersey exam
+
+Practice with New Jersey state law questions in the [New Jersey Life and Health practice exam](/states/new-jersey-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [New Jersey Department of Banking and Insurance](https://www.nj.gov/dobi/inslic.htm)
+- [New Jersey DOBI, Insurance Producer Licensing FAQs](https://www.nj.gov/dobi/insliced/prodfaqs.htm)
+- [PSI, New Jersey Examination Content Outline (Life Producer)](https://proctor2.psionline.com/programs/NJINS/LifeProducerInstructornov.pdf)
+- [PSI, New Jersey Insurance Producer Candidate Information Bulletin (updated Sep 2026)](https://test-takers.psiexams.com/api/content/bulletin/1640)

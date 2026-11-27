@@ -1,0 +1,49 @@
+title: How to Get a Tennessee Life and Health Insurance License | Pass the License
+h1: How to Get a Tennessee Life and Health Insurance License
+mark: Tennessee
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Tennessee path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Tennessee life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Tennessee exams are given by Pearson VUE, one line at a time. If you fail, the wait is 10 days the first time and 30 days after each later attempt.
+short: Tennessee license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Tennessee. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Tennessee Department of Commerce and Insurance](https://www.tn.gov/commerce/insurance.html) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Tennessee Department of Commerce and Insurance](https://www.tn.gov/commerce/insurance.html) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a test center or online (OnVUE). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf))
+- **Exam fee:** $55 per exam (life, or accident and health). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf))
+- **Exam format:** Each exam has a general section (50 scored + 5 pretest questions) and a Tennessee section (18 scored + 4 pretest questions), with 1 hour 45 minutes per exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf))
+- **Retakes:** Wait 10 days after a first failed attempt and 30 days after each later attempt. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required after you pass, through IdentoGO. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf))
+
+## 4. Apply for the license
+
+- **Application fee:** $50 application and filing fee, submitted online through NIPR. ([source](https://www.tn.gov/commerce/insurance/agent-producer-resources/licensing-packets-instructions-forms/producer-with-exams.html))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years, including 3 hours of ethics. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf))
+
+## Practice for the Tennessee exam
+
+Practice with Tennessee state law questions in the [Tennessee Life and Health practice exam](/states/tennessee-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Tennessee Department of Commerce and Insurance](https://www.tn.gov/commerce/insurance.html)
+- [Pearson VUE, Tennessee Insurance Candidate Handbook (Oct 2025)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124300.pdf)
+- [Tennessee Department of Commerce and Insurance, Producer licensing procedure with exams](https://www.tn.gov/commerce/insurance/agent-producer-resources/licensing-packets-instructions-forms/producer-with-exams.html)
