@@ -1,0 +1,48 @@
+title: How to Get a Oklahoma Life and Health Insurance License | Pass the License
+h1: How to Get a Oklahoma Life and Health Insurance License
+mark: Oklahoma
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The Oklahoma path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Oklahoma life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Oklahoma has no pre-licensing education requirement for producers. The combined life, accident and health exam costs $38 through PSI, and there is no cap on retakes.
+short: Oklahoma license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Oklahoma. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Oklahoma Insurance Department](https://www.oid.ok.gov/licensing-and-education/license-ce-requirements/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required for producer exams. ([source](https://test-takers.psiexams.com/api/content/bulletin/10769))
+
+## 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/10769))
+- **Exam fee:** $38 for the life, accident and health exam. ([source](https://test-takers.psiexams.com/api/content/bulletin/10769))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/10769))
+- **Retakes:** No limit. You cannot book a new exam on the same day you tested. ([source](https://test-takers.psiexams.com/api/content/bulletin/10769))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Oklahoma Insurance Department](https://www.oid.ok.gov/licensing-and-education/license-ce-requirements/) what your application needs.
+
+## 4. Apply for the license
+
+- **License fee:** $60 for a resident producer license. The Department's fee schedule lists the same amount for renewal. ([source](https://www.oid.ok.gov/wp-content/uploads/2019/11/102813_New-Fees-11012013.pdf))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years: 3 hours of ethics, 2 hours of legislative update, and 19 general hours. ([source](https://www.oid.ok.gov/licensing-and-education/license-ce-requirements/))
+- **License term and renewal:** Licenses renew every two years. ([source](https://www.oid.ok.gov/wp-content/uploads/2019/11/102813_New-Fees-11012013.pdf))
+
+## Practice for the Oklahoma exam
+
+Practice with Oklahoma state law questions in the [Oklahoma Life and Health practice exam](/states/oklahoma-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Oklahoma Insurance Department](https://www.oid.ok.gov/licensing-and-education/license-ce-requirements/)
+- [PSI, Oklahoma Insurance Department Candidate Information Bulletin (2026)](https://test-takers.psiexams.com/api/content/bulletin/10769)
+- [Oklahoma Insurance Department, Producer License Fees](https://www.oid.ok.gov/wp-content/uploads/2019/11/102813_New-Fees-11012013.pdf)
