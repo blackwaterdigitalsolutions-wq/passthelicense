@@ -1299,12 +1299,16 @@ def guide_pdf_ok(g):
         return False
     return True
 
+# A guide can name a securities practice test before that exam is live (or after it is switched off). Those
+# links show as plain text until the exam's page is published, so a guide never points at a missing page.
+_UNPUBLISHED_SECURITIES = {d['page'] for d in SECURITIES} - {d['page'] for d in LIVE_SECURITIES}
 def _guide_link(p):
     def link(url):
         if url.startswith('/'):
             path, frag = (url[1:].split('#', 1) + [''])[:2]
             if path.endswith('/'): path += 'index'
             if path and '.' not in path.rsplit('/', 1)[-1]: path += '.html'
+            if path in _UNPUBLISHED_SECURITIES: return None, False
             return p + (path or 'index.html') + ('#' + frag if frag else ''), False
         if url.startswith(SITE + '/'):
             return link(url[len(SITE):])[0], False
