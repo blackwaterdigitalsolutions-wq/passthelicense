@@ -1,0 +1,50 @@
+title: How to Get a Missouri Life and Health Insurance License | Pass the License
+h1: How to Get a Missouri Life and Health Insurance License
+mark: Missouri
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Missouri path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Missouri life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Missouri has no pre-licensing education requirement, so you can go straight to the Pearson VUE exam. Scores are valid for one year.
+short: Missouri license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Missouri. Each fact links to the official page it came from, and the facts were checked on October 12, 2026. Rules and fees change, so confirm the details with the [Missouri Department of Commerce and Insurance](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements))
+- **Passing score:** 70 on a scaled score. The passing score is set by the Missouri Department of Insurance. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
+- **Exam length:** Life or accident and health alone: 2 hours. Combined life, accident and health: 3 hours. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
+- **Retakes:** Wait one day before scheduling a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Missouri Department of Commerce and Insurance](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements) what your application needs.
+
+## 4. Apply for the license
+
+- **Score valid for:** One year. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
+- **How to apply:** After passing the exam, submit the application through NIPR and pay the $100 fee. You must be 18 or older. ([source](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 16 hours every 2 years, including at least 3 hours of ethics. ([source](https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements))
+- **License term:** 2 years. ([source](https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements))
+
+## Practice for the Missouri exam
+
+Practice with Missouri state law questions in the [Missouri Life and Health practice exam](/states/missouri-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Missouri Department of Commerce and Insurance](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements)
+- [Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf)
+- [Missouri DCI, Agent/Producer Continuing Education Requirements](https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements)

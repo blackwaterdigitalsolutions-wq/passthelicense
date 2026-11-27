@@ -1,0 +1,49 @@
+title: How to Get a Wisconsin Life and Health Insurance License | Pass the License
+h1: How to Get a Wisconsin Life and Health Insurance License
+mark: Wisconsin
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Wisconsin path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Wisconsin life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Wisconsin requires 20 hours of pre-licensing education per line, and the certificate is good for one year. Exams are given by PSI, with no limit on retakes.
+short: Wisconsin license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Wisconsin. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Wisconsin Office of the Commissioner of Insurance](https://oci.wi.gov/Pages/Agents/ApplyForALicense.aspx) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 20 hours per line (life, accident and health). The certificate is valid for one year. ([source](https://test-takers.psiexams.com/api/content/bulletin/7174))
+
+## 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/7174))
+- **Exam fee:** $75. ([source](https://test-takers.psiexams.com/api/content/bulletin/7174))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/7174))
+- **Retakes:** No limit on attempts. You cannot book a new exam on the same day. ([source](https://test-takers.psiexams.com/api/content/bulletin/7174))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required, through Fieldprint. Fingerprint results are valid for 180 days. ([source](https://test-takers.psiexams.com/api/content/bulletin/7174))
+
+## 4. Apply for the license
+
+- **After you pass:** Apply for your license within 180 days. ([source](https://test-takers.psiexams.com/api/content/bulletin/7174))
+- **How to apply:** After you pass, wait 48 to 72 hours and apply through NIPR. You must disclose administrative actions in any state, child support or tax delinquencies, and criminal charges or convictions. An application missing its required documents after 90 days is closed as expired. ([source](https://oci.wi.gov/Pages/Agents/ApplyForALicense.aspx))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years, including 3 hours of ethics. ([source](https://oci.wi.gov/Pages/Agents/ContinuingEducation.aspx))
+
+## Practice for the Wisconsin exam
+
+Practice with Wisconsin state law questions in the [Wisconsin Life and Health practice exam](/states/wisconsin-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Wisconsin Office of the Commissioner of Insurance](https://oci.wi.gov/Pages/Agents/ApplyForALicense.aspx)
+- [PSI, Wisconsin Insurance Licensing Candidate Information Bulletin (Mar 2026)](https://test-takers.psiexams.com/api/content/bulletin/7174)
+- [Wisconsin OCI, Agent Continuing Education Requirements](https://oci.wi.gov/Pages/Agents/ContinuingEducation.aspx)

@@ -1,0 +1,49 @@
+title: How to Get a Indiana Life and Health Insurance License | Pass the License
+h1: How to Get a Indiana Life and Health Insurance License
+mark: Indiana
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Indiana path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Indiana life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Indiana requires a pre-licensing course, and you must test within 6 months of the completion date on your certificate. The combined life and health exam is 150 questions in 180 minutes, given by Pearson VUE.
+short: Indiana license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Indiana. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Indiana Department of Insurance](https://www.in.gov/idoi/2482.htm) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Required. Test within 6 months of the course completion date on your certificate. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://www.in.gov/idoi/2482.htm))
+- **Exam fee:** $69. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf))
+- **Passing score:** 70 percent. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf))
+- **Exam length:** Combined life and health: 150 questions, 180 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf))
+- **Retakes:** Wait 48 hours before retaking an exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Indiana Department of Insurance](https://www.in.gov/idoi/2482.htm) what your application needs.
+
+## 4. Apply for the license
+
+Apply through the [Indiana Department of Insurance](https://www.in.gov/idoi/2482.htm), usually online.
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years, including 3 hours of ethics, due by the last day of your birth month. ([source](https://www.in.gov/idoi/enforcement/continuing-education-ce-requirements-by-license-typeline-of-authority))
+
+## Practice for the Indiana exam
+
+Practice with Indiana state law questions in the [Indiana Life and Health practice exam](/states/indiana-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Indiana Department of Insurance](https://www.in.gov/idoi/2482.htm)
+- [Pearson VUE, Indiana Insurance Candidate Handbook (Aug 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121500.pdf)
+- [Indiana Department of Insurance, CE Requirements by License Type](https://www.in.gov/idoi/enforcement/continuing-education-ce-requirements-by-license-typeline-of-authority)
