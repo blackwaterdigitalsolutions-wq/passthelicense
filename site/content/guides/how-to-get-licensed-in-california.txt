@@ -1,0 +1,54 @@
+title: How to Get a California Life and Health Insurance License | Pass the License
+h1: How to Get a California Life and Health Insurance License
+mark: California
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The California path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a California life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: California tests through PSI, and its 60 percent pass mark is lower than the 70 percent many states use. Before the exam you need the 12-hour ethics and Insurance Code course, and every new agent is fingerprinted.
+short: California license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in California. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [California Department of Insurance](https://www.insurance.ca.gov/0200-industry/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** 12-hour course on ethics and the California Insurance Code, including 1 hour on insurance fraud. ([source](https://www.insurance.ca.gov/0200-industry/0030-seek-pre-lic/index.cfm))
+
+## 2. The state exam
+
+- **Exam provider:** PSI. Schedule online or by phone at (833) 518-7456. ([source](https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/))
+- **Exam fee:** $55. ([source](https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm))
+- **PSI convenience fee:** $43, charged by PSI on top of the exam fee. ([source](https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/))
+- **Passing score:** 60 percent. ([source](https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/ExamTimesandQuestion.cfm))
+- **Exam length:** Combined life and accident and health: 150 questions in 3 hours. Life or accident and health alone: 75 questions in 1.5 hours each. ([source](https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/ExamTimesandQuestion.cfm))
+- **Retakes:** Reschedule through PSI and pay the exam fee again. ([source](https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/rescheduling.cfm))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required. PSI sites can take them. ([source](https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/))
+
+## 4. Apply for the license
+
+- **License filing fee:** $188. ([source](https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2-year license term, including 3 hours of ethics. ([source](https://www.insurance.ca.gov/0200-industry/0030-seek-pre-lic/index.cfm))
+- **License renewal fee:** $188 for a Life-Only or Accident and Health agent license. ([source](https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm))
+
+## Practice for the California exam
+
+Practice with California state law questions in the [California Life and Health practice exam](/states/california-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [California Department of Insurance](https://www.insurance.ca.gov/0200-industry/)
+- [CDI, Examination Information](https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/)
+- [CDI, Examinations: Time Limit and Number of Questions](https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/ExamTimesandQuestion.cfm)
+- [CDI, Licensing Fees](https://www.insurance.ca.gov/0200-industry/0045-lic-fees/index.cfm)
+- [CDI, Prelicensing and Continuing Education](https://www.insurance.ca.gov/0200-industry/0030-seek-pre-lic/index.cfm)
+- [CDI, Rescheduling and Retaking the Examination](https://www.insurance.ca.gov/0200-industry/0010-producer-online-services/0200-exam-info/rescheduling.cfm)

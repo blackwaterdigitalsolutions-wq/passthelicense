@@ -1,0 +1,53 @@
+title: How to Get a Texas Life and Health Insurance License | Pass the License
+h1: How to Get a Texas Life and Health Insurance License
+mark: Texas
+stage: Getting started
+group: state
+byline: sources
+order: 60
+updated: 2026-11-27
+summary: The Texas path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Texas life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Texas has no pre-licensing course requirement for the general lines life, accident, and health license. You take one Pearson VUE exam with a general section and a Texas law section, get fingerprinted through IdentoGO, and apply within a year of passing.
+short: Texas license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Texas. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [Texas Department of Insurance](https://www.tdi.texas.gov/agent/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** No course required for the general lines license. ([source](https://www.tdi.texas.gov/agent/general-life-apply.html))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://www.tdi.texas.gov/agent/general-life-apply.html))
+- **Exam fee:** $49. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf))
+- **Exam length:** 130 scored questions (100 general, 30 Texas law) plus 15 unscored pretest questions, in 150 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf))
+- **Retakes:** You can schedule a new exam within one day. No limit on attempts. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required for most applicants, through IdentoGO. ([source](https://www.tdi.texas.gov/agent/general-life-apply.html))
+
+## 4. Apply for the license
+
+- **License fee:** $50 for a resident agent license ($150 for a temporary license). ([source](https://www.tdi.texas.gov/agent/general-life-apply.html))
+- **Applying after the exam:** Apply within 1 year of passing or retake the exam. ([source](https://www.tdi.texas.gov/agent/general-life-apply.html))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years, including 3 hours of ethics. At least half must be classroom or classroom equivalent. ([source](https://tdi.texas.gov/agent/agcehome.html))
+- **License term and renewal:** Two-year term. Renew on Sircon.com for $50, plus a $25 late fee if you miss the deadline. TDI renews the license only after both your continuing education and the fee are complete. ([source](https://www.tdi.texas.gov/agent/life-agent-manage.html))
+
+## Practice for the Texas exam
+
+Practice with Texas state law questions in the [Texas Life and Health practice exam](/states/texas-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Texas Department of Insurance](https://www.tdi.texas.gov/agent/)
+- [TDI, General lines license application](https://www.tdi.texas.gov/agent/general-life-apply.html)
+- [Pearson VUE, Texas Insurance Candidate Handbook (Oct 2024)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124400.pdf)
+- [TDI, Agent continuing education](https://tdi.texas.gov/agent/agcehome.html)
+- [Texas Department of Insurance, Life, accident, and health agent license management](https://www.tdi.texas.gov/agent/life-agent-manage.html)

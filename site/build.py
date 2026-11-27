@@ -1168,7 +1168,10 @@ for s in STATES:
         retake_more = ''.join(f'<br><a href="{p}{h}">{t}</a>' for h, t in
                               [(guide_page(GUIDE_RETAKE), 'How to plan your retake'), (RETAKE_PAGE, 'Retake rules by state')]
                               if GUIDES_LIVE and h)
-        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}{retake_more if f["label"] == "Retakes" else ""}</dd></div>'
+        # Issue #844: link to the state's how-to-get-licensed guide (Life and Health pages only)
+        _sg = guide_page('how-to-get-licensed-in-' + slugify(nm)) if x['slug'] == 'life-health' else ''
+        guide_more = f'<br><a href="{p}{_sg}">How to get licensed in {e(nm)}, step by step</a>' if GUIDES_LIVE and _sg else ''
+        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}{retake_more if f["label"] == "Retakes" else ""}{guide_more if f["label"] == "Exam provider" else ""}</dd></div>'
                        for f in st['facts'])
         dept = st.get('dept') or {}
         dept_link = (f'the <a href="{e(dept["url"])}" target="_blank" rel="noopener">{e(dept["name"])}</a>'
@@ -1394,15 +1397,23 @@ for g in GUIDES:
                f'<span class="muted">Printable, 3 pages</span></p>' if g['pdf_ok'] else '')
     date_txt = f"{g['date'].strftime('%B')} {g['date'].day}, {g['date'].year}"
     items = [('guides/index.html', 'Guides'), (g['page'], g['h1'])]
+    # Issue #844: state guides are compiled from official sources, so they carry no personal byline.
+    src_by = g.get('byline') == 'sources'
+    by = (dict(name='Pass the License', cred='Compiled from official state sources',
+               bio=f'Every fact in this guide links to the state insurance department or the exam provider it came from. Found a mistake? Email {CONTACT}.',
+               lbl='About this guide', av_sm='', av_lg='')
+          if src_by else dict(name=GUIDE_AUTHOR['name'], cred=GUIDE_AUTHOR['credential_html'], bio=GUIDE_AUTHOR['bio'],
+                              lbl='About the author', av_sm=_avatar(p, 44), av_lg=_avatar(p, 52)))
     body = body_template('guide.html', crumbs=crumbs(p, items[:1] + [(None, g['h1'])]), stage=e(g['stage']),
         h1=guide_format.h1_html(g), timeline=guide_format.timeline_html(g),
-        author=e(GUIDE_AUTHOR['name']), credential=GUIDE_AUTHOR['credential_html'], bio=e(GUIDE_AUTHOR['bio']),
+        author=e(by['name']), credential=by['cred'], bio=e(by['bio']), author_lbl=by['lbl'],
         updated=date_txt, updated_iso=g['date'].isoformat(), mins=max(1, round(guide_format.word_count(g) / 220)),
         quick=guide_format.inline(g['quick'], link), toc=toc_html, article=article,
-        pdf_btn=pdf_btn, next_box=next_box, related=related, avatar_sm=_avatar(p, 44), avatar_lg=_avatar(p, 52))
+        pdf_btn=pdf_btn, next_box=next_box, related=related, avatar_sm=by['av_sm'], avatar_lg=by['av_lg'])
     art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['h1'], 'description': g['description'],
            'datePublished': g['date'].isoformat(), 'dateModified': g['date'].isoformat(),
-           'author': {'@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'jobTitle': GUIDE_AUTHOR['credential']},
+           'author': ({'@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/'} if src_by else
+                      {'@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'jobTitle': GUIDE_AUTHOR['credential']}),
            'publisher': {'@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/'},
            'mainEntityOfPage': SITE + '/' + g['page'][:-5]}
     hide = g['sample'] or not GUIDES_LIVE
@@ -1420,10 +1431,16 @@ def _guide_row(g):
 
 _stages = ''
 for _si, st in enumerate(GUIDE_STAGES):
-    gs = sorted((g for g in LISTED_GUIDES if g['stage'] == st), key=lambda g: (g['order'], g['h1']))
+    gs = sorted((g for g in LISTED_GUIDES if g['stage'] == st and g.get('group') != 'state'), key=lambda g: (g['order'], g['h1']))
     if gs:  # stages with no guides stay hidden
         _stages += (f'<section aria-labelledby="stage-{_si}"><h2 class="gf-stage" id="stage-{_si}">{e(st)}</h2>'
                     '<ul class="gf-list">' + ''.join(_guide_row(g) for g in gs) + '</ul></section>')
+
+# Issue #844: one compact list for the how-to-get-licensed state guides (51 rows would bury the other guides)
+_state_gs = sorted((g for g in LISTED_GUIDES if g.get('group') == 'state'), key=lambda g: g['mark'])
+if _state_gs:
+    _stages += ('<section aria-labelledby="stage-states"><h2 class="gf-stage" id="stage-states">How to get licensed, by state</h2>'
+                '<ul class="gf-states">' + ''.join(f'<li><a href="../{g["page"]}">{e(g["mark"])}</a></li>' for g in _state_gs) + '</ul></section>')
 
 # Side rail: the exam path (one stop per timeline step, linked to that step's guide), the author, and two tools.
 _by_step = {}
