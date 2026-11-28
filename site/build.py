@@ -1734,13 +1734,13 @@ def _kap(key, text):
 _sec = [('sie', 'Kaplan SIE exam prep (Securities Industry Essentials)'), ('s6', 'Kaplan Series 6 exam prep'),
         ('s7', 'Kaplan Series 7 exam prep'), ('s63', 'Kaplan Series 63 exam prep'),
         ('s65', 'Kaplan Series 65 exam prep'), ('s66', 'Kaplan Series 66 exam prep')]
-body = content('resources.html', crumbs=crumbs('', [(None, 'Recommended courses')]),
+_res_body = content('resources.html', crumbs=crumbs('', [(None, 'Recommended courses')]),
     kaplan_lh=_kap('lh', 'Kaplan Life and Health insurance exam prep'),
     kaplan_pc=_kap('pc', 'Kaplan Property and Casualty insurance exam prep'),
     kaplan_sec=''.join(f'<li>{_kap(k, t)}</li>' for k, t in _sec))
 FILES['resources.html'] = page('resources.html', 'Recommended Licensing Exam Courses | Pass the License',
     'Courses we recommend for insurance and securities licensing exams, with a plain-language affiliate disclosure.',
-    body, '', [crumb_schema([('resources.html', 'Recommended courses')])], noindex='resources.html' in HIDDEN_PAGES)
+    _res_body, '', [crumb_schema([('resources.html', 'Recommended courses')])], noindex='resources.html' in HIDDEN_PAGES)
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
