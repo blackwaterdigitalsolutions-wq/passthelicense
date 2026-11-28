@@ -101,6 +101,7 @@ TODAY = datetime.date.today()
 BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds, in src/
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
+RESOURCES_LIVE = False  # recommended-courses page (issue #849): hidden until Kaplan tracking links are in hand; flip with the links
 GUIDES_LIVE = True  # launch switch for the Guides section and retake rules page (issue #214)
 # Issue #304: Trevor's name, credentials and photo on Home and About. Same gate as the guides: flip only
 # after his firm's compliance clears it and the clearance is recorded on #304. Text comes from
@@ -131,7 +132,7 @@ SAMPLE_ID = 'L-073'  # insurance question shown in the home page hero
 # A field whose sample ID is missing from its bank falls back to that bank's first question.
 SAMPLE_IDS = {'Insurance': SAMPLE_ID, 'Securities': 'S6-017'}
 # Date shown at the top of each legal page. Change it only when that page's text changes.
-LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'October 23, 2026', 'terms.html': 'October 14, 2026'}
+LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'November 28, 2026', 'terms.html': 'October 14, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2',
               'source-serif-4-latin-600-normal.woff2', 'source-serif-4-latin-700-normal.woff2']  # serif: Guides headlines
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
@@ -565,7 +566,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
                     CONSENT_HEAD=CONSENT_HEAD, GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
                     col_states=col_states, col_topics=col_topics, year=TODAY.year,
                     col_guides=(f'<a href="{p}guides/index.html">Guides</a>' if GUIDES_LIVE else '') +
-                    (f'<a href="{p}flashcards/index.html">Flashcards</a><a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else ''),
+                    (f'<a href="{p}flashcards/index.html">Flashcards</a><a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else '') +
+                    (f'<a href="{p}resources.html">Recommended courses</a>' if RESOURCES_LIVE else ''),
                     bw_credit_footer='Blackwater Digital Solutions', qjs=qjs,
                     EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
 
@@ -1719,6 +1721,26 @@ rbody = body_template('retake_rules.html', crumbs=crumbs('', [(None, 'Retake rul
 FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Waiting Periods and Limits',
     'How soon you can retake the insurance license exam in every state, with each rule linked to its official source.',
     rbody, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules by state')])], noindex=RETAKE_PAGE in HIDDEN_PAGES)
+
+# ---------------------------------------------------------------- recommended courses (issue #849)
+# The only page that may carry affiliate links. Hidden (noindex, out of the sitemap, unlinked) until
+# RESOURCES_LIVE is on. KAPLAN_LINKS maps an entry key to its Rakuten tracking URL; an entry with no link
+# renders as plain text, so no placeholder or non-tracking Kaplan link ever ships.
+if not RESOURCES_LIVE: HIDDEN_PAGES.add('resources.html')
+KAPLAN_LINKS = {}  # keys: lh, pc, sie, s6, s7, s63, s65, s66 (filled when Trevor passes the approved links)
+def _kap(key, text):
+    url = KAPLAN_LINKS.get(key)
+    return f'<a href="{e(url)}" rel="sponsored nofollow noopener" target="_blank">{e(text)}</a>' if url else e(text)
+_sec = [('sie', 'Kaplan SIE exam prep (Securities Industry Essentials)'), ('s6', 'Kaplan Series 6 exam prep'),
+        ('s7', 'Kaplan Series 7 exam prep'), ('s63', 'Kaplan Series 63 exam prep'),
+        ('s65', 'Kaplan Series 65 exam prep'), ('s66', 'Kaplan Series 66 exam prep')]
+body = content('resources.html', crumbs=crumbs('', [(None, 'Recommended courses')]),
+    kaplan_lh=_kap('lh', 'Kaplan Life and Health insurance exam prep'),
+    kaplan_pc=_kap('pc', 'Kaplan Property and Casualty insurance exam prep'),
+    kaplan_sec=''.join(f'<li>{_kap(k, t)}</li>' for k, t in _sec))
+FILES['resources.html'] = page('resources.html', 'Recommended Licensing Exam Courses | Pass the License',
+    'Courses we recommend for insurance and securities licensing exams, with a plain-language affiliate disclosure.',
+    body, '', [crumb_schema([('resources.html', 'Recommended courses')])], noindex='resources.html' in HIDDEN_PAGES)
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
