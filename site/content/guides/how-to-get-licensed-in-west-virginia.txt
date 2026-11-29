@@ -1,0 +1,49 @@
+title: How to Get a West Virginia Life and Health Insurance License | Pass the License
+h1: How to Get a West Virginia Life and Health Insurance License
+mark: West Virginia
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The West Virginia path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a West Virginia life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: West Virginia requires an approved pre-licensing course before the exam. Life and accident and health are separate Pearson VUE exams of 90 questions each, and you need a 70 to pass.
+short: West Virginia license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in West Virginia. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [West Virginia Offices of the Insurance Commissioner](https://www.wvinsurance.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Required. Bring your certificate of course completion to the test center. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf))
+- **Exam fee:** $84 per exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf))
+- **Exam format:** Life and accident and health are separate exams, each 90 questions in 120 minutes. Passing score: 70. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf))
+- **Retakes:** Up to 8 attempts per line of authority. Wait 24 hours before booking again. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Resident applicants submit fingerprints through IdentoGo. The fee is $45.75 in total: $12.50 for fingerprinting, $20.00 for the West Virginia State Police and $13.25 for the FBI. Producers who renew do not have to submit fingerprints again. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf))
+
+## 4. Apply for the license
+
+- **After you pass:** Get licensed within one year, or you must repeat pre-licensing and retake the exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf))
+- **License fee:** $50 resident agent license fee, payable to the West Virginia Insurance Commissioner. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours each license period, including at least 3 hours of ethics. ([source](https://www.wvinsurance.gov/Continuing-Education))
+
+## Practice for the West Virginia exam
+
+Practice with West Virginia state law questions in the [West Virginia Life and Health practice exam](/states/west-virginia-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [West Virginia Offices of the Insurance Commissioner](https://www.wvinsurance.gov/)
+- [Pearson VUE, West Virginia Insurance Candidate Handbook (Sep 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf)
+- [West Virginia Offices of the Insurance Commissioner, Continuing Education](https://www.wvinsurance.gov/Continuing-Education)

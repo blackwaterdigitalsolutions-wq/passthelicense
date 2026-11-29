@@ -1,0 +1,48 @@
+title: How to Get a New Mexico Life and Health Insurance License | Pass the License
+h1: How to Get a New Mexico Life and Health Insurance License
+mark: New Mexico
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The New Mexico path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a New Mexico life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: New Mexico's life and health exams are given by PSI at a test center or online, and each costs $75. You need 70 percent to pass, and no pre-licensing course is required.
+short: New Mexico license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in New Mexico. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [New Mexico Office of Superintendent of Insurance](https://www.osi.state.nm.us/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://test-takers.psiexams.com/api/content/bulletin/12151))
+
+## 2. The state exam
+
+- **Exam provider:** PSI, at a test center or online proctored. ([source](https://test-takers.psiexams.com/api/content/bulletin/12151))
+- **Exam fee:** $75. ([source](https://test-takers.psiexams.com/api/content/bulletin/12151))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/12151))
+- **Retakes:** Up to 4 attempts per line of authority. After a fourth failed attempt, wait 6 months. ([source](https://test-takers.psiexams.com/api/content/bulletin/12151))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [New Mexico Office of Superintendent of Insurance](https://www.osi.state.nm.us/) what your application needs.
+
+## 4. Apply for the license
+
+- **After you pass:** OSI must receive your full application and license fees within one year. ([source](https://test-takers.psiexams.com/api/content/bulletin/12151))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 credit hours each 2-year compliance period, including at least 3 hours of ethics. ([source](https://www.srca.nm.gov/parts/title13/13.004.0007.html))
+- **License term and renewal:** Your first license runs from its issue date to the last day of your second birth month after issue, so the first period is 13 to 24 months. After that, renew every two years on or before the last day of your birth month. ([source](https://www.srca.nm.gov/parts/title13/13.004.0007.html))
+
+## Practice for the New Mexico exam
+
+Practice with New Mexico state law questions in the [New Mexico Life and Health practice exam](/states/new-mexico-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [New Mexico Office of Superintendent of Insurance](https://www.osi.state.nm.us/)
+- [PSI, New Mexico OSI Insurance Candidate Information Bulletin (Jun 2026)](https://test-takers.psiexams.com/api/content/bulletin/12151)
+- [13.4.7.9 NMAC (Continuing education, hours required)](https://www.srca.nm.gov/parts/title13/13.004.0007.html)
