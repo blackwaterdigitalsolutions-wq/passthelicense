@@ -719,11 +719,18 @@ for _slug, _secs in load_json('cheat_sheets.json').items():
     if not _fd or _slug not in _LIVE_EXAM_PAGES: continue
     _by, _seen, _out = {c['id']: c for c in _fd['cards']}, set(), []
     for _h, _ids in _secs:
-        for _i in _ids:
+        _cards = []
+        for _ent in _ids:
+            # An entry is a card ID, or [card ID, short wording]. The short wording is a condensed restatement of
+            # that card's definition for the printed page; it must not add facts the card does not state.
+            _i, _short = (_ent, '') if isinstance(_ent, str) else (_ent[0], _ent[1])
             if _i not in _by: raise ValueError(f'Cheat sheet {_slug}: {_i} is not a visible card in the {_fd["name"]} deck')
             if _i in _seen: raise ValueError(f'Cheat sheet {_slug}: {_i} is listed twice')
+            if _short and (not _short.isascii() or len(_short) >= len(_by[_i]['definition'])):
+                raise ValueError(f'Cheat sheet {_slug}: short wording for {_i} must be plain ASCII and shorter than the card')
             _seen.add(_i)
-        _out.append((_h, [_by[_i] for _i in _ids]))
+            _cards.append(dict(_by[_i], definition=_short) if _short else _by[_i])
+        _out.append((_h, _cards))
     CHEAT_SHEETS[_slug] = {'deck': _fd, 'sections': _out, 'page': f'cheat-sheets/{_slug}.html', 'exam_page': _LIVE_EXAM_PAGES[_slug]}
 def cheat_page(slug): return CHEAT_SHEETS[slug]['page'] if slug in CHEAT_SHEETS else ''
 def _ins_entry(x):

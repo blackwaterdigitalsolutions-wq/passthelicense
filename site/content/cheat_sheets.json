@@ -1,62 +1,1987 @@
 {
-  "_about": "Issue #850: one printable page per live exam. Each entry is a flashcard ID; the build prints that card's term and definition word for word and refuses any ID that is not a visible card in that exam's deck. Pick only facts already in the bank. To change a sheet, change the IDs here, then run scripts/test_cheat_sheets_browser.cjs to confirm it still prints on one page.",
+  "_about": "Issue #850: one printable page per live exam. Each entry is [flashcard ID, short wording]. The build takes the term and source link from that card and refuses any ID that is not a visible card in that exam's deck. The short wording is a condensed restatement of the card's definition for the printed page: plain ASCII, shorter than the card, and it must not add any fact the card does not state (a bare ID prints the card's full definition). To change a sheet, edit the entries here, then run scripts/test_cheat_sheets_browser.cjs to confirm it still prints on one page.",
   "life-health": [
-    ["Contracts and the agent", ["FC-L-023", "FC-L-022", "FC-L-024", "FC-L-027", "FC-L-026", "FC-L-030", "FC-L-033"]],
-    ["Underwriting and delivery", ["FC-L-014", "FC-L-042", "FC-L-049"]],
-    ["Life policies and provisions", ["FC-L-057", "FC-L-072", "FC-L-073", "FC-L-068", "FC-L-112", "FC-L-113", "FC-L-114", "FC-L-115", "FC-L-116", "FC-L-122", "FC-L-123", "FC-L-108"]],
-    ["Annuities", ["FC-L-083", "FC-L-093", "FC-L-096"]],
-    ["Taxes", ["FC-L-135", "FC-L-139", "FC-L-150"]],
-    ["Health and disability", ["FC-H-023", "FC-H-016", "FC-H-041", "FC-H-062", "FC-H-063", "FC-H-050", "FC-H-011"]],
-    ["Medicare and long-term care", ["FC-H-085", "FC-H-086", "FC-H-087", "FC-H-088", "FC-H-091"]]
+    [
+      "Contracts and the agent",
+      [
+        [
+          "FC-L-023",
+          "Values exchanged are unequal and depend on an uncertain event."
+        ],
+        [
+          "FC-L-022",
+          "Insurer drafts it, take it or leave it; ambiguities favor the insured."
+        ],
+        [
+          "FC-L-024",
+          "Only the insurer makes an enforceable promise."
+        ],
+        [
+          "FC-L-027",
+          "Statement guaranteed true; stricter than a representation."
+        ],
+        [
+          "FC-L-026",
+          "True to the applicant's best knowledge, not guaranteed."
+        ],
+        [
+          "FC-L-030",
+          "Close relationship or financial loss from the insured's death."
+        ],
+        [
+          "FC-L-033",
+          "Authority a third party reasonably believes the agent has, from the insurer's words or conduct."
+        ],
+        [
+          "FC-L-029",
+          "Intentionally hiding a known material fact."
+        ],
+        [
+          "FC-L-035",
+          "Voluntarily giving up a known right."
+        ],
+        [
+          "FC-L-036",
+          "Bars contradicting conduct someone reasonably relied on."
+        ]
+      ]
+    ],
+    [
+      "Underwriting and delivery",
+      [
+        [
+          "FC-L-014",
+          "Higher-risk people seek or keep insurance more often."
+        ],
+        [
+          "FC-L-042",
+          "Coverage from first payment only if its conditions are met."
+        ],
+        [
+          "FC-L-049",
+          "Legal delivery without handover, such as releasing the policy to the agent."
+        ],
+        [
+          "FC-L-007",
+          "Risk from dishonesty, such as a false claim."
+        ]
+      ]
+    ],
+    [
+      "Life policies and provisions",
+      [
+        [
+          "FC-L-057",
+          "Term that can become permanent with no new proof of insurability."
+        ],
+        [
+          "FC-L-072",
+          "Level death benefit that includes the cash value."
+        ],
+        [
+          "FC-L-073",
+          "Specified amount plus the cash value."
+        ],
+        [
+          "FC-L-068",
+          "Covers two lives; pays at the second death."
+        ],
+        [
+          "FC-L-112",
+          "Coverage continues after a missed due date, per policy terms."
+        ],
+        [
+          "FC-L-113",
+          "Window to return a new policy for a refund."
+        ],
+        [
+          "FC-L-114",
+          "Limits how long the insurer can contest application misstatements."
+        ],
+        [
+          "FC-L-115",
+          "Benefit adjusted to what the premium buys at the correct age."
+        ],
+        [
+          "FC-L-116",
+          "Suicide in the initial period: usually premiums returned."
+        ],
+        [
+          "FC-L-122",
+          "Cash value buys term for the face amount less policy debt."
+        ],
+        [
+          "FC-L-123",
+          "Cash value buys smaller paid-up permanent coverage."
+        ],
+        [
+          "FC-L-108",
+          "A deceased beneficiary's share passes down that family branch."
+        ],
+        [
+          "FC-L-110",
+          "Policy, attached application and attached riders."
+        ],
+        [
+          "FC-L-117",
+          "Restores a lapsed policy; often proof of insurability plus back premiums with interest."
+        ],
+        [
+          "FC-L-107",
+          "Changes need the beneficiary's consent."
+        ],
+        [
+          "FC-L-131",
+          "Premiums excused during a qualifying disability, after any waiting period."
+        ],
+        [
+          "FC-L-132",
+          "Buy set amounts of extra coverage at stated times, no proof of insurability."
+        ],
+        [
+          "FC-L-133",
+          "Part of the death benefit paid early for a qualifying condition."
+        ]
+      ]
+    ],
+    [
+      "Annuities",
+      [
+        [
+          "FC-L-083",
+          "One premium; income starts within one year."
+        ],
+        [
+          "FC-L-093",
+          "Income for one life; stops at death, nothing guaranteed after."
+        ],
+        [
+          "FC-L-096",
+          "Unrecovered purchase amount paid to the beneficiary in a lump sum."
+        ],
+        [
+          "FC-L-086",
+          "Value follows separate-account investments; can lose money."
+        ],
+        [
+          "FC-L-095",
+          "Income while either person lives, possibly reduced after the first death."
+        ]
+      ]
+    ],
+    [
+      "Taxes",
+      [
+        [
+          "FC-L-135",
+          "Fails the seven-pay test; distributions taxed income first."
+        ],
+        [
+          "FC-L-139",
+          "Tax-free contract swap, such as life to annuity; not annuity to life."
+        ],
+        [
+          "FC-L-150",
+          "Death proceeds generally income-tax free; interest is taxable."
+        ]
+      ]
+    ],
+    [
+      "Health and disability",
+      [
+        [
+          "FC-H-023",
+          "Waiting time before disability benefits start."
+        ],
+        [
+          "FC-H-016",
+          "Can't do the material duties of your usual occupation."
+        ],
+        [
+          "FC-H-041",
+          "Member's percentage share of the allowed cost, often after the deductible."
+        ],
+        [
+          "FC-H-062",
+          "Insurer can't cancel or change it, premiums included, while premiums are paid."
+        ],
+        [
+          "FC-H-063",
+          "Renewable by paying premiums; rates can change by class."
+        ],
+        [
+          "FC-H-050",
+          "Temporary continuation of group coverage after a qualifying event; usually member-paid."
+        ],
+        [
+          "FC-H-011",
+          "Tax-favored account for medical costs; requires eligible coverage."
+        ],
+        [
+          "FC-H-001",
+          "Network only except emergencies; a primary doctor often coordinates care."
+        ],
+        [
+          "FC-H-002",
+          "Out-of-network covered at higher cost; no specialist referrals needed."
+        ],
+        [
+          "FC-H-042",
+          "Cap on member cost sharing; premiums and uncovered care don't count."
+        ],
+        [
+          "FC-H-044",
+          "Sets payment order when two plans cover the same person."
+        ]
+      ]
+    ],
+    [
+      "Medicare and long-term care",
+      [
+        [
+          "FC-H-085",
+          "Seven months: three before age 65 through three after."
+        ],
+        [
+          "FC-H-086",
+          "Six months from age 65 and Part B enrollment; no health-based denial."
+        ],
+        [
+          "FC-H-087",
+          "Starts at inpatient admission; ends after 60 days without hospital or SNF care."
+        ],
+        [
+          "FC-H-088",
+          "60 extra hospital days, once per lifetime, for stays past 90 days."
+        ],
+        [
+          "FC-H-091",
+          "Bathing, dressing, eating, toileting, transferring, continence."
+        ],
+        [
+          "FC-H-079",
+          "Doctor services, outpatient care, preventive services, medical equipment."
+        ],
+        [
+          "FC-H-083",
+          "Private plan covering some Original Medicare out-of-pocket costs."
+        ]
+      ]
+    ]
   ],
   "property-casualty": [
-    ["Contracts", ["FC-P-023", "FC-P-026", "FC-P-027", "FC-P-035", "FC-P-047"]],
-    ["Valuing a loss", ["FC-P-042", "FC-P-043", "FC-P-045", "FC-P-087", "FC-P-046"]],
-    ["Dwelling and homeowners", ["FC-P-064", "FC-P-073", "FC-P-074", "FC-P-076", "FC-P-086", "FC-P-070"]],
-    ["Flood and earthquake", ["FC-P-109", "FC-P-112", "FC-P-114", "FC-P-118"]],
-    ["Liability basics", ["FC-C-003", "FC-C-009", "FC-C-010", "FC-C-006"]],
-    ["Personal auto", ["FC-C-021", "FC-C-032", "FC-C-033", "FC-C-034", "FC-C-038"]],
-    ["Commercial lines", ["FC-C-069", "FC-C-087", "FC-C-088", "FC-C-090", "FC-C-073", "FC-C-053", "FC-C-060", "FC-C-126", "FC-C-135"]]
+    [
+      "Contracts",
+      [
+        [
+          "FC-P-023",
+          "Unequal values that depend on an uncertain event."
+        ],
+        [
+          "FC-P-026",
+          "Restore the insured to the pre-loss position, no better, no worse."
+        ],
+        [
+          "FC-P-027",
+          "A financial stake that suffers if the property is damaged."
+        ],
+        [
+          "FC-P-035",
+          "Temporary immediate coverage until the policy is issued or declined."
+        ],
+        [
+          "FC-P-047",
+          "After paying, the insurer recovers from whoever caused the loss."
+        ],
+        [
+          "FC-P-040",
+          "Covers any direct physical loss not excluded."
+        ],
+        [
+          "FC-P-041",
+          "Covers only the listed causes of loss."
+        ],
+        [
+          "FC-P-049",
+          "Protects the lender even if the owner breaches the policy."
+        ]
+      ]
+    ],
+    [
+      "Valuing a loss",
+      [
+        [
+          "FC-P-042",
+          "Replacement cost minus depreciation."
+        ],
+        [
+          "FC-P-043",
+          "Repair or replace with like kind and quality; no depreciation."
+        ],
+        [
+          "FC-P-045",
+          "Claim reduced if the limit is below the required percentage of value."
+        ],
+        [
+          "FC-P-087",
+          "Carry 80% of replacement cost to get full replacement cost."
+        ],
+        [
+          "FC-P-046",
+          "Loss shared by each policy's share of the total insurance."
+        ],
+        [
+          "FC-P-048",
+          "Loss-amount dispute: two appraisers and an umpire."
+        ]
+      ]
+    ],
+    [
+      "Dwelling and homeowners",
+      [
+        [
+          "FC-P-064",
+          "DP-1, named perils: fire, lightning, internal explosion; EC optional."
+        ],
+        [
+          "FC-P-073",
+          "Dwelling open perils; personal property broad named perils."
+        ],
+        [
+          "FC-P-074",
+          "Renters: contents, loss of use, liability; no building."
+        ],
+        [
+          "FC-P-076",
+          "Condo: contents, owner's part of the unit, loss of use, liability."
+        ],
+        [
+          "FC-P-086",
+          "Caps such as $200 money and $1,500 jewelry theft."
+        ],
+        [
+          "FC-P-070",
+          "No contents and no occupants; can limit some perils."
+        ],
+        [
+          "FC-P-068",
+          "Extra living costs after a covered loss; DP-2 and DP-3, not DP-1."
+        ],
+        [
+          "FC-P-075",
+          "Dwelling, other structures and contents all open perils."
+        ],
+        [
+          "FC-P-095",
+          "Valuables listed for set amounts, open perils, no theft limits."
+        ]
+      ]
+    ],
+    [
+      "Flood and earthquake",
+      [
+        [
+          "FC-P-109",
+          "FEMA high-risk zone: 1% or greater yearly flood chance."
+        ],
+        [
+          "FC-P-112",
+          "30-day wait; waived when bought for a loan."
+        ],
+        [
+          "FC-P-114",
+          "$250,000 building, $100,000 contents."
+        ],
+        [
+          "FC-P-118",
+          "Shocks within 72 hours count as one quake, one deductible."
+        ],
+        [
+          "FC-P-111",
+          "SFHA building securing a federally regulated lender's loan must carry flood."
+        ]
+      ]
+    ],
+    [
+      "Liability basics",
+      [
+        [
+          "FC-C-003",
+          "Duty, breach, actual damages, proximate cause."
+        ],
+        [
+          "FC-C-009",
+          "Any fault at all bars recovery."
+        ],
+        [
+          "FC-C-010",
+          "Award reduced by the claimant's share of fault."
+        ],
+        [
+          "FC-C-006",
+          "No negligence needed: ultrahazardous activities, some defective products."
+        ],
+        [
+          "FC-C-015",
+          "Meant to punish gross negligence; coverage often limited."
+        ]
+      ]
+    ],
+    [
+      "Personal auto",
+      [
+        [
+          "FC-C-021",
+          "Such as 50/100/25: BI per person, BI per accident, PD."
+        ],
+        [
+          "FC-C-032",
+          "Upset, or impact with a vehicle or object."
+        ],
+        [
+          "FC-C-033",
+          "Fire, theft, flood, glass, falling objects, hitting an animal."
+        ],
+        [
+          "FC-C-034",
+          "$30 a day up to $900; theft after 48 hours."
+        ],
+        [
+          "FC-C-038",
+          "Your injuries caused by an at-fault driver with no insurance."
+        ],
+        [
+          "FC-C-025",
+          "Drivers must show they can pay, usually minimum liability limits."
+        ],
+        [
+          "FC-C-041",
+          "At-fault driver's limits too low; pays up to your UIM limit."
+        ]
+      ]
+    ],
+    [
+      "Commercial lines",
+      [
+        [
+          "FC-C-069",
+          "Injury during the policy period, whenever the claim is made."
+        ],
+        [
+          "FC-C-087",
+          "Claim first made in the period, for injury on or after the retro date."
+        ],
+        [
+          "FC-C-088",
+          "Earliest injury date covered on a claims-made policy."
+        ],
+        [
+          "FC-C-090",
+          "60 days; 5 years for occurrences reported within 60 days."
+        ],
+        [
+          "FC-C-073",
+          "Most paid for Coverages A, B and C combined, except products-completed operations."
+        ],
+        [
+          "FC-C-053",
+          "WC is the only remedy; the employee can't sue the employer."
+        ],
+        [
+          "FC-C-060",
+          "State fund only; private insurers can't write WC."
+        ],
+        [
+          "FC-C-126",
+          "Surety guarantees the principal performs for the obligee; recovers from the principal if it pays."
+        ],
+        [
+          "FC-C-135",
+          "Covers employee dishonesty, such as embezzlement."
+        ],
+        [
+          "FC-C-046",
+          "High limits over underlying policies; may drop down."
+        ],
+        [
+          "FC-C-062",
+          "Compares losses to the class average; below 1.00 lowers premium."
+        ],
+        [
+          "FC-C-106",
+          "Property and liability package for eligible small businesses."
+        ],
+        [
+          "FC-P-148",
+          "Lost net income plus continuing expenses during a covered shutdown."
+        ],
+        [
+          "FC-P-150",
+          "Extra costs to avoid or shorten a shutdown."
+        ],
+        [
+          "FC-C-110",
+          "Taking from a person by violence or threat."
+        ],
+        [
+          "FC-C-111",
+          "Taking from the premises with forced entry or exit, shown by marks."
+        ]
+      ]
+    ]
   ],
   "sie": [
-    ["Regulators and protection", ["FC-SEC-331", "FC-SEC-337", "FC-SEC-344", "FC-SEC-346"]],
-    ["Offerings", ["FC-SEC-363", "FC-SEC-364", "FC-SEC-039", "FC-SEC-049", "FC-SEC-356", "FC-SEC-358", "FC-SEC-357"]],
-    ["Products", ["FC-SEC-106", "FC-SEC-286", "FC-SEC-287", "FC-SEC-382", "FC-SEC-272", "FC-SEC-273", "FC-SEC-415"]],
-    ["Trading, margin and settlement", ["FC-SEC-417", "FC-SEC-420", "FC-SEC-419", "FC-SEC-203", "FC-SEC-413"]],
-    ["Customers and conduct", ["FC-SEC-001", "FC-SEC-002", "FC-SEC-080", "FC-SEC-399", "FC-SEC-452", "FC-SEC-171", "FC-SEC-193", "FC-SEC-410", "FC-SEC-384"]]
+    [
+      "Regulators and protection",
+      [
+        [
+          "FC-SEC-331",
+          "Federal regulator created by the 1934 Act to protect investors."
+        ],
+        [
+          "FC-SEC-337",
+          "Enforces blue-sky laws; registers advisers under $100 million in the state."
+        ],
+        [
+          "FC-SEC-344",
+          "Covers failed broker-dealer customers to $500,000, $250,000 cash; not market losses."
+        ],
+        [
+          "FC-SEC-346",
+          "Bank deposits to $250,000 per depositor, bank and category; never securities."
+        ],
+        [
+          "FC-SEC-334",
+          "SRO that writes and enforces broker-dealer rules, overseen by the SEC."
+        ],
+        [
+          "FC-SEC-429",
+          "Application to register or transfer a rep, with background disclosures."
+        ],
+        [
+          "FC-SEC-430",
+          "Notice that ends a rep's registration and reports why."
+        ]
+      ]
+    ],
+    [
+      "Offerings",
+      [
+        [
+          "FC-SEC-363",
+          "Underwriters buy all the securities and resell them."
+        ],
+        [
+          "FC-SEC-364",
+          "Underwriter sells what it can; no duty to buy the rest."
+        ],
+        [
+          "FC-SEC-039",
+          "Over $1 million net worth, alone or with a spouse, excluding the home."
+        ],
+        [
+          "FC-SEC-049",
+          "SEC notice of a Reg D offering, within 15 days of the first sale."
+        ],
+        [
+          "FC-SEC-356",
+          "Six months for a reporting issuer, one year for non-reporting."
+        ],
+        [
+          "FC-SEC-358",
+          "Affiliate sales in 3 months: greater of 1% of shares or 4-week average volume."
+        ],
+        [
+          "FC-SEC-357",
+          "Filed when 3-month Rule 144 sales exceed 5,000 shares or $50,000."
+        ]
+      ]
+    ],
+    [
+      "Products",
+      [
+        [
+          "FC-SEC-106",
+          "Assets minus liabilities, divided by shares outstanding."
+        ],
+        [
+          "FC-SEC-286",
+          "Buyer's right to buy shares at the strike price."
+        ],
+        [
+          "FC-SEC-287",
+          "Buyer's right to sell shares at the strike price."
+        ],
+        [
+          "FC-SEC-382",
+          "Net income divided by shares outstanding."
+        ],
+        [
+          "FC-SEC-272",
+          "Muni backed by full faith and credit, usually taxing power."
+        ],
+        [
+          "FC-SEC-273",
+          "Muni repaid from a specific revenue source."
+        ],
+        [
+          "FC-SEC-415",
+          "More shares at a lower price, such as 2-for-1; value unchanged."
+        ],
+        [
+          "FC-SEC-101",
+          "Open-end fund; buy and redeem with the fund at the next NAV."
+        ],
+        [
+          "FC-SEC-103",
+          "Doesn't redeem shares; trades above or below NAV."
+        ],
+        [
+          "FC-SEC-104",
+          "Trades on an exchange all day at market prices, which can differ from NAV."
+        ],
+        [
+          "FC-SEC-118",
+          "Ongoing fee from fund assets for distribution costs."
+        ],
+        [
+          "FC-SEC-251",
+          "Ownership with voting rights and a claim on declared dividends."
+        ],
+        [
+          "FC-SEC-252",
+          "Paid dividends and liquidation proceeds before common; usually no vote."
+        ],
+        [
+          "FC-SEC-265",
+          "No coupons; bought at a discount and repaid at face."
+        ],
+        [
+          "FC-SEC-274",
+          "Short-term federal debt sold at a discount, repaid at face."
+        ],
+        [
+          "FC-SEC-280",
+          "Bond exchangeable for the issuer's common stock on set terms."
+        ],
+        [
+          "FC-SEC-290",
+          "Call: strike below stock price. Put: strike above stock price."
+        ],
+        [
+          "FC-SEC-313",
+          "Owns or finances income-producing real estate."
+        ]
+      ]
+    ],
+    [
+      "Trading, margin and settlement",
+      [
+        [
+          "FC-SEC-417",
+          "50% of the purchase price."
+        ],
+        [
+          "FC-SEC-420",
+          "Generally 25% of the market value of long positions."
+        ],
+        [
+          "FC-SEC-419",
+          "At least $2,000 equity in a margin account."
+        ],
+        [
+          "FC-SEC-203",
+          "Settles the next business day after the trade."
+        ],
+        [
+          "FC-SEC-413",
+          "First day a buyer doesn't get the dividend; usually the record date."
+        ],
+        [
+          "FC-SEC-230",
+          "Execute now at the best available price; price not guaranteed."
+        ],
+        [
+          "FC-SEC-231",
+          "Buy at or below, or sell at or above, a set price; fill not guaranteed."
+        ],
+        [
+          "FC-SEC-232",
+          "Becomes a market order when the trigger price is hit."
+        ]
+      ]
+    ],
+    [
+      "Customers and conduct",
+      [
+        [
+          "FC-SEC-001",
+          "Sent to 25 or fewer retail investors in 30 days."
+        ],
+        [
+          "FC-SEC-002",
+          "Sent to more than 25 retail investors in 30 days."
+        ],
+        [
+          "FC-SEC-080",
+          "Age 65 or older, or 18 or older and impaired."
+        ],
+        [
+          "FC-SEC-399",
+          "No cold calls before 8 a.m. or after 9 p.m. local time."
+        ],
+        [
+          "FC-SEC-452",
+          "$300 a year per recipient (Rule 3220), with exceptions."
+        ],
+        [
+          "FC-SEC-171",
+          "Loss disallowed if substantially identical stock is bought within 30 days before or after."
+        ],
+        [
+          "FC-SEC-193",
+          "Generally 10% on taxable withdrawals before 59 1/2, unless an exception applies."
+        ],
+        [
+          "FC-SEC-410",
+          "Buying and selling before paying in a cash account; violates Reg T."
+        ],
+        [
+          "FC-SEC-384",
+          "Trading ahead of a known, nonpublic block order (Rule 5270)."
+        ],
+        [
+          "FC-SEC-175",
+          "Nondeductible contributions; qualified withdrawals tax-free."
+        ],
+        [
+          "FC-SEC-190",
+          "Minimum yearly withdrawal once distribution rules apply."
+        ],
+        [
+          "FC-SEC-244",
+          "Neutral arbitrators decide; generally final and binding."
+        ],
+        [
+          "FC-SEC-302",
+          "Broad market conditions lower an investment's value."
+        ],
+        [
+          "FC-SEC-308",
+          "Rates rise, fixed-rate bond prices fall."
+        ]
+      ]
+    ]
   ],
   "series-6": [
-    ["Communications", ["FC-SEC-001", "FC-SEC-002", "FC-SEC-006"]],
-    ["Funds and pricing", ["FC-SEC-101", "FC-SEC-103", "FC-SEC-106", "FC-SEC-107", "FC-SEC-110", "FC-SEC-112", "FC-SEC-113", "FC-SEC-114", "FC-SEC-118", "FC-SEC-121", "FC-SEC-122", "FC-SEC-123", "FC-SEC-125"]],
-    ["Variable contracts", ["FC-SEC-133", "FC-SEC-141", "FC-SEC-142", "FC-SEC-143", "FC-SEC-149"]],
-    ["Customers and accounts", ["FC-SEC-055", "FC-SEC-056", "FC-SEC-062", "FC-SEC-080", "FC-SEC-082", "FC-SEC-093"]],
-    ["Rules, taxes and retirement", ["FC-SEC-151", "FC-SEC-160", "FC-SEC-171", "FC-SEC-187", "FC-SEC-189", "FC-SEC-193", "FC-SEC-190", "FC-SEC-203", "FC-SEC-199"]]
+    [
+      "Communications",
+      [
+        [
+          "FC-SEC-001",
+          "Sent to 25 or fewer retail investors in 30 days."
+        ],
+        [
+          "FC-SEC-002",
+          "Sent to more than 25 retail investors in 30 days."
+        ],
+        [
+          "FC-SEC-006",
+          "Supervisor sign-off, generally before a retail communication is used."
+        ],
+        [
+          "FC-SEC-033",
+          "The full fund prospectus, as opposed to the summary version."
+        ],
+        [
+          "FC-SEC-195",
+          "Relationship summary: services, fees, conflicts, standard of conduct, discipline."
+        ]
+      ]
+    ],
+    [
+      "Funds and pricing",
+      [
+        [
+          "FC-SEC-101",
+          "Open-end fund; buy and redeem with the fund at the next NAV."
+        ],
+        [
+          "FC-SEC-103",
+          "Doesn't redeem shares; trades above or below NAV."
+        ],
+        [
+          "FC-SEC-106",
+          "Assets minus liabilities, divided by shares outstanding."
+        ],
+        [
+          "FC-SEC-107",
+          "NAV plus any front-end sales charge."
+        ],
+        [
+          "FC-SEC-110",
+          "Orders get the next NAV calculated, not the last one."
+        ],
+        [
+          "FC-SEC-112",
+          "Front-end load, breakpoint discounts, lower ongoing fees."
+        ],
+        [
+          "FC-SEC-113",
+          "No initial load; deferred sales charge plus asset-based fees."
+        ],
+        [
+          "FC-SEC-114",
+          "Higher ongoing 12b-1 fees; possible early-redemption charge."
+        ],
+        [
+          "FC-SEC-118",
+          "Ongoing fee from fund assets for distribution costs."
+        ],
+        [
+          "FC-SEC-121",
+          "Purchase size that earns a lower front-end sales charge."
+        ],
+        [
+          "FC-SEC-122",
+          "Existing holdings count toward a breakpoint discount."
+        ],
+        [
+          "FC-SEC-123",
+          "Statement of planned purchases to get a breakpoint discount."
+        ],
+        [
+          "FC-SEC-125",
+          "Selling just below a breakpoint; prohibited (Rule 2342)."
+        ],
+        [
+          "FC-SEC-104",
+          "Trades on an exchange all day at market prices, which can differ from NAV."
+        ],
+        [
+          "FC-SEC-105",
+          "Fixed portfolio, redeemable units, ends on a set date."
+        ],
+        [
+          "FC-SEC-115",
+          "Charged at purchase; reduces the amount invested."
+        ],
+        [
+          "FC-SEC-116",
+          "Charged at redemption; often declines over time."
+        ],
+        [
+          "FC-SEC-119",
+          "Yearly operating expenses as a percent of average net assets."
+        ],
+        [
+          "FC-SEC-120",
+          "Paid from fund assets to the adviser managing the portfolio."
+        ],
+        [
+          "FC-SEC-129",
+          "Short-term debt and cash equivalents; not FDIC insured."
+        ],
+        [
+          "FC-SEC-216",
+          "No front-end or deferred loads; asset-based charges limited."
+        ]
+      ]
+    ],
+    [
+      "Variable contracts",
+      [
+        [
+          "FC-SEC-133",
+          "Insurance contract with investment options; can lose principal."
+        ],
+        [
+          "FC-SEC-141",
+          "Variable-contract fee for the insurer's insurance risks."
+        ],
+        [
+          "FC-SEC-142",
+          "Fee for early withdrawal during the surrender period."
+        ],
+        [
+          "FC-SEC-143",
+          "Death benefit plus cash value tied to chosen investments."
+        ],
+        [
+          "FC-SEC-149",
+          "Tax-free contract swap; life to annuity yes, annuity to life no."
+        ],
+        [
+          "FC-SEC-137",
+          "Contributions and returns build value before income starts."
+        ],
+        [
+          "FC-SEC-138",
+          "Turning contract value into scheduled income payments."
+        ],
+        [
+          "FC-SEC-139",
+          "Insurer account kept apart from its other business; holds variable investments."
+        ]
+      ]
+    ],
+    [
+      "Customers and accounts",
+      [
+        [
+          "FC-SEC-055",
+          "A deceased owner's share passes to the survivors, skipping probate."
+        ],
+        [
+          "FC-SEC-056",
+          "Separate shares that pass to each owner's heirs; no survivorship."
+        ],
+        [
+          "FC-SEC-062",
+          "Custodial account holding an irrevocable gift to a minor; not a trust."
+        ],
+        [
+          "FC-SEC-080",
+          "Age 65 or older, or 18 or older and impaired."
+        ],
+        [
+          "FC-SEC-082",
+          "Pause on disbursements or trades for suspected exploitation (Rule 2165)."
+        ],
+        [
+          "FC-SEC-093",
+          "Confidential report of a suspicious transaction or attempt."
+        ],
+        [
+          "FC-SEC-145",
+          "Tax-advantaged education savings plan sponsored by a state or school."
+        ],
+        [
+          "FC-SEC-147",
+          "529 that buys tuition credits at participating schools."
+        ],
+        [
+          "FC-SEC-165",
+          "Equal dollars at regular intervals: more shares when prices are low."
+        ]
+      ]
+    ],
+    [
+      "Rules, taxes and retirement",
+      [
+        [
+          "FC-SEC-151",
+          "Broker recommendations must put the retail customer's interest first."
+        ],
+        [
+          "FC-SEC-160",
+          "Recommendation must fit this customer's profile."
+        ],
+        [
+          "FC-SEC-171",
+          "Loss disallowed if substantially identical stock is bought within 30 days before or after."
+        ],
+        [
+          "FC-SEC-187",
+          "Distribution paid to you and redeposited within the deadline."
+        ],
+        [
+          "FC-SEC-189",
+          "One 60-day IRA rollover per 12 months; direct transfers excluded."
+        ],
+        [
+          "FC-SEC-193",
+          "Generally 10% on taxable withdrawals before 59 1/2, unless an exception applies."
+        ],
+        [
+          "FC-SEC-190",
+          "Minimum yearly withdrawal once distribution rules apply."
+        ],
+        [
+          "FC-SEC-203",
+          "Settles the next business day after the trade."
+        ],
+        [
+          "FC-SEC-199",
+          "Keep written complaints and responses at least 4 years (Rule 4513)."
+        ],
+        [
+          "FC-SEC-174",
+          "Contributions may be deductible; growth tax-deferred."
+        ],
+        [
+          "FC-SEC-175",
+          "Nondeductible contributions; qualified withdrawals tax-free."
+        ],
+        [
+          "FC-SEC-191",
+          "Pretax money moved to a Roth; untaxed amounts become income."
+        ]
+      ]
+    ]
   ],
   "series-7": [
-    ["Options and equity", ["FC-SEC-286", "FC-SEC-287", "FC-SEC-289", "FC-SEC-297", "FC-SEC-468", "FC-SEC-469", "FC-SEC-415", "FC-SEC-413"]],
-    ["Debt", ["FC-SEC-462", "FC-SEC-463", "FC-SEC-465", "FC-SEC-464", "FC-SEC-272", "FC-SEC-273", "FC-SEC-276", "FC-SEC-279"]],
-    ["Funds", ["FC-SEC-106", "FC-SEC-121"]],
-    ["Margin and settlement", ["FC-SEC-417", "FC-SEC-418", "FC-SEC-419", "FC-SEC-420", "FC-SEC-203", "FC-SEC-421"]],
-    ["Retirement (2026 limits)", ["FC-SEC-472", "FC-SEC-473", "FC-SEC-474", "FC-SEC-193"]],
-    ["Customers and conduct", ["FC-SEC-151", "FC-SEC-161", "FC-SEC-070", "FC-SEC-071", "FC-SEC-399", "FC-SEC-001", "FC-SEC-002"]]
+    [
+      "Options and equity",
+      [
+        [
+          "FC-SEC-286",
+          "Buyer's right to buy shares at the strike price."
+        ],
+        [
+          "FC-SEC-287",
+          "Buyer's right to sell shares at the strike price."
+        ],
+        [
+          "FC-SEC-289",
+          "Price the buyer pays the seller for the option."
+        ],
+        [
+          "FC-SEC-297",
+          "Sell a call on stock you own: earn premium, cap your upside."
+        ],
+        [
+          "FC-SEC-468",
+          "Call sold without owning the stock; loss potentially unlimited."
+        ],
+        [
+          "FC-SEC-469",
+          "Covers 100 shares."
+        ],
+        [
+          "FC-SEC-415",
+          "More shares at a lower price, such as 2-for-1; value unchanged."
+        ],
+        [
+          "FC-SEC-413",
+          "First day a buyer doesn't get the dividend; usually the record date."
+        ],
+        [
+          "FC-SEC-290",
+          "Call: strike below stock price. Put: strike above stock price."
+        ],
+        [
+          "FC-SEC-295",
+          "Exercisable any time through expiration."
+        ],
+        [
+          "FC-SEC-296",
+          "Exercisable only at expiration."
+        ],
+        [
+          "FC-SEC-298",
+          "Based on an index; settles in cash."
+        ],
+        [
+          "FC-SEC-467",
+          "Long-term options that expire well past standard listed options."
+        ],
+        [
+          "FC-SEC-252",
+          "Paid dividends and liquidation proceeds before common; usually no vote."
+        ],
+        [
+          "FC-SEC-257",
+          "Lets existing holders buy new shares in proportion to holdings."
+        ],
+        [
+          "FC-SEC-258",
+          "Issuer right to buy stock at a set price, often for years."
+        ],
+        [
+          "FC-SEC-259",
+          "U.S.-traded receipt for foreign shares."
+        ],
+        [
+          "FC-SEC-412",
+          "Must be on the books by this date to get the dividend."
+        ]
+      ]
+    ],
+    [
+      "Debt",
+      [
+        [
+          "FC-SEC-462",
+          "Annual interest divided by current market price."
+        ],
+        [
+          "FC-SEC-463",
+          "Annual return if held to maturity, counting all payments."
+        ],
+        [
+          "FC-SEC-465",
+          "Rates up, prices down; rates down, prices up."
+        ],
+        [
+          "FC-SEC-464",
+          "Interest since the last coupon; the buyer pays it to the seller."
+        ],
+        [
+          "FC-SEC-272",
+          "Muni backed by full faith and credit, usually taxing power."
+        ],
+        [
+          "FC-SEC-273",
+          "Muni repaid from a specific revenue source."
+        ],
+        [
+          "FC-SEC-276",
+          "20- or 30-year terms; semiannual interest."
+        ],
+        [
+          "FC-SEC-279",
+          "Treasury interest and principal sold separately as zero-coupons."
+        ],
+        [
+          "FC-SEC-265",
+          "No coupons; bought at a discount and repaid at face."
+        ],
+        [
+          "FC-SEC-267",
+          "Unsecured bond backed only by the issuer's credit."
+        ],
+        [
+          "FC-SEC-274",
+          "Short-term federal debt sold at a discount, repaid at face."
+        ],
+        [
+          "FC-SEC-280",
+          "Bond exchangeable for the issuer's common stock on set terms."
+        ],
+        [
+          "FC-SEC-461",
+          "Issuer can redeem early at a set price."
+        ]
+      ]
+    ],
+    [
+      "Funds",
+      [
+        [
+          "FC-SEC-106",
+          "Assets minus liabilities, divided by shares outstanding."
+        ],
+        [
+          "FC-SEC-121",
+          "Purchase size that earns a lower front-end sales charge."
+        ],
+        [
+          "FC-SEC-313",
+          "Owns or finances income-producing real estate."
+        ],
+        [
+          "FC-SEC-318",
+          "Program with flow-through tax treatment, such as a limited partnership."
+        ]
+      ]
+    ],
+    [
+      "Margin and settlement",
+      [
+        [
+          "FC-SEC-417",
+          "50% of the purchase price."
+        ],
+        [
+          "FC-SEC-418",
+          "150% of the short sale's market value."
+        ],
+        [
+          "FC-SEC-419",
+          "At least $2,000 equity in a margin account."
+        ],
+        [
+          "FC-SEC-420",
+          "Generally 25% of the market value of long positions."
+        ],
+        [
+          "FC-SEC-203",
+          "Settles the next business day after the trade."
+        ],
+        [
+          "FC-SEC-421",
+          "Governments, munis and commercial paper; or by express agreement."
+        ],
+        [
+          "FC-SEC-231",
+          "Buy at or below, or sell at or above, a set price; fill not guaranteed."
+        ],
+        [
+          "FC-SEC-232",
+          "Becomes a market order when the trigger price is hit."
+        ]
+      ]
+    ],
+    [
+      "Retirement (2026 limits)",
+      [
+        [
+          "FC-SEC-472",
+          "$7,500 for 2026, before catch-up."
+        ],
+        [
+          "FC-SEC-473",
+          "Extra $1,100 at age 50 or older."
+        ],
+        [
+          "FC-SEC-474",
+          "$24,500 for 401(k), 403(b), 457(b) and TSP, before catch-ups."
+        ],
+        [
+          "FC-SEC-193",
+          "Generally 10% on taxable withdrawals before 59 1/2, unless an exception applies."
+        ],
+        [
+          "FC-SEC-475",
+          "Extra $8,000 at age 50 or older in most 401(k), 403(b) and 457(b) plans."
+        ],
+        [
+          "FC-SEC-477",
+          "$17,000, plus a $4,000 catch-up at age 50 or older."
+        ]
+      ]
+    ],
+    [
+      "Customers and conduct",
+      [
+        [
+          "FC-SEC-151",
+          "Broker recommendations must put the retail customer's interest first."
+        ],
+        [
+          "FC-SEC-161",
+          "Recommended trades must not be excessive taken together."
+        ],
+        [
+          "FC-SEC-070",
+          "Authorized person makes trades; needs written customer authorization and firm acceptance."
+        ],
+        [
+          "FC-SEC-071",
+          "Customer picks the security and amount; rep picks time and price."
+        ],
+        [
+          "FC-SEC-399",
+          "No cold calls before 8 a.m. or after 9 p.m. local time."
+        ],
+        [
+          "FC-SEC-001",
+          "Sent to 25 or fewer retail investors in 30 days."
+        ],
+        [
+          "FC-SEC-002",
+          "Sent to more than 25 retail investors in 30 days."
+        ]
+      ]
+    ]
   ],
   "series-63": [
-    ["Who is who", ["FC-SEC-484", "FC-SEC-485", "FC-SEC-486", "FC-SEC-487", "FC-SEC-489", "FC-SEC-491", "FC-SEC-493", "FC-SEC-494", "FC-SEC-495"]],
-    ["Registration", ["FC-SEC-509", "FC-SEC-510", "FC-SEC-512", "FC-SEC-514", "FC-SEC-515", "FC-SEC-529", "FC-SEC-530", "FC-SEC-531", "FC-SEC-522"]],
-    ["Exemptions", ["FC-SEC-545", "FC-SEC-549", "FC-SEC-550", "FC-SEC-553", "FC-SEC-554"]],
-    ["Enforcement and liability", ["FC-SEC-564", "FC-SEC-567", "FC-SEC-571"]],
-    ["Ethics", ["FC-SEC-577", "FC-SEC-578", "FC-SEC-591", "FC-SEC-593", "FC-SEC-594", "FC-SEC-595", "FC-SEC-604", "FC-SEC-607"]]
+    [
+      "Who is who",
+      [
+        [
+          "FC-SEC-484",
+          "Individual who represents a broker-dealer or issuer in selling securities."
+        ],
+        [
+          "FC-SEC-485",
+          "In the business of trading securities for others or itself."
+        ],
+        [
+          "FC-SEC-486",
+          "Not BDs: agents, issuers, banks, savings institutions, trust companies."
+        ],
+        [
+          "FC-SEC-487",
+          "Issuer reps selling only exempt securities or transactions aren't agents."
+        ],
+        [
+          "FC-SEC-489",
+          "Paid to advise on securities, directly or in writing; includes financial planners."
+        ],
+        [
+          "FC-SEC-491",
+          "Not advisers: reps, banks, bona fide publishers, and professionals whose advice is incidental."
+        ],
+        [
+          "FC-SEC-493",
+          "Advises, manages accounts, solicits or supervises for an adviser."
+        ],
+        [
+          "FC-SEC-494",
+          "SEC-registered adviser; states may require notice filing, not registration."
+        ],
+        [
+          "FC-SEC-495",
+          "Section 18(b) covered security; states can't require registration."
+        ],
+        [
+          "FC-SEC-482",
+          "Model state securities law; NASAA tests the 1956 version as amended."
+        ],
+        [
+          "FC-SEC-483",
+          "State official or agency that registers, investigates and sanctions."
+        ],
+        [
+          "FC-SEC-498",
+          "Individual, company, partnership, association, government or certain trusts."
+        ],
+        [
+          "FC-SEC-499",
+          "Any disposition of a security for value."
+        ],
+        [
+          "FC-SEC-500",
+          "Any attempt to dispose of, or solicit a buy of, a security for value."
+        ]
+      ]
+    ],
+    [
+      "Registration",
+      [
+        [
+          "FC-SEC-509",
+          "No in-state office and at most five non-institutional clients in 12 months."
+        ],
+        [
+          "FC-SEC-510",
+          "No in-state office and only institutional clients."
+        ],
+        [
+          "FC-SEC-512",
+          "Registrations expire December 31 unless renewed."
+        ],
+        [
+          "FC-SEC-514",
+          "Lets the administrator receive legal papers for the applicant."
+        ],
+        [
+          "FC-SEC-515",
+          "Effective at noon on the 30th day unless denied or a proceeding is pending."
+        ],
+        [
+          "FC-SEC-529",
+          "State registration for securities meeting Section 302(a) conditions."
+        ],
+        [
+          "FC-SEC-530",
+          "State registration alongside a federal registration for the same offering."
+        ],
+        [
+          "FC-SEC-531",
+          "State registration open to any security; administrator sets effectiveness."
+        ],
+        [
+          "FC-SEC-522",
+          "Felony or securities misdemeanor in past 10 years: grounds to deny or revoke."
+        ],
+        [
+          "FC-SEC-506",
+          "A BD or issuer may not employ an unregistered agent."
+        ],
+        [
+          "FC-SEC-507",
+          "BD or issuer must promptly report when an agent joins or leaves."
+        ],
+        [
+          "FC-SEC-513",
+          "Files SEC documents and a fee with the state instead of registering."
+        ],
+        [
+          "FC-SEC-517",
+          "Administrator may set minimum capital for BDs and financial rules for advisers."
+        ],
+        [
+          "FC-SEC-518",
+          "Administrator may require a bond; cash or securities can substitute."
+        ],
+        [
+          "FC-SEC-525",
+          "Effective after 30 days; administrator can still act for one year."
+        ]
+      ]
+    ],
+    [
+      "Exemptions",
+      [
+        [
+          "FC-SEC-545",
+          "Security excused from state registration by category."
+        ],
+        [
+          "FC-SEC-549",
+          "Transaction excused from state registration by its terms."
+        ],
+        [
+          "FC-SEC-550",
+          "Isolated resale that doesn't benefit the issuer."
+        ],
+        [
+          "FC-SEC-553",
+          "Sales to specified institutions or broker-dealers."
+        ],
+        [
+          "FC-SEC-554",
+          "Up to 10 noninstitutional offerees in a state in 12 months."
+        ]
+      ]
+    ],
+    [
+      "Enforcement and liability",
+      [
+        [
+          "FC-SEC-564",
+          "Order to stop prohibited activity; a hearing isn't always first."
+        ],
+        [
+          "FC-SEC-567",
+          "Return the security; recover price, interest and costs, less income received."
+        ],
+        [
+          "FC-SEC-571",
+          "Earlier of 3 years after the sale or 2 years after discovery."
+        ],
+        [
+          "FC-SEC-503",
+          "Not limited to common-law deceit."
+        ],
+        [
+          "FC-SEC-537",
+          "Order denying, suspending or revoking a securities registration."
+        ],
+        [
+          "FC-SEC-566",
+          "Court orders a violator to give up unlawful proceeds."
+        ],
+        [
+          "FC-SEC-568",
+          "Each covered person can owe the full amount; reasonable-care defense applies."
+        ]
+      ]
+    ],
+    [
+      "Ethics",
+      [
+        [
+          "FC-SEC-577",
+          "Excessive trading for the customer's resources and account."
+        ],
+        [
+          "FC-SEC-578",
+          "Trade made without the customer's authority."
+        ],
+        [
+          "FC-SEC-591",
+          "An agent borrowing from a customer is unethical."
+        ],
+        [
+          "FC-SEC-593",
+          "Split only with agents of the same or a commonly controlled BD."
+        ],
+        [
+          "FC-SEC-594",
+          "Must act primarily for the client's benefit."
+        ],
+        [
+          "FC-SEC-595",
+          "Written authority due within 10 business days of the first discretionary trade."
+        ],
+        [
+          "FC-SEC-604",
+          "Written: services, term, fees, refunds, discretion, assignment consent."
+        ],
+        [
+          "FC-SEC-607",
+          "Performance fees must meet Advisers Act Section 205."
+        ],
+        [
+          "FC-SEC-580",
+          "Brokers must keep customers' free and safekept securities separate."
+        ],
+        [
+          "FC-SEC-584",
+          "Trade that fakes market activity with no change in ownership."
+        ],
+        [
+          "FC-SEC-600",
+          "Charging an unreasonable fee is unethical."
+        ],
+        [
+          "FC-SEC-602",
+          "Client information disclosed only with consent or by law."
+        ],
+        [
+          "FC-SEC-605",
+          "Client consent needed before assigning the contract."
+        ]
+      ]
+    ]
   ],
   "series-65": [
-    ["Economics and analysis", ["FC-SEC-655", "FC-SEC-656", "FC-SEC-657", "FC-SEC-380", "FC-SEC-382"]],
-    ["Investments", ["FC-SEC-462", "FC-SEC-463", "FC-SEC-666", "FC-SEC-106", "FC-SEC-665", "FC-SEC-673", "FC-SEC-674", "FC-SEC-675", "FC-SEC-676", "FC-SEC-286", "FC-SEC-287"]],
-    ["Taxes and retirement", ["FC-SEC-193", "FC-SEC-687", "FC-SEC-690", "FC-SEC-693", "FC-SEC-694"]],
-    ["Laws, rules and ethics", ["FC-SEC-509", "FC-SEC-510", "FC-SEC-526", "FC-SEC-594", "FC-SEC-607", "FC-SEC-617", "FC-SEC-615", "FC-SEC-634", "FC-SEC-635", "FC-SEC-604"]]
+    [
+      "Economics and analysis",
+      [
+        [
+          "FC-SEC-655",
+          "72 divided by the return estimates years to double."
+        ],
+        [
+          "FC-SEC-656",
+          "Price per share divided by earnings per share."
+        ],
+        [
+          "FC-SEC-657",
+          "Total liabilities divided by shareholders' equity."
+        ],
+        "FC-SEC-380",
+        [
+          "FC-SEC-382",
+          "Net income divided by shares outstanding."
+        ],
+        [
+          "FC-SEC-638",
+          "Expansion, peak, contraction, trough, measured by real GDP."
+        ],
+        [
+          "FC-SEC-644",
+          "Government taxing and spending; set by Congress and the Administration."
+        ],
+        [
+          "FC-SEC-645",
+          "Central bank action on money and credit; set by the FOMC."
+        ],
+        [
+          "FC-SEC-648",
+          "BLS measure of consumer price changes; used to estimate inflation."
+        ],
+        [
+          "FC-SEC-654",
+          "Interest on the deposit and on earned interest."
+        ]
+      ]
+    ],
+    [
+      "Investments",
+      [
+        [
+          "FC-SEC-462",
+          "Annual interest divided by current market price."
+        ],
+        [
+          "FC-SEC-463",
+          "Annual return if held to maturity, counting all payments."
+        ],
+        [
+          "FC-SEC-666",
+          "Like YTM, but to the first call date and call price."
+        ],
+        [
+          "FC-SEC-106",
+          "Assets minus liabilities, divided by shares outstanding."
+        ],
+        [
+          "FC-SEC-665",
+          "Stable-NAV money fund falls more than half a cent below $1.00."
+        ],
+        [
+          "FC-SEC-673",
+          "Share of the index gain credited: 75% of 10% is 7.5%."
+        ],
+        [
+          "FC-SEC-674",
+          "Maximum credited return: 12% gain, 7% cap credits 7%."
+        ],
+        [
+          "FC-SEC-675",
+          "Subtracted from the gain: 9% gain less 3% spread credits 6%."
+        ],
+        [
+          "FC-SEC-676",
+          "Insurer absorbs the first losses: 10% buffer on a 12% drop leaves 2%."
+        ],
+        [
+          "FC-SEC-286",
+          "Buyer's right to buy shares at the strike price."
+        ],
+        [
+          "FC-SEC-287",
+          "Buyer's right to sell shares at the strike price."
+        ],
+        [
+          "FC-SEC-306",
+          "The borrower can't pay principal or interest."
+        ],
+        [
+          "FC-SEC-308",
+          "Rates rise, fixed-rate bond prices fall."
+        ],
+        [
+          "FC-SEC-309",
+          "Can't sell promptly at an acceptable price."
+        ],
+        [
+          "FC-SEC-262",
+          "Below investment grade; higher interest for more default risk."
+        ],
+        [
+          "FC-SEC-265",
+          "No coupons; bought at a discount and repaid at face."
+        ],
+        [
+          "FC-SEC-297",
+          "Sell a call on stock you own: earn premium, cap your upside."
+        ],
+        [
+          "FC-SEC-316",
+          "Private pool with flexible strategies; qualified investors only."
+        ]
+      ]
+    ],
+    [
+      "Taxes and retirement",
+      [
+        [
+          "FC-SEC-193",
+          "Generally 10% on taxable withdrawals before 59 1/2, unless an exception applies."
+        ],
+        [
+          "FC-SEC-687",
+          "Most non-spouse heirs must empty the account by the end of year 10."
+        ],
+        [
+          "FC-SEC-690",
+          "6% a year while the excess stays in the IRA."
+        ],
+        [
+          "FC-SEC-693",
+          "Leaving the job in or after the year you turn 55 avoids the 10% tax."
+        ],
+        [
+          "FC-SEC-694",
+          "Series of payments that avoids the 10% tax."
+        ],
+        [
+          "FC-SEC-175",
+          "Nondeductible contributions; qualified withdrawals tax-free."
+        ],
+        [
+          "FC-SEC-190",
+          "Minimum yearly withdrawal once distribution rules apply."
+        ],
+        [
+          "FC-SEC-680",
+          "Generally fair market value at the date of death."
+        ],
+        [
+          "FC-SEC-685",
+          "Yearly amount per recipient free of gift tax reporting."
+        ]
+      ]
+    ],
+    [
+      "Laws, rules and ethics",
+      [
+        [
+          "FC-SEC-509",
+          "No in-state office and at most five non-institutional clients in 12 months."
+        ],
+        [
+          "FC-SEC-510",
+          "No in-state office and only institutional clients."
+        ],
+        [
+          "FC-SEC-526",
+          "More than five non-qualified natural-person clients, over 10% of clients."
+        ],
+        [
+          "FC-SEC-594",
+          "Must act primarily for the client's benefit."
+        ],
+        [
+          "FC-SEC-607",
+          "Performance fees must meet Advisers Act Section 205."
+        ],
+        [
+          "FC-SEC-617",
+          "Form ADV update within 90 days of fiscal year end."
+        ],
+        [
+          "FC-SEC-615",
+          "Brochure or change summary within 120 days of fiscal year end."
+        ],
+        [
+          "FC-SEC-634",
+          "Within 10 days of becoming an access person; data within 45 days."
+        ],
+        [
+          "FC-SEC-635",
+          "Within 30 days after each quarter ends."
+        ],
+        [
+          "FC-SEC-604",
+          "Written: services, term, fees, refunds, discretion, assignment consent."
+        ],
+        [
+          "FC-SEC-489",
+          "Paid to advise on securities, directly or in writing; includes financial planners."
+        ],
+        [
+          "FC-SEC-494",
+          "SEC-registered adviser; states may require notice filing, not registration."
+        ],
+        [
+          "FC-SEC-577",
+          "Excessive trading for the customer's resources and account."
+        ],
+        [
+          "FC-SEC-578",
+          "Trade made without the customer's authority."
+        ],
+        [
+          "FC-SEC-622",
+          "Rule 206(4)-1: adviser ads, testimonials and endorsements."
+        ],
+        [
+          "FC-SEC-632",
+          "Runs the adviser's compliance program; reviewed at least yearly."
+        ]
+      ]
+    ]
   ],
   "series-66": [
-    ["Economics and analysis", ["FC-SEC-655", "FC-SEC-656", "FC-SEC-657"]],
-    ["Investments", ["FC-SEC-106", "FC-SEC-463", "FC-SEC-666", "FC-SEC-665", "FC-SEC-673", "FC-SEC-674", "FC-SEC-675", "FC-SEC-676", "FC-SEC-286", "FC-SEC-287"]],
-    ["Taxes and retirement", ["FC-SEC-193", "FC-SEC-687", "FC-SEC-690", "FC-SEC-693"]],
-    ["Laws, rules and ethics", ["FC-SEC-484", "FC-SEC-485", "FC-SEC-489", "FC-SEC-493", "FC-SEC-494", "FC-SEC-495", "FC-SEC-509", "FC-SEC-510", "FC-SEC-512", "FC-SEC-526", "FC-SEC-594", "FC-SEC-595", "FC-SEC-604", "FC-SEC-607", "FC-SEC-615", "FC-SEC-617", "FC-SEC-577", "FC-SEC-578"]]
+    [
+      "Economics and analysis",
+      [
+        [
+          "FC-SEC-655",
+          "72 divided by the return estimates years to double."
+        ],
+        [
+          "FC-SEC-656",
+          "Price per share divided by earnings per share."
+        ],
+        [
+          "FC-SEC-657",
+          "Total liabilities divided by shareholders' equity."
+        ],
+        [
+          "FC-SEC-654",
+          "Interest on the deposit and on earned interest."
+        ]
+      ]
+    ],
+    [
+      "Investments",
+      [
+        [
+          "FC-SEC-106",
+          "Assets minus liabilities, divided by shares outstanding."
+        ],
+        [
+          "FC-SEC-463",
+          "Annual return if held to maturity, counting all payments."
+        ],
+        [
+          "FC-SEC-666",
+          "Like YTM, but to the first call date and call price."
+        ],
+        [
+          "FC-SEC-665",
+          "Stable-NAV money fund falls more than half a cent below $1.00."
+        ],
+        [
+          "FC-SEC-673",
+          "Share of the index gain credited: 75% of 10% is 7.5%."
+        ],
+        [
+          "FC-SEC-674",
+          "Maximum credited return: 12% gain, 7% cap credits 7%."
+        ],
+        [
+          "FC-SEC-675",
+          "Subtracted from the gain: 9% gain less 3% spread credits 6%."
+        ],
+        [
+          "FC-SEC-676",
+          "Insurer absorbs the first losses: 10% buffer on a 12% drop leaves 2%."
+        ],
+        [
+          "FC-SEC-286",
+          "Buyer's right to buy shares at the strike price."
+        ],
+        [
+          "FC-SEC-287",
+          "Buyer's right to sell shares at the strike price."
+        ],
+        [
+          "FC-SEC-667",
+          "Lower of yield to maturity and yield to call."
+        ],
+        [
+          "FC-SEC-262",
+          "Below investment grade; higher interest for more default risk."
+        ],
+        [
+          "FC-SEC-274",
+          "Short-term federal debt sold at a discount, repaid at face."
+        ],
+        [
+          "FC-SEC-313",
+          "Owns or finances income-producing real estate."
+        ],
+        [
+          "FC-SEC-316",
+          "Private pool with flexible strategies; qualified investors only."
+        ]
+      ]
+    ],
+    [
+      "Taxes and retirement",
+      [
+        [
+          "FC-SEC-193",
+          "Generally 10% on taxable withdrawals before 59 1/2, unless an exception applies."
+        ],
+        [
+          "FC-SEC-687",
+          "Most non-spouse heirs must empty the account by the end of year 10."
+        ],
+        [
+          "FC-SEC-690",
+          "6% a year while the excess stays in the IRA."
+        ],
+        [
+          "FC-SEC-693",
+          "Leaving the job in or after the year you turn 55 avoids the 10% tax."
+        ],
+        [
+          "FC-SEC-175",
+          "Nondeductible contributions; qualified withdrawals tax-free."
+        ],
+        [
+          "FC-SEC-190",
+          "Minimum yearly withdrawal once distribution rules apply."
+        ],
+        [
+          "FC-SEC-680",
+          "Generally fair market value at the date of death."
+        ],
+        [
+          "FC-SEC-685",
+          "Yearly amount per recipient free of gift tax reporting."
+        ],
+        [
+          "FC-SEC-682",
+          "Parallel tax limiting some benefits; owed only if above regular tax."
+        ]
+      ]
+    ],
+    [
+      "Laws, rules and ethics",
+      [
+        [
+          "FC-SEC-484",
+          "Individual who represents a broker-dealer or issuer in selling securities."
+        ],
+        [
+          "FC-SEC-485",
+          "In the business of trading securities for others or itself."
+        ],
+        [
+          "FC-SEC-489",
+          "Paid to advise on securities, directly or in writing; includes financial planners."
+        ],
+        [
+          "FC-SEC-493",
+          "Advises, manages accounts, solicits or supervises for an adviser."
+        ],
+        [
+          "FC-SEC-494",
+          "SEC-registered adviser; states may require notice filing, not registration."
+        ],
+        [
+          "FC-SEC-495",
+          "Section 18(b) covered security; states can't require registration."
+        ],
+        [
+          "FC-SEC-509",
+          "No in-state office and at most five non-institutional clients in 12 months."
+        ],
+        [
+          "FC-SEC-510",
+          "No in-state office and only institutional clients."
+        ],
+        [
+          "FC-SEC-512",
+          "Registrations expire December 31 unless renewed."
+        ],
+        [
+          "FC-SEC-526",
+          "More than five non-qualified natural-person clients, over 10% of clients."
+        ],
+        [
+          "FC-SEC-594",
+          "Must act primarily for the client's benefit."
+        ],
+        [
+          "FC-SEC-595",
+          "Written authority due within 10 business days of the first discretionary trade."
+        ],
+        [
+          "FC-SEC-604",
+          "Written: services, term, fees, refunds, discretion, assignment consent."
+        ],
+        [
+          "FC-SEC-607",
+          "Performance fees must meet Advisers Act Section 205."
+        ],
+        [
+          "FC-SEC-615",
+          "Brochure or change summary within 120 days of fiscal year end."
+        ],
+        [
+          "FC-SEC-617",
+          "Form ADV update within 90 days of fiscal year end."
+        ],
+        [
+          "FC-SEC-577",
+          "Excessive trading for the customer's resources and account."
+        ],
+        [
+          "FC-SEC-578",
+          "Trade made without the customer's authority."
+        ],
+        [
+          "FC-SEC-482",
+          "Model state securities law; NASAA tests the 1956 version as amended."
+        ],
+        [
+          "FC-SEC-483",
+          "State official or agency that registers, investigates and sanctions."
+        ],
+        [
+          "FC-SEC-545",
+          "Security excused from state registration by category."
+        ],
+        [
+          "FC-SEC-549",
+          "Transaction excused from state registration by its terms."
+        ],
+        [
+          "FC-SEC-564",
+          "Order to stop prohibited activity; a hearing isn't always first."
+        ],
+        [
+          "FC-SEC-622",
+          "Rule 206(4)-1: adviser ads, testimonials and endorsements."
+        ],
+        [
+          "FC-SEC-632",
+          "Runs the adviser's compliance program; reviewed at least yearly."
+        ]
+      ]
+    ]
   ]
 }
