@@ -1,0 +1,50 @@
+title: How to Get a Nebraska Life and Health Insurance License | Pass the License
+h1: How to Get a Nebraska Life and Health Insurance License
+mark: Nebraska
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The Nebraska path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Nebraska life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Nebraska's combined life and health exam has 150 questions and costs $47 through PSI. Since March 2026 the exam is given only at test centers, not online.
+short: Nebraska license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Nebraska. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Nebraska Department of Insurance](https://doi.nebraska.gov/node/1863) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Nebraska Department of Insurance](https://doi.nebraska.gov/node/1863) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://doi.nebraska.gov/node/1863))
+- **Exam fee:** Single line: $43. Combined life, accident and health: $47. ([source](https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf))
+- **Passing score:** 70 percent: 70 of 100 questions on a single-line exam, or 105 of 150 on the combined exam. ([source](https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf))
+- **Where you test:** At a test center only. The Department stopped remote testing in March 2026. ([source](https://doi.nebraska.gov/node/2253))
+- **Retakes:** No limit on attempts, but you cannot book a new exam on the same day you test. ([source](https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Nebraska Department of Insurance](https://doi.nebraska.gov/node/1863) what your application needs.
+
+## 4. Apply for the license
+
+- **After you pass:** Submit your application and fees within one year. ([source](https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years: 21 approved hours plus 3 hours of ethics. ([source](https://doi.nebraska.gov/node/71))
+- **License term and renewal:** Your license expires on the last day of your birth month, in even years if you were born in an even year and in odd years if you were born in an odd year. The first renewal is not prorated. ([source](https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf))
+
+## Practice for the Nebraska exam
+
+Practice with Nebraska state law questions in the [Nebraska Life and Health practice exam](/states/nebraska-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Nebraska Department of Insurance](https://doi.nebraska.gov/node/1863)
+- [Nebraska Department of Insurance, Insurance Licensing Examination Candidate Information Bulletin (PSI, Feb 2024)](https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf)
+- [Nebraska Department of Insurance, Notice on Suspension of Remote Testing Sites (Mar 2026)](https://doi.nebraska.gov/node/2253)
+- [Nebraska Department of Insurance, First Time License Process for Nebraska Residents](https://doi.nebraska.gov/node/71)

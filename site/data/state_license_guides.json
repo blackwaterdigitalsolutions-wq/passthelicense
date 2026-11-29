@@ -187,6 +187,39 @@
         {"label": "License term and renewal", "section": "renew", "value": "Renew every two years. The statute sets the producer renewal fee at $75, and a late renewal adds $50 per license.", "source": "Louisiana Revised Statutes 22:821 (producer fees)", "url": "https://www.legis.la.gov/Legis/LawPrint.aspx?d=507599"}
       ],
       "gaps": ["Renewal fee conflict: LDI's renewals page (ldi.la.gov/industry/producer-adjuster/renewals) lists $50 for one line and $55 for two or more (effective January 2018), but R.S. 22:821 now prints $75. Confirm the current amount with LDI.", "License term wording: the LDI renewals page says licenses renew on the last day of the birth month, with the year set by an even or odd license number. Add it once confirmed as current."]
+    },
+    "NM": {
+      "extra": [
+        {"label": "License term and renewal", "section": "renew", "value": "Your first license runs from its issue date to the last day of your second birth month after issue, so the first period is 13 to 24 months. After that, renew every two years on or before the last day of your birth month.", "source": "New Mexico Office of the Superintendent of Insurance, 13.4.7 NMAC (continuing education and license renewal)", "url": "https://www.srca.nm.gov/parts/title13/13.004.0007.html"}
+      ],
+      "gaps": ["Fingerprints: no official New Mexico page we reached says whether fingerprints are required. Muse to check the OSI producer licensing page (osi.nm.gov/producer-licensing), which was blocked to the fetch tool by robots rules on Nov 28, 2026.", "License fee and renewal fee: 13.4.7 NMAC points to Section 59A-6-1 NMSA 1978 and gives no amount, and the statute pages were not reachable. Look for the fee schedule on the OSI site or in 59A-6-1."]
+    },
+    "NE": {
+      "extra": [
+        {"label": "License term and renewal", "section": "renew", "value": "Your license expires on the last day of your birth month, in even years if you were born in an even year and in odd years if you were born in an odd year. The first renewal is not prorated.", "source": "Nebraska Department of Insurance, Candidate Information Bulletin", "url": "https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf"}
+      ],
+      "gaps": ["Pre-licensing education: the Candidate Information Bulletin does not say whether a course is required. Check the Department's producer licensing page.", "Fingerprints: not mentioned in the bulletin. Confirm with the Department whether a background check is required.", "License fee and renewal fee: not stated in the bulletin. Check the Department fee schedule."]
+    },
+    "ID": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Idaho requires all applicants for a resident license to submit fingerprints for a background check. Schedule through Pearson VUE. Electronic fingerprints are taken at Pearson VUE sites in Boise, Pocatello and Spokane Valley, Washington, or you can use a hard card taken at any law enforcement office.", "source": "Idaho Department of Insurance, Testing and Fingerprints", "url": "https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/"},
+        {"label": "Late renewal", "section": "renew", "value": "An Idaho license stays in force while the renewal fee is paid and continuing education is complete. If it lapses, you can reinstate it within 90 days after expiration by sending proof of education and a late penalty, which runs $100, $200 or $300 depending on how late you are. After one year you must reapply and retest.", "source": "Idaho Code 41-1013", "url": "https://legislature.idaho.gov/statutesrules/idstat/Title41/T41CH10/SECT41-1013/"}
+      ],
+      "gaps": ["Fingerprint fee: the Department page lists $65 for electronic and $61.25 for the hard card, while the Pearson VUE candidate handbook (https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf) lists $65 for both. Confirm the hard card fee.", "Fingerprint validity: the Department page does not say how long fingerprints stay valid.", "License fee and renewal fee amount, and license term: Idaho Code 41-1008 says the renewal fee is set under section 41-401 and 41-1013 lets the director set expiration dates. The Department license-fees page (doi.idaho.gov/industry/licensing-services/license-fees/) returned an error on Nov 28, 2026. Muse can open it in a browser."]
+    },
+    "WV": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Resident applicants submit fingerprints through IdentoGo. The fee is $45.75 in total: $12.50 for fingerprinting, $20.00 for the West Virginia State Police and $13.25 for the FBI. Producers who renew do not have to submit fingerprints again.", "source": "West Virginia Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"},
+        {"label": "License fee", "section": "apply", "value": "$50 resident agent license fee, payable to the West Virginia Insurance Commissioner.", "source": "West Virginia Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"}
+      ],
+      "gaps": ["Fingerprint validity: the handbook says 60 days in one place and 30 days in another. Confirm with the Offices of the Insurance Commissioner.", "License term and renewal fee: the handbook and the statute pages we reached (W. Va. Code 33-12-37, 33-3-13) do not give a producer license term or renewal amount. Check wvinsurance.gov, which was blocked to the fetch tool by robots rules on Nov 28, 2026."]
+    },
+    "HI": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Hawaii requires fingerprints, taken through Fieldprint with the code HI-DCCA-INS. Your application is due within 60 days of fingerprinting.", "source": "Hawaii Insurance Division, Producer license instructions", "url": "https://cca.hawaii.gov/ins/producers-instructions_insurance_license/"},
+        {"label": "License fee", "section": "apply", "value": "Resident producer license fees are $150 for an initial license and $100 for a renewal. Reapplying within one year after you let a license lapse costs $300.", "source": "Hawaii Insurance Division, Fees", "url": "https://cca.hawaii.gov/ins/fees/"}
+      ],
+      "gaps": ["Fingerprint fee: not stated on the instructions page. Look for it on the Fieldprint Hawaii page.", "License term and renewal date: not on the instruction or fee pages we reached. Check HRS 431:9A-124 and the Insurance Division renewal page."]
     }
   }
 }

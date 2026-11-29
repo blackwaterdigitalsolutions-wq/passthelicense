@@ -1,0 +1,50 @@
+title: How to Get a Hawaii Life and Health Insurance License | Pass the License
+h1: How to Get a Hawaii Life and Health Insurance License
+mark: Hawaii
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The Hawaii path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Hawaii life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Hawaii's life and health exams are given by Pearson VUE at a test center or online, and each costs $75. You need a score of 70 to pass, and no specific pre-licensing program is required.
+short: Hawaii license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Hawaii. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Hawaii Insurance Division](https://cca.hawaii.gov/ins/producers-exam_info/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** No specific program required. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a test center or online (OnVUE). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf))
+- **Exam fee:** $75. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf))
+- **Passing score:** 70. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf))
+- **Exam length:** Life, and accident and health: each a 75-minute general section plus a 45-minute Hawaii section. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf))
+- **Retakes:** Test center: wait 24 hours after each failed attempt. Online: wait 2 weeks for the first retest, then 4 weeks before each one after that. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Hawaii requires fingerprints, taken through Fieldprint with the code HI-DCCA-INS. Your application is due within 60 days of fingerprinting. ([source](https://cca.hawaii.gov/ins/producers-instructions_insurance_license/))
+
+## 4. Apply for the license
+
+- **License fee:** Resident producer license fees are $150 for an initial license and $100 for a renewal. Reapplying within one year after you let a license lapse costs $300. ([source](https://cca.hawaii.gov/ins/fees/))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** Before each renewal: 21 credit hours in the class of insurance you hold, plus 3 in ethics or Hawaii insurance laws. ([source](https://cca.hawaii.gov/ins/faqs/continuing-education-ce-faq/))
+
+## Practice for the Hawaii exam
+
+Practice with Hawaii state law questions in the [Hawaii Life and Health practice exam](/states/hawaii-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Hawaii Insurance Division](https://cca.hawaii.gov/ins/producers-exam_info/)
+- [Pearson VUE, Hawaii Insurance Licensing Candidate Handbook (Jan 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121200.pdf)
+- [Hawaii Insurance Division, Continuing Education FAQ](https://cca.hawaii.gov/ins/faqs/continuing-education-ce-faq/)
+- [Hawaii Insurance Division, Producer license instructions](https://cca.hawaii.gov/ins/producers-instructions_insurance_license/)
+- [Hawaii Insurance Division, Fees](https://cca.hawaii.gov/ins/fees/)
