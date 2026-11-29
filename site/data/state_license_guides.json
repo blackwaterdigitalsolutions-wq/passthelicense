@@ -127,9 +127,10 @@
     "RI": {
       "extra": [
         {"label": "Background check", "section": "fingerprints", "value": "Rhode Island asks for a BCI background report from the Attorney General's office instead of fingerprints. The report is valid for 30 days.", "source": "Rhode Island Department of Business Regulation, Producer licensing instructions", "url": "https://www.DBR.ri.gov/sites/g/files/xkgbur696/files/2022-02/ins_producer-licensing-instructions.pdf"},
-        {"label": "License fee", "section": "apply", "value": "$120 for a resident producer license, paid by credit card at NIPR. The license is biennial (two years).", "source": "Rhode Island Department of Business Regulation, Insurance Professionals", "url": "https://dbr.ri.gov/insurance/individual-licensees"}
+        {"label": "License fee", "section": "apply", "value": "$120 for a resident producer license, paid by credit card at NIPR. The license is biennial (two years).", "source": "Rhode Island Department of Business Regulation, Insurance Professionals", "url": "https://dbr.ri.gov/insurance/individual-licensees"},
+        {"label": "How to renew", "section": "renew", "value": "Renew online through NIPR. The renewal fee is $120, paid by credit card. Unless you are exempt, all required continuing education credits must be complete and showing on your transcript before you can renew. You can check your transcript in the SBS License Manager.", "source": "Rhode Island Department of Business Regulation, Producer licensing renewal instructions", "url": "https://www.DBR.ri.gov/sites/g/files/xkgbur696/files/2022-03/ins_producer-licensing-renewal-instructions.pdf"}
       ],
-      "gaps": ["Background report: the instructions PDF (Feb 2022) asks for a BCI report, but the DBR Insurance Professionals page mentions it only for adjusters. Confirm that a new producer still needs it.", "Renewal date and fee: neither page states them. The DBR page lists $50 for reinstatement only."]
+      "gaps": ["Background report: the instructions PDF (Feb 2022) asks for a BCI report, but the DBR Insurance Professionals page mentions it only for adjusters. Confirm that a new producer still needs it.", "Renewal date: neither the renewal instructions nor the DBR page states when a resident producer license expires. The DBR page lists $50 for reinstatement. Check with the Division."]
     },
     "DE": {
       "extra": [
