@@ -166,6 +166,10 @@ def check_common(path, tag, q, cols):
         err(path, f'{tag}: Reviewed column must be left empty')
 
 
+# Highest ID number per (bank prefix, kind, key) seen in earlier files of this run.
+RUN_MAX = {}
+
+
 def validate(path, bank_ids=None, bank_max=None, used_ids=None):
     """Validate one incoming file. bank_ids/bank_max are optional overrides
     (older callers passed the Life and Health state bank); by default the
@@ -206,6 +210,10 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
     taken = all_ids() | set(bank_ids) | (used_ids if used_ids is not None else set())
     seen = set()
     nxt = dict(bank_max)
+    # Continue numbering from earlier incoming files for the same bank in this run,
+    # so a batch stacked on an unmerged batch (RE_General_1 then _2) validates.
+    for k, v in (RUN_MAX.get((prefix, kind), {}) if used_ids is not None else {}).items():
+        nxt[k] = max(nxt.get(k, 0), v)
     width = len(header)
     m_batch = re.search(r'_(?:General|Batch)_(\d+)', name)
     m_wave = re.match(r'^[A-Z]+_Wave_\d+_([A-Z]{2}(?:-[A-Z]{2})*)\.csv$', name) if kind == 'state' and sourced else None
@@ -290,10 +298,14 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
     check_answer_lengths(path, length_rows)
     if used_ids is not None:
         used_ids |= seen
+        run = RUN_MAX.setdefault((prefix, kind), {})
+        for k, v in nxt.items():
+            run[k] = max(run.get(k, 0), v)
 
 
 def main():
     errors.clear()
+    RUN_MAX.clear()
     cards.reset_validation()
     waves = sorted(glob.glob('incoming/*.xlsx') + glob.glob('incoming/*.csv'), key=cards.file_order)
     if not waves:
