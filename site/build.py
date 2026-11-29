@@ -19,6 +19,7 @@ import flashcards
 import glossary
 import guide_thumbs
 import securities
+import realestate
 import jsmin
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -101,6 +102,7 @@ TODAY = datetime.date.today()
 BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds, in src/
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
+REAL_ESTATE_LIVE = False  # real estate section (setup #898, master #846): hidden until launch #919; no page, nav link, sitemap entry or asset exists while False
 RESOURCES_LIVE = False  # recommended-courses page (issue #849): hidden until Kaplan tracking links are in hand; flip with the links
 GUIDES_LIVE = True  # launch switch for the Guides section and retake rules page (issue #214)
 # Issue #304: Trevor's name, credentials and photo on Home and About. Same gate as the guides: flip only
@@ -217,6 +219,8 @@ TOPIC_BLURB = {(b['line'], b['section']): b['text'] for b in load_json('topic_bl
 FAQS = load_json('faqs.json')  # home, test page and state page FAQ text
 
 # ---------------------------------------------------------------- load data
+# Real estate exam definitions (#898): checked on every build so a bad edit fails early, even while hidden.
+RE_DEFS = realestate.load_definitions()
 GEN, STATEQ, HIDDEN, SKIPPED = [], [], [], []
 APPLICABILITY = json.load(open(os.path.join(DATA, 'state_applicability.json'), encoding='utf-8'))
 STATE_ROWS = {}
@@ -226,6 +230,8 @@ for path in sorted(glob.glob(os.path.join(DATA, '*.csv'))):
         continue  # sourced securities banks have their own definition and no state-law pages
     if name.endswith('_Cards.csv'):
         continue  # flashcard banks (#450) are not questions; the flashcard build reads them
+    if name.startswith('RE_'):
+        continue  # real estate banks (#898) are never read as insurance rows; the section stays hidden until launch #919
     if name in SKIP_FILES:
         SKIPPED.append(name); continue
     rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))

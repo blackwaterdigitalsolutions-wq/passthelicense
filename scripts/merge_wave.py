@@ -11,6 +11,8 @@ For each .xlsx/.csv in incoming/ (sorted):
        Life and Health general      -> LH_General_Bank.csv
        P&C state wave (PC_Wave_...) -> PC_State_Questions.csv
        P&C general (PC_General_...) -> PC_General_Bank.csv
+       Real estate national (RE_General_N) -> RE_General_Bank.csv
+       Real estate state wave (RE_Wave_N_<ST>) -> RE_State_Questions.csv
   3. Move the file to question-bank/waves-archive/.
 
 Flashcard files (FC_...) merge into the card banks the same way, via
@@ -45,7 +47,8 @@ def append_rows(bank_path, wave_header, rows, kind='state', prefix='LH'):
     else:
         bank_header, existing = None, []
     if not bank_header:
-        bank_header = banks.STATE_HEADERS if kind == 'state' else banks.EXAMS[prefix].get('headers', banks.GENERAL_HEADERS)
+        bank_header = (banks.EXAMS[prefix].get('state_headers', banks.STATE_HEADERS) if kind == 'state'
+                       else banks.EXAMS[prefix].get('headers', banks.GENERAL_HEADERS))
     idx = [wave_header.index(c) for c in bank_header]
     mapped = [[r[i] if i < len(r) else '' for i in idx] for r in rows]
     os.makedirs(os.path.dirname(bank_path), exist_ok=True)

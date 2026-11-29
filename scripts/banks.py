@@ -9,6 +9,8 @@ Incoming file names (in incoming/) decide which exam a file belongs to:
   - Life and Health state wave:   Wave_N_<ST-ST-ST>.csv
   - P&C general-bank batch:       PC_General_N.csv
   - P&C state wave:               PC_Wave_N_<ST-ST-ST>.csv
+  - Real estate national batch:   RE_General_N.csv
+  - Real estate state wave:       RE_Wave_N_<ST-ST>.csv
 Flashcard files start with "FC_" and are handled by scripts/cards.py (decks
 are registered at the bottom of this file).
 A file whose name starts with "<PREFIX>_" for a prefix below belongs to that
@@ -21,6 +23,7 @@ import sys
 
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site'))
 from nasaa import SECTIONS as NASAA_SECTIONS, parse_exams as parse_nasaa_exams
+from realestate import PEARSON as RE_PEARSON, PSI as RE_PSI
 
 QB = 'question-bank'
 DATA = 'site/data'
@@ -32,6 +35,11 @@ SECURITIES_HEADERS = ['ID', 'Batch', 'Line', 'Section', 'Question', 'Choice A',
                       'Choice B', 'Choice C', 'Choice D', 'Answer', 'Explanation',
                       'Source', 'Source URL', 'Source Type']
 NASAA_HEADERS = SECURITIES_HEADERS + ['Exams']
+# Real estate (setup #898, master #846): sourced banks plus the two vendor outline tags.
+# National rows fill both tags; state rows leave them blank.
+RE_OUTLINE_HEADERS = ['Pearson Section', 'PSI Section']
+RE_GENERAL_HEADERS = SECURITIES_HEADERS + RE_OUTLINE_HEADERS
+RE_STATE_HEADERS = STATE_HEADERS + RE_OUTLINE_HEADERS
 GENERAL_HEADERS = ['ID', 'Batch', 'Line', 'Section', 'Question', 'Choice A',
                    'Choice B', 'Choice C', 'Choice D', 'Answer', 'Explanation']
 
@@ -79,6 +87,19 @@ EXAMS['NASAA'] = {
     'lines': {'NASAA': 'NASAA'}, 'general_id': re.compile(r'^(NASAA)-(\d{3})$'),
     'headers': NASAA_HEADERS, 'sections': ('Shared',),
 }
+EXAMS['RE'] = {
+    'name': 'Real Estate', 'state_bank': 'RE_State_Questions.csv', 'general_bank': 'RE_General_Bank.csv',
+    # State IDs look like RE-TX-001; national IDs look like RE-001
+    'state_id': re.compile(r'^RE-([A-Z]{2})-(\d{3})$'),
+    'state_id_example': 'RE-TX-001',
+    'state_id_fmt': 'RE-{st}-{n:03d}',
+    'lines': {'Real Estate': 'RE'}, 'general_id': re.compile(r'^(RE)-(\d{3})$'),
+    'headers': RE_GENERAL_HEADERS, 'state_headers': RE_STATE_HEADERS,
+    # File names: incoming/RE_General_N.csv and incoming/RE_Wave_N_<ST-ST>.csv
+    'general_file': r'RE_General_[1-9]\d*\.csv', 'state_file': r'RE_Wave_[1-9]\d*_[A-Z]{2}(?:-[A-Z]{2})*\.csv',
+    # National rows must carry both outline tags; state rows must leave them blank.
+    'outline': {'Pearson Section': tuple(RE_PEARSON), 'PSI Section': tuple(RE_PSI)},
+}
 GENERAL_ID = re.compile(r'^([A-Z])-(\d{3})$')
 
 
@@ -113,6 +134,7 @@ def all_banks():
 # and is handled by scripts/cards.py, never by the question pipeline.
 #   General deck batch N:  FC_LH_N.csv, FC_PC_N.csv, FC_SEC_N.csv
 #   State deck wave N:     FC_LH_Wave_N_<ST-ST>.csv, FC_PC_Wave_N_<ST-ST>.csv
+#   Real estate:           FC_RE_N.csv, FC_RE_Wave_N_<ST-ST>.csv (IDs FC-RE-001, FC-RE-TX-001)
 # Every future exam ships with its flashcards at launch: a new insurance
 # exam adds a CARD_DECKS entry in its setup PR; a new securities exam adds
 # its tag to SEC_CARD_EXAMS (cards share one securities bank).
@@ -133,6 +155,9 @@ CARD_DECKS = {
     'PC': {'name': 'Property and Casualty', 'exam': 'PC', 'bank': 'PC_Cards.csv',
            'state_bank': 'PC_State_Cards.csv', 'id_prefix': 'FC',
            'lines': {'Property': 'P', 'Casualty': 'C'}},
+    'RE': {'name': 'Real Estate', 'exam': 'RE', 'bank': 'RE_Cards.csv',
+           'state_bank': 'RE_State_Cards.csv', 'id_prefix': 'FC',
+           'lines': {'Real Estate': 'RE'}},
     # One shared securities term bank. Each row's Exams cell lists the exams
     # it applies to with that exam's outline section, e.g. "S6=F3; SIE=2".
     'SEC': {'name': 'Securities', 'exam': None, 'bank': 'SEC_Cards.csv',
