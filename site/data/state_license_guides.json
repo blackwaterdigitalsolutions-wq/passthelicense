@@ -103,6 +103,40 @@
       ],
       "gaps": ["Fingerprints: the DOBI FAQ lists Live Scan as a step but gives no fee or individual detail. Check the DOBI Live Scan instructions."]
     },
+    "NH": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "The Department's licensing fees page lists $210 for an initial license and $150 for a biennial renewal. Adding a line of authority costs $50.", "source": "New Hampshire Insurance Department, Licensing Fees", "url": "https://insurance.nh.gov/producersadjusters/producer-licenses/licensing-fees"},
+        {"label": "How to renew", "section": "renew", "value": "Licenses expire on the last day of your birth month. Renew online through NIPR. The renewal period opens 90 days before expiration and ends at midnight on the expiration date. A license that expired within the past two years can be reinstated for $300.", "source": "New Hampshire Insurance Department, Producer Licenses", "url": "https://insurance.nh.gov/producersadjusters/producer-licenses"}
+      ],
+      "gaps": ["Fingerprints: neither the producer licenses page nor the Producers/Adjusters FAQ mentions fingerprints or a background check for resident applicants. Confirm with the Department.", "License fee: the fees page lists one schedule for all license types and does not say whether $210 and $150 apply to individual producers. Muse to confirm."]
+    },
+    "ME": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "The resident producer application and license fee is $25. Pass the exam first, then apply electronically or send a paper application to the Bureau of Insurance.", "source": "Maine Bureau of Insurance, Producers FAQs", "url": "https://www.maine.gov/pfr/insurance/frequently-asked-questions/producers"},
+        {"label": "How to renew", "section": "renew", "value": "Maine renews resident producer licenses automatically on the first business day after the continuing education due date, as long as your continuing education is complete. There is no separate renewal application to file.", "source": "Maine Bureau of Insurance, Producers FAQs", "url": "https://www.maine.gov/pfr/insurance/frequently-asked-questions/producers"}
+      ],
+      "gaps": ["Fingerprints: the Producers FAQ does not mention fingerprints or a background check. Confirm with the Bureau.", "Renewal fee and exact due date: the Bureau's renewal-dates-and-fees page (maine.gov/pfr/insurance/licensees/individuals-business-entities/renewal-dates-and-fees) returned an error on Nov 28, 2026. Muse can open it in a browser."]
+    },
+    "MT": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "All resident applicants must be fingerprinted. Mail a completed fingerprint card and a $30 payment to the Montana Criminal Records Division, not to the Commissioner of Securities and Insurance. Also email the signed Applicant Rights and Consent to Fingerprint Form to CSI. Fingerprints are valid for one year.", "source": "Montana Commissioner of Securities and Insurance, Fingerprinting information", "url": "https://csimt.gov/wp-content/uploads/2026/07/Fingerprinting-Form-07.26-1.pdf"},
+        {"label": "How to renew", "section": "renew", "value": "Producer licenses renew every two years. Your renewal date is printed in the upper right corner of your license. Continuing education is required every two years.", "source": "Montana Commissioner of Securities and Insurance, Licensing", "url": "https://csimt.gov/insurance/licensing/"}
+      ],
+      "gaps": ["License fee and renewal fee for a resident producer: neither the candidate handbook nor the licensing page lists an amount. Check the fee information on NIPR or ask the Department."]
+    },
+    "RI": {
+      "extra": [
+        {"label": "Background check", "section": "fingerprints", "value": "Rhode Island asks for a BCI background report from the Attorney General's office instead of fingerprints. The report is valid for 30 days.", "source": "Rhode Island Department of Business Regulation, Producer licensing instructions", "url": "https://www.DBR.ri.gov/sites/g/files/xkgbur696/files/2022-02/ins_producer-licensing-instructions.pdf"},
+        {"label": "License fee", "section": "apply", "value": "$120 for a resident producer license, paid by credit card at NIPR. The license is biennial (two years).", "source": "Rhode Island Department of Business Regulation, Insurance Professionals", "url": "https://dbr.ri.gov/insurance/individual-licensees"}
+      ],
+      "gaps": ["Background report: the instructions PDF (Feb 2022) asks for a BCI report, but the DBR Insurance Professionals page mentions it only for adjusters. Confirm that a new producer still needs it.", "Renewal date and fee: neither page states them. The DBR page lists $50 for reinstatement only."]
+    },
+    "DE": {
+      "extra": [
+        {"label": "Background check", "section": "fingerprints", "value": "Delaware asks resident applicants for a State Criminal Background Report from the Delaware State Police instead of fingerprints. After you apply through NIPR, send the report to the Department.", "source": "Delaware Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"}
+      ],
+      "gaps": ["License fee conflict: the candidate handbook says $125 for a resident producer license, while the Department's Producer License Laws FAQ says $100. Confirm the current amount.", "Renewal fee: not stated in the FAQ or handbook. The FAQ says producers first licensed within 90 days before February 28 skip the renewal fee for that cycle.", "Background report: the Producer License Laws FAQ does not mention it. Confirm it is still required."]
+    },
     "VA": {
       "extra": [],
       "gaps": ["Application fee, renewal fee and term, and pre-licensing rule: scc.virginia.gov pages (application-fees, license-renewals, applying-for-a-individual-va-insurance-license) are blocked to the fetch tool by robots rules on Nov 27, 2026. Muse can open them in a browser."]

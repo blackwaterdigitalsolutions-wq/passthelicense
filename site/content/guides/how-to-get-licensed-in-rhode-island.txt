@@ -1,0 +1,49 @@
+title: How to Get a Rhode Island Life and Health Insurance License | Pass the License
+h1: How to Get a Rhode Island Life and Health Insurance License
+mark: Rhode Island
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The Rhode Island path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Rhode Island life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Rhode Island's life and health exams are given by Pearson VUE and cost $80 each, with the second exam free when booked back to back. You need a 70 to pass, and no pre-licensing course is required.
+short: Rhode Island license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Rhode Island. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Rhode Island Department of Business Regulation, Insurance Division](https://dbr.ri.gov/insurance) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://dbr.ri.gov/sites/g/files/xkgbur696/files/2022-04/INS_General_Exam_Info.pdf))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf))
+- **Exam fee:** $80 per exam. Schedule two exams back to back and the second is free. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf))
+- **Passing score:** 70. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf))
+- **Exam format:** Life: 50 general + 30 Rhode Island scored questions. Accident and health: 50 general + 30 Rhode Island scored questions. Each adds 10 pretest questions and allows 1 hour 15 minutes for the general section and 45 minutes for the state section. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf))
+- **Retakes:** Wait 24 hours before booking a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf))
+
+## 3. Fingerprints and background check
+
+- **Background check:** Rhode Island asks for a BCI background report from the Attorney General's office instead of fingerprints. The report is valid for 30 days. ([source](https://www.DBR.ri.gov/sites/g/files/xkgbur696/files/2022-02/ins_producer-licensing-instructions.pdf))
+
+## 4. Apply for the license
+
+- **License fee:** $120 for a resident producer license, paid by credit card at NIPR. The license is biennial (two years). ([source](https://dbr.ri.gov/insurance/individual-licensees))
+
+## 5. Renew and keep it active
+
+
+## Practice for the Rhode Island exam
+
+Practice with Rhode Island state law questions in the [Rhode Island Life and Health practice exam](/states/rhode-island-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Rhode Island Department of Business Regulation, Insurance Division](https://dbr.ri.gov/insurance)
+- [Pearson VUE, Rhode Island Department of Insurance Licensing Candidate Handbook (Feb 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124000.pdf)
+- [Rhode Island Department of Business Regulation, Insurance General Exam Information](https://dbr.ri.gov/sites/g/files/xkgbur696/files/2022-04/INS_General_Exam_Info.pdf)
+- [Rhode Island Department of Business Regulation, Producer licensing instructions](https://www.DBR.ri.gov/sites/g/files/xkgbur696/files/2022-02/ins_producer-licensing-instructions.pdf)
+- [Rhode Island Department of Business Regulation, Insurance Professionals](https://dbr.ri.gov/insurance/individual-licensees)

@@ -1,0 +1,48 @@
+title: How to Get a New Hampshire Life and Health Insurance License | Pass the License
+h1: How to Get a New Hampshire Life and Health Insurance License
+mark: New Hampshire
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The New Hampshire path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a New Hampshire life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: New Hampshire's combined life, accident and health exam costs $72 through PSI, or $59 for a single line. No pre-licensing course is required.
+short: New Hampshire license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in New Hampshire. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [New Hampshire Insurance Department](https://insurance.nh.gov/producersadjusters/producer-licenses) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
+
+## 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
+- **Exam fee:** Life or accident and health alone: $59. Combined life, accident and health: $72. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
+- **Where you test:** Life and combined life, accident and health exams: PSI test center only. Remote testing for them ended July 6, 2026. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
+- **Retakes:** You cannot book a new exam on the same day you test. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [New Hampshire Insurance Department](https://insurance.nh.gov/producersadjusters/producer-licenses) what your application needs.
+
+## 4. Apply for the license
+
+- **License fee:** The Department's licensing fees page lists $210 for an initial license and $150 for a biennial renewal. Adding a line of authority costs $50. ([source](https://insurance.nh.gov/producersadjusters/producer-licenses/licensing-fees))
+
+## 5. Renew and keep it active
+
+- **License expiration:** The last day of your birth month. ([source](https://insurance.nh.gov/producersadjusters/producer-licenses))
+- **How to renew:** Licenses expire on the last day of your birth month. Renew online through NIPR. The renewal period opens 90 days before expiration and ends at midnight on the expiration date. A license that expired within the past two years can be reinstated for $300. ([source](https://insurance.nh.gov/producersadjusters/producer-licenses))
+
+## Practice for the New Hampshire exam
+
+Practice with New Hampshire state law questions in the [New Hampshire Life and Health practice exam](/states/new-hampshire-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [New Hampshire Insurance Department](https://insurance.nh.gov/producersadjusters/producer-licenses)
+- [PSI, New Hampshire Insurance Department Candidate Information Bulletin (Aug 2026)](https://test-takers.psiexams.com/api/content/bulletin/12119)
+- [New Hampshire Insurance Department, Licensing Fees](https://insurance.nh.gov/producersadjusters/producer-licenses/licensing-fees)

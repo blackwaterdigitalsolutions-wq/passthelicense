@@ -1,0 +1,48 @@
+title: How to Get a Maine Life and Health Insurance License | Pass the License
+h1: How to Get a Maine Life and Health Insurance License
+mark: Maine
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The Maine path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Maine life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Maine's insurance exams are given by Pearson VUE at test centers; online exams ended in May 2025. Licensed producers complete 24 hours of continuing education every two years.
+short: Maine license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Maine. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a test center. Online exam registrations ended May 10, 2025. ([source](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122000.pdf))
+- **Retakes:** Wait one day before scheduling a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122000.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) what your application needs.
+
+## 4. Apply for the license
+
+- **License fee:** The resident producer application and license fee is $25. Pass the exam first, then apply electronically or send a paper application to the Bureau of Insurance. ([source](https://www.maine.gov/pfr/insurance/frequently-asked-questions/producers))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 credit hours every 2 years, including at least 3 in ethics. ([source](https://www.maine.gov/pfr/insurance/frequently-asked-questions/ce-for-producers-consultants))
+- **How to renew:** Maine renews resident producer licenses automatically on the first business day after the continuing education due date, as long as your continuing education is complete. There is no separate renewal application to file. ([source](https://www.maine.gov/pfr/insurance/frequently-asked-questions/producers))
+
+## Practice for the Maine exam
+
+Practice with Maine state law questions in the [Maine Life and Health practice exam](/states/maine-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information)
+- [Pearson VUE, Maine Insurance Licensing Candidate Handbook (Mar 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122000.pdf)
+- [Maine Bureau of Insurance, CE for Producers and Consultants FAQ](https://www.maine.gov/pfr/insurance/frequently-asked-questions/ce-for-producers-consultants)
+- [Maine Bureau of Insurance, Producers FAQs](https://www.maine.gov/pfr/insurance/frequently-asked-questions/producers)
