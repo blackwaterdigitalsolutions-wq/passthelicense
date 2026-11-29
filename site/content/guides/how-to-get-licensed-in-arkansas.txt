@@ -4,7 +4,7 @@ mark: Arkansas
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-27
+updated: 2026-11-28
 summary: The Arkansas path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
 description: How to get a Arkansas life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
 quick: Arkansas requires a pre-licensing course certificate for each line, and you must show it at every exam attempt. Exams are given by PSI at $50 each.
@@ -35,6 +35,7 @@ This guide covers the Life and Health producer license in Arkansas. Each fact li
 
 ## 5. Renew and keep it active
 
+- **License term and renewal:** Licenses renew every two years on your birthday. Before that date, finish 24 hours of approved continuing education, including at least 3 hours of ethics, and pay the continuing education filing fee along with your other renewal fees. Renew online through NIPR. ([source](https://portal.insurance.arkansas.gov/LegalPubsPublic/Documents/Rules/rule_50.pdf))
 
 ## Practice for the Arkansas exam
 
@@ -45,3 +46,4 @@ Practice with Arkansas state law questions in the [Arkansas Life and Health prac
 - [Arkansas Insurance Department](https://insurance.arkansas.gov/)
 - [PSI, Arkansas Insurance Department Candidate Information Bulletin (Jun 2025)](https://test-takers.psiexams.com/api/content/bulletin/6386)
 - [Arkansas Insurance Department, License application information](https://insurance.arkansas.gov/industry-regulation/licensing/license-application-information)
+- [Arkansas Insurance Department, Rule 50 (Continuing Education), Sections 4 and 8](https://portal.insurance.arkansas.gov/LegalPubsPublic/Documents/Rules/rule_50.pdf)

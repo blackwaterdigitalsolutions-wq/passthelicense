@@ -76,9 +76,10 @@
     },
     "AR": {
       "extra": [
-        {"label": "Fingerprints", "section": "fingerprints", "value": "Not required. Arkansas does not require fingerprinting for insurance license applicants.", "source": "Arkansas Insurance Department, License application information", "url": "https://insurance.arkansas.gov/industry-regulation/licensing/license-application-information"}
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Not required. Arkansas does not require fingerprinting for insurance license applicants.", "source": "Arkansas Insurance Department, License application information", "url": "https://insurance.arkansas.gov/industry-regulation/licensing/license-application-information"},
+        {"label": "License term and renewal", "section": "renew", "value": "Licenses renew every two years on your birthday. Before that date, finish 24 hours of approved continuing education, including at least 3 hours of ethics, and pay the continuing education filing fee along with your other renewal fees. Renew online through NIPR.", "source": "Arkansas Insurance Department, Rule 50 (Continuing Education), Sections 4 and 8", "url": "https://portal.insurance.arkansas.gov/LegalPubsPublic/Documents/Rules/rule_50.pdf"}
       ],
-      "gaps": ["License term and renewal: no official page we reached states the term or the renewal fee. Check the Arkansas Insurance Department renewal page or Ark. Code 23-64-5."]
+      "gaps": ["Renewal fee amount: Rule 50 says the continuing education filing fee is paid with the renewal fees but gives no amounts, and the AID renewals page returned an error on Nov 28, 2026. Check Ark. Code 23-64-5 or ask the Department."]
     },
     "MS": {
       "extra": [
