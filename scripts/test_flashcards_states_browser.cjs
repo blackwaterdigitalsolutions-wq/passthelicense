@@ -39,7 +39,8 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   assert.ok((await page.locator('.fc-group').allTextContents()).includes('Texas state law'));
   await page.check('input[value="state"]');await page.click('[data-act=start]');await page.waitForSelector('.fc-card');
   assert.match(await text('.fc-text'),/^TX term 1$/);
-  await page.keyboard.press('ArrowRight');await page.waitForTimeout(260);
+  await page.keyboard.press('ArrowRight');   // the mark lands when the slide-out ends; wait for it, not a fixed delay (#892)
+  await page.waitForFunction(()=>{const c=document.querySelector('.fc-card');return !c||c.getAnimations({subtree:true}).every(a=>a.playState!=='running');},null,{timeout:5000});
   assert.equal(await text('.fc-count'),'1 of 4 learned');
 
   // switching to Ohio and back keeps Texas progress; marks are not lost

@@ -24,10 +24,14 @@ const DECK=origin+'/flashcards/life-health.html';
     if(opts.sh)await page.check('#fc-sh');
     await page.click('[data-act=start]');await page.waitForSelector('.fc-card');
   };
+  // Wait for the card's animations (slide out, flip, undo) to finish instead of a fixed delay: the app
+  // records a mark when the slide-out ends, which runs late on a busy CI machine (issue #892).
+  const settle=()=>page.waitForFunction(()=>{const c=document.querySelector('.fc-card');
+    return !c||c.getAnimations({subtree:true}).every(a=>a.playState!=='running');},null,{timeout:5000});
   const swipe=async dx=>{
     const b=await page.locator('.fc-card').boundingBox(),y=b.y+b.height/2,x=b.x+b.width/2;
     await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+dx/2,y+4,{steps:4});await page.mouse.move(x+dx,y+6,{steps:4});await page.mouse.up();
-    await page.waitForTimeout(260);
+    await settle();
   };
 
   // ---------- setup screen ----------
@@ -53,14 +57,14 @@ const DECK=origin+'/flashcards/life-health.html';
   const tap=await page.locator('.fc-got').boundingBox();
   assert.ok(tap.height>=56&&tap.width>=120,'big tap targets');
   assert.equal(await page.evaluate(()=>document.activeElement.className),'fc-card','card focused so Space works');
-  await page.locator('.fc-card').click();await page.waitForTimeout(250);
+  await page.locator('.fc-card').click();await settle();
   assert.deepEqual(await face(),{lab:'Definition',txt:'Synthetic definition number 01 for the browser test.'});
-  await page.keyboard.press('Space');await page.waitForTimeout(250);
+  await page.keyboard.press('Space');await settle();
   assert.deepEqual(await face(),{lab:'Term',txt:'Test term 01'},'Space flips back once, not twice');
-  await page.keyboard.press('ArrowRight');await page.waitForTimeout(260);
+  await page.keyboard.press('ArrowRight');await settle();
   assert.equal(await progress(),'1 of 6 learned');
   assert.deepEqual(await face(),{lab:'Term',txt:'Test term 02'},'next card starts on the term');
-  await page.keyboard.press('ArrowLeft');await page.waitForTimeout(260);
+  await page.keyboard.press('ArrowLeft');await settle();
   assert.equal(await progress(),'1 of 6 learned, 1 still learning');
   assert.equal((await face()).txt,'Test term 03');
   await page.keyboard.press('z');
@@ -68,7 +72,7 @@ const DECK=origin+'/flashcards/life-health.html';
   assert.equal((await face()).txt,'Test term 02','Undo brings the card back');
   assert.equal(await page.locator('.fc-bar').getAttribute('aria-valuenow'),'1');
   assert.equal(await page.locator('.fc-bar').getAttribute('role'),'progressbar');
-  await page.waitForTimeout(300);                    // let the undo animation bring the card back before swiping it
+  await settle();                                    // let the undo animation bring the card back before swiping it
 
   // ---------- swipe and tap ----------
   await swipe(150);                                  // right = Got it (term 02)
@@ -87,27 +91,27 @@ const DECK=origin+'/flashcards/life-health.html';
   await page.click('[data-act=undo]');                // undo survives a reload
   assert.equal((await face()).txt,'Test term 03');
   // ---------- rounds: missed cards come back until every card is Got it ----------
-  await page.click('[data-act=learn]');await page.waitForTimeout(260); // term 03 goes back to the missed pile
-  await page.click('[data-act=got]');await page.waitForTimeout(260);   // term 04
-  await page.click('[data-act=got]');await page.waitForTimeout(260);   // term 05
-  await page.click('[data-act=got]');await page.waitForTimeout(260);   // term 06, queue empties
+  await page.click('[data-act=learn]');await settle(); // term 03 goes back to the missed pile
+  await page.click('[data-act=got]');await settle();   // term 04
+  await page.click('[data-act=got]');await settle();   // term 05
+  await page.click('[data-act=got]');await settle();   // term 06, queue empties
   assert.equal(await page.locator('.fc-round').isVisible(),true,'round banner');
   assert.match(await text('.fc-round'),/Round 2/);
   assert.equal((await face()).txt,'Test term 03','the missed card comes back');
-  await page.click('[data-act=learn]');await page.waitForTimeout(260);
+  await page.click('[data-act=learn]');await settle();
   assert.match(await text('.fc-round'),/Round 3/,'still learning keeps it coming back');
-  await page.click('[data-act=got]');await page.waitForTimeout(260);
+  await page.click('[data-act=got]');await settle();
   // ---------- summary ----------
   assert.equal(await text('#fc-done-h'),'Round complete');
   assert.match(await text('.fc-sum'),/all 6 cards in Insurance Basics\. 1 card took more than one try/);
   assert.equal(await page.evaluate(()=>document.activeElement.id),'fc-done-h','focus moves to the summary');
   await page.click('[data-act=undo-done]');await page.waitForSelector('.fc-card');
   assert.equal((await face()).txt,'Test term 03','the last card can be undone from the summary');
-  await page.click('[data-act=got]');await page.waitForTimeout(260);
+  await page.click('[data-act=got]');await settle();
   await page.click('[data-act=drill]');await page.waitForSelector('.fc-card');
   assert.equal(await progress(),'0 of 1 learned','drill starts with only the missed card');
   assert.equal((await face()).txt,'Test term 03');
-  await page.click('[data-act=got]');await page.waitForTimeout(260);
+  await page.click('[data-act=got]');await settle();
   assert.equal(await text('#fc-done-h'),'Nice work');
   assert.match(await text('.fc-sum'),/Every one on the first try/);
   await page.click('[data-act=back]');await page.waitForSelector('.fc-picks');
@@ -118,7 +122,7 @@ const DECK=origin+'/flashcards/life-health.html';
   // ---------- still-learning deck, definition first, shuffle, reset ----------
   await fresh();
   await start('life-policy-types');
-  await page.click('[data-act=learn]');await page.waitForTimeout(260);
+  await page.click('[data-act=learn]');await settle();
   await page.click('[data-act=back]');await page.waitForSelector('.fc-picks');
   assert.match(await text('.fc-resume'),/4 cards left, 0 of 4 learned/,'leaving mid-run offers to continue');
   await page.click('[data-act=discard]');await page.waitForSelector('.fc-picks');
@@ -129,7 +133,7 @@ const DECK=origin+'/flashcards/life-health.html';
   await page.click('[data-act=start]');await page.waitForSelector('.fc-card');
   assert.equal(await progress(),'0 of 1 learned');
   assert.equal((await face()).lab,'Definition','definition first');
-  await page.locator('.fc-card').click();await page.waitForTimeout(250);
+  await page.locator('.fc-card').click();await settle();
   assert.equal((await face()).lab,'Term','flipping shows the term');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'no sideways scroll while studying');
   await page.click('[data-act=back]');await page.waitForSelector('.fc-picks');
@@ -139,7 +143,7 @@ const DECK=origin+'/flashcards/life-health.html';
   await page.click('[data-act=start]');await page.waitForSelector('.fc-card');
   assert.equal(await progress(),'0 of 15 learned');
   const seen=new Set();
-  for(let i=0;i<15;i++){seen.add((await face()).txt);await page.keyboard.press('ArrowRight');await page.waitForTimeout(240);}
+  for(let i=0;i<15;i++){seen.add((await face()).txt);await page.keyboard.press('ArrowRight');await settle();}
   assert.equal(seen.size,15,'a shuffled run still shows every card once');
   assert.equal(await text('#fc-done-h'),'Nice work');
   await page.click('[data-act=back]');await page.waitForSelector('.fc-picks');
@@ -156,10 +160,11 @@ const DECK=origin+'/flashcards/life-health.html';
   assert.equal(await progress(),'0 of 4 learned','its whole topic is the run (Policy Types has 4 cards)');
   assert.equal(await page.evaluate(()=>location.hash),'','the hash is removed so a reload does not restart it');
   assert.equal(await page.evaluate(()=>location.search),'?deep=1');
-  await page.keyboard.press('ArrowRight');await page.waitForTimeout(260);
+  await page.keyboard.press('ArrowRight');await settle();
   assert.equal((await face()).txt,'Test term 07','the rest of the topic follows');
   await page.evaluate(()=>{location.hash='#card=FC-L-002';});   // a link followed while the tool is already open
-  await page.waitForSelector('.fc-card');await page.waitForTimeout(150);
+  await page.waitForFunction(()=>{const t=document.querySelector('.fc-text');return t&&t.textContent.trim()==='Test term 02';},null,{timeout:5000}).catch(()=>{});
+  await settle();
   assert.equal((await face()).txt,'Test term 02','a #card link works on a page that is already open');
   await page.goto(DECK+'?fresh=1#card=NOPE');await page.waitForSelector('.fc-resume, .fc-picks');
   assert.equal(await page.locator('.fc-card').count(),0,'an unknown card id just shows the setup screen');
