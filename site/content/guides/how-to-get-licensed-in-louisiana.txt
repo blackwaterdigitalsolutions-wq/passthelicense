@@ -1,0 +1,49 @@
+title: How to Get a Louisiana Life and Health Insurance License | Pass the License
+h1: How to Get a Louisiana Life and Health Insurance License
+mark: Louisiana
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The Louisiana path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Louisiana life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Louisiana has no pre-licensing education requirement for life or health. Exams are given by PSI at test centers only, and the combined exam costs $58.
+short: Louisiana license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Louisiana. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Louisiana Department of Insurance](https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
+
+## 2. The state exam
+
+- **Exam provider:** PSI, at test centers only (no remote testing). ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
+- **Exam fee:** Life or health alone: $36. Combined life, health and accident: $58. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
+- **Passing score:** 70 percent. ([source](https://proctor2.psionline.com/programs/lains/Life%20Health%20and%20Acc%20103.pdf))
+- **Retakes:** No limit on attempts within one year. You cannot book a new exam on the same day. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required, by Livescan through IdentoGO. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
+
+## 4. Apply for the license
+
+- **License fee:** $75 for a first-time applicant in the life, health and accident lines. ([source](https://www.legis.la.gov/Legis/LawPrint.aspx?d=507599))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours, including 3 hours of ethics. ([source](https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements))
+- **License term and renewal:** Renew every two years. The statute sets the producer renewal fee at $75, and a late renewal adds $50 per license. ([source](https://www.legis.la.gov/Legis/LawPrint.aspx?d=507599))
+
+## Practice for the Louisiana exam
+
+Practice with Louisiana state law questions in the [Louisiana Life and Health practice exam](/states/louisiana-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Louisiana Department of Insurance](https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements)
+- [PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)](https://test-takers.psiexams.com/api/content/bulletin/4088)
+- [PSI, Louisiana Examination for Life, Health and Accident Insurance, Series 103, Content Outline](https://proctor2.psionline.com/programs/lains/Life%20Health%20and%20Acc%20103.pdf)
+- [Louisiana Revised Statutes 22:821 (producer fees)](https://www.legis.la.gov/Legis/LawPrint.aspx?d=507599)

@@ -1,0 +1,50 @@
+title: How to Get a South Carolina Life and Health Insurance License | Pass the License
+h1: How to Get a South Carolina Life and Health Insurance License
+mark: South Carolina
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-27
+summary: The South Carolina path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a South Carolina life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: South Carolina moved its exams to Pearson VUE in May 2023. The combined life, accident and health exam is 140 questions in 150 minutes, and you can take an exam up to six times in a year.
+short: South Carolina license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in South Carolina. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [South Carolina Department of Insurance](https://doi.sc.gov/664/Producer-License) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [South Carolina Department of Insurance](https://doi.sc.gov/664/Producer-License) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE (since May 1, 2023). ([source](https://doi.sc.gov/664/Producer-License))
+- **Exam fee:** $59 per exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf))
+- **Exam length:** Combined life, accident and health: 140 questions, 150 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf))
+- **Retakes:** Wait 24 hours before booking a retake. Up to 6 attempts per exam in a one-year period. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required. An applicant must furnish a complete set of fingerprints and the required fee, and the application goes through a SLED state check and an FBI national check. ([source](https://www.scstatehouse.gov/Archives/CodeofLaws2021/t38c043.php))
+
+## 4. Apply for the license
+
+- **Result valid for:** One year. You can apply 48 hours after you pass. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf))
+- **License fee:** $25 for an initial producer license. ([source](https://www.scstatehouse.gov/Archives/CodeofLaws2021/t38c043.php))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours to keep a resident license active. ([source](https://doi.sc.gov/664/Producer-License))
+- **License term and renewal:** Two-year term. An individual license renews by the last day of your birth month, in the odd or even year set by your birth year. Renewal needs your continuing education and the $25 biennial renewal fee. ([source](https://www.scstatehouse.gov/Archives/CodeofLaws2021/t38c043.php))
+
+## Practice for the South Carolina exam
+
+Practice with South Carolina state law questions in the [South Carolina Life and Health practice exam](/states/south-carolina-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [South Carolina Department of Insurance](https://doi.sc.gov/664/Producer-License)
+- [Pearson VUE, South Carolina Insurance Licensing Candidate Handbook](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125000.pdf)
+- [South Carolina Code of Laws, Title 38, Chapter 43, Section 38-43-100](https://www.scstatehouse.gov/Archives/CodeofLaws2021/t38c043.php)
