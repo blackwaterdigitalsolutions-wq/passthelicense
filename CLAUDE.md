@@ -49,6 +49,10 @@ Short version:
   on `re-wave-N-<ST-ST>`, cards `FC_RE_...`. National rows carry both a Pearson and a PSI outline
   section. Full rules in `docs/workflow/real-estate.md`.
 - Keep at most two wave pull requests open at once.
+- Checks skip draft PRs (saves Actions minutes). If you will keep pushing
+  to a PR after opening it, open it as a draft and mark it ready when done.
+  For review fixes, convert it to draft, push all the fixes, then mark it
+  ready again.
 - Usage savers: `python3 scripts/status.py [--hours 72] [--build]` for repo
   status, `python3 scripts/wave_context.py <ST> [--exam PC]` for a state's
   wave context. Read those instead of paging the API or the bank CSVs.
