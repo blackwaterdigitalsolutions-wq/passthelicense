@@ -278,6 +278,12 @@
     var today = ymd(new Date()), left = daysBetween(new Date(), examDate);
 
     var head = el('div', 'plan-head');
+    // Print-only brand band (hidden on screen): logo, exam name and title.
+    var ph = el('div', 'plan-print-head');
+    var logo = doc.createElement('img'); logo.className = 'plan-logo'; logo.src = '/assets/logo-dark.svg'; logo.alt = 'Pass the License';
+    var phr = el('div', 'plan-print-r');
+    phr.appendChild(el('p', 'plan-kicker', exam.name)); phr.appendChild(el('p', 'plan-ptitle', 'Study plan'));
+    ph.appendChild(logo); ph.appendChild(phr); head.appendChild(ph);
     var h = el('h2', '', exam.name + ' plan');
     h.id = 'plan-title'; h.tabIndex = -1;
     head.appendChild(h);
@@ -324,6 +330,7 @@
     weeks.forEach(function (w) { out.appendChild(w); });
     var last = el('p', 'plan-exam', 'Exam day: ' + dayLabel(examDate) + '. The plan ends the day before.');
     out.appendChild(last);
+    out.appendChild(el('p', 'plan-print-foot', 'Built free at passthelicense.com/study-plan. A plan is a schedule, not a guarantee. Practice tests, flashcards and cheat sheets are on the site.'));
     out.hidden = false;
 
     bRebuild.addEventListener('click', function () { buildFromForm(exam.slug, saved.date, saved.days, saved.done); });
