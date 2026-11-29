@@ -1,0 +1,48 @@
+title: How to Get a Delaware Life and Health Insurance License | Pass the License
+h1: How to Get a Delaware Life and Health Insurance License
+mark: Delaware
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The Delaware path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Delaware life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Delaware's insurance exams are given by Pearson VUE for $90. No pre-licensing education is required, and if you fail one part you retake only that part.
+short: Delaware license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Delaware. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Delaware Department of Insurance](https://insurance.delaware.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf))
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf))
+- **Exam fee:** $90. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf))
+- **Retakes:** Wait 24 hours. Retake only the part you failed, but pass both parts within one year or retake the whole exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf))
+
+## 3. Fingerprints and background check
+
+- **Background check:** Delaware asks resident applicants for a State Criminal Background Report from the Delaware State Police instead of fingerprints. After you apply through NIPR, send the report to the Department. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf))
+
+## 4. Apply for the license
+
+Apply through the [Delaware Department of Insurance](https://insurance.delaware.gov/), usually online.
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 credit hours each 2-year period, including 3 in ethics. ([source](https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/03/CE_FAQ.pdf))
+- **License renewal:** Every 2 years, by February 28 of even-numbered years. ([source](https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf))
+
+## Practice for the Delaware exam
+
+Practice with Delaware state law questions in the [Delaware Life and Health practice exam](/states/delaware-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Delaware Department of Insurance](https://insurance.delaware.gov/)
+- [Delaware Department of Insurance, Producer License Laws FAQ](https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf)
+- [Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf)
+- [Delaware Department of Insurance, Continuing Education FAQ](https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/03/CE_FAQ.pdf)
