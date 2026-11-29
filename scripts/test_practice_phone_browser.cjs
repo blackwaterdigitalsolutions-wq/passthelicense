@@ -34,7 +34,13 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
       assert.equal(await page.locator('[data-r=explain]').getAttribute('role'),'status');
       const scrolls=await page.evaluate(()=>window.practiceScrolls);
       assert.equal(scrolls.at(-1).behavior,motion==='reduce'?'instant':'smooth');
+      // Let the smooth scroll to the explanation finish before tapping Next: a tap during the scroll
+      // can miss on a busy CI machine, and the next answer tap then times out (issue #892).
+      await page.waitForFunction(()=>new Promise(done=>{let y=scrollY,still=0;const tick=()=>{
+        if(scrollY===y){if(++still>=5)return done(true);}else{y=scrollY;still=0;}requestAnimationFrame(tick);};requestAnimationFrame(tick);}));
       await page.locator('[data-act=next]').tap();
+      await page.waitForFunction(()=>{const v=document.querySelector('[data-v=results]'),a=document.querySelector('[data-k="0"]');
+        return (v&&!v.hidden&&v.offsetParent)||(a&&a.getAttribute('aria-disabled')!=='true');},null,{timeout:10000});
     }
     await page.locator('[data-v=results]').waitFor({state:'visible'});
     await page.evaluate(()=>localStorage.clear());
