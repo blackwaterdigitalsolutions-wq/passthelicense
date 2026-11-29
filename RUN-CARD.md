@@ -66,6 +66,8 @@ Commit only the item's file. End commits with the Co-Authored-By line. PR
 title like the issue, body with counts, topics, Secondary rows, gaps and
 `Fixes #N`. Every GitHub comment ends with the Claude Code footer. Never merge
 a PR and never close an issue. Check the PR's check runs after about a minute.
+If review asks for fixes, convert the PR to draft, push all the fixes, then
+mark it ready (checks skip drafts to save Actions minutes).
 
 ## 5. Sourcing quick reference (tools fail in known ways)
 

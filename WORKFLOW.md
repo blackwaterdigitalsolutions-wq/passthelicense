@@ -187,10 +187,11 @@ Series 6 sourced general banks and publishing gates: see
 Real estate: `docs/workflow/real-estate.md` (setup #898; master #846). Files `RE_General_N.csv`,
 `RE_Wave_N_<ST-ST>.csv`, `FC_RE_N.csv`; branches `re-general-N`, `re-wave-N-<ST-ST>`, `fc-re-N`.
 
-- Open every pull request as a draft. Push all your commits, then mark it
-  ready for review. Checks do not run on drafts, so in-progress pushes cost
-  no Actions minutes. If a review asks for fixes, convert the PR back to
-  draft, push the fixes, then mark it ready again.
+- Checks do not run on draft PRs, so in-progress pushes cost no Actions
+  minutes. If you will keep pushing to a PR after opening it, open it as a
+  draft and mark it ready when done. If a review asks for fixes, convert the
+  PR to draft, push all the fixes, then mark it ready again. Never merge a
+  draft.
 - `validate-waves.yml`: runs on pull requests that touch waves, question and
   card data, guide content, or non-test scripts, and on pushes to `main`
   that touch `incoming/`. Validation, test build, duplicate scan, data
