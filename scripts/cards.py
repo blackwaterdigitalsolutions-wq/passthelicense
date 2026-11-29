@@ -6,6 +6,7 @@ Card files live in incoming/ next to question files but always start with
 
   General deck batch N   FC_LH_N.csv / FC_PC_N.csv    branch fc-lh-N / fc-pc-N
   Securities batch N     FC_SEC_N.csv                 branch fc-sec-N
+  Real estate batch N    FC_RE_N.csv                  branch fc-re-N
   State deck wave N      FC_LH_Wave_N_<ST-ST>.csv     branch fc-lh-wave-N-<ST-ST>
                          FC_PC_Wave_N_<ST-ST>.csv     branch fc-pc-wave-N-<ST-ST>
 
@@ -35,8 +36,8 @@ BATCH_MIN, BATCH_MAX = 30, 70   # general batches aim for about 50 cards
 NEAR_TERM = 0.90
 NEAR_DEF = 0.85
 
-NAME_GENERAL = re.compile(r'^FC_(LH|PC|SEC)_([1-9]\d*)\.csv$')
-NAME_STATE = re.compile(r'^FC_(LH|PC)_Wave_([1-9]\d*)_([A-Z]{2}(?:-[A-Z]{2})*)\.csv$')
+NAME_GENERAL = re.compile(r'^FC_(LH|PC|SEC|RE)_([1-9]\d*)\.csv$')
+NAME_STATE = re.compile(r'^FC_(LH|PC|RE)_Wave_([1-9]\d*)_([A-Z]{2}(?:-[A-Z]{2})*)\.csv$')
 
 errors = []
 warnings = []
@@ -101,8 +102,8 @@ def id_pattern(deck, kind):
         return re.compile(r'^FC-' + deck + r'-([A-Z]{2})-(\d{3})$')
     if deck == 'SEC':
         return re.compile(r'^FC-(SEC)-(\d{3})$')
-    letters = ''.join(banks.CARD_DECKS[deck]['lines'].values())
-    return re.compile(r'^FC-([' + letters + r'])-(\d{3})$')
+    keys = '|'.join(re.escape(k) for k in banks.CARD_DECKS[deck]['lines'].values())
+    return re.compile(r'^FC-(' + keys + r')-(\d{3})$')
 
 
 def id_fmt(deck, kind, key, n):
@@ -184,9 +185,9 @@ def file_order(path):
         deck, kind, number, states = parsed
         return (1, deck, kind, number, '-'.join(states or []))
     name = os.path.basename(path)
-    batch = re.fullmatch(r'([A-Z0-9]+)_Batch_(\d+)\.csv', name)
+    batch = re.fullmatch(r'([A-Z0-9]+)_(?:Batch|General)_(\d+)\.csv', name)
     if batch:
-        return (0, batch.group(1) + '_Batch_', int(batch.group(2)))
+        return (0, batch.group(1) + '_N_', int(batch.group(2)))
     return (0, str(path), 0)
 
 
@@ -222,8 +223,8 @@ def validate(path, used_ids=None):
     earlier files in the same run."""
     parsed = parse_name(path)
     if not parsed:
-        err(path, 'card files must be named FC_LH_N.csv, FC_PC_N.csv, FC_SEC_N.csv, '
-                  'FC_LH_Wave_N_<ST-ST>.csv or FC_PC_Wave_N_<ST-ST>.csv')
+        err(path, 'card files must be named FC_LH_N.csv, FC_PC_N.csv, FC_SEC_N.csv, FC_RE_N.csv, '
+                  'FC_LH_Wave_N_<ST-ST>.csv, FC_PC_Wave_N_<ST-ST>.csv or FC_RE_Wave_N_<ST-ST>.csv')
         return
     deck, kind, number, file_states = parsed
     expected = headers_for(deck, kind)

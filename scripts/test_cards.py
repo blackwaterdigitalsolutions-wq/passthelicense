@@ -260,6 +260,8 @@ class Cards(unittest.TestCase):
             self.assertEqual(check_duplicates.main(), 0)
             self.assertEqual(merge_wave.main(), 0)
         for deck, kind, bank in banks.all_card_banks():
+            if deck == 'RE':
+                continue  # real estate decks are covered by scripts/test_re.py
             self.assertEqual(Path(bank).read_bytes(), Path(banks.card_bank_paths(deck, kind)[1]).read_bytes())
             self.assertEqual(len(cards.read_dicts(bank)), 5)
         self.assertEqual(len(list(Path('question-bank/waves-archive').glob('FC_*.csv'))), 5)

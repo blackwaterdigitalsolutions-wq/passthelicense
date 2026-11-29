@@ -42,6 +42,8 @@ STATE_WAVE_HEADERS = banks.STATE_HEADERS + ['Reviewed']
 GENERAL_WAVE_HEADERS = banks.GENERAL_HEADERS + ['Reviewed']
 SECURITIES_WAVE_HEADERS = banks.SECURITIES_HEADERS + ['Reviewed']
 NASAA_WAVE_HEADERS = banks.NASAA_HEADERS + ['Reviewed']
+RE_GENERAL_WAVE_HEADERS = banks.RE_GENERAL_HEADERS + ['Reviewed']
+RE_STATE_WAVE_HEADERS = banks.RE_STATE_HEADERS + ['Reviewed']
 # Kept for older callers: the Life and Health state wave header.
 EXPECTED_HEADERS = STATE_WAVE_HEADERS
 errors = []
@@ -116,9 +118,9 @@ def read_wave(path):
 
 def kind_of(header):
     """'state', 'general', or None from a file's header row."""
-    if header == STATE_WAVE_HEADERS:
+    if header in (STATE_WAVE_HEADERS, RE_STATE_WAVE_HEADERS):
         return 'state'
-    if header in (GENERAL_WAVE_HEADERS, SECURITIES_WAVE_HEADERS, NASAA_WAVE_HEADERS):
+    if header in (GENERAL_WAVE_HEADERS, SECURITIES_WAVE_HEADERS, NASAA_WAVE_HEADERS, RE_GENERAL_WAVE_HEADERS):
         return 'general'
     return None
 
@@ -185,13 +187,16 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
         return
     exam = banks.EXAMS[prefix]
     name = os.path.basename(path)
-    sourced = bool(exam.get('headers'))
-    expected = exam['headers'] + ['Reviewed'] if sourced else (STATE_WAVE_HEADERS if kind == 'state' else GENERAL_WAVE_HEADERS)
+    custom = exam.get('headers') if kind == 'general' else exam.get('state_headers')
+    sourced = bool(custom)
+    expected = custom + ['Reviewed'] if sourced else (STATE_WAVE_HEADERS if kind == 'state' else GENERAL_WAVE_HEADERS)
     if header != expected:
         err(path, 'headers for this exam must be exactly: ' + ', '.join(expected))
         return
-    if sourced and not re.fullmatch(prefix + r'_Batch_[1-9]\d*\.csv', name):
-        err(path, f'securities batches must be named {prefix}_Batch_N.csv')
+    name_rx = exam.get('state_file' if kind == 'state' else 'general_file', prefix + r'_Batch_[1-9]\d*\.csv')
+    if sourced and not re.fullmatch(name_rx, name):
+        err(path, f'{exam["name"]} {kind} files must match {name_rx}' if 'general_file' in exam
+            else f'securities batches must be named {prefix}_Batch_N.csv')
     if kind == 'general' and not sourced and '_General_' not in name:
         err(path, f'general-bank batches must be named {prefix}_General_N.csv')
     if kind == 'state' and '_General_' in name:
@@ -203,6 +208,8 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
     nxt = dict(bank_max)
     width = len(header)
     m_batch = re.search(r'_(?:General|Batch)_(\d+)', name)
+    m_wave = re.match(r'^[A-Z]+_Wave_\d+_([A-Z]{2}(?:-[A-Z]{2})*)\.csv$', name) if kind == 'state' and sourced else None
+    wave_states = set(m_wave.group(1).split('-')) if m_wave else None
     length_rows = []
     for i, r in enumerate(rows, start=2):
         tag = f'row {i}'
@@ -223,6 +230,8 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
             key, n = m.group(1), int(m.group(2))
             if q['State'].strip() != key:
                 err(path, f'{tag}: State "{q["State"].strip()}" does not match ID {qid}')
+            if wave_states is not None and key not in wave_states:
+                err(path, f'{tag}: state {key} is not in the file name ({"-".join(sorted(wave_states))})')
             for col in ('Source', 'Source URL'):
                 if not q[col].strip():
                     err(path, f'{tag}: "{col}" is empty')
@@ -261,8 +270,14 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
                     banks.parse_nasaa_exams(q['Exams'].strip())
                 except ValueError as exc:
                     err(path, f'{tag}: {exc}')
-            if q['Section'].strip() not in exam['sections']:
+            if kind == 'general' and exam.get('sections') and q['Section'].strip() not in exam['sections']:
                 err(path, f'{tag}: Section must be one of {exam["sections"]}')
+            for col, allowed in exam.get('outline', {}).items():
+                val = q[col].strip()
+                if kind == 'general' and val not in allowed:
+                    err(path, f'{tag}: {col} must be one of {", ".join(allowed)}')
+                elif kind == 'state' and val:
+                    err(path, f'{tag}: {col} must be blank on state rows')
             for col in ('Source', 'Source URL', 'Source Type'):
                 if not q[col].strip():
                     err(path, f'{tag}: {col} is required')

@@ -184,6 +184,8 @@ Moved to `docs/workflow/pc.md` (unchanged). Read it when your task is about this
 Series 6 sourced general banks and publishing gates: see
 `docs/workflow/series6.md` (setup #421; master #46). SIE extends this in
 `docs/workflow/sie.md` (setup #568; master #44), including reviewed existing-card tag updates.
+Real estate: `docs/workflow/real-estate.md` (setup #898; master #846). Files `RE_General_N.csv`,
+`RE_Wave_N_<ST-ST>.csv`, `FC_RE_N.csv`; branches `re-general-N`, `re-wave-N-<ST-ST>`, `fc-re-N`.
 
 - `validate-waves.yml`: runs on every push and pull request that touches
   `incoming/`. Validation, test build, duplicate scan.
