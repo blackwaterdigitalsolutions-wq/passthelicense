@@ -132,6 +132,49 @@
       "extra": [],
       "gaps": ["Fingerprints, application fee, license term, renewal timing and fee: the IDOI exam page does not state them. It links to a Waiver of Pre-Licensing Education Requirements page under resident licensing guidelines; check the IDOI resident licensing pages."]
     },
+    "SD": {
+      "extra": [
+        {"label": "License fee", "section": "apply", "value": "$25 for a resident producer license. Apply electronically through NIPR after you pass the exam.", "source": "South Dakota Division of Insurance, Producer forms", "url": "https://dlr.sd.gov/insurance/producers/forms.aspx"}
+      ],
+      "gaps": ["Fingerprints: the Division's producer pages do not list a fingerprint requirement for producers. The Pearson VUE handbook says only that you complete fingerprinting after the exam if required. Confirm with the Division.", "Renewal fee and date: not stated on the Division pages we reached."]
+    },
+    "ND": {
+      "extra": [
+        {"label": "Fingerprint fees", "section": "fingerprints", "value": "Fingerprinting for the state and national criminal history check takes two payments: $43 to the North Dakota Attorney General (BCI) by check or money order, no credit cards, and $29 to PSI. PSI captures prints digitally at its Bismarck and Fargo centers, including on exam day. You skip this if you already hold a North Dakota insurance license.", "source": "PSI, North Dakota Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
+        {"label": "How to renew", "section": "renew", "value": "You can renew up to 90 days before the license expires. Within one year after expiration you can reinstate through NIPR for $100, with your continuing education complete.", "source": "PSI, North Dakota Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"}
+      ],
+      "gaps": ["License fee, license term and renewal fee: not stated in the PSI bulletin. Check the North Dakota Insurance Department licensing pages.", "Fingerprint validity: not stated."]
+    },
+    "AK": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Submit one fingerprint card with your application, taken by a fingerprinter approved by the Department of Public Safety. The fingerprint fee is $48.25, paid with the application fee.", "source": "Alaska Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
+        {"label": "License fee", "section": "apply", "value": "$75 for an individual resident producer license, any or all lines. A paper application filed instead of the NIPR form costs an extra $50. All fees are nonrefundable.", "source": "Alaska Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
+        {"label": "License term and renewal", "section": "renew", "value": "Licenses are biennial. Renew on your birthday: odd birth years renew in odd-numbered years, even birth years in even-numbered years. The renewal fee is $75, plus $50 for a paper renewal.", "source": "Alaska Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"}
+      ],
+      "gaps": ["Pre-licensing rule: the handbook names no course. Confirm with the Division of Insurance."]
+    },
+    "DC": {
+      "extra": [
+        {"label": "License term and renewal", "section": "renew", "value": "Licenses expire on the last day of your birth month. Finish your continuing education by that date.", "source": "District of Columbia Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"}
+      ],
+      "gaps": ["Fingerprints: not mentioned in the handbook or on the DISB producer licensing page.", "License fee and renewal fee: the DISB page links to a License Fees PDF without stating amounts. Muse to open it.", "Pre-licensing rule: the handbook (dated 2022, rev. 12/24) says a 40-hour course is not required but also says candidates must show proof of a pre-licensing course of study. Confirm with DISB."]
+    },
+    "VT": {
+      "extra": [
+        {"label": "Application fee", "section": "apply", "value": "The initial application must come with a $41.50 application fee plus the license fee for your license type. A paper application carries a $30 fee instead of the $41.50.", "source": "Vermont Licensing Bulletin (Prometric)", "url": "https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf"},
+        {"label": "License term and renewal", "section": "renew", "value": "Producer licenses are biennial, running from April 1 (or the date of issue) to March 31 of each odd-numbered year. It is your job to renew even if you get no notice.", "source": "Vermont Licensing Bulletin (Prometric)", "url": "https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf"},
+        {"label": "Pre-licensing education", "section": "apply", "value": "Not required. You must pass the exam. Someone licensed for the same lines in another state may skip education and the exam if conditions are met.", "source": "Vermont Licensing Bulletin (Prometric)", "url": "https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf"}
+      ],
+      "gaps": ["Fingerprints: the bulletin does not mention them. Confirm with the Department.", "License fee and renewal fee amounts: the bulletin points to fee charts at vermontinsuranceagent.info, which we did not reach."]
+    },
+    "WY": {
+      "extra": [
+        {"label": "Fingerprints", "section": "fingerprints", "value": "First-time Wyoming residents must be fingerprinted. The Department mails you a fingerprint packet after it receives your application, so do not send fingerprints in before you apply. The fingerprint fee is $39.", "source": "Wyoming Department of Insurance, Producer License Requirements, Fees and FAQs", "url": "https://doi.wyo.gov/licensing/producers"},
+        {"label": "License fee", "section": "apply", "value": "$100 for a resident license, for either the property and casualty group or the life, accident and health group.", "source": "Wyoming Department of Insurance, Producer License Requirements, Fees and FAQs", "url": "https://doi.wyo.gov/licensing/producers"},
+        {"label": "License term and renewal", "section": "renew", "value": "Licenses run two years. Renew by the last day of your birth month, for example July 31 for a July 4 birthday. The renewal fee is $100 for residents, and you can pay starting 90 days before the renewal date.", "source": "Wyoming Department of Insurance, Producer License Requirements, Fees and FAQs", "url": "https://doi.wyo.gov/licensing/producers"}
+      ],
+      "gaps": []
+    },
     "MO": {
       "extra": [
         {"label": "How to apply", "section": "apply", "value": "After passing the exam, submit the application through NIPR and pay the $100 fee. You must be 18 or older.", "source": "Missouri Department of Commerce and Insurance, Resident producer licensing application requirements", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"}

@@ -1,0 +1,48 @@
+title: How to Get a North Dakota Life and Health Insurance License | Pass the License
+h1: How to Get a North Dakota Life and Health Insurance License
+mark: North Dakota
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The North Dakota path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a North Dakota life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: North Dakota's life and health exams are given by PSI at test centers and cost $67 each. A passing score is valid for one year, and you can retest as many times as you need.
+short: North Dakota license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in North Dakota. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [North Dakota Insurance and Securities Department](https://www.insurance.nd.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [North Dakota Insurance and Securities Department](https://www.insurance.nd.gov/) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** PSI, at a test center. Remote exams ended April 24, 2026. ([source](https://test-takers.psiexams.com/api/content/bulletin/8286))
+- **Exam fee:** $67 per exam. ([source](https://test-takers.psiexams.com/api/content/bulletin/8286))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/8286))
+- **Exam format:** Life and accident and health are separate exams of 110 questions each. You need 77 correct (70 percent). ([source](https://test-takers.psiexams.com/api/content/bulletin/8286))
+- **Retakes:** No limit on attempts, but you cannot book a new exam on the same day you test. ([source](https://test-takers.psiexams.com/api/content/bulletin/8286))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Required for all resident applicants. ([source](https://test-takers.psiexams.com/api/content/bulletin/8286))
+- **Fingerprint fees:** Fingerprinting for the state and national criminal history check takes two payments: $43 to the North Dakota Attorney General (BCI) by check or money order, no credit cards, and $29 to PSI. PSI captures prints digitally at its Bismarck and Fargo centers, including on exam day. You skip this if you already hold a North Dakota insurance license. ([source](https://test-takers.psiexams.com/api/content/bulletin/8286))
+
+## 4. Apply for the license
+
+- **Score valid for:** One year. ([source](https://test-takers.psiexams.com/api/content/bulletin/8286))
+
+## 5. Renew and keep it active
+
+- **How to renew:** You can renew up to 90 days before the license expires. Within one year after expiration you can reinstate through NIPR for $100, with your continuing education complete. ([source](https://test-takers.psiexams.com/api/content/bulletin/8286))
+
+## Practice for the North Dakota exam
+
+Practice with North Dakota state law questions in the [North Dakota Life and Health practice exam](/states/north-dakota-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [North Dakota Insurance and Securities Department](https://www.insurance.nd.gov/)
+- [PSI, North Dakota Insurance and Securities Department Candidate Information Bulletin (Sep 2026)](https://test-takers.psiexams.com/api/content/bulletin/8286)

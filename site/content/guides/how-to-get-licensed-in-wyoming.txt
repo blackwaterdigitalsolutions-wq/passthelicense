@@ -1,0 +1,50 @@
+title: How to Get a Wyoming Life and Health Insurance License | Pass the License
+h1: How to Get a Wyoming Life and Health Insurance License
+mark: Wyoming
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The Wyoming path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Wyoming life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Wyoming's combined life and health exam has 150 questions in 2.5 hours and costs $113 through Pearson VUE. You need 70 percent to pass.
+short: Wyoming license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Wyoming. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Wyoming Department of Insurance](https://doi.wyo.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Wyoming Department of Insurance](https://doi.wyo.gov/) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a test center or online (OnVUE). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf))
+- **Exam fee:** Single line: $96. Combined life and accident and health: $113. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf))
+- **Passing score:** 70 percent. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf))
+- **Exam format:** Life or accident and health alone: 100 questions in 2 hours. Combined life and accident and health: 150 questions in 2.5 hours. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf))
+- **Retakes:** Wait 24 hours. No partial passes: a failed combined exam is retaken in full. Online: 2 attempts per exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** First-time Wyoming residents must be fingerprinted. The Department mails you a fingerprint packet after it receives your application, so do not send fingerprints in before you apply. The fingerprint fee is $39. ([source](https://doi.wyo.gov/licensing/producers))
+
+## 4. Apply for the license
+
+- **After you pass:** Complete the application within one year. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf))
+- **License fee:** $100 for a resident license, for either the property and casualty group or the life, accident and health group. ([source](https://doi.wyo.gov/licensing/producers))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 credit hours, including at least 3 in ethics. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf))
+- **License term and renewal:** Licenses run two years. Renew by the last day of your birth month, for example July 31 for a July 4 birthday. The renewal fee is $100 for residents, and you can pay starting 90 days before the renewal date. ([source](https://doi.wyo.gov/licensing/producers))
+
+## Practice for the Wyoming exam
+
+Practice with Wyoming state law questions in the [Wyoming Life and Health practice exam](/states/wyoming-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Wyoming Department of Insurance](https://doi.wyo.gov/)
+- [Pearson VUE, Wyoming Insurance Licensing Candidate Handbook (Jan 2023)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/125100.pdf)
+- [Wyoming Department of Insurance, Producer License Requirements, Fees and FAQs](https://doi.wyo.gov/licensing/producers)

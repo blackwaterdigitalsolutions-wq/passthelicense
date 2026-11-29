@@ -1,0 +1,49 @@
+title: How to Get a District of Columbia Life and Health Insurance License | Pass the License
+h1: How to Get a District of Columbia Life and Health Insurance License
+mark: District of Columbia
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The District of Columbia path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a District of Columbia life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: The District of Columbia's life and health exams are given by Pearson VUE, cost $75 each and allow 2 hours. Apply for your license within one year of passing.
+short: District of Columbia license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in District of Columbia. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [DC Department of Insurance, Securities and Banking](https://disb.dc.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [DC Department of Insurance, Securities and Banking](https://disb.dc.gov/) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf))
+- **Exam fee:** $75 per exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf))
+- **Passing score:** 70. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf))
+- **Exam length:** Life and health are separate exams, 2 hours each. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf))
+- **Retakes:** Wait 24 hours before booking a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [DC Department of Insurance, Securities and Banking](https://disb.dc.gov/) what your application needs.
+
+## 4. Apply for the license
+
+- **After you pass:** Apply for your license within one year. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 credit hours each license period, including at least 3 in ethics. ([source](https://disb.dc.gov/sites/default/files/u74236/ce_frequently_asked_questions.pdf))
+- **License term and renewal:** Licenses expire on the last day of your birth month. Finish your continuing education by that date. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf))
+
+## Practice for the District of Columbia exam
+
+Practice with District of Columbia state law questions in the [District of Columbia Life and Health practice exam](/states/district-of-columbia-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [DC Department of Insurance, Securities and Banking](https://disb.dc.gov/)
+- [Pearson VUE, District of Columbia Insurance Licensing Candidate Handbook (Sep 2022, rev Dec 2024)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf)
+- [DC Department of Insurance, Securities and Banking, Continuing Education FAQ](https://disb.dc.gov/sites/default/files/u74236/ce_frequently_asked_questions.pdf)
