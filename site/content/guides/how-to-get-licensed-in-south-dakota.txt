@@ -1,0 +1,50 @@
+title: How to Get a South Dakota Life and Health Insurance License | Pass the License
+h1: How to Get a South Dakota Life and Health Insurance License
+mark: South Dakota
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The South Dakota path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a South Dakota life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: South Dakota's combined life, accident and health exam has 145 questions and costs $95 through Pearson VUE. You need a 70 to pass and must apply within 180 days.
+short: South Dakota license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in South Dakota. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [South Dakota Division of Insurance](https://dlr.sd.gov/insurance/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [South Dakota Division of Insurance](https://dlr.sd.gov/insurance/) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a test center or online (OnVUE). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf))
+- **Exam fee:** Single exam: $85. Combined exam: $95. Both include a $10 state fee. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf))
+- **Passing score:** 70. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf))
+- **Exam format:** Life or accident and health alone: 90 questions in 120 minutes. Combined life, accident and health: 145 questions in 150 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf))
+- **Retakes:** Wait 24 hours before booking a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [South Dakota Division of Insurance](https://dlr.sd.gov/insurance/) what your application needs.
+
+## 4. Apply for the license
+
+- **After you pass:** Apply within 180 days. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf))
+- **License fee:** $25 for a resident producer license. Apply electronically through NIPR after you pass the exam. ([source](https://dlr.sd.gov/insurance/producers/forms.aspx))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 10 hours every 2 years before renewal, if you hold life and health only. ([source](https://dlr.sd.gov/insurance/producers/continuing_education.aspx))
+
+## Practice for the South Dakota exam
+
+Practice with South Dakota state law questions in the [South Dakota Life and Health practice exam](/states/south-dakota-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [South Dakota Division of Insurance](https://dlr.sd.gov/insurance/)
+- [Pearson VUE, South Dakota Insurance Licensing Candidate Handbook (Aug 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124200.pdf)
+- [South Dakota Division of Insurance, Continuing Education](https://dlr.sd.gov/insurance/producers/continuing_education.aspx)
+- [South Dakota Division of Insurance, Producer forms](https://dlr.sd.gov/insurance/producers/forms.aspx)

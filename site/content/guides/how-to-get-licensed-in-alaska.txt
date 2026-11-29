@@ -1,0 +1,49 @@
+title: How to Get a Alaska Life and Health Insurance License | Pass the License
+h1: How to Get a Alaska Life and Health Insurance License
+mark: Alaska
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The Alaska path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Alaska life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Alaska's life and health exams are given by Pearson VUE at a test center or online for $89. Exam results are valid for one year.
+short: Alaska license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Alaska. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Alaska Division of Insurance](https://www.commerce.alaska.gov/web/ins/InsuranceProducer) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Alaska Division of Insurance](https://www.commerce.alaska.gov/web/ins/InsuranceProducer) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a test center or online (OnVUE). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf))
+- **Exam fee:** $89. Two allowed exams taken in one session also cost $89. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf))
+- **Exam format:** Life and health are separate exams. Each has a general section of 60 questions (50 scored) in 1 hour 15 minutes and an Alaska section of 50 questions in 1 hour. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf))
+- **Retakes:** Retake the whole exam (both parts). Online retakes: wait 7 days, then 14, then 30; after 4 online attempts, test at a center. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf))
+
+## 3. Fingerprints and background check
+
+- **Fingerprints:** Submit one fingerprint card with your application, taken by a fingerprinter approved by the Department of Public Safety. The fingerprint fee is $48.25, paid with the application fee. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf))
+
+## 4. Apply for the license
+
+- **Score valid for:** One year. Scores must be less than a year old when you apply. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf))
+- **License fee:** $75 for an individual resident producer license, any or all lines. A paper application filed instead of the NIPR form costs an extra $50. All fees are nonrefundable. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 credit hours to renew, including at least 3 hours of ethics. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf))
+- **License term and renewal:** Licenses are biennial. Renew on your birthday: odd birth years renew in odd-numbered years, even birth years in even-numbered years. The renewal fee is $75, plus $50 for a paper renewal. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf))
+
+## Practice for the Alaska exam
+
+Practice with Alaska state law questions in the [Alaska Life and Health practice exam](/states/alaska-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Alaska Division of Insurance](https://www.commerce.alaska.gov/web/ins/InsuranceProducer)
+- [Pearson VUE, Alaska Insurance Licensing Candidate Handbook (Sep 2023)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf)

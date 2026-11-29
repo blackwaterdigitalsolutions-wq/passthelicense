@@ -1,0 +1,47 @@
+title: How to Get a Vermont Life and Health Insurance License | Pass the License
+h1: How to Get a Vermont Life and Health Insurance License
+mark: Vermont
+stage: Getting started
+group: state
+order: 60
+updated: 2026-11-28
+summary: The Vermont path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
+description: How to get a Vermont life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+quick: Vermont's insurance exams are given by Prometric at a test center or remotely. After you pass, you can apply online through NIPR in 48 hours.
+short: Vermont license guide
+related: how-to-get-insurance-license
+---
+This guide covers the Life and Health producer license in Vermont. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Vermont Department of Financial Regulation](https://dfr.vermont.gov/) before you pay for anything.
+
+## 1. Pre-licensing education
+
+We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Vermont Department of Financial Regulation](https://dfr.vermont.gov/) before you buy a course.
+
+## 2. The state exam
+
+- **Exam provider:** Prometric, at a test center or remotely (ProProctor). ([source](https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf))
+
+## 3. Fingerprints and background check
+
+We did not find a fingerprint rule on the pages we checked. Ask the [Vermont Department of Financial Regulation](https://dfr.vermont.gov/) what your application needs.
+
+## 4. Apply for the license
+
+- **After you pass:** Apply online through NIPR 48 hours after passing. ([source](https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf))
+- **Application fee:** The initial application must come with a $41.50 application fee plus the license fee for your license type. A paper application carries a $30 fee instead of the $41.50. ([source](https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf))
+- **Pre-licensing education:** Not required. You must pass the exam. Someone licensed for the same lines in another state may skip education and the exam if conditions are met. ([source](https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf))
+
+## 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2-year review period, including at least 3 hours of ethics. ([source](https://dfr.vermont.gov/node/527))
+- **License term and renewal:** Producer licenses are biennial, running from April 1 (or the date of issue) to March 31 of each odd-numbered year. It is your job to renew even if you get no notice. ([source](https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf))
+
+## Practice for the Vermont exam
+
+Practice with Vermont state law questions in the [Vermont Life and Health practice exam](/states/vermont-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+
+## Official sources
+
+- [Vermont Department of Financial Regulation](https://dfr.vermont.gov/)
+- [Prometric, Vermont Licensing Information Bulletin (effective Mar 2026)](https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf)
+- [Vermont Department of Financial Regulation, Continuing Education Requirements for Insurance Producers](https://dfr.vermont.gov/node/527)
