@@ -96,6 +96,20 @@ class RealEstate(unittest.TestCase):
         bad['states']['OH']['vendor'] = 'PSI'  # unconfirmed vendor must be rejected
         self.assertTrue(realestate.check_definitions(bad))
 
+    def test_stacked_batches_chain_ids(self):
+        # Batch 2 stacked on an unmerged batch 1 continues its numbering in a full run.
+        b1 = general_rows(3, 1)
+        b2 = general_rows(2, 4)
+        for r in b2:
+            r['Batch'] = '2'
+        write('incoming/RE_General_1.csv', b1, banks.RE_GENERAL_HEADERS)
+        write('incoming/RE_General_2.csv', b2, banks.RE_GENERAL_HEADERS)
+        self.assertEqual(validator.main(), 0, validator.errors)
+        # Alone, batch 2 still has to start where the bank ends.
+        os.remove('incoming/RE_General_1.csv')
+        self.assertEqual(validator.main(), 1)
+        self.assertTrue(any('breaks sequence' in e for e in validator.errors))
+
     def test_national_merge_and_dual_tags(self):
         p = Path('incoming/RE_General_1.csv')
         write(p, general_rows(), banks.RE_GENERAL_HEADERS)
