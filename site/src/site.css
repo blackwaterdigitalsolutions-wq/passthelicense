@@ -1215,3 +1215,8 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
   .cs-src{display:none!important}
   .cs-foot{font-size:6.6pt;margin:3px 0 0;padding-top:2px}
 }
+
+/* Findability: single-part test links on exam cards, and the home page guide list */
+.exam-parts{margin:4px 0 0;font-size:14px;color:var(--muted)}.exam-parts a{font-weight:600;margin-right:10px;white-space:nowrap}
+.home-guides{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 24px}
+.home-guides li{font-weight:600}

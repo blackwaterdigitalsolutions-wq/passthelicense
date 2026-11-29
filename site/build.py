@@ -467,9 +467,13 @@ FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel=
 MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/>'
         '<circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/>'
         '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
-STUDY_NAV = [('topics.html', 'Study topics'), ('study-plan.html', 'Study plan')] + \
-            ([('flashcards/index.html', 'Flashcards'), ('glossary/index.html', 'Glossary')] if FC_LIVE else []) + \
-            ([('guides/index.html', 'Guides')] if GUIDES_LIVE else [])
+def study_nav():
+    # built at page time: CHEAT_SHEETS is filled further down the file
+    return ([('topics.html', 'Study topics'), ('study-plan.html', 'Study plan')] +
+            ([('flashcards/index.html', 'Flashcards'), ('glossary/index.html', 'Glossary')] if FC_LIVE else []) +
+            ([('cheat-sheets/index.html', 'Cheat sheets')] if CHEAT_SHEETS else []) +
+            ([('guides/index.html', 'Guides'), ('guides/index.html#stage-states', 'Get licensed in your state'),
+              (RETAKE_PAGE, 'Retake rules by state')] if GUIDES_LIVE else []))
 MAIN = EXAMS[0]
 
 def bw_credit(p, big=False, on_dark=False):
@@ -524,10 +528,11 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     canon = SITE + '/' + ('' if path == 'index.html' else path[:-10] if path.endswith('/index.html') else path[:-5])
     def nav_link(h, t):
         return f'<a href="{p}{h}"' + (' aria-current="page"' if h == active or h == path else '') + f'>{t}</a>'
-    study_current = active in dict(STUDY_NAV) or path.startswith(('guides/', 'flashcards/', 'glossary/'))
+    _sn = study_nav()
+    study_current = active in dict(_sn) or path == RETAKE_PAGE or path.startswith(('guides/', 'flashcards/', 'glossary/', 'cheat-sheets/'))
     nav = nav_link('exams.html', 'Exams')
     nav += ('<details class="nav-group study-nav"><summary' + (' class="section-current"' if study_current else '') +
-            '>Study</summary><div class="nav-panel">' + ''.join(nav_link(h, t) for h, t in STUDY_NAV) + '</div></details>')
+            '>Study</summary><div class="nav-panel">' + ''.join(nav_link(h, t) for h, t in _sn) + '</div></details>')
     nav += nav_link('states.html', 'States')
     # with more than one exam live, "Practice now" opens the homepage exam picker
     # (issue #231: "#start" alone resolved to a fragment on the current page for
@@ -565,8 +570,10 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
                     canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
                     CONSENT_HEAD=CONSENT_HEAD, GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
                     col_states=col_states, col_topics=col_topics, year=TODAY.year,
-                    col_guides=(f'<a href="{p}guides/index.html">Guides</a>' if GUIDES_LIVE else '') +
-                    (f'<a href="{p}flashcards/index.html">Flashcards</a><a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else '') +
+                    col_guides=(f'<a href="{p}guides/index.html">Guides</a><a href="{p}guides/index.html#stage-states">Get licensed in your state</a>'
+                                f'<a href="{p}{RETAKE_PAGE}">Retake rules by state</a>' if GUIDES_LIVE else '') +
+                    (f'<a href="{p}flashcards/index.html">Flashcards</a>' + (f'<a href="{p}cheat-sheets/index.html">Cheat sheets</a>' if CHEAT_SHEETS else '') +
+                     f'<a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else '') +
                     (f'<a href="{p}resources.html">Recommended courses</a>' if RESOURCES_LIVE else ''),
                     bw_credit_footer='Blackwater Digital Solutions', qjs=qjs,
                     EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
@@ -717,12 +724,15 @@ def _ins_entry(x):
     links = [('topics.html#' + x['slug'], 'Topics')]
     if x['states']: links.append(('states.html#' + x['slug'], 'By state'))
     if _fc_page(x['slug']): links.append((_fc_page(x['slug']), 'Flashcards'))
+    if cheat_page(x['slug']): links.append((cheat_page(x['slug']), 'Cheat sheet'))
     return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': x['n'],
             'sub': _coverage(x), 'pick': plural(x['n'], 'question') + (' + state law' if x['states'] else ''),
-            'state_step': True, 'links': links}
+            'state_step': True, 'links': links,
+            'parts': [(v['page'], f'{l} only') for l, v in x['lp'].items()]}  # single-part tests were footer-only before
 def _sec_entry(d):
     links = [('topics.html#' + d['slug'], 'Topics')] if d.get('function_pages') else []
     if _fc_page(d['slug']): links.append((_fc_page(d['slug']), 'Flashcards'))
+    if cheat_page(d['slug']): links.append((cheat_page(d['slug']), 'Cheat sheet'))
     n = len(d['qs'])
     return {'slug': d['slug'], 'name': d['name'], 'desc': d['desc'], 'page': d['page'], 'n': n,
             'sub': f"{plural(n, 'question')} across {plural(len(d['functions']), _sec_unit(d))}, no state step",
@@ -746,8 +756,10 @@ def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, h
         cards = ''
         for x in f['live']:
             links = ''.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['links'])
+            parts = (f'<p class="exam-parts">Just one part: ' + ' '.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['parts']) + '</p>'
+                     if x.get('parts') else '')
             cards += (f'<div class="exam"><span class="pill">Available</span><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
-                      f'<p>{e(x["desc"])}</p><p class="exam-meta">{e(x["sub"])}.</p>'
+                      f'<p>{e(x["desc"])}</p><p class="exam-meta">{e(x["sub"])}.</p>{parts}'
                       f'<div class="exam-links"><a class="btn small" href="{p}{x["page"]}">Practice test</a>{links}</div></div>')
         if include_soon and compact_soon and f['soon']:
             soon = f'<p class="xsoon"><span class="pill soon">Coming soon</span> {e(', '.join(n for n, _ in f["soon"]))}</p>'
@@ -779,6 +791,21 @@ def fc_study_links(p):
             f'<a href="{p}glossary/index.html">plain-English glossary</a>.</p>')
 
 FILES = {}
+
+# Home page guide links: the guides were only reachable from the Study menu and the footer.
+HOME_GUIDES = [('which-insurance-license-first', 'Which license should you get first?'),
+               ('how-to-get-insurance-license', 'How to get your insurance license, step by step'),
+               ('how-long-to-study-insurance-exam', 'How long to study'),
+               ('insurance-exam-week-before', 'The week before your exam'),
+               ('failed-insurance-exam-score-report', 'Failed? Read your score report')]
+def home_guides_block():
+    items = [(guide_page(sl), t) for sl, t in HOME_GUIDES if guide_page(sl)]
+    if not items: return ''
+    items += [('guides/index.html#stage-states', 'How to get licensed in your state'), (RETAKE_PAGE, 'Retake rules by state')]
+    return ('<section class="block"><h2>Guides for every step</h2><p class="sub">Plain-English help from picking a license '
+            'to test day, and what to do after.</p><ul class="home-guides">' +
+            ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in items) +
+            '</ul><p class="note"><a href="guides/index.html">See all guides</a></p></section>')
 
 # ---------------------------------------------------------------- home
 # Issue #612: the home page covers every field (insurance, securities, and fields added later). The hero
@@ -862,8 +889,11 @@ body = body_template('home.html',
                (f' Securities exams such as the {_or(_sec_names)} are national, so they have no state version.' if _sec_names else '')),
     topics_scope='the ' + MAIN['name'].lower() + ' exam' if len(LIVE_ENTRIES) == 1 else 'each exam',
     home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs),
-    home_flashcards=(f'<p class="note">Prefer short cards? <a href="flashcards/index.html">Study with flashcards</a> or look a word up in the '
+    home_flashcards=(f'<p class="note">Prefer short cards? <a href="flashcards/index.html">Study with flashcards</a>, ' +
+                     ('print a <a href="cheat-sheets/index.html">one-page cheat sheet</a> ' if CHEAT_SHEETS else '') +
+                     f'or look a word up in the '
                      f'<a href="glossary/index.html">glossary</a>.</p>' if FC_LIVE else ''),
+    home_guides=home_guides_block(),
     home_author=('<section class="block home-author">' + author_box('', 64, 'Who is behind this site',
         'Started Pass the License because good, free practice questions were hard to find when he was studying.', 'about.html#author') + '</section>') if AUTHOR_LIVE else '')
 _all_names = [x['name'] for x in LIVE_ENTRIES]
@@ -1264,7 +1294,9 @@ exam_sections = ''.join(f'<section class="block exam-sec" id="{x["slug"]}"><h2>{
            (f'<p class="sub">{"All 50 states plus DC." if complete(x) else str(len(x["states"])) + " states so far."}</p>{state_grid("", x)}' if x['states'] else state_soon('', x)) +
            '</section>' for x in EXAMS)
 body = body_template('states.html', crumbs=crumbs('', [(None, 'States')]), states_adding=states_adding,
-    exam_jump=exam_jump(EXAMS), exam_sections=exam_sections, not_listed=not_listed)
+    exam_jump=exam_jump(EXAMS), exam_sections=exam_sections, not_listed=not_listed,
+    states_guides=('<p class="note">Getting licensed? Read <a href="guides/index.html#stage-states">how to get licensed in your state</a> '
+                   f'or check the <a href="{RETAKE_PAGE}">retake rules by state</a>.</p>') if GUIDES_LIVE else '')
 FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests | Pass the License',
     'Free state-specific insurance licensing practice exams with state law questions, explanations, and sources.',
     body, 'states.html', [crumb_schema([('states.html', 'States')])])
@@ -1591,6 +1623,23 @@ for _slug, cs in CHEAT_SHEETS.items():
     FILES[pth] = page(pth, ttl(f"{fd['name']} Cheat Sheet (Printable)"),
         f"Free printable {fd['name']} cheat sheet: {n} must-know terms, numbers and rules on one page, taken from our {fd['name']} flashcards.",
         body, '', [crumb_schema([(cs['exam_page'], fd['name']), (pth, 'Cheat sheet')])])
+
+# Cheat sheet hub: one page listing every printable sheet. Before this, each sheet was only linked from
+# its own exam page, so a visitor had to know it existed to find it.
+if CHEAT_SHEETS:
+    _rows = ''.join(
+        f'<li><a href="../{cs["page"]}">{e(cs["deck"]["name"])} cheat sheet</a> '
+        f'<span class="muted">{plural(sum(len(c) for _, c in cs["sections"]), "entry")}</span></li>'
+        for cs in CHEAT_SHEETS.values())
+    body = ('<div class="wrap"><div class="page-head">' + crumbs('../', [(None, 'Cheat sheets')]) +
+            '<h1>Printable cheat sheets</h1><p class="lede">The must-know terms, numbers and rules for each exam on one '
+            'printable page. Each entry comes from that exam\'s flashcards.</p></div>'
+            f'<section class="block"><ul class="fc-links">{_rows}</ul>'
+            '<p class="note">Want more than one page? <a href="../flashcards/index.html">Study the full flashcard decks</a> '
+            'or <a href="../exams.html">take a practice test</a>.</p></section></div>')
+    FILES['cheat-sheets/index.html'] = page('cheat-sheets/index.html', ttl('Printable Licensing Exam Cheat Sheets'),
+        'Free one-page printable cheat sheets for insurance and securities licensing exams: the key terms, numbers and rules.',
+        body, 'cheat-sheets/index.html', [crumb_schema([('cheat-sheets/index.html', 'Cheat sheets')])])
 
 # ---------------------------------------------------------------- glossary pages (issues #218, #467)
 # One page per exam family from the same card banks as the flashcards: Life and Health, Property and Casualty, and
