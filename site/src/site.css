@@ -1028,24 +1028,30 @@ div.exam.dim:hover{background:transparent}
 @media print{
   html.print-cards body > :not(#fc-print){display:none!important}
   html.print-cards .pc-print{display:block!important}
-  html.print-cards{--pc-w:3in;--pc-h:5in;--pc-cols:2;--pc-term:20pt;--pc-def:12.5pt}
-  html.print-cards.pc-2{--pc-w:6in;--pc-h:4in;--pc-cols:1;--pc-term:28pt;--pc-def:16pt}
-  html.print-cards.pc-8{--pc-w:3.5in;--pc-h:2in;--pc-cols:2;--pc-term:13pt;--pc-def:8.5pt}
+  html.print-cards{--pc-w:3in;--pc-h:5in;--pc-cols:2;--pc-term:21pt;--pc-def:12.5pt;--pc-small:6.5pt;--pc-pad:.18in .2in .14in;--pc-gap:.12in}
+  html.print-cards.pc-2{--pc-w:6in;--pc-h:4in;--pc-cols:1;--pc-term:30pt;--pc-def:16pt;--pc-small:8pt;--pc-pad:.22in .3in .16in;--pc-gap:.16in}
+  html.print-cards.pc-8{--pc-w:3.5in;--pc-h:2in;--pc-cols:2;--pc-term:14pt;--pc-def:9pt;--pc-small:5.5pt;--pc-pad:.1in .14in .08in;--pc-gap:.05in}
   html.print-cards body{margin:0;padding:0}
   .pc-print{page:pcards}
-  .pc-sheet{display:grid;grid-template-columns:repeat(var(--pc-cols),var(--pc-w));grid-auto-rows:var(--pc-h);justify-content:center;align-content:start;
-    break-after:page;page-break-after:always;margin:0}
+  /* Each sheet is centered on its page, so fronts and backs line up whatever the margins. Colors use hex with
+     !important because the global print rules force everything to black. */
+  .pc-sheet{display:grid;grid-template-columns:repeat(var(--pc-cols),var(--pc-w));grid-auto-rows:var(--pc-h);justify-content:center;align-content:center;
+    height:10.1in;break-after:page;page-break-after:always;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .pc-sheet:last-child{break-after:auto;page-break-after:auto}
-  .pc-card{box-sizing:border-box;width:var(--pc-w);height:var(--pc-h);border:1px dashed #888!important;padding:.22in .24in;position:relative;
-    display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;break-inside:avoid}
+  .pc-card{box-sizing:border-box;width:var(--pc-w);height:var(--pc-h);border:1px dashed #9aa3c0!important;padding:var(--pc-pad);
+    display:flex;flex-direction:column;text-align:center;overflow:hidden;break-inside:avoid}
   .pc-empty{border-color:transparent!important}
-  .pc-term{font-family:var(--head);font-size:var(--pc-term);line-height:1.15;font-weight:800}
-  .pc-def{font-size:var(--pc-def);line-height:1.35}
-  .pc-aka{font-size:calc(var(--pc-def) * .8);margin-top:.12in;color:#333!important}
-  .pc-mark,.pc-deck{position:absolute;bottom:.1in;font-size:7pt;letter-spacing:.06em;text-transform:uppercase;color:#555!important}
-  .pc-mark{left:.14in}
-  .pc-deck{right:.14in}
-  .pc-back .pc-mark{left:auto;right:.14in}
+  .pc-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:var(--pc-small);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1d2b6b!important}
+  .pc-brand{display:flex;align-items:center;gap:4px}
+  .pc-seal{width:calc(var(--pc-small) * 1.9);height:calc(var(--pc-small) * 1.9)}
+  .pc-deck{color:#525b78!important;font-weight:400}
+  .pc-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--pc-gap);min-height:0}
+  .pc-term{font-family:var(--head);font-size:var(--pc-term);line-height:1.12;font-weight:800;letter-spacing:-.01em;color:#1d2b6b!important;overflow-wrap:anywhere}
+  .pc-term::after{content:"";display:block;width:2.2em;height:3pt;margin:.28em auto 0;background-color:#ffe14d!important;border-radius:2pt}
+  .pc-q{font-size:var(--pc-small);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1d2b6b!important}
+  .pc-def{font-size:var(--pc-def);line-height:1.38;color:#141b3d!important}
+  .pc-aka{font-size:calc(var(--pc-def) * .82);color:#525b78!important}
+  .pc-foot{font-size:var(--pc-small);letter-spacing:.06em;text-transform:uppercase;color:#7d88aa!important}
 }
 @page pcards{size:letter;margin:.4in}
 
@@ -1181,7 +1187,37 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .plan-how{margin:0 0 14px;padding-left:20px}
 .plan-how li{margin:0 0 8px}
 .rail-plan{margin:14px 0 0;font-weight:700}
-@media print{.plan-form,.plan-weak,.plan-msg,.plan-acts,.plan-how,.plan-day .plan-check input{display:none!important}.plan-day{break-inside:avoid;border-color:#000;opacity:1!important;box-shadow:none!important}}
+/* Study plan print: brand band, full width, one compact row per day with an empty box to tick by hand.
+   The site-wide print rules hide every label, and the day's date sits inside the checkbox label, so it is
+   shown again here. Hex colors with !important because the global print rules force everything to black. */
+.plan-print-head,.plan-print-foot{display:none}
+@media print{
+  @page{margin:10mm 11mm}
+  .single-column .page-head,[data-planner] ~ .block,.plan-form,.plan-weak,.plan-msg,.plan-acts,.plan-how,.plan-check input,.plan-head h2{display:none!important}
+  .single-column,[data-planner],[data-planner] .plan-out{max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+  [data-planner],[data-planner] *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  [data-planner] .plan-print-head{display:flex!important;justify-content:space-between;align-items:center;background-color:#1d2b6b!important;border-bottom:2.5pt solid #ffe14d!important;border-radius:5px 5px 0 0;padding:6px 12px}
+  .plan-logo{display:block;height:24px;width:auto}
+  .plan-print-r{text-align:right;line-height:1.05}
+  [data-planner] .plan-kicker{margin:0;font-weight:700;font-size:7.4pt;letter-spacing:.12em;text-transform:uppercase;color:#ffe14d!important}
+  [data-planner] .plan-ptitle{margin:0;font-family:var(--head);font-weight:800;font-size:15pt;color:#fff!important}
+  [data-planner] .plan-sum{margin:0 0 6px;padding:4px 12px;font-size:8.5pt;background-color:#eef1f8!important;color:#141b3d!important;border-radius:0 0 5px 5px}
+  [data-planner] .plan-note{margin:0 0 6px;padding:3px 8px;font-size:8pt;border-left:2pt solid #1d2b6b!important;color:#525b78!important}
+  [data-planner] .plan-week{break-inside:auto}
+  [data-planner] .plan-week h3{margin:8px 0 3px;padding:1px 7px;font-size:9pt;color:#fff!important;background-color:#1d2b6b!important;border-left:3pt solid #ffe14d!important;border-radius:2px;break-after:avoid}
+  [data-planner] .plan-days{display:block}
+  [data-planner] .plan-day{display:grid;grid-template-columns:1.55in 1fr;gap:0 10px;padding:4px 2px 4px 0;margin:0;border:0!important;border-bottom:.5pt solid #d9deea!important;border-radius:0;background:none!important;box-shadow:none!important;opacity:1!important;break-inside:avoid;font-size:8.6pt;line-height:1.35}
+  [data-planner] .plan-day-top{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px}
+  [data-planner] .plan-day .plan-check{display:flex!important;align-items:center;gap:6px;font-weight:700;color:#1d2b6b!important}
+  [data-planner] .plan-check::before{content:"";flex:none;width:9pt;height:9pt;border:1pt solid #1d2b6b!important;border-radius:2px}
+  [data-planner] .plan-tag{padding-left:15pt;font-size:6.6pt;color:#525b78!important}
+  [data-planner] .plan-items{margin:0;padding-left:12px}
+  [data-planner] .plan-items li{margin:0;color:#141b3d!important}
+  [data-planner] .plan-items a{text-decoration:none;font-weight:700;color:#1d2b6b!important}
+  [data-planner] .plan-rest .plan-items li{color:#525b78!important}
+  [data-planner] .plan-exam{margin:8px 0 0;padding:4px 8px;font-size:9pt;background-color:#ffe14d!important;color:#141b3d!important;border-radius:3px}
+  [data-planner] .plan-print-foot{display:block!important;margin:6px 0 0;font-size:7pt;color:#525b78!important;border-top:1pt solid #1d2b6b!important;padding-top:3px}
+}
 /* Printable cheat sheets (issue #850). Screen: one readable column on a phone, two from 900px.
    Print: page chrome hidden, three dense columns on a single Letter page. */
 .cs-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 0}
@@ -1196,24 +1232,36 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .cs-item dt{font-weight:700}
 .cs-item dd{margin:0;overflow-wrap:anywhere}
 .cs-src{font-size:13px;color:var(--muted)}
+.cs-sub,.cs-mark,.cs-url{display:none}
 .cs-foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:8px 0 0}
-@page cheat{size:Letter;margin:7mm 8mm}
+.cs-foot p{margin:0}
+@page cheat{size:Letter;margin:8mm 9mm}
+/* Print: navy brand band with the logo, yellow accent rule, navy section heads and terms, branded footer.
+   Hex colors with !important, because the global print rules force every element to black on white. */
 @media print{
   .cs-page{page:cheat}
   .cs-page .page-head{display:none!important}
   .cs{margin:0}
-  .cs-head{display:flex!important;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #000;margin:0 0 4px;padding:0 0 2px}
-  .cs-title{margin:0;font-weight:700;font-size:12pt}
-  .cs-site{margin:0;font-size:7pt}
-  .cs-cols{columns:3!important;column-gap:14px;column-fill:balance;font-size:7.6pt;line-height:1.26}
-  .cs-sec{margin:0 0 4px;break-inside:auto}
-  .cs-sec h2{font-size:8.6pt;margin:2px 0 2px;padding:0 0 1px;border-bottom-width:1px;break-after:avoid}
-  .cs-item{margin:0 0 3px;break-inside:avoid}
-  .cs-item dt{display:inline}
+  .cs,.cs *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cs .cs-head{display:flex!important;justify-content:space-between;align-items:center;gap:12px;background-color:#1d2b6b!important;border-bottom:2.5pt solid #ffe14d!important;border-radius:5px 5px 0 0;padding:6px 12px;margin:0}
+  .cs-logo{display:block;height:24px;width:auto}
+  .cs-head-r{text-align:right;line-height:1.05}
+  .cs .cs-kicker{margin:0;font-family:var(--body);font-weight:700;font-size:7.4pt;letter-spacing:.12em;text-transform:uppercase;color:#ffe14d!important}
+  .cs .cs-title{margin:0;font-family:var(--head);font-weight:800;font-size:15pt;letter-spacing:-.02em;color:#fff!important}
+  .cs .cs-sub{display:flex!important;justify-content:space-between;gap:12px;margin:0 0 7px;padding:3px 12px;font-size:7pt;color:#525b78!important;background-color:#eef1f8!important;border-radius:0 0 5px 5px}
+  .cs .cs-sub strong{color:#1d2b6b!important}
+  .cs-cols{columns:3!important;column-gap:16px;column-fill:balance;font-size:8.3pt;line-height:1.3}
+  .cs .cs-cols{column-rule:.5pt solid #d9deea}
+  .cs-sec{margin:0 0 6px;break-inside:auto}
+  .cs .cs-sec h2{font-family:var(--head);font-weight:800;font-size:9.4pt;letter-spacing:-.01em;margin:0 0 4px;padding:2px 6px 2px 7px;border:0!important;border-left:3pt solid #ffe14d!important;background-color:#1d2b6b!important;color:#fff!important;border-radius:2px;break-after:avoid}
+  .cs-item{margin:0 0 3.5px;break-inside:avoid}
+  .cs .cs-item dt{display:inline;color:#1d2b6b!important}
   .cs-item dt::after{content:": "}
-  .cs-item dd{display:inline}
+  .cs .cs-item dd{display:inline;color:#141b3d!important}
   .cs-src{display:none!important}
-  .cs-foot{font-size:6.6pt;margin:3px 0 0;padding-top:2px}
+  .cs .cs-foot{display:flex;align-items:center;gap:8px;font-size:6.4pt;line-height:1.35;color:#525b78!important;border-top:1pt solid #1d2b6b!important;margin:6px 0 0;padding-top:4px}
+  .cs .cs-mark{display:block!important;height:18px;width:18px;flex:none}
+  .cs .cs-url{display:inline!important;color:#1d2b6b!important;margin-right:4px}
 }
 
 /* Findability: single-part test links on exam cards, and the home page guide list */

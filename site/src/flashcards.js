@@ -434,11 +434,14 @@
     panel._ids=t.ids;
     var h=document.getElementById('fc-print-h');if(h)h.focus();
   }
+  /* Card faces: a header row (brand seal and name, deck), the content centered in the space left, and a footer
+     line. The back repeats the term in small type so a loose card still says what it answers. */
   function cell(c,side,size){
     if(!c)return '<div class="pc-card pc-empty"></div>';
-    var mark='<span class="pc-mark">Pass the License</span>';
-    if(side==='f')return '<div class="pc-card pc-front">'+mark+'<span class="pc-deck">'+esc(NAME)+'</span><b class="pc-term">'+esc(c.t)+'</b></div>';
-    return '<div class="pc-card pc-back"><span class="pc-def">'+esc(c.d)+'</span>'+(c.a&&size<8?'<span class="pc-aka">Also: '+esc(c.a)+'</span>':'')+mark+'</div>';
+    var head='<span class="pc-head"><span class="pc-brand"><img class="pc-seal" src="/assets/logo-mark.svg" alt="">Pass the License</span><span class="pc-deck">'+esc(NAME)+'</span></span>';
+    if(side==='f')return '<div class="pc-card pc-front">'+head+'<span class="pc-body"><b class="pc-term">'+esc(c.t)+'</b></span><span class="pc-foot">Term</span></div>';
+    return '<div class="pc-card pc-back">'+head+'<span class="pc-body"><span class="pc-q">'+esc(c.t)+'</span><span class="pc-def">'+esc(c.d)+'</span>'+
+      (c.a&&size<8?'<span class="pc-aka">Also: '+esc(c.a)+'</span>':'')+'</span><span class="pc-foot">passthelicense.com</span></div>';
   }
   function buildSheets(ids,size){
     var cols=size===2?1:2,html='',p,r,k;
