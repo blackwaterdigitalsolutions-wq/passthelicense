@@ -187,8 +187,17 @@ Series 6 sourced general banks and publishing gates: see
 Real estate: `docs/workflow/real-estate.md` (setup #898; master #846). Files `RE_General_N.csv`,
 `RE_Wave_N_<ST-ST>.csv`, `FC_RE_N.csv`; branches `re-general-N`, `re-wave-N-<ST-ST>`, `fc-re-N`.
 
-- `validate-waves.yml`: runs on every push and pull request that touches
-  `incoming/`. Validation, test build, duplicate scan.
+- Open every pull request as a draft. Push all your commits, then mark it
+  ready for review. Checks do not run on drafts, so in-progress pushes cost
+  no Actions minutes. If a review asks for fixes, convert the PR back to
+  draft, push the fixes, then mark it ready again.
+- `validate-waves.yml`: runs on pull requests that touch waves, question and
+  card data, guide content, or non-test scripts, and on pushes to `main`
+  that touch `incoming/`. Validation, test build, duplicate scan, data
+  fixtures.
+- `browser-regressions.yml`: runs on pull requests that touch site code, the
+  API, or test scripts (Chromium, plus the unit fixtures), and once nightly
+  on `main` with WebKit. It no longer runs on every push to `main`.
 - `check-sources.yml`: every Monday, tests every Source URL in the banks.
   Broken links (404, dead domain) open or update an issue labeled
   `source-check`. Sites that block bots (403/429) are listed as warnings.
