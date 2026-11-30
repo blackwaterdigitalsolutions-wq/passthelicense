@@ -771,7 +771,7 @@ def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, h
             links = ''.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['links'])
             parts = (f'<p class="exam-parts">Just one part: ' + ' '.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['parts']) + '</p>'
                      if x.get('parts') else '')
-            cards += (f'<div class="exam"><span class="pill">Available</span><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
+            cards += (f'<div class="exam"><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
                       f'<p>{e(x["desc"])}</p><p class="exam-meta">{e(x["sub"])}.</p>{parts}'
                       f'<div class="exam-links"><a class="btn small" href="{p}{x["page"]}">Practice test</a>{links}</div></div>')
         if include_soon and compact_soon and f['soon']:

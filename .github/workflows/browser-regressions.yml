@@ -1,16 +1,21 @@
 name: Browser regressions
 
 on:
-  push:
-    branches: [main]
-    paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*', 'scripts/run_browser_tests.sh', 'scripts/check_links.py', '.github/workflows/browser-regressions.yml']
   pull_request:
+    # Draft PRs are skipped (job-level `if` below); marking a PR ready for review runs it.
     # Skipped when a PR only changes guide text/PDFs or question and card CSVs. The validate
     # workflow still builds the site, runs the data fixtures and checks internal links on those
-    # PRs, and every push to main still runs this full check.
+    # PRs.
+    types: [opened, synchronize, reopened, ready_for_review]
     paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*', 'scripts/run_browser_tests.sh', '.github/workflows/browser-regressions.yml',
             '!site/content/guides/**', '!site/src/guides/**', '!site/print/**',
             '!site/data/*_Bank.csv', '!site/data/*_Questions.csv', '!site/data/*_Cards.csv']
+  # No run on every push to main: each PR already passed this suite before merge. One nightly
+  # run on main (plus WebKit) is the backstop for PRs that pass alone but clash once combined,
+  # and for the watcher's merge pushes.
+  schedule:
+    - cron: '23 7 * * *'   # nightly, ~2:23am Eastern
+  workflow_dispatch:
 
 # Cancel a run when a newer push lands on the same branch: rapid pushes
 # (fix commits, main-merges) each used to start a full ~9 min run.
@@ -33,6 +38,7 @@ jobs:
       fail-fast: false
       matrix:
         shard: [1, 2]
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -87,6 +93,28 @@ jobs:
           python3 scripts/applicability_report.py
       - name: Build site
         run: python3 site/build.py
+      - name: Selection, history and result fixtures
+        # Moved here from validate-waves (issue: cut Actions minutes), which no longer runs on
+        # site-code-only PRs. Run in a copy so nothing touches the site/dist the browser tests use.
+        if: matrix.shard == 1
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/unitbuild && cp -r . /tmp/unitbuild && cd /tmp/unitbuild
+          python3 scripts/test_securities.py
+          python3 scripts/test_sie.py
+          python3 scripts/test_s7.py
+          python3 scripts/test_s7_site.py
+          python3 scripts/test_nasaa.py
+          python3 scripts/test_re.py
+          python3 scripts/test_cards.py
+          python3 scripts/test_flashcards.py
+          node scripts/test_securities.cjs
+          python3 scripts/test_official_pass.py
+          python3 scripts/test_stale_facts.py
+          node scripts/test_applicability.cjs
+          node scripts/test_history.cjs
+          node scripts/test_results_copy.cjs
+          node scripts/test_planner.cjs
       - name: Check internal links, assets, and page text
         if: matrix.shard == 1
         run: |
@@ -162,9 +190,9 @@ jobs:
           scripts/run_browser_tests.sh "${mine[@]}"
 
   webkit:
-    # WebKit is one smoke script; it runs on merges to main only, not on
-    # every PR push. Chromium still gates every PR.
-    if: github.event_name == 'push'
+    # WebKit is one smoke script; it runs in the nightly main run (or a manual
+    # run) only, not on PRs. Chromium still gates every PR.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
