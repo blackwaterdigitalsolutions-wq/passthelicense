@@ -1100,10 +1100,6 @@ div.exam.dim:hover{background:transparent}
   .study-rail .onpage{margin:0;display:grid;gap:8px}
   .study-rail .onpage a{display:block;padding:8px 10px;border-radius:8px}
   .study-rail .xlink{font-size:14px;margin:20px 0 0;padding:10px}
-  .rail-facts dl{margin:0 0 12px}
-  .rail-facts dl > div + div{margin-top:12px}
-  .rail-facts dt{font-weight:700;font-size:14px}
-  .rail-facts dd{margin:3px 0 0;font-size:14px;line-height:1.5}
   .study-rail form label{display:block;font-weight:700;margin-bottom:10px}
   .study-rail form select{width:100%;min-height:44px;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line-strong);border-radius:8px;color:var(--ink);background:var(--paper)}
   .study-rail form button{margin-top:10px;width:100%;font-size:14px}
