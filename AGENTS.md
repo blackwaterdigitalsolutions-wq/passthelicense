@@ -49,6 +49,10 @@ briefs.
 - Put `Fixes #N` in the PR body (the merged PR closes the issue) and
   never close issues yourself.
 - Keep at most two wave pull requests open at a time.
+- Checks skip draft PRs (saves Actions minutes). If you will keep pushing
+  to a PR after opening it, open it as a draft and mark it ready when done.
+  For review fixes, convert it to draft, push all the fixes, then mark it
+  ready again.
 - Never work the same issue or wave Claude is on. If your work
   touches Claude's, leave a note in `NOTES-FROM-CODEX.md`.
 

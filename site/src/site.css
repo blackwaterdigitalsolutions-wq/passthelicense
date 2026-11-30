@@ -186,7 +186,6 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 :where(:root:not([data-theme="dark"]) section.block > h2) + *{margin-top:10px}
 section.block > h2 + .sub{margin-top:8px}
 :root:not([data-theme="dark"]) header.top{box-shadow:0 3px 0 var(--hl)}
-:root:not([data-theme="dark"]) .steps div::before{background:var(--hl);border-color:var(--ink)}
 :root:not([data-theme="dark"]) .facts{box-shadow:4px 4px 0 rgba(29,43,107,.14)}
 
 /* page heads + sections */
@@ -262,10 +261,6 @@ a.exam:hover{background:var(--wash)}
 @media (max-width:600px){.fnlist .fn,.fnlist a{flex-direction:column;gap:2px}.fnlist .fn span,.fnlist a span{text-align:left;min-width:0}}
 
 /* how it works: a real sequence, so it is numbered */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px;counter-reset:s}
-.steps div{color:var(--muted)}
-.steps b{display:block;color:var(--ink);font-family:var(--head);font-size:20px;margin-bottom:4px}
-.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);font-family:var(--head);font-weight:800;margin-bottom:12px}
 
 /* faq */
 details.faq{border-top:1px solid var(--line);padding:16px 0}
@@ -1286,3 +1281,10 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .exam-parts{margin:4px 0 0;font-size:14px;color:var(--muted)}.exam-parts a{font-weight:600;margin-right:10px;white-space:nowrap}
 .home-guides{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 24px}
 .home-guides li{font-weight:600}
+/* Issue #937: FAQ and guide links side by side from 900px; stacked (guides first) on smaller screens. */
+@media (min-width:900px){
+  .home-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);grid-template-areas:"faq guides";gap:0 48px;align-items:start}
+  .home-lower .home-faq{grid-area:faq}
+  .home-lower .home-guides-col{grid-area:guides;padding-top:6px}
+  .home-guides-col .home-guides{grid-template-columns:1fr;gap:10px}
+}

@@ -771,7 +771,7 @@ def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, h
             links = ''.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['links'])
             parts = (f'<p class="exam-parts">Just one part: ' + ' '.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['parts']) + '</p>'
                      if x.get('parts') else '')
-            cards += (f'<div class="exam"><span class="pill">Available</span><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
+            cards += (f'<div class="exam"><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
                       f'<p>{e(x["desc"])}</p><p class="exam-meta">{e(x["sub"])}.</p>{parts}'
                       f'<div class="exam-links"><a class="btn small" href="{p}{x["page"]}">Practice test</a>{links}</div></div>')
         if include_soon and compact_soon and f['soon']:
@@ -815,7 +815,7 @@ def home_guides_block():
     items = [(guide_page(sl), t) for sl, t in HOME_GUIDES if guide_page(sl)]
     if not items: return ''
     items += [('guides/index.html#stage-states', 'How to get licensed in your state'), (RETAKE_PAGE, 'Retake rules by state')]
-    return ('<section class="block"><h2>Guides for every step</h2><p class="sub">Plain-English help from picking a license '
+    return ('<section class="block home-guides-col"><h2>Guides for every step</h2><p class="sub">Plain-English help from picking a license '
             'to test day, and what to do after.</p><ul class="home-guides">' +
             ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in items) +
             '</ul><p class="note"><a href="guides/index.html">See all guides</a></p></section>')
