@@ -29,7 +29,10 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
 
   // ---------- a live exam: answer a whole topic ----------
   await page.goto(TOPIC);await page.evaluate(()=>localStorage.clear());await page.reload();await page.waitForSelector('[data-act=start]');
-  assert.deepEqual(await page.evaluate(()=>window.PTL_TERMS_CFG),{deck:'property-casualty',src:'/assets/q-fc-property-casualty.js',study:'/flashcards/property-casualty'});
+  const cfg=await page.evaluate(()=>window.PTL_TERMS_CFG);
+  // The card file URL carries its content version (issue #967).
+  assert.match(cfg.src,/^\/assets\/q-fc-property-casualty\.js\?v=[0-9a-f]{10}$/);
+  assert.deepEqual({...cfg,src:cfg.src.split('?')[0]},{deck:'property-casualty',src:'/assets/q-fc-property-casualty.js',study:'/flashcards/property-casualty'});
   assert.equal(await page.evaluate(()=>typeof window.PTL_TERMS),'object');
   assert.equal(await page.evaluate(()=>!!(window.FC&&window.FC['property-casualty'])),false,'card data is not fetched before it is needed');
   await seg('count','all');
