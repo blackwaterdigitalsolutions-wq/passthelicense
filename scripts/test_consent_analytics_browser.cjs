@@ -2,7 +2,7 @@
 // site) and every outside request is blocked but recorded, so "PostHog loaded" means the page asked for
 // PostHog's script. GA4's consent state is read from the dataLayer commands the page queued.
 // Checks, desktop and 390px mobile:
-//   US time zone: PostHog starts at once and no consent update is sent (unchanged behavior).
+//   US time zone: PostHog starts once the page is loaded and idle (issue #966); no consent update is sent.
 //   Europe time zone: GA4 defaults to denied for the consent countries; no PostHog request, no
 //   analytics cookies before consent, also while the banner is up and if the CMP never loads.
 //   Consent (TCF purposes 1 and 8): GA4 updated to granted and PostHog starts. Partial consent and
@@ -63,7 +63,10 @@ const posthogCalls = (page) => page.evaluate(() =>
     {
       const { ctx, page, posthogRequested } = await open(width, 'America/New_York');
       assert.strictEqual(await page.evaluate(() => window.ptlConsentRegion), false, `US not held ${tag}`);
-      assert(posthogRequested(), `PostHog starts at once for US ${tag}`);
+      // Issue #966: PostHog starts after load once the browser is idle (at most 2 s), not at parse time.
+      for (let i = 0; i < 40 && !posthogRequested(); i++) await page.waitForTimeout(100);
+      assert(posthogRequested(), `PostHog starts after load for US ${tag}`);
+      assert.strictEqual(await page.evaluate(() => window.ptlPosthogStarted), true, `PostHog init ran for US ${tag}`);
       const calls = await consentCalls(page);
       assert.strictEqual(calls.length, 1, `only the region-scoped default ${tag}`);
       assert(!calls[0][1].region.includes('US'), `US is not in the consent regions ${tag}`);
