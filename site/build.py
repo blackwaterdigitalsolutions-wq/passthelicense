@@ -826,7 +826,7 @@ def home_guides_block():
     items = [(guide_page(sl), t) for sl, t in HOME_GUIDES if guide_page(sl)]
     if not items: return ''
     items += [('guides/index.html#stage-states', 'How to get licensed in your state'), (RETAKE_PAGE, 'Retake rules by state')]
-    return ('<section class="block"><h2>Guides for every step</h2><p class="sub">Plain-English help from picking a license '
+    return ('<section class="block home-guides-col"><h2>Guides for every step</h2><p class="sub">Plain-English help from picking a license '
             'to test day, and what to do after.</p><ul class="home-guides">' +
             ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in items) +
             '</ul><p class="note"><a href="guides/index.html">See all guides</a></p></section>')
