@@ -463,6 +463,13 @@
     function r(name){return $('[data-r="'+name+'"]');}
     function focus(el){if(el&&!el.closest('[hidden]'))el.focus();}
     function focusQuestion(){focus(r('text'));}
+    // Lines the quiz up under the sticky header so the question and all four answers are on screen
+    // (issue #933: the page intro used to keep the first question half off a phone screen).
+    function quizToTop(){
+      var h=document.querySelector('header.top'),inset=(h?h.getBoundingClientRect().height:0)+8;
+      var top=root.getBoundingClientRect().top;
+      if(Math.abs(top-inset)>4)window.scrollTo({top:Math.max(0,window.scrollY+top-inset),behavior:'instant'});
+    }
     var customize=r('customize');
     try{customize.open=localStorage.getItem('ptl-setup-more')==='1';}catch(e){}
     customize.addEventListener('toggle',function(){
@@ -504,7 +511,8 @@
       document.body.classList.toggle('quiz-active',v==='quiz');
       studyToggle.hidden=v!=='quiz';setStudyVisible(v!=='quiz');
       document.documentElement.classList.toggle('print-results',v==='results'); // print mode (issue #356)
-      var top=root.getBoundingClientRect().top; if(top<0||top>window.innerHeight*0.5) root.scrollIntoView({block:'start'});
+      var top=root.getBoundingClientRect().top;
+      if(v==='quiz')quizToTop(); else if(top<0||top>window.innerHeight*0.5) root.scrollIntoView({block:'start'});
       if(v==='setup')focus($('[data-act="resume"]')||$('[data-act="start"]'));
       else if(v==='results')focus(r('rtitle'));
     }
@@ -763,7 +771,7 @@
       r('hint').textContent='Choose one answer. Tab enters or leaves the answers; arrow keys move and select. A-D or 1-4 answer only while the question or an answer has focus'+(exam?'; F flags for review':'')+'. Enter on the question moves next; Enter or Space on a control activates it.';
       r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
       if(exam){tick();if(run.done)return;timer=setInterval(tick,1000);}
-      saveRun(); view('quiz'); render(true);
+      saveRun(); view('quiz'); render(true); quizToTop(); // again once the question is drawn (#933)
     }
     function tick(){
       if(!run||run.done) return;
@@ -871,7 +879,7 @@
     function next(){
       if(!run||run.grid||!r('leave').hidden) return;
       var it=run.qs[run.i];if(it.pick===null&&run.mode!=='exam')return;
-      if(run.i<run.qs.length-1){run.i++;saveRun();render(true);if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});}
+      if(run.i<run.qs.length-1){run.i++;saveRun();render(true);quizToTop();}
       else if(run.mode==='exam') showGrid(true);
       else finish(false);
     }

@@ -85,6 +85,21 @@ def letters_html(items, study_url, exam_names=None, ad_html=''):
     return out
 
 
+def tools_html(exams):
+    """Search box, exam filter and A-Z / By topic tabs (issue #968). Built here, not by glossary.js, so the page
+    does not jump when the script runs; the template shows it only when JavaScript is on."""
+    out = ('<div class="gl-search"><label for="gl-q">Search terms and definitions</label>'
+           '<input id="gl-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search, like premium"></div>')
+    if len(exams) > 1:
+        out += ('<fieldset class="gl-exams"><legend>Show terms for</legend><label class="gl-chip"><input type="radio" name="gl-exam" value="" checked>'
+                '<span>All exams</span></label>' +
+                ''.join(f'<label class="gl-chip"><input type="radio" name="gl-exam" value="{e(x["t"])}"><span>{e(x["n"])}</span></label>' for x in exams) +
+                '</fieldset>')
+    out += ('<div class="gl-tabs" role="tablist" aria-label="How to browse"><button type="button" role="tab" id="gl-tab-az" aria-controls="gl-az" aria-selected="true">A-Z</button>'
+            '<button type="button" role="tab" id="gl-tab-topics" aria-controls="gl-topics" aria-selected="false" tabindex="-1">By topic</button></div>')
+    return out
+
+
 def jump_html(items):
     letters = sorted({t['letter'] for t in items}, key=lambda L: (L == '#', L))
     return ''.join(f'<a href="#letter-{"num" if L == "#" else L.lower()}" data-letter="{e(L)}">{e(L)}</a>' for L in letters)

@@ -1,4 +1,4 @@
-title: How to Get a Mississippi Life and Health Insurance License | Pass the License
+title: Mississippi Life and Health Insurance License Guide
 h1: How to Get a Mississippi Life and Health Insurance License
 mark: Mississippi
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-27
 summary: The Mississippi path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Mississippi life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Mississippi life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Mississippi requires 20 hours of pre-licensing education per line, or 40 hours for life and health together. The passing score for life and health exams is 65 percent.
 short: Mississippi license guide
 related: how-to-get-insurance-license

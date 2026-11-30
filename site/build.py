@@ -146,10 +146,16 @@ BRAND_FILES = ['logo-footer.svg', 'logo-mark.svg', 'logo-512.png', 'logo-light.s
 def e(s): return html.escape(str(s), quote=True)
 def noun(n, one, many=None): return one if n == 1 else (many or one + 's')  # '1 question', '2 questions'
 def plural(n, one, many=None): return f'{n} {noun(n, one, many)}'
+TITLE_MAX, DESC_MAX = 60, 160  # issue #970: what Google shows in full on a results page
 def ttl(main):
     # Add the site name only when the whole title stays short enough to show in full in search results.
     full = f'{main} | Pass the License'
-    return full if len(full) <= 62 else main
+    return full if len(full) <= TITLE_MAX else main
+def fit_title(*options):
+    # The first option that fits in TITLE_MAX, with the site name added when there is room (issue #970).
+    for o in options:
+        if len(o) <= TITLE_MAX: return ttl(o)
+    return options[-1]
 def sentence(s): return s[:1].upper() + s[1:].lower()
 def slugify(s): return re.sub(r'[^a-z0-9]+', '-', s.lower().replace('ad&d', 'add').replace('&', 'and')).strip('-')
 
@@ -528,6 +534,11 @@ def _quiz_scripts(body, p):
 
 def page(path, title, desc, body, active='', schema=None, noindex=False):
     p = '../' * path.count('/')
+    # Issue #970: drop the site name from any title it would push past what search results show in full.
+    if len(title) > TITLE_MAX and title.endswith(' | Pass the License'): title = title[:-len(' | Pass the License')]
+    if len(desc) > DESC_MAX:  # keep the whole sentences that fit; scripts/test_seo_lengths.py fails on anything still over
+        _head = desc[:DESC_MAX + 1]
+        if '. ' in _head and len(_head.rsplit('. ', 1)[0]) >= 99: desc = _head.rsplit('. ', 1)[0] + '.'
     # Issue #306: state pages share a picture of their own (site/src/og/<page name>.png, made by
     # scripts/make_og_images.py and committed); every other page, or a state page without one, uses og-image.png.
     og_name = posixpath.basename(path)[:-5] + '.png'
@@ -818,7 +829,7 @@ def home_guides_block():
     items = [(guide_page(sl), t) for sl, t in HOME_GUIDES if guide_page(sl)]
     if not items: return ''
     items += [('guides/index.html#stage-states', 'How to get licensed in your state'), (RETAKE_PAGE, 'Retake rules by state')]
-    return ('<section class="block"><h2>Guides for every step</h2><p class="sub">Plain-English help from picking a license '
+    return ('<section class="block home-guides-col"><h2>Guides for every step</h2><p class="sub">Plain-English help from picking a license '
             'to test day, and what to do after.</p><ul class="home-guides">' +
             ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in items) +
             '</ul><p class="note"><a href="guides/index.html">See all guides</a></p></section>')
@@ -914,8 +925,9 @@ body = body_template('home.html',
         'Started Pass the License because good, free practice questions were hard to find when he was studying.', 'about.html#author') + '</section>') if AUTHOR_LIVE else '')
 _all_names = [x['name'] for x in LIVE_ENTRIES]
 FILES['index.html'] = page('index.html', ttl('Free Licensing Exam Practice Tests'),
-    f'Free {_fields_phrase} license practice tests: {_and(_all_names)}. {_n_questions:,} exam-style questions with explanations, '
-    'state law questions for insurance exams, timed exams, flashcards and study by topic.',
+    # Issue #970: written by hand to fit in search results; the exam names are on the page itself.
+    f'Free {_fields_phrase} license practice tests: {_n_questions:,} exam-style questions with explanations, '
+    'state law, timed exams, flashcards and cheat sheets. No sign-up.',
     body, 'index.html', [
         {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Pass the License', 'url': SITE + '/'},
         {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/',
@@ -1086,7 +1098,7 @@ if len(_nasaa_live) == 3:
         combined_fee=f"${_fee(_n63) + _fee(_n65)}", q66=_n66['questions'], t66=_mins(_n66['minutes']), fee66=e(_n66['fee']),
         practice_links=_practice, s7_url=e(_s7['source_url']))
     FILES[NASAA_PATHS_PAGE] = page(NASAA_PATHS_PAGE, ttl('Series 66 or Series 63 and 65? How the Exam Paths Compare'),
-        'Compare the Series 66 path with taking the Series 63 and Series 65: scored questions, time, fees, the Series 7 corequisite and what passing does and does not mean.',
+        'Series 66, or the Series 63 and 65? Compare scored questions, time, fees, the Series 7 corequisite and what passing does and does not mean.',
         body, 'exams.html', [crumb_schema([('exams.html', 'Exams'), (NASAA_PATHS_PAGE, 'Series 66 or Series 63 and 65?')])])
 
 # Securities function pages (issue #437) reuse the topic-page layout with sources shown on every question.
@@ -1114,8 +1126,11 @@ for d in LIVE_SECURITIES:
             spec=e(json.dumps(spec, separators=(',', ':'))), count=len(qs), scored=f['count'], total=d['questions'],
             study_list=study_list(qs, show_source=True), next_link=next_link,
             hub=d['page'], study_links=securities_study_links(d, '../', k), rail=securities_rail(d, '../'))
-        FILES[fname] = page(fname, ttl(f"{d['name']} {k} Practice Questions: {f['name']}"),
-            f"{len(qs)} free {d['name']} practice questions on {f['name'].lower()}, with answers, explanations and official sources.",
+        _short = f.get('short', f['name'])  # issue #970: a shorter outline label for the title and description
+        _desc = f"{len(qs)} free {d['name']} practice questions on {f['name'].lower()}, with answers, explanations and official sources."
+        if len(_desc) > DESC_MAX: _desc = f"{len(qs)} free {d['name']} practice questions on {_short.lower()}, with answers, explanations and official sources."
+        FILES[fname] = page(fname, fit_title(f"{d['name']} {k} Practice Questions: {f['name']}", f"{d['name']} {k} Practice Questions: {_short}"),
+            _desc,
             body, 'topics.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name']), (fname, label)])])
 
 # ---------------------------------------------------------------- topic pages
@@ -1139,7 +1154,7 @@ for t in TOPICS:
         sec=e(t['sec']), slug=t['slug'], blurb=e(blurb), exam_slug=x['slug'], line=e(t['line']), sec_lower=e(t['sec'].lower()),
         study_list=study_list(qs), p=p, next_slug=nxt['slug'], next_sec=e(nxt['sec']), full=full,
         full_label_lower=e(full_label.lower()), fc_link=_fc_topic_link(x, t, p), rail=study_rail(p, x, [t['line']]))
-    FILES[fname] = page(fname, ttl(f"{t['sec']} Practice Questions | {t['line']} Exam"),
+    FILES[fname] = page(fname, fit_title(f"{t['sec']} Practice Questions | {t['line']} Exam", f"{t['line']} Exam: {t['sec']} Questions", f"{t['sec']} Practice Questions"),
         f"{t['n']} free {t['line'].lower()} insurance exam practice {noun(t['n'], 'question')} on {t['sec'].lower()}, with answers and explanations.",
         body, 'topics.html', [crumb_schema([('topics.html', 'Study topics'), (fname, t['sec'])])])
 
@@ -1297,6 +1312,8 @@ for s in STATES:
         faqs_html=faq_html(faqs), state_cards=state_cards_block(s))
     title = ttl(f"{nm} {x['name']} Practice Exam")
     desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {plural(x['n'] + s['n'], 'question')} including {plural(s['n'], nm + ' state law question')} with explanations and sources."
+    if len(desc) > DESC_MAX:  # issue #970: long state names (District of Columbia) say the name once
+        desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {plural(x['n'] + s['n'], 'question')} including {plural(s['n'], 'state law question')} with explanations and sources."
     FILES[fname] = page(fname, title, desc, body, 'states.html',
                         [crumb_schema([('states.html', 'States'), (fname, nm)]), faq_schema(faqs)])
 
@@ -1322,9 +1339,9 @@ _fcs = fc_study_links('')
 body = body_template('exams.html', crumbs=crumbs('', [(None, 'All exams')]), exam_cards=exam_cards('', field_h='h2', h='h3'), CONTACT=CONTACT,
     flashcards_block=('<section class="block"><h2>Study with flashcards</h2><p class="sub">Short term-and-definition cards for each exam. '
                       'Flip, mark what you know and drill the rest.</p>' + _fcs + '</section>') if _fcs else '')
-FILES['exams.html'] = page('exams.html', 'Insurance and Securities Licensing Exam Practice Tests | Pass the License',
-    'Free practice tests for insurance licensing exams' + ''.join(f' and the {d["name"]}' for d in LIVE_SECURITIES) +
-    ', with explanations for every answer and more securities exams coming soon.',
+FILES['exams.html'] = page('exams.html', ttl('All Licensing Exam Practice Tests'),
+    f'All {len(LIVE_ENTRIES)} free {_fields_phrase} license practice tests in one place, each with full-length exams, '
+    'topic quizzes, flashcards and explanations.',
     body, 'exams.html', [crumb_schema([('exams.html', 'All exams')])])
 
 # ---------------------------------------------------------------- about / contact
@@ -1394,9 +1411,9 @@ def legal(fname, label, title, desc, inner):
 
 legal('disclaimer.html', 'Disclaimer', 'Disclaimer | Pass the License', 'Pass the License is a study aid only and is not affiliated with any testing provider or regulator.',
       content('legal/disclaimer.html', CONTACT=CONTACT))
-legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'How Pass the License handles information, cookies, and advertising.',
+legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'What Pass the License collects, how cookies, ads and analytics work, how long data is kept, and your privacy rights and choices.',
       content('legal/privacy.html', CONTACT=CONTACT))
-legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'Terms of use for Pass the License.',
+legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'The rules for using Pass the License: personal study use, our content, what is not allowed, no warranty, and limits on liability.',
       content('legal/terms.html', CONTACT=CONTACT))
 
 # ---------------------------------------------------------------- guides (issues #201, #206)
@@ -1726,7 +1743,7 @@ for gl in GLOSSARIES:
         crumbs=crumbs('../', [('glossary/index.html', 'Glossary'), (None, gl['name'])]),
         study_line='Use "Study this card" under any term to practice it as a flashcard.' if any(_study(t) for t in gl['items'][:1]) else '',
         exams_json=e(json.dumps(gl['exams'], separators=(',', ':'))),
-        jump=glossary.jump_html(gl['items']), letters=glossary.letters_html(gl['items'], _study, names, ad),
+        jump=glossary.jump_html(gl['items']), letters=glossary.letters_html(gl['items'], _study, names, ad), tools=glossary.tools_html(gl['exams']),
         topics=glossary.topics_html(gl['groups'], anchors),
         topics_intro=('Grouped by each exam\'s content outline. Pick a term to jump to its definition.' if gl['securities']
                       else 'Grouped the way the exam content is organized. Pick a term to jump to its definition.'),
@@ -1783,7 +1800,7 @@ for code in sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c,
     _rows += f'<tr><th scope="row">{e(nm)}</th><td data-label="Retake rule">{rule}</td><td data-label="Practice" class="rprac">{links}</td></tr>'
 rbody = body_template('retake_rules.html', crumbs=crumbs('', [(None, 'Retake rules by state')]), rows=_rows,
     n_rules=_n_rules, n_states=len({s['code'] for s in STATES}))
-FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Waiting Periods and Limits',
+FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Waits and Limits',
     'How soon you can retake the insurance license exam in every state, with each rule linked to its official source.',
     rbody, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules by state')])], noindex=RETAKE_PAGE in HIDDEN_PAGES)
 

@@ -1,4 +1,4 @@
-title: How to Get a Colorado Life and Health Insurance License | Pass the License
+title: Colorado Life and Health Insurance License Guide
 h1: How to Get a Colorado Life and Health Insurance License
 mark: Colorado
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-27
 summary: The Colorado path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Colorado life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Colorado life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Colorado requires pre-licensing training before the life or accident and health exam, and the training is good for one year. Exams are given by Pearson VUE, and passing scores are valid for one year.
 short: Colorado license guide
 related: how-to-get-insurance-license

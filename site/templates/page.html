@@ -24,7 +24,6 @@
 <script src="{p}assets/rollbar.js"></script>
 <script src="{p}assets/theme.js"></script>
 <link rel="stylesheet" href="{p}assets/site.css">
-{ld}
 {ADSENSE_SCRIPT}
 {CONSENT_HEAD}
 {GA_SCRIPT}
@@ -46,19 +45,17 @@
   <div class="wrap">
     <a class="fbrand" href="{p}index.html"><img src="{p}assets/logo-footer.svg" alt="Pass the License, by Blackwater Digital Solutions" width="344" height="60"></a>
     <div class="fcols">
-      <div><p class="fh">Practice tests</p>{col_tests}<a href="{p}exams.html">All exams</a></div>
-      <div><p class="fh">{states_h}</p>{col_states}</div>
-      <div><p class="fh">Study</p>{col_topics}{col_guides}</div>
-      <div><p class="fh">Site</p>
+      <details class="fcol" open><summary class="fh">Practice tests</summary><div class="fcol-links">{col_tests}<a href="{p}exams.html">All exams</a></div></details>
+      <details class="fcol" open><summary class="fh">{states_h}</summary><div class="fcol-links">{col_states}</div></details>
+      <details class="fcol" open><summary class="fh">Study</summary><div class="fcol-links">{col_topics}{col_guides}</div></details>
+      <details class="fcol" open><summary class="fh">Site</summary><div class="fcol-links">
         <a href="{p}about.html">About</a>
         <a href="{p}contact.html">Contact</a>
         <a href="{p}study-plan.html">Study plan</a>
         <a href="{p}progress.html">Move my progress</a>
-        <a href="{p}disclaimer.html">Disclaimer</a>
-        <a href="{p}privacy.html">Privacy policy</a>
-        <a href="{p}terms.html">Terms of use</a>
-        <button type="button" class="linklike" data-privacy-choices hidden>Privacy and cookie settings</button></div>
+        <a href="{p}disclaimer.html">Disclaimer</a></div></details>
     </div>
+    <p class="flegal"><a href="{p}privacy.html">Privacy policy</a><a href="{p}terms.html">Terms of use</a><button type="button" class="linklike" data-privacy-choices hidden>Privacy and cookie settings</button></p>
     <p class="fine">Pass the License is an independent study aid. It is not affiliated with or endorsed by Pearson VUE, PSI, Prometric, any state insurance department, or any insurer. Practice questions are original and are not taken from any real exam. <a href="{p}disclaimer.html">Read the full disclaimer</a>.</p>
     <div class="newsletter">
       <p class="fh">Get updates by email</p>
@@ -104,8 +101,14 @@ if(window.matchMedia){var narrow=window.matchMedia('(max-width:1080px)');
   function resetNav(){var focused=nav.contains(document.activeElement);setOpen(false);if(narrow.matches&&focused)button.focus();}
   if(narrow.addEventListener)narrow.addEventListener('change',resetNav);else if(narrow.addListener)narrow.addListener(resetNav);
 }
-header.classList.add('nav-ready');})();</script>
+header.classList.add('nav-ready');})();
+(function(){var cols=document.querySelectorAll('footer.site details.fcol');if(!cols.length||!window.matchMedia)return;
+var small=window.matchMedia('(max-width:600px)');
+function sync(){for(var i=0;i<cols.length;i++)cols[i].open=!small.matches;}
+for(var i=0;i<cols.length;i++)cols[i].querySelector('summary').addEventListener('click',function(e){if(!small.matches)e.preventDefault();});
+sync();if(small.addEventListener)small.addEventListener('change',sync);else if(small.addListener)small.addListener(sync);})();</script>
 <script defer src="{p}assets/quiz.js"></script>
+{ld}
 </body>
 </html>
 

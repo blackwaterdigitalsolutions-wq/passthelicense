@@ -186,7 +186,6 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 :where(:root:not([data-theme="dark"]) section.block > h2) + *{margin-top:10px}
 section.block > h2 + .sub{margin-top:8px}
 :root:not([data-theme="dark"]) header.top{box-shadow:0 3px 0 var(--hl)}
-:root:not([data-theme="dark"]) .steps div::before{background:var(--hl);border-color:var(--ink)}
 :root:not([data-theme="dark"]) .facts{box-shadow:4px 4px 0 rgba(29,43,107,.14)}
 
 /* page heads + sections */
@@ -262,10 +261,6 @@ a.exam:hover{background:var(--wash)}
 @media (max-width:600px){.fnlist .fn,.fnlist a{flex-direction:column;gap:2px}.fnlist .fn span,.fnlist a span{text-align:left;min-width:0}}
 
 /* how it works: a real sequence, so it is numbered */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px;counter-reset:s}
-.steps div{color:var(--muted)}
-.steps b{display:block;color:var(--ink);font-family:var(--head);font-size:20px;margin-bottom:4px}
-.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);font-family:var(--head);font-weight:800;margin-bottom:12px}
 
 /* faq */
 details.faq{border-top:1px solid var(--line);padding:16px 0}
@@ -452,7 +447,19 @@ label.l.fb-label{display:block;font-size:15px;font-weight:700;margin:12px 0 6px}
 footer.site{background:var(--navy);color:var(--on-navy-muted);margin-top:72px;padding:40px 0 48px;font-size:15px}
 footer.site a{color:var(--on-navy-muted)}
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px;margin-bottom:26px}
-.fcols .fh{margin:0 0 10px;font-family:var(--head);font-size:17px;color:#fff}
+.fcols .fh{margin:0 0 10px;font-family:var(--head);font-size:17px;color:#fff;list-style:none}
+.fcols .fh::-webkit-details-marker{display:none}
+/* Footer link groups are <details>, open in the HTML. On wide screens they act as plain headings; at 600px
+   and below a small script folds them so the footer is a short list of tap-to-open groups. */
+@media (min-width:601px){.fcols .fh{cursor:default}}
+@media (max-width:600px){
+  .fcols{grid-template-columns:1fr;gap:0}
+  .fcol{border-bottom:1px solid rgba(255,255,255,.18)}
+  .fcols .fh{display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 0;min-height:44px;box-sizing:border-box;cursor:pointer}
+  .fcols .fh::after{content:"+";font-size:22px;line-height:1;color:var(--hl)}
+  .fcol[open] .fh::after{content:"\2212"}
+  .fcol-links{padding:0 0 12px}
+}
 .fcols a{display:block;text-decoration:none;padding:3px 0}
 .fcols a:hover{color:#fff;text-decoration:underline}
 .fcols .fstates-cell{grid-column:span 2}
@@ -933,6 +940,10 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .gl-count{margin:12px 0 0;font-size:14px;color:var(--muted)}
 .gl-empty{margin:18px 0;font-weight:700}
 .gl-letter{margin:0 0 6px}
+/* Issue #968: skip layout and paint for letter sections and the topic index until they scroll near the screen.
+   The placeholder height is replaced by each section's real height once it has been rendered. */
+.gl-letter,.gl-topics{content-visibility:auto;contain-intrinsic-size:auto 1600px}
+@media print{.gl-letter,.gl-topics{content-visibility:visible}}
 .gl-letter > h2{margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid var(--ink);font-family:var(--serif);font-size:30px;scroll-margin-top:120px}
 .gl-letter dl{margin:0}
 .gl-term{padding:14px 0;border-bottom:1px solid var(--line);scroll-margin-top:120px}
@@ -1106,10 +1117,6 @@ div.exam.dim:hover{background:transparent}
   .study-rail .onpage{margin:0;display:grid;gap:8px}
   .study-rail .onpage a{display:block;padding:8px 10px;border-radius:8px}
   .study-rail .xlink{font-size:14px;margin:20px 0 0;padding:10px}
-  .rail-facts dl{margin:0 0 12px}
-  .rail-facts dl > div + div{margin-top:12px}
-  .rail-facts dt{font-weight:700;font-size:14px}
-  .rail-facts dd{margin:3px 0 0;font-size:14px;line-height:1.5}
   .study-rail form label{display:block;font-weight:700;margin-bottom:10px}
   .study-rail form select{width:100%;min-height:44px;font:inherit;font-size:15px;padding:8px;border:1px solid var(--line-strong);border-radius:8px;color:var(--ink);background:var(--paper)}
   .study-rail form button{margin-top:10px;width:100%;font-size:14px}
@@ -1169,6 +1176,12 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .pwa-install .linklike,button.linklike{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .fcols button.linklike{display:block;text-decoration:none;padding:3px 0;text-align:left}
 .fcols button.linklike:hover,.fcols button.linklike:focus-visible{color:#fff;text-decoration:underline}
+/* Legal links and the cookie settings link stay visible under the folding footer groups at every width,
+   so visitors in consent regions can always reach their privacy choices. */
+.flegal{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 22px}
+.flegal a,.flegal button.linklike{text-decoration:none;padding:3px 0;font-size:15px}
+.flegal a:hover,.flegal button.linklike:hover,.flegal button.linklike:focus-visible{color:#fff;text-decoration:underline}
+.flegal button[hidden]{display:none}
 [data-privacy-choices][hidden]{display:none}
 /* Issue #773: with all six securities exams live, three options per row keeps the exam picker, state select and Start button on the first laptop screen. */
 @media (min-width:861px){.state-pick .xpick label{flex-basis:calc(33.333% - 6px)}.state-pick .xpick .opts span{padding:8px 10px}}
@@ -1285,3 +1298,10 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .exam-parts{margin:4px 0 0;font-size:14px;color:var(--muted)}.exam-parts a{font-weight:600;margin-right:10px;white-space:nowrap}
 .home-guides{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 24px}
 .home-guides li{font-weight:600}
+/* Issue #937: FAQ and guide links side by side from 900px; stacked (guides first) on smaller screens. */
+@media (min-width:900px){
+  .home-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);grid-template-areas:"faq guides";gap:0 48px;align-items:start}
+  .home-lower .home-faq{grid-area:faq}
+  .home-lower .home-guides-col{grid-area:guides;padding-top:6px}
+  .home-guides-col .home-guides{grid-template-columns:1fr;gap:10px}
+}

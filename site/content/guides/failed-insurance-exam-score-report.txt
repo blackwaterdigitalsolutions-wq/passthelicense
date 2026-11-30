@@ -6,7 +6,7 @@ step: 3
 order: 1
 updated: 2026-10-23
 summary: How to read your Pearson VUE, PSI or Prometric score report and turn it into a short study list.
-description: Failed the insurance licensing exam? Learn how to read your Pearson VUE, PSI or Prometric score report and turn your weak sections into a short, focused study list.
+description: Failed the insurance exam? How to read your Pearson VUE, PSI or Prometric score report and turn weak sections into a short, focused study list.
 quick: Keep your score report. It will not show the questions you missed, but it does show which sections cost you points. Circle the two or three weakest, match them to practice topics, and study those first.
 short: Failed the exam? Read your score report
 next: pass-insurance-exam-second-try

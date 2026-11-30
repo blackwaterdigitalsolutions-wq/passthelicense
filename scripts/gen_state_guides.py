@@ -74,16 +74,18 @@ def build(code):
     first = st['summary'].split('. ')
     quick = '. '.join(first[:2]).rstrip('.') + '.'
     slug = f'how-to-get-licensed-in-{slugify(nm)}'
+    art = 'an' if nm[0] in 'AEIOU' else 'a'
     head = [
-        f'title: How to Get a {nm} Life and Health Insurance License | Pass the License',
-        f'h1: How to Get a {nm} Life and Health Insurance License',
+        # Issue #970: a title short enough for search results (the build adds the site name when it fits).
+        f'title: {nm} Life and Health Insurance License Guide',
+        f'h1: How to Get {art} {nm} Life and Health Insurance License',
         f'mark: {nm}',
         'stage: Getting started',
         'group: state',
         'order: 60',
         f'updated: {UPDATED}',
         f"summary: The {nm} path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.",
-        f"description: How to get a {nm} life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.",
+        f"description: How to get {art} {nm} life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.",
         f'quick: {quick}',
         f'short: {nm} license guide',
         'related: how-to-get-insurance-license',

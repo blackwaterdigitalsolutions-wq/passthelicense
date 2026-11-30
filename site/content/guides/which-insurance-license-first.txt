@@ -5,7 +5,7 @@ stage: Getting started
 order: 1
 updated: 2026-11-16
 summary: Life and Health or Property and Casualty first, how to decide based on the job you want, and where securities licenses fit in.
-description: Not sure which insurance license to get first? How to choose between Life and Health and Property and Casualty, what each one lets you sell, and when securities licenses like the SIE make sense.
+description: Which insurance license first? How to choose between Life and Health and Property and Casualty, what each lets you sell, and when the SIE makes sense.
 quick: Get the license that matches the job you want or were offered. Selling life insurance, annuities or health plans means Life and Health. Selling home and auto means Property and Casualty. If you are not sure yet, ask the agency or company you want to work for which one they need first.
 cover: photo
 short: Which license to get first
