@@ -35,8 +35,9 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     assert.equal(await page.locator('.onpage').count(),1);
     assert.equal(await rail.locator('.onpage').count(),1);
     assert.equal(await rail.locator('.xlink').count(),1);
-    for(const label of ['Exam provider','Exam fee','Passing score','Retakes'])
-      assert.ok((await rail.locator('.rail-facts dt').allTextContents()).includes(label));
+    // The facts table is not repeated in the rail (issue #935); it stays on the page, once.
+    assert.equal(await rail.locator('.rail-facts, dl').count(),0);
+    assert.equal(await page.locator('#licensing .facts').count(),1);
     const sources=await rail.locator('.olinks a').count();assert.ok(sources>0);
     await page.evaluate(()=>{window.railNav=document.querySelector('.onpage');window.railSource=document.querySelector('.olinks a');});
     await shot('state');

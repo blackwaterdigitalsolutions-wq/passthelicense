@@ -24,7 +24,6 @@
 <script src="{p}assets/rollbar.js"></script>
 <script src="{p}assets/theme.js"></script>
 <link rel="stylesheet" href="{p}assets/site.css">
-{ld}
 {ADSENSE_SCRIPT}
 {CONSENT_HEAD}
 {GA_SCRIPT}
@@ -109,6 +108,7 @@ function sync(){for(var i=0;i<cols.length;i++)cols[i].open=!small.matches;}
 for(var i=0;i<cols.length;i++)cols[i].querySelector('summary').addEventListener('click',function(e){if(!small.matches)e.preventDefault();});
 sync();if(small.addEventListener)small.addEventListener('change',sync);else if(small.addListener)small.addListener(sync);})();</script>
 <script defer src="{p}assets/quiz.js"></script>
+{ld}
 </body>
 </html>
 
