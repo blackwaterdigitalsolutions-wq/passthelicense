@@ -1,4 +1,4 @@
-title: How to Get a North Carolina Life and Health Insurance License | Pass the License
+title: North Carolina Life and Health Insurance License Guide
 h1: How to Get a North Carolina Life and Health Insurance License
 mark: North Carolina
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-27
 summary: The North Carolina path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a North Carolina life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a North Carolina life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Since October 1, 2025, North Carolina no longer requires pre-licensing education to be finished before the exam. Life and accident and health are separate Pearson VUE exams, and every license requirement must be finished within six months of applying.
 short: North Carolina license guide
 related: how-to-get-insurance-license

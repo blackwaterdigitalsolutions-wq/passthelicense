@@ -1,4 +1,4 @@
-title: How to Get a Michigan Life and Health Insurance License | Pass the License
+title: Michigan Life and Health Insurance License Guide
 h1: How to Get a Michigan Life and Health Insurance License
 mark: Michigan
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-27
 summary: The Michigan path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Michigan life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Michigan life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Michigan's combined PSI exam has a 75 percent cut score, higher than the 70 percent many states use. Pre-licensing is a 20-hour course per line, and you have 180 days from applying to pass.
 short: Michigan license guide
 related: how-to-get-insurance-license
