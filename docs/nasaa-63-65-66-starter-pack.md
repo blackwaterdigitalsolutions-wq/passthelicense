@@ -83,8 +83,8 @@ prep draft and those files are the live workflow.
 
 Work in #47 order: setup first, then NASAA 1 through NASAA 11 in
 order, then the card batches next to the question batches. Do not
-skip setup. Do not start a batch whose predecessor is still open
-beyond the two-open-PR cap (section 6). Use the reuse map in
+skip setup. There is no cap on open PRs
+(Trevor, 2026-11-30). Use the reuse map in
 section 3 before you research anything: a large part of NASAA 8,
 9, 10, and 11 is already covered by verified SIE, Series 7, and
 Series 6 material, and re-researching it burns the exact time and
@@ -412,7 +412,7 @@ batch; extend it if setup finds more):
    bank file name, ID prefix and sequence, Line value, `Exams`
    column position and value format, incoming file naming, and
    branch naming (note: scripts/status.py already counts
-   branches starting with "nasaa-" toward the content PR cap).
+   branches starting with "nasaa-" as content PRs; there is no cap).
 4. Teach the build to make three weighted practice exams from
    one tagged bank: filter by `Exams` tag, weight by each exam's
    verified outline, select without replacement, disable the
@@ -650,10 +650,7 @@ setup must settle before batch 1:
 
 ### Commands (run from the repo root, in this order)
 
-Pre-check before starting any batch (WORKFLOW.md, issue #288):
-  python3 scripts/status.py --guard
-If it exits non-zero (2 content PRs already open), stop, log
-the skip in your run report, and do not open another PR.
+No PR cap (Trevor, 2026-11-30; replaces the issue #288 pre-check).
 Branches starting with "nasaa-" already count toward the
 content cap (verified in scripts/status.py CONTENT_PREFIXES:
 "wave-", "pc-", "sie-", "s7-", "s6-", "nasaa-", "fc-").
@@ -736,8 +733,7 @@ PR format (per batch):
 ## 6. Workflow rules (who does what, in what order)
 
 - One PR per batch (question batches and card batches alike).
-  At most two content PRs open at once (#47; enforced by the
-  status guard -- section 5). Work batches in #47 order. Do not
+  No cap on open content PRs (Trevor, 2026-11-30). Work batches in #47 order. Do not
   open batch N+1 while batch N is still unmerged unless the
   two-open cap and the order rule both allow it, and never work
   an issue another agent has already claimed.
@@ -921,8 +917,7 @@ Setup confirms the split and the file numbers in docs/workflow/nasaa.md before t
   the Securities glossary in the same go-live as the practice
   test (#47). Do not launch practice without the glossary
   filter, and do not launch the filter without the deck.
-- Card batches stay under the shared content-PR cap (the
-  status guard counts "fc-" branches). One card PR per batch,
+- No content-PR cap applies to card batches (Trevor, 2026-11-30). One card PR per batch,
   in outline-section order, next to the question batches.
 
 ---
@@ -1024,8 +1019,6 @@ unchecked and say why.
 
 Shared template (every batch):
 
-- [ ] Status guard clean: python3 scripts/status.py --guard
-  (stop if 2 content PRs are already open).
 - [ ] Read the live bank, incoming/, and open work; confirm the
   next IDs and that no open batch already covers this section.
 - [ ] Confirm tags and section labels from the setup workflow

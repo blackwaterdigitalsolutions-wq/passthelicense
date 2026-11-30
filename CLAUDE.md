@@ -48,7 +48,7 @@ Short version:
   batches `incoming/RE_General_N.csv` on `re-general-N`, state waves `incoming/RE_Wave_N_<ST-ST>.csv`
   on `re-wave-N-<ST-ST>`, cards `FC_RE_...`. National rows carry both a Pearson and a PSI outline
   section. Full rules in `docs/workflow/real-estate.md`.
-- Keep at most two wave pull requests open at once.
+- No cap on open wave or content pull requests (Trevor, 2026-11-30).
 - Checks skip draft PRs (saves Actions minutes). If you will keep pushing
   to a PR after opening it, open it as a draft and mark it ready when done.
   For review fixes, convert it to draft, push all the fixes, then mark it

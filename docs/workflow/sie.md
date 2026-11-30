@@ -74,7 +74,7 @@ are used by Series 6; allocate these new global securities batch numbers:
 
 Recheck allocation before claiming because other securities plans share it.
 New IDs continue FC-SEC-NNN across every securities exam. Card authoring uses
-docs/workflow/flashcards.md and stays under the shared content-PR cap.
+docs/workflow/flashcards.md (no content-PR cap since 2026-11-30).
 
 Incoming card files are append-only and must never contain existing IDs/terms.
 For a genuinely needed tag correction on an existing card, use:
