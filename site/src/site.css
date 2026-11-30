@@ -477,6 +477,17 @@ footer.site .fine a{color:#fff}
 .share-box{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line-strong);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;margin-top:10px}
 .fb-note{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line-strong);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;margin-top:10px;resize:vertical}
 .quiz-loading{padding:16px 0;color:var(--muted)}
+/* Hold space while the quiz/flashcards script and question data load, so the
+   page below does not jump when the setup card appears (#965). Each value is
+   just under the smallest rendered setup height at that width, so the box
+   never shrinks when the real content replaces the loading line. */
+.quiz:has(> .quiz-loading){min-height:258px}
+.quiz[data-states]:has(> .quiz-loading){min-height:386px}
+.fc:has(> .quiz-loading){min-height:calc(240px + var(--fc-n, 4) * 55px)}
+@media (max-width:699px){.quiz:has(> .quiz-loading){min-height:282px}.quiz[data-states]:has(> .quiz-loading){min-height:430px}}
+@media (max-width:519px){.quiz[data-sec]:has(> .quiz-loading){min-height:310px}.quiz[data-state]:has(> .quiz-loading){min-height:352px}.quiz[data-states]:has(> .quiz-loading){min-height:480px}}
+@media (max-width:419px){.quiz:has(> .quiz-loading){min-height:300px}.quiz[data-sec]:has(> .quiz-loading){min-height:332px}.quiz[data-states]:has(> .quiz-loading){min-height:500px}}
+@media (max-width:374px){.quiz:has(> .quiz-loading){min-height:324px}.quiz[data-sec]:has(> .quiz-loading){min-height:352px}.quiz[data-state]:has(> .quiz-loading){min-height:375px}.quiz[data-states]:has(> .quiz-loading){min-height:520px}}
 .report-form{max-width:780px}
 .report-form h3{margin-top:0}
 .report-form [data-r="report-status"]:empty{display:none}
@@ -826,7 +837,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
    While a deck is being studied (html.fc-studying) the page head, the lists below and the ad
    slot step aside so nothing competes with the card. */
 .fc{max-width:680px;margin:0 auto 8px;scroll-margin-top:76px}
-.fc.fc-setup{margin-left:0}
+.fc.fc-setup,.fc:has(> .quiz-loading){margin-left:0}
 .fc-studying .page-head,.fc-studying section.block,.fc-studying .ad-slot{display:none}
 .fc-h{font-size:clamp(24px,4.4vw,32px);margin:0 0 14px}
 .fc-h:focus{outline:none}
@@ -1075,6 +1086,12 @@ div.exam.dim:hover{background:transparent}
 .results-layout,.results-main,.results-rail{display:contents}
 @media screen and (min-width:1080px){
   .study-layout.rail-ready{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:32px;align-items:start}
+  /* Pre-rail layout (#965): when scripts are on (theme.js sets data-theme in the head),
+     lay out the desktop columns before study-layout.js runs, so moving links into
+     the rail does not shift the page. Same values as .rail-ready above. */
+  html[data-theme] .study-layout:has(> .study-rail > .study-rail-inner):not(.rail-ready){position:relative;display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:32px;align-items:start}
+  html[data-theme] .study-layout:has(> .study-rail > .study-rail-inner):not(.rail-ready) > .study-main > .quiz{max-width:none}
+  html[data-theme] .study-layout[data-study-layout=state]:not(.rail-ready) > .study-main :is(.onpage,.xlink,#licensing .olinks,#licensing .sources){display:none}
   .rail-ready .rail-skip{display:block;position:absolute;left:-9999px}
   .rail-ready .rail-skip:focus{left:18px;top:8px;z-index:3;padding:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink)}
   .study-layout:has([data-v=results]:not([hidden])) .rail-skip{display:none}

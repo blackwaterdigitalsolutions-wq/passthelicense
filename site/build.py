@@ -467,7 +467,10 @@ N_GEN, N_STATE = len(GEN), len(STATEQ)
 
 # ---------------------------------------------------------------- layout
 FONTS = ('<link rel="preload" href="/assets/fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>'
-         '<link rel="preload" href="/assets/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>')
+         '<link rel="preload" href="/assets/fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>'
+         # 700 weights too (#965): every page uses them, and a late swap shifts the page.
+         '<link rel="preload" href="/assets/fonts/bricolage-grotesque-700.woff2" as="font" type="font/woff2" crossorigin>'
+         '<link rel="preload" href="/assets/fonts/lexend-700.woff2" as="font" type="font/woff2" crossorigin>')
 FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">'
            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">')
 MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/>'
@@ -1595,7 +1598,7 @@ for fd in FC_BUILT:
     meta = [{'k': t['key'], 'n': t['name'], 'g': t['line'], 'c': t['count']} for t in fd['topics']]
     body = body_template('flashcards_deck.html', name=e(fd['name']), slug=fd['slug'], count=len(fd['cards']),
         crumbs=crumbs('../', [('flashcards/index.html', 'Flashcards'), (None, fd['name'])]),
-        src=f"../assets/q-fc-{fd['slug']}.js", topics_json=e(json.dumps(meta, separators=(',', ':'))),
+        src=f"../assets/q-fc-{fd['slug']}.js", topic_n=len(meta), topics_json=e(json.dumps(meta, separators=(',', ':'))),
         practice=e('../' + prac if prac else ''), deck_list=_fc_deck_list(fd),
         states_json=e(json.dumps([{'c': c, 'n': STATE_NAMES.get(c, c), 'c_n': len(v['cards'])} for c, v in sorted(fd['states'].items(), key=lambda kv: STATE_NAMES.get(kv[0], kv[0]))],
                                  separators=(',', ':'))),
