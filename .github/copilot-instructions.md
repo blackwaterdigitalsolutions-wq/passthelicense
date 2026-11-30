@@ -35,7 +35,7 @@ Pages. `main` is the source of truth for all questions and site code.
 
 - One wave = one PR, on a `wave-N-<states>` branch, adding one file
   `incoming/Wave_N_<states>.csv`. Never commit a wave straight to `main`.
-- Keep at most two wave PRs open at once.
+- No cap on open wave or content PRs (Trevor, 2026-11-30).
 - Flashcards start with `FC_` (for example `incoming/FC_LH_1.csv`) and
   go through the same validator and duplicate scan.
 - If a fact is missing or unclear: try to fill it from official sources

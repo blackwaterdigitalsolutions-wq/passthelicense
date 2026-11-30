@@ -48,8 +48,7 @@ card ID and the verified state facts.
 | L&H state wave N | `fc-lh-wave-N-<ST-ST>` | `FC_LH_Wave_N_<ST-ST>.csv` |
 | P&C state wave N | `fc-pc-wave-N-<ST-ST>` | `FC_PC_Wave_N_<ST-ST>.csv` |
 
-Card PRs count toward the "at most two open content PRs" rule (`fc-` is a
-content branch prefix in `status.py --guard`). There is no Reviewed column.
+There is no cap on open card PRs (Trevor, 2026-11-30). There is no Reviewed column.
 
 ## Headers (exact, this order)
 

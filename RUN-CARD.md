@@ -6,9 +6,9 @@ open `WORKFLOW.md` only for the cases listed at the bottom. Updated 2026-10-18.
 
 ## 1. Find the work (GitHub REST only; GraphQL is blocked)
 
-- Open PRs whose head branch starts with `wave-`, `pc-`, `sie-`, `s7-`, `s6-`,
-  `nasaa-`, `re-` or `fc-`: two or more means stop and tell Trevor reviews are piling up.
-- Else take the open issue labeled `wave` + `for-claude` (or `claude`) with
+- There is no cap on open content PRs (Trevor, 2026-11-30); never skip work
+  because PRs are waiting on review.
+- Take the open issue labeled `wave` + `for-claude` (or `claude`) with
   no exam label (`pc`, `sie`, `series-7`, `series-6`, `nasaa`), not `blocked`,
   with no open PR, lowest wave number first.
 - Else the master plans in order #11, #44, #45, #46, #47 (see the run prompt).

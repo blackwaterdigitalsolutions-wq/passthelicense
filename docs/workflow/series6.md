@@ -58,7 +58,7 @@ Result review preserves sources and reports scores by function.
 
 ## Checks
 
-Run status.py --guard, validate_wave.py, check_duplicates.py, test_securities.py,
+Run validate_wave.py, check_duplicates.py, test_securities.py,
 test_securities.cjs, the existing insurance regression checks and the site build.
 For browser validation, test_securities.py --browser-fixture DIR creates a complete
 temporary test site with synthetic rows; serve DIR/site/dist locally and run
