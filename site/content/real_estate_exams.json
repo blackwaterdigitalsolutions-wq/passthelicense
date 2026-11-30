@@ -548,17 +548,17 @@
   },
   "PA": {
    "name": "Pennsylvania",
-   "license_name": "",
+   "license_name": "Salesperson",
    "vendor": "Pearson VUE",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/programs",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 40,
+   "time_minutes": 210,
+   "passing": "75% on each portion",
+   "fee": "$52",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/093900.pdf",
+   "notes": "National portion 80 scored items (plus 5-10 pretest) in 150 minutes; state portion 40 scored items (plus 5-10 pretest) in 60 minutes. Combined exam fee $52 ($49 for the state portion alone). Handbook dated Oct 2026; state outline effective Mar 16, 2026."
   },
   "RI": {
    "name": "Rhode Island",
