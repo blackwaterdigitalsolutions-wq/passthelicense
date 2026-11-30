@@ -1,4 +1,4 @@
-title: How to Get a Washington Life and Health Insurance License | Pass the License
+title: Washington Life and Health Insurance License Guide
 h1: How to Get a Washington Life and Health Insurance License
 mark: Washington
 stage: Getting started
@@ -7,7 +7,7 @@ byline: sources
 order: 60
 updated: 2026-11-27
 summary: The Washington path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Washington life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Washington life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Washington calls the health line disability. The combined life and disability exam is 150 questions in 195 minutes, and pre-license education is required before a full-line producer exam.
 short: Washington license guide
 related: how-to-get-insurance-license

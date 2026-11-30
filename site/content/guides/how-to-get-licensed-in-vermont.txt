@@ -1,4 +1,4 @@
-title: How to Get a Vermont Life and Health Insurance License | Pass the License
+title: Vermont Life and Health Insurance License Guide
 h1: How to Get a Vermont Life and Health Insurance License
 mark: Vermont
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-28
 summary: The Vermont path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Vermont life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Vermont life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Vermont's insurance exams are given by Prometric at a test center or remotely. After you pass, you can apply online through NIPR in 48 hours.
 short: Vermont license guide
 related: how-to-get-insurance-license

@@ -1,4 +1,4 @@
-title: How to Get a Texas Life and Health Insurance License | Pass the License
+title: Texas Life and Health Insurance License Guide
 h1: How to Get a Texas Life and Health Insurance License
 mark: Texas
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-27
 summary: The Texas path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Texas life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Texas life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Texas has no pre-licensing course requirement for the general lines life, accident, and health license. You take one Pearson VUE exam with a general section and a Texas law section, get fingerprinted through IdentoGO, and apply within a year of passing.
 short: Texas license guide
 related: how-to-get-insurance-license

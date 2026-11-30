@@ -1,4 +1,4 @@
-title: How to Get a Tennessee Life and Health Insurance License | Pass the License
+title: Tennessee Life and Health Insurance License Guide
 h1: How to Get a Tennessee Life and Health Insurance License
 mark: Tennessee
 stage: Getting started
@@ -7,7 +7,7 @@ byline: sources
 order: 60
 updated: 2026-11-27
 summary: The Tennessee path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Tennessee life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Tennessee life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Tennessee exams are given by Pearson VUE, one line at a time. If you fail, the wait is 10 days the first time and 30 days after each later attempt.
 short: Tennessee license guide
 related: how-to-get-insurance-license

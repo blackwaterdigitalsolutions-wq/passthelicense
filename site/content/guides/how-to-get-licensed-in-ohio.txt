@@ -1,12 +1,12 @@
-title: How to Get a Ohio Life and Health Insurance License | Pass the License
-h1: How to Get a Ohio Life and Health Insurance License
+title: Ohio Life and Health Insurance License Guide
+h1: How to Get an Ohio Life and Health Insurance License
 mark: Ohio
 stage: Getting started
 group: state
 order: 60
 updated: 2026-11-27
 summary: The Ohio path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Ohio life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get an Ohio life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Ohio's state application fee is only $10 per line, but you need 20 hours of pre-licensing for each line and a BCI and FBI background check. The combined exam is 150 questions through PSI.
 short: Ohio license guide
 related: how-to-get-insurance-license

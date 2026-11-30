@@ -1,4 +1,4 @@
-title: How to Get a Georgia Life and Health Insurance License | Pass the License
+title: Georgia Life and Health Insurance License Guide
 h1: How to Get a Georgia Life and Health Insurance License
 mark: Georgia
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-27
 summary: The Georgia path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Georgia life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Georgia life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Georgia's pre-licensing is short at 8 hours per line, but its retake rules are strict: a 14-day wait after each of your first two failed attempts and 60 days after that. Exams are given by Pearson VUE.
 short: Georgia license guide
 related: how-to-get-insurance-license

@@ -5,10 +5,19 @@ on:
     branches: [main]
     paths: ['incoming/**', 'functions/**', 'db/**']
   pull_request:
-    paths: ['incoming/**', 'question-bank/**', 'scripts/**', 'site/**', 'functions/**', 'db/**', '.github/workflows/validate-waves.yml']
+    # Data and guide PRs only. Site-code, API and test-script PRs are covered by the browser
+    # workflow, which runs the same fixtures. Draft PRs are skipped until marked ready.
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['incoming/**', 'question-bank/**', 'site/data/**', 'site/content/**', 'site/src/guides/**', 'site/print/**',
+            'scripts/**', '!scripts/test_*', '.github/workflows/validate-waves.yml']
+
+concurrency:
+  group: validate-waves-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,6 +52,7 @@ jobs:
           python3 scripts/test_re.py
           python3 scripts/test_cards.py
           python3 scripts/test_flashcards.py
+          python3 scripts/test_seo_lengths.py
           node scripts/test_securities.cjs
           python3 scripts/test_applicability.py
           python3 scripts/test_official_pass.py
