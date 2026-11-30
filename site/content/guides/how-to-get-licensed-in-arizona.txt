@@ -1,5 +1,5 @@
-title: How to Get a Arizona Life and Health Insurance License | Pass the License
-h1: How to Get a Arizona Life and Health Insurance License
+title: Arizona Life and Health Insurance License Guide
+h1: How to Get an Arizona Life and Health Insurance License
 mark: Arizona
 stage: Getting started
 group: state
@@ -7,7 +7,7 @@ byline: sources
 order: 60
 updated: 2026-11-27
 summary: The Arizona path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Arizona life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get an Arizona life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Arizona allows up to four attempts at an exam within one year. After a fourth failed attempt, you wait a full year before testing again.
 short: Arizona license guide
 related: how-to-get-insurance-license

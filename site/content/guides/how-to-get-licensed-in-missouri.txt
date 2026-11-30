@@ -1,4 +1,4 @@
-title: How to Get a Missouri Life and Health Insurance License | Pass the License
+title: Missouri Life and Health Insurance License Guide
 h1: How to Get a Missouri Life and Health Insurance License
 mark: Missouri
 stage: Getting started
@@ -7,7 +7,7 @@ byline: sources
 order: 60
 updated: 2026-11-27
 summary: The Missouri path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Missouri life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Missouri life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Missouri has no pre-licensing education requirement, so you can go straight to the Pearson VUE exam. Scores are valid for one year.
 short: Missouri license guide
 related: how-to-get-insurance-license

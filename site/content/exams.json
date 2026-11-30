@@ -112,11 +112,13 @@
     },
     "F3": {
      "name": "Investment information, recommendations and records",
+     "short": "Recommendations and Records",
      "count": 25,
      "blurb": "The products and the advice: mutual fund structure and share classes, breakpoints and pricing, variable annuities and variable life, 529 and ABLE plans, suitability and Reg BI, retirement accounts, taxes, transfers, and records."
     },
     "F4": {
      "name": "Transaction instructions and processing",
+     "short": "Transaction Processing",
      "count": 5,
      "blurb": "Getting the order right: purchase and redemption instructions, forward pricing and cutoff times, confirmations and settlement, and handling errors and transfers."
     }
@@ -194,16 +196,19 @@
     },
     "2": {
      "name": "Understanding Products and Their Risks",
+     "short": "Products and Their Risks",
      "count": 33,
      "blurb": "Review the features of securities and investment products, then connect each product with its risks. Practice comparing equity, debt, options and packaged products."
     },
     "3": {
      "name": "Understanding Trading, Customer Accounts and Prohibited Activities",
+     "short": "Trading and Customer Accounts",
      "count": 23,
      "blurb": "Practice trading basics, customer account handling and investor protection. Review how orders and transactions work and recognize prohibited conduct."
     },
     "4": {
      "name": "Overview of the Regulatory Framework",
+     "short": "Regulatory Framework",
      "count": 7,
      "blurb": "Review the organizations and rules that govern the securities industry. Practice registration, qualification and continuing obligations within the regulatory framework."
     }
@@ -284,11 +289,13 @@
     },
     "F3": {
      "name": "Investment information, recommendations and records",
+     "short": "Recommendations and Records",
      "count": 91,
      "blurb": "Connect product features and risks with customer recommendations. Review equities, bonds, municipal securities, options and packaged products, along with investment analysis, taxation, asset transfers and records."
     },
     "F4": {
      "name": "Transaction instructions and processing",
+     "short": "Transaction Processing",
      "count": 14,
      "blurb": "Practice obtaining and verifying instructions, quotes, orders, execution, confirmations and settlement. This function also covers complaints and dispute resolution, plus margin requirements and calculations."
     }
@@ -363,34 +370,42 @@
    "functions": {
     "I": {
      "name": "Regulations of Investment Advisers, Including State-Registered and Federal Covered Advisers",
+     "short": "Investment Adviser Rules",
      "count": 3
     },
     "II": {
      "name": "Regulations of Investment Adviser Representatives",
+     "short": "Investment Adviser Reps",
      "count": 3
     },
     "III": {
      "name": "Regulations of Broker-Dealers",
+     "short": "Broker-Dealer Rules",
      "count": 7
     },
     "IV": {
      "name": "Regulations of Agents of Broker-Dealers",
+     "short": "Broker-Dealer Agent Rules",
      "count": 8
     },
     "V": {
      "name": "Regulations of Securities and Issuers",
+     "short": "Securities and Issuers",
      "count": 5
     },
     "VI": {
      "name": "Remedies and Administrative Provisions",
+     "short": "Remedies and Administration",
      "count": 7
     },
     "VII": {
      "name": "Communication with Customers and Prospects",
+     "short": "Customer Communications",
      "count": 12
     },
     "VIII": {
      "name": "Ethical Practices and Obligations",
+     "short": "Ethics and Obligations",
      "count": 15
     }
    }
@@ -421,18 +436,22 @@
    "functions": {
     "I": {
      "name": "Economic Factors and Business Information",
+     "short": "Economic Factors",
      "count": 20
     },
     "II": {
      "name": "Investment Vehicle Characteristics",
+     "short": "Investment Vehicles",
      "count": 32
     },
     "III": {
      "name": "Client Investment Recommendations and Strategies",
+     "short": "Client Recommendations",
      "count": 39
     },
     "IV": {
      "name": "Laws, Regulations, and Guidelines Including Prohibition on Unethical Business Practices",
+     "short": "Laws, Rules and Ethics",
      "count": 39
     }
    }
@@ -463,18 +482,22 @@
    "functions": {
     "I": {
      "name": "Economic Factors and Business Information",
+     "short": "Economic Factors",
      "count": 8
     },
     "II": {
      "name": "Investment Vehicle Characteristics",
+     "short": "Investment Vehicles",
      "count": 17
     },
     "III": {
      "name": "Client/Customer Investment Recommendations and Strategies",
+     "short": "Client Recommendations",
      "count": 30
     },
     "IV": {
      "name": "Laws, Regulations, and Guidelines Including Prohibition on Unethical Business Practice",
+     "short": "Laws, Rules and Ethics",
      "count": 45
     }
    }

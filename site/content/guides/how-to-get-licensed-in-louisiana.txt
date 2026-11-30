@@ -1,4 +1,4 @@
-title: How to Get a Louisiana Life and Health Insurance License | Pass the License
+title: Louisiana Life and Health Insurance License Guide
 h1: How to Get a Louisiana Life and Health Insurance License
 mark: Louisiana
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-27
 summary: The Louisiana path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Louisiana life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Louisiana life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Louisiana has no pre-licensing education requirement for life or health. Exams are given by PSI at test centers only, and the combined exam costs $58.
 short: Louisiana license guide
 related: how-to-get-insurance-license

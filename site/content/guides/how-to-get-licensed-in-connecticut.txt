@@ -1,4 +1,4 @@
-title: How to Get a Connecticut Life and Health Insurance License | Pass the License
+title: Connecticut Life and Health Insurance License Guide
 h1: How to Get a Connecticut Life and Health Insurance License
 mark: Connecticut
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-27
 summary: The Connecticut path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Connecticut life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Connecticut life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Connecticut requires 20 hours of pre-licensing training for a single line or 40 hours for life and health together. The combined exam is 2.5 hours through Pearson VUE, and results are valid for one year.
 short: Connecticut license guide
 related: how-to-get-insurance-license

@@ -1,12 +1,12 @@
-title: How to Get a Alabama Life and Health Insurance License | Pass the License
-h1: How to Get a Alabama Life and Health Insurance License
+title: Alabama Life and Health Insurance License Guide
+h1: How to Get an Alabama Life and Health Insurance License
 mark: Alabama
 stage: Getting started
 group: state
 order: 60
 updated: 2026-11-27
 summary: The Alabama path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Alabama life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get an Alabama life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Alabama exams are given by the University of Alabama for the Department of Insurance, and a pre-licensing certificate is no longer required. The combined life and health exam is 150 questions in 180 minutes.
 short: Alabama license guide
 related: how-to-get-insurance-license
