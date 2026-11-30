@@ -1750,7 +1750,7 @@ for gl in GLOSSARIES:
         crumbs=crumbs('../', [('glossary/index.html', 'Glossary'), (None, gl['name'])]),
         study_line='Use "Study this card" under any term to practice it as a flashcard.' if any(_study(t) for t in gl['items'][:1]) else '',
         exams_json=e(json.dumps(gl['exams'], separators=(',', ':'))),
-        jump=glossary.jump_html(gl['items']), letters=glossary.letters_html(gl['items'], _study, names, ad),
+        jump=glossary.jump_html(gl['items']), letters=glossary.letters_html(gl['items'], _study, names, ad), tools=glossary.tools_html(gl['exams']),
         topics=glossary.topics_html(gl['groups'], anchors),
         topics_intro=('Grouped by each exam\'s content outline. Pick a term to jump to its definition.' if gl['securities']
                       else 'Grouped the way the exam content is organized. Pick a term to jump to its definition.'),
