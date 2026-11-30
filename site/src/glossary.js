@@ -34,7 +34,8 @@
   }
   html+='<div class="gl-tabs" role="tablist" aria-label="How to browse"><button type="button" role="tab" id="gl-tab-az" aria-controls="gl-az" aria-selected="true">A-Z</button>'+
     '<button type="button" role="tab" id="gl-tab-topics" aria-controls="gl-topics" aria-selected="false" tabindex="-1">By topic</button></div>';
-  tools.innerHTML=html;tools.hidden=false;
+  if(!tools.querySelector('#gl-q'))tools.innerHTML=html; /* the build already renders the tools (issue #968) */
+  tools.hidden=false;
   var box=tools.querySelector('#gl-q'),tabA=tools.querySelector('#gl-tab-az'),tabT=tools.querySelector('#gl-tab-topics');
   [].forEach.call(tools.querySelectorAll('[name=gl-exam]'),function(input){input.checked=input.value===exam;});
   tp.querySelector('h2').hidden=true; /* the tab names this view; the heading stays for readers without scripts */

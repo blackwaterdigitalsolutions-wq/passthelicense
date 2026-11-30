@@ -4,7 +4,7 @@
     <h1>{name} glossary</h1>
     <p class="lede">{count} plain-English definitions for the {scope}, A to Z. {study_line}</p>
   </div>
-  <div class="gl-tools" data-tools hidden></div>
+  <div class="gl-tools" data-tools hidden>{tools}</div><script>document.currentScript.previousElementSibling.hidden=false;</script>
   <div id="gl-az">
     <nav class="gl-jump" aria-label="Jump to a letter">{jump}</nav>
     <p class="gl-count" role="status" aria-live="polite">{count} terms</p>
