@@ -8,7 +8,7 @@ const el=k=>elements[k]||(elements[k]={hidden:true,textContent:'',classList:{tog
 const q={id:'L-001',c:['A','B','C','D'],a:0};
 const ctx=vm.createContext({Date:{now:()=>now},JSON,Math,STATES:{},RUNKEY:'test',BYID:{'L-001':q},fixedSec:'',family:['Life','Health'],exam:'life-health',_resumeTried:{},GEN_IDX:null,genReady:()=>true,
  localStorage:{getItem:()=>stored,setItem:(k,v)=>{stored=v;},removeItem:()=>{stored=null;}},
- run:null,timer:null,opts:{state:''},r:el,$:()=>null,clearInterval(){},setInterval(){return 1;},say(){},view(){},render(){},
+ run:null,timer:null,opts:{state:''},r:el,$:()=>null,clearInterval(){},setInterval(){return 1;},say(){},view(){},render(){},quizToTop(){},
  fmt:s=>String(s),finish(){finished=true;ctx.run.done=true;},histKey:()=>'',historyScope:()=>null,
  resumeScope:()=>({scope:['Life','Health'],note:''})});
 vm.runInContext(block('  function questionStamp(','  function showHomeContinue('),ctx);
