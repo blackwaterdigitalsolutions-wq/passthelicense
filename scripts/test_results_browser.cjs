@@ -58,9 +58,16 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   // 2. missed-question retry from that attempt
   if(await page.locator('[data-act=retry]').isVisible()){
     await page.locator('[data-act=retry]').click();
+    // PR #979: under CI load a Next click can land while the quiz realigns (#933) and not advance.
+    // Answer only an unanswered question, then retry Next until the question number changes or results show.
     for(let i=0;i<10&&!(await page.locator('[data-v=results]').isVisible());i++){
-      const c=page.locator('.choice').first();if(await c.isVisible())await c.click();
-      await page.locator('[data-act=next]').click();}
+      const c=page.locator('.choice').first();if(await c.isVisible()&&await c.getAttribute('aria-disabled')!=='true')await c.click();
+      const was=await page.locator('[data-r=count]').innerText();
+      for(let tries=0;tries<3;tries++){
+        await page.locator('[data-act=next]').click();
+        const moved=await page.waitForFunction(w=>!document.querySelector('[data-v=results]').hidden||document.querySelector('[data-r=count]').textContent!==w,was,{timeout:3000}).then(()=>true,()=>false);
+        if(moved)break;
+      }}
     await page.locator('[data-v=results]').waitFor({state:'visible'});t=await text();
     assert.match(t.rtitle,/retry set/,t.all);assert.ok(!bad.test(t.all),t.all);assert.match(t.rtarget,/not whether you are ready/,t.all);
     await shot('missed-question-retry');

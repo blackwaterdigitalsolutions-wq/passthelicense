@@ -53,9 +53,19 @@ POSTHOG_SCRIPT = ('<!-- PostHog -->\n'
              f"        posthog.init('{POSTHOG_KEY}', {{\n"
              f"            api_host: '{POSTHOG_HOST}',\n"
              "            defaults: '2026-08-30',\n"
+             # Issue #966: no surveys run, so surveys.js (about 39 KB) is not fetched.
+             '            disable_surveys: true,\n'
              '        });\n'
              '    };\n'
-             '    if (!window.ptlConsentRegion) window.ptlPosthogInit();\n'
+             # Issue #966: outside the consent regions PostHog starts once the page has loaded and the
+             # browser is idle (at most 2 s later), so its script does not compete with the page for the
+             # main thread. Its pageview is still sent when it starts. Consent starts (consent.js) stay
+             # immediate, since they already come after the visitor answers the banner.
+             '    window.ptlPosthogSoon = function () {\n'
+             '        var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1); })(function () { window.ptlPosthogInit(); }, { timeout: 2000 }); };\n'
+             "        if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });\n"
+             '    };\n'
+             '    if (!window.ptlConsentRegion) window.ptlPosthogSoon();\n'
              '</script>')
 GA_MEASUREMENT_ID = 'G-2CVVR2BTSH'
 # EEA/UK consent for analytics (issue #853). Two signals, both set before any tracker runs:
