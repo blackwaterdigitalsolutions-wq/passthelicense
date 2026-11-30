@@ -48,7 +48,7 @@ briefs.
   those. Comment when you start and when you finish.
 - Put `Fixes #N` in the PR body (the merged PR closes the issue) and
   never close issues yourself.
-- Keep at most two wave pull requests open at a time.
+- No cap on open wave or content pull requests (Trevor, 2026-11-30).
 - Checks skip draft PRs (saves Actions minutes). If you will keep pushing
   to a PR after opening it, open it as a draft and mark it ready when done.
   For review fixes, convert it to draft, push all the fixes, then mark it

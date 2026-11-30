@@ -185,8 +185,7 @@ this setup; do not duplicate #750's separate Series 65/66 discovery work.
 
 ## Validation and review
 
-Run status.py --guard before content work (Trevor may override the cap for
-an authorized run), validate_wave.py, check_duplicates.py, test_nasaa.py,
+There is no content-PR cap (Trevor, 2026-11-30). Run validate_wave.py, check_duplicates.py, test_nasaa.py,
 test_securities.cjs, existing securities/cards/insurance regressions and
 the full build. test_nasaa.py --browser-fixture DIR builds a temporary site;
 serve DIR/site/dist and run test_nasaa_browser.cjs with PTL_TEST_ORIGIN.

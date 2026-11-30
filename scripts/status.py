@@ -63,7 +63,9 @@ def checks(sha):
     return "FAILED: " + ", ".join(bad) if bad else "green"
 
 
-CONTENT_LIMIT = 2
+# No cap on open content PRs (Trevor, 2026-11-30). --guard still reports the
+# count for older run prompts but always exits 0.
+CONTENT_LIMIT = None
 
 
 def content_pr_numbers(prs):
@@ -71,7 +73,7 @@ def content_pr_numbers(prs):
 
 
 def over_limit(count, limit=CONTENT_LIMIT):
-    return count >= limit
+    return limit is not None and count >= limit
 
 
 def waits_on(pr):
@@ -164,7 +166,7 @@ def main():
     ap.add_argument("--stale-facts", action="store_true",
                     help="print only the stale state facts section (offline); exit 1 if any are stale")
     ap.add_argument("--guard", action="store_true",
-                    help="wave pre-check only: exit 1 when the content PR limit is reached")
+                    help="report open content PRs; always exits 0 (no PR cap since 2026-11-30)")
     a = ap.parse_args()
     if a.stale_facts:
         sys.exit(1 if stale_facts_report() else 0)
@@ -179,7 +181,7 @@ def main():
                   + ", ".join(f"#{n}" for n in nums))
             print("Do not open another content PR. Log the skip and end the run.")
             sys.exit(1)
-        print(f"OK: {len(nums)} content PR(s) open (limit {CONTENT_LIMIT}).")
+        print(f"OK: {len(nums)} content PR(s) open (no cap).")
         sys.exit(0)
     print(f"OPEN PULL REQUESTS ({len(prs)})")
     content = 0
@@ -190,7 +192,7 @@ def main():
         print(f"  #{p['number']} {p['title']} [{p['head']['ref']}] {age}d, "
               f"checks {checks(p['head']['sha'])}, waits on {waits_on(p)}"
               + (" (draft)" if p.get("draft") else ""))
-    print(f"  content PRs open: {content} (limit {CONTENT_LIMIT})"
+    print(f"  content PRs open: {content} (no cap)"
           + (" -- LIMIT REACHED: do not open another content PR" if over_limit(content) else ""))
     answer_length_report()
     card_report()

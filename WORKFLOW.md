@@ -145,10 +145,9 @@ issues in plain language; the agents sort and work them.
 
 ## How a question wave ships
 
-Pre-check (issue #288): before starting a wave, the author runs
-`python3 scripts/status.py --guard`. If it exits non-zero (2 content
-pull requests already open), the author stops, logs the skip in its run
-report, and does not open another pull request.
+No cap on open pull requests (Trevor, 2026-11-30; replaces the two-PR
+pre-check from issue #288). `python3 scripts/status.py --guard` still
+prints how many content pull requests are open, but always exits 0.
 
 1. The author agent (Claude or Codex) creates a branch
    `wave-N-<states>` (e.g. `wave-9-OR-OK-CT`) and
