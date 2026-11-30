@@ -1,4 +1,4 @@
-title: How to Get a West Virginia Life and Health Insurance License | Pass the License
+title: West Virginia Life and Health Insurance License Guide
 h1: How to Get a West Virginia Life and Health Insurance License
 mark: West Virginia
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-28
 summary: The West Virginia path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a West Virginia life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a West Virginia life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: West Virginia requires an approved pre-licensing course before the exam. Life and accident and health are separate Pearson VUE exams of 90 questions each, and you need a 70 to pass.
 short: West Virginia license guide
 related: how-to-get-insurance-license

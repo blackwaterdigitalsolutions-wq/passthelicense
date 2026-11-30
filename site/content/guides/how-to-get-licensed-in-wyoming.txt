@@ -1,4 +1,4 @@
-title: How to Get a Wyoming Life and Health Insurance License | Pass the License
+title: Wyoming Life and Health Insurance License Guide
 h1: How to Get a Wyoming Life and Health Insurance License
 mark: Wyoming
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-28
 summary: The Wyoming path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Wyoming life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Wyoming life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Wyoming's combined life and health exam has 150 questions in 2.5 hours and costs $113 through Pearson VUE. You need 70 percent to pass.
 short: Wyoming license guide
 related: how-to-get-insurance-license

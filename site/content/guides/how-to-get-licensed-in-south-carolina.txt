@@ -1,4 +1,4 @@
-title: How to Get a South Carolina Life and Health Insurance License | Pass the License
+title: South Carolina Life and Health Insurance License Guide
 h1: How to Get a South Carolina Life and Health Insurance License
 mark: South Carolina
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-27
 summary: The South Carolina path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a South Carolina life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a South Carolina life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: South Carolina moved its exams to Pearson VUE in May 2023. The combined life, accident and health exam is 140 questions in 150 minutes, and you can take an exam up to six times in a year.
 short: South Carolina license guide
 related: how-to-get-insurance-license

@@ -1,12 +1,12 @@
-title: How to Get a Idaho Life and Health Insurance License | Pass the License
-h1: How to Get a Idaho Life and Health Insurance License
+title: Idaho Life and Health Insurance License Guide
+h1: How to Get an Idaho Life and Health Insurance License
 mark: Idaho
 stage: Getting started
 group: state
 order: 60
 updated: 2026-11-28
 summary: The Idaho path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Idaho life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get an Idaho life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Idaho gives life and accident and health as separate 2-hour Pearson VUE exams, $65 each. No pre-licensing course is required, and passing results are valid for 180 days.
 short: Idaho license guide
 related: how-to-get-insurance-license

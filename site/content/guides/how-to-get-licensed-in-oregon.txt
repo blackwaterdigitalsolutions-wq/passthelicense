@@ -1,12 +1,12 @@
-title: How to Get a Oregon Life and Health Insurance License | Pass the License
-h1: How to Get a Oregon Life and Health Insurance License
+title: Oregon Life and Health Insurance License Guide
+h1: How to Get an Oregon Life and Health Insurance License
 mark: Oregon
 stage: Getting started
 group: state
 order: 60
 updated: 2026-11-27
 summary: The Oregon path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Oregon life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get an Oregon life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Oregon requires 20 hours of pre-licensing education per line before the exam, and the completion certificate is good for one year. Exams are given by PSI, where you can also be fingerprinted on exam day.
 short: Oregon license guide
 related: how-to-get-insurance-license

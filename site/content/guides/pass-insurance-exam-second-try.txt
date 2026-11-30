@@ -6,7 +6,7 @@ step: 4
 order: 2
 updated: 2026-10-23
 summary: A plain restudy plan built on your score report, several question sources and better test-day habits.
-description: Failed the insurance exam? A step-by-step plan to pass on your second try: pick a retake date, focus on weak sections, use several question sources and fix test-day habits.
+description: Failed the insurance exam? A plan to pass on your second try: pick a retake date, target weak sections, use several question sources, fix test-day habits.
 quick: Give yourself at least a week. Spend about two thirds of your time on the weakest sections from your score report, practice with more than one question source, and do not change answers unless you are sure.
 short: Pass on your second try
 related: failed-insurance-exam-score-report, insurance-exam-week-before

@@ -5,7 +5,7 @@ stage: Getting started
 order: 2
 updated: 2026-11-16
 summary: The whole path from picking a license to your first day selling: course, exam, application, fingerprints, appointment and keeping it active.
-description: How getting an insurance license works, step by step: pre-licensing education, scheduling and passing the state exam, applying, fingerprints and background checks, company appointments, and continuing education.
+description: How to get an insurance license, step by step: pre-licensing, the state exam, applying, fingerprints, company appointments and continuing education.
 quick: Pick your license, finish any course your state requires, schedule and pass the state exam, apply for the license (usually online through NIPR), complete fingerprints if your state requires them, then get appointed by the insurance company you will sell for. The exam is only one step, and the details change by state.
 cover: photo
 short: How licensing works

@@ -5,7 +5,7 @@ stage: Getting started
 order: 5
 updated: 2026-11-27
 summary: How the Life and Health and Property and Casualty exams compare, what each one covers, how hard they are, and which one you need.
-description: Life and Health or Property and Casualty? What each insurance exam covers, how the two compare on length and content using Texas as an official example, how hard they are, and which one fits the job you want.
+description: Life and Health or Property and Casualty? What each exam covers, how they compare on length and difficulty, and which one fits the job you want.
 quick: Life and Health covers life insurance, annuities and health coverage. Property and Casualty covers insurance on things and liability, like home, auto and business. The exams are built the same way, with a general part and a state law part, so the better question is which one your job needs first. States set their own question counts, passing scores and fees.
 cover: photo
 short: Life and Health vs Property and Casualty

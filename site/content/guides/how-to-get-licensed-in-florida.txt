@@ -1,4 +1,4 @@
-title: How to Get a Florida Life and Health Insurance License | Pass the License
+title: Florida Life and Health Insurance License Guide
 h1: How to Get a Florida Life and Health Insurance License
 mark: Florida
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-27
 summary: The Florida path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Florida life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Florida life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Florida's 2-15 Health and Life (including Annuities and Variable Contracts) license requires 60 hours of approved pre-licensing study. The exam is taken in person at a Pearson VUE test center, and a passing score is good for one year.
 short: Florida license guide
 related: how-to-get-insurance-license
