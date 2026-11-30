@@ -1,4 +1,4 @@
-title: What to Expect on Insurance Exam Day: Check-In, ID and Results | Pass the License
+title: Insurance Exam Day: Check-In, ID Rules and Results | Pass the License
 h1: What to Expect on Insurance Exam Day: Check-In, ID and Results
 mark: Exam Day
 stage: Exam week
@@ -6,7 +6,7 @@ step: 2
 order: 2
 updated: 2026-10-23
 summary: Check-in, ID, what is allowed in the room, and when you get results at Pearson VUE, PSI and Prometric.
-description: What happens on insurance exam day at Pearson VUE, PSI and Prometric: arrival, ID rules, check-in, what is allowed in the testing room, online proctoring, and when you get results.
+description: Insurance exam day at Pearson VUE, PSI and Prometric: arrival, ID rules, check-in, what the testing room allows, online proctoring and results.
 quick: Arrive about 30 minutes early with the ID your handbook asks for, in the exact name on your registration. Everything personal goes in a locker. At a test center you usually see pass or fail on screen right at the end.
 short: What to expect on exam day
 next: failed-insurance-exam-score-report

@@ -1,12 +1,12 @@
-title: How to Get a Illinois Life and Health Insurance License | Pass the License
-h1: How to Get a Illinois Life and Health Insurance License
+title: Illinois Life and Health Insurance License Guide
+h1: How to Get an Illinois Life and Health Insurance License
 mark: Illinois
 stage: Getting started
 group: state
 order: 60
 updated: 2026-11-27
 summary: The Illinois path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Illinois life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get an Illinois life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Illinois splits each line into two Pearson VUE exams, a General exam and a State exam, and you must pass both within 90 days of each other. Pre-licensing is 20 hours per line, with part of it in a classroom.
 short: Illinois license guide
 related: how-to-get-insurance-license

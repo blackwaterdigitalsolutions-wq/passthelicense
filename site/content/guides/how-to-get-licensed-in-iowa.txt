@@ -1,12 +1,12 @@
-title: How to Get a Iowa Life and Health Insurance License | Pass the License
-h1: How to Get a Iowa Life and Health Insurance License
+title: Iowa Life and Health Insurance License Guide
+h1: How to Get an Iowa Life and Health Insurance License
 mark: Iowa
 stage: Getting started
 group: state
 order: 60
 updated: 2026-11-27
 summary: The Iowa path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Iowa life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get an Iowa life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Iowa gives life and accident and health as separate 2-hour Pearson VUE exams, $44 each. After you pass, you have 90 days to complete your application.
 short: Iowa license guide
 related: how-to-get-insurance-license

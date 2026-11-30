@@ -1,4 +1,4 @@
-title: How to Get a Rhode Island Life and Health Insurance License | Pass the License
+title: Rhode Island Life and Health Insurance License Guide
 h1: How to Get a Rhode Island Life and Health Insurance License
 mark: Rhode Island
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-28
 summary: The Rhode Island path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Rhode Island life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Rhode Island life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Rhode Island's life and health exams are given by Pearson VUE and cost $80 each, with the second exam free when booked back to back. You need a 70 to pass, and no pre-licensing course is required.
 short: Rhode Island license guide
 related: how-to-get-insurance-license

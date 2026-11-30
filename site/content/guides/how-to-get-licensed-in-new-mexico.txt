@@ -1,4 +1,4 @@
-title: How to Get a New Mexico Life and Health Insurance License | Pass the License
+title: New Mexico Life and Health Insurance License Guide
 h1: How to Get a New Mexico Life and Health Insurance License
 mark: New Mexico
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-28
 summary: The New Mexico path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a New Mexico life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a New Mexico life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: New Mexico's life and health exams are given by PSI at a test center or online, and each costs $75. You need 70 percent to pass, and no pre-licensing course is required.
 short: New Mexico license guide
 related: how-to-get-insurance-license

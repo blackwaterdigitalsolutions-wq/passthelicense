@@ -6,7 +6,7 @@ step: 1
 order: 1
 updated: 2026-10-23
 summary: Light review, final practice tests, ID and logistics, and a printable night-before checklist.
-description: What to do the week before your insurance licensing exam: light review, final practice tests, confirm your ID and appointment, build a dump sheet, and a printable night-before checklist.
+description: The week before your insurance exam: light review, final practice tests, confirm your ID and appointment, build a dump sheet, and a night-before checklist.
 quick: Do not try to relearn the book. Review your weak spots, take one or two timed practice tests, confirm your appointment and ID early in the week, and keep the day before light so you go in rested.
 short: The week before your exam
 next: insurance-exam-day-what-to-expect

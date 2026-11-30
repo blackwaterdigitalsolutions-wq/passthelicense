@@ -1,4 +1,4 @@
-title: How to Get a North Dakota Life and Health Insurance License | Pass the License
+title: North Dakota Life and Health Insurance License Guide
 h1: How to Get a North Dakota Life and Health Insurance License
 mark: North Dakota
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-28
 summary: The North Dakota path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a North Dakota life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a North Dakota life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: North Dakota's life and health exams are given by PSI at test centers and cost $67 each. A passing score is valid for one year, and you can retest as many times as you need.
 short: North Dakota license guide
 related: how-to-get-insurance-license

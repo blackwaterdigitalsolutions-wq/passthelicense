@@ -1,4 +1,4 @@
-title: How to Get a Delaware Life and Health Insurance License | Pass the License
+title: Delaware Life and Health Insurance License Guide
 h1: How to Get a Delaware Life and Health Insurance License
 mark: Delaware
 stage: Getting started
@@ -6,7 +6,7 @@ group: state
 order: 60
 updated: 2026-11-28
 summary: The Delaware path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Delaware life and health insurance license: pre-licensing education, the state exam and fees, fingerprints, applying for the license, and renewal, with every fact linked to an official source.
+description: How to get a Delaware life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
 quick: Delaware's insurance exams are given by Pearson VUE for $90. No pre-licensing education is required, and if you fail one part you retake only that part.
 short: Delaware license guide
 related: how-to-get-insurance-license
