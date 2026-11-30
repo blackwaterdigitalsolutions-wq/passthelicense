@@ -27,8 +27,8 @@ banks omit it).
 | National cards N | `FC_RE_N.csv` | `fc-re-N` |
 | State cards wave N | `FC_RE_Wave_N_<ST-ST>.csv` | `fc-re-wave-N-<ST-ST>` |
 
-`scripts/status.py` counts `re-` and `fc-` branches toward the two-open content
-PR cap. Validator, duplicate scan, merger, `wave_context.py --exam RE`,
+`scripts/status.py` counts `re-` and `fc-` branches as content PRs (there is no
+cap on them, Trevor 2026-11-30). Validator, duplicate scan, merger, `wave_context.py --exam RE`,
 `check_sources.py` and `status.py` all read the registry.
 
 ## Row rules
@@ -66,7 +66,6 @@ their own single-exam definitions instead.
 
 ## Checks
 
-    python3 scripts/status.py --guard
     python3 scripts/validate_wave.py
     python3 scripts/check_duplicates.py
     python3 scripts/test_re.py

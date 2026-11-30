@@ -133,7 +133,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   assert.ok(!(await summary()).includes('New York law'));
   // Failed state load cannot leave a stale concrete preview from the prior selection.
   await go('/property-casualty-practice-test.html');
-  await page.route('**/assets/q-state-NY.js',r=>r.abort());
+  await page.route('**/assets/q-state-NY.js{,?*}',r=>r.abort());
   await customize(page);await page.locator('[data-key=state]').selectOption('NY');
   await page.locator('[data-r=loaderr]').waitFor({state:'visible'});
   assert.match(await summary(),/State questions could not load/);
