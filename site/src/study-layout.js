@@ -8,22 +8,7 @@
     if(!inner)return;
     var printPreview=false,moved=[],state=layout.getAttribute('data-study-layout')==='state';
     if(state){
-      var facts=layout.querySelector('#licensing .facts'),brief=document.createElement('section');
-      brief.className='rail-facts';
-      if(facts){
-        var heading=document.createElement('h2');heading.textContent='Licensing at a glance';brief.appendChild(heading);
-        var dl=document.createElement('dl');
-        facts.querySelectorAll(':scope > div').forEach(function(row){
-          var dt=row.querySelector('dt'),dd=row.querySelector('dd');
-          if(!dt||!dd||['Exam provider','Exam fee','Passing score','Retakes'].indexOf(dt.textContent.trim())===-1)return;
-          var item=document.createElement('div'),term=document.createElement('dt'),value=document.createElement('dd');
-          term.textContent=dt.textContent;value.textContent=dd.childNodes[0]?dd.childNodes[0].textContent:dd.textContent;
-          item.appendChild(term);item.appendChild(value);dl.appendChild(item);
-        });
-        brief.appendChild(dl);
-        var link=document.createElement('a');link.href='#licensing';link.textContent='Full licensing facts and sources';brief.appendChild(link);
-        inner.appendChild(brief);
-      }
+      // No facts summary here: the licensing facts table is on the page itself (issue #935).
       layout.querySelectorAll('.onpage,.xlink,#licensing .olinks,#licensing .sources').forEach(function(node){
         var marker=document.createComment('study rail return');node.parentNode.insertBefore(marker,node);
         moved.push({node:node,marker:marker});
