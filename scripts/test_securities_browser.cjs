@@ -36,7 +36,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     assert.ok((await page.locator('[data-r=brkcard]').innerText()).includes('F1'));
     // A thin function disables full sets, while shorter practice remains usable.
     await page.evaluate(()=>localStorage.clear());
-    await page.route('**/q-series-6.js',async route=>{
+    await page.route('**/q-series-6.js{,?*}',async route=>{
       const response=await route.fetch(),text=await response.text();
       const start=text.indexOf('concat(')+7,end=text.lastIndexOf(');');
       const qs=JSON.parse(text.slice(start,end)).filter(q=>q.id!=='S6-050');
@@ -47,7 +47,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.locator('[data-act=start]').click();run=await saved();
     assert.equal(run.qs.length,10);assert.equal(run.lim,0);
     // Function study pages (issue #437): linked from the hub and Study topics, scoped quiz, sources in the study list.
-    await page.unroute('**/q-series-6.js');
+    await page.unroute('**/q-series-6.js{,?*}');
     await page.goto(origin+'/series-6-practice-test.html');
     assert.equal(await page.locator('.fnlist a').count(),4);
     await page.goto(origin+'/topics.html');
@@ -77,7 +77,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     for(const section of ['1','2','3','4'])assert.ok((await page.locator('[data-r=brkcard]').innerText()).includes('SIE / '+section));
     await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
     await page.evaluate(()=>localStorage.clear());
-    await page.route('**/q-sie.js',async route=>{
+    await page.route('**/q-sie.js{,?*}',async route=>{
       const response=await route.fetch(),text=await response.text();
       const qs=JSON.parse(text.slice(text.indexOf('concat(')+7,text.lastIndexOf(');'))).filter(q=>q.id!=='SIE-075');
       await route.fulfill({response,body:'window.QUESTIONS=(window.QUESTIONS||[]).concat('+JSON.stringify(qs)+');'});
@@ -86,7 +86,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     assert.ok(await page.locator('[data-key=count] [data-val=full]').isDisabled());
     await seg('count','10');await seg('mode','exam');await seg('timer','on');await page.locator('[data-act=start]').click();
     assert.equal((await saved()).lim,840,'10 SIE questions use the labeled proportional allowance');
-    await page.unroute('**/q-sie.js');
+    await page.unroute('**/q-sie.js{,?*}');
     // All four section routes: phone layout, keyboard start, section-only draws and reload.
     await page.goto(origin+'/sie-practice-test.html');
     const sectionRoutes=await page.locator('.fnlist a').evaluateAll(as=>as.map(a=>a.getAttribute('href')+'.html'));
@@ -173,7 +173,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
     }
     await page.evaluate(()=>localStorage.clear());
-    await page.route('**/q-series-7.js',async route=>{
+    await page.route('**/q-series-7.js{,?*}',async route=>{
       const response=await route.fetch(),text=await response.text();
       const qs=JSON.parse(text.slice(text.indexOf('concat(')+7,text.lastIndexOf(');'))).filter(q=>q.id!=='S7-125');
       await route.fulfill({response,body:'window.QUESTIONS=(window.QUESTIONS||[]).concat('+JSON.stringify(qs)+');'});
@@ -182,7 +182,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     assert.ok(await page.locator('[data-key=count] [data-val=full]').isDisabled());
     await seg('count','10');await seg('mode','exam');await seg('timer','on');await page.locator('[data-act=start]').click();
     assert.equal((await saved()).lim,1080);
-    await page.unroute('**/q-series-7.js');
+    await page.unroute('**/q-series-7.js{,?*}');
     // #652: every S7 function uses its own pool, sources, clock and saved run.
     await page.goto(origin+'/series-7-practice-test.html');
     const s7Routes=await page.locator('.fnlist a').evaluateAll(as=>as.map(a=>a.getAttribute('href')+'.html'));

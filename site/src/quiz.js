@@ -6,6 +6,9 @@
    Mount points: <div data-quiz data-lines="Life,Health" [data-state="WV"] [data-sec="Annuities"] [data-title="..."]> */
 (function(){
   var L=['A','B','C','D'];
+  // Data files named in the browser carry their content version (issue #967): build.py writes the
+  // window.PTL_V map of every q-*.js into the top of this file, so these URLs can be cached for a year.
+  function assetSrc(n){var v=window.PTL_V&&window.PTL_V[n];return '/assets/'+n+(v?'?v='+v:'');}
   var CONTACT='hello@passthelicense.com';
   var EMAIL_ENDPOINT=(window.PTL_EMAIL_ENDPOINT||''); // set by build.py; empty = mailto fallback (issue #91)
   var FEEDBACK_ENDPOINT=(window.PTL_FEEDBACK_ENDPOINT||'');
@@ -55,7 +58,7 @@
       var d0=null;try{d0=JSON.parse(localStorage.getItem(k)||'null');}catch(e){}
       if(d0&&Number.isFinite(d0.at)&&d0.at<=t0+300000&&t0-d0.at<=30*864e5)keys.push(k);}}}catch(e){return;}
     if(!keys.length)return;
-    var script=document.createElement('script');script.src='/assets/q-resume-index.js';
+    var script=document.createElement('script');script.src=assetSrc('q-resume-index.js');
     script.onload=function(){
       var index=window.PTL_RESUME_INDEX;if(!index)return;
       var now=Date.now(),best=null;
@@ -323,7 +326,7 @@
       if(_stateLoading[code]){_stateLoading[code].push(cb);return;}
       _stateLoading[code]=[cb];
       var el=document.createElement('script');
-      el.src='/assets/q-state-'+code+'.js';
+      el.src=assetSrc('q-state-'+code+'.js');
       el.onload=function(){refreshPools();var cbs=_stateLoading[code];delete _stateLoading[code];cbs.forEach(function(f){f(stateLoaded(code)?null:code);});};
       el.onerror=function(){var cbs=_stateLoading[code];delete _stateLoading[code];cbs.forEach(function(f){f(code);});};
       document.head.appendChild(el);
@@ -335,7 +338,7 @@
       if(_generalLoading){_generalLoading.push(cb);return;}
       _generalLoading=[cb];
       var el=document.createElement('script');
-      el.src='/assets/q-'+exam+'.js';
+      el.src=assetSrc('q-'+exam+'.js');
       function done(err){var cbs=_generalLoading;_generalLoading=null;cbs.forEach(function(f){f(err);});}
       el.onload=function(){refreshPools();done(genReady()?null:'general');};
       el.onerror=function(){done('general');};

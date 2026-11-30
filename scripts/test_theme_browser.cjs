@@ -44,8 +44,8 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     assert.ok(ratio(bubble.fg,bubble.bg)>=4.5,kind+' answer contrast in manual dark: '+JSON.stringify(bubble));
   }
   assert.equal(await page.evaluate(()=>{
-    const script=document.querySelector('script[src$="/theme.js"]');
-    const css=document.querySelector('link[href$="/site.css"]');
+    const script=document.querySelector('script[src*="/theme.js"]');
+    const css=document.querySelector('link[href*="/site.css"]');
     return !!(script.compareDocumentPosition(css)&Node.DOCUMENT_POSITION_FOLLOWING);
   }),true,'theme script runs before stylesheet and first paint');
   const openAppearance=async()=>{if(!await page.locator('.appearance-nav').evaluate(el=>el.open))await page.locator('.appearance-nav > summary').click();};

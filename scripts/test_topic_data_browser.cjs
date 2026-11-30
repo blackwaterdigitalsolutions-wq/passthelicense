@@ -18,7 +18,7 @@ const OWN='/topics/life-annuities.html',OTHER='/topics/life-policy-types.html';
   for(const path of ['/','/topics/life-annuities.html','/life-health-practice-test.html','/life-insurance-practice-test.html',
     '/states/new-york-life-and-health-practice-exam.html','/property-casualty-practice-test.html','/topics.html']){
     const res=await page.goto(origin+path);const html=await res.text();
-    const tags=[...html.matchAll(/<script\b[^>]*\bsrc="(\/|\.\.\/)?(?:\.\.\/)*assets\/(?:quiz|q-[^"]*)\.js"[^>]*>/g)].map(m=>m[0]);
+    const tags=[...html.matchAll(/<script\b[^>]*\bsrc="(\/|\.\.\/)?(?:\.\.\/)*assets\/(?:quiz|q-[^"?]*)\.js(?:\?v=[0-9a-f]+)?"[^>]*>/g)].map(m=>m[0]);
     assert.ok(tags.some(t=>/assets\/quiz\.js/.test(t)),path+' loads quiz.js');
     for(const t of tags)assert.match(t,/\sdefer[\s>]/,path+' script not deferred: '+t);
   }
@@ -108,36 +108,36 @@ const OWN='/topics/life-annuities.html',OTHER='/topics/life-policy-types.html';
   // 7. If the lazy file cannot load, the saved run is kept and a retry is offered.
   await go(OWN);
   await page.evaluate(d=>localStorage.setItem('ptl-run:'+location.pathname,JSON.stringify(d)),fixture(items));
-  await page.route('**/assets/q-life-health.js',r=>r.abort());
+  await page.route('**/assets/q-life-health.js{,?*}',r=>r.abort());
   await page.reload();await page.locator('[data-act=resume-retry]').waitFor({state:'visible'});
   assert.ok(await key(),'saved run kept after a failed load');
-  await page.unroute('**/assets/q-life-health.js');
+  await page.unroute('**/assets/q-life-health.js{,?*}');
   await page.locator('[data-act=resume-retry]').click();await page.locator('[data-act=resume]').waitFor({state:'visible'});
 
   // 8. Topic file or q-meta.js fail to load: explicit failure message, no inert Start button, no page error.
   await page.evaluate(()=>localStorage.clear());
-  await page.route('**/assets/q-topic-life-annuities.js',r=>r.abort());
+  await page.route('**/assets/q-topic-life-annuities.js{,?*}',r=>r.abort());
   await page.goto(origin+OWN);
   await page.locator('[data-quiz] [role=alert]').waitFor();
   assert.match(await page.locator('[data-quiz]').innerText(),/questions could not load/);
   assert.equal(await page.locator('[data-act=start]').count(),0);
-  await page.unroute('**/assets/q-topic-life-annuities.js');
-  await page.route('**/assets/q-meta.js',r=>r.abort());
+  await page.unroute('**/assets/q-topic-life-annuities.js{,?*}');
+  await page.route('**/assets/q-meta.js{,?*}',r=>r.abort());
   await page.goto(origin+OWN);
   await page.locator('[data-act=start]').waitFor();
   await page.locator('[data-act=start]').click();
   await page.locator('[data-v=quiz]').waitFor({state:'visible'});
-  await page.unroute('**/assets/q-meta.js');
+  await page.unroute('**/assets/q-meta.js{,?*}');
 
   // 9. A slow topic file: the server-rendered loading message stays until the deferred scripts have run,
   // then the quiz mounts normally.
-  await page.route('**/assets/q-topic-life-annuities.js',async r=>{await new Promise(f=>setTimeout(f,1500));r.continue();});
+  await page.route('**/assets/q-topic-life-annuities.js{,?*}',async r=>{await new Promise(f=>setTimeout(f,1500));r.continue();});
   const nav=page.goto(origin+OWN,{waitUntil:'commit'});
   await page.locator('[data-quiz] .quiz-loading').waitFor();
   assert.match(await page.locator('[data-quiz]').innerText(),/Loading practice test/);
   await nav;await page.locator('[data-act=start]').waitFor();
   assert.equal(await page.locator('[data-quiz] .quiz-loading').count(),0);
-  await page.unroute('**/assets/q-topic-life-annuities.js');
+  await page.unroute('**/assets/q-topic-life-annuities.js{,?*}');
 
   assert.deepEqual(errors,[]);
   await browser.close();
