@@ -32,17 +32,17 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
   const path='/life-health-practice-test.html';
   // No engine: the server-rendered loading/recovery text is still available.
-  await page.route('**/assets/quiz.js',r=>r.abort());
+  await page.route('**/assets/quiz.js{,?*}',r=>r.abort());
   await page.goto(origin+path);
   assert.match(await page.locator('[data-quiz]').innerText(),/reload this page/);
   assert.equal(await page.locator('[data-quiz] a[href=""]').count(),1);
-  await page.unroute('**/assets/quiz.js');
+  await page.unroute('**/assets/quiz.js{,?*}');
   // No general bank: quiz.js renders an explicit failure instead of an inert Start button.
-  await page.route('**/assets/q-life-health.js',r=>r.abort());
+  await page.route('**/assets/q-life-health.js{,?*}',r=>r.abort());
   await page.reload();
   await page.locator('[data-quiz]').filter({hasText:/questions could not load/}).waitFor(); // quiz.js draws the failure after the asset request fails (#676)
   assert.match(await page.locator('[data-quiz]').innerText(),/questions could not load/);
-  await page.unroute('**/assets/q-life-health.js');
+  await page.unroute('**/assets/q-life-health.js{,?*}');
   // JavaScript disabled: an explanation appears in the page HTML.
   const off=await browser.newContext({javaScriptEnabled:false});
   const nojs=await off.newPage();await nojs.goto(origin+path);
@@ -52,12 +52,12 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   p.on('pageerror',e=>errors.push(e.message));
   await p.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
   // State asset failures retain their retry/selection guidance.
-  await p.route('**/assets/q-state-CA.js',r=>r.abort());
+  await p.route('**/assets/q-state-CA.js{,?*}',r=>r.abort());
   await p.goto(origin+'/states/california-life-and-health-practice-exam.html');
   await p.locator('[data-act=start]').click();
   await p.locator('[data-r=loaderr]').waitFor({state:'visible'});
   assert.match(await p.locator('[data-r=loaderr]').innerText(),/try again/);
-  await p.unroute('**/assets/q-state-CA.js');
+  await p.unroute('**/assets/q-state-CA.js{,?*}');
   await p.goto(origin+path);
   let feedbackMode='fail',newsletterMode='invalid',reportPayload=null;
   await p.route('**/api/feedback',async r=>{
