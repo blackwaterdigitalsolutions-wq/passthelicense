@@ -111,7 +111,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   }
   // A thin NASAA section disables a full set without borrowing from other exams.
   await page.evaluate(()=>localStorage.clear());
-  await page.route('**/q-series-65.js',async route=>{
+  await page.route('**/q-series-65.js{,?*}',async route=>{
    const response=await route.fetch(),body=await response.text(),start=body.indexOf('concat(')+7;
    const qs=JSON.parse(body.slice(start,body.lastIndexOf(');'))).filter(q=>q.sec!=='IV');
    await route.fulfill({response,body:'window.QUESTIONS='+JSON.stringify(qs)+';'});

@@ -21,6 +21,7 @@ import guide_thumbs
 import securities
 import realestate
 import jsmin
+import asset_version
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
@@ -2077,6 +2078,17 @@ CSP_DIRECTIVES = [
     ("frame-ancestors", "'none'"),
     ("upgrade-insecure-requests", ""),
 ]
+# Issue #967: every /assets file gets a content version (?v=<hash>) in every URL that names it, so
+# /assets can be cached for a year as immutable. Runs after all pages and assets are written.
+ASSET_VERSIONS = asset_version.version_assets(DIST)
+def _av(n):
+    return f"/assets/{n}?v={ASSET_VERSIONS[n]}"
+# Early Hints (on in Cloudflare): Pages sends these Link headers early for pages. Fonts need crossorigin,
+# so Pages would not generate them from the HTML preload tags; listing them here covers both. The two
+# fonts are the ones FONTS preloads in every page head.
+EARLY_HINTS = ", ".join([f"<{_av('site.css')}>; rel=preload; as=style"] +
+                        [f"<{_av('fonts/' + f)}>; rel=preload; as=font; type=\"font/woff2\"; crossorigin"
+                         for f in ('lexend-400.woff2', 'bricolage-grotesque-800.woff2')])
 headers_content = (
     "/*\n"
     "  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload\n"
@@ -2086,6 +2098,15 @@ headers_content = (
     "  Permissions-Policy: geolocation=(), microphone=(), camera=()\n"
     "  Cross-Origin-Opener-Policy: same-origin\n"
     "  Content-Security-Policy: " + "; ".join(f"{k} {v}".strip() for k, v in CSP_DIRECTIVES) + ";\n"
+    "  Link: " + EARLY_HINTS + "\n"
+    # Versioned assets: a year, immutable (a new version is a new URL). Pages are not matched here and keep
+    # Cloudflare's default revalidation. Share images and guide PDFs are linked by plain URL from outside,
+    # so they are not versioned and get a day instead.
+    "\n/assets/*\n"
+    "  ! Link\n"
+    "  Cache-Control: public, max-age=31536000, immutable\n"
+    + "".join(f"\n{path}\n  ! Cache-Control\n  Cache-Control: public, max-age=86400\n"
+              for path in ('/assets/og/*', '/assets/og-image.png', '/assets/guides/*')) +
     "\n/sw.js\n"
     "  Cache-Control: no-cache\n"
     "\n/site.webmanifest\n"

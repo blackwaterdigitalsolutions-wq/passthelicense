@@ -22,6 +22,9 @@
   var SWIPE=80,MAX_HIST=60;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // State card files carry their content version (issue #967): build.py writes the window.PTL_V map of
+  // every q-*.js into the top of this file. SRC (from the page) is already versioned.
+  function assetSrc(n){var v=window.PTL_V&&window.PTL_V[n];return '/assets/'+n+(v?'?v='+v:'');}
   function load(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
   function save(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -98,7 +101,7 @@
     }
     if((window.FCS&&window.FCS[key])||stateCache[code]){done();return;}
     var sc=document.createElement('script');
-    sc.src=SRC.replace(/q-fc-([a-z0-9-]+)\.js$/,'q-fc-$1-'+code+'.js');
+    sc.src=assetSrc(SRC.split('?')[0].replace(/^.*\/q-fc-([a-z0-9-]+)\.js$/,'q-fc-$1-'+code+'.js'));
     sc.onload=done;sc.onerror=function(){opts.st='';rebuild(null);then(true);};
     document.head.appendChild(sc);
   }

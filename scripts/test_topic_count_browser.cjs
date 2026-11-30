@@ -9,7 +9,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   for(const size of [6,10,20,25,30]){
-    await page.route('**/assets/q-topic-life-annuities.js',async route=>{
+    await page.route('**/assets/q-topic-life-annuities.js{,?*}',async route=>{
       const response=await route.fetch();
       await route.fulfill({response,body:(await response.text())+';window.QUESTIONS=Array.from({length:'+size+'},(_,i)=>Object.assign({},window.QUESTIONS[0],{id:"topic-fixture-"+i}));'});
     });
@@ -32,7 +32,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-run:'+location.pathname)).qs.length),expected);
       await page.locator('[data-act=quit]').click();
     }
-    await page.unroute('**/assets/q-topic-life-annuities.js');
+    await page.unroute('**/assets/q-topic-life-annuities.js{,?*}');
   }
   assert.deepEqual(errors,[]);await browser.close();
   console.log('Topic count browser checks passed: options, keyboard, summary, started/saved count and phone layout.');
