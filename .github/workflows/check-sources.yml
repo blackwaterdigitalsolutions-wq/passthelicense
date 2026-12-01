@@ -34,5 +34,5 @@ jobs:
           if [ -n "$n" ]; then
             gh issue comment "$n" --body-file source-report.md
           else
-            gh issue create --title "Broken source links" --label source-check --label claude --body-file source-report.md
+            gh issue create --title "Broken source links" --label source-check --label for-claude --body-file source-report.md
           fi
