@@ -212,17 +212,17 @@
   },
   "IN": {
    "name": "Indiana",
-   "license_name": "",
+   "license_name": "Broker",
    "vendor": "Pearson VUE",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/programs",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 50,
+   "time_minutes": 240,
+   "passing": "Scaled 75",
+   "fee": "$55",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/091500.pdf",
+   "notes": "Indiana issues a broker license (no salesperson license). Broker exam: 145 total questions in 240 minutes, made up of 80 national and 50 state scored items (state outline 5 + 9 + 12 + 17 + 7) plus pretest items; scaled passing score 75. Fee $55. Results valid for one year. Candidate handbook March 2025; outlines effective 3/1/2025 (Pearson 091501)."
   },
   "IA": {
    "name": "Iowa",
