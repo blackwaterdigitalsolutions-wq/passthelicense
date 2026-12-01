@@ -202,13 +202,13 @@
    "vendor": "PSI",
    "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": 210,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.psiexams.com/test-takers/ilrep/",
-   "notes": "Illinois entry license is the broker license. Counts and fee not on the page checked; passing score varies, see the handbook."
+   "national_scored": 100,
+   "state_scored": 40,
+   "time_minutes": 240,
+   "passing": "70% national, 75% state",
+   "fee": "$58",
+   "source": "https://test-takers.psiexams.com/api/content/bulletin/6251",
+   "notes": "Broker exam: national portion 100 items in 150 minutes (70%), state portion 40 items in 90 minutes (75%); 5-10 unscored items may be added. Up to four attempts in the 2-year eligibility period; retake only the failed portion. PSI handbook dated 6/24/2026."
   },
   "IN": {
    "name": "Indiana",
