@@ -1262,7 +1262,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .cs-item dt{font-weight:700}
 .cs-item dd{margin:0;overflow-wrap:anywhere}
 .cs-src{font-size:13px;color:var(--muted)}
-.cs-sub,.cs-mark,.cs-url{display:none}
+.cs-sub,.cs-mark,.cs-url,.cs-pcols{display:none}
 .cs-foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:8px 0 0}
 .cs-foot p{margin:0}
 @page cheat{size:Letter;margin:8mm 9mm}
@@ -1280,8 +1280,14 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
   .cs .cs-title{margin:0;font-family:var(--head);font-weight:800;font-size:15pt;letter-spacing:-.02em;color:#fff!important}
   .cs .cs-sub{display:flex!important;justify-content:space-between;gap:12px;margin:0 0 7px;padding:3px 12px;font-size:7pt;color:#525b78!important;background-color:#eef1f8!important;border-radius:0 0 5px 5px}
   .cs .cs-sub strong{color:#1d2b6b!important}
-  .cs-cols{columns:3!important;column-gap:16px;column-fill:balance;font-size:8.3pt;line-height:1.3}
-  .cs .cs-cols{column-rule:.5pt solid #d9deea}
+  /* Issue #999: print uses three columns split by the build (.cs-pcols), not CSS multi-column balancing,
+     which clipped an entry at a column edge in some print setups. The screen list is hidden in print. */
+  .cs .cs-cols{display:none!important}
+  .cs .cs-pcols{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;font-size:8.3pt;line-height:1.26}
+  .cs-pcol{padding:0 8px;min-width:0}
+  .cs-pcol:first-child{padding-left:0}
+  .cs-pcol:last-child{padding-right:0}
+  .cs .cs-pcol+.cs-pcol{border-left:.5pt solid #d9deea!important}
   .cs-sec{margin:0 0 6px;break-inside:auto}
   .cs .cs-sec h2{font-family:var(--head);font-weight:800;font-size:9.4pt;letter-spacing:-.01em;margin:0 0 4px;padding:2px 6px 2px 7px;border:0!important;border-left:3pt solid #ffe14d!important;background-color:#1d2b6b!important;color:#fff!important;border-radius:2px;break-after:avoid}
   .cs-item{margin:0 0 3.5px;break-inside:avoid}
