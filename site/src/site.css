@@ -1311,3 +1311,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
   .home-lower .home-guides-col{grid-area:guides;padding-top:6px}
   .home-guides-col .home-guides{grid-template-columns:1fr;gap:10px}
 }
+/* real estate national exam: state picker above the quiz (#918) */
+.re-picker{margin:18px 0;padding:18px}
+.re-picker .l{display:block;font-size:15px;font-weight:700;margin-bottom:8px}
+.re-picker .note:empty{display:none}

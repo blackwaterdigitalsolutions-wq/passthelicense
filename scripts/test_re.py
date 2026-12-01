@@ -222,7 +222,8 @@ class RealEstate(unittest.TestCase):
         if fixture:
             write(target / 'site/data/RE_General_Bank.csv', general_rows(), banks.RE_GENERAL_HEADERS, reviewed=False)
             write(target / 'site/data/RE_State_Questions.csv', state_rows(), banks.RE_STATE_HEADERS, reviewed=False)
-        subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+        env = {k: v for k, v in os.environ.items() if k != 'PTL_PREVIEW_RE'}
+        subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL, env=env)
         dist = target / 'site/dist'
         return sorted(str(p.relative_to(dist)) for p in dist.rglob('*') if p.is_file()), dist
 
@@ -238,5 +239,99 @@ class RealEstate(unittest.TestCase):
         self.assertNotIn('RE-001', (full / 'assets' / 'q-resume-index.js').read_text())
 
 
+def preview_build(target):
+    """Copy site/ and build it with the real estate preview switch on (#918). Returns the dist path."""
+    target = Path(target)
+    shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+    subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL,
+                   env=dict(os.environ, PTL_PREVIEW_RE='1'))
+    return target / 'site/dist'
+
+
+class RealEstateSite(unittest.TestCase):
+    """The hidden section built for review (#918): real banks, preview switch on, REAL_ESTATE_LIVE still False."""
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.dist = preview_build(Path(cls.tmp.name) / 'preview')
+        sys.path.insert(0, str(ROOT / 'site'))
+        cls.names = json.loads((ROOT / 'site/content/state_names.json').read_text())
+        cls.defs = realestate.load_definitions()
+        cls.done = realestate.done_states(str(ROOT / 'site/data'), cls.defs, cls.names)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def spec(self, html):
+        import html as h, re
+        m = re.search(r'data-securities="([^"]+)"', html)
+        return json.loads(h.unescape(m.group(1))) if m else None
+
+    def test_live_switch_is_off(self):
+        src = (ROOT / 'site/build.py').read_text()
+        self.assertIn('REAL_ESTATE_LIVE = False', src)
+
+    def test_pages_noindex_and_out_of_sitemap(self):
+        sm = (self.dist / 'sitemap.xml').read_text()
+        self.assertNotIn('real-estate', sm)
+        pages = ['real-estate.html', 'real-estate-practice-test.html', 'flashcards/real-estate.html', 'glossary/real-estate.html']
+        pages += [f'real-estate/{realestate_slug(self.names[c])}.html' for c in self.done]
+        for pg in pages:
+            text = (self.dist / pg).read_text()
+            self.assertIn('<meta name="robots" content="noindex">', text, pg)
+            self.assertNotIn('<link rel="canonical"', text, pg)
+        self.assertEqual(len(self.done), 15)
+        for c in 'TX FL CA NY PA IL OH GA NC MI NJ VA WA AZ TN'.split():
+            self.assertIn(c, self.done)
+
+    def test_untouched_ads(self):
+        self.assertTrue((self.dist / 'ads.txt').read_text().startswith('google.com, pub-8375256374217128'))
+        for pg in ('real-estate.html', 'real-estate-practice-test.html', 'real-estate/texas.html'):
+            self.assertIn('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', (self.dist / pg).read_text())
+
+    def test_state_pages_use_own_license_name_and_shape(self):
+        for c in self.done:
+            d = self.defs['states'][c]
+            html = (self.dist / f'real-estate/{realestate_slug(self.names[c])}.html').read_text()
+            self.assertIn(d['license_name'].lower()[:12], html.lower(), c)
+            spec = self.spec(html)
+            if c == 'NY':
+                self.assertIsNone(spec)  # scored count not verified: practice sets only
+                continue
+            self.assertEqual(sum(f['count'] for f in spec['functions'].values()), spec['questions'], c)
+            if d['shape'] == 'Single state exam':
+                self.assertEqual(spec['questions'], d['state_scored'], c)
+                self.assertNotIn('q-real-estate.js', html.split('data-re-files=')[1][:60], c)
+            else:
+                nat = d['national_scored'] or 80
+                self.assertEqual(spec['questions'], nat + d['state_scored'], c)
+                self.assertIn(f'data-re-vendor="{d["vendor"]}"', html, c)
+
+    def test_shared_copy_says_entry_level(self):
+        for pg in ('real-estate.html', 'real-estate-practice-test.html'):
+            self.assertIn('entry-level', (self.dist / pg).read_text(), pg)
+
+    def test_national_specs(self):
+        html = (self.dist / 'real-estate-practice-test.html').read_text()
+        import html as h, re
+        specs = json.loads(h.unescape(re.search(r'data-re-specs="([^"]+)"', html).group(1)))
+        self.assertEqual(set(specs), {'Pearson VUE', 'PSI'})
+        for v, sp in specs.items():
+            self.assertEqual(sp['questions'], 80)
+            self.assertEqual(sum(f['count'] for f in sp['functions'].values()), 80, v)
+        self.assertIn('data-re-picker', html)
+        q = (self.dist / 'assets/q-real-estate.js').read_text()
+        self.assertIn('"ps":', q)
+
+
+def realestate_slug(name):
+    import re
+    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+
+
 if __name__ == '__main__':
-    unittest.main()
+    if len(sys.argv) == 3 and sys.argv[1] == '--browser-fixture':
+        print(preview_build(sys.argv[2]))
+    else:
+        unittest.main()

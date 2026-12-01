@@ -1,0 +1,35 @@
+<div class="wrap">
+  <div class="page-head">
+    {crumbs}
+    <h1>Real estate national practice exam</h1>
+    <p class="lede">{n_national} exam-style questions for the national portion of the entry-level real estate license exam, each with an explanation and source. Take a full 80-question exam in your vendor's section mix, or a short set to warm up.</p>
+  </div>
+  <div class="card re-picker" data-re-picker hidden>
+    <label class="l" for="re-state">Which state are you testing in?</label>
+    <select class="select" id="re-state"><option value="">My state is not listed</option>{state_opts}</select>
+    <p class="note" data-re-note role="status" aria-live="polite"></p>
+  </div>
+  <div class="quiz" data-quiz data-re data-exam="real-estate" data-lines="National" data-securities="{spec}" data-re-specs="{specs}" data-re-states="{states_json}" data-title="Build your real estate practice test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test.</p></noscript></div>
+  <div class="ad-slot" data-ad="test-below"></div>
+  <section class="block narrow" id="sections">
+    <h2>What the national portion covers</h2>
+    <p class="sub">The full practice exam takes as many questions from each section as your vendor's outline lists for 80 scored questions. Right now it follows the <b data-re-vendor-label>Pearson VUE</b> outline.</p>
+    {outlines}
+    {study_links}
+  </section>
+  <section class="block" id="states">
+    <h2>Add your state's law</h2>
+    <p class="sub">State pages combine these national questions with that state's own law questions, in that state's exam format.</p>
+    <div class="tlist">{state_links}</div>
+  </section>
+  <section class="block narrow prose" id="how-to-use">
+    <h2>How to use this practice</h2>
+    <p>Start with short sets in practice mode to learn the material. When you are scoring well, take the full 80-question set in exam mode. Your results break down by outline section so you can see where to study next.</p>
+    <p>The real exam may add a few unscored pretest questions, and states set their own time limits and passing scores. The timer here is a practice allowance of {minutes} minutes for 80 questions. A practice score is not an official result.</p>
+    <p>Independent study material. Pass the License is not affiliated with any state real estate commission, Pearson VUE or PSI.</p>
+  </section>
+  <section class="block narrow" id="faqs">
+    <h2>National exam FAQs</h2>
+    {faqs_html}
+  </section>
+</div>

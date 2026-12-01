@@ -1,0 +1,36 @@
+<div class="wrap">
+  <div class="page-head">
+    {crumbs}
+    <h1>Real estate license practice exams</h1>
+    <p class="lede">Free practice for the entry-level real estate license exam: {n_national} national questions plus state law for {n_states} states. Every answer is explained and linked to the law or official page it comes from.</p>
+  </div>
+  <section class="block narrow">
+    <div class="actions"><a class="btn" href="{test}">Take the national practice exam</a>{study_buttons}</div>
+  </section>
+  <section class="block narrow prose" id="how-it-works">
+    <h2>How the real estate exam works</h2>
+    <p>Most states give one exam in two parts. The national portion covers real estate principles that apply everywhere: property, ownership, value, contracts, agency, disclosures, financing and real estate math. The state portion covers that state's license law and commission rules. Pearson VUE or PSI runs the exam in most states, and each vendor organizes the national portion its own way.</p>
+    <p>A few states write a single state exam instead. California and New York run their own exams, and Florida gives one state-written exam through Pearson VUE.</p>
+    <p>States also name the entry-level license differently: salesperson, sales agent, sales associate, affiliate broker, or broker in states that license brokers only. Each state page uses that state's own name and exam format.</p>
+  </section>
+  <section class="block" id="states">
+    <h2>Practice for your state</h2>
+    <p class="sub">Each state page builds a full practice exam in that state's format: the national mix for its vendor plus its own state law questions.</p>
+    <table class="rtable">
+      <caption>States with real estate practice exams. Exam facts come from each state's official candidate handbook or licensing page, linked on its page.</caption>
+      <thead><tr><th scope="col">State</th><th scope="col">Entry-level license</th><th scope="col">Exam</th><th scope="col">Practice</th></tr></thead>
+      <tbody>{state_rows}</tbody>
+    </table>
+    <p class="note">Testing somewhere else? The <a href="{test}">national practice exam</a> covers what every state's national portion has in common. More states are on the way.</p>
+  </section>
+  <section class="block narrow" id="outline">
+    <h2>What the national portion covers</h2>
+    <p class="sub">Both vendors score 80 national questions. Our national practice exam follows the outline for your state's vendor.</p>
+    {outlines}
+  </section>
+  <section class="block narrow" id="faqs">
+    <h2>Real estate exam FAQs</h2>
+    {faqs_html}
+    <p class="note">Independent study material. Pass the License is not affiliated with any state real estate commission, Pearson VUE or PSI.</p>
+  </section>
+</div>

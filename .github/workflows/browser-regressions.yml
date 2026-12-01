@@ -151,6 +151,19 @@ jobs:
             sleep 0.2
           done
           PTL_TEST_ORIGIN=http://127.0.0.1:8768 node scripts/test_nasaa_browser.cjs
+      - name: Real estate preview browser fixture
+        # The section is hidden (REAL_ESTATE_LIVE False), so the normal build has no real estate pages.
+        # This builds a copy with the PTL_PREVIEW_RE switch on and checks it (#918).
+        if: matrix.shard == 1
+        run: |
+          set -euo pipefail
+          python3 scripts/test_re.py --browser-fixture /tmp/ptl-re-fixture
+          python3 -m http.server 8769 --bind 127.0.0.1 --directory /tmp/ptl-re-fixture/site/dist > /tmp/ptl-re-server.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8769/real-estate.html > /dev/null; then break; fi
+            sleep 0.2
+          done
+          PTL_TEST_ORIGIN=http://127.0.0.1:8769 node scripts/test_re_browser.cjs
       - name: Flashcards, glossary and quiz term-link browser fixture
         if: matrix.shard == 1
         run: |
@@ -177,7 +190,7 @@ jobs:
               scripts/test_webkit_browser.cjs|scripts/test_securities_browser.cjs|scripts/test_nasaa_browser.cjs|\
               scripts/test_flashcards_browser.cjs|scripts/test_glossary_browser.cjs|scripts/test_termlinks_browser.cjs|\
               scripts/test_flashcards_wiring_browser.cjs|scripts/test_flashcards_print_browser.cjs|\
-              scripts/test_flashcards_states_browser.cjs) continue ;;
+              scripts/test_flashcards_states_browser.cjs|scripts/test_re_browser.cjs) continue ;;
             esac
             tests+=("$test")
           done
