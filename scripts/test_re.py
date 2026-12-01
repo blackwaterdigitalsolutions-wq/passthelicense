@@ -281,9 +281,18 @@ class RealEstateSite(unittest.TestCase):
             text = (self.dist / pg).read_text()
             self.assertIn('<meta name="robots" content="noindex">', text, pg)
             self.assertNotIn('<link rel="canonical"', text, pg)
-        self.assertEqual(len(self.done), 15)
-        for c in 'TX FL CA NY PA IL OH GA NC MI NJ VA WA AZ TN'.split():
+        # Derived from the bank and definitions, not a fixed count, so each new wave adds its pages (#1011).
+        import csv
+        with open(ROOT / 'site/data/RE_State_Questions.csv', newline='', encoding='utf-8-sig') as fh:
+            bank = {r['State'].strip().upper() for r in csv.DictReader(fh) if (r.get('State') or '').strip()}
+        ready = {c for c in bank if all((self.defs['states'].get(c) or {}).get(k) for k in ('license_name', 'shape', 'vendor'))}
+        self.assertEqual(set(self.done), ready)
+        for c in 'TX FL CA NY PA IL OH GA NC MI NJ VA WA AZ TN'.split():  # #918 launch set never drops out
             self.assertIn(c, self.done)
+        built = sorted(p.name for p in (self.dist / 'real-estate').glob('*.html'))
+        self.assertEqual(built, sorted(f'{realestate_slug(self.names[c])}.html' for c in self.done))
+        hub = (self.dist / 'real-estate.html').read_text()
+        self.assertEqual(hub.count('class="rprac"'), len(self.done))
 
     def test_untouched_ads(self):
         self.assertTrue((self.dist / 'ads.txt').read_text().startswith('google.com, pub-8375256374217128'))
