@@ -44,17 +44,17 @@
   },
   "AZ": {
    "name": "Arizona",
-   "license_name": "",
+   "license_name": "Salesperson",
    "vendor": "Pearson VUE",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/programs",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 60,
+   "time_minutes": 240,
+   "passing": "75% on each portion",
+   "fee": "$130 ($70 general + $60 state)",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/090300.pdf",
+   "notes": "Salesperson exam: general (national) portion 80 scored items plus 5 pretest in 150 minutes; state portion 60 scored items plus 5 pretest in 90 minutes; 75% required to pass. Fees $70 general and $60 state, with a combo discount when scheduled back to back. Apply within one year of passing. State outline effective 1/1/2026 (Pearson 090301). Candidate handbook February 2026."
   },
   "AR": {
    "name": "Arkansas",
@@ -604,17 +604,17 @@
   },
   "TN": {
    "name": "Tennessee",
-   "license_name": "",
+   "license_name": "Affiliate Broker",
    "vendor": "PSI",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.tennessee.gov/content/dam/tn/commerce/documents/regboards/trec/forms/PSI-Bulletin.pdf",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 40,
+   "time_minutes": 240,
+   "passing": "70% on each portion (56 national, 28 state)",
+   "fee": "$63",
+   "source": "https://test-takers.psiexams.com/api/content/bulletin/509",
+   "notes": "Affiliate broker exam: national portion 80 items in 160 minutes (pass 56), state portion 40 items in 80 minutes (pass 28). Fee $63 for both portions ($37 national only, $26 state only). 60 hours of principles before the exam and the 30-hour Course for New Affiliates with the application. PSI bulletin updated 7/1/2025."
   },
   "TX": {
    "name": "Texas",
