@@ -506,17 +506,17 @@
   },
   "OH": {
    "name": "Ohio",
-   "license_name": "",
-   "vendor": "",
-   "shape": "",
-   "vendor_status": "to confirm",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "",
-   "notes": "Vendor is listed as PSI only on a secondary list; confirm on the state commission or PSI page before this state wave."
+   "license_name": "Salesperson",
+   "vendor": "PSI",
+   "shape": "National + state",
+   "vendor_status": "confirmed",
+   "national_scored": 80,
+   "state_scored": 40,
+   "time_minutes": 180,
+   "passing": "70% on each portion",
+   "fee": "$66",
+   "source": "https://test-takers.psiexams.com/api/content/bulletin/1002",
+   "notes": "Salesperson exam: national portion 80 items in 120 minutes, state portion 40 items in 60 minutes, 70% on each; 5-10 unscored pretest items may be added. Fee $66 for both portions ($46 national only, $43 state only), paid to PSI after the $81 Division application. Both portions must be passed within one year of the initial Candidate Information Bulletin. PSI bulletin dated 7/1/2026."
   },
   "OK": {
    "name": "Oklahoma",
