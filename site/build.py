@@ -757,6 +757,75 @@ for _slug, _secs in load_json('cheat_sheets.json').items():
             _cards.append(dict(_by[_i], definition=_short) if _short else _by[_i])
         _out.append((_h, _cards))
     CHEAT_SHEETS[_slug] = {'deck': _fd, 'sections': _out, 'page': f'cheat-sheets/{_slug}.html', 'exam_page': _LIVE_EXAM_PAGES[_slug]}
+CHEAT_PRED = {}
+PRINT_FONT_W = json.load(open(os.path.join(DATA, 'print_font_widths.json')))  # scripts/gen_print_font_widths.py
+
+
+def _print_lines(runs, width):
+    """Lines a run of text wraps to at `width` px. runs: [(font key, size px, text)], laid out inline one after
+    another. Breaks at spaces and after hyphens, like Chrome."""
+    lines, x = 1, 0.0
+    for key, size, text in runs:
+        w = PRINT_FONT_W[key]
+        for tok in re.findall(r'[^ -]*-|[^ -]+| ', text):
+            tw = sum(w.get(ch, 0.6) for ch in tok) * size
+            if tok == ' ':
+                x += tw
+            elif x > 0 and x + tw > width:
+                lines, x = lines + 1, tw
+            else:
+                x += tw
+    return lines
+
+
+def cheat_print_cols(sections):
+    """Issue #999: the printed sheet's three columns, split here instead of by CSS multi-column balancing.
+
+    Chrome's balanced columns could clip an entry at a column's right edge in some print setups (a reader's
+    printout cut off the Medigap open enrollment period entry), and column-fill:auto pushes the footer onto a
+    second page. So the build wraps each entry the way the browser will, using the print fonts' character
+    widths, and picks the two split points that make the tallest column as short as possible. A section
+    that continues into the next column repeats its heading with "(cont.)". The screen view is unchanged.
+    The numbers mirror the print CSS: Letter page minus 9 mm side margins and the 18px .wrap padding, three
+    columns, 8.3pt text. scripts/test_cheat_sheets_browser.cjs checks every sheet still prints on one page."""
+    PX = 96 / 72
+    BODY, LINE, GAP = 8.3 * PX, 8.3 * PX * 1.26, 3.5
+    HSIZE, HLINE, HBOX = 9.4 * PX, 13.0, 5 + 4 + 6               # heading text, line, padding + margins
+    COLS = 3
+    colw = (8.5 * 96 - 2 * 9 * 96 / 25.4 - 2 * 18) / COLS          # page width minus margins and .wrap padding
+    widths = [colw - 8, colw - 16 - 0.7, colw - 8 - 0.7]          # text width after column padding and rules
+    cards = [(si, h, c) for si, (h, cs_) in enumerate(sections) for c in cs_]
+    def head_h(h, cont, w): return HBOX + HLINE * _print_lines([('bricolage-800', HSIZE, h + (' (cont.)' if cont else ''))], w - 17)
+    def item_h(c, w): return LINE * _print_lines([('lexend-700', BODY, c['term'] + ': '), ('lexend-400', BODY, c['definition'])], w) + GAP
+    def col_height(a, b, w):
+        hgt = 0.0
+        for i in range(a, b):
+            if i == a or cards[i - 1][0] != cards[i][0]:
+                hgt += head_h(cards[i][1], i == a and i > 0 and cards[i - 1][0] == cards[i][0], w)
+            hgt += item_h(cards[i][2], w)
+        return hgt
+    n, best = len(cards), None
+    for x in range(1, n):
+        for y in range(x + 1, n):
+            m = max(col_height(0, x, widths[0]), col_height(x, y, widths[1]), col_height(y, n, widths[2]))
+            if best is None or m < best[0]: best = (m, x, y)
+    _, x, y = best
+    def render(a, b):
+        out, cur = [], None
+        for i in range(a, b):
+            si, h, c = cards[i]
+            if si != cur:
+                if cur is not None: out.append('</dl></section>')
+                cont = i == a and i > 0 and cards[i - 1][0] == si
+                out.append(f'<section class="cs-sec"><h2>{e(h)}{" (cont.)" if cont else ""}</h2><dl>')
+                cur = si
+            out.append(f'<div class="cs-item"><dt>{e(c["term"])}</dt><dd>{e(c["definition"])}</dd></div>')
+        if cur is not None: out.append('</dl></section>')
+        return '<div class="cs-pcol">' + ''.join(out) + '</div>'
+    cheat_print_cols.last = [round(col_height(0, x, widths[0])), round(col_height(x, y, widths[1])), round(col_height(y, n, widths[2]))]
+    return render(0, x) + render(x, y) + render(y, n)
+
+
 def cheat_page(slug): return CHEAT_SHEETS[slug]['page'] if slug in CHEAT_SHEETS else ''
 def _ins_entry(x):
     links = [('topics.html#' + x['slug'], 'Topics')]
@@ -1660,7 +1729,8 @@ for _slug, cs in CHEAT_SHEETS.items():
             for c in cards) + '</dl></section>'
         for h, cards in cs['sections'])
     n = sum(len(cards) for _, cards in cs['sections'])
-    body = body_template('cheat_sheet.html', name=e(fd['name']), count=n, sections=_secs, path=pth[:-5],
+    _pc = cheat_print_cols(cs['sections']); CHEAT_PRED[_slug] = cheat_print_cols.last
+    body = body_template('cheat_sheet.html', name=e(fd['name']), count=n, sections=_secs, print_cols=_pc, path=pth[:-5],
         crumbs=crumbs('../', [(cs['exam_page'], fd['name']), (None, 'Cheat sheet')]),
         deck=f"../{fd['page']}", practice_link=f' <a href="../{cs["exam_page"]}">Take the practice test</a>',
         regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state insurance department or any insurer')
