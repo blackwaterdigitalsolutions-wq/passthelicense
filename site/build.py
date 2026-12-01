@@ -114,6 +114,11 @@ BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds,
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
 REAL_ESTATE_LIVE = False  # real estate section (setup #898, master #846): hidden until launch #919; no page, nav link, sitemap entry or asset exists while False
+# Real estate preview (#918): PTL_PREVIEW_RE=1 builds the whole section locally for review, as if live but noindex and
+# out of the sitemap. Production and PR preview builds never set it, so with REAL_ESTATE_LIVE False nothing exists.
+RE_PREVIEW = os.environ.get('PTL_PREVIEW_RE') == '1'
+RE_BUILD = REAL_ESTATE_LIVE or RE_PREVIEW
+RE_HUB, RE_TEST = 'real-estate.html', 'real-estate-practice-test.html'
 RESOURCES_LIVE = True  # recommended-courses page (issue #849): live with Kaplan tracking links since Nov 30, 2026
 GUIDES_LIVE = True  # launch switch for the Guides section and retake rules page (issue #214)
 # Issue #304: Trevor's name, credentials and photo on Home and About. Same gate as the guides: flip only
@@ -238,6 +243,19 @@ FAQS = load_json('faqs.json')  # home, test page and state page FAQ text
 # ---------------------------------------------------------------- load data
 # Real estate exam definitions (#898): checked on every build so a bad edit fails early, even while hidden.
 RE_DEFS = realestate.load_definitions()
+RE_NAT, RE_ST, RE_DONE = [], {}, []  # national questions, state questions by code, states with a page (#918)
+if RE_BUILD:
+    RE_NAT = realestate.load_national(DATA)
+    RE_ST = realestate.load_state(DATA, STATE_NAMES)
+    RE_DONE = realestate.done_states(DATA, RE_DEFS, STATE_NAMES)
+    _cs = flashcards.load_general(DATA, 'RE_Cards.csv', ['Real Estate'])
+    FC_DECKS.append({'slug': 'real-estate', 'name': 'Real Estate', 'desc': 'Terms for the national portion of the entry-level real estate license exam.',
+                     'live': True, 'cards': _cs, 'topics': flashcards.topics(_cs, ['Real Estate']), 'practice': 'real-estate',
+                     'securities': False, 're': True, 'states': flashcards.load_state(DATA, 'RE_State_Cards.csv')})
+    FC_LIVE = [d for d in FC_DECKS if d['live'] and d['cards']]
+FIELDS_TEXT = 'insurance, securities and real estate' if RE_NAT else 'insurance and securities'  # hub copy (#918)
+def re_state_page(code): return f"real-estate/{slugify(STATE_NAMES[code])}.html"
+def re_hidden(fd): return bool(fd.get('re')) and not REAL_ESTATE_LIVE  # RE deck and glossary stay noindex in a preview
 GEN, STATEQ, HIDDEN, SKIPPED = [], [], [], []
 APPLICABILITY = json.load(open(os.path.join(DATA, 'state_applicability.json'), encoding='utf-8'))
 STATE_ROWS = {}
@@ -521,6 +539,7 @@ def _quiz_scripts(body, p):
         bank = {q['id']: dict(q, tag=f"{q['line']} / {q['sec']}") for q in GEN}
         for d in LIVE_SECURITIES:
             bank.update({q['id']: dict(q, tag=f"{d['name']} / {d['functions'][q['sec']]['name']}") for q in d['qs']})
+        bank.update({q['id']: dict(q, tag=f"Real estate / {q['sec']}") for q in RE_NAT})
         sq = {i: {k: bank[i][k] for k in ('id', 'q', 'c', 'a', 'e', 'tag')} for i in sids if i in bank}
         if sq:
             return '<script>window.SAMPLE_QUESTIONS=' + json.dumps(sq, ensure_ascii=True).replace('</', '<\\/') + ';</script>\n'
@@ -528,6 +547,12 @@ def _quiz_scripts(body, p):
     m = re.search(r'data-exam="([^"]+)"', body)
     if not m:
         return ''
+    mf = re.search(r'data-re-files="([a-z0-9.,-]+)"', body)  # real estate state pages (#918): shared national file + the state's file
+    if 'data-re' in body:
+        files = mf.group(1).split(',') if mf else [f'q-{m.group(1)}.js']
+        return (f'<script defer src="{p}assets/q-meta.js"></script>\n' +
+                ''.join(f'<script defer src="{p}assets/{f}"></script>\n' for f in files) +
+                f'<script defer src="{p}assets/re-vendor.js"></script>\n')
     # Topic pages (data-topic) load only that topic's questions (issue #302); quiz.js fetches the
     # whole-exam file on demand if a saved run needs questions from other topics.
     mt = re.search(r'data-topic="([a-z0-9-]+)"', body)
@@ -572,6 +597,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
     securities_links = ''.join(f'<a href="{p}{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES)
     col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS) + securities_links
+    if RE_BUILD and RE_NAT: col_tests += f'<a href="{p}{RE_HUB}">Real estate</a>'  # #918
     # footer links to each exam's state section instead of listing all 51 states (issue #111)
     col_states = ''.join(f'<a href="{p}states.html#{x["slug"]}">{e(x["name"])} by state</a>' for x in EXAMS)
     col_states += f'<a href="{p}states.html">All states</a>'
@@ -589,7 +615,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
         qjs += f'<script defer src="{p}assets/flashcards.js"></script>\n'
     if 'data-quiz' in body:  # flashcard terms in explanations and a flashcards line on the results (issue #468), live exams only
-        _m = re.search(r'data-exam="([^"]+)"', body)
+        _m = re.search(r'data-deck="([^"]+)"', body) or re.search(r'data-exam="([^"]+)"', body)  # data-deck: real estate state pages (#918)
         _fd = next((d for d in FC_DECKS if _m and d['slug'] == _m.group(1) and d['cards'] and d['live']), None)
         if _fd:
             _cfg = {'deck': _fd['slug'], 'src': f"/assets/q-fc-{_fd['slug']}.js", 'study': f"/flashcards/{_fd['slug']}"}
@@ -849,6 +875,14 @@ for _name, _live in (('Insurance', [_ins_entry(x) for x in EXAMS]), ('Securities
     _soon = ([(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] if _name == 'Insurance' else []) + \
             [t for t in COMING_SOON if SOON_FIELD.get(t[0]) == _name]
     if _live or _soon: FIELDS.append({'name': _name, 'slug': slugify(_name), 'live': _live, 'soon': _soon})
+if RE_BUILD and RE_NAT:  # real estate (#918): one exam card that opens the section hub
+    FIELDS.append({'name': 'Real Estate', 'slug': 'real-estate', 'soon': [], 'live': [{
+        'slug': 'real-estate', 'name': 'Real Estate', 'page': RE_HUB, 'n': len(RE_NAT) + sum(len(v) for v in RE_ST.values()),
+        'desc': 'Entry-level real estate license exam: the national portion plus your state\'s law.',
+        'sub': f"{plural(len(RE_NAT), 'national question')} plus state law for {plural(len(RE_DONE), 'state')}",
+        'pick': f"{plural(len(RE_NAT), 'national question')} + state law", 'state_step': True,
+        'links': [(RE_TEST, 'National exam'), (RE_HUB + '#states', 'By state')] +
+                 ([('flashcards/real-estate.html', 'Flashcards'), ('glossary/real-estate.html', 'Glossary')] if any(d.get('re') and d['cards'] for d in FC_DECKS) else [])}]})
 _other_soon = [t for t in COMING_SOON if SOON_FIELD.get(t[0]) not in {f['name'] for f in FIELDS}]
 if _other_soon: FIELDS.append({'name': 'More exams', 'slug': 'more-exams', 'live': [], 'soon': _other_soon})
 LIVE_ENTRIES = [x for f in FIELDS for x in f['live']]
@@ -948,6 +982,8 @@ def _clean(page): return '/' + page[:-5]
 _routes = {x['slug']: {'name': x['name'], 'test': _clean(x['page']),
                        'states': {s['code']: _clean(s['page']) for s in STATES if s['exam'] is x}} for x in EXAMS}
 _routes.update({d['slug']: {'name': d['name'], 'test': _clean(d['page']), 'nostate': 1} for d in LIVE_SECURITIES})
+if RE_BUILD and RE_NAT:
+    _routes['real-estate'] = {'name': 'Real Estate', 'test': _clean(RE_TEST), 'states': {c: _clean(re_state_page(c)) for c in RE_DONE}}
 _pick_codes = sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c, c))
 state_opts = ''.join(f'<option value="{c}">{e(STATE_NAMES.get(c, c))}</option>' for c in _pick_codes)
 def _pick_opt(x): return (f'<label><input type="radio" name="exam" value="{x["slug"]}"{" checked" if x["slug"] == MAIN["slug"] else ""}>'
@@ -964,6 +1000,8 @@ def _sample_for(field):
     if field == 'Insurance':
         q = next((q for q in GEN if q['id'] == SAMPLE_IDS['Insurance']), GEN[0] if GEN else None)
         return q and (q['id'], next((x['page'] for x in EXAMS if q['line'] in x['lines']), MAIN['page']))
+    if field == 'Real Estate':
+        return RE_NAT[0]['id'], RE_TEST
     for d in LIVE_SECURITIES:
         q = next((q for q in d['qs'] if q['id'] == SAMPLE_IDS.get(field)), None)
         if q: return q['id'], d['page']
@@ -976,6 +1014,7 @@ sample_tabs = ('<div class="sample-tabs" role="group" aria-label="Sample questio
 samples_html = ''.join(f'<div class="sample" data-sample="{sid}" data-next="{nxt}"{" hidden" if i else ""}></div>'
                        for i, (_, (sid, nxt)) in enumerate(_samples))
 _n_questions = N_GEN + N_STATE + sum(len(d['qs']) for d in LIVE_SECURITIES)
+if RE_BUILD: _n_questions += len(RE_NAT) + sum(len(v) for v in RE_ST.values())
 hero_stats = (f'<ul class="hero-stats"><li><b>{_n_questions:,}</b> practice questions</li>'
               f'<li><b>{len(LIVE_ENTRIES)}</b> {noun(len(LIVE_ENTRIES), "exam")}</li>' +
               (f'<li><b>{len(_pick_codes)}</b> state law {noun(len(_pick_codes), "jurisdiction")}</li>' if _pick_codes else '') + '</ul>')
@@ -1213,6 +1252,179 @@ for d in LIVE_SECURITIES:
             _desc,
             body, 'topics.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name']), (fname, label)])])
 
+# ---------------------------------------------------------------- real estate section (#918)
+# Built only when REAL_ESTATE_LIVE is on, or for a local preview (PTL_PREVIEW_RE=1). Shared copy says
+# "entry-level license"; each state page uses the state's own license name and exam shape from
+# content/real_estate_exams.json. National questions carry both vendor outlines; site/src/re-vendor.js
+# picks the reader's. Preview pages are noindex and stay out of the sitemap.
+RE_PAGES = []
+def _re_outline_lists():
+    out = ''
+    for vendor, table in (('Pearson VUE', realestate.PEARSON), ('PSI', realestate.PSI)):
+        mix = realestate.section_mix(vendor)
+        rows = ''.join(f'<div class="fn">{e(k)}. {e(nm)}<span>{plural(mix[k], "question")} of 80</span></div>' for k, (nm, _) in table.items())
+        out += f'<h3>{vendor} outline</h3><div class="tlist fnlist">{rows}</div>'
+    return out
+
+def _re_minutes(m):
+    if not m: return ''
+    h, r = divmod(int(m), 60)
+    return (f'{h} hour{"s" if h != 1 else ""}' if h else '') + (f' {r} minutes' if r else '') if h else f'{r} minutes'
+
+def _re_exam_line(d):
+    if d['shape'] == 'Single state exam':
+        by = 'the state' if d['vendor'] == 'State-run' else d['vendor']
+        return f"Single state exam given by {by}"
+    return f"National + state, given by {d['vendor']}"
+
+def _re_study_buttons(p):
+    fd = next((d for d in FC_DECKS if d.get('re') and d['cards']), None)
+    if not fd: return ''
+    return (f'<a class="btn ghost" href="{p}flashcards/real-estate.html">Real estate flashcards</a>'
+            f'<a class="btn ghost" href="{p}glossary/real-estate.html">Real estate glossary</a>')
+
+def _re_source_label(url):
+    host = re.sub(r'^https://(www\d?\.)?', '', url).split('/')[0]
+    if 'pearsonvue' in host: return 'Pearson VUE candidate handbook'
+    if 'psiexams' in host: return 'PSI candidate bulletin'
+    return f'licensing page ({host})'
+
+if RE_BUILD and RE_NAT:
+    _hide = not REAL_ESTATE_LIVE
+    _fc_ok = any(d.get('re') and d['cards'] for d in FC_DECKS)
+    def _re_add(path, title, desc, body, crumbs_list, faqs=None):
+        sch = [crumb_schema(crumbs_list)] + ([faq_schema(faqs)] if faqs else [])
+        FILES[path] = page(path, title, desc, body, 'exams.html', sch, noindex=_hide)
+        RE_PAGES.append(path)
+
+    # ---- hub
+    _rows = ''
+    for c in RE_DONE:
+        d = RE_DEFS['states'][c]
+        nq = len(RE_ST[c])
+        _rows += (f'<tr><th scope="row">{e(STATE_NAMES[c])}</th><td>{e(d["license_name"])}</td><td>{e(_re_exam_line(d))}</td>'
+                  f'<td class="rprac" data-label="Practice"><a href="{re_state_page(c)}">{e(STATE_NAMES[c])} practice exam</a>'
+                  f'<span class="muted">{plural(nq, "state question")}</span></td></tr>')
+    _hub_faqs = [
+        ('Are these practice exams free?', 'Yes. Every question, explanation and practice exam is free, with no account. Your progress saves on your device.', '', ''),
+        ('Is this the broker exam?', 'No. These exams cover the entry-level license, which most states call a salesperson license. Some states license brokers only, and their pages cover the entry-level broker exam those states give new licensees.', '', ''),
+        ('Who gives the real estate exam in my state?', 'Most states use Pearson VUE or PSI. California and New York run their own exams. Each state page names the vendor and links the official candidate handbook or licensing page.', '', ''),
+        ('How many questions are on the national portion?', 'Both Pearson VUE and PSI score 80 national questions in most states, plus a few unscored pretest questions. A few broker-only states give a longer national portion, which their state pages follow.', '', ''),
+    ]
+    body = body_template('re_hub.html', crumbs=crumbs('', [('exams.html', 'Exams'), (None, 'Real estate')]),
+        n_national=len(RE_NAT), n_states=len(RE_DONE), test=RE_TEST, study_buttons=_re_study_buttons(''),
+        state_rows=_rows, outlines=_re_outline_lists(), faqs_html=faq_html(_hub_faqs))
+    _re_add(RE_HUB, ttl('Free Real Estate License Practice Exams'),
+        f'Free real estate license practice exams: {len(RE_NAT)} national questions plus state law for {len(RE_DONE)} states, with answers, explanations and sources.',
+        body, [('exams.html', 'Exams'), (RE_HUB, 'Real estate')], _hub_faqs)
+
+    # ---- national practice exam
+    _specs = {v: realestate.national_spec(v) for v in ('Pearson VUE', 'PSI')}
+    _info = {}
+    for c, d in RE_DEFS['states'].items():
+        if d.get('vendor_status') != 'confirmed' or not d.get('vendor') or c not in STATE_NAMES: continue
+        nm, v = STATE_NAMES[c], d['vendor']
+        pg = ('/' + re_state_page(c)[:-5]) if c in RE_DONE else ''
+        if d.get('shape') == 'Single state exam':
+            note = f"{nm} gives a single state exam instead of a national portion, so practice on its state page."
+            if not pg: note = f"{nm} gives a single state exam instead of a national portion. This test follows the standard Pearson VUE national outline."
+            v = 'Pearson VUE' if v == 'State-run' else v
+        elif not d.get('shape'):
+            note = f"{nm} uses {v}. Its exam details are not verified yet, so this follows the {v} national outline."
+        else:
+            note = f"{nm} uses {v}, so this test follows the {v} national outline."
+            if d.get('national_scored') and d['national_scored'] != realestate.SCORED:
+                note += f" The {nm} national portion has {d['national_scored']} scored questions; its state page has the full-length version."
+            elif pg:
+                note += f" Add {nm} law on its state page."
+        _info[c] = {'n': nm, 'v': v, 'page': pg, 'note': note}
+    _opts = ''.join(f'<option value="{c}">{e(_info[c]["n"])}</option>' for c in sorted(_info, key=lambda c: _info[c]['n']))
+    _state_links = ''.join(f'<a href="{re_state_page(c)}">{e(STATE_NAMES[c])}<span>{e(RE_DEFS["states"][c]["license_name"])}</span></a>' for c in RE_DONE)
+    _nat_faqs = [
+        ('Why does the section mix change when I pick my state?', 'Pearson VUE and PSI both score 80 national questions but group them into different outline sections. Your state decides the vendor, so the full practice exam follows that vendor\'s outline. The questions are the same pool either way.', '', ''),
+        ('Does this include my state\'s law?', 'No. This page is the national portion only. State pages add that state\'s own law questions in its exam format.', '', ''),
+        ('What score do I need to pass?', 'Each state sets its own passing score, often 70 or 75 percent per portion. Check your state page or your candidate handbook.', '', ''),
+    ]
+    _stl = (f'<p class="note">Prefer short cards? <a href="flashcards/real-estate.html">Study real estate flashcards</a> or look a word up in the '
+            f'<a href="glossary/real-estate.html">real estate glossary</a>.</p>') if _fc_ok else ''
+    body = body_template('re_test.html', crumbs=crumbs('', [('exams.html', 'Exams'), (RE_HUB, 'Real estate'), (None, 'National practice exam')]),
+        n_national=len(RE_NAT), state_opts=_opts, minutes=realestate.PRACTICE_MINUTES,
+        spec=e(json.dumps(_specs['Pearson VUE'], separators=(',', ':'))), specs=e(json.dumps(_specs, separators=(',', ':'))),
+        states_json=e(json.dumps(_info, separators=(',', ':'))), outlines=_re_outline_lists(), study_links=_stl,
+        state_links=_state_links, faqs_html=faq_html(_nat_faqs))
+    _re_add(RE_TEST, ttl('Free Real Estate National Practice Exam'),
+        f'Free real estate national practice exam: {len(RE_NAT)} questions with explanations, full 80-question tests in the Pearson VUE or PSI section mix, and scores by section.',
+        body, [('exams.html', 'Exams'), (RE_HUB, 'Real estate'), (RE_TEST, 'National practice exam')], _nat_faqs)
+
+    # ---- state pages
+    for c in RE_DONE:
+        d, nm, qs = RE_DEFS['states'][c], STATE_NAMES[c], RE_ST[c]
+        lic, path = d['license_name'], re_state_page(c)
+        lic_l = lic[0].lower() + lic[1:]
+        single = d['shape'] == 'Single state exam'
+        spec = realestate.state_spec(c, d, qs, nm)
+        topics = realestate.topic_order(qs)
+        nat = d.get('national_scored') or realestate.SCORED
+        sections = ''
+        for tp in topics:
+            tq = [q for q in qs if q['sec'] == tp]
+            sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
+                         f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
+        facts = [('Entry-level license', lic), ('Exam', _re_exam_line(d))]
+        if not single:
+            facts.append(('National portion', f"{d['national_scored']} scored questions" if d.get('national_scored') else 'Count not stated in the bulletin'))
+        if d.get('state_scored'):
+            facts.append(('State portion' if not single else 'Questions', f"{d['state_scored']} scored questions"))
+        facts += [('Time', _re_minutes(d.get('time_minutes'))), ('Passing score', d.get('passing', '')), ('Exam fee', d.get('fee', ''))]
+        if d.get('notes'): facts.append(('Good to know', d['notes']))
+        facts_html = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in facts if v)
+        if single:
+            fn = ''.join(f'<div class="fn">{e(tp)}<span>{plural(sum(q["sec"] == tp for q in qs), "practice question")}</span></div>' for tp in topics)
+            cover = (f'{nm} writes its own exam, so this page has no national portion. Our questions are grouped by the {nm} exam\'s content areas.' +
+                     (f' A full practice exam draws {spec["questions"]} questions from all of them.' if spec else
+                      ' The scored question count is not on the official pages we checked, so this page offers practice sets instead of a full-length exam.'))
+            files, lines, vendor_attr = f'q-real-estate-{c.lower()}.js', f'{nm} law', ''
+        else:
+            table = realestate.PEARSON if d['vendor'] == 'Pearson VUE' else realestate.PSI
+            mix = realestate.section_mix(d['vendor'], nat)
+            fn = ''.join(f'<div class="fn">National {k}. {e(n)}<span>{plural(mix[k], "question")}</span></div>' for k, (n, _) in table.items())
+            fn += f'<div class="fn">{e(nm)} state portion<span>{plural(d["state_scored"], "question")} across {plural(len(topics), "topic")}</span></div>'
+            cover = (f'The national portion follows the {d["vendor"]} outline' +
+                     (f' ({nat} questions)' if nat != realestate.SCORED else '') +
+                     (' (the bulletin does not state the national count, so practice uses the standard 80)' if not d.get('national_scored') else '') +
+                     f'. The state portion covers {nm} license law and rules. A full practice exam takes as many questions from each part as the real exam scores.')
+            files, lines, vendor_attr = f'q-real-estate.js,q-real-estate-{c.lower()}.js', f'National,{nm} law', d['vendor']
+        if single:
+            lede = (f'Free practice for the {nm} {lic_l} exam: {plural(len(qs), "question")} on {nm} real estate law and practice, '
+                    f'each with an explanation and the law it comes from.')
+        else:
+            lede = (f'Free practice for the {nm} {lic_l} exam: {plural(len(RE_NAT), "national question")} plus {plural(len(qs), nm + " law question")}, '
+                    f'each with an explanation and source, in the {nm} exam format.')
+        keep = (f'<a href="../{RE_TEST}">National practice exam<span>{plural(len(RE_NAT), "question")}</span></a>' if not single else '') + \
+               (f'<a href="../flashcards/real-estate.html">Real estate flashcards<span>National terms</span></a>'
+                f'<a href="../glossary/real-estate.html">Real estate glossary<span>Plain-English definitions</span></a>' if _fc_ok else '') + \
+               f'<a href="../{RE_HUB}">All real estate states<span>{plural(len(RE_DONE), "state")}</span></a>'
+        faqs = []
+        if spec:
+            faqs.append((f'How many questions are on the {nm} {lic_l} exam?',
+                         (f"{d['state_scored']} scored questions. Our full practice exam uses the same count." if single else
+                          f"{nat} scored national questions plus {d['state_scored']} scored {nm} questions. Our full practice exam uses the same count." if d.get('national_scored') else
+                          f"{d['state_scored']} scored {nm} questions plus a national portion. The bulletin does not state the national count, so our full practice exam uses the standard 80."),
+                         _re_source_label(d['source']), d['source']))
+        if d.get('passing'):
+            faqs.append((f'What score do I need to pass the {nm} exam?', f"{d['passing']}. Confirm in the current candidate handbook before you test.", _re_source_label(d['source']), d['source']))
+        faqs.append(('Are these the real exam questions?', 'No. They are original practice questions written from the state law, commission rules and national outline topics, each linked to its source.', '', ''))
+        body = body_template('re_state.html',
+            crumbs=crumbs('../', [('exams.html', 'Exams'), (RE_HUB, 'Real estate'), (None, nm)]),
+            h1=e(f'{nm} {lic_l} practice exam'), lede=e(lede), nm=e(nm), exam=f'real-estate-{c.lower()}', lines=e(lines),
+            vendor=e(vendor_attr), files=files, spec_attr=f' data-securities="{e(json.dumps(spec, separators=(",", ":")))}"' if spec else '',
+            license_lower=e(lic_l), facts=facts_html, source=e(d['source']), source_label=e(_re_source_label(d['source'])),
+            cover_sub=e(cover), functions=fn, sections=sections, keep=keep, faqs_html=faq_html(faqs))
+        _re_add(path, fit_title(f'Free {nm} Real Estate {lic} Practice Exam', f'{nm} Real Estate {lic} Practice Exam', f'{nm} Real Estate Practice Exam'),
+            f'Free {nm} real estate {lic_l} practice exam: {plural(len(qs), "state law question")}' + ('' if single else ' plus national questions') +
+            ', with answers, explanations and official sources.',
+            body, [('exams.html', 'Exams'), (RE_HUB, 'Real estate'), (path, nm)], faqs)
+
 # ---------------------------------------------------------------- topic pages
 def _fc_topic_link(x, t, p):
     """Button to the flashcards for one topic (issue #472): only when that exam's deck is live and has cards for the topic."""
@@ -1417,6 +1629,7 @@ FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests 
 # ---------------------------------------------------------------- exams
 _fcs = fc_study_links('')
 body = body_template('exams.html', crumbs=crumbs('', [(None, 'All exams')]), exam_cards=exam_cards('', field_h='h2', h='h3'), CONTACT=CONTACT,
+    fields_text=FIELDS_TEXT,
     flashcards_block=('<section class="block"><h2>Study with flashcards</h2><p class="sub">Short term-and-definition cards for each exam. '
                       'Flip, mark what you know and drill the rest.</p>' + _fcs + '</section>') if _fcs else '')
 FILES['exams.html'] = page('exams.html', ttl('All Licensing Exam Practice Tests'),
@@ -1506,6 +1719,7 @@ GUIDE_STAGES = guide_format.STAGES
 GUIDE_DIR = os.path.join(CONTENT, 'guides')
 GUIDE_PDF_DIR = os.path.join(SRC, 'guides')  # <slug>.pdf + <slug>.pdf.src, made by scripts/guide_pdf.py (#206)
 HIDDEN_PAGES = set()  # built but noindex and kept out of the sitemap (guides, retake rules) until GUIDES_LIVE
+if not REAL_ESTATE_LIVE: HIDDEN_PAGES.update(RE_PAGES)  # real estate preview pages (#918)
 
 def guide_source_hash(path):
     """What a guide PDF was made from; a mismatch means the PDF is out of date."""
@@ -1675,6 +1889,7 @@ def _fc_practice(fd):
         if x['slug'] == fd['practice']: return x['page']
     for d in LIVE_SECURITIES:
         if d['slug'] == fd['practice']: return d['page']
+    if fd.get('re') and RE_NAT: return RE_TEST
     return ''
 
 def _fc_deck_list(fd):
@@ -1704,8 +1919,8 @@ for fd in FC_BUILT:
     FILES[fd['page']] = page(fd['page'], ttl(f"{fd['name']} Flashcards"),
         f"Free {fd['name']} flashcards: {plural(len(fd['cards']), 'plain-English term-and-definition card')}. Flip, mark what you know, "
         f"and drill the ones you missed. Progress saves on your device.",
-        body, 'flashcards/index.html', [crumb_schema([('flashcards/index.html', 'Flashcards'), (fd['page'], fd['name'])])], noindex=not fd['live'])
-    if not fd['live']: HIDDEN_PAGES.add(fd['page'])
+        body, 'flashcards/index.html', [crumb_schema([('flashcards/index.html', 'Flashcards'), (fd['page'], fd['name'])])], noindex=not fd['live'] or re_hidden(fd))
+    if not fd['live'] or re_hidden(fd): HIDDEN_PAGES.add(fd['page'])
 if FC_BUILT:
     _live = [fd for fd in FC_BUILT if fd['live']]
     _cards = ''.join(
@@ -1713,7 +1928,7 @@ if FC_BUILT:
         f'<p>{e(fd["desc"])} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>' for fd in (_live or FC_BUILT))
     body = body_template('flashcards_hub.html', crumbs=crumbs('../', [(None, 'Flashcards')]), decks=_cards)
     FILES['flashcards/index.html'] = page('flashcards/index.html', ttl('Flashcards for Your Licensing Exam'),
-        'Free plain-English flashcards for insurance and securities licensing exams. Flip, mark what you know and drill what you do not.',
+        f'Free plain-English flashcards for {FIELDS_TEXT} licensing exams. Flip, mark what you know and drill what you do not.',
         body, 'flashcards/index.html', [crumb_schema([('flashcards/index.html', 'Flashcards')])], noindex=not _live)
     if not _live: HIDDEN_PAGES.add('flashcards/index.html')
 
@@ -1779,9 +1994,11 @@ for _fd in FC_DECKS:
                 _lines.append({'label': _t['line'], 'exam': '', 'topics': []})
             next(g for g in _lines if g['label'] == _t['line'])['topics'].append(
                 {'name': _t['name'], 'ids': [c['id'] for c in _fd['cards'] if c['tkey'] == _t['key']]})
-        GLOSSARIES.append({'slug': _fd['slug'], 'name': _fd['name'], 'title': f"{_fd['name']} Insurance Glossary", 'live': _fd['live'],
+        _re = bool(_fd.get('re'))  # real estate (#918): its own title and scope, noindex in a preview
+        GLOSSARIES.append({'slug': _fd['slug'], 'name': _fd['name'], 'title': 'Real Estate Exam Glossary' if _re else f"{_fd['name']} Insurance Glossary",
+                           'live': _fd['live'], 'hidden': re_hidden(_fd),
                            'items': _items, 'groups': _lines, 'exams': [], 'securities': False, 'deck': _fd,
-                           'scope': f"{_fd['name']} insurance exam"})
+                           'scope': 'real estate license exam' if _re else f"{_fd['name']} insurance exam"})
 _sec_all = flashcards.load_securities_all(DATA, 'SEC_Cards.csv')
 if _sec_all:
     _live_tags = {d['prefix'] for d in SECURITIES if any(fd['slug'] == d['slug'] for fd in FC_LIVE)}
@@ -1834,8 +2051,8 @@ for gl in GLOSSARIES:
         f"Plain-English {gl['name'].lower()} glossary: {plural(len(gl['items']), 'term')} defined, A to Z, each with a flashcard. Search by word or browse by topic.",
         body, 'glossary/index.html', [crumb_schema([('glossary/index.html', 'Glossary'), (gl['page'], gl['name'])]),
                    glossary.structured_data(gl['title'], f"{SITE}/glossary/{gl['slug']}", gl['items'], f"{SITE}/glossary/{gl['slug']}")],
-        noindex=not gl['live'])
-    if not gl['live']: HIDDEN_PAGES.add(gl['page'])
+        noindex=not gl['live'] or gl.get('hidden', False))
+    if not gl['live'] or gl.get('hidden'): HIDDEN_PAGES.add(gl['page'])
 if GLOSSARIES:
     _glive = [g for g in GLOSSARIES if g['live']]
     _gcards = ''.join(
@@ -1843,7 +2060,7 @@ if GLOSSARIES:
         f'<p>{plural(len(g["items"]), "term")}, defined in plain English.</p><span class="go">Open the glossary</span></a>' for g in (_glive or GLOSSARIES))
     body = body_template('glossary_hub.html', crumbs=crumbs('../', [(None, 'Glossary')]), glossaries=_gcards)
     FILES['glossary/index.html'] = page('glossary/index.html', ttl('Insurance and Securities Exam Glossary'),
-        'Plain-English glossaries for insurance and securities licensing exams, with a flashcard for every term.',
+        f'Plain-English glossaries for {FIELDS_TEXT} licensing exams, with a flashcard for every term.',
         body, 'glossary/index.html', [crumb_schema([('glossary/index.html', 'Glossary')])], noindex=not _glive)
     if not _glive: HIDDEN_PAGES.add('glossary/index.html')
 
@@ -1938,6 +2155,7 @@ FILES = {f: clean_links(f, c) for f, c in FILES.items()}
 # ---------------------------------------------------------------- write
 if os.path.exists(DIST): shutil.rmtree(DIST)
 for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'glossary', 'cheat-sheets', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
+if RE_PAGES: os.makedirs(os.path.join(DIST, 'real-estate'))  # #918
 for f, c in FILES.items():
     # Performance optimization: str.isascii() runs in C without Python-level generator or ord() loop overhead
     if not c.isascii():
@@ -1973,6 +2191,11 @@ shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.j
 # copied verbatim (see the header comment in site/src/rollbar.js).
 shutil.copy(os.path.join(SRC, 'rollbar.js'), os.path.join(DIST, 'assets', 'rollbar.js'))
 shutil.copy(os.path.join(SRC, 'study-layout.js'), os.path.join(DIST, 'assets', 'study-layout.js'))
+if RE_PAGES:  # real estate (#918): vendor picker script; question files are written with the other q- files
+    with open(os.path.join(SRC, 're-vendor.js'), encoding='utf-8') as _fh:
+        _rv = _fh.read()
+    with open(os.path.join(DIST, 'assets', 're-vendor.js'), 'w', encoding='utf-8') as _fh:
+        _fh.write(jsmin.minify(_rv))
 os.makedirs(os.path.join(DIST, 'assets', 'fonts'))
 for f in FONT_FILES:
     shutil.copy(os.path.join(SRC, 'fonts', f), os.path.join(DIST, 'assets', 'fonts', f))
@@ -2039,6 +2262,10 @@ for _t in TOPICS:  # one small file per topic page (issue #302); same content as
     _qfile(f"q-topic-{_t['slug']}.js", [q for q in GEN if q['line'] == _t['line'] and q['sec'] == _t['sec']])
 for d in LIVE_SECURITIES:
     _qfile('q-' + d['slug'] + '.js', d['qs'])
+if RE_PAGES:  # real estate (#918): one national file shared by every page, one small file per state
+    _qfile('q-real-estate.js', RE_NAT)
+    for _c in RE_DONE:
+        _qfile(f'q-real-estate-{_c.lower()}.js', RE_ST[_c])
 for _xd in EXAM_DEFS:
     _qfile(f"q-{_xd['slug']}.js", [q for q in GEN if q['line'] in _xd['lines']])
     # ID and line only, for state pages' setup counts and saved-miss lists before Start (issue #402)

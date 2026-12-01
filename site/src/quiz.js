@@ -266,10 +266,14 @@
 
   /* securities:start */
   // Full sets never borrow questions from a different function when a pool is thin.
+  // Real estate (#918): a function may list keys (its count is drawn from questions whose sec is any of them,
+  // so a state portion keeps its own topics in the results breakdown) and a line (national and state
+  // topics can share a name, such as Contracts).
+  function inFunction(q,key,f){return (!f.line||q.line===f.line)&&(f.keys?f.keys.indexOf(q.sec)>-1:q.sec===key);}
   function securitiesSet(pool,spec){
     var result=[];
     for(var key in spec.functions){
-      var need=spec.functions[key].count,group=pool.filter(function(q){return q.sec===key;});
+      var f=spec.functions[key],need=f.count,group=pool.filter(function(q){return inFunction(q,key,f);});
       if(group.length<need)return [];
       result=result.concat(group.slice(0,need));
     }
@@ -277,7 +281,7 @@
   }
   function securitiesFull(items,spec){
     if(items.length!==spec.questions)return false;
-    return Object.keys(spec.functions).every(function(key){return items.filter(function(q){return q.sec===key;}).length===spec.functions[key].count;});
+    return Object.keys(spec.functions).every(function(key){var f=spec.functions[key];return items.filter(function(q){return inFunction(q,key,f);}).length===f.count;});
   }
   function securitiesPassing(correct,items,spec){
     // NASAA states raw correct-count requirements. Never compare rounded percentages.
@@ -943,6 +947,7 @@
             res.target='Full practice threshold: '+SEC.passing_count+' of '+SEC.questions+' correct; evaluated from the correct count, not the rounded percentage.';
           }
         }
+        if(SEC.official_note)res.official=SEC.official_note; // real estate (#918): the state's own exam facts, no FINRA wording
         res.scope=(full?'Full weighted practice set. ':outlineSection?'Section '+outlineSection+' practice set. ':'General practice set; not a full exam simulation. ')+n+' scored practice questions; no unscored items.';
       }
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',res.color);

@@ -71,6 +71,7 @@ their own single-exam definitions instead.
     python3 scripts/test_re.py
     python3 scripts/test_cards.py
     cd site && python3 build.py   (then delete site/dist)
+    node scripts/test_re_browser.cjs   (fixture served on port 8769)
 
 `scripts/test_re.py` also builds the site with and without populated RE banks
 and checks that nothing changes while the section is hidden.
@@ -78,6 +79,38 @@ and checks that nothing changes while the section is hidden.
 ## Hidden until launch
 
 The RE banks are never read as insurance rows (`site/build.py` skips `RE_*`
-files). No page, nav link, sitemap entry or quiz asset exists until #918 builds
-the section and #919 flips `REAL_ESTATE_LIVE`. Preserve `ads.txt`, the AdSense
-loader and hidden empty ad placeholders. Never commit `site/dist/`.
+files). The section is built (#918) but nothing of it exists in a normal build
+while `REAL_ESTATE_LIVE` is False: no page, nav link, sitemap entry or quiz
+asset. #919 flips the switch. Preserve `ads.txt`, the AdSense loader and hidden
+empty ad placeholders. Never commit `site/dist/`.
+
+## Site section (#918)
+
+Preview the section locally, as if live but noindex and out of the sitemap:
+
+    cd site && PTL_PREVIEW_RE=1 python3 build.py   (then serve site/dist)
+
+or `python3 scripts/test_re.py --browser-fixture DIR` (builds DIR/site/dist).
+
+| Page | Path |
+|---|---|
+| Real estate hub | `real-estate.html` |
+| National practice exam | `real-estate-practice-test.html` (`?state=TX` picks the vendor) |
+| State pages | `real-estate/<state>.html`, one per state with questions and an exam definition |
+| Flashcards / glossary | `flashcards/real-estate.html`, `glossary/real-estate.html` |
+
+- State pages appear on their own once a state has questions and its
+  definition has a license name, shape and confirmed vendor
+  (`realestate.done_states`).
+- National questions ship once in `assets/q-real-estate.js` with both outline
+  sections (`sec` = Pearson VUE, `ps` = PSI); `site/src/re-vendor.js` picks the
+  reader's vendor before the quiz starts. State files are
+  `assets/q-real-estate-<st>.js`.
+- Full exams use the state's own counts from `real_estate_exams.json`
+  (`realestate.state_spec`): national mix for the vendor (PSI 100-question
+  portions for IL and WA) plus the state portion, or the single state exam for
+  CA and FL. A state with no verified scored count (NY) gets practice sets only.
+  GA's national count is not in its bulletin, so its full set uses the standard 80
+  and the page says so.
+- Browser check: `scripts/test_re_browser.cjs` against the fixture (CI step
+  "Real estate preview browser fixture").
