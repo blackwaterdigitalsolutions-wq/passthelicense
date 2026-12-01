@@ -478,17 +478,17 @@
   },
   "NC": {
    "name": "North Carolina",
-   "license_name": "",
+   "license_name": "Broker (provisional)",
    "vendor": "Pearson VUE",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/programs",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 60,
+   "time_minutes": 270,
+   "passing": "75 on each section",
+   "fee": "$63",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/093400.pdf",
+   "notes": "NC issues one broker license; new licensees start as provisional brokers. Exam: national section 80 scored items in 2.5 hours, state section 60 scored items in 2.0 hours, each with 5 unscored pretest items; passing score 75 on each section, computed separately. All required sections must be passed within the same 180-day eligibility period. Fee is the $63 Pearson exam fee, paid in addition to the $105 Commission application fee. NCREC licensing guide dated April 2026."
   },
   "ND": {
    "name": "North Dakota",
