@@ -21,6 +21,7 @@ import os
 import socket
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -130,6 +131,14 @@ def main():
         lines += [f'| {u} | {c} | {known[u]} | {", ".join(urls[u])} |' for u, _, c in hand]
         lines.append('')
     if blocked:
+        # Most blocks are whole sites refusing cloud runners (issue #996), so lead with a per-site count.
+        by_site = defaultdict(int)
+        for u, _, _ in blocked:
+            by_site[urllib.parse.urlsplit(u).hostname or u] += 1
+        lines += ['## Blocked automated check, by site (usually bot-blocks; spot-check one URL per site)', '',
+                  '| Site | URLs |', '|---|---|']
+        lines += [f'| {s} | {n} |' for s, n in sorted(by_site.items(), key=lambda x: (-x[1], x[0]))]
+        lines.append('')
         lines += ['## Blocked automated check (spot-check by hand)', '',
                   '| URL | Result | Used by |', '|---|---|---|']
         lines += [f'| {u} | {c} | {", ".join(urls[u])} |' for u, _, c in blocked]
