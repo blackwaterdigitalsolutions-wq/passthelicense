@@ -114,7 +114,7 @@ BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds,
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
 REAL_ESTATE_LIVE = False  # real estate section (setup #898, master #846): hidden until launch #919; no page, nav link, sitemap entry or asset exists while False
-RESOURCES_LIVE = False  # recommended-courses page (issue #849): hidden until Kaplan tracking links are in hand; flip with the links
+RESOURCES_LIVE = True  # recommended-courses page (issue #849): live with Kaplan tracking links since Nov 30, 2026
 GUIDES_LIVE = True  # launch switch for the Guides section and retake rules page (issue #214)
 # Issue #304: Trevor's name, credentials and photo on Home and About. Same gate as the guides: flip only
 # after his firm's compliance clears it and the clearance is recorded on #304. Text comes from
@@ -1820,7 +1820,16 @@ FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Wa
 # RESOURCES_LIVE is on. KAPLAN_LINKS maps an entry key to its Rakuten tracking URL; an entry with no link
 # renders as plain text, so no placeholder or non-tracking Kaplan link ever ships.
 if not RESOURCES_LIVE: HIDDEN_PAGES.add('resources.html')
-KAPLAN_LINKS = {}  # keys: lh, pc, sie, s6, s7, s63, s65, s66 (filled when Trevor passes the approved links)
+KAPLAN_LINKS = {  # keys: lh, pc, sie, s6, s7, s63, s65, s66 — Rakuten tracking URLs (10% Offer 2055910); lh/pc are Rakuten deep links to Kaplan's general insurance pages
+    'lh': 'https://click.linksynergy.com/deeplink?id=IveuZ5yfAls&mid=1697&murl=https%3A%2F%2Fwww.kaplanfinancial.com%2Finsurance%2Flife-health',
+    'pc': 'https://click.linksynergy.com/deeplink?id=IveuZ5yfAls&mid=1697&murl=https%3A%2F%2Fwww.kaplanfinancial.com%2Finsurance%2Fproperty-casualty',
+    'sie': 'https://click.linksynergy.com/fs-bin/click?id=IveuZ5yfAls&offerid=2055910.10005347&type=3&subid=0',
+    's6': 'https://click.linksynergy.com/fs-bin/click?id=IveuZ5yfAls&offerid=2055910.10005350&type=3&subid=0',
+    's7': 'https://click.linksynergy.com/fs-bin/click?id=IveuZ5yfAls&offerid=2055910.10005346&type=3&subid=0',
+    's63': 'https://click.linksynergy.com/fs-bin/click?id=IveuZ5yfAls&offerid=2055910.10005344&type=3&subid=0',
+    's65': 'https://click.linksynergy.com/fs-bin/click?id=IveuZ5yfAls&offerid=2055910.10005348&type=3&subid=0',
+    's66': 'https://click.linksynergy.com/fs-bin/click?id=IveuZ5yfAls&offerid=2055910.10005349&type=3&subid=0',
+}
 def _kap(key, text):
     url = KAPLAN_LINKS.get(key)
     return f'<a href="{e(url)}" rel="sponsored nofollow noopener" target="_blank">{e(text)}</a>' if url else e(text)
