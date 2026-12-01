@@ -161,12 +161,12 @@
    "shape": "National + state",
    "vendor_status": "confirmed",
    "national_scored": null,
-   "state_scored": null,
+   "state_scored": 52,
    "time_minutes": null,
    "passing": "",
    "fee": "$175",
    "source": "https://test-takers.psiexams.com/api/content/bulletin/4672",
-   "notes": "Counts (100 national, 52 Georgia) come from a sample score report in the bulletin, not a stated rule, so they are left out here. Confirm before the GA wave."
+   "notes": "State count confirmed: the bulletin's Georgia Salesperson Supplement outline lists 16 + 21 + 15 = 52 items. The national count, time limit and passing rule are not stated in the bulletin (GREC Rule 520-1-.04(3) says the passing score is published before the exam), so they stay blank. 1-10 unscored experimental items may be added."
   },
   "HI": {
    "name": "Hawaii",
