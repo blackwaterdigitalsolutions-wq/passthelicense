@@ -131,6 +131,7 @@ AUTHOR_LIVE = True  # compliance clearance confirmed by Trevor 2026-10-24, recor
 GUIDE_FAILED = 'failed-insurance-exam-score-report'  # quiz results screen, under a score below passing
 GUIDE_RETAKE = 'pass-insurance-exam-second-try'      # state pages, next to the retake rule
 RETAKE_PAGE = 'insurance-exam-retake-rules.html'  # retake rules by state (issue #210), built below
+NASAA_PATHS_PAGE = 'series-66-or-63-and-65.html'  # built further down once all three NASAA exams are live (issue #770)
 def guide_page(slug):
     """'guides/<slug>.html' when the guides are live and that guide exists, else ''."""
     return f'guides/{slug}.html' if GUIDES_LIVE and os.path.exists(os.path.join(CONTENT, 'guides', slug + '.txt')) else ''
@@ -738,16 +739,22 @@ def state_quick(p, exam=None, az=True):
             f'<p class="az-label">{"All 50 states plus DC" if exam and complete(exam) else plural(len(ss), "state")}, A-Z</p><div class="az">{btns}</div>'
             f'<p class="note"><a href="{p}states.html{"#" + exam["slug"] if exam else ""}">See every state with question counts</a></p>')
 
-def state_law_all(p):
-    """State law for pages that are not tied to one exam (home): one labeled block per exam,
-    a picker where state questions exist and a coming-soon note where they do not."""
-    if len(EXAMS) == 1: return state_law(p, EXAMS[0], az=False)
-    # one exam's grid at a time on the home page: tabs (hidden until quiz.js wires them) switch the grids;
-    # without JavaScript both grids stay visible with their own headings
-    tabs = ('<div class="sample-tabs xtabs" role="group" aria-label="Exam" data-xtabs hidden>' +
-            ''.join(f'<button type="button" data-xtab="{i}" aria-pressed="{"true" if i == 0 else "false"}">{e(x["name"])}</button>'
-                    for i, x in enumerate(EXAMS)) + '</div>')
-    return tabs + ''.join(f'<div class="xblock" data-xpanel="{i}"><h3>{e(x["name"])}</h3>{state_law(p, x, az=False)}</div>' for i, x in enumerate(EXAMS))
+HOME_STATE_CHIPS = 5  # big states shown per exam on the home page; the rest are one click away
+def home_state_strip(p=''):
+    """Issue #1056: compact state links for the home page. One short row per insurance exam (the big states as
+    small text chips plus a link to every state) instead of a grid of 16 cards, so state law does not outweigh
+    the securities exams. The full pickers stay on the exam, test and States pages."""
+    rows = ''
+    for x in EXAMS:
+        ss = {s['code']: s for s in STATES if s['exam'] is x}
+        if not ss:
+            rows += f'<div class="hstate"><b>{e(x["name"])}</b><span class="muted">State law questions coming soon.</span></div>'
+            continue
+        chips = ''.join(f'<a href="{p}{ss[c]["page"]}">{e(ss[c]["name"])}</a>' for c in POPULAR[:HOME_STATE_CHIPS] if c in ss)
+        label = 'All 50 states plus DC' if complete(x) else f'All {plural(len(ss), "state")}'
+        rows += (f'<div class="hstate"><b>{e(x["name"])}</b><div class="hstate-links">{chips}'
+                 f'<a class="hstate-all" href="{p}states.html#{x["slug"]}">{label}</a></div></div>')
+    return f'<div class="hstates">{rows}</div>'
 
 # ---------------------------------------------------------------- exam fields (issue #612)
 # Every exam, grouped by field (Insurance, Securities, and any field added later) for the home page
@@ -981,19 +988,39 @@ def fc_study_links(p):
 FILES = {}
 
 # Home page guide links: the guides were only reachable from the Study menu and the footer.
-HOME_GUIDES = [('which-insurance-license-first', 'Which license should you get first?'),
-               ('how-to-get-insurance-license', 'How to get your insurance license, step by step'),
-               ('how-long-to-study-insurance-exam', 'How long to study'),
-               ('insurance-exam-week-before', 'The week before your exam'),
-               ('failed-insurance-exam-score-report', 'Failed? Read your score report')]
+# Issue #1056: the list was all insurance. It is now two equal groups, Insurance and Securities, each capped
+# at HOME_GUIDES_PER so neither side sets the tone. A group shows the first live items in its order, so the
+# securities guides planned in #1058-#1060 take their slots on their own once their files land under these
+# slugs (use them when those guides ship). Items whose page is not built yet are skipped.
+HOME_GUIDES_PER = 4
+HOME_GUIDES = [
+    ('Insurance', [('which-insurance-license-first', 'Which insurance license should you get first?'),
+                   ('how-to-get-insurance-license', 'How to get your insurance license, step by step'),
+                   ('@states', 'How to get licensed in your state'),
+                   ('@retake', 'Insurance retake rules by state'),
+                   ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty')]),
+    ('Securities', [('how-to-get-securities-registered', 'How to get registered for securities, step by step'),  # #1058
+                    ('which-securities-exam', 'Which securities exam do you need?'),                          # #1059
+                    ('sie-vs-series-6', 'SIE vs Series 6'),
+                    ('series-65-vs-series-66', 'Series 65 vs Series 66'),
+                    ('@nasaa', 'Series 66, or Series 63 and 65?'),
+                    ('securities-exam-week-before', 'The week before your securities exam')]),             # #1060
+]
+def _home_guide_href(sl):
+    if sl == '@states': return 'guides/index.html#stage-states' if GUIDES_LIVE else ''
+    if sl == '@retake': return RETAKE_PAGE if GUIDES_LIVE else ''
+    if sl == '@nasaa':  # built later in this file, only once all three NASAA exams are live (issue #770)
+        return NASAA_PATHS_PAGE if len({d['prefix'] for d in LIVE_SECURITIES} & {'S63', 'S65', 'S66'}) == 3 else ''
+    return guide_page(sl)
 def home_guides_block():
-    items = [(guide_page(sl), t) for sl, t in HOME_GUIDES if guide_page(sl)]
-    if not items: return ''
-    items += [('guides/index.html#stage-states', 'How to get licensed in your state'), (RETAKE_PAGE, 'Retake rules by state')]
-    return ('<section class="block home-guides-col"><h2>Guides for every step</h2><p class="sub">Plain-English help from picking a license '
-            'to test day, and what to do after.</p><ul class="home-guides">' +
-            ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in items) +
-            '</ul><p class="note"><a href="guides/index.html">See all guides</a></p></section>')
+    groups = [(g, [(h, t) for sl, t in items for h in [_home_guide_href(sl)] if h][:HOME_GUIDES_PER]) for g, items in HOME_GUIDES]
+    groups = [(g, items) for g, items in groups if items]
+    if not groups: return ''
+    return ('<section class="block home-guides-col"><h2>Guides for every step</h2><p class="sub">Plain-English help from picking an exam '
+            'to getting licensed, and what to do after.</p>' +
+            ''.join(f'<h3 class="home-guides-h">{e(g)}</h3><ul class="home-guides">' +
+                    ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in items) + '</ul>' for g, items in groups) +
+            '<p class="note"><a href="guides/index.html">See all guides</a></p></section>')
 
 # ---------------------------------------------------------------- home
 # Issue #612: the home page covers every field (insurance, securities, and fields added later). The hero
@@ -1076,10 +1103,10 @@ body = body_template('home.html',
     other_option='' if ALL_LISTED else '<option value="other">My state is not listed</option>',
     sample_tabs=sample_tabs, samples_html=samples_html,
     step2='<span class="stepn" aria-hidden="true">2</span>' if len(LIVE_ENTRIES) > 1 else '',
-    exam_cards=exam_cards('', compact_soon=True, home=True), state_law_all=state_law_all(''),
+    exam_cards=exam_cards('', compact_soon=True, home=True), state_law_all=home_state_strip(''),
     testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
-    state_sub=('General questions plus that state' + "'" + 's insurance laws, each one linked to the statute or regulation it comes from.' +
-               (f' Securities exams such as the {_or(_sec_names)} are national, so they have no state version.' if _sec_names else '')),
+    state_sub=('General questions plus that state' + "'" + 's insurance laws, each linked to its source.' +
+               (' Securities exams are national, so they have no state version.' if _sec_names else '')),
     topics_scope='the ' + MAIN['name'].lower() + ' exam' if len(LIVE_ENTRIES) == 1 else 'each exam',
     home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs),
     home_flashcards=(f'<p class="note">Prefer short cards? <a href="flashcards/index.html">Study with flashcards</a>, ' +
@@ -1173,7 +1200,7 @@ for x in EXAMS:
                   f"{plural(v['n'], 'question')} built for the {l.lower()} portion of your producer exam, each with an explanation.")
 
 # Securities use the existing quiz engine without insurance-only state and topic flows.
-NASAA_PATHS_PAGE = 'series-66-or-63-and-65.html'  # built further down once all three NASAA exams are live (issue #770)
+# NASAA_PATHS_PAGE is defined near RETAKE_PAGE (the home page links to it before it is built).
 # Hub page (issue #436): exam facts, function breakdown and FAQs come from content/exams.json.
 def securities_function_links(d):
     out = ''
