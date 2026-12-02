@@ -128,17 +128,17 @@
   },
   "DC": {
    "name": "District of Columbia",
-   "license_name": "",
-   "vendor": "",
-   "shape": "",
-   "vendor_status": "to confirm",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "",
-   "notes": "Vendor is listed as PSI only on a secondary list; confirm on the state commission or PSI page before this state wave."
+   "license_name": "Salesperson",
+   "vendor": "PSI",
+   "shape": "National + state",
+   "vendor_status": "confirmed",
+   "national_scored": 80,
+   "state_scored": 30,
+   "time_minutes": 210,
+   "passing": "75% on each portion",
+   "fee": "$79",
+   "source": "https://test-takers.psiexams.com/api/content/bulletin/5587",
+   "notes": "PSI District of Columbia Real Estate License Examination Candidate Information Bulletin (updated 6/3/2026); DLCP Real Estate Commission page (dlcp.dc.gov/realestatecommission) directs candidates to schedule with PSI. Salesperson exam: 80 general and 30 state items; 120 minutes general, 90 minutes state, 210 minutes combined; up to 10 unscored items may be added. Minimum 75% to pass (17 DCMR 2602.4); a failed portion must be passed within 6 months of the first attempt, and the license application is due within 6 months of passing. Fee $79 for one or both portions. Requires 60-hour prelicense course. State outline (salesperson): Duties and Powers of the Commission 6, Licensing Requirements 4, Statutory Requirements Governing Activities of Licensees 20."
   },
   "FL": {
    "name": "Florida",
@@ -646,17 +646,17 @@
   },
   "VT": {
    "name": "Vermont",
-   "license_name": "",
-   "vendor": "",
-   "shape": "",
-   "vendor_status": "to confirm",
-   "national_scored": null,
-   "state_scored": null,
+   "license_name": "Salesperson",
+   "vendor": "PSI",
+   "shape": "National + state",
+   "vendor_status": "confirmed",
+   "national_scored": 100,
+   "state_scored": 50,
    "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "",
-   "notes": "Vendor is listed as PSI only on a secondary list; confirm on the state commission or PSI page before this state wave."
+   "passing": "70 national (PSI), 75 state",
+   "fee": "$110",
+   "source": "https://test-takers.psiexams.com/api/content/bulletin/547",
+   "notes": "PSI Vermont real estate salesperson and broker candidate bulletin (10/1/2023): the Vermont Real Estate Commission contracts with PSI for the national exam. Salesperson national portion 100 items (100 points), passing score 70, 150 minutes, plus 5-10 unscored experimental items; PSI exam fee $110. The state portion is not a PSI test: it is the OPR Real Estate Commission State Jurisprudence Exam (Sales Exam #1, May 2026), 50 multiple-choice or true/false questions worth 2 points each, passing score 75, completed and uploaded with the online license application (no time limit stated; time_minutes is left blank because the national portion alone is 150 minutes and the state exam is untimed). Its study references are the Commission statutes (26 V.S.A. chapter 41), the Commission administrative rules and 10 V.S.A. 493 (on-premises signs). Commission Rule 2.4(c): national and state exams must be passed within the two years before application; Rule 2.7: a failed part may be retaken within six months. State exam source: https://outside.vermont.gov/dept/sos/office_professional_regulation/exams/real_estate_salesperson_state_jurisprudence_exam.pdf"
   },
   "VA": {
    "name": "Virginia",
@@ -716,17 +716,17 @@
   },
   "WY": {
    "name": "Wyoming",
-   "license_name": "",
+   "license_name": "Salesperson",
    "vendor": "Pearson VUE",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/programs",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 40,
+   "time_minutes": 240,
+   "passing": "Scaled 75 on each portion",
+   "fee": "$160 ($80 national + $80 state)",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/095100.pdf",
+   "notes": "Pearson VUE Wyoming Real Estate Candidate Handbook #095100 (July 2024), linked from the Wyoming Real Estate Commission's obtain-a-license page. Salesperson exam: national portion 80 scored items (plus 5 pretest) in 2.5 hours and state portion 40 scored items (plus 5-10 pretest) in 1.5 hours; scaled passing score 75 on each portion. Fee $80 per portion at a test center ($90 per portion by OnVUE online). Candidates actively licensed in another jurisdiction take only the state portion. A failed portion must be passed within six months or the whole exam is retaken, and the license application is due within 90 days of passing (Commission Rules Ch. 1 Sec. 4). State outline #095101 effective 2021-01-01: Commission powers 2-5, Licensing 7-9, Activities of licensees 15-17, Additional topics 11-13."
   }
  }
 }
