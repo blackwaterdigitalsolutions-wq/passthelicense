@@ -226,17 +226,17 @@
   },
   "IA": {
    "name": "Iowa",
-   "license_name": "",
+   "license_name": "Salesperson",
    "vendor": "PSI",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://plb.iowa.gov/sites/default/files/documents/PSI%20Bulletin_0.pdf",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 40,
+   "time_minutes": 180,
+   "passing": "70% (56 of 80 national, 28 of 40 state)",
+   "fee": "$95",
+   "source": "https://test-takers.psiexams.com/api/content/bulletin/608",
+   "notes": "PSI Iowa Real Estate Commission bulletin effective 2025-12-08. Salesperson exam: national 80 questions in 120 minutes and state 40 questions in 60 minutes (180 total); passing 56 and 28. Fee $95. State outline: 2 + 3 + 4 + 3 + 3 + 7 + 6 + 5 + 1 + 2 + 2 + 2."
   },
   "KS": {
    "name": "Kansas",
@@ -632,17 +632,17 @@
   },
   "UT": {
    "name": "Utah",
-   "license_name": "",
+   "license_name": "Sales Agent",
    "vendor": "Pearson VUE",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/programs",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 50,
+   "time_minutes": 240,
+   "passing": "Scaled 70",
+   "fee": "$69",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/094500.pdf",
+   "notes": "Pearson VUE Utah handbook #094500 (July 2024, revised 2026). Sales agent exam: national 80 scored items and state 50 scored items plus pretest items; 4 hours for the exam; scaled passing score 70 on each portion. Fee $69. Topics follow the state outline effective 2027-01-01: 3-5 + 6-8 + 3-5 + 3-5 + 12-14 + 4-6 + 6-8 + 7-9 (document analysis items not covered yet)."
   },
   "VT": {
    "name": "Vermont",
