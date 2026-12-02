@@ -702,17 +702,17 @@
   },
   "WI": {
    "name": "Wisconsin",
-   "license_name": "",
+   "license_name": "Salesperson",
    "vendor": "Pearson VUE",
-   "shape": "",
+   "shape": "Single state exam",
    "vendor_status": "confirmed",
    "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/programs",
-   "notes": ""
+   "state_scored": 140,
+   "time_minutes": 240,
+   "passing": "Scaled 75",
+   "fee": "$65",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/095000.pdf",
+   "notes": "Pearson VUE Wisconsin Real Estate Candidate Handbook #095000 (June 2026) with content outlines #095006 (11/2026). Salesperson exam is one Wisconsin exam of 140 scored items plus 5-10 unscored pretest items in 4 hours; scaled passing score 75 set by DSPS. Exam fee $65. Apply to DSPS before scores are one year old. Outline effective July 1, 2016 (in use through Dec 31, 2026): Ownership and Transfer 14, Land Use 5, Valuing and Financing 20, Agency 32, Disclosures 13, Contract Law and Approved Forms 22, Business Ethics 14, Fair Housing 6, Federal Antitrust 2, Miscellaneous 12. A new outline takes effect January 1, 2027 with the same ten section names and no published item counts. The site has fewer than 140 Wisconsin questions, so Wisconsin offers practice sets only."
   },
   "WY": {
    "name": "Wyoming",
