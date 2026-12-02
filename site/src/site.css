@@ -1315,3 +1315,76 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .re-picker{margin:18px 0;padding:18px}
 .re-picker .l{display:block;font-size:15px;font-weight:700;margin-bottom:8px}
 .re-picker .note:empty{display:none}
+/* Topic cheat sheets (#1014): a band of charts and tables above the entries. Screen colors follow the theme;
+   print uses the sheet's navy and yellow (hex with !important, like the rest of the printed sheet). */
+.cs-figs{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 26px}
+@media (min-width:700px){.cs-figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.cs-figs{grid-template-columns:repeat(3,minmax(0,1fr))}.cs-fig.fig-span2{grid-column:span 2}}
+.cs-fig{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);min-width:0}
+.cs-fig h3{font-size:17px;margin:0 0 8px}
+.cs-fig figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
+.fig-facts{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;color:var(--ink)}
+.fig-facts b{color:var(--navy-2)}
+:root[data-theme="dark"] .fig-facts b{color:var(--hl)}
+.fig-src{display:block;margin-top:4px;font-size:13px}
+.cs-chart{display:block;width:100%;height:auto;overflow:visible}
+.cs-chart text{font-family:var(--body);fill:var(--ink)}
+.fig-tick{font-size:9px;fill:var(--muted)!important}
+.fig-lab{font-size:10px;font-weight:700}
+.fig-halo{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.fig-up{fill:var(--ok)!important}.fig-dn{fill:var(--bad)!important}
+.fig-line{fill:none;stroke:var(--navy-2);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+:root[data-theme="dark"] .fig-line{stroke:var(--pencil)}
+.fig-axis{stroke:var(--line-strong);stroke-width:1}
+.fig-grid{stroke:var(--line-strong);stroke-width:.8;stroke-dasharray:3 3}
+.fig-dot{fill:var(--hl);stroke:var(--navy);stroke-width:1.5}
+.fig-gain{fill:var(--ok-bg)}.fig-loss{fill:var(--bad-bg)}
+.fig-bar{fill:var(--line-strong)}.fig-bar.fig-gain{fill:var(--ok)}.fig-bar.fig-loss{fill:var(--bad)}.fig-bar.fig-nav{fill:var(--navy-2)}
+:root[data-theme="dark"] .fig-bar.fig-nav{fill:var(--pencil)}
+.fig-tscroll{overflow-x:auto;max-width:100%}
+.fig-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35}
+.fig-table th,.fig-table td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.fig-table thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:2px solid var(--line-strong)}
+.fig-table tbody th{color:var(--navy-2);white-space:nowrap}
+:root[data-theme="dark"] .fig-table tbody th{color:var(--hl)}
+.fig-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fig-grp{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.fig-gh{margin:0 0 4px;font-family:var(--head);font-weight:800;font-size:15px}
+.fig-grp ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.4}
+.fig-grp li{margin:0 0 4px}
+.fig-grp b{display:block;color:var(--navy-2)}
+:root[data-theme="dark"] .fig-grp b{color:var(--hl)}
+.cs-more{margin:26px 0 0}.cs-more h2{font-size:20px;margin:0 0 6px}
+@media (max-width:699px){.fig-table{font-size:13px}.fig-table th,.fig-table td{padding:4px 5px}.fig-table tbody th{white-space:normal}}
+@media print{
+  .cs-more{display:none!important}
+  .cs .cs-figs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px;margin:0 0 7px}
+  .cs .cs-fig.fig-span2{grid-column:span 2}
+  .cs .cs-fig{padding:4px 6px 5px;border:.6pt solid #d9deea!important;border-radius:4px;background:#fff!important;break-inside:avoid}
+  .cs .cs-fig h3{font-family:var(--head);font-weight:800;font-size:8.6pt;margin:0 0 3px;padding:1px 6px 1px 6px;border-left:3pt solid #ffe14d!important;background-color:#1d2b6b!important;color:#fff!important;border-radius:2px}
+  .cs .cs-fig figcaption{font-size:6.6pt;line-height:1.3;margin-top:2px;color:#525b78!important}
+  .cs .fig-facts{gap:0 8px;margin-top:1px;color:#141b3d!important}
+  .cs .fig-facts b{color:#1d2b6b!important}
+  .cs .fig-src{display:none!important}
+  .cs .cs-chart text{fill:#141b3d!important}
+  .cs .fig-tick{fill:#525b78!important}
+  .cs .fig-halo{stroke:#fff!important}
+  .cs .fig-up{fill:#137a4b!important}.cs .fig-dn{fill:#c42d24!important}
+  .cs .fig-line{stroke:#1d2b6b!important}
+  .cs .fig-axis,.cs .fig-grid{stroke:#7d88aa!important}
+  .cs .fig-dot{fill:#ffe14d!important;stroke:#1d2b6b!important}
+  .cs .fig-gain{fill:#e2f3e9!important}.cs .fig-loss{fill:#fde8e6!important}
+  .cs .fig-bar{fill:#7d88aa!important}.cs .fig-bar.fig-gain{fill:#137a4b!important}.cs .fig-bar.fig-loss{fill:#c42d24!important}.cs .fig-bar.fig-nav{fill:#1d2b6b!important}
+  .cs .fig-tscroll{overflow:visible}
+  .cs .fig-table{font-size:7.2pt;line-height:1.25}
+  .cs .fig-table th,.cs .fig-table td{padding:1.5px 4px;border-bottom:.5pt solid #d9deea!important;color:#141b3d!important}
+  .cs .fig-table thead th{font-size:6.4pt;color:#525b78!important;border-bottom:.8pt solid #7d88aa!important}
+  .cs .fig-table tbody th{color:#1d2b6b!important}
+  .cs .fig-boxes{gap:4px}
+  .cs .fig-grp{padding:3px 5px;border:.5pt solid #d9deea!important;border-radius:3px}
+  .cs .fig-gh{font-size:7.6pt;margin:0 0 1px;color:#1d2b6b!important}
+  .cs .fig-grp ul{font-size:7pt;line-height:1.25;color:#141b3d!important}
+  .cs .fig-grp li{margin:0 0 1px}
+  .cs .fig-grp b{display:inline;color:#1d2b6b!important}
+  .cs .fig-grp b::after{content:": "}
+}

@@ -20,6 +20,7 @@ import glossary
 import guide_thumbs
 import securities
 import realestate
+import cheat_visuals
 import jsmin
 import asset_version
 
@@ -763,11 +764,9 @@ def _fc_page(slug): return next((f"flashcards/{fd['slug']}.html" for fd in FC_LI
 # Each entry prints that card's term and definition word for word, so a sheet can only carry facts already in the
 # bank. An ID that is not a visible card in that exam's live deck stops the build. Exams not live yet get no sheet.
 _LIVE_EXAM_PAGES = {x['slug']: x['page'] for x in EXAMS} | {d['slug']: d['page'] for d in LIVE_SECURITIES}
+if REAL_ESTATE_LIVE and RE_NAT: _LIVE_EXAM_PAGES['real-estate'] = RE_TEST  # #1019: real estate launches with its sheet
 CHEAT_SHEETS = {}
-for _slug, _secs in load_json('cheat_sheets.json').items():
-    if _slug.startswith('_'): continue
-    _fd = next((fd for fd in FC_LIVE if fd['slug'] == _slug), None)
-    if not _fd or _slug not in _LIVE_EXAM_PAGES: continue
+def _cheat_sections(_slug, _fd, _secs):
     _by, _seen, _out = {c['id']: c for c in _fd['cards']}, set(), []
     for _h, _ids in _secs:
         _cards = []
@@ -782,7 +781,41 @@ for _slug, _secs in load_json('cheat_sheets.json').items():
             _seen.add(_i)
             _cards.append(dict(_by[_i], definition=_short) if _short else _by[_i])
         _out.append((_h, _cards))
-    CHEAT_SHEETS[_slug] = {'deck': _fd, 'sections': _out, 'page': f'cheat-sheets/{_slug}.html', 'exam_page': _LIVE_EXAM_PAGES[_slug]}
+    return _out
+for _slug, _secs in load_json('cheat_sheets.json').items():
+    if _slug.startswith('_'): continue
+    _fd = next((fd for fd in FC_LIVE if fd['slug'] == _slug), None)
+    if not _fd or _slug not in _LIVE_EXAM_PAGES: continue
+    CHEAT_SHEETS[_slug] = {'deck': _fd, 'sections': _cheat_sections(_slug, _fd, _secs), 'page': f'cheat-sheets/{_slug}.html', 'exam_page': _LIVE_EXAM_PAGES[_slug]}
+# Topic cheat sheets (issues #1009, #1014): one printable page on one subject, with charts and tables drawn by
+# cheat_visuals.py. Entries follow the same card rules as above. Each figure names the cards it illustrates and,
+# for a worked example, the published question it follows; an ID that is not visible in that exam stops the build.
+# A topic sheet is built only while its exam has a main sheet.
+CHEAT_TOPICS = {}
+_EXAM_QIDS = {x['slug']: {q['id'] for q in GEN if q['line'] in x['lines']} for x in EXAMS} | {d['slug']: {q['id'] for q in d['qs']} for d in LIVE_SECURITIES}
+for _slug, _t in load_json('cheat_topics.json').items():
+    if _slug.startswith('_') or _t['exam'] not in CHEAT_SHEETS: continue
+    if _slug in CHEAT_SHEETS: raise ValueError(f'Topic cheat sheet {_slug} uses a main sheet slug')
+    _fd = CHEAT_SHEETS[_t['exam']]['deck']
+    _by = {c['id']: c for c in _fd['cards']}
+    _figs = []
+    for _v in _t['figures']:
+        if _v['type'] not in cheat_visuals.RENDER: raise ValueError(f'Topic cheat sheet {_slug}: unknown figure type {_v["type"]}')
+        if not _v.get('cards'): raise ValueError(f'Topic cheat sheet {_slug}: figure {_v["title"]!r} must list the cards it illustrates')
+        _src = []
+        for _i in _v['cards']:
+            if _i not in _by: raise ValueError(f'Topic cheat sheet {_slug}: {_i} is not a visible card in the {_fd["name"]} deck')
+            _src.append((_by[_i]['term'], _by[_i]['url']))
+        for _q in _v.get('questions', []):
+            if _q not in _EXAM_QIDS[_t['exam']]: raise ValueError(f'Topic cheat sheet {_slug}: {_q} is not a published {_fd["name"]} question')
+            _src.append((f'Practice question {_q}', ''))
+        _figs.append(cheat_visuals.figure(_v, _src))
+    CHEAT_TOPICS[_slug] = dict(_t, deck=_fd, sections=_cheat_sections(_slug, _fd, _t['sections']), figs=_figs,
+                               page=f'cheat-sheets/{_slug}.html', exam_page=CHEAT_SHEETS[_t['exam']]['exam_page'])
+def cheat_topics(exam): return [t for t in CHEAT_TOPICS.values() if t['exam'] == exam]
+# Launch rule (#1009): every live exam has a main cheat sheet. scripts/test_cheat_topics.py fails on a non-empty list.
+CHEAT_MISSING = sorted(s for s in _LIVE_EXAM_PAGES if s not in CHEAT_SHEETS)
+print(f'Cheat sheets: {len(CHEAT_SHEETS)} main, {len(CHEAT_TOPICS)} topic; live exams missing a sheet: {CHEAT_MISSING}')
 CHEAT_PRED = {}
 PRINT_FONT_W = json.load(open(os.path.join(DATA, 'print_font_widths.json')))  # scripts/gen_print_font_widths.py
 
@@ -1102,8 +1135,11 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
     fc_rail = (f'<nav aria-label="Flashcards"><h2>Flashcards</h2><ul><li><a href="{fc}">{e(x["name"])} flashcards</a></li></ul></nav>') if fc else ''
     cs = cheat_page(x['slug'])  # issue #850
     if cs:
-        fc_note += f'<p class="note cs-link">Want the key facts on paper? <a href="{cs}">Print cheat sheet</a></p>'
-        fc_rail += f'<nav aria-label="Cheat sheet"><h2>Cheat sheet</h2><ul><li><a href="{cs}">Print cheat sheet</a></li></ul></nav>'
+        _tp = cheat_topics(x['slug'])  # topic sheets (#1014)
+        fc_note += (f'<p class="note cs-link">Want the key facts on paper? <a href="{cs}">Print cheat sheet</a>' +
+                    (' or a topic sheet: ' + ', '.join(f'<a href="{t["page"]}">{e(t["title"])}</a>' for t in _tp) if _tp else '') + '</p>')
+        fc_rail += (f'<nav aria-label="Cheat sheet"><h2>Cheat sheet</h2><ul><li><a href="{cs}">Print cheat sheet</a></li>' +
+                    ''.join(f'<li><a href="{t["page"]}">{e(t["title"])}</a></li>' for t in _tp) + '</ul></nav>')
     body = body_template('test.html', crumbs=crumbs('', [(None, label)]), h1=e(h1), intro=e(intro),
         exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x), pass_map_attr=pass_map_attr(x),
         label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs), rail=study_rail('', x, lines) + fc_rail,
@@ -1164,8 +1200,10 @@ def securities_study_links(d, p='', section=None):
                     else f'{p}glossary/securities.html')
     cs = cheat_page(d['slug']) if section is None else ''  # issue #850: the exam hub only
     cs_link = f'<a class="btn ghost" href="{p}{cs}">Print cheat sheet</a>' if cs else ''
+    _tp = cheat_topics(d['slug']) if cs else []  # topic sheets (#1014)
+    tp_note = ('<p class="note cs-link">Topic cheat sheets: ' + ', '.join(f'<a href="{p}{t["page"]}">{e(t["title"])}</a>' for t in _tp) + '</p>') if _tp else ''
     return (f'<div class="actions">{card_link}'
-            f'<a class="btn ghost" href="{glossary_url}">Securities glossary</a>{cs_link}</div>')
+            f'<a class="btn ghost" href="{glossary_url}">Securities glossary</a>{cs_link}</div>{tp_note}')
 
 for d in LIVE_SECURITIES:
     spec = {k: d[k] for k in ('name', 'questions', 'minutes', 'passing_score', 'functions', 'source_url')}
@@ -1935,31 +1973,58 @@ if FC_BUILT:
 # ---------------------------------------------------------------- cheat sheet pages (issue #850)
 # No ad slots on these pages. The print stylesheet fits each one on a single Letter page; on screen it reads as
 # one column on a phone. Source links show on screen only, the printed footer points back to this page.
-for _slug, cs in CHEAT_SHEETS.items():
-    fd, pth = cs['deck'], cs['page']
-    _secs = ''.join(
+def _cs_secs_html(sections):
+    return ''.join(
         f'<section class="cs-sec"><h2>{e(h)}</h2><dl>' + ''.join(
             f'<div class="cs-item"><dt>{e(c["term"])}</dt><dd>{e(c["definition"])}' +
             (f' <a class="cs-src" href="{e(c["url"])}" rel="nofollow">Source</a>' if c['url'] else '') + '</dd></div>'
             for c in cards) + '</dl></section>'
-        for h, cards in cs['sections'])
+        for h, cards in sections)
+def _cs_more(exam, skip):
+    """Screen-only links to an exam's other cheat sheets (topic sheets, #1014)."""
+    rows = [(CHEAT_SHEETS[exam]['page'], f"Full {CHEAT_SHEETS[exam]['deck']['name']} cheat sheet")] + [(t['page'], f"{t['title']}") for t in cheat_topics(exam)]
+    rows = [r for r in rows if r[0] != skip]
+    if len(rows) < 1 or not cheat_topics(exam): return ''
+    return ('<nav class="cs-more" aria-label="More cheat sheets"><h2>More ' + e(CHEAT_SHEETS[exam]['deck']['name']) + ' cheat sheets</h2><ul class="fc-links">' +
+            ''.join(f'<li><a href="../{pg}">{e(lb)}</a></li>' for pg, lb in rows) + '</ul></nav>')
+for _slug, cs in CHEAT_SHEETS.items():
+    fd, pth = cs['deck'], cs['page']
+    _secs = _cs_secs_html(cs['sections'])
     n = sum(len(cards) for _, cards in cs['sections'])
     _pc = cheat_print_cols(cs['sections']); CHEAT_PRED[_slug] = cheat_print_cols.last
     body = body_template('cheat_sheet.html', name=e(fd['name']), count=n, sections=_secs, print_cols=_pc, path=pth[:-5],
         crumbs=crumbs('../', [(cs['exam_page'], fd['name']), (None, 'Cheat sheet')]),
         deck=f"../{fd['page']}", practice_link=f' <a href="../{cs["exam_page"]}">Take the practice test</a>',
         regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state insurance department or any insurer')
+    _more = _cs_more(_slug, pth)
+    if _more: body = body.replace('\n</div>\n<script>', '\n  ' + _more + '\n</div>\n<script>', 1)
     FILES[pth] = page(pth, ttl(f"{fd['name']} Cheat Sheet (Printable)"),
         f"Free printable {fd['name']} cheat sheet: {n} must-know terms, numbers and rules on one page, taken from our {fd['name']} flashcards.",
         body, '', [crumb_schema([(cs['exam_page'], fd['name']), (pth, 'Cheat sheet')])])
+
+# Topic cheat sheet pages (#1014): the main sheet's design with a band of charts above the entries.
+for _slug, t in CHEAT_TOPICS.items():
+    fd, pth, main = t['deck'], t['page'], CHEAT_SHEETS[t['exam']]
+    n = sum(len(cards) for _, cards in t['sections'])
+    _pc = cheat_print_cols(t['sections']); CHEAT_PRED[_slug] = cheat_print_cols.last
+    body = body_template('cheat_topic.html', name=e(fd['name']), title=e(t['title']), blurb=e(t['blurb']), count=n, nfig=len(t['figs']),
+        figures=''.join(t['figs']), sections=_cs_secs_html(t['sections']), print_cols=_pc, path=pth[:-5],
+        crumbs=crumbs('../', [(t['exam_page'], fd['name']), (main['page'], 'Cheat sheet'), (None, t['title'])]),
+        main=f"../{main['page']}", deck=f"../{fd['page']}", practice_link=f' <a href="../{t["exam_page"]}">Take the practice test</a>',
+        regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state insurance department or any insurer',
+        more=_cs_more(t['exam'], pth))
+    FILES[pth] = page(pth, ttl(f"{fd['name']} {t['title']} Cheat Sheet (Printable)"),
+        f"Free printable {fd['name']} {t['title'].lower()} cheat sheet: {n} must-know terms plus {len(t['figs'])} charts and worked examples on one page.",
+        body, '', [crumb_schema([(t['exam_page'], fd['name']), (main['page'], 'Cheat sheet'), (pth, t['title'])])])
 
 # Cheat sheet hub: one page listing every printable sheet. Before this, each sheet was only linked from
 # its own exam page, so a visitor had to know it existed to find it.
 if CHEAT_SHEETS:
     _rows = ''.join(
         f'<li><a href="../{cs["page"]}">{e(cs["deck"]["name"])} cheat sheet</a> '
-        f'<span class="muted">{plural(sum(len(c) for _, c in cs["sections"]), "entry")}</span></li>'
-        for cs in CHEAT_SHEETS.values())
+        f'<span class="muted">{plural(sum(len(c) for _, c in cs["sections"]), "entry")}</span>' +
+        (''.join(f'<br><a class="cs-topic-link" href="../{t["page"]}">{e(t["title"])}</a> <span class="muted">with charts</span>' for t in cheat_topics(_x))) + '</li>'
+        for _x, cs in CHEAT_SHEETS.items())
     body = ('<div class="wrap"><div class="page-head">' + crumbs('../', [(None, 'Cheat sheets')]) +
             '<h1>Printable cheat sheets</h1><p class="lede">The must-know terms, numbers and rules for each exam on one '
             'printable page. Each entry comes from that exam\'s flashcards.</p></div>'

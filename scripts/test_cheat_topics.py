@@ -1,0 +1,125 @@
+"""Topic cheat sheets and the cheat sheet launch rule (issues #1009, #1014).
+
+Checks the numbers the charts compute, that every figure and entry cites visible cards, that a bad ID stops
+the build, and that every live exam has a main cheat sheet. One-page printing is checked in the browser by
+scripts/test_cheat_sheets_browser.cjs.
+"""
+import json, os, re, shutil, subprocess, sys, tempfile, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'site'))
+import cheat_visuals as cv  # noqa: E402
+
+
+def build(target, edit=None):
+    shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+    if edit: edit(target)
+    env = {k: v for k, v in os.environ.items() if k != 'PTL_PREVIEW_RE'}
+    return subprocess.run([sys.executable, str(target / 'site/build.py')], capture_output=True, text=True, env=env)
+
+
+class Math(unittest.TestCase):
+    def test_option_payoffs(self):
+        # long call 50 strike, $3 premium
+        self.assertEqual(cv.payoff_facts('long-call', 50, 3), (53, 'Unlimited', '$300'))
+        self.assertEqual(cv.payoff_facts('long-put', 50, 3), (47, '$4,700 (stock to $0)', '$300'))
+        self.assertEqual(cv.payoff_facts('short-call', 50, 3), (53, '$300', 'Unlimited'))
+        self.assertEqual(cv.payoff_facts('covered-call', 50, 3, cost=48), (45, '$500', '$4,500 (stock to $0)'))
+        for pos, k, p, c in (('long-call', 50, 3, None), ('long-put', 50, 3, None), ('short-put', 50, 3, None), ('covered-call', 50, 3, 48)):
+            be = cv.payoff_facts(pos, k, p, c)[0]
+            self.assertAlmostEqual(cv.payoff_per_share(pos, be, k, p, c), 0.0, msg=pos)
+
+    def test_bond_prices(self):
+        self.assertAlmostEqual(cv.bond_price(5, 10, 5), 1000.0, places=6)
+        self.assertEqual(round(cv.bond_price(5, 10, 3)), 1172)
+        self.assertEqual(round(cv.bond_price(5, 10, 7)), 858)
+
+    def test_coinsurance_matches_published_question(self):
+        # P-033: $400,000 building, 80% clause, $240,000 carried, $50,000 loss -> $37,500
+        _, _, facts = cv.coinsurance_svg({'title': 't', 'value': 400000, 'required_pct': 80, 'carried': 240000, 'loss': 50000})
+        self.assertEqual(facts[1][1], '$240,000 / $320,000 x $50,000 = $37,500')
+        self.assertEqual(facts[0][1], '80% x $400,000 = $320,000')
+
+    def test_percent_format(self):
+        self.assertEqual(cv.pct(80, 0), '80%')
+        self.assertEqual(cv.pct(5.0), '5%')
+        self.assertEqual(cv.pct(10.0), '10%')
+        self.assertEqual(cv.pct(5.5555), '5.56%')
+
+    def test_figure_text_is_ascii(self):
+        with self.assertRaises(ValueError):
+            cv.figure({'type': 'table', 'title': 'Bad — dash', 'head': ['a'], 'rows': [['b']]}, [])
+
+
+class Content(unittest.TestCase):
+    def test_topics_file(self):
+        data = json.loads((ROOT / 'site/content/cheat_topics.json').read_text())
+        sheets = json.loads((ROOT / 'site/content/cheat_sheets.json').read_text())
+        for slug, t in data.items():
+            if slug.startswith('_'): continue
+            self.assertRegex(slug, r'^[a-z0-9-]+$')
+            self.assertIn(t['exam'], sheets, slug)
+            self.assertTrue(slug.startswith(t['exam'] + '-'), slug)
+            self.assertGreaterEqual(len(t['figures']), 3, slug)
+            self.assertTrue(all(f.get('cards') for f in t['figures']), slug)
+            self.assertTrue(t['title'].isascii() and t['blurb'].isascii(), slug)
+
+
+class Build(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.res = build(Path(cls.tmp.name) / 'ok')
+        cls.dist = Path(cls.tmp.name) / 'ok/site/dist'
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_every_live_exam_has_a_cheat_sheet(self):
+        self.assertEqual(self.res.returncode, 0, self.res.stderr[-2000:])
+        m = re.search(r'live exams missing a sheet: (\[.*\])', self.res.stdout)
+        self.assertIsNotNone(m)
+        self.assertEqual(m.group(1), '[]', 'Every live exam needs a main cheat sheet in content/cheat_sheets.json (#1009)')
+
+    def test_topic_pages(self):
+        data = json.loads((ROOT / 'site/content/cheat_topics.json').read_text())
+        hub = (self.dist / 'cheat-sheets/index.html').read_text()
+        for slug, t in data.items():
+            if slug.startswith('_'): continue
+            html = (self.dist / f'cheat-sheets/{slug}.html').read_text()
+            self.assertEqual(html.count('<figure class="cs-fig'), len(t['figures']), slug)
+            self.assertIn('Based on:', html, slug)
+            self.assertNotIn('class="ad-slot', html, slug)
+            self.assertIn(f'cheat-sheets/{slug}', hub, slug)
+            main = (self.dist / f"cheat-sheets/{t['exam']}.html").read_text()
+            self.assertIn(f'cheat-sheets/{slug}', main, slug)
+        sm = (self.dist / 'sitemap.xml').read_text()
+        self.assertIn('cheat-sheets/series-7-options', sm)
+
+    def test_bad_card_stops_build(self):
+        def edit(target):
+            p = target / 'site/content/cheat_topics.json'
+            d = json.loads(p.read_text())
+            d['series-7-options']['figures'][0]['cards'] = ['FC-SEC-999999']
+            p.write_text(json.dumps(d))
+        with tempfile.TemporaryDirectory() as t:
+            res = build(Path(t), edit)
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn('FC-SEC-999999 is not a visible card', res.stderr)
+
+    def test_bad_question_stops_build(self):
+        def edit(target):
+            p = target / 'site/content/cheat_topics.json'
+            d = json.loads(p.read_text())
+            d['property-casualty-homeowners']['figures'][1]['questions'] = ['SIE-001']
+            p.write_text(json.dumps(d))
+        with tempfile.TemporaryDirectory() as t:
+            res = build(Path(t), edit)
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn('SIE-001 is not a published', res.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()

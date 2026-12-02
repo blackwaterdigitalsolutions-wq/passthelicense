@@ -108,6 +108,7 @@ jobs:
           python3 scripts/test_re.py
           python3 scripts/test_cards.py
           python3 scripts/test_flashcards.py
+          python3 scripts/test_cheat_topics.py
           node scripts/test_securities.cjs
           python3 scripts/test_official_pass.py
           python3 scripts/test_stale_facts.py

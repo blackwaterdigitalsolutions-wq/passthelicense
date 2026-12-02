@@ -1,0 +1,26 @@
+<div class="wrap cs-page cs-topic">
+  <div class="page-head">
+    {crumbs}
+    <h1>{name} {title} cheat sheet</h1>
+    <p class="lede">{blurb} One printable page; every entry and chart comes from our {name} flashcards.</p>
+    <p class="cs-actions"><button type="button" class="btn" data-print-sheet>Print cheat sheet</button> <a href="{main}">Full {name} cheat sheet</a> <a href="{deck}">Study all {name} flashcards</a>{practice_link}</p>
+  </div>
+  <article class="cs" aria-label="{name} {title} cheat sheet">
+    <header class="cs-head">
+      <img class="cs-logo" src="/assets/logo-dark.svg" alt="Pass the License" width="595" height="108">
+      <div class="cs-head-r"><p class="cs-kicker">{name} cheat sheet</p><p class="cs-title">{title}</p></div>
+    </header>
+    <p class="cs-sub"><span>{count} must-know terms and {nfig} charts</span><span>Free practice tests and flashcards at <strong>passthelicense.com</strong></span></p>
+    <div class="cs-figs">{figures}</div>
+    <div class="cs-cols">{sections}</div>
+    <div class="cs-pcols" aria-hidden="true">{print_cols}</div>
+    <footer class="cs-foot">
+      <img class="cs-mark" src="/assets/logo-mark.svg" alt="" width="128" height="128">
+      <p><strong class="cs-url">passthelicense.com/{path}</strong> Independent study aid from Pass the License; not affiliated with any exam vendor{regulator}. Rules and limits change, so confirm anything you rely on with the official source. Chart figures are worked examples. Sources for each entry and chart are on the web version of this page.</p>
+    </footer>
+  </article>
+  {more}
+</div>
+<script>
+(function(){var b=document.querySelector('[data-print-sheet]');if(b)b.addEventListener('click',function(){window.print();});})();
+</script>

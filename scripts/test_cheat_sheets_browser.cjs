@@ -30,12 +30,24 @@ const pdfPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g)
   await phoneCtx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
   const phone = await phoneCtx.newPage();
 
-  for (const [slug, examPages] of Object.entries(SHEETS)) {
+  // Topic sheets (#1014) are found from the hub, so a new one is checked without editing this file.
+  await page.goto(`${origin}/cheat-sheets/index.html`);
+  const topics = await page.locator('a.cs-topic-link').evaluateAll((a) => a.map((x) => x.getAttribute('href').replace(/^.*cheat-sheets\//, '').replace(/\.html$/, '')));
+  assert(topics.length >= 3, `hub lists the topic sheets (${topics.length})`);
+  const all = Object.entries(SHEETS).concat(topics.map((t) => [t, []]));
+
+  for (const [slug, examPages] of all) {
+    const topic = !(slug in SHEETS);
     const url = `${origin}/cheat-sheets/${slug}.html`;
     await page.goto(url);
     await page.waitForLoadState('load');
     const items = await page.locator('.cs-item').count();
-    assert(items >= 20, `${slug}: has its entries (${items})`);
+    assert(items >= (topic ? 12 : 20), `${slug}: has its entries (${items})`);
+    if (topic) {
+      const figs = await page.locator('.cs-fig').count();
+      assert(figs >= 3, `${slug}: has its charts (${figs})`);
+      assert(await page.locator('.cs-more a').count() >= 1, `${slug}: links its exam's other sheets`);
+    }
     assert.strictEqual(await page.locator('.ad-slot').count(), 0, `${slug}: no ad slots`);
 
     // Print button calls the browser's print.
@@ -45,7 +57,7 @@ const pdfPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g)
 
     // One printed page, chrome and source links hidden in print.
     await page.emulateMedia({ media: 'print' });
-    const hidden = await page.evaluate(() => ['header.top', 'footer.site', '.cs-page .page-head', '.cs-src']
+    const hidden = await page.evaluate(() => ['header.top', 'footer.site', '.cs-page .page-head', '.cs-src', '.cs-more']
       .map((s) => [...document.querySelectorAll(s)].every((el) => getComputedStyle(el).display === 'none')));
     assert(hidden.every(Boolean), `${slug}: page chrome and source links hidden in print`);
     await page.emulateMedia({ media: null });
