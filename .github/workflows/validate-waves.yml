@@ -1,9 +1,12 @@
 name: Validate question waves
 
 on:
-  push:
-    branches: [main]
-    paths: ['incoming/**', 'functions/**', 'db/**']
+  # No run on pushes to main (cut Actions minutes, Trevor 2026-12-02): every wave PR passed this
+  # before merge, and the watcher re-validates with merge_wave.py before publishing. The nightly
+  # run on main is the backstop for PRs that pass alone but clash once combined.
+  schedule:
+    - cron: '43 7 * * *'   # nightly, ~2:43am Eastern, after the browser run
+  workflow_dispatch:
   pull_request:
     # Data and guide PRs only. Site-code, API and test-script PRs are covered by the browser
     # workflow, which runs the same fixtures. Draft PRs are skipped until marked ready.
@@ -21,6 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # On a PR this is the merge commit, so HEAD^1 is the base branch tip and
+          # `git diff HEAD^1` lists exactly what the PR changes (for ci_fixtures.py).
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -43,25 +50,12 @@ jobs:
         run: python3 scripts/check_links.py site/dist
       - name: Selection, history and result fixtures
         working-directory: /tmp/testbuild
+        # Data-only PRs run the fast fixtures plus only the slow fixture for the exam whose data
+        # changed. Code changes, new or unmapped exams, and nightly runs get the full set. Rules
+        # and the exam map are in scripts/ci_fixtures.py.
         run: |
-          python3 scripts/test_securities.py
-          python3 scripts/test_sie.py
-          python3 scripts/test_s7.py
-          python3 scripts/test_s7_site.py
-          python3 scripts/test_nasaa.py
-          python3 scripts/test_re.py
-          python3 scripts/test_cards.py
-          python3 scripts/test_flashcards.py
-          python3 scripts/test_cheat_topics.py
-          python3 scripts/test_seo_lengths.py
-          node scripts/test_securities.cjs
-          python3 scripts/test_applicability.py
-          python3 scripts/test_official_pass.py
-          python3 scripts/test_stale_facts.py
-          node scripts/test_applicability.cjs
-          node scripts/test_history.cjs
-          node scripts/test_results_copy.cjs
-          node scripts/test_planner.cjs
-          node scripts/test_subscribe_sync.mjs
-          node scripts/test_api_handlers.mjs
-          python3 scripts/test_api_schema.py
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/ci_fixtures.py --changed-from HEAD^1
+          else
+            python3 scripts/ci_fixtures.py --all
+          fi

@@ -1,0 +1,48 @@
+"""Fixture picker for validate-waves: data-only PRs skip unrelated slow fixtures, anything else runs all."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ci_fixtures import ALL_SLOW, FAST, plan  # noqa: E402
+
+FULL = FAST + ALL_SLOW
+
+
+class Picker(unittest.TestCase):
+    def slow(self, *files):
+        tests, _ = plan(list(files))
+        return [t for t in tests if t not in FAST]
+
+    def test_full_run_cases(self):
+        for files in ([], ['site/build.py'], ['scripts/merge_wave.py'], ['site/content/exams.json'],
+                      ['incoming/NMLS_General_1.csv'], ['site/content/nmls_exams.json'],
+                      ['incoming/RE_Wave_9_IL.csv', 'site/src/quiz.js']):
+            self.assertEqual(plan(files)[0], FULL, files)
+
+    def test_insurance_and_guides_skip_slow(self):
+        self.assertEqual(self.slow('incoming/PC_Wave_3_TX-FL.csv'), [])
+        self.assertEqual(self.slow('incoming/Wave_16_VT-WY-DC.csv'), [])
+        self.assertEqual(self.slow('incoming/LH_General_3.csv'), [])
+        self.assertEqual(self.slow('site/content/guides/how-to-get-licensed-in-iowa.txt',
+                                   'site/data/state_facts.json', 'site/data/state_license_guides.json'), [])
+
+    def test_exam_data_runs_its_fixture(self):
+        self.assertEqual(self.slow('incoming/RE_Wave_27_HI-NH-ME.csv', 'site/content/real_estate_exams.json'),
+                         ['test_re.py'])
+        self.assertEqual(self.slow('incoming/SIE_General_2.csv'), ['test_sie.py'])
+        self.assertEqual(self.slow('incoming/S7_General_1.csv'), ['test_s7.py', 'test_s7_site.py'])
+        self.assertEqual(self.slow('incoming/NASAA_General_4.csv'), ['test_nasaa.py'])
+
+    def test_cards(self):
+        self.assertEqual(self.slow('incoming/FC_LH_1.csv'), ['test_cards.py'])
+        self.assertEqual(self.slow('incoming/FC_RE_Wave_1_TX-FL.csv'), ['test_cards.py', 'test_re.py'])
+        self.assertEqual(self.slow('site/data/PC_Cards.csv'), ['test_cards.py'])
+        self.assertEqual(plan(['incoming/FC_NMLS_1.csv'])[0], FULL)
+
+    def test_cheat_sheets(self):
+        self.assertEqual(self.slow('site/content/cheat_topics.json'), ['test_cheat_topics.py'])
+
+
+if __name__ == '__main__':
+    unittest.main()

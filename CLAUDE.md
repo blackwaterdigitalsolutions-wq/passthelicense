@@ -56,6 +56,10 @@ Short version:
   to a PR after opening it, open it as a draft and mark it ready when done.
   For review fixes, convert it to draft, push all the fixes, then mark it
   ready again.
+- Actions minutes (Trevor, 2026-12-02): data PRs only run the fixtures for
+  their exam (`scripts/ci_fixtures.py`). A new exam gets its own file prefix
+  and, for per-state facts, `site/content/<topic>_exams.json`; add the prefix
+  to `SLOW` in that script when its fixture exists. Details in `WORKFLOW.md`.
 - Usage savers: `python3 scripts/status.py [--hours 72] [--build]` for repo
   status, `python3 scripts/wave_context.py <ST> [--exam PC]` for a state's
   wave context. Read those instead of paging the API or the bank CSVs.
