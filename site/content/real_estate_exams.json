@@ -338,17 +338,17 @@
   },
   "MN": {
    "name": "Minnesota",
-   "license_name": "",
+   "license_name": "Salesperson",
    "vendor": "PSI",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://content.govdelivery.com/accounts/MNCOMM/bulletins/3604c15",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 50,
+   "time_minutes": 240,
+   "passing": "75% on each portion",
+   "fee": "$68",
+   "source": "https://test-takers.psiexams.com/api/content/bulletin/10954",
+   "notes": "PSI Minnesota candidate bulletin (10/1/2023). Salesperson exam: general portion 80 items in 2.5 hours and state portion 50 items in 1.5 hours; 75% required on each portion (Minn. Stat. 82.59, subd. 6). Fee $68 for both portions or $45 for one. Obtain the license within one year of passing (Minn. Stat. 82.58, subd. 5). Published state outline counts are 20 + 8 + 8 + 4."
   },
   "MS": {
    "name": "Mississippi",
@@ -576,17 +576,17 @@
   },
   "SC": {
    "name": "South Carolina",
-   "license_name": "",
+   "license_name": "Associate",
    "vendor": "PSI",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.llr.sc.gov/re/recpdf/Renewal/PSI%20Candidate%20Bulletin.pdf",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 40,
+   "time_minutes": 200,
+   "passing": "56 national, 28 state (70%)",
+   "fee": "$67",
+   "source": "https://test-takers.psiexams.com/api/content/bulletin/440",
+   "notes": "PSI South Carolina Real Estate Commission candidate bulletin (updated 8/27/2026). Associate exam: national 80 items in 120 minutes and state 40 items in 80 minutes; pass with 56 national and 28 state correct. Fee $67 for both portions or $59 for one. Apply within one year of passing both portions (S.C. Code 40-57-320). State outline 9 + 11 + 11 + 6 + 3."
   },
   "SD": {
    "name": "South Dakota",
