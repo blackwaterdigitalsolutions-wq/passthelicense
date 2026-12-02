@@ -6,6 +6,7 @@ match and nothing loads at run time. Each figure lists the flashcards (and, for 
 question) it illustrates; build.py checks those IDs. Colors come from CSS classes (site.css, .cs-fig), so the
 figures follow the site theme on screen and print in the sheet's navy and yellow.
 """
+import re
 from html import escape as _e
 
 W, H = 300, 168            # SVG viewBox for charts
@@ -153,7 +154,7 @@ def bars_svg(v, items):
     row, top = 26, 6
     h = top + row * len(items) + 4
     lab_w = float(v.get('label_width', 92))
-    span = W - lab_w - 66
+    span = W - lab_w - max(66, 8 + 5.6 * max(len(x[2]) for x in items))  # leave room for the longest value text
     out = [f'<svg class="cs-chart cs-bars" viewBox="0 0 {W} {h}" role="img" aria-label="{_e(v["title"])}: ' +
            _e('; '.join(f'{x[0]} {x[2]}' for x in items)) + '">']
     for i, (lab, val, txt, kind) in enumerate(items):
@@ -280,12 +281,84 @@ RENDER = {'payoff': payoff_svg, 'price_yield': price_yield_svg, 'current_yield':
           'steps': steps_svg, 'scale': scale_svg, 'boxes': boxes_html, 'table': table_html}
 
 
+def split_limits_svg(v):
+    """Auto split limits such as 50/100/25, in thousands of dollars: injury per person, injury per accident,
+    property damage."""
+    a, b, c = (int(x) for x in v['limits'].split('/'))
+    items = [('Injury, per person', a * 1000, money(a * 1000), 'nav'), ('Injury, per accident', b * 1000, money(b * 1000), 'nav'),
+             ('Property damage', c * 1000, money(c * 1000), 'nav')]
+    return bars_svg(v, items), f"Limits shown as {v['limits']}, in thousands of dollars", []
+
+
+# ---------------------------------------------------------------- typed figures (numbers must appear in their sources)
+def bars_typed(v):
+    """Bars with values typed in cheat_topics.json: [[label, value, value text, kind], ...]."""
+    items = [(x[0], float(x[1]), x[2], x[3] if len(x) > 3 else 'nav') for x in v['items']]
+    return bars_svg(v, items), v.get('caption', ''), []
+
+
+def formula_html(v):
+    """Worked example lines: [[label, text], ...], such as a formula then the numbers."""
+    rows = ''.join(f'<div><dt>{_e(k)}</dt><dd>{_e(t)}</dd></div>' for k, t in v['rows'])
+    return f'<dl class="fig-formula">{rows}</dl>', v.get('caption', ''), []
+
+
+def trend_svg(v):
+    """Shape-only lines with no numeric scale, such as level, decreasing and increasing term death benefits.
+    series: [[label, [y from 0 to 1, ...], kind], ...]."""
+    h = 128
+    top, bot, left, right = 10, h - 22, 16, W - 92
+    out = [f'<svg class="cs-chart" viewBox="0 0 {W} {h}" role="img" aria-label="{_e(v["title"])}: ' +
+           _e('; '.join(x[0] for x in v['series'])) + '">',
+           f'<line class="fig-axis" x1="{left}" y1="{bot}" x2="{right}" y2="{bot}"/>',
+           f'<line class="fig-axis" x1="{left}" y1="{top}" x2="{left}" y2="{bot}"/>']
+    for lab, ys, *kind in v['series']:
+        n = len(ys) - 1
+        pts = ' '.join(f'{left + i * (right - left) / n:.1f},{bot - y * (bot - top):.1f}' for i, y in enumerate(ys))
+        out.append(f'<polyline class="fig-line{" fig-" + kind[0] if kind else ""}" points="{pts}"/>')
+        out.append(f'<text class="fig-lab" x="{right + 5}" y="{bot - ys[-1] * (bot - top) + 3:.1f}">{_e(lab)}</text>')
+    out += [f'<text class="fig-tick" x="{left}" y="{h - 8}">{_e(v["x_start"])}</text>',
+            f'<text class="fig-tick" x="{right}" y="{h - 8}" text-anchor="end">{_e(v["x_end"])}</text>',
+            f'<text class="fig-tick" x="{left + 4}" y="{top + 6}">{_e(v["y_label"])}</text>', '</svg>']
+    return ''.join(out), v.get('caption', ''), []
+
+
+RENDER.update({'split_limits': split_limits_svg, 'bars': bars_typed, 'formula': formula_html, 'trend': trend_svg})
+_FIG_N = 0
+COMPUTED = {'split_limits', 'payoff', 'price_yield', 'current_yield', 'coinsurance', 'share_of', 'moneyness'}
+_NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
+
+
+def numbers(text):
+    """Number tokens in text, normalized: commas dropped, trailing zero decimals dropped ($1,000.00 -> 1000)."""
+    out = set()
+    for t in _NUM.findall(text):
+        t = t.replace(',', '').rstrip(',')
+        if '.' in t: t = t.rstrip('0').rstrip('.')
+        out.add(t)
+    return out
+
+
+def unsourced_numbers(v, corpus):
+    """Numbers typed into a figure's text that its cited cards and questions never state. Computed figures are
+    checked by tests instead; their typed parameters are numbers, not text, so they are not read here."""
+    have = numbers(corpus)
+    typed = set()
+    for k, val in v.items():
+        if k in ('cards', 'questions', 'type', 'span', 'label_width'): continue
+        for s in _strings(val): typed |= numbers(s)
+    return sorted(typed - have, key=lambda x: float(x))
+
+
 def figure(v, sources):
     """One <figure>: heading, chart or table, caption with computed facts, and (screen only) its card sources.
     sources: [(label, url)] for the cards and questions it illustrates."""
     if not all(isinstance(s, str) and s.isascii() for s in _strings(v)):
         raise ValueError(f'Cheat sheet figure {v.get("title")!r}: text must be plain ASCII')
     body, cap, facts = RENDER[v['type']](v)
+    global _FIG_N
+    _FIG_N += 1  # element ids must be unique on a page with several figures of one type
+    body = re.sub(r'(id="|url\(#|aria-labelledby=")([a-z][\w-]*)', lambda m: f'{m.group(1)}f{_FIG_N}-{m.group(2)}', body)
     cap = v.get('caption') or cap
     fx = ''.join(f'<span><b>{_e(k)}</b> {_e(t)}</span>' for k, t in facts)
     src = ', '.join(f'<a href="{_e(u)}" rel="nofollow">{_e(l)}</a>' if u else _e(l) for l, u in sources)

@@ -764,7 +764,7 @@ def _fc_page(slug): return next((f"flashcards/{fd['slug']}.html" for fd in FC_LI
 # Each entry prints that card's term and definition word for word, so a sheet can only carry facts already in the
 # bank. An ID that is not a visible card in that exam's live deck stops the build. Exams not live yet get no sheet.
 _LIVE_EXAM_PAGES = {x['slug']: x['page'] for x in EXAMS} | {d['slug']: d['page'] for d in LIVE_SECURITIES}
-if REAL_ESTATE_LIVE and RE_NAT: _LIVE_EXAM_PAGES['real-estate'] = RE_TEST  # #1019: real estate launches with its sheet
+if RE_BUILD and RE_NAT: _LIVE_EXAM_PAGES['real-estate'] = RE_TEST  # #1019: real estate launches with its sheet (preview pages stay noindex)
 CHEAT_SHEETS = {}
 def _cheat_sections(_slug, _fd, _secs):
     _by, _seen, _out = {c['id']: c for c in _fd['cards']}, set(), []
@@ -792,9 +792,19 @@ for _slug, _secs in load_json('cheat_sheets.json').items():
 # for a worked example, the published question it follows; an ID that is not visible in that exam stops the build.
 # A topic sheet is built only while its exam has a main sheet.
 CHEAT_TOPICS = {}
-_EXAM_QIDS = {x['slug']: {q['id'] for q in GEN if q['line'] in x['lines']} for x in EXAMS} | {d['slug']: {q['id'] for q in d['qs']} for d in LIVE_SECURITIES}
+def _qtext(q): return ' '.join([q['q']] + list(q['c']) + [q.get('e', '')])
+_EXAM_QS = {x['slug']: {q['id']: _qtext(q) for q in GEN if q['line'] in x['lines']} for x in EXAMS} | \
+           {d['slug']: {q['id']: _qtext(q) for q in d['qs']} for d in LIVE_SECURITIES} | {'real-estate': {q['id']: _qtext(q) for q in RE_NAT}}
+_EXAM_QIDS = {k: set(v) for k, v in _EXAM_QS.items()}
+_topics_src = []
 for _slug, _t in load_json('cheat_topics.json').items():
-    if _slug.startswith('_') or _t['exam'] not in CHEAT_SHEETS: continue
+    if _slug.startswith('_'): continue
+    _topics_src.append((_slug, _t))
+    for _x in _t.get('also', []):  # the same sheet for another exam with the same cards, such as Series 65 and 66
+        if not _slug.startswith(_t['exam'] + '-'): raise ValueError(f'Topic cheat sheet {_slug}: slug must start with its exam')
+        _topics_src.append((_x + _slug[len(_t['exam']):], dict(_t, exam=_x, also=[])))
+for _slug, _t in _topics_src:
+    if _t['exam'] not in CHEAT_SHEETS: continue
     if _slug in CHEAT_SHEETS: raise ValueError(f'Topic cheat sheet {_slug} uses a main sheet slug')
     _fd = CHEAT_SHEETS[_t['exam']]['deck']
     _by = {c['id']: c for c in _fd['cards']}
@@ -802,13 +812,16 @@ for _slug, _t in load_json('cheat_topics.json').items():
     for _v in _t['figures']:
         if _v['type'] not in cheat_visuals.RENDER: raise ValueError(f'Topic cheat sheet {_slug}: unknown figure type {_v["type"]}')
         if not _v.get('cards'): raise ValueError(f'Topic cheat sheet {_slug}: figure {_v["title"]!r} must list the cards it illustrates')
-        _src = []
+        _src, _corpus = [], []
         for _i in _v['cards']:
             if _i not in _by: raise ValueError(f'Topic cheat sheet {_slug}: {_i} is not a visible card in the {_fd["name"]} deck')
-            _src.append((_by[_i]['term'], _by[_i]['url']))
+            _src.append((_by[_i]['term'], _by[_i]['url'])); _corpus += [_by[_i]['term'], _by[_i]['definition']]
         for _q in _v.get('questions', []):
             if _q not in _EXAM_QIDS[_t['exam']]: raise ValueError(f'Topic cheat sheet {_slug}: {_q} is not a published {_fd["name"]} question')
-            _src.append((f'Practice question {_q}', ''))
+            _src.append((f'Practice question {_q}', '')); _corpus.append(_EXAM_QS[_t['exam']][_q])
+        if _v['type'] not in cheat_visuals.COMPUTED:  # typed numbers must come from the cited cards or questions
+            _bad = cheat_visuals.unsourced_numbers(_v, ' '.join(_corpus))
+            if _bad: raise ValueError(f'Topic cheat sheet {_slug}: figure {_v["title"]!r} states {_bad}, which its cited cards and questions do not')
         _figs.append(cheat_visuals.figure(_v, _src))
     CHEAT_TOPICS[_slug] = dict(_t, deck=_fd, sections=_cheat_sections(_slug, _fd, _t['sections']), figs=_figs,
                                page=f'cheat-sheets/{_slug}.html', exam_page=CHEAT_SHEETS[_t['exam']]['exam_page'])
@@ -915,7 +928,8 @@ if RE_BUILD and RE_NAT:  # real estate (#918): one exam card that opens the sect
         'sub': f"{plural(len(RE_NAT), 'national question')} plus state law for {plural(len(RE_DONE), 'state')}",
         'pick': f"{plural(len(RE_NAT), 'national question')} + state law", 'state_step': True,
         'links': [(RE_TEST, 'National exam'), (RE_HUB + '#states', 'By state')] +
-                 ([('flashcards/real-estate.html', 'Flashcards'), ('glossary/real-estate.html', 'Glossary')] if any(d.get('re') and d['cards'] for d in FC_DECKS) else [])}]})
+                 ([('flashcards/real-estate.html', 'Flashcards'), ('glossary/real-estate.html', 'Glossary')] if any(d.get('re') and d['cards'] for d in FC_DECKS) else []) +
+                 ([(cheat_page('real-estate'), 'Cheat sheet')] if cheat_page('real-estate') else [])}]})
 _other_soon = [t for t in COMING_SOON if SOON_FIELD.get(t[0]) not in {f['name'] for f in FIELDS}]
 if _other_soon: FIELDS.append({'name': 'More exams', 'slug': 'more-exams', 'live': [], 'soon': _other_soon})
 LIVE_ENTRIES = [x for f in FIELDS for x in f['live']]
@@ -1319,7 +1333,8 @@ def _re_study_buttons(p):
     fd = next((d for d in FC_DECKS if d.get('re') and d['cards']), None)
     if not fd: return ''
     return (f'<a class="btn ghost" href="{p}flashcards/real-estate.html">Real estate flashcards</a>'
-            f'<a class="btn ghost" href="{p}glossary/real-estate.html">Real estate glossary</a>')
+            f'<a class="btn ghost" href="{p}glossary/real-estate.html">Real estate glossary</a>' +
+            (f'<a class="btn ghost" href="{p}{cheat_page("real-estate")}">Print cheat sheet</a>' if cheat_page('real-estate') else ''))
 
 def _re_source_label(url):
     host = re.sub(r'^https://(www\d?\.)?', '', url).split('/')[0]
@@ -1385,6 +1400,9 @@ if RE_BUILD and RE_NAT:
     ]
     _stl = (f'<p class="note">Prefer short cards? <a href="flashcards/real-estate.html">Study real estate flashcards</a> or look a word up in the '
             f'<a href="glossary/real-estate.html">real estate glossary</a>.</p>') if _fc_ok else ''
+    if cheat_page('real-estate'):  # #1019
+        _stl += (f'<p class="note cs-link">Want the key facts on paper? <a href="{cheat_page("real-estate")}">Print cheat sheet</a>' +
+                 ''.join(f' or <a href="{t["page"]}">{e(t["title"])}</a>' for t in cheat_topics('real-estate')) + '</p>')
     body = body_template('re_test.html', crumbs=crumbs('', [('exams.html', 'Exams'), (RE_HUB, 'Real estate'), (None, 'National practice exam')]),
         n_national=len(RE_NAT), state_opts=_opts, minutes=realestate.PRACTICE_MINUTES,
         spec=e(json.dumps(_specs['Pearson VUE'], separators=(',', ':'))), specs=e(json.dumps(_specs, separators=(',', ':'))),
@@ -1995,12 +2013,14 @@ for _slug, cs in CHEAT_SHEETS.items():
     body = body_template('cheat_sheet.html', name=e(fd['name']), count=n, sections=_secs, print_cols=_pc, path=pth[:-5],
         crumbs=crumbs('../', [(cs['exam_page'], fd['name']), (None, 'Cheat sheet')]),
         deck=f"../{fd['page']}", practice_link=f' <a href="../{cs["exam_page"]}">Take the practice test</a>',
-        regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state insurance department or any insurer')
+        regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state real estate commission' if fd.get('re') else ', any state insurance department or any insurer')
     _more = _cs_more(_slug, pth)
     if _more: body = body.replace('\n</div>\n<script>', '\n  ' + _more + '\n</div>\n<script>', 1)
+    _hide = re_hidden(fd)  # real estate preview (#1019)
     FILES[pth] = page(pth, ttl(f"{fd['name']} Cheat Sheet (Printable)"),
         f"Free printable {fd['name']} cheat sheet: {n} must-know terms, numbers and rules on one page, taken from our {fd['name']} flashcards.",
-        body, '', [crumb_schema([(cs['exam_page'], fd['name']), (pth, 'Cheat sheet')])])
+        body, '', [crumb_schema([(cs['exam_page'], fd['name']), (pth, 'Cheat sheet')])], noindex=_hide)
+    if _hide: HIDDEN_PAGES.add(pth)
 
 # Topic cheat sheet pages (#1014): the main sheet's design with a band of charts above the entries.
 for _slug, t in CHEAT_TOPICS.items():
@@ -2011,11 +2031,14 @@ for _slug, t in CHEAT_TOPICS.items():
         figures=''.join(t['figs']), sections=_cs_secs_html(t['sections']), print_cols=_pc, path=pth[:-5],
         crumbs=crumbs('../', [(t['exam_page'], fd['name']), (main['page'], 'Cheat sheet'), (None, t['title'])]),
         main=f"../{main['page']}", deck=f"../{fd['page']}", practice_link=f' <a href="../{t["exam_page"]}">Take the practice test</a>',
-        regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state insurance department or any insurer',
+        regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state real estate commission' if fd.get('re') else ', any state insurance department or any insurer',
         more=_cs_more(t['exam'], pth))
-    FILES[pth] = page(pth, ttl(f"{fd['name']} {t['title']} Cheat Sheet (Printable)"),
+    _hide = re_hidden(fd)
+    FILES[pth] = page(pth, fit_title(f"{fd['name']} {t['title']} Cheat Sheet (Printable)",
+                                     f"{fd['name']} {t['title']} Cheat Sheet", f"{fd['name']} {t['title']}"),
         f"Free printable {fd['name']} {t['title'].lower()} cheat sheet: {n} must-know terms plus {len(t['figs'])} charts and worked examples on one page.",
-        body, '', [crumb_schema([(t['exam_page'], fd['name']), (main['page'], 'Cheat sheet'), (pth, t['title'])])])
+        body, '', [crumb_schema([(t['exam_page'], fd['name']), (main['page'], 'Cheat sheet'), (pth, t['title'])])], noindex=_hide)
+    if _hide: HIDDEN_PAGES.add(pth)
 
 # Cheat sheet hub: one page listing every printable sheet. Before this, each sheet was only linked from
 # its own exam page, so a visitor had to know it existed to find it.
