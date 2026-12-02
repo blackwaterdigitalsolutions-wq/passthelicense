@@ -192,12 +192,22 @@ Real estate: `docs/workflow/real-estate.md` (setup #898; master #846). Files `RE
   PR to draft, push all the fixes, then mark it ready again. Never merge a
   draft.
 - `validate-waves.yml`: runs on pull requests that touch waves, question and
-  card data, guide content, or non-test scripts, and on pushes to `main`
-  that touch `incoming/`. Validation, test build, duplicate scan, data
-  fixtures.
+  card data, guide content, or non-test scripts, and once nightly on `main`
+  (not on pushes to `main`: every PR already passed it, and the watcher
+  re-validates before publishing). Validation, test build, duplicate scan,
+  link check, fixtures. The fixtures step uses `scripts/ci_fixtures.py`: a
+  data-only PR runs the fast fixtures plus only the slow fixture for the exam
+  whose data changed; code changes and nightly runs get the full set.
 - `browser-regressions.yml`: runs on pull requests that touch site code, the
   API, or test scripts (Chromium, plus the unit fixtures), and once nightly
-  on `main` with WebKit. It no longer runs on every push to `main`.
+  on `main` with WebKit. Data never triggers it: question and card CSVs,
+  state licensing facts, guide text, and per-state exam fact files.
+- Adding a new exam or topic (for example NMLS): name its data files with
+  its own prefix (`NMLS_General_1.csv`, `FC_NMLS_1.csv`) and its per-state
+  exam facts `site/content/<topic>_exams.json`. Until the prefix is added to
+  `SLOW` in `scripts/ci_fixtures.py` (and the json stem to `EXAM_JSON_TOPIC`),
+  its PRs get the full fixture run, which is safe but slower. Add both when
+  the exam's fixture test exists.
 - `check-sources.yml`: every Monday, tests every Source URL in the banks.
   Broken links (404, dead domain) open or update an issue labeled
   `source-check`. Sites that block bots (403/429) are listed as warnings.

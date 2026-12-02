@@ -3,13 +3,18 @@ name: Browser regressions
 on:
   pull_request:
     # Draft PRs are skipped (job-level `if` below); marking a PR ready for review runs it.
-    # Skipped when a PR only changes guide text/PDFs or question and card CSVs. The validate
+    # Skipped when a PR only changes guide text/PDFs or data files (see below). The validate
     # workflow still builds the site, runs the data fixtures and checks internal links on those
     # PRs.
     types: [opened, synchronize, reopened, ready_for_review]
     paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*', 'scripts/run_browser_tests.sh', '.github/workflows/browser-regressions.yml',
             '!site/content/guides/**', '!site/src/guides/**', '!site/print/**',
-            '!site/data/*_Bank.csv', '!site/data/*_Questions.csv', '!site/data/*_Cards.csv']
+            '!site/data/*.csv', '!site/data/state_facts*.json', '!site/data/state_license_guides.json',
+            '!site/content/*_exams.json']
+    # Data never triggers this suite: question/card CSVs, state licensing facts, and per-state exam
+    # fact files named <topic>_exams.json (real_estate_exams.json now; name future ones the same
+    # way). validate-waves builds the site, checks links and runs that exam's fixtures on those PRs,
+    # and the nightly run here covers the rest. exams.json (live switches) still triggers it.
   # No run on every push to main: each PR already passed this suite before merge. One nightly
   # run on main (plus WebKit) is the backstop for PRs that pass alone but clash once combined,
   # and for the watcher's merge pushes.
@@ -100,22 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf /tmp/unitbuild && cp -r . /tmp/unitbuild && cd /tmp/unitbuild
-          python3 scripts/test_securities.py
-          python3 scripts/test_sie.py
-          python3 scripts/test_s7.py
-          python3 scripts/test_s7_site.py
-          python3 scripts/test_nasaa.py
-          python3 scripts/test_re.py
-          python3 scripts/test_cards.py
-          python3 scripts/test_flashcards.py
-          python3 scripts/test_cheat_topics.py
-          node scripts/test_securities.cjs
-          python3 scripts/test_official_pass.py
-          python3 scripts/test_stale_facts.py
-          node scripts/test_applicability.cjs
-          node scripts/test_history.cjs
-          node scripts/test_results_copy.cjs
-          node scripts/test_planner.cjs
+          python3 scripts/ci_fixtures.py --all
       - name: Check internal links, assets, and page text
         if: matrix.shard == 1
         run: |
