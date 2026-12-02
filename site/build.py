@@ -2034,7 +2034,8 @@ for _slug, t in CHEAT_TOPICS.items():
         regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state real estate commission' if fd.get('re') else ', any state insurance department or any insurer',
         more=_cs_more(t['exam'], pth))
     _hide = re_hidden(fd)
-    FILES[pth] = page(pth, ttl(f"{fd['name']} {t['title']} Cheat Sheet (Printable)"),
+    FILES[pth] = page(pth, fit_title(f"{fd['name']} {t['title']} Cheat Sheet (Printable)",
+                                     f"{fd['name']} {t['title']} Cheat Sheet", f"{fd['name']} {t['title']}"),
         f"Free printable {fd['name']} {t['title'].lower()} cheat sheet: {n} must-know terms plus {len(t['figs'])} charts and worked examples on one page.",
         body, '', [crumb_schema([(t['exam_page'], fd['name']), (main['page'], 'Cheat sheet'), (pth, t['title'])])], noindex=_hide)
     if _hide: HIDDEN_PAGES.add(pth)
