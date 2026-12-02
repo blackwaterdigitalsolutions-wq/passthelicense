@@ -1542,8 +1542,8 @@ def securities_topics(p):
 body = body_template('topics.html', crumbs=crumbs('', [(None, 'Study topics')]),
     scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(EXAMS), topic_filter=topic_filter(EXAMS + [d for d in LIVE_SECURITIES if d['function_pages']]),
     exam_sections=''.join(exam_section('', x) for x in EXAMS) + securities_topics(''))
-FILES['topics.html'] = page('topics.html', 'Insurance Exam Study Topics | Pass the License',
-    'Study every topic on the insurance licensing exam, with free practice questions, answers, and explanations.',
+FILES['topics.html'] = page('topics.html', 'Licensing Exam Study Topics | Pass the License',
+    'Study every topic on the insurance and securities licensing exams, with free practice questions, answers, and explanations.',
     body, 'topics.html', [crumb_schema([('topics.html', 'Study topics')])])
 
 # ---------------------------------------------------------------- state pages
@@ -1698,7 +1698,7 @@ body = content('about.html', crumbs=crumbs('', [(None, 'About')]), CONTACT=CONTA
     founder=(e(GUIDE_AUTHOR['name']) + ', ' if AUTHOR_LIVE else ''),
     author_box=author_box('', 72, 'Founder', GUIDE_AUTHOR['bio']))
 FILES['about.html'] = page('about.html', 'About | Pass the License',
-    'Pass the License offers free insurance licensing exam practice tests and state law questions.',
+    'Free insurance and securities licensing exam practice tests, with state law questions, explanations, and sources.',
     body, 'about.html', [crumb_schema([('about.html', 'About')])] + ([{
         '@context': 'https://schema.org', '@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'url': SITE + '/about#author',
         'image': SITE + '/assets/' + GUIDE_AUTHOR['headshot'], 'description': GUIDE_AUTHOR['bio']}] if AUTHOR_LIVE else []))
