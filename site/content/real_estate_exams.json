@@ -64,11 +64,11 @@
    "vendor_status": "confirmed",
    "national_scored": 80,
    "state_scored": 30,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://arec.arkansas.gov/wp-content/uploads/Exam-Content-Outlines.pdf",
-   "notes": "Time, passing score and fee not yet checked."
+   "time_minutes": 240,
+   "passing": "Scaled 70",
+   "fee": "$75",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/090400.pdf",
+   "notes": "Pearson VUE Arkansas handbook #090400 (June 2026) and outline #090402. Salesperson exam: national 80 scored items and state law 30 scored items (outline effective 2025-12-01), up to four hours; scaled 70 to pass each portion. $75 when both portions are scheduled together, or $75 per portion separately. State outline: 4 + 2 + 14 + 2 + 8."
   },
   "CA": {
    "name": "California",
@@ -408,17 +408,17 @@
   },
   "NV": {
    "name": "Nevada",
-   "license_name": "",
+   "license_name": "Salesperson",
    "vendor": "Pearson VUE",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/programs",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 40,
+   "time_minutes": 240,
+   "passing": "75%",
+   "fee": "$100",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/092900.pdf",
+   "notes": "Pearson VUE Nevada handbook #092900 (July 2025). Salesperson exam: national 80 items in 150 minutes and state 40 items in 90 minutes (240 combined), plus pretest items; 75% to pass each portion (NAC 645.220). $100 for the combination, or $100 per portion if scheduled separately. State outline effective 2025-01-15 (sales %): 2 + 3 + 20 + 24 + 20 + 23 + 3 + 5."
   },
   "NH": {
    "name": "New Hampshire",
