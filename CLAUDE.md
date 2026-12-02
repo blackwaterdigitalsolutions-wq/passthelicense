@@ -41,6 +41,9 @@ Short version:
   `incoming/FC_LH_1.csv` on `fc-lh-1`) and go through the same validator,
   duplicate scan and merger. Every exam launches with its flashcards. Full
   rules in `docs/workflow/flashcards.md`.
+- Cheat sheets (#1009): every exam also launches with its main cheat sheet
+  (a test fails otherwise); topic sheets with charts go in
+  `site/content/cheat_topics.json`. Rules in `docs/workflow/cheat-sheets.md`.
 - SIE sourced question batches and safe existing-card tag updates: `docs/workflow/sie.md`
   (setup #568; master #44). SIE is live after the approved coordinated launch
   #584; keep live and flashcards_live in sync (rollback details in that doc).

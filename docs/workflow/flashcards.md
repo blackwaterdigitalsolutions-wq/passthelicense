@@ -17,6 +17,7 @@ after. When a new exam is set up:
   lists the outline sections in `EXAMS` (so card sections are checked) and
   its plan opens card batches next to the question batches.
 - The exam does not go live until its deck is merged.
+- It also needs its main cheat sheet (`docs/workflow/cheat-sheets.md`, #1009).
 
 ## Card type
 

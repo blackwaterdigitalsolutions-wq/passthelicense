@@ -1,0 +1,163 @@
+{
+  "_about": "Issues #1009 and #1014: topic cheat sheets, one printable page on a single subject with charts. Key = page slug (cheat-sheets/<key>.html). exam = the live exam whose flashcard deck supplies every entry; a sheet is built only while that exam and its deck are live. sections work like content/cheat_sheets.json: [heading, [[card ID, short wording], ...]], short wording plain ASCII and shorter than the card, adding no fact the card does not state. figures are drawn by site/cheat_visuals.py; each lists the cards it illustrates (and, for a worked example, the published question it follows), and the build refuses an ID that is not a visible card in the deck or a question in the exam's bank. Numbers in payoff, yield and coinsurance figures are computed, not typed. Check one-page printing with scripts/test_cheat_sheets_browser.cjs.",
+  "series-7-options": {
+    "exam": "series-7",
+    "title": "Options",
+    "blurb": "Calls, puts, who has the right and who has the obligation, and what each basic position can make or lose, with payoff charts.",
+    "figures": [
+      {"type": "payoff", "title": "Long call", "position": "long-call", "strike": 50, "premium": 3, "cards": ["FC-SEC-286", "FC-SEC-289", "FC-SEC-469", "FC-SEC-471"]},
+      {"type": "payoff", "title": "Long put", "position": "long-put", "strike": 50, "premium": 3, "cards": ["FC-SEC-287", "FC-SEC-289", "FC-SEC-469", "FC-SEC-471"]},
+      {"type": "payoff", "title": "Covered call", "position": "covered-call", "strike": 50, "premium": 3, "cost": 48, "cards": ["FC-SEC-297", "FC-SEC-289", "FC-SEC-469", "FC-SEC-470"]},
+      {"type": "moneyness", "title": "In, at or out of the money", "strike": 50, "caption": "Same strike, opposite sides: calls gain value as the stock rises, puts as it falls.", "cards": ["FC-SEC-290", "FC-SEC-291", "FC-SEC-292"]},
+      {"type": "table", "title": "The four basic positions", "span": 2,
+       "head": ["Position", "Right or duty", "Max gain", "Max loss", "Breakeven"],
+       "rows": [
+         ["Long call", "Right to buy", "Unlimited", "Premium", "Strike + premium"],
+         ["Short call", "Must sell if assigned", "Premium", "Unlimited if uncovered", "Strike + premium"],
+         ["Long put", "Right to sell", "Strike - premium", "Premium", "Strike - premium"],
+         ["Short put", "Must buy if assigned", "Premium", "Strike - premium", "Strike - premium"]
+       ],
+       "caption": "Per share at expiration; multiply by 100 for one standard contract. Buyers pay the premium, writers receive it.",
+       "cards": ["FC-SEC-286", "FC-SEC-287", "FC-SEC-289", "FC-SEC-470", "FC-SEC-471", "FC-SEC-468", "FC-SEC-469"]}
+    ],
+    "sections": [
+      ["Rights and obligations", [
+        ["FC-SEC-286", "Buyer's right to buy shares at the strike price."],
+        ["FC-SEC-287", "Buyer's right to sell shares at the strike price."],
+        ["FC-SEC-471", "The buyer: a right, not an obligation, to exercise."],
+        ["FC-SEC-470", "The seller: must buy or sell the stock if assigned."],
+        ["FC-SEC-289", "What the buyer pays the seller for the option."],
+        ["FC-SEC-288", "Price at which the holder may buy or sell the stock."],
+        ["FC-SEC-469", "Normally covers 100 shares."],
+        ["FC-SEC-293", "Holder uses the right to buy or sell at the strike."],
+        ["FC-SEC-294", "Notice that the writer must fulfill the contract."]
+      ]],
+      ["Moneyness and style", [
+        ["FC-SEC-290", "Call: strike below stock price. Put: strike above."],
+        ["FC-SEC-291", "No intrinsic value: stock below a call's strike or above a put's."],
+        ["FC-SEC-292", "Strike equals the current stock price."],
+        ["FC-SEC-295", "Exercisable any time through expiration."],
+        ["FC-SEC-296", "Exercisable only on the expiration date."],
+        ["FC-SEC-299", "Last day the option is valid."],
+        ["FC-SEC-467", "Long-term options expiring well past standard listed options."],
+        ["FC-SEC-298", "Based on an index; settles in cash, not shares."]
+      ]],
+      ["Strategies and risk", [
+        ["FC-SEC-297", "Own the stock, sell a call: earn premium, give up gains above the strike."],
+        ["FC-SEC-468", "Call sold without owning the stock; loss potentially unlimited."],
+        ["FC-SEC-300", "Risk disclosure for options customers: Characteristics and Risks of Standardized Options."]
+      ]]
+    ]
+  },
+  "series-7-bonds": {
+    "exam": "series-7",
+    "title": "Bonds and yields",
+    "blurb": "Why bond prices move against interest rates, how current yield works at a discount, at par and at a premium, and the main bond types.",
+    "figures": [
+      {"type": "price_yield", "title": "Rates up, prices down", "coupon": 5, "years": 10, "yield_from": 2, "yield_to": 8, "marks": [3, 5, 7], "cards": ["FC-SEC-465", "FC-SEC-463"]},
+      {"type": "current_yield", "title": "Current yield", "coupon": 5, "prices": [900, 1000, 1100], "label_width": 92, "cards": ["FC-SEC-462"]},
+      {"type": "scale", "title": "Credit ratings", "bands": [["Investment grade", "BBB or Baa and higher"], ["Not investment grade", "BB or lower"]], "low_end": "Stronger credit, lower default risk", "high_end": "High yield", "split": "High-yield bonds generally pay more for more default risk", "cards": ["FC-SEC-466", "FC-SEC-261", "FC-SEC-262"]},
+      {"type": "steps", "title": "Accrued interest", "points": [["Last coupon", 0], ["Trade between payment dates", 0.58], ["Next coupon", 1]], "shade": [0, 1], "shade_label": "Interest earned since the last coupon", "caption": "When a bond trades between coupon dates, the buyer pays the seller the interest earned since the last coupon.", "cards": ["FC-SEC-464"]},
+      {"type": "table", "title": "How the main types pay", "span": 2,
+       "head": ["Bond", "Interest", "Repaid"],
+       "rows": [
+         ["Zero-coupon", "None; bought below face", "Face at maturity"],
+         ["Treasury bill", "Sold at a discount (sometimes at face)", "Face at maturity"],
+         ["Treasury bond", "Semiannual", "20- or 30-year terms"],
+         ["Treasury STRIPS", "None; zero-coupon pieces", "Each piece at its date"],
+         ["Callable", "Until called", "Maybe early, at the call price"]
+       ],
+       "cards": ["FC-SEC-265", "FC-SEC-274", "FC-SEC-276", "FC-SEC-279", "FC-SEC-461"]}
+    ],
+    "sections": [
+      ["Yields and price", [
+        ["FC-SEC-462", "Annual interest divided by current market price."],
+        ["FC-SEC-463", "Annual return if bought at market and held to maturity."],
+        ["FC-SEC-465", "Rates up, prices down; rates down, prices up."],
+        ["FC-SEC-464", "Interest since the last coupon; the buyer pays it to the seller."],
+        ["FC-SEC-270", "Date the principal repayment is due."]
+      ]],
+      ["Types", [
+        ["FC-SEC-265", "No periodic interest; bought below the amount repaid."],
+        ["FC-SEC-279", "Treasury interest and principal sold separately as zero-coupons."],
+        ["FC-SEC-274", "Short-term federal debt sold at a discount, repaid at face."],
+        ["FC-SEC-276", "20- or 30-year terms; semiannual interest."],
+        ["FC-SEC-461", "Issuer can redeem early at a set price, ending the interest."],
+        ["FC-SEC-267", "Unsecured; backed only by the issuer's general credit."],
+        ["FC-SEC-280", "Exchangeable for the issuer's common shares on set terms."],
+        ["FC-SEC-272", "Muni backed by full faith and credit, usually taxing power."],
+        ["FC-SEC-273", "Muni repaid from a specific revenue source."]
+      ]],
+      ["Credit", [
+        ["FC-SEC-466", "BBB or Baa and higher is investment grade; BB or lower is not."],
+        ["FC-SEC-261", "Stronger rating; lower default risk than high yield."],
+        ["FC-SEC-262", "Below investment grade; more interest for more default risk."]
+      ]]
+    ]
+  },
+  "property-casualty-homeowners": {
+    "exam": "property-casualty",
+    "title": "Homeowners",
+    "blurb": "The six homeowners coverages, which form covers what, how losses are valued, and a coinsurance example worked out.",
+    "figures": [
+      {"type": "boxes", "title": "Coverages A to F", "span": 2,
+       "groups": [
+         ["Section I: property", [["A Dwelling", "the house and attached structures"], ["B Other structures", "detached garage, shed"], ["C Personal property", "belongings, usually 50% of A"], ["D Loss of use", "extra living costs or lost rent"]]],
+         ["Section II: liability", [["E Personal liability", "damages and defense for injury or damage to others"], ["F Medical payments", "injured guests' bills, regardless of fault"]]]
+       ],
+       "cards": ["FC-P-078", "FC-P-079", "FC-P-080", "FC-P-069", "FC-P-081", "FC-P-082", "FC-P-083", "FC-P-084"]},
+      {"type": "coinsurance", "title": "Coinsurance at work", "value": 400000, "required_pct": 80, "carried": 240000, "loss": 50000, "label_width": 92, "cards": ["FC-P-045"], "questions": ["P-033"]},
+      {"type": "table", "title": "Which form covers what", "span": 2,
+       "head": ["Form", "For", "Dwelling", "Personal property"],
+       "rows": [
+         ["HO-2", "Homeowners", "Broad named perils", "Broad named perils"],
+         ["HO-3", "Homeowners, most common", "Open perils", "Broad named perils"],
+         ["HO-5", "Homeowners, broadest", "Open perils", "Open perils"],
+         ["HO-4", "Renters", "Not covered", "Covered"],
+         ["HO-6", "Condo unit owners", "Parts the owner must insure", "Covered"]
+       ],
+       "cards": ["FC-P-072", "FC-P-073", "FC-P-075", "FC-P-074", "FC-P-076"]},
+      {"type": "share_of", "title": "Coverage C from Coverage A", "base": 300000, "base_label": "Coverage A", "parts": [["Coverage C", 50]], "label_width": 80, "caption": "Personal property is usually set at 50 percent of the dwelling limit.", "cards": ["FC-P-080", "FC-P-081"]}
+    ],
+    "sections": [
+      ["The policy", [
+        ["FC-P-071", "Package for an owner-occupied home: property (Section I) plus liability (Section II)."],
+        ["FC-P-078", "Property half: dwelling, other structures, contents, loss of use, additional coverages."],
+        ["FC-P-079", "Liability half: personal liability (E) and medical payments to others (F)."],
+        ["FC-P-080", "Coverage A: the house and attached structures; base for other Section I limits."],
+        ["FC-P-069", "Coverage B: detached buildings such as a garage or shed."],
+        ["FC-P-081", "Coverage C: belongings anywhere in the world, usually 50% of A."],
+        ["FC-P-082", "Coverage D: extra living costs or lost rent after a covered loss."],
+        ["FC-P-083", "Coverage E: damages and defense when legally liable to others."],
+        ["FC-P-084", "Coverage F: guests' medical bills regardless of fault; not household residents."],
+        ["FC-P-085", "The home the named insured lives in, shown in the declarations."]
+      ]],
+      ["Forms", [
+        ["FC-P-072", "Dwelling and contents for broad named perils only."],
+        ["FC-P-073", "Most common: dwelling open perils, contents broad named perils."],
+        ["FC-P-075", "Broadest: dwelling, other structures and contents all open perils."],
+        ["FC-P-074", "Renters: contents, loss of use, liability; no building."],
+        ["FC-P-076", "Condo: contents, owner's part of the unit, loss of use, liability."],
+        ["FC-P-077", "Older homes: repairs with common, functionally equivalent materials."],
+        ["FC-P-064", "DP-1, named perils: fire, lightning, internal explosion; EC optional."],
+        ["FC-P-065", "DP-2: more named perils; replacement cost on the dwelling available."],
+        ["FC-P-066", "DP-3: dwelling and other structures open perils."],
+        ["FC-P-068", "Extra living costs after a covered loss; DP-2 and DP-3, not DP-1."]
+      ]],
+      ["Valuing a loss", [
+        ["FC-P-042", "Replacement cost minus depreciation."],
+        ["FC-P-043", "Repair or replace with like kind and quality; no depreciation."],
+        ["FC-P-045", "Claim reduced if the limit is below the required percentage of value."],
+        ["FC-P-087", "Carry 80% of replacement cost to get full replacement cost."],
+        ["FC-P-096", "Contents paid at replacement cost instead of actual cash value."]
+      ]],
+      ["Additional coverages", [
+        ["FC-P-088", "Hauling debris after a covered loss; extra 5% of the limit if needed."],
+        ["FC-P-089", "Up to $500 for fire department charges owed by contract; no deductible."],
+        ["FC-P-090", "Landscaping for certain named perils, $500 per item; not windstorm."],
+        ["FC-P-091", "Up to $1,000 replacement cost for others' property, even without liability."],
+        ["FC-P-092", "Defense costs paid in addition to the liability limit."]
+      ]]
+    ]
+  }
+}
