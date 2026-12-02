@@ -86,17 +86,17 @@
   },
   "CO": {
    "name": "Colorado",
-   "license_name": "",
-   "vendor": "",
-   "shape": "",
-   "vendor_status": "to confirm",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "",
-   "notes": "Vendor is listed as PSI only on a secondary list; confirm on the state commission or PSI page before this state wave."
+   "license_name": "Broker",
+   "vendor": "PSI",
+   "shape": "National + state",
+   "vendor_status": "confirmed",
+   "national_scored": 80,
+   "state_scored": 74,
+   "time_minutes": 230,
+   "passing": "60 national, 53 state correct",
+   "fee": "$49",
+   "source": "https://dre.colorado.gov/division-programs/real-estate-broker/licensing/broker-steps-for-initial-licensure",
+   "notes": "Colorado Division of Real Estate states PSI is its exam vendor. PSI bulletin (updated 10/1/2023): national 80 items in 120 minutes (60 correct to pass) and state 74 items in 110 minutes (53 correct to pass). First-time fee $49. A passing score on either part is valid for one year (4 CCR 725-1 Rule 2.2.E). New licensees hold the associate broker level. State outline 2 + 5 + 11 + 5 + 10 + 11 + 7 + 23."
   },
   "CT": {
    "name": "Connecticut",
