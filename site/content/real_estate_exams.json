@@ -22,11 +22,11 @@
    "vendor_status": "confirmed",
    "national_scored": 80,
    "state_scored": 40,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/093301.pdf",
-   "notes": "State outline effective 2026-02-01. Time, passing score and fee not yet checked."
+   "time_minutes": 210,
+   "passing": "Scaled 70",
+   "fee": "$73",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/093300.pdf",
+   "notes": "Pearson VUE Alabama handbook #093300 (August 2024, fees updated August 1, 2025). Salesperson exam: general 80 items in 2.5 hours and state 40 items in 1 hour (3.5 hours total); scaled passing score 70. Fee $73. State outline effective 2026-02-01: 1 + 7 + 2 + 5 + 2 + 2 + 1 + 2 + 3 + 15."
   },
   "AK": {
    "name": "Alaska",
@@ -268,17 +268,17 @@
   },
   "LA": {
    "name": "Louisiana",
-   "license_name": "",
+   "license_name": "Salesperson",
    "vendor": "Pearson VUE",
-   "shape": "",
+   "shape": "National + state",
    "vendor_status": "confirmed",
-   "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/programs",
-   "notes": ""
+   "national_scored": 80,
+   "state_scored": 55,
+   "time_minutes": 240,
+   "passing": "Scaled 70",
+   "fee": "$81",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/091900.pdf",
+   "notes": "Pearson VUE Louisiana handbook #091900 (July 2024). Salesperson combo exam: 80 national and 55 state items in 240 minutes; scaled passing score 70 (75 for brokers). Fee $81 first attempt. A passing score is good for one year. State outline effective 2021-09-01: 4-6 + 7-9 + 13-15 + 13-15 + 13-15."
   },
   "ME": {
    "name": "Maine",
