@@ -114,7 +114,7 @@ TODAY = datetime.date.today()
 BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds, in src/
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
 SKIP_FILES = {'LH_Question_Bank_Batch1.csv'}
-REAL_ESTATE_LIVE = False  # real estate section (setup #898, master #846): hidden until launch #919; no page, nav link, sitemap entry or asset exists while False
+REAL_ESTATE_LIVE = True  # real estate section (setup #898, master #846): live since launch #919 (Trevor's go-ahead, Dec 2, 2026)
 # Real estate preview (#918): PTL_PREVIEW_RE=1 builds the whole section locally for review, as if live but noindex and
 # out of the sitemap. Production and PR preview builds never set it, so with REAL_ESTATE_LIVE False nothing exists.
 RE_PREVIEW = os.environ.get('PTL_PREVIEW_RE') == '1'
@@ -151,7 +151,7 @@ SAMPLE_ID = 'L-073'  # insurance question shown in the home page hero
 # A field whose sample ID is missing from its bank falls back to that bank's first question.
 SAMPLE_IDS = {'Insurance': SAMPLE_ID, 'Securities': 'S6-017'}
 # Date shown at the top of each legal page. Change it only when that page's text changes.
-LEGAL_UPDATED = {'disclaimer.html': 'October 14, 2026', 'privacy.html': 'November 28, 2026', 'terms.html': 'October 14, 2026'}
+LEGAL_UPDATED = {'disclaimer.html': 'December 2, 2026', 'privacy.html': 'November 28, 2026', 'terms.html': 'October 14, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2',
               'source-serif-4-latin-600-normal.woff2', 'source-serif-4-latin-700-normal.woff2']  # serif: Guides headlines
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
@@ -925,10 +925,10 @@ if RE_BUILD and RE_NAT:  # real estate (#918): one exam card that opens the sect
     FIELDS.append({'name': 'Real Estate', 'slug': 'real-estate', 'soon': [], 'live': [{
         'slug': 'real-estate', 'name': 'Real Estate', 'page': RE_HUB, 'n': len(RE_NAT) + sum(len(v) for v in RE_ST.values()),
         'desc': 'Entry-level real estate license exam: the national portion plus your state\'s law.',
-        'sub': f"{plural(len(RE_NAT), 'national question')} plus state law for {plural(len(RE_DONE), 'state')}",
-        'pick': f"{plural(len(RE_NAT), 'national question')} + state law", 'state_step': True,
-        'links': [(RE_TEST, 'National exam'), (RE_HUB + '#states', 'By state')] +
-                 ([('flashcards/real-estate.html', 'Flashcards'), ('glossary/real-estate.html', 'Glossary')] if any(d.get('re') and d['cards'] for d in FC_DECKS) else []) +
+        'sub': f"{plural(len(RE_NAT), 'national question')} plus state law for " + ('all 50 states plus DC' if len(RE_DONE) == 51 else plural(len(RE_DONE), 'state')),
+        'pick': f"{plural(len(RE_NAT), 'question')} + state law", 'state_step': True,
+        'links': [(RE_HUB + '#states', 'By state')] +  # national test: from the hub (#919 keeps the phone row compact)
+                 ([('flashcards/real-estate.html', 'Flashcards')] if any(d.get('re') and d['cards'] for d in FC_DECKS) else []) +  # glossary: from the hub (#919 keeps the phone row compact)
                  ([(cheat_page('real-estate'), 'Cheat sheet')] if cheat_page('real-estate') else [])}]})
 _other_soon = [t for t in COMING_SOON if SOON_FIELD.get(t[0]) not in {f['name'] for f in FIELDS}]
 if _other_soon: FIELDS.append({'name': 'More exams', 'slug': 'more-exams', 'live': [], 'soon': _other_soon})
@@ -1068,7 +1068,9 @@ hero_stats = (f'<ul class="hero-stats"><li><b>{_n_questions:,}</b> practice ques
 _fields_phrase = _and(_field_names) if _field_names else 'licensing'
 body = body_template('home.html',
     routes_attr=e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':'))),
-    hero_lede=e(f'Exam-style questions for {_fields_phrase} licenses, with every answer explained.' +
+    hero_lede=e(f'Free exam-style questions for {_fields_phrase} licenses, every answer explained.'
+                if RE_NAT else
+                f'Exam-style questions for {_fields_phrase} licenses, with every answer explained.' +
                 (" Insurance tests mix in your state's laws the way the real exam does." if EXAMS and any(x['states'] for x in EXAMS) else '') +
                 ' Free, no account.'),
     hero_stats=hero_stats,
@@ -1092,8 +1094,8 @@ body = body_template('home.html',
 _all_names = [x['name'] for x in LIVE_ENTRIES]
 FILES['index.html'] = page('index.html', ttl('Free Licensing Exam Practice Tests'),
     # Issue #970: written by hand to fit in search results; the exam names are on the page itself.
-    f'Free {_fields_phrase} license practice tests: {_n_questions:,} exam-style questions with explanations, '
-    'state law, timed exams, flashcards and cheat sheets. No sign-up.',
+    f'Free {_fields_phrase} license practice tests: {_n_questions:,} questions with explanations, '
+    'state law, timed exams, flashcards and cheat sheets.',
     body, 'index.html', [
         {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Pass the License', 'url': SITE + '/'},
         {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/',
@@ -1476,9 +1478,11 @@ if RE_BUILD and RE_NAT:
             vendor=e(vendor_attr), files=files, spec_attr=f' data-securities="{e(json.dumps(spec, separators=(",", ":")))}"' if spec else '',
             license_lower=e(lic_l), facts=facts_html, source=e(d['source']), source_label=e(_re_source_label(d['source'])),
             cover_sub=e(cover), functions=fn, sections=sections, keep=keep, faqs_html=faq_html(faqs))
+        _desc = (f'Free {nm} real estate {lic_l} practice exam: {plural(len(qs), "state law question")}' + ('' if single else ' plus national questions') +
+                 ', with answers, explanations and official sources.')
+        if len(_desc) > 160: _desc = _desc.replace(', with answers, explanations and official sources.', ', with explanations and official sources.')
         _re_add(path, fit_title(f'Free {nm} Real Estate {lic} Practice Exam', f'{nm} Real Estate {lic} Practice Exam', f'{nm} Real Estate Practice Exam'),
-            f'Free {nm} real estate {lic_l} practice exam: {plural(len(qs), "state law question")}' + ('' if single else ' plus national questions') +
-            ', with answers, explanations and official sources.',
+            _desc,
             body, [('exams.html', 'Exams'), (RE_HUB, 'Real estate'), (path, nm)], faqs)
 
 # ---------------------------------------------------------------- topic pages
@@ -1694,7 +1698,7 @@ FILES['exams.html'] = page('exams.html', ttl('All Licensing Exam Practice Tests'
     body, 'exams.html', [crumb_schema([('exams.html', 'All exams')])])
 
 # ---------------------------------------------------------------- about / contact
-body = content('about.html', crumbs=crumbs('', [(None, 'About')]), CONTACT=CONTACT, bw_credit=bw_credit('', big=True),
+body = content('about.html', crumbs=crumbs('', [(None, 'About')]), CONTACT=CONTACT, fields_text=FIELDS_TEXT, bw_credit=bw_credit('', big=True),
     founder=(e(GUIDE_AUTHOR['name']) + ', ' if AUTHOR_LIVE else ''),
     author_box=author_box('', 72, 'Founder', GUIDE_AUTHOR['bio']))
 FILES['about.html'] = page('about.html', 'About | Pass the License',
@@ -1744,6 +1748,19 @@ def _plan_exams():
         fc = next((c for c in FC_DECKS if c['slug'] == d['slug'] and c['cards'] and c['live']), None)
         out.append({'slug': d['slug'], 'name': d['name'], 'url': '/' + d['page'].removesuffix('.html'),
                     'fc': f"/flashcards/{d['slug']}" if fc else '', 'topics': tops})
+    if REAL_ESTATE_LIVE and RE_NAT:  # real estate (#919): national sections weighted by the Pearson VUE outline, plus the state block
+        mix = realestate.section_mix('Pearson VUE')
+        tops = []
+        for k, (nm, _) in realestate.PEARSON.items():
+            ids = [q['id'] for q in RE_NAT if q['sec'] == nm]
+            tops.append({'id': 're-' + k.lower(), 'name': nm, 'w': mix[k], 'n': len(ids), 'url': '/' + RE_TEST.removesuffix('.html'), 'ids': ids})
+        sids = [q['id'] for c in RE_DONE for q in RE_ST[c]]
+        if sids:
+            tops.append({'id': 'state-law', 'name': 'State law for your state', 'w': max(1, round(sum(t['w'] for t in tops) / len(tops))),
+                         'n': len(sids), 'url': '/' + RE_HUB.removesuffix('.html') + '#states', 'ids': sids})
+        fc = next((d for d in FC_DECKS if d.get('re') and d['cards'] and d['live']), None)
+        out.append({'slug': 'real-estate', 'name': 'Real Estate', 'url': '/' + RE_TEST.removesuffix('.html'),
+                    'fc': '/flashcards/real-estate' if fc else '', 'topics': tops})
     return [e_ for e_ in out if e_['topics']]
 PLAN_EXAMS = _plan_exams()
 body = body_template('study_plan.html', crumbs=crumbs('', [(None, 'Study plan')]), p='')
@@ -1759,7 +1776,7 @@ def legal(fname, label, title, desc, inner):
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)])])
 
 legal('disclaimer.html', 'Disclaimer', 'Disclaimer | Pass the License', 'Pass the License is a study aid only and is not affiliated with any testing provider or regulator.',
-      content('legal/disclaimer.html', CONTACT=CONTACT))
+      content('legal/disclaimer.html', CONTACT=CONTACT, fields_text=FIELDS_TEXT))
 legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'What Pass the License collects, how cookies, ads and analytics work, how long data is kept, and your privacy rights and choices.',
       content('legal/privacy.html', CONTACT=CONTACT))
 legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'The rules for using Pass the License: personal study use, our content, what is not allowed, no warranty, and limits on liability.',
@@ -1927,14 +1944,14 @@ if GUIDES_LIVE:
         f'<li><a href="../{RETAKE_PAGE}">Retake rules by state</a><span>How long you wait and how many times you can retake, with sources.</span></li>'
         '<li><a href="../exams.html">Take a practice test</a><span>Free questions with an explanation for every answer.</span></li>'
         '</ul></section>')
-body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages,
+body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages, fields_text=FIELDS_TEXT,
                      path=_path, byline=_byline, author=_author, tools=_tools)
 _ld = [crumb_schema([('guides/index.html', 'Guides')]), {'@context': 'https://schema.org', '@type': 'CollectionPage',
        'name': 'Licensing Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
            {'@type': 'ListItem', 'position': i, 'url': SITE + '/' + g['page'][:-5], 'name': g['h1']}
            for i, g in enumerate(sorted(LISTED_GUIDES, key=lambda g: (int(g['step']) if g.get('step') else 99, g['order'])), 1)]}}]
-FILES['guides/index.html'] = page('guides/index.html', 'Insurance and Securities Exam Guides | Pass the License',
-    'Plain-English guides for insurance and securities licensing exams: which exam to take, how to study, test day, and what to do if you fail.',
+FILES['guides/index.html'] = page('guides/index.html', ('Insurance, Securities and Real Estate Exam Guides' if RE_NAT else 'Insurance and Securities Exam Guides') + ' | Pass the License',
+    f'Plain-English guides for {FIELDS_TEXT} licensing exams: which exam to take, how to study, test day, and what to do if you fail.',
     body, '', _ld, noindex=not GUIDES_LIVE)
 if not GUIDES_LIVE: HIDDEN_PAGES.add('guides/index.html')
 
@@ -2055,7 +2072,7 @@ if CHEAT_SHEETS:
             '<p class="note">Want more than one page? <a href="../flashcards/index.html">Study the full flashcard decks</a> '
             'or <a href="../exams.html">take a practice test</a>.</p></section></div>')
     FILES['cheat-sheets/index.html'] = page('cheat-sheets/index.html', ttl('Printable Licensing Exam Cheat Sheets'),
-        'Free one-page printable cheat sheets for insurance and securities licensing exams: the key terms, numbers and rules.',
+        f'Free one-page printable cheat sheets for {FIELDS_TEXT} licensing exams: the key terms, numbers and rules.',
         body, 'cheat-sheets/index.html', [crumb_schema([('cheat-sheets/index.html', 'Cheat sheets')])])
 
 # ---------------------------------------------------------------- glossary pages (issues #218, #467)
@@ -2147,7 +2164,7 @@ if GLOSSARIES:
         f'<a class="exam" href="{g["slug"]}.html"><span class="pill">{"Available" if g["live"] else "Preview"}</span><h2>{e(g["name"])}</h2>'
         f'<p>{plural(len(g["items"]), "term")}, defined in plain English.</p><span class="go">Open the glossary</span></a>' for g in (_glive or GLOSSARIES))
     body = body_template('glossary_hub.html', crumbs=crumbs('../', [(None, 'Glossary')]), glossaries=_gcards)
-    FILES['glossary/index.html'] = page('glossary/index.html', ttl('Insurance and Securities Exam Glossary'),
+    FILES['glossary/index.html'] = page('glossary/index.html', ttl('Insurance, Securities and Real Estate Exam Glossary' if RE_NAT else 'Insurance and Securities Exam Glossary'),
         f'Plain-English glossaries for {FIELDS_TEXT} licensing exams, with a flashcard for every term.',
         body, 'glossary/index.html', [crumb_schema([('glossary/index.html', 'Glossary')])], noindex=not _glive)
     if not _glive: HIDDEN_PAGES.add('glossary/index.html')
@@ -2298,7 +2315,7 @@ for f in BRAND_FILES:
 # Installable web app (issue #803): manifest, offline page, service worker and its registration script.
 open(os.path.join(DIST, 'site.webmanifest'), 'w').write(json.dumps({
     'id': '/', 'name': 'Pass the License', 'short_name': 'Pass the License',
-    'description': 'Free practice tests for insurance and securities licensing exams.',
+    'description': f'Free practice tests for {FIELDS_TEXT} licensing exams.',
     'start_url': '/', 'scope': '/', 'display': 'standalone', 'lang': 'en-US', 'categories': ['education'],
     'background_color': '#ffffff', 'theme_color': '#1d2b6b',
     'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
@@ -2394,6 +2411,12 @@ for x in EXAMS:
             _resume_route('topics/' + t['slug'] + '.html', x['slug'], t['line'] + ' / ' + t['sec'])
 resume_ids = {q['id']: [q['x'] if q.get('st') else next(x['slug'] for x in EXAMS if q['line'] in x['lines']), len(q['c']), q.get('st', '')]
               for q in GEN + STATEQ}
+if REAL_ESTATE_LIVE and RE_PAGES:  # real estate (#919): one exam key; a state page's route carries its state code
+    _resume_route(RE_TEST, 'real-estate', 'Real estate national practice exam')
+    for _c in RE_DONE:
+        _resume_route(re_state_page(_c), 'real-estate', f"{STATE_NAMES[_c]} real estate practice exam", _c)
+    resume_ids.update({q['id']: ['real-estate', len(q['c']), ''] for q in RE_NAT})
+    resume_ids.update({q['id']: ['real-estate', len(q['c']), _c] for _c in RE_DONE for q in RE_ST[_c]})
 for d in LIVE_SECURITIES:
     for q in d['qs']:
         if d.get('shared_bank'):

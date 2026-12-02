@@ -227,16 +227,19 @@ class RealEstate(unittest.TestCase):
         dist = target / 'site/dist'
         return sorted(str(p.relative_to(dist)) for p in dist.rglob('*') if p.is_file()), dist
 
-    def test_hidden_build_ignores_re_banks(self):
-        empty_files, empty = self._build(Path('empty'), False)
-        full_files, full = self._build(Path('full'), True)
-        self.assertEqual(empty_files, full_files)  # a populated RE bank adds no page or asset while hidden
-        self.assertEqual((empty / 'sitemap.xml').read_text(), (full / 'sitemap.xml').read_text())
-        self.assertFalse([f for f in full_files if 'real-estate' in f or 'q-real' in f or 'q-re.' in f or 'q-re-' in f.replace('q-resume', '')])
-        for page in ('index.html', 'exams.html'):
-            self.assertNotIn('Fixture national question', (full / page).read_text())
-            self.assertNotIn('real-estate', (full / page).read_text().lower())
-        self.assertNotIn('RE-001', (full / 'assets' / 'q-resume-index.js').read_text())
+    def test_live_build_follows_re_banks(self):
+        # Live since #919 (no preview switch): a build adds the hub, national test, sitemap entries and resume
+        # routes straight from the banks, and the other exams' pages are the same with any RE bank.
+        real_files, real = self._build(Path('real'), False)
+        fix_files, fix = self._build(Path('fixture'), True)
+        for files, dist in ((real_files, real), (fix_files, fix)):
+            self.assertIn('real-estate.html', files)
+            self.assertIn('real-estate-practice-test.html', files)
+            self.assertIn('real-estate-practice-test', (dist / 'sitemap.xml').read_text())
+            self.assertIn('"/real-estate-practice-test":["real-estate"', (dist / 'assets' / 'q-resume-index.js').read_text())
+        self.assertIn('"RE-001":["real-estate",4,""]', (fix / 'assets' / 'q-resume-index.js').read_text())
+        self.assertEqual({f for f in real_files if 'real-estate' not in f and 'q-fc-real' not in f},
+                         {f for f in fix_files if 'real-estate' not in f and 'q-fc-real' not in f})
 
 
 def preview_build(target):
@@ -250,7 +253,7 @@ def preview_build(target):
 
 
 class RealEstateSite(unittest.TestCase):
-    """The hidden section built for review (#918): real banks, preview switch on, REAL_ESTATE_LIVE still False."""
+    """The live section (#919) built from the real banks."""
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
@@ -269,20 +272,20 @@ class RealEstateSite(unittest.TestCase):
         m = re.search(r'data-securities="([^"]+)"', html)
         return json.loads(h.unescape(m.group(1))) if m else None
 
-    def test_live_switch_is_off(self):
+    def test_live_switch_is_on(self):
         src = (ROOT / 'site/build.py').read_text()
-        self.assertIn('REAL_ESTATE_LIVE = False', src)
+        self.assertIn('REAL_ESTATE_LIVE = True', src)
 
-    def test_pages_noindex_and_out_of_sitemap(self):
+    def test_pages_indexed_and_in_sitemap(self):
         sm = (self.dist / 'sitemap.xml').read_text()
-        self.assertNotIn('real-estate', sm)
         pages = ['real-estate.html', 'real-estate-practice-test.html', 'flashcards/real-estate.html', 'glossary/real-estate.html',
                  'cheat-sheets/real-estate.html', 'cheat-sheets/real-estate-math.html']  # sheets: #1019
         pages += [f'real-estate/{realestate_slug(self.names[c])}.html' for c in self.done]
         for pg in pages:
             text = (self.dist / pg).read_text()
-            self.assertIn('<meta name="robots" content="noindex">', text, pg)
-            self.assertNotIn('<link rel="canonical"', text, pg)
+            self.assertNotIn('<meta name="robots" content="noindex">', text, pg)
+            self.assertIn('<link rel="canonical"', text, pg)
+            self.assertIn(pg.removesuffix('.html').removesuffix('/index'), sm, pg)
         # Derived from the bank and definitions, not a fixed count, so each new wave adds its pages (#1011).
         import csv
         with open(ROOT / 'site/data/RE_State_Questions.csv', newline='', encoding='utf-8-sig') as fh:
@@ -330,6 +333,22 @@ class RealEstateSite(unittest.TestCase):
                 nat = d['national_scored'] or 80
                 self.assertEqual(spec['questions'], nat + d['state_scored'], c)
                 self.assertIn(f'data-re-vendor="{d["vendor"]}"', html, c)
+
+    def test_launch_copy_plan_and_resume(self):
+        # #919: hub-wide copy names real estate; the study plan and the resume index include the section.
+        man = json.loads((self.dist / 'site.webmanifest').read_text())
+        self.assertIn('real estate', man['description'])
+        for pg in ('guides/index.html', 'about.html', 'index.html'):
+            self.assertIn('real estate', (self.dist / pg).read_text().lower(), pg)
+        plan = (self.dist / 'assets/plan-data.js').read_text()
+        data = json.loads(plan[plan.index('=') + 1:].rstrip().rstrip(';'))
+        re_plan = next(x for x in data['exams'] if x['slug'] == 'real-estate')
+        self.assertEqual(sum(t['w'] for t in re_plan['topics'] if t['id'] != 'state-law'), 80)
+        self.assertIn('state-law', [t['id'] for t in re_plan['topics']])
+        self.assertEqual(re_plan['fc'], '/flashcards/real-estate')
+        idx = (self.dist / 'assets/q-resume-index.js').read_text()
+        self.assertIn('"/real-estate/texas":["real-estate","Texas real estate practice exam","TX"]', idx)
+        self.assertIn('"RE-TX-001":["real-estate",4,"TX"]', idx)
 
     def test_shared_copy_says_entry_level(self):
         for pg in ('real-estate.html', 'real-estate-practice-test.html'):
