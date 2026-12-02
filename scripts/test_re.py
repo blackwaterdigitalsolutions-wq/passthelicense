@@ -243,8 +243,9 @@ def preview_build(target):
     """Copy site/ and build it with the real estate preview switch on (#918). Returns the dist path."""
     target = Path(target)
     shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
-    subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL,
-                   env=dict(os.environ, PTL_PREVIEW_RE='1'))
+    res = subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, capture_output=True, text=True,
+                         env=dict(os.environ, PTL_PREVIEW_RE='1'))
+    (target / 'build.log').write_text(res.stdout)
     return target / 'site/dist'
 
 
@@ -275,7 +276,8 @@ class RealEstateSite(unittest.TestCase):
     def test_pages_noindex_and_out_of_sitemap(self):
         sm = (self.dist / 'sitemap.xml').read_text()
         self.assertNotIn('real-estate', sm)
-        pages = ['real-estate.html', 'real-estate-practice-test.html', 'flashcards/real-estate.html', 'glossary/real-estate.html']
+        pages = ['real-estate.html', 'real-estate-practice-test.html', 'flashcards/real-estate.html', 'glossary/real-estate.html',
+                 'cheat-sheets/real-estate.html', 'cheat-sheets/real-estate-math.html']  # sheets: #1019
         pages += [f'real-estate/{realestate_slug(self.names[c])}.html' for c in self.done]
         for pg in pages:
             text = (self.dist / pg).read_text()
@@ -293,6 +295,16 @@ class RealEstateSite(unittest.TestCase):
         self.assertEqual(built, sorted(f'{realestate_slug(self.names[c])}.html' for c in self.done))
         hub = (self.dist / 'real-estate.html').read_text()
         self.assertEqual(hub.count('class="rprac"'), len(self.done))
+
+    def test_cheat_sheet_ready_for_launch(self):
+        # #1009: every live exam needs its cheat sheet; the preview builds real estate as if live.
+        html = (self.dist / 'real-estate-practice-test.html').read_text()
+        self.assertIn('cheat-sheets/real-estate', html)
+        hub = (self.dist / 'real-estate.html').read_text()
+        self.assertIn('Print cheat sheet', hub)
+        self.assertIn('any state real estate commission', (self.dist / 'cheat-sheets/real-estate.html').read_text())
+        log = (self.dist.parent.parent / 'build.log').read_text()
+        self.assertIn('live exams missing a sheet: []', log)
 
     def test_untouched_ads(self):
         self.assertTrue((self.dist / 'ads.txt').read_text().startswith('google.com, pub-8375256374217128'))

@@ -20,6 +20,17 @@ def build(target, edit=None):
 
 
 class Math(unittest.TestCase):
+    def test_split_limits(self):
+        _, cap, _ = cv.split_limits_svg({'title': 't', 'limits': '50/100/25'})
+        self.assertIn('50/100/25', cap)
+        body = cv.split_limits_svg({'title': 't', 'limits': '50/100/25'})[0]
+        for v in ('$50,000', '$100,000', '$25,000'): self.assertIn(v, body)
+
+    def test_number_check(self):
+        v = {'type': 'formula', 'title': 'x', 'rows': [['Rule of 72', '72 / 6 = 12 years']], 'cards': []}
+        self.assertEqual(cv.unsourced_numbers(v, 'divide 72 by the return, so 6 percent doubles in about 12 years'), [])
+        self.assertEqual(cv.unsourced_numbers(v, 'divide 72 by the return'), ['6', '12'])
+
     def test_option_payoffs(self):
         # long call 50 strike, $3 premium
         self.assertEqual(cv.payoff_facts('long-call', 50, 3), (53, 'Unlimited', '$300'))
@@ -59,6 +70,8 @@ class Content(unittest.TestCase):
         for slug, t in data.items():
             if slug.startswith('_'): continue
             self.assertRegex(slug, r'^[a-z0-9-]+$')
+            for x in t.get('also', []):
+                self.assertIn(x, sheets, slug)
             self.assertIn(t['exam'], sheets, slug)
             self.assertTrue(slug.startswith(t['exam'] + '-'), slug)
             self.assertGreaterEqual(len(t['figures']), 3, slug)
@@ -86,8 +99,13 @@ class Build(unittest.TestCase):
     def test_topic_pages(self):
         data = json.loads((ROOT / 'site/content/cheat_topics.json').read_text())
         hub = (self.dist / 'cheat-sheets/index.html').read_text()
+        pages = []
         for slug, t in data.items():
-            if slug.startswith('_'): continue
+            if slug.startswith('_') or t['exam'] == 'real-estate': continue  # real estate: hidden until #919, see test_re.py
+            pages.append((slug, t))
+            pages += [(x + slug[len(t['exam']):], dict(t, exam=x)) for x in t.get('also', [])]
+        self.assertGreaterEqual(len(pages), 15)
+        for slug, t in pages:
             html = (self.dist / f'cheat-sheets/{slug}.html').read_text()
             self.assertEqual(html.count('<figure class="cs-fig'), len(t['figures']), slug)
             self.assertIn('Based on:', html, slug)
@@ -108,6 +126,17 @@ class Build(unittest.TestCase):
             res = build(Path(t), edit)
             self.assertNotEqual(res.returncode, 0)
             self.assertIn('FC-SEC-999999 is not a visible card', res.stderr)
+
+    def test_unsourced_number_stops_build(self):
+        def edit(target):
+            p = target / 'site/content/cheat_topics.json'
+            d = json.loads(p.read_text())
+            d['series-7-options']['figures'][4]['rows'][0][2] = 'Unlimited, about $9,999'
+            p.write_text(json.dumps(d))
+        with tempfile.TemporaryDirectory() as t:
+            res = build(Path(t), edit)
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn("states ['9999']", res.stderr)
 
     def test_bad_question_stops_build(self):
         def edit(target):

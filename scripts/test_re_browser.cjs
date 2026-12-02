@@ -82,6 +82,12 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       await page.goto(origin+l+'.html');
       await page.locator('[data-act=start]').waitFor();
     }
+    // Cheat sheets (#1019) print on one Letter page.
+    for(const sheet of ['real-estate','real-estate-math']){
+      await page.goto(origin+'/cheat-sheets/'+sheet+'.html');
+      const buf=await page.pdf({preferCSSPageSize:true});
+      assert.equal((buf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g)||[]).length,1,sheet+' prints on one page');
+    }
     assert.deepEqual(errors,[],'No page errors');
     console.log('real estate browser checks passed');
   }finally{await browser.close();}

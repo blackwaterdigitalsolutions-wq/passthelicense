@@ -540,5 +540,84 @@
       ["FC-SEC-622", "Rule 206(4)-1: adviser ads, testimonials and endorsements."],
       ["FC-SEC-632", "Runs the adviser's compliance program; reviewed at least yearly."]
     ]]
+  ],
+  "real-estate": [
+    ["Property and ownership", [
+      "FC-RE-001",
+      ["FC-RE-003", "Attached item that becomes part of the property and conveys with it."],
+      ["FC-RE-004", "Tenant's business equipment; tenant may remove it if no damage."],
+      "FC-RE-005",
+      ["FC-RE-036", "Most complete ownership; can be sold or passed by will."],
+      ["FC-RE-038", "Lasts for the life of the grantee or another named person."],
+      ["FC-RE-041", "Tenant's interest for a limited time; personal property."],
+      ["FC-RE-045", "Co-ownership, shares may be unequal, no survivorship."],
+      ["FC-RE-046", "Equal shares, created together, with survivorship."],
+      ["FC-RE-048", "Married couples, survivorship; both spouses must join any transfer."]
+    ]],
+    ["Land use, title and deeds", [
+      ["FC-RE-017", "Government power to regulate land use; basis for zoning."],
+      ["FC-RE-018", "Taking private property for public use with just compensation."],
+      ["FC-RE-022", "Lawful when begun but not fitting current zoning; may continue."],
+      ["FC-RE-023", "Relief from a specific zoning standard, such as a setback."],
+      ["FC-RE-026", "Right to use another's land for a limited purpose."],
+      ["FC-RE-030", "Gained by open, adverse, continuous use for the statutory period."],
+      ["FC-RE-055", "Title by actual, open, hostile, continuous, exclusive possession."],
+      ["FC-RE-051", "Warrants title against defects before and during the grantor's ownership."],
+      ["FC-RE-053", "No warranty of title; often clears a cloud on title."],
+      ["FC-RE-058", "The law's notice from recorded documents, read or not."],
+      ["FC-RE-016", "One square mile of a township: 640 acres."],
+      ["FC-RE-112", "43,560 square feet."]
+    ]],
+    ["Value and appraisal", [
+      ["FC-RE-071", "Legally permissible, physically possible, financially feasible, most productive."],
+      ["FC-RE-069", "A buyer won't pay more than an equally desirable alternative."],
+      ["FC-RE-073", "Similar recent sale; adjust down for superior features, up for inferior."],
+      ["FC-RE-074", "Cost new minus accrued depreciation plus land value; best for new buildings."],
+      ["FC-RE-078", "Effective gross income minus operating expenses, before mortgage payments."],
+      ["FC-RE-080", "NOI divided by price; NOI divided by the rate estimates value."],
+      ["FC-RE-082", "Sale price divided by monthly rent; values rental homes."],
+      ["FC-RE-094", "Loss from factors outside the property; generally incurable."],
+      ["FC-RE-099", "Licensee pricing study, not an appraisal."]
+    ]],
+    ["Contracts", [
+      ["FC-RE-124", "Capable parties, mutual consent, lawful object, consideration; some need a writing."],
+      ["FC-RE-121", "No legal effect from the start, such as an unlawful object."],
+      ["FC-RE-122", "Valid, but one party may cancel, as for fraud."],
+      ["FC-RE-128", "Changes the terms: rejects the offer and makes a new one."],
+      ["FC-RE-134", "Real property sales and leases over a year must be written."],
+      ["FC-RE-142", "Court order to perform; common because each parcel is unique."],
+      ["FC-RE-141", "Damages agreed in advance, often the earnest money."],
+      ["FC-RE-145", "Paid right to buy on set terms within a set time; no duty to buy."]
+    ]],
+    ["Agency and practice", [
+      ["FC-RE-150", "Broker paid if it sells during the term, even if the owner finds the buyer."],
+      ["FC-RE-151", "One broker; owner may sell personally with no commission."],
+      ["FC-RE-153", "Broker keeps all above the seller's net; conflicts with fiduciary duty."],
+      ["FC-RE-162", "Loyalty, confidentiality, care, disclosure and accounting."],
+      ["FC-RE-163", "Represents buyer and seller; needs informed written consent from both."],
+      ["FC-RE-165", "Hidden defect; agents must disclose ones they know about."],
+      ["FC-RE-179", "Mixing client funds with the broker's own money."],
+      ["FC-RE-187", "Competitors setting prices or commissions; almost always illegal."]
+    ]],
+    ["Fair housing and disclosures", [
+      ["FC-RE-189", "Bans discrimination by race, color, religion, sex, handicap, familial status, national origin."],
+      ["FC-RE-193", "Urging sales by claiming a protected group is moving in."],
+      ["FC-RE-194", "Guiding people toward or away from areas by protected traits."],
+      ["FC-RE-199", "Owner-occupied, up to four units; discriminatory ads still banned."],
+      ["FC-RE-218", "Pre-1978 housing: disclose known lead paint and give the EPA pamphlet."],
+      ["FC-RE-224", "Loan terms and costs, due within three business days of application."],
+      ["FC-RE-225", "Final terms and costs, three business days before closing."],
+      ["FC-RE-229", "Section 8 bans kickbacks and unearned referral fees."]
+    ]],
+    ["Finance", [
+      ["FC-RE-234", "Borrower (trustor), lender (beneficiary), and a trustee holding title."],
+      ["FC-RE-237", "Lender can make the whole loan due after a default."],
+      ["FC-RE-240", "Rate changes: index plus margin after any intro period."],
+      ["FC-RE-243", "Balance grows because payments don't cover interest."],
+      "FC-RE-105",
+      ["FC-RE-252", "Ask in writing to drop PMI at 80% of original value."],
+      ["FC-RE-253", "PMI ends at a scheduled 78% of original value if current."],
+      ["FC-RE-247", "Private lender, VA guarantee; may put nothing down, no PMI."]
+    ]]
   ]
 }

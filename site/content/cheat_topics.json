@@ -159,5 +159,473 @@
         ["FC-P-092", "Defense costs paid in addition to the liability limit."]
       ]]
     ]
+  },
+  "sie-regulators": {
+    "exam": "sie",
+    "title": "Regulators and investor protection",
+    "blurb": "Who writes and enforces the rules, what SIPC and FDIC protect, and the key filings and record rules.",
+    "figures": [
+      {"type": "boxes", "title": "Who regulates whom", "span": 2, "groups": [["Federal", [["SEC", "federal agency created by the 1934 Act to protect investors"], ["Federal Reserve", "monetary policy; the FOMC sets open market objectives"]]], ["Self-regulatory", [["FINRA", "writes and enforces broker-dealer rules, under SEC supervision"], ["MSRB", "writes municipal market rules but cannot enforce them"]]], ["States", [["State securities regulator", "enforces blue-sky laws"], ["NASAA", "association of state and provincial regulators"]]]], "cards": ["FC-SEC-331", "FC-SEC-339", "FC-SEC-334", "FC-SEC-335", "FC-SEC-337", "FC-SEC-336", "FC-SEC-338"]},
+      {"type": "bars", "title": "SIPC and FDIC limits", "label_width": 96, "items": [["SIPC total", 500000, "$500,000", "nav"], ["SIPC cash", 250000, "$250,000 of it", "nav"], ["FDIC deposits", 250000, "$250,000", "gain"]], "caption": "SIPC: per customer of a failed member broker-dealer. FDIC: per depositor, per bank, per ownership category.", "cards": ["FC-SEC-344", "FC-SEC-346"]},
+      {"type": "table", "title": "What each covers", "span": 2, "head": ["", "Covers", "Never covers"], "rows": [["SIPC", "Customers of a failed member broker-dealer", "Market losses"], ["FDIC", "Bank deposits", "Stocks, bonds, mutual funds or annuities"]], "cards": ["FC-SEC-344", "FC-SEC-346"]},
+      {"type": "formula", "title": "Deadlines and records", "rows": [["Form U4 check", "Firm verifies within 30 calendar days of filing"], ["Form D", "Within 15 calendar days after the first sale"], ["Complaint records", "Kept at least four years"], ["Other FINRA records", "At least six years if no other period applies"]], "cards": ["FC-SEC-428", "FC-SEC-049", "FC-SEC-199", "FC-SEC-402"]}
+    ],
+    "sections": [
+      ["Regulators", [
+        ["FC-SEC-331", "Created by the 1934 Act to protect investors and keep markets fair."],
+        ["FC-SEC-332", "Requires public offerings to tell the truth about the business."],
+        ["FC-SEC-333", "SEC-overseen body that writes and enforces rules for members."],
+        ["FC-SEC-334", "Writes and enforces broker-dealer rules under SEC supervision."],
+        ["FC-SEC-335", "Writes municipal market rules; cannot enforce them."],
+        ["FC-SEC-336", "State securities laws, enforced by each state's regulator."],
+        ["FC-SEC-337", "Enforces blue-sky laws; registers advisers under $100 million in the state."],
+        ["FC-SEC-338", "Association of state and provincial securities regulators."]
+      ]],
+      ["Federal Reserve", [
+        ["FC-SEC-339", "Fed committee setting the short-term goal for open market operations."],
+        ["FC-SEC-340", "Fed buying and selling securities; a key monetary policy tool."],
+        ["FC-SEC-341", "Rate a Reserve Bank charges banks at the discount window."],
+        ["FC-SEC-343", "Maximum employment and stable prices; 2 percent PCE inflation goal."]
+      ]],
+      ["Protection and conduct", [
+        ["FC-SEC-344", "Failed member broker-dealer customers to $500,000, $250,000 cash; not market losses."],
+        ["FC-SEC-345", "At account opening and yearly: how to get SIPC information."],
+        ["FC-SEC-346", "Deposits to $250,000 per depositor, bank and category; never securities."],
+        ["FC-SEC-407", "SEC antifraud rule for buying or selling any security."],
+        ["FC-SEC-408", "SEC penalty up to three times the profit gained or loss avoided."],
+        ["FC-SEC-394", "Promising to protect a customer from losses; prohibited."]
+      ]],
+      ["Registration", [
+        ["FC-SEC-429", "Application to register or transfer, with background disclosures."],
+        ["FC-SEC-430", "Notice ending a registration, with termination details."],
+        ["FC-SEC-458", "A passing SIE result is valid for four years."]
+      ]]
+    ]
+  },
+  "series-6-funds": {
+    "exam": "series-6",
+    "title": "Fund share classes and pricing",
+    "blurb": "Class A, B and C shares, how a front-end load sets the offering price, breakpoints, and forward pricing.",
+    "figures": [
+      {"type": "table", "title": "Share classes at a glance", "span": 2, "head": ["Class", "Sales charge", "Ongoing fees"], "rows": [["A", "Front-end load; discounts or waivers possible", "Lower distribution fees"], ["B", "Possible deferred sales charge, no initial load", "Asset-based charges"], ["C", "Possible charge for early redemption", "Higher distribution fees"]], "cards": ["FC-SEC-112", "FC-SEC-113", "FC-SEC-114"]},
+      {"type": "formula", "title": "Offering price", "rows": [["Formula", "POP = NAV plus any front-end sales charge"], ["Example", "$19 NAV, 5% load of the offering price"], ["Work it", "NAV is 95% of POP: $19 / 0.95 = $20"]], "cards": ["FC-SEC-107", "FC-SEC-106"], "questions": ["S6-107"]},
+      {"type": "bars", "title": "A breakpoint at work", "label_width": 100, "items": [["Below $50,000", 5, "5% load", "loss"], ["$50,000 or more", 3, "3% load", "gain"]], "caption": "An eligible $60,000 purchase pays 3% on the whole amount: $1,800. Selling $49,900 just below the breakpoint for the higher charge is prohibited.", "cards": ["FC-SEC-121", "FC-SEC-125"], "questions": ["S6-119", "S6-124"]},
+      {"type": "boxes", "title": "Reaching a breakpoint", "groups": [["Ways to qualify", [["Rights of accumulation", "count existing holdings"], ["Letter of intent", "planned future purchases"], ["Family aggregation", "relatives' holdings, if the fund allows"]]]], "cards": ["FC-SEC-122", "FC-SEC-123", "FC-SEC-124"]},
+      {"type": "steps", "title": "Forward pricing", "points": [["Order received", 0], ["Next NAV calculated", 0.5], ["Redemption paid", 1]], "shade": [0, 1], "shade_label": "The next NAV, not the last one", "caption": "Purchases and redemptions get the NAV calculated after the order arrives. Redemption proceeds are generally due within seven days.", "cards": ["FC-SEC-110", "FC-SEC-205", "FC-SEC-206"]}
+    ],
+    "sections": [
+      ["Pricing", [
+        ["FC-SEC-106", "Assets minus liabilities, divided by shares outstanding."],
+        ["FC-SEC-107", "NAV plus any front-end sales charge."],
+        ["FC-SEC-110", "Orders get the next NAV calculated, not the last one."],
+        ["FC-SEC-205", "Selling shares back to the fund, generally at the next NAV."],
+        ["FC-SEC-206", "Proceeds generally due within seven days."]
+      ]],
+      ["Classes and charges", [
+        ["FC-SEC-111", "Same portfolio with its own fee structure."],
+        ["FC-SEC-112", "Front-end load, breakpoint discounts, lower ongoing fees."],
+        ["FC-SEC-113", "No initial load; deferred sales charge plus asset-based fees."],
+        ["FC-SEC-114", "Higher ongoing distribution fees; possible early-redemption charge."],
+        ["FC-SEC-115", "Charged at purchase; reduces the amount invested."],
+        ["FC-SEC-116", "Charged at redemption; often declines over time."],
+        ["FC-SEC-117", "Asset-based sales charge collected over time."],
+        ["FC-SEC-118", "Ongoing fund-asset charge for distribution costs."],
+        ["FC-SEC-216", "No front-end or deferred loads; asset charges limited."],
+        ["FC-SEC-210", "Paid to the fund on a sale, to cover redemption costs."]
+      ]],
+      ["Breakpoints", [
+        ["FC-SEC-121", "Purchase size that earns a lower front-end charge."],
+        ["FC-SEC-122", "Existing holdings count toward a breakpoint."],
+        ["FC-SEC-123", "Planned future purchases qualify for the discount."],
+        ["FC-SEC-124", "Relatives' holdings combined, if the fund permits."],
+        ["FC-SEC-125", "Selling just below a breakpoint; prohibited (Rule 2342)."],
+        ["FC-SEC-209", "Move between funds in a family; may be taxable."]
+      ]]
+    ]
+  },
+  "series-6-variable-contracts": {
+    "exam": "series-6",
+    "title": "Variable contracts and annuities",
+    "blurb": "Fixed versus variable annuities, the two phases, separate accounts and their fees, and 1035 exchanges.",
+    "figures": [
+      {"type": "table", "title": "Fixed or variable", "span": 2, "head": ["", "Fixed annuity", "Variable annuity"], "rows": [["Value", "Insurer-backed interest or income guarantees", "Changes with chosen investments"], ["Held in", "Insurer guarantees", "Separate account subaccounts"], ["Owner's risk", "Depends on the contract terms", "Can lose principal"]], "cards": ["FC-SEC-134", "FC-SEC-133", "FC-SEC-139", "FC-SEC-140"]},
+      {"type": "steps", "title": "Two phases", "points": [["Contributions begin", 0], ["Annuitization", 0.6], ["Scheduled income", 1]], "shade": [0, 1], "shade_label": "Accumulation, then income", "caption": "Contributions and investment results build value, then the value converts into scheduled income such as lifetime payments.", "cards": ["FC-SEC-137", "FC-SEC-138"]},
+      {"type": "table", "title": "Section 1035 exchanges", "head": ["Exchange", "Allowed"], "rows": [["Life to annuity", "Yes"], ["Annuity to life", "No"]], "caption": "A qualifying exchange defers the gain.", "cards": ["FC-SEC-149"]},
+      {"type": "boxes", "title": "Contract costs", "groups": [["Fees", [["Mortality and expense risk charge", "pays the insurer for insurance risks"], ["Surrender charge", "early withdrawals during the surrender period"]]]], "cards": ["FC-SEC-141", "FC-SEC-142"]}
+    ],
+    "sections": [
+      ["Annuities", [
+        ["FC-SEC-133", "Insurance contract with investment options; can lose principal."],
+        ["FC-SEC-134", "Insurer-backed interest or income guarantees."],
+        ["FC-SEC-135", "Bought to start income promptly."],
+        ["FC-SEC-136", "Builds value before income starts later."],
+        ["FC-SEC-137", "Contributions and returns build value before income."],
+        ["FC-SEC-138", "Value converted into scheduled income payments."],
+        ["FC-SEC-150", "Tax on gains waits until a withdrawal or payment."]
+      ]],
+      ["Inside the contract", [
+        ["FC-SEC-139", "Insurer account kept apart from its other business."],
+        ["FC-SEC-140", "Investment choice, often an underlying mutual fund."],
+        ["FC-SEC-141", "Fee for the insurer's insurance risks."],
+        ["FC-SEC-142", "Fee for early withdrawal during the surrender period."],
+        ["FC-SEC-149", "Tax-deferred swap: life to annuity yes, annuity to life no."]
+      ]],
+      ["Variable life", [
+        ["FC-SEC-143", "Death benefit plus cash value tied to chosen investments."],
+        ["FC-SEC-144", "Ends if value can't cover charges; may leave no death benefit."]
+      ]]
+    ]
+  },
+  "series-63-registration": {
+    "exam": "series-63",
+    "title": "Registration and exemptions",
+    "blurb": "Who must register under the Uniform Securities Act, the registration calendar, the three routes for securities, and the key exemptions.",
+    "figures": [
+      {"type": "table", "title": "Who is who", "span": 2, "head": ["Role", "Is", "Is not"], "rows": [["Agent", "Represents a broker-dealer or issuer in sales", "A broker-dealer; some issuer reps"], ["Broker-dealer", "In the business of trading for others or itself", "Agents, issuers, banks, trust companies"], ["Adviser", "Paid to advise on securities", "Reps, banks, publishers, incidental advice"], ["Federal covered adviser", "Registered with the SEC", "Registered with states, which may require a notice filing"]], "cards": ["FC-SEC-484", "FC-SEC-486", "FC-SEC-487", "FC-SEC-485", "FC-SEC-489", "FC-SEC-491", "FC-SEC-494"]},
+      {"type": "steps", "title": "The registration calendar", "points": [["Application filed", 0], ["Noon, thirtieth day: effective", 0.35], ["December 31: expires", 1]], "shade": [1, 2], "shade_label": "Renew to keep it", "caption": "Absent a denial order or pending proceeding, registration takes effect at noon of the thirtieth day. Every registration expires December 31 unless renewed.", "cards": ["FC-SEC-515", "FC-SEC-512"]},
+      {"type": "boxes", "title": "Registering a security", "groups": [["Three routes", [["Notification", "meets the Section 302(a) conditions"], ["Coordination", "federal registration filed for the same offering"], ["Qualification", "any security; administrator sets effectiveness"]]]], "cards": ["FC-SEC-529", "FC-SEC-530", "FC-SEC-531"]},
+      {"type": "formula", "title": "Small-number exemptions", "rows": [["Adviser", "No in-state office, at most five non-institutional clients in 12 months"], ["Limited offering", "Up to ten noninstitutional offerees in a state over 12 months"], ["Preorganization", "Ten or fewer subscribers, no payment, no solicitation pay"]], "cards": ["FC-SEC-509", "FC-SEC-554", "FC-SEC-555"]}
+    ],
+    "sections": [
+      ["Definitions", [
+        ["FC-SEC-482", "Model state securities law; NASAA tests the 1956 version as amended."],
+        ["FC-SEC-483", "State official or agency that registers, investigates and sanctions."],
+        ["FC-SEC-484", "Represents a broker-dealer or issuer in selling securities."],
+        ["FC-SEC-485", "In the business of trading securities for others or itself."],
+        ["FC-SEC-489", "Paid to advise on securities; includes financial planners who do."],
+        ["FC-SEC-493", "Advises, manages, solicits or supervises for an adviser."],
+        ["FC-SEC-494", "SEC-registered adviser; states may require notice filing only."],
+        ["FC-SEC-495", "Section 18(b) covered security; states can't require registration."]
+      ]],
+      ["Registration", [
+        ["FC-SEC-505", "Unlawful to do business as a broker-dealer or agent unless registered."],
+        ["FC-SEC-514", "Lets the administrator receive legal papers for the applicant."],
+        ["FC-SEC-515", "Effective at noon on the 30th day unless denied or a proceeding is pending."],
+        ["FC-SEC-512", "Registrations expire December 31 unless renewed."],
+        ["FC-SEC-525", "Effective after 30 days; administrator can still act for one year."],
+        ["FC-SEC-522", "Felony or securities misdemeanor in past ten years: grounds to deny or revoke."],
+        ["FC-SEC-536", "Generally effective one year for securities, subject to stop orders."]
+      ]],
+      ["Exemptions", [
+        ["FC-SEC-545", "Security excused from state registration by category."],
+        ["FC-SEC-549", "Transaction excused from state registration by its terms."],
+        ["FC-SEC-550", "Isolated resale that doesn't benefit the issuer."],
+        ["FC-SEC-553", "Sales to specified institutions or broker-dealers."],
+        ["FC-SEC-510", "No in-state office and only institutional clients."],
+        ["FC-SEC-559", "Whoever claims an exemption must prove it applies."]
+      ]]
+    ]
+  },
+  "series-65-retirement": {
+    "exam": "series-65",
+    "also": ["series-66"],
+    "title": "Retirement accounts and taxes",
+    "blurb": "IRA and plan types, the early-withdrawal tax and its exceptions, inherited accounts and the extra-tax rates to know.",
+    "figures": [
+      {"type": "table", "title": "Account types", "span": 2, "head": ["Account", "Key point"], "rows": [["Traditional IRA", "Potentially deductible contributions; tax-deferred growth"], ["Roth IRA", "Nondeductible contributions; tax-free qualified withdrawals"], ["SEP IRA", "An IRA receiving contributions under an employer's SEP"], ["SIMPLE IRA", "Small employer: salary reductions plus required employer contributions"], ["401(k)", "Workers defer pay into the employer's plan"]], "cards": ["FC-SEC-174", "FC-SEC-175", "FC-SEC-176", "FC-SEC-177", "FC-SEC-178"]},
+      {"type": "bars", "title": "Extra tax rates", "label_width": 108, "items": [["Early withdrawal", 10, "10% before 59 1/2", "loss"], ["SIMPLE, first two years", 25, "25%", "loss"], ["Excess IRA money", 6, "6% a year", "loss"]], "cards": ["FC-SEC-193", "FC-SEC-691", "FC-SEC-690"]},
+      {"type": "boxes", "title": "Ways to avoid the 10% tax", "groups": [["Exceptions", [["Separation from service", "left the employer in or after the year of age 55"], ["Equal periodic payments", "a series of payments; for a 401(k), separate first"], ["QDRO", "payment to an alternate payee under the order"]]]], "cards": ["FC-SEC-693", "FC-SEC-694", "FC-SEC-692"]},
+      {"type": "steps", "title": "Inherited accounts", "points": [["Owner dies", 0], ["End of the 10th year", 1]], "shade": [0, 1], "shade_label": "Most non-spouse heirs must empty the account", "caption": "Eligible designated beneficiaries, such as a surviving spouse, have more flexible payout options.", "cards": ["FC-SEC-687", "FC-SEC-688"]}
+    ],
+    "sections": [
+      ["Accounts", [
+        ["FC-SEC-174", "Potentially deductible contributions; tax-deferred growth."],
+        ["FC-SEC-175", "Nondeductible contributions; qualified withdrawals tax-free."],
+        ["FC-SEC-177", "Salary reductions plus required employer contributions."],
+        ["FC-SEC-188", "Direct move between institutions; avoids the rollover limit."],
+        ["FC-SEC-189", "One 60-day IRA rollover in 12 months; transfers excluded."],
+        ["FC-SEC-191", "Pretax money into a Roth; generally taxed now."],
+        ["FC-SEC-192", "Five-tax-year rule plus age, death, disability or first home."]
+      ]],
+      ["Withdrawals", [
+        ["FC-SEC-190", "Minimum yearly withdrawal once distribution rules apply."],
+        ["FC-SEC-193", "Generally 10% on taxable withdrawals before 59 1/2, unless an exception applies."],
+        ["FC-SEC-691", "Early SIMPLE IRA tax rises from 10% to 25% in the first two years."],
+        ["FC-SEC-693", "Leaving the job in or after the year you turn 55 avoids the 10% tax."],
+        ["FC-SEC-690", "6% a year while the excess stays in the IRA."],
+        ["FC-SEC-687", "Most non-spouse heirs must empty the account by the end of year 10."]
+      ]],
+      ["Taxes", [
+        ["FC-SEC-169", "Asset held one year or less."],
+        ["FC-SEC-170", "Asset held more than one year."],
+        ["FC-SEC-679", "Ordinary dividend taxed at long-term capital gain rates."],
+        ["FC-SEC-680", "Generally fair market value at the date of death."],
+        ["FC-SEC-681", "Donor's basis; lower market value to figure a loss."],
+        ["FC-SEC-685", "Yearly amount per recipient free of gift tax reporting."]
+      ]]
+    ]
+  },
+  "series-65-analysis": {
+    "exam": "series-65",
+    "title": "Indexed annuities and analysis math",
+    "blurb": "How participation rates, caps, spreads and buffers credit an indexed annuity, plus the quick formulas the exam uses.",
+    "figures": [
+      {"type": "bars", "title": "Index crediting, worked", "label_width": 104, "items": [["75% participation", 7.5, "10% gain credits 7.5%", "gain"], ["7% cap", 7, "12% gain credits 7%", "gain"], ["3% spread", 6, "9% gain credits 6%", "gain"], ["10% buffer", 2, "12% drop leaves a 2% loss", "loss"]], "cards": ["FC-SEC-673", "FC-SEC-674", "FC-SEC-675", "FC-SEC-676"]},
+      {"type": "formula", "title": "Quick formulas", "rows": [["Rule of 72", "72 / return = years to double; 6% doubles in about 12"], ["P/E ratio", "Price / EPS: $45 stock, $3 EPS = 15"], ["Debt to equity", "Total liabilities / shareholders' equity"], ["GDP", "C + I + G + X - M"]], "cards": ["FC-SEC-655", "FC-SEC-656", "FC-SEC-657", "FC-SEC-653"]},
+      {"type": "trend", "title": "Business cycle", "x_start": "Time", "x_end": "", "y_label": "Real GDP", "series": [["Cycle", [0.35, 0.6, 0.85, 0.7, 0.35, 0.2, 0.4, 0.7]]], "caption": "Expansion rises to a peak, contraction falls to a trough, then expansion starts again.", "cards": ["FC-SEC-638", "FC-SEC-639", "FC-SEC-640", "FC-SEC-641", "FC-SEC-642"]},
+      {"type": "table", "title": "Who sets policy", "head": ["Policy", "Set by"], "rows": [["Fiscal: taxes and spending", "Congress and the Administration"], ["Monetary: money and credit", "The FOMC"]], "cards": ["FC-SEC-644", "FC-SEC-645"]}
+    ],
+    "sections": [
+      ["Indexed annuities", [
+        ["FC-SEC-673", "Share of the index gain credited: 75% of 10% is 7.5%."],
+        ["FC-SEC-674", "Maximum credited return: 12% gain, 7% cap credits 7%."],
+        ["FC-SEC-675", "Subtracted from the gain: 9% gain less 3% spread credits 6%."],
+        ["FC-SEC-676", "Insurer absorbs the first losses: 10% buffer on a 12% drop leaves 2%."],
+        ["FC-SEC-677", "Usually 10 to 30 days to cancel without a surrender charge."]
+      ]],
+      ["Analysis", [
+        ["FC-SEC-655", "72 divided by the return estimates years to double."],
+        ["FC-SEC-656", "Price per share divided by earnings per share."],
+        ["FC-SEC-657", "Total liabilities divided by shareholders' equity."],
+        ["FC-SEC-654", "Interest on the deposit and on earned interest."],
+        ["FC-SEC-666", "Like YTM, but to the first call date and call price."],
+        ["FC-SEC-667", "Lower of yield to maturity and yield to call."]
+      ]],
+      ["Economy", [
+        ["FC-SEC-638", "Expansion, peak, contraction, trough, measured by real GDP."],
+        ["FC-SEC-643", "Significant, widespread decline lasting more than a few months."],
+        ["FC-SEC-644", "Taxes and spending; set by Congress and the Administration."],
+        ["FC-SEC-645", "Money and credit; the FOMC sets its stance."],
+        ["FC-SEC-646", "Overnight interbank rate; the FOMC sets a target range."],
+        ["FC-SEC-648", "BLS consumer price measure used to estimate inflation."],
+        ["FC-SEC-650", "Unemployed as a percentage of the labor force."]
+      ]]
+    ]
+  },
+  "life-health-life-policies": {
+    "exam": "life-health",
+    "title": "Life policies and options",
+    "blurb": "Term and permanent policy types, universal life death benefit options, and what happens to cash value and proceeds.",
+    "figures": [
+      {"type": "table", "title": "Policy types", "span": 2, "head": ["Type", "Key feature", "Cash value"], "rows": [["Term", "Pays only if death occurs in the stated period", "Generally none"], ["Whole life", "Guaranteed death benefit, scheduled premiums", "Guaranteed"], ["Universal", "Flexible premiums, adjustable benefits", "Must cover policy charges"], ["Variable", "Separate-account investments", "Owner bears investment risk"], ["Indexed universal", "Interest credited partly by an index formula", "Charges can reduce it"]], "cards": ["FC-L-051", "FC-L-061", "FC-L-071", "FC-L-074", "FC-L-076"]},
+      {"type": "trend", "title": "Term death benefit shapes", "x_start": "Start of term", "x_end": "End", "y_label": "Death benefit", "series": [["Increasing", [0.5, 0.58, 0.66, 0.74, 0.82]], ["Level", [0.5, 0.5, 0.5, 0.5, 0.5]], ["Decreasing", [0.5, 0.38, 0.26, 0.14, 0.04]]], "cards": ["FC-L-052", "FC-L-053", "FC-L-054"]},
+      {"type": "trend", "title": "Universal life options", "x_start": "Policy years", "x_end": "", "y_label": "Death benefit", "series": [["Option B", [0.4, 0.5, 0.6, 0.7, 0.8]], ["Option A", [0.45, 0.45, 0.45, 0.45, 0.45]]], "caption": "A: generally level, cash value included. B: specified amount plus cash value.", "cards": ["FC-L-072", "FC-L-073"]},
+      {"type": "boxes", "title": "Using the cash value", "span": 2, "groups": [["Nonforfeiture options", [["Cash surrender", "take the value after surrender charges and policy debt"], ["Extended term", "term for the face amount less policy debt"], ["Reduced paid-up", "smaller permanent coverage, no more premiums"]]], ["Settlement options", [["Interest only", "insurer keeps proceeds, pays interest"], ["Fixed period", "payments over a chosen time"], ["Fixed amount", "chosen payment until proceeds run out"]]]], "cards": ["FC-L-120", "FC-L-121", "FC-L-122", "FC-L-123", "FC-L-127", "FC-L-128", "FC-L-129", "FC-L-130"]}
+    ],
+    "sections": [
+      ["Term", [
+        ["FC-L-051", "Stated period; pays if death occurs then; generally no cash value."],
+        ["FC-L-055", "One-year renewable without new proof; premiums rise with age."],
+        ["FC-L-057", "Term that can become permanent with no new proof of insurability."],
+        ["FC-L-059", "Refunds specified premiums if the insured outlives the term."]
+      ]],
+      ["Permanent", [
+        ["FC-L-061", "Guaranteed cash values and death benefit, scheduled premiums."],
+        ["FC-L-063", "Premiums finish after set years or by a set age."],
+        ["FC-L-064", "Funded with one lump-sum premium."],
+        ["FC-L-071", "Flexible premiums, adjustable benefits; value must cover charges."],
+        ["FC-L-074", "Cash value in separate accounts; owner bears investment risk."],
+        ["FC-L-068", "Covers two lives; pays at the second death."],
+        ["FC-L-067", "Covers two lives; pays at the first death."]
+      ]],
+      ["Provisions", [
+        ["FC-L-112", "Coverage continues after a missed due date, per policy terms."],
+        ["FC-L-114", "Limits how long the insurer can contest application misstatements."],
+        ["FC-L-115", "Benefit adjusted to what the premium buys at the correct age."],
+        ["FC-L-118", "Advance against cash value; unpaid debt reduces benefits."],
+        ["FC-L-119", "Cash value pays an overdue premium to prevent lapse."],
+        ["FC-L-124", "Shares in divisible surplus through dividends, not guaranteed."]
+      ]],
+      ["Cash value and proceeds", [
+        ["FC-L-121", "Value on cancellation, after surrender charges and policy debt."],
+        ["FC-L-122", "Cash value buys term for the face amount less policy debt."],
+        ["FC-L-123", "Cash value buys smaller paid-up permanent coverage."],
+        ["FC-L-128", "Insurer keeps the proceeds and pays interest on them."],
+        ["FC-L-130", "Chosen payment amount until proceeds and interest run out."]
+      ]]
+    ]
+  },
+  "life-health-annuities": {
+    "exam": "life-health",
+    "title": "Annuities",
+    "blurb": "Who is who on an annuity, the two phases, fixed, variable and indexed contracts, and the payout options compared.",
+    "figures": [
+      {"type": "steps", "title": "Two phases", "points": [["Premiums paid", 0], ["Annuitization", 0.6], ["Income payments", 1]], "shade": [0, 1], "shade_label": "Accumulation, then payout", "caption": "Deferred annuities build value first; an immediate annuity, bought with one premium, starts income within one year.", "cards": ["FC-L-081", "FC-L-082", "FC-L-083", "FC-L-084"]},
+      {"type": "table", "title": "Payout options compared", "span": 2, "head": ["Option", "Pays for", "If the annuitant dies early"], "rows": [["Life only", "One life", "Payments stop"], ["Life with period certain", "Life, with a minimum period", "Payments continue to the end of the period"], ["Joint and survivor", "While either person lives", "Continues, sometimes reduced"], ["Cash refund", "Life", "Unrecovered purchase amount paid in a lump sum"], ["Installment refund", "Life", "Payments continue until the purchase amount is recovered"]], "cards": ["FC-L-093", "FC-L-094", "FC-L-095", "FC-L-096", "FC-L-097"]},
+      {"type": "table", "title": "Fixed, variable or indexed", "head": ["Type", "Value tied to"], "rows": [["Fixed", "Insurer guarantees"], ["Variable", "Separate-account investments; can lose money"], ["Fixed indexed", "An index formula, with a guaranteed minimum"]], "cards": ["FC-L-085", "FC-L-086", "FC-L-087"]},
+      {"type": "boxes", "title": "Who is who", "groups": [["Parties", [["Owner", "holds the contract rights"], ["Annuitant", "whose life measures the benefits; need not be the owner"], ["Beneficiary", "receives proceeds at death"]]]], "cards": ["FC-L-079", "FC-L-080", "FC-L-103"]}
+    ],
+    "sections": [
+      ["Basics", [
+        ["FC-L-077", "Insurance contract that can provide income now or later, including for life."],
+        ["FC-L-078", "Risk of outliving retirement assets."],
+        ["FC-L-079", "Holds the contract rights, such as naming beneficiaries."],
+        ["FC-L-080", "Whose life measures the benefits; need not be the owner."],
+        ["FC-L-083", "One premium; income begins within one year."],
+        ["FC-L-084", "Builds value before income starts later."]
+      ]],
+      ["Contract types", [
+        ["FC-L-085", "Insurer-backed guarantees, subject to claims-paying ability."],
+        ["FC-L-086", "Value follows separate-account investments; can lose money."],
+        ["FC-L-087", "Index-based interest with a guaranteed minimum."],
+        ["FC-L-089", "Assets apart from the general account backing variable contracts."],
+        ["FC-L-091", "Ownership measure during savings; value moves with results."],
+        ["FC-L-092", "Measure used to calculate variable annuity income."],
+        ["FC-L-099", "Share of an index gain used to credit interest."],
+        ["FC-L-100", "Upper limit on interest credited for a period."]
+      ]],
+      ["Payouts and charges", [
+        ["FC-L-093", "Pays for one life, stops at death, no minimum period."],
+        ["FC-L-094", "Lifetime income with a guaranteed minimum period."],
+        ["FC-L-095", "Income continues while either person lives."],
+        ["FC-L-096", "Unrecovered purchase amount to the beneficiary in a lump sum."],
+        ["FC-L-097", "Payments continue until the purchase amount is recovered."],
+        ["FC-L-098", "Fee for early withdrawal, often declining over time."]
+      ]]
+    ]
+  },
+  "life-health-medicare-ltc": {
+    "exam": "life-health",
+    "title": "Medicare and long-term care",
+    "blurb": "The four parts of Medicare, enrollment windows, Medigap, and the long-term care terms and triggers.",
+    "figures": [
+      {"type": "boxes", "title": "The parts of Medicare", "span": 2, "groups": [["Original Medicare", [["Part A Hospital", "inpatient, skilled nursing facility, hospice, some home health"], ["Part B Medical", "doctors, outpatient, preventive, equipment"]]], ["Private plans", [["Part C", "approved private plans bundling A, B and often D"], ["Part D", "prescription drugs"], ["Medigap", "helps pay Original Medicare out-of-pocket costs"]]]], "cards": ["FC-H-078", "FC-H-079", "FC-H-080", "FC-H-081", "FC-H-082", "FC-H-083"]},
+      {"type": "steps", "title": "Initial enrollment period", "points": [["Three months before 65", 0], ["Month you turn 65", 0.5], ["Three months after", 1]], "shade": [0, 2], "shade_label": "Seven-month window", "caption": "The Medigap open enrollment period is the six months starting when someone is 65 or older and enrolled in Part B.", "cards": ["FC-H-085", "FC-H-086"]},
+      {"type": "bars", "title": "Hospital days", "label_width": 104, "items": [["Per benefit period", 90, "90 days", "nav"], ["Lifetime reserve", 60, "60 more, once", "gain"]], "caption": "A benefit period ends after 60 consecutive days without inpatient hospital or skilled SNF care.", "cards": ["FC-H-087", "FC-H-088"]},
+      {"type": "table", "title": "Types of care", "head": ["Care", "What it is"], "rows": [["Skilled", "Needs trained medical professionals"], ["Custodial", "Nonskilled help with personal needs"], ["Respite", "Gives a caregiver a break"], ["Adult day care", "Daytime, community setting"]], "cards": ["FC-H-094", "FC-H-093", "FC-H-095", "FC-H-096"]}
+    ],
+    "sections": [
+      ["Medicare", [
+        ["FC-H-077", "Federal health insurance mainly for people 65 or older."],
+        ["FC-H-078", "Hospital: inpatient, skilled nursing facility, hospice, some home health."],
+        ["FC-H-079", "Medical: doctors, outpatient, preventive services, equipment."],
+        ["FC-H-080", "Private plans bundling Parts A, B and often D."],
+        ["FC-H-081", "Prescription drugs through approved private plans."],
+        ["FC-H-083", "Private coverage for some Original Medicare out-of-pocket costs."],
+        ["FC-H-084", "Medigap requiring specified providers, except emergencies."],
+        ["FC-H-087", "Ends after 60 days in a row without inpatient or skilled SNF care."],
+        ["FC-H-088", "60 extra inpatient days, once per lifetime, after 90."]
+      ]],
+      ["Enrollment and Medicaid", [
+        ["FC-H-085", "Seven months: three before turning 65 through three after."],
+        ["FC-H-086", "Six months from 65 and Part B, with protection from health-based denial."],
+        ["FC-H-089", "Joint federal-state program for limited resources; varies by state."]
+      ]],
+      ["Long-term care", [
+        ["FC-H-091", "Bathing, dressing, eating, toileting, transferring, continence."],
+        ["FC-H-092", "Shopping, meals, money, medication."],
+        ["FC-H-098", "Usually needing ADL help or a cognitive impairment."],
+        ["FC-H-099", "Raises benefits over time for rising care costs."],
+        ["FC-H-100", "LTC coverage with Medicaid asset protection in participating states."],
+        ["FC-H-097", "Health services delivered at home."]
+      ]]
+    ]
+  },
+  "property-casualty-auto": {
+    "exam": "property-casualty",
+    "title": "Personal auto",
+    "blurb": "The six parts of the personal auto policy, split limits worked out, physical damage, and uninsured motorists.",
+    "figures": [
+      {"type": "boxes", "title": "PAP Parts A to F", "span": 2, "groups": [["Coverages", [["A Liability", "injury and damage to others"], ["B Medical payments", "medical and funeral costs, regardless of fault"], ["C Uninsured motorists", "injury caused by an uninsured at-fault driver"], ["D Physical damage", "collision and other than collision"]]], ["The rest", [["E Duties", "the insured's duties"], ["F Conditions", "the policy's conditions"]]]], "cards": ["FC-C-017", "FC-C-028", "FC-C-038", "FC-C-032", "FC-C-033"]},
+      {"type": "split_limits", "title": "Split limits 50/100/25", "limits": "50/100/25", "label_width": 110, "cards": ["FC-C-021", "FC-C-022"], "questions": ["C-020"]},
+      {"type": "table", "title": "Collision or other than collision", "span": 2, "head": ["Collision", "Other than collision"], "rows": [["Upset of the auto", "Fire, theft, flood"], ["Hitting another vehicle or object", "Glass breakage, falling objects"], ["", "Hitting a bird or animal"]], "caption": "Glass broken in a collision may be paid as collision.", "cards": ["FC-C-032", "FC-C-033", "FC-C-036"]},
+      {"type": "formula", "title": "Numbers to know", "rows": [["Transportation", "$30 a day up to $900; theft starts after 48 hours"], ["New auto", "Liability applies if requested within 14 days"], ["Med pay", "Expenses incurred within 3 years"]], "cards": ["FC-C-034", "FC-C-026", "FC-C-028"]}
+    ],
+    "sections": [
+      ["The policy", [
+        ["FC-C-017", "ISO policy for private passenger autos; Parts A to F."],
+        ["FC-C-018", "Listed auto, newly acquired auto, owned trailer or temporary substitute."],
+        ["FC-C-019", "Household relative by blood, marriage or adoption, including a ward or foster child."],
+        ["FC-C-020", "U.S., its territories and possessions, Puerto Rico and Canada; not Mexico."],
+        ["FC-C-021", "Three limits: injury per person, injury per accident, property damage."],
+        ["FC-C-022", "One limit for injury and damage combined, per accident."],
+        ["FC-C-024", "Raises limits to meet another state's law."],
+        ["FC-C-031", "Carrying people or property for a fee, including rideshare; excluded."]
+      ]],
+      ["Injury coverages", [
+        ["FC-C-028", "Part B: medical and funeral costs within 3 years, regardless of fault."],
+        ["FC-C-029", "No-fault coverage of your own medical bills and lost income."],
+        ["FC-C-038", "Part C: injury you could recover from an uninsured at-fault driver."],
+        ["FC-C-039", "No coverage, below state minimum, insolvent insurer or unidentified hit-and-run."],
+        ["FC-C-041", "At-fault driver insured, but not enough."],
+        ["FC-C-043", "Adding UM limits across vehicles; often prohibited."]
+      ]],
+      ["Physical damage", [
+        ["FC-C-032", "Upset of the auto or impact with another vehicle or object."],
+        ["FC-C-033", "Fire, theft, flood, glass, falling objects, hitting an animal."],
+        ["FC-C-035", "An auto used but not owned, such as a rental."],
+        ["FC-C-037", "Not covered: wear and tear, freezing, breakdown, road damage to tires."]
+      ]]
+    ]
+  },
+  "property-casualty-commercial": {
+    "exam": "property-casualty",
+    "title": "Commercial liability and property",
+    "blurb": "CGL Coverages A, B and C and their limits, occurrence versus claims-made, umbrella versus excess, and the BOP.",
+    "figures": [
+      {"type": "boxes", "title": "CGL coverages", "span": 2, "groups": [["Coverages", [["A Injury and damage", "bodily injury or property damage from an occurrence"], ["B Personal and advertising", "libel, slander, false arrest, privacy and similar offenses"], ["C Medical payments", "premises accidents, regardless of fault"]]], ["Limits", [["Each occurrence", "A and C damages from one occurrence"], ["General aggregate", "A, B and C in a policy period, except products"], ["Products-completed operations", "its own separate aggregate"]]]], "cards": ["FC-C-067", "FC-C-070", "FC-C-071", "FC-C-072", "FC-C-076", "FC-C-073", "FC-C-075"]},
+      {"type": "formula", "title": "Extended reporting", "rows": [["Basic ERP", "Free: 60 days for claims, 5 years for occurrences reported within 60 days"], ["Supplemental ERP", "Optional and unlimited; request in writing within 60 days"]], "cards": ["FC-C-090", "FC-C-091"]},
+      {"type": "table", "title": "Which policy pays", "span": 2, "head": ["Form", "Covers"], "rows": [["Occurrence", "Injury during the policy period, whenever the claim is made"], ["Claims-made", "Claims first made in the policy period, for injury on or after the retroactive date"]], "cards": ["FC-C-069", "FC-C-087", "FC-C-088"]},
+      {"type": "table", "title": "Umbrella or excess", "head": ["", "Adds limits", "Fills gaps"], "rows": [["Umbrella", "Yes", "Can drop down"], ["Excess", "Yes", "No; same terms as underlying"]], "cards": ["FC-C-046", "FC-C-047", "FC-C-049"]},
+      {"type": "formula", "title": "BOP numbers", "rows": [["Business income", "Actual loss up to 12 months; 72-hour wait"], ["Seasonal increase", "Contents limit usually up 25 percent"]], "cards": ["FC-C-108", "FC-C-109"]}
+    ],
+    "sections": [
+      ["General liability", [
+        ["FC-C-068", "Accident, including repeated exposure to the same conditions."],
+        ["FC-C-070", "Coverage A: injury or damage from an occurrence."],
+        ["FC-C-071", "Coverage B: libel, slander, false arrest, privacy, ad ideas."],
+        ["FC-C-072", "Coverage C: premises medical bills regardless of fault, reported within a year."],
+        ["FC-C-074", "Injury from the insured's product or finished work, off premises."],
+        ["FC-C-081", "Assumed liability excluded, except under an insured contract."],
+        ["FC-C-083", "For liquor sellers; bought separately since the CGL excludes it."]
+      ]],
+      ["Claims-made and umbrella", [
+        ["FC-C-088", "Earliest injury date still covered under claims-made."],
+        ["FC-C-089", "Extra time after the policy ends to report claims."],
+        ["FC-C-048", "What the insured pays first when an umbrella drops down."],
+        ["FC-C-050", "Primary policies under an umbrella; if they lapse, it pays as if they had not."]
+      ]],
+      ["Commercial property", [
+        ["FC-P-133", "Two or more coverage parts with common declarations."],
+        ["FC-P-136", "Movable business property such as furniture, equipment and stock."],
+        ["FC-P-137", "Tenant-paid alterations that become part of the building."],
+        ["FC-P-142", "Suspends coinsurance when the insurer accepts a statement of values."],
+        ["FC-P-148", "Lost net income and continuing expenses during a covered shutdown."],
+        ["FC-P-150", "Added costs that help avoid or shorten a shutdown."],
+        ["FC-C-106", "Property and liability package for small and medium businesses."],
+        ["FC-C-107", "Offices, apartments, retailers; not banks, auto dealers, most bars."]
+      ]]
+    ]
+  },
+  "real-estate-math": {
+    "exam": "real-estate",
+    "title": "Real estate math",
+    "blurb": "The formulas behind value, finance and closing questions, each worked with an example from our practice exam.",
+    "figures": [
+      {"type": "formula", "title": "Cap rate and value", "rows": [["Cap rate", "NOI / price: $60,000 / $750,000 = 8%"], ["Value", "NOI / rate: $45,000 / 0.09 = $500,000"]], "cards": ["FC-RE-080", "FC-RE-078"], "questions": ["RE-189", "RE-190"]},
+      {"type": "formula", "title": "Loan-to-value", "rows": [["Formula", "Loan / appraised value"], ["Example", "$240,000 / $300,000 = 80%"]], "cards": ["FC-RE-104"], "questions": ["RE-206"]},
+      {"type": "formula", "title": "Tax proration", "rows": [["Daily tax", "$3,650 / 365 = $10"], ["Seller's share", "120 days x $10 = $1,200, debited to the seller"]], "cards": ["FC-RE-111"], "questions": ["RE-203"]},
+      {"type": "bars", "title": "PMI milestones", "label_width": 104, "items": [["Ask to cancel", 80, "80% of original value", "nav"], ["Ends automatically", 78, "78%, if current", "gain"]], "cards": ["FC-RE-252", "FC-RE-253"]},
+      {"type": "table", "title": "Land measures", "span": 2, "head": ["Unit", "Size"], "rows": [["Acre", "43,560 square feet"], ["Section", "One square mile, 640 acres"], ["Township", "6 miles square, 36 sections"], ["Chain", "66 feet, four rods; 80 chains make a mile"]], "cards": ["FC-RE-112", "FC-RE-016", "FC-RE-015", "FC-RE-114"]}
+    ],
+    "sections": [
+      ["Income and value", [
+        ["FC-RE-076", "Total rent if fully rented, before vacancy losses."],
+        "FC-RE-077",
+        ["FC-RE-078", "Effective gross income minus operating expenses, before debt service."],
+        ["FC-RE-079", "Mortgage principal and interest; not an operating expense."],
+        ["FC-RE-080", "NOI divided by price; NOI divided by the rate estimates value."],
+        ["FC-RE-081", "Price divided by gross income; income times it indicates value."],
+        ["FC-RE-082", "Sale price divided by monthly rent."],
+        ["FC-RE-098", "Effective age divided by economic life, applied to cost new."]
+      ]],
+      ["Finance and closing", [
+        "FC-RE-104",
+        ["FC-RE-105", "An upfront charge equal to 1% of the loan."],
+        ["FC-RE-106", "Principal, interest, property taxes and homeowners insurance."],
+        ["FC-RE-107", "Level payments; interest first, the rest to principal."],
+        ["FC-RE-108", "Value minus debt."],
+        ["FC-RE-110", "Annual cash flow divided by cash invested."],
+        ["FC-RE-109", "Gain divided by the original price."],
+        ["FC-RE-111", "Splitting costs such as taxes between buyer and seller at closing."],
+        ["FC-RE-102", "One-tenth of a cent: one mill is $1 per $1,000 of assessed value."]
+      ]],
+      ["Measurement", [
+        ["FC-RE-112", "43,560 square feet."],
+        ["FC-RE-016", "One square mile: 640 acres."],
+        ["FC-RE-015", "6 miles square: 36 sections."],
+        ["FC-RE-113", "16.5 feet; four rods make a chain."]
+      ]]
+    ]
   }
 }
