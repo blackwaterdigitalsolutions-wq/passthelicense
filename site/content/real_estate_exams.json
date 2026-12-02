@@ -702,17 +702,17 @@
   },
   "WI": {
    "name": "Wisconsin",
-   "license_name": "",
+   "license_name": "Salesperson",
    "vendor": "Pearson VUE",
-   "shape": "",
+   "shape": "Single state exam",
    "vendor_status": "confirmed",
    "national_scored": null,
-   "state_scored": null,
-   "time_minutes": null,
-   "passing": "",
-   "fee": "",
-   "source": "https://www.pearsonvue.com/programs",
-   "notes": ""
+   "state_scored": 140,
+   "time_minutes": 240,
+   "passing": "Scaled 75",
+   "fee": "$65",
+   "source": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/095000.pdf",
+   "notes": "Pearson VUE Wisconsin candidate handbook #095000 and content outline #095006: one state exam of 140 scored items plus 5-10 unscored pretest items in 4 hours; scaled passing score 75 set by DSPS; fee $65; 24-hour wait before a retake. Outline sections (pre-2027): 14 + 5 + 20 + 32 + 13 + 22 + 14 + 6 + 2 + 12; a new outline takes effect 2027-01-01 with the same 140 total and no section counts. Practice sets only (like NY): the state bank is smaller than the 140-item exam, per the scope decision on #950."
   },
   "WY": {
    "name": "Wyoming",

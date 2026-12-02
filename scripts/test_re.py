@@ -317,8 +317,8 @@ class RealEstateSite(unittest.TestCase):
             html = (self.dist / f'real-estate/{realestate_slug(self.names[c])}.html').read_text()
             self.assertIn(d['license_name'].lower()[:12], html.lower(), c)
             spec = self.spec(html)
-            if c == 'NY':
-                self.assertIsNone(spec)  # scored count not verified: practice sets only
+            if c in ('NY', 'WI'):  # WI: 140-item exam, bank smaller, practice sets only (#950)
+                self.assertIsNone(spec)  # no full exam: practice sets only
                 continue
             self.assertEqual(sum(f['count'] for f in spec['functions'].values()), spec['questions'], c)
             if d['shape'] == 'Single state exam':
