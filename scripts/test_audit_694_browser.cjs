@@ -15,9 +15,11 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   };
   // Item 4: the light-mode h2 highlighter is inline so a wrapped heading highlights every line.
   let page=await open(390,844,'/index.html');
-  const h2=await page.evaluate(()=>{const h=[...document.querySelectorAll('section.block > h2')].find(x=>x.getClientRects().length>1);
-    return h?{display:getComputedStyle(h).display,brk:getComputedStyle(h).boxDecorationBreak||getComputedStyle(h).webkitBoxDecorationBreak}:null;});
-  assert.ok(h2,'a section heading wraps on a phone');
+  const h2=await page.evaluate(()=>{const section=document.createElement('section');section.className='block';section.style.width='12em';
+    const h=document.createElement('h2');h.textContent='A deliberately long section heading that wraps on a phone';section.append(h);document.body.append(section);
+    return {lines:h.getClientRects().length,display:getComputedStyle(h).display,
+      brk:getComputedStyle(h).boxDecorationBreak||getComputedStyle(h).webkitBoxDecorationBreak};});
+  assert.ok(h2.lines>1,'the test section heading wraps on a phone');
   assert.equal(h2.display,'inline');assert.equal(h2.brk,'clone');
   // Item 14: the footer credit is readable text, not an 8px logo.
   assert.equal(await page.locator('footer.site .fine img').count(),0);
