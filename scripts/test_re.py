@@ -93,7 +93,7 @@ class RealEstate(unittest.TestCase):
         self.assertEqual(data['states']['TX']['license_name'], 'Sales agent')
         self.assertEqual(data['states']['CA']['vendor'], 'State-run')
         bad = json.loads(json.dumps(data))
-        bad['states']['VT']['vendor'] = 'PSI'  # unconfirmed vendor must be rejected (CO confirmed in wave 18)
+        bad['states']['VT'].update(vendor='PSI', vendor_status='to confirm')  # unconfirmed vendor must be rejected (VT confirmed in wave 30)
         self.assertTrue(realestate.check_definitions(bad))
 
     def test_stacked_batches_chain_ids(self):
