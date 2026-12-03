@@ -1699,10 +1699,11 @@ FILES['exams.html'] = page('exams.html', ttl('All Licensing Exam Practice Tests'
 
 # ---------------------------------------------------------------- about / contact
 body = content('about.html', crumbs=crumbs('', [(None, 'About')]), CONTACT=CONTACT, fields_text=FIELDS_TEXT, bw_credit=bw_credit('', big=True),
+    re_about=(" Real estate exams pair a national portion with your state's law, the way Pearson VUE and PSI test it." if RE_NAT else ''),
     founder=(e(GUIDE_AUTHOR['name']) + ', ' if AUTHOR_LIVE else ''),
     author_box=author_box('', 72, 'Founder', GUIDE_AUTHOR['bio']))
 FILES['about.html'] = page('about.html', 'About | Pass the License',
-    'Free insurance and securities licensing exam practice tests, with state law questions, explanations, and sources.',
+    f'Free {FIELDS_TEXT} licensing exam practice tests, with state law questions, explanations, and sources.',
     body, 'about.html', [crumb_schema([('about.html', 'About')])] + ([{
         '@context': 'https://schema.org', '@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'url': SITE + '/about#author',
         'image': SITE + '/assets/' + GUIDE_AUTHOR['headshot'], 'description': GUIDE_AUTHOR['bio']}] if AUTHOR_LIVE else []))
