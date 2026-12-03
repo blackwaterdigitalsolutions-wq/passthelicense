@@ -12,7 +12,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   const nav=page.locator('nav.main'),study=nav.locator('.study-nav'),appearance=nav.locator('.appearance-nav');
   const studyButton=study.locator('summary'),appearanceButton=appearance.locator('summary');
   assert.deepEqual(await nav.locator(':scope > a').allTextContents(),['Exams','States','Practice now']);
-  assert.deepEqual(await study.locator('a').allTextContents(),['Study topics','Study plan','Flashcards','Glossary','Cheat sheets','Guides','Get licensed in your state','Retake rules by state']);
+  assert.deepEqual(await study.locator('a').allTextContents(),['Study topics','Study plan','Flashcards','Glossary','Cheat sheets','Guides','Get licensed','Retake rules']);
   assert.equal(await nav.getByRole('link',{name:'Home',exact:true}).count(),0);
   assert.equal(await nav.getByRole('link',{name:'About',exact:true}).count(),0);
   assert.equal(await page.locator('footer').getByRole('link',{name:'About',exact:true}).count(),1);

@@ -419,6 +419,14 @@ table.brk .n{text-align:right;white-space:nowrap}
 .rtable td p{margin:0 0 4px}
 .rtable .rsrc{display:inline-block;font-size:13px;margin-bottom:6px}
 .rtable .rprac a{display:inline-block;margin:0 10px 4px 0;font-weight:700;white-space:nowrap}
+.rtable .rchange{margin-top:8px}
+.rtable .rnote{font-size:14px;color:var(--muted)}
+#insurance h3,#securities h3{margin-top:22px}
+.lic-links{margin:6px 0 0;padding-left:20px}
+.lic-links li{margin:4px 0}
+.lic-steps{margin:12px 0 0;padding-left:22px}
+.lic-steps li{margin:0 0 12px;line-height:1.5}
+.lic-steps .rsrc{display:inline-block;font-size:13px;margin-left:4px}
 @media (max-width:640px){
   .rtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .rtable tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}

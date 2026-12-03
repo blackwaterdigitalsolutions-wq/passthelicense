@@ -1,0 +1,43 @@
+{
+  "_note": "Securities retake waiting periods (issue #1052). Each group lists rule versions with an optional 'from' date (YYYY-MM-DD). The build shows the newest version in force on build day as the current rule and the next one as a dated change. Plain ASCII. Every rule needs an official source.",
+  "groups": [
+    {
+      "id": "finra",
+      "name": "FINRA exams",
+      "exams": "SIE, Series 6, Series 7",
+      "versions": [
+        {"after_1_2": "30 days", "after_3": "180 days after a third failed attempt in a row within two years",
+         "source": "FINRA Rule 1210, Supplementary Material .06",
+         "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210"},
+        {"from": "2027-01-19", "after_1_2": "15 days", "after_3": "60 days after a third or later failed attempt within two years",
+         "source": "FINRA, Qualification Exam Waiting Periods FAQ",
+         "url": "https://www.finra.org/registration-exams-ce/qualification-exams/waiting-periods-faq"}
+      ],
+      "notes": [
+        {"text": "If you failed before the change, FINRA applies the shorter wait starting on the change date, not earlier.",
+         "until": "2027-01-19",
+         "url": "https://www.finra.org/registration-exams-ce/qualification-exams/waiting-periods-faq"}
+      ]
+    },
+    {
+      "id": "nasaa",
+      "name": "NASAA exams",
+      "exams": "Series 63, Series 65, Series 66",
+      "versions": [
+        {"after_1_2": "30 days", "after_3": "180 days after a third failed attempt",
+         "source": "NASAA, Exam FAQs",
+         "url": "https://www.nasaa.org/exams/exam-faqs/"},
+        {"from": "2027-01-04", "after_1_2": "30 days", "after_3": "60 days after a third failed attempt",
+         "source": "NASAA, Updated waiting period for Series 63, 65 and 66 retests",
+         "url": "https://www.nasaa.org/82113/nasaa-approves-updated-waiting-period-for-series-63-65-and-66-exam-retests/"}
+      ],
+      "notes": [
+        {"text": "No limit on attempts, as long as you wait the required time.",
+         "url": "https://www.nasaa.org/exams/exam-faqs/"},
+        {"text": "The 60-day wait applies to enrollments opened on or after January 4, 2027.",
+         "until": "2027-03-01",
+         "url": "https://www.nasaa.org/exams/exam-faqs/"}
+      ]
+    }
+  ]
+}

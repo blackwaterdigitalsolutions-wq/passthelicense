@@ -46,7 +46,7 @@ Each state uses one testing company, usually Pearson VUE, PSI or Prometric. You 
 
 Most state exams need a 70 percent to pass, but not all of them. California, for example, uses 60 percent. The number of questions and time limit vary too. You usually get your result at the test center or right after an online exam.
 
-If you do not pass, it is not the end of the road. Read [what your score report is telling you](/guides/failed-insurance-exam-score-report) and check our [retake rules by state](/insurance-exam-retake-rules).
+If you do not pass, it is not the end of the road. Read [what your score report is telling you](/guides/failed-insurance-exam-score-report) and check our [retake rules by state](/exam-retake-rules#insurance).
 
 ## 5. Apply for your license
 

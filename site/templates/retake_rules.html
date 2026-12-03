@@ -1,15 +1,27 @@
 <div class="wrap">
   <div class="page-head">
     {crumbs}
-    <h1>Insurance exam retake rules by state</h1>
-    <p class="lede">How soon you can retest after a failed insurance license exam, and whether your state limits attempts. Each rule links to the official source it comes from.</p>
+    <h1>Licensing exam retake rules</h1>
+    <p class="lede">How soon you can retest after a failed licensing exam. Insurance rules are set state by state. Securities rules are national, set by FINRA and NASAA. Each rule links to the official source it comes from.</p>
+    <nav class="jump" aria-label="Pick an exam type"><a href="#insurance">Insurance, by state</a><a href="#securities">Securities: FINRA and NASAA</a></nav>
   </div>
-  <section class="block">
+  <section class="block" id="insurance">
+    <h2>Insurance exam retake rules by state</h2>
     <div class="callout">Retake rules, waiting periods and fees change. Confirm with your state's insurance department or your testing vendor's candidate handbook before you book.</div>
     <table class="rtable">
       <caption>Retake rules for the life and health and property and casualty producer exams. Verified rules are listed for {n_rules} of {n_states} jurisdictions (the 50 states plus DC). The others say to check with the state.</caption>
       <thead><tr><th scope="col">State</th><th scope="col">Retake rule</th><th scope="col">Practice for your retake</th></tr></thead>
       <tbody>{rows}</tbody>
     </table>
+  </section>
+  <section class="block" id="securities">
+    <h2>Securities exam retake rules</h2>
+    <p class="sub">FINRA sets the waiting periods for its own exams, and NASAA sets them for the Series 63, 65 and 66. They are the same in every state.</p>
+    <table class="rtable">
+      <caption>Waiting periods before you can retake a failed securities exam.</caption>
+      <thead><tr><th scope="col">Exams</th><th scope="col">Retake rule</th></tr></thead>
+      <tbody>{sec_rows}</tbody>
+    </table>
+    {sec_practice}
   </section>
 </div>
