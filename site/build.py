@@ -1445,7 +1445,7 @@ if RE_BUILD and RE_NAT:
     for c in RE_DONE:
         d, nm, qs = RE_DEFS['states'][c], STATE_NAMES[c], RE_ST[c]
         lic, path = d['license_name'], re_state_page(c)
-        lic_l = lic[0].lower() + lic[1:]
+        lic_l = lic.lower()  # names are sentence case in real_estate_exams.json; mid-sentence they are all lower case
         single = d['shape'] == 'Single state exam'
         spec = realestate.state_spec(c, d, qs, nm)
         topics = realestate.topic_order(qs)
