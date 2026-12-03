@@ -1003,7 +1003,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .state-pick [hidden]{display:none}
 .xgroup + .xgroup{margin-top:10px}
 .xgroup-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.sample-tabs{display:flex;gap:8px;margin:0 0 10px}
+.sample-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .sample-tabs button{min-height:36px;padding:6px 14px;border-radius:99px;border:2px solid var(--line-strong);background:var(--paper);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .sample-tabs button:hover{border-color:var(--ink)}
 .sample-tabs button[aria-pressed="true"]{background:var(--hl);border-color:var(--ink);color:#141b3d}
@@ -1185,7 +1185,8 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 [data-privacy-choices][hidden]{display:none}
 /* Issue #773: with all six securities exams live, three options per row keeps the exam picker, state select and Start button on the first laptop screen. */
 @media (min-width:861px){.state-pick .xpick label{flex-basis:calc(33.333% - 6px)}.state-pick .xpick .opts span{padding:8px 10px}}
-@media (min-width:861px) and (max-height:860px){.hero h1{font-size:44px}.hero .lede{max-width:56ch;font-size:18px;margin:10px 0 16px}.state-pick{padding-top:18px}.state-pick h2{margin-bottom:12px}}
+@media (min-width:861px) and (max-height:860px){.state-pick .xpick .opts span{padding:5px 10px}.xpick{margin-bottom:12px}.xgroup-h{margin-bottom:3px}.xgroup + .xgroup{margin-top:6px}.hero h1{font-size:44px}.hero .lede{max-width:56ch;font-size:18px;margin:10px 0 16px}.state-pick{padding-top:18px}.state-pick h2{margin-bottom:12px}}
+@media (min-width:861px) and (max-height:860px){.state-pick{padding-top:14px}.state-pick h2{margin-bottom:8px}}  /* #919: room for the real estate row */
 /* Issue #848: study plan generator. Colors come from the existing tokens, so dark mode follows the theme. */
 .plan-form{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;padding:20px;border:2px solid var(--line);border-radius:14px;background:var(--paper);margin-bottom:12px}
 .plan-field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 200px}
