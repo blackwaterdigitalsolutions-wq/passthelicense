@@ -10,6 +10,8 @@ letters_html(...)       -> the A-Z sections
 topics_html(...)        -> the "browse by topic" table of contents
 jump_html(...)          -> the letter links
 structured_data(...)    -> DefinedTermSet markup
+top_terms(...)          -> the terms used most in an exam's practice questions (glossary hub, issue #1075)
+top_terms_html(...)     -> the hub's A-Z list of those terms
 """
 import html
 import json
@@ -126,3 +128,65 @@ def structured_data(name, url, items, base_url):
     in the page text, and repeating them here would add about 45 KB to every glossary page."""
     return {'@context': 'https://schema.org', '@type': 'DefinedTermSet', 'name': name, 'url': url,
             'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': t['term'], 'url': f'{base_url}#{t["anchor"]}'} for t in items]}
+
+
+def _variants(t):
+    """Ways a term shows up in question text: the term without any parenthetical, the parenthetical
+    (usually an acronym), and multi-word or acronym 'also called' names (a one-word alias like 'spread'
+    matches too much unrelated text)."""
+    term = t['term']
+    out = [re.sub(r'\s*\([^)]*\)', '', term).strip()]
+    out += [m.strip() for m in re.findall(r'\(([^)]*)\)', term) if m.strip().isupper()]
+    out += [a for a in (t.get('aka') or []) if ' ' in a.strip() or a.strip().isupper()]
+    return [v for v in dict.fromkeys(out) if len(v) >= 2]
+
+
+def _pattern(v):
+    if v.isupper():  # acronyms match case, so 'IRA' does not count 'ira'
+        return re.compile(r'(?<![A-Za-z0-9])' + re.escape(v) + r'(?![A-Za-z0-9])')
+    return re.compile(r'(?<![A-Za-z0-9])' + re.escape(v) + r'(?![A-Za-z0-9])', re.I)
+
+
+def top_terms(items, texts, n, max_share=0.2):
+    """The n terms used in the most practice questions (`texts`, one string per question), most used first.
+    A term in more than `max_share` of the questions is background vocabulary ('insurance', 'insured')
+    and is skipped, so the list favors terms a reader is likely to look up."""
+    if not texts:
+        return []
+    cap = max_share * len(texts)
+    scored = []
+    for t in items:
+        pats = [_pattern(v) for v in _variants(t)]
+        hits = sum(1 for x in texts if any(p.search(x) for p in pats))
+        if 0 < hits <= cap:
+            scored.append((hits, t))
+    scored.sort(key=lambda x: (-x[0], _sort_key(x[1]['term'])))
+    return [t for _, t in scored[:n]]
+
+
+def top_terms_html(picks):
+    """picks: [(entry, glossary label, page href)]. One A-Z list; a term in several glossaries is one line
+    with a link per glossary."""
+    merged = {}
+    for t, label, href in picks:
+        key = _sort_key(t['term'])
+        row = merged.setdefault(key, {'term': t['term'], 'letter': t['letter'], 'links': []})
+        if (label, href) not in [(a, b) for a, b, _ in row['links']]:
+            row['links'].append((label, href, t['anchor']))
+    rows = sorted(merged.values(), key=lambda r: (r['letter'] == '#', _sort_key(r['term']), r['term']))
+    letters = []
+    for r in rows:
+        if not letters or letters[-1][0] != r['letter']:
+            letters.append((r['letter'], []))
+        letters[-1][1].append(r)
+    out = '<div class="gl-top">'
+    for L, rs in letters:
+        out += f'<div class="gl-top-letter"><h3>{e(L)}</h3><ul>'
+        for r in rs:
+            first = r['links'][0]
+            out += f'<li><a href="{e(first[1])}#{e(first[2])}">{e(r["term"])}</a>'
+            out += ' <span class="gl-tags">' + ''.join(
+                f'<a href="{e(h)}#{e(a)}">{e(lb)}</a>' for lb, h, a in r['links']) + '</span></li>'
+        out += '</ul></div>'
+    return out + '</div>'
+
