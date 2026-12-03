@@ -157,7 +157,9 @@ FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.w
               'source-serif-4-latin-600-normal.woff2', 'source-serif-4-latin-700-normal.woff2']  # serif: Guides headlines
 IMG_FILES = ['og-image.png', 'favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
 OG_DIR = os.path.join(SRC, 'og')
-OG_FILES = set(os.listdir(OG_DIR)) if os.path.isdir(OG_DIR) else set()
+OG_FILES = {f for f in os.listdir(OG_DIR) if f.endswith('.png')} if os.path.isdir(OG_DIR) else set()
+OG_PIN_FILES = {f for f in os.listdir(os.path.join(OG_DIR, 'pin')) if f.endswith('.png')} if os.path.isdir(os.path.join(OG_DIR, 'pin')) else set()
+OG_PREFIXED = ('flashcards/', 'glossary/', 'real-estate/', 'guides/')
 # Pass the License logo files (Check Seal, brand/pass-the-license/), copied to /assets/
 BRAND_FILES = ['logo-footer.svg', 'logo-mark.svg', 'logo-512.png', 'logo-light.svg', 'logo-dark.svg']
 
@@ -579,9 +581,10 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         if '. ' in _head and len(_head.rsplit('. ', 1)[0]) >= 99: desc = _head.rsplit('. ', 1)[0] + '.'
     # Issue #306: state pages share a picture of their own (site/src/og/<page name>.png, made by
     # scripts/make_og_images.py and committed); every other page, or a state page without one, uses og-image.png.
+    # Issue #1074: real estate state pages and guides get their own too (named like flashcards, e.g. guides-<slug>.png).
     og_name = posixpath.basename(path)[:-5] + '.png'
-    if path.startswith(('flashcards/', 'glossary/')): og_name = path.replace('/', '-')[:-5] + '.png'  # issue #472
-    og_image = (f'{SITE}/assets/og/{og_name}' if path.startswith(('states/', 'flashcards/', 'glossary/')) and og_name in OG_FILES
+    if path.startswith(OG_PREFIXED): og_name = path.replace('/', '-')[:-5] + '.png'  # issue #472
+    og_image = (f'{SITE}/assets/og/{og_name}' if path.startswith(('states/',) + OG_PREFIXED) and og_name in OG_FILES
                 else f'{SITE}/assets/og-image.png')
     canon = SITE + '/' + ('' if path == 'index.html' else path[:-10] if path.endswith('/index.html') else path[:-5])
     def nav_link(h, t):
@@ -2363,6 +2366,9 @@ for f in IMG_FILES:
 if OG_FILES:
     os.makedirs(os.path.join(DIST, 'assets', 'og'))
     for f in OG_FILES: shutil.copy(os.path.join(OG_DIR, f), os.path.join(DIST, 'assets', 'og', f))
+if OG_PIN_FILES:  # issue #1074: tall 2:3 Pinterest images, listed in docs/pinterest/pins.csv
+    os.makedirs(os.path.join(DIST, 'assets', 'og', 'pin'))
+    for f in OG_PIN_FILES: shutil.copy(os.path.join(OG_DIR, 'pin', f), os.path.join(DIST, 'assets', 'og', 'pin', f))
 for f in BRAND_FILES:
     shutil.copy(os.path.join(SRC, 'img', f), os.path.join(DIST, 'assets', f))
 # Installable web app (issue #803): manifest, offline page, service worker and its registration script.

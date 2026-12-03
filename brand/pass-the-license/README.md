@@ -26,3 +26,10 @@ live in `site/src/img/` and `site/build.py`.
 `og-image.html` is the source for the share image (`site/src/img/og-image.png`, 1200x630):
 put the four fonts from `site/src/fonts/` next to it and screenshot it in a headless
 browser at 1200x630.
+
+Per-page share images (issues #306, #472, #1074) come from `og-state.html` (insurance and real estate
+state pages), `og-guide.html` (guides), `og-study.html` (flashcards and glossary) and `og-pin.html`
+(tall 1000x1500 Pinterest images for state pages and guides). Run
+`python3 site/build.py && python3 scripts/make_og_images.py` after adding or retitling one of those
+pages; it renders only what changed (see `site/src/og/manifest.json`) and refreshes
+`docs/pinterest/pins.csv`, a Pinterest bulk-upload sheet with one row per pin image.
