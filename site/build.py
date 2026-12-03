@@ -2191,7 +2191,32 @@ if GLOSSARIES:
     _gcards = ''.join(
         f'<a class="exam" href="{g["slug"]}.html"><span class="pill">{"Available" if g["live"] else "Preview"}</span><h2>{e(g["name"])}</h2>'
         f'<p>{plural(len(g["items"]), "term")}, defined in plain English.</p><span class="go">Open the glossary</span></a>' for g in (_glive or GLOSSARIES))
-    body = body_template('glossary_hub.html', crumbs=crumbs('../', [(None, 'Glossary')]), glossaries=_gcards)
+    # Most-used terms (issue #1075): the terms each live glossary's practice questions use most, as one A-Z list,
+    # so the hub has real text and links for readers and search engines. Counted from question, choice and
+    # explanation text at build time; a new exam's glossary joins on its own once it is live.
+    def _qtexts(g):
+        if g['securities']:
+            tags = {x['t'] for x in g['exams']}
+            return [' '.join(str(v) for k, v in q.items() if k in ('q', 'c', 'e'))
+                    for d in SECURITIES if d['prefix'] in tags for q in d['qs']]
+        pre = next((d['prefix'] for d in EXAM_DEFS if d['slug'] == g['slug']), None)
+        out = []
+        for f in (f'{pre}_General_Bank.csv', f'{pre}_State_Questions.csv') if pre else ():
+            fp = os.path.join(DATA, f)
+            if os.path.exists(fp):
+                out += [' '.join(r.get(k) or '' for k in ('Question', 'Choice A', 'Choice B', 'Choice C', 'Choice D', 'Explanation'))
+                        for r in csv.DictReader(open(fp, encoding='utf-8-sig'))]
+        return out
+    _short = {'securities': 'Securities'}
+    _picks = [(t, _short.get(g['slug'], g['name']), f'{g["slug"]}.html')
+              for g in (_glive or GLOSSARIES) for t in glossary.top_terms(g['items'], _qtexts(g), 15)]
+    _n_top = len({glossary._sort_key(t['term']) for t, _, _ in _picks})
+    _total = sum(len(g['items']) for g in (_glive or GLOSSARIES))
+    _most_used = (f'<section class="block" id="most-used"><h2>Most-used exam terms, A to Z</h2>'
+                  f'<p class="sub">These {_n_top} terms come up most often in our practice questions, so they are a good place to start. '
+                  f'Each one links to its plain-English definition. The full glossaries cover {_total:,} terms, and every term has a '
+                  f'flashcard so you can drill it.</p>{glossary.top_terms_html(_picks)}</section>') if _picks else ''
+    body = body_template('glossary_hub.html', crumbs=crumbs('../', [(None, 'Glossary')]), glossaries=_gcards, most_used=_most_used)
     FILES['glossary/index.html'] = page('glossary/index.html', ttl('Insurance, Securities and Real Estate Exam Glossary' if RE_NAT else 'Insurance and Securities Exam Glossary'),
         f'Plain-English glossaries for {FIELDS_TEXT} licensing exams, with a flashcard for every term.',
         body, 'glossary/index.html', [crumb_schema([('glossary/index.html', 'Glossary')])], noindex=not _glive)
