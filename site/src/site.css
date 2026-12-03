@@ -1525,3 +1525,27 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .prog-weak-list a{color:#2a43c0;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
 @media (max-width:600px){.prog{padding:18px}.prog-topic{flex-basis:100%}.prog-stats{width:100%}.prog-stat{flex:1 1 0}}
 .practice-focus{font-weight:700}
+/* Issue #1133: the remembered state in the header, and its dialog */
+.state-btn{order:3;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.state-btn[hidden]{display:none}
+.state-btn svg{color:#c99700}
+:root[data-theme="dark"] .state-btn svg{color:var(--hl)}
+.state-btn .state-code{display:none}
+.state-btn:hover{background:var(--wash)}
+@media (max-width:1080px){
+  .state-btn{order:0;margin-left:auto;padding:0 10px;font-size:14px}
+  .state-btn .state-name{display:none}
+  .state-btn .state-code{display:inline}
+}
+.state-dlg{max-width:420px;width:calc(100% - 32px);border:2px solid var(--ink);border-radius:14px;padding:24px;background:var(--paper);color:var(--ink)}
+.state-dlg::backdrop{background:rgba(13,19,48,.55)}
+.state-dlg h2{margin:0 0 6px;font-family:var(--head);font-size:24px}
+.state-dlg p{margin:0 0 16px}
+.state-dlg label{display:block;font-weight:700;margin-bottom:6px}
+.state-dlg select{width:100%;min-height:44px}
+.state-dlg-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.state-dlg-row button{min-height:44px}
+@media (min-width:1081px){header.top nav.main{margin-left:auto}}
+@media (max-width:440px){.state-btn{min-width:44px;padding:0 9px;gap:4px;justify-content:center}}
+/* with the state button in the header, the wordmark steps down a little sooner so the row still fits */
+@media (max-width:380px){header.top .wrap{gap:8px}.state-btn{flex:none}.logo{font-size:18px;gap:8px}.logo .mark{width:28px;height:28px}}
