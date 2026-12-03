@@ -1137,7 +1137,8 @@ def path_hub(pd):
     byline = (f'<p class="path-byline">Written by <b>{e(GUIDE_AUTHOR["name"])}</b> - {e(GUIDE_AUTHOR["credential"])}</p>' if AUTHOR_LIVE else '')
     return (f'\n<section class="path-hero"><div class="wrap">{crumbs(p, [(PATHS_INDEX, "Paths"), (None, pd["title"])])}'
             f'<h1>{e(pd["h1"])}</h1><p class="lede">{e(pd["lede"])}</p>{byline}</div></section>'
-            f'<div class="wrap path-body"><div class="path-main"><h2>Your exams, in order</h2><ol class="path-steps">{steps}</ol>{cross}</div>'
+            f'<div class="wrap path-body"><div class="path-main"><h2>Your exams, in order</h2><ol class="path-steps">{steps}</ol>{cross}'
+            '<div class="ad-slot" data-ad="path-below"></div></div>'
             f'<aside class="path-side">{side}</aside></div>')
 
 # Hero picker (issue #243, grouped by field in #612): choose the exam, then the state for exams with a
@@ -1235,7 +1236,7 @@ if PATHS:
         'Pick a career, from insurance agent to financial advisor, investment adviser or real estate agent, and see which licensing exams you need and in what order.',
         '\n<section class="path-hero"><div class="wrap">' + crumbs('../', [(None, 'Paths')]) +
         '<h1>Pick your career path</h1><p class="lede">Each path lists the exams you need, in the usual order, with free practice and guides for each one.</p>'
-        '</div></section><div class="wrap path-index">' + path_cards('../') + '</div>', PATHS_INDEX, [crumb_schema([(PATHS_INDEX, 'Paths')])])
+        '</div></section><div class="wrap path-index">' + path_cards('../') + '<div class="ad-slot" data-ad="paths-below"></div></div>', PATHS_INDEX, [crumb_schema([(PATHS_INDEX, 'Paths')])])
 
 # ---------------------------------------------------------------- exam + line practice tests
 def test_faqs(x):
@@ -2023,7 +2024,9 @@ for g in GUIDES:
         author=e(by['name']), credential=by['cred'], bio=e(by['bio']), author_lbl=by['lbl'],
         updated=date_txt, updated_iso=g['date'].isoformat(), mins=max(1, round(guide_format.word_count(g) / 220)),
         quick=guide_format.inline(g['quick'], link), toc=toc_html, article=article,
-        pdf_btn=pdf_btn, next_box=next_box, related=related, avatar_sm=by['av_sm'], avatar_lg=by['av_lg'])
+        pdf_btn=pdf_btn, next_box=next_box, related=related, avatar_sm=by['av_sm'], avatar_lg=by['av_lg'],
+        # Issue #1117: a second unit after the article on longer guides; short ones keep just guide-mid.
+        ad_end=('<div class="ad-slot" data-ad="guide-end"></div>' if guide_format.word_count(g) >= 900 else ''))
     art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['h1'], 'description': g['description'],
            'datePublished': g['date'].isoformat(), 'dateModified': g['date'].isoformat(),
            'author': {'@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'jobTitle': GUIDE_AUTHOR['credential']},
@@ -2048,6 +2051,7 @@ for _si, st in enumerate(GUIDE_STAGES):
     if gs:  # stages with no guides stay hidden
         _stages += (f'<section class="gf-sec" aria-labelledby="stage-{_si}"><h2 class="gf-stage" id="stage-{_si}">{e(st)}</h2>'
                     '<ul class="gf-list">' + ''.join(_guide_row(g) for g in gs) + '</ul></section>')
+        if _stages.count('class="gf-sec"') == 2: _stages += '<div class="ad-slot" data-ad="guides-hub-mid"></div>'  # issue #1117
 
 # Issue #844: one compact list for the how-to-get-licensed state guides (51 rows would bury the other guides)
 _state_gs = sorted((g for g in LISTED_GUIDES if g.get('group') == 'state'), key=lambda g: g['mark'])
@@ -2225,7 +2229,8 @@ if CHEAT_SHEETS:
             'printable page. Each entry comes from that exam\'s flashcards.</p></div>'
             f'<section class="block"><ul class="fc-links">{_rows}</ul>'
             '<p class="note">Want more than one page? <a href="../flashcards/index.html">Study the full flashcard decks</a> '
-            'or <a href="../exams.html">take a practice test</a>.</p></section></div>')
+            'or <a href="../exams.html">take a practice test</a>.</p></section>'
+            '<div class="ad-slot" data-ad="cheats-hub-below"></div></div>')  # issue #1117
     FILES['cheat-sheets/index.html'] = page('cheat-sheets/index.html', ttl('Printable Licensing Exam Cheat Sheets'),
         f'Free one-page printable cheat sheets for {FIELDS_TEXT} licensing exams: the key terms, numbers and rules.',
         body, 'cheat-sheets/index.html', [crumb_schema([('cheat-sheets/index.html', 'Cheat sheets')])])

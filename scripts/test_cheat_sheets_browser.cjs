@@ -1,6 +1,6 @@
 // Printable cheat sheets (issue #850). For every live exam's sheet:
 //   prints on exactly one Letter page (Chromium PDF), with the page chrome and source links hidden;
-//   reads on a 390px phone with no sideways scroll; carries no ad slots; the print button prints.
+//   reads on a 390px phone with no sideways scroll; carries one hidden ad slot below the sheet (#1117), never printed; the print button prints.
 // And every exam page links its sheet with "Print cheat sheet" while keeping its own ad slots.
 const assert = require('assert');
 const { chromium } = require('playwright');
@@ -48,7 +48,10 @@ const pdfPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g)
       assert(figs >= 3, `${slug}: has its charts (${figs})`);
       assert(await page.locator('.cs-more a').count() >= 1, `${slug}: links its exam's other sheets`);
     }
-    assert.strictEqual(await page.locator('.ad-slot').count(), 0, `${slug}: no ad slots`);
+    // Issue #1117: one ad placeholder below the sheet, hidden on screen until filled and never printed.
+    assert.strictEqual(await page.locator('.ad-slot').count(), 1, `${slug}: one ad slot`);
+    assert.strictEqual(await page.locator('.cs .ad-slot').count(), 0, `${slug}: ad slot is outside the printed sheet`);
+    assert.strictEqual(await page.locator('.ad-slot[data-ad="sheet-below"]').isVisible(), false, `${slug}: ad slot hidden`);
 
     // Print button calls the browser's print.
     await page.evaluate(() => { window.__printed = 0; window.print = () => { window.__printed++; }; });
