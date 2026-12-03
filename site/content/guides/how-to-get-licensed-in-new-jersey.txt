@@ -1,46 +1,86 @@
-title: New Jersey Life and Health Insurance License Guide
-h1: How to Get a New Jersey Life and Health Insurance License
+title: New Jersey Insurance and Securities License Guide
+h1: How to Get Licensed in New Jersey
 mark: New Jersey
 stage: Getting started
 group: state
-byline: sources
 order: 60
-updated: 2026-11-27
-summary: The New Jersey path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a New Jersey life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: New Jersey requires pre-licensing education before the exam: 20 hours for life, 20 for health, or 40 for both. You bring the course certificate to the exam.
+updated: 2026-12-03
+summary: The New Jersey steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in New Jersey: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: New Jersey requires pre-licensing education before the exam: 20 hours for life, 20 for health, or 40 for both. You bring the course certificate to the exam. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: New Jersey license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in New Jersey. Each fact links to the official page it came from, and the facts were checked on October 8, 2026. Rules and fees change, so confirm the details with the [New Jersey Department of Banking and Insurance](https://www.nj.gov/dobi/inslic.htm) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in New Jersey, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 8, 2026 (Life and Health) and October 17, 2026 (Property and Casualty). Rules and fees change, so confirm the details with the [New Jersey Department of Banking and Insurance](https://www.nj.gov/dobi/inslic.htm) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
+
+### 1. Pre-licensing education
 
 - **Pre-licensing education:** Life: 20 hours. Health: 20 hours. Life and health combined: 40 hours. Bring your course completion certificate to the exam. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
 
-## 2. The state exam
+### 2. The state exam
 
 - **Exam provider:** PSI, at a test center or online with remote proctoring. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
 - **Exam fee:** $38. ([source](https://test-takers.psiexams.com/api/content/bulletin/1640))
 - **Passing score:** 70 percent. ([source](https://proctor2.psionline.com/programs/NJINS/LifeProducerInstructornov.pdf))
 - **Retakes:** You cannot book a new exam on the same day you take one. ([source](https://test-takers.psiexams.com/api/content/bulletin/1640))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
 - **Fingerprints:** The DOBI licensing steps list fingerprinting through Live Scan as part of the process. The page explains the Live Scan rule in detail only for business entity officers and owners, so confirm the individual steps with DOBI. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **License fee:** $150 for a 2-year license per major line. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 24 credits every 2 years, including 3 credits of ethics. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
 - **Late renewal:** A late renewal can be filed within one year after the license expires, with proof of your continuing education. If you do not renew within 30 days after expiration, a late fee of $100 applies for a major line license. Paper renewals carry an extra $20 processing fee. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
 
-## Practice for the New Jersey exam
+## Property and Casualty license
 
-Practice with New Jersey state law questions in the [New Jersey Life and Health practice exam](/states/new-jersey-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+New Jersey requires 40 hours of pre-licensing for property and casualty combined, or 20 hours per line. PSI gives the exam at a test center or online with remote proctoring, and it costs $38.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** Property: 20 hours. Casualty: 20 hours. Property and casualty combined: 40 hours. Personal lines: 20 hours. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
+
+### 2. The state exam
+
+- **Exam provider:** PSI, at a test center or online with remote proctoring. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
+- **Exam fee:** $38. ([source](https://test-takers.psiexams.com/api/content/bulletin/1640))
+- **Passing score:** 70 percent correct. ([source](https://test-takers.psiexams.com/api/content/bulletin/1640))
+- **Exam length:** Property producer: 79 questions, 3.5 hours. Casualty producer: 91 questions, 3.5 hours. New Jersey tests the two lines as separate exams. ([source](https://test-takers.psiexams.com/api/content/bulletin/1640))
+- **Retakes:** You cannot book a new exam on the same day you take one. ([source](https://test-takers.psiexams.com/api/content/bulletin/1640))
+
+### 3. Fingerprints and background check
+
+We did not find a Property and Casualty fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [New Jersey Department of Banking and Insurance](https://www.nj.gov/dobi/inslic.htm) whether this application needs new prints.
+
+### 4. Apply for the license
+
+- **License fee:** $150 for a 2-year license per major line. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 24 credits every 2 years, including 3 credits of ethics. ([source](https://www.nj.gov/dobi/insliced/prodfaqs.htm))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in New Jersey as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **New Jersey securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the New Jersey exams
+
+Practice with New Jersey state law questions in the [New Jersey Life and Health practice exam](/states/new-jersey-life-and-health-practice-exam) or the [New Jersey Property and Casualty practice exam](/states/new-jersey-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
@@ -48,3 +88,8 @@ Practice with New Jersey state law questions in the [New Jersey Life and Health 
 - [New Jersey DOBI, Insurance Producer Licensing FAQs](https://www.nj.gov/dobi/insliced/prodfaqs.htm)
 - [PSI, New Jersey Examination Content Outline (Life Producer)](https://proctor2.psionline.com/programs/NJINS/LifeProducerInstructornov.pdf)
 - [PSI, New Jersey Insurance Producer Candidate Information Bulletin (updated Sep 2026)](https://test-takers.psiexams.com/api/content/bulletin/1640)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)

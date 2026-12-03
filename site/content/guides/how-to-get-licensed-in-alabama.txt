@@ -1,23 +1,25 @@
-title: Alabama Life and Health Insurance License Guide
-h1: How to Get an Alabama Life and Health Insurance License
+title: Alabama Insurance and Securities License Guide
+h1: How to Get Licensed in Alabama
 mark: Alabama
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-27
-summary: The Alabama path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get an Alabama life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Alabama exams are given by the University of Alabama for the Department of Insurance, and a pre-licensing certificate is no longer required. The combined life and health exam is 150 questions in 180 minutes.
+updated: 2026-12-03
+summary: The Alabama steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Alabama: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Alabama exams are given by the University of Alabama for the Department of Insurance, and a pre-licensing certificate is no longer required. The combined life and health exam is 150 questions in 180 minutes. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Alabama license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Alabama. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Alabama Department of Insurance](https://aldoi.gov/) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Alabama, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 11, 2026 (Life and Health) and October 17, 2026 (Property and Casualty). Rules and fees change, so confirm the details with the [Alabama Department of Insurance](https://aldoi.gov/) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
+
+### 1. Pre-licensing education
 
 - **Pre-licensing education:** No longer required as of January 1, 2024. ([source](https://training.ua.edu/insurance-testing/))
 
-## 2. The state exam
+### 2. The state exam
 
 - **Exam provider:** University of Alabama, as exam administrator for the Department of Insurance. ([source](https://aldoi.gov/PDF/Licensing/2025InsExamReport.pdf))
 - **Exam fee:** Single-line exam: $50. Combined exam: $75. ([source](https://training.ua.edu/insurance-testing/))
@@ -25,22 +27,61 @@ This guide covers the Life and Health producer license in Alabama. Each fact lin
 - **Exam length:** Combined life and health: 150 questions, 180 minutes. Life only: 125 questions, 150 minutes. Health only: 100 questions, 120 minutes. ([source](https://aldoi.gov/PDF/Licensing/LHOutline.pdf))
 - **Retakes:** No wait after a first or third failed attempt. Wait 90 days after a second, and 180 days after a fourth. ([source](https://training.ua.edu/insurance-testing/))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
 - **Fingerprints:** Required for every resident applicant, including when you add a line of authority. Fingerprints must be processed through Fieldprint, because the Department accepts no other prints. Get them after you pass the exam and the day before you apply. The results stay in the system for only 30 days, so apply within that window or be fingerprinted again. ([source](https://aldoi.gov/Licensing/Fingerprinting.aspx))
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **License fee:** $80 total initial license fee per insurer. The Notice of Appointment fee of $40 is listed separately. ([source](https://aldoi.gov/Licensing/ProducerReq.aspx))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 24 hours every 2 years, including 3 hours of ethics. ([source](https://aldoi.gov/ContinuingEd/FAQ.aspx))
 - **License term and renewal:** Renew every two years based on your birth month. The biennial renewal fee is $70, and there is a 30-day grace period with a $50 late fee plus the renewal fee. ([source](https://aldoi.gov/Licensing/ProducerReq.aspx))
 
-## Practice for the Alabama exam
+## Property and Casualty license
 
-Practice with Alabama state law questions in the [Alabama Life and Health practice exam](/states/alabama-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Alabama's combined property and casualty exam has 150 questions in 180 minutes, and you need 105 correct to pass. The University of Alabama gives the exams, and pre-licensing is no longer required.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** No longer required as of January 1, 2024. ([source](https://training.ua.edu/insurance-testing/))
+
+### 2. The state exam
+
+- **Exam provider:** University of Alabama, as exam administrator for the Department of Insurance. ([source](https://aldoi.gov/PDF/Licensing/2025InsExamReport.pdf))
+- **Exam fee:** Single-line exam: $50. Combined property and casualty: $75. ([source](https://training.ua.edu/insurance-testing/))
+- **Passing score:** Combined: 105 correct. Property only: 70 correct. Casualty only: 87 correct. ([source](https://aldoi.gov/PDF/Licensing/PCOutline.pdf))
+- **Exam length:** Combined property and casualty: 150 questions, 180 minutes. Property only: 100 questions, 120 minutes. Casualty only: 125 questions, 150 minutes. ([source](https://aldoi.gov/PDF/Licensing/PCOutline.pdf))
+- **Retakes:** No wait after a first or third failed attempt. Wait 90 days after a second, and 180 days after a fourth. ([source](https://training.ua.edu/insurance-testing/))
+
+### 3. Fingerprints and background check
+
+We did not find a Property and Casualty fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Alabama Department of Insurance](https://aldoi.gov/) whether this application needs new prints.
+
+### 4. Apply for the license
+
+Apply through the [Alabama Department of Insurance](https://aldoi.gov/), usually online.
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years, including 3 hours of ethics. ([source](https://aldoi.gov/ContinuingEd/FAQ.aspx))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Alabama as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Alabama securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Alabama exams
+
+Practice with Alabama state law questions in the [Alabama Life and Health practice exam](/states/alabama-life-and-health-practice-exam) or the [Alabama Property and Casualty practice exam](/states/alabama-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
@@ -51,3 +92,9 @@ Practice with Alabama state law questions in the [Alabama Life and Health practi
 - [Alabama DOI, Continuing Education FAQ](https://aldoi.gov/ContinuingEd/FAQ.aspx)
 - [Alabama Department of Insurance, Fingerprinting](https://aldoi.gov/Licensing/Fingerprinting.aspx)
 - [Alabama Department of Insurance, Producer Requirements (Individuals)](https://aldoi.gov/Licensing/ProducerReq.aspx)
+- [Alabama DOI, Property and Casualty Producer Examination Content Outline](https://aldoi.gov/PDF/Licensing/PCOutline.pdf)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)

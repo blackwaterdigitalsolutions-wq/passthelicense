@@ -1752,8 +1752,8 @@ for s in STATES:
         retake_more = ''.join(f'<br><a href="{p}{h}">{t}</a>' for h, t in
                               [(guide_page(GUIDE_RETAKE), 'How to plan your retake'), (RETAKE_PAGE + '#insurance', 'Retake rules by state')]
                               if GUIDES_LIVE and h)
-        # Issue #844: link to the state's how-to-get-licensed guide (Life and Health pages only)
-        _sg = guide_page('how-to-get-licensed-in-' + slugify(nm)) if x['slug'] == 'life-health' else ''
+        # Issue #844: link to the state's how-to-get-licensed guide; it covers Property and Casualty too since #1065
+        _sg = guide_page('how-to-get-licensed-in-' + slugify(nm)) if x['slug'] in ('life-health', 'property-casualty') else ''
         guide_more = f'<br><a href="{p}{_sg}">How to get licensed in {e(nm)}, step by step</a>' if GUIDES_LIVE and _sg else ''
         # The guide link sits on the Exam provider row; a state with no such row (KY) gets it on its first row.
         _gl = 'Exam provider' if any(f['label'] == 'Exam provider' for f in st['facts']) else st['facts'][0]['label']

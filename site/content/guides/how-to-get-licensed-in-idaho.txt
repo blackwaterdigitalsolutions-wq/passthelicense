@@ -1,45 +1,85 @@
-title: Idaho Life and Health Insurance License Guide
-h1: How to Get an Idaho Life and Health Insurance License
+title: Idaho Insurance and Securities License Guide
+h1: How to Get Licensed in Idaho
 mark: Idaho
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-28
-summary: The Idaho path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get an Idaho life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Idaho gives life and accident and health as separate 2-hour Pearson VUE exams, $65 each. No pre-licensing course is required, and passing results are valid for 180 days.
+updated: 2026-12-03
+summary: The Idaho steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Idaho: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Idaho gives life and accident and health as separate 2-hour Pearson VUE exams, $65 each. No pre-licensing course is required, and passing results are valid for 180 days. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Idaho license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Idaho. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Idaho Department of Insurance](https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Idaho, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Idaho Department of Insurance](https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
+
+### 1. Pre-licensing education
 
 - **Pre-licensing education:** Not required. ([source](https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/))
 
-## 2. The state exam
+### 2. The state exam
 
 - **Exam provider:** Pearson VUE, at a test center or online (OnVUE). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf))
 - **Exam fee:** $65 per exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf))
 - **Exam format:** Life: 50 general + 25 Idaho scored questions. Accident and health: 50 general + 25 Idaho scored questions. Each adds 11 pretest questions and allows 120 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf))
 - **Retakes:** Wait 24 hours after your last attempt, then pay a new exam fee. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
 - **Fingerprints:** Idaho requires all applicants for a resident license to submit fingerprints for a background check. Schedule through Pearson VUE. Electronic fingerprints are taken at Pearson VUE sites in Boise, Pocatello and Spokane Valley, Washington, or you can use a hard card taken at any law enforcement office. ([source](https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/))
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **Score valid for:** 180 days. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 24 hours every 2 years, including at least 3 hours of ethics. ([source](https://doi.idaho.gov/industry/licensing-services/continuing-education/ce-producer/))
 - **Late renewal:** An Idaho license stays in force while the renewal fee is paid and continuing education is complete. If it lapses, you can reinstate it within 90 days after expiration by sending proof of education and a late penalty, which runs $100, $200 or $300 depending on how late you are. After one year you must reapply and retest. ([source](https://legislature.idaho.gov/statutesrules/idstat/Title41/T41CH10/SECT41-1013/))
 
-## Practice for the Idaho exam
+## Property and Casualty license
 
-Practice with Idaho state law questions in the [Idaho Life and Health practice exam](/states/idaho-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Idaho gives property and casualty as separate 105-minute Pearson VUE exams, $65 each. No pre-licensing course is required, and passing results are valid for 180 days.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/))
+
+### 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a test center or online (OnVUE). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf))
+- **Exam fee:** $65 per exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf))
+- **Exam format:** Property: 50 general + 18 Idaho scored questions, plus 12 pretest. Casualty: 50 general + 20 Idaho scored questions, plus 13 pretest. Each allows 105 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf))
+- **Retakes:** Wait 24 hours after your last attempt, then pay a new exam fee. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf))
+
+### 3. Fingerprints and background check
+
+We did not find a Property and Casualty fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Idaho Department of Insurance](https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/) whether this application needs new prints.
+
+### 4. Apply for the license
+
+- **Score valid for:** 180 days. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf))
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years, including at least 3 hours of ethics. ([source](https://doi.idaho.gov/industry/licensing-services/continuing-education/ce-producer/))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Idaho as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Idaho securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Idaho exams
+
+Practice with Idaho state law questions in the [Idaho Life and Health practice exam](/states/idaho-life-and-health-practice-exam) or the [Idaho Property and Casualty practice exam](/states/idaho-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
@@ -47,3 +87,8 @@ Practice with Idaho state law questions in the [Idaho Life and Health practice e
 - [Pearson VUE, Idaho Insurance Licensing Candidate Handbook (Oct 2025, rev Mar 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf)
 - [Idaho Department of Insurance, Continuing Education for Licensed Professionals](https://doi.idaho.gov/industry/licensing-services/continuing-education/ce-producer/)
 - [Idaho Code 41-1013](https://legislature.idaho.gov/statutesrules/idstat/Title41/T41CH10/SECT41-1013/)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)

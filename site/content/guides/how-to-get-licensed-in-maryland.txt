@@ -1,51 +1,99 @@
-title: Maryland Life and Health Insurance License Guide
-h1: How to Get a Maryland Life and Health Insurance License
+title: Maryland Insurance and Securities License Guide
+h1: How to Get Licensed in Maryland
 mark: Maryland
 stage: Getting started
 group: state
-byline: sources
 order: 60
-updated: 2026-11-27
-summary: The Maryland path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Maryland life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Maryland exams are given by Prometric, and the combined life and health exam costs the same $65 as a single-line exam. If you fail, you wait four days before retaking.
+updated: 2026-12-03
+summary: The Maryland steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Maryland: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Maryland exams are given by Prometric, and the combined life and health exam costs the same $65 as a single-line exam. If you fail, you wait four days before retaking. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Maryland license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Maryland. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Maryland, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 11, 2026 (Life and Health) and October 17, 2026 (Property and Casualty). Rules and fees change, so confirm the details with the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
 
-We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) before you buy a course.
+### 1. Pre-licensing education
 
-## 2. The state exam
+We did not find a Life and Health pre-licensing rule on the pages we checked. Confirm it on the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) before you buy a course.
+
+### 2. The state exam
 
 - **Exam provider:** Prometric. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
 - **Exam fee:** $65 for life, accident and health, or the combined exam. ([source](https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf))
 - **Passing score:** 70 percent. ([source](https://www.prometric.com/files/mia/MDInsuranceExamFAQ.pdf))
 - **Retakes:** Wait 4 days before retaking the same exam. ([source](https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
-We did not find a fingerprint rule on the pages we checked. Ask the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) what your application needs.
+We did not find a Life and Health fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) whether this application needs new prints.
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **License fee:** $54. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
 - **How to apply:** Pass the Maryland exam, then pay the $54 fee and submit the NAIC Uniform Individual Application online through NIPR, or mail a paper application. Complete applications are usually verified in 1 to 7 business days, with a final decision in 7 to 10. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 24 hours per renewal period, including 3 hours of ethics. ([source](https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf))
 - **License term:** 2 years, expiring on the last day of your birth month. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
 - **How to renew:** The renewal fee is $69 ($54 plus a $15 fraud prevention fee). Finish continuing education no later than 15 days before the license expires. Within one year after expiration you can reinstate with a $100 reinstatement fee; after that you must reapply. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
 
-## Practice for the Maryland exam
+## Property and Casualty license
 
-Practice with Maryland state law questions in the [Maryland Life and Health practice exam](/states/maryland-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Maryland's combined property and casualty exam has 120 scored questions in 2.5 hours and costs $65 through Prometric. Continuing education includes 2 hours on flood.
+
+### 1. Pre-licensing education
+
+We did not find a Property and Casualty pre-licensing rule on the pages we checked. Confirm it on the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) before you buy a course.
+
+### 2. The state exam
+
+- **Exam provider:** Prometric. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
+- **Exam fee:** $65 for property, casualty, or the combined exam. ([source](https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf))
+- **Passing score:** 70 percent. ([source](https://www.prometric.com/files/mia/MDInsuranceExamFAQ.pdf))
+- **Exam length:** Combined property and casualty (2032): 120 scored questions plus 10 unscored, in 2.5 hours. ([source](https://www.prometric.com/files/mia/2032_property_and_casualty_producer_combo_9.21.21.pdf))
+- **Retakes:** Wait 4 days before retaking the same exam. ([source](https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf))
+
+### 3. Fingerprints and background check
+
+We did not find a Property and Casualty fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx) whether this application needs new prints.
+
+### 4. Apply for the license
+
+- **License fee:** $54. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 24 hours per renewal: 21 property and casualty plus 3 ethics, with 2 hours on flood counted in the property and casualty hours. ([source](https://insurance.maryland.gov/Producer/Documents/licensing-docs/Producer-Continuing-Education-Credit-Requirements.pdf))
+- **License term:** 2 years, expiring on the last day of your birth month. ([source](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Maryland as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Maryland securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Maryland exams
+
+Practice with Maryland state law questions in the [Maryland Life and Health practice exam](/states/maryland-life-and-health-practice-exam) or the [Maryland Property and Casualty practice exam](/states/maryland-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
 - [Maryland Insurance Administration](https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx)
 - [Prometric, Maryland Insurance Exam FAQ](https://www.prometric.com/files/mia/MDInsuranceExamFAQ.pdf)
 - [Prometric, Maryland Insurance Administration Licensing Information Bulletin (Oct 2026)](https://www.prometric.com/files/mia/Maryland-Insurance-LIB.pdf)
+- [Prometric, Maryland Property and Casualty Producer - Combo (2032) Content Outline](https://www.prometric.com/files/mia/2032_property_and_casualty_producer_combo_9.21.21.pdf)
+- [Maryland Insurance Administration, Producer Continuing Education Credit Requirements](https://insurance.maryland.gov/Producer/Documents/licensing-docs/Producer-Continuing-Education-Credit-Requirements.pdf)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)

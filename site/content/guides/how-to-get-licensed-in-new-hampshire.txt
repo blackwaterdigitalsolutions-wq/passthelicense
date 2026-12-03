@@ -1,48 +1,92 @@
-title: New Hampshire Life and Health Insurance License Guide
-h1: How to Get a New Hampshire Life and Health Insurance License
+title: New Hampshire Insurance and Securities License Guide
+h1: How to Get Licensed in New Hampshire
 mark: New Hampshire
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-28
-summary: The New Hampshire path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a New Hampshire life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: New Hampshire's combined life, accident and health exam costs $72 through PSI, or $59 for a single line. No pre-licensing course is required.
+updated: 2026-12-03
+summary: The New Hampshire steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in New Hampshire: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: New Hampshire's combined life, accident and health exam costs $72 through PSI, or $59 for a single line. No pre-licensing course is required. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: New Hampshire license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in New Hampshire. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [New Hampshire Insurance Department](https://insurance.nh.gov/producersadjusters/producer-licenses) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in New Hampshire, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [New Hampshire Insurance Department](https://insurance.nh.gov/producersadjusters/producer-licenses) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
+
+### 1. Pre-licensing education
 
 - **Pre-licensing education:** Not required. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
 
-## 2. The state exam
+### 2. The state exam
 
 - **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
 - **Exam fee:** Life or accident and health alone: $59. Combined life, accident and health: $72. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
 - **Where you test:** Life and combined life, accident and health exams: PSI test center only. Remote testing for them ended July 6, 2026. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
 - **Retakes:** You cannot book a new exam on the same day you test. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
-We did not find a fingerprint rule on the pages we checked. Ask the [New Hampshire Insurance Department](https://insurance.nh.gov/producersadjusters/producer-licenses) what your application needs.
+We did not find a Life and Health fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [New Hampshire Insurance Department](https://insurance.nh.gov/producersadjusters/producer-licenses) whether this application needs new prints.
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **License fee:** The Department's licensing fees page lists $210 for an initial license and $150 for a biennial renewal. Adding a line of authority costs $50. ([source](https://insurance.nh.gov/producersadjusters/producer-licenses/licensing-fees))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **License expiration:** The last day of your birth month. ([source](https://insurance.nh.gov/producersadjusters/producer-licenses))
 - **How to renew:** Licenses expire on the last day of your birth month. Renew online through NIPR. The renewal period opens 90 days before expiration and ends at midnight on the expiration date. A license that expired within the past two years can be reinstated for $300. ([source](https://insurance.nh.gov/producersadjusters/producer-licenses))
 
-## Practice for the New Hampshire exam
+## Property and Casualty license
 
-Practice with New Hampshire state law questions in the [New Hampshire Life and Health practice exam](/states/new-hampshire-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+New Hampshire's property and casualty exam is one combined PSI exam that costs $72. No pre-licensing course is required.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
+
+### 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
+- **Exam fee:** $72 for the property and casualty exam (one combined exam). ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
+- **Retakes:** You cannot book a new exam on the same day you test. ([source](https://test-takers.psiexams.com/api/content/bulletin/12119))
+
+### 3. Fingerprints and background check
+
+We did not find a Property and Casualty fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [New Hampshire Insurance Department](https://insurance.nh.gov/producersadjusters/producer-licenses) whether this application needs new prints.
+
+### 4. Apply for the license
+
+Apply through the [New Hampshire Insurance Department](https://insurance.nh.gov/producersadjusters/producer-licenses), usually online.
+
+### 5. Renew and keep it active
+
+- **License expiration:** The last day of your birth month. ([source](https://insurance.nh.gov/producersadjusters/producer-licenses))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in New Hampshire as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **New Hampshire securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the New Hampshire exams
+
+Practice with New Hampshire state law questions in the [New Hampshire Life and Health practice exam](/states/new-hampshire-life-and-health-practice-exam) or the [New Hampshire Property and Casualty practice exam](/states/new-hampshire-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
 - [New Hampshire Insurance Department](https://insurance.nh.gov/producersadjusters/producer-licenses)
 - [PSI, New Hampshire Insurance Department Candidate Information Bulletin (Aug 2026)](https://test-takers.psiexams.com/api/content/bulletin/12119)
 - [New Hampshire Insurance Department, Licensing Fees](https://insurance.nh.gov/producersadjusters/producer-licenses/licensing-fees)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)
