@@ -1,0 +1,99 @@
+{
+  "_note": "Career paths (issue #1066, approved by Trevor 2026-12-02). Each path is a card in the homepage hero and a hub page at paths/<slug>.html. Exams are exam slugs from the site's live exam list; an exam that is not live is skipped, and a path with no live exams is not built. Guides are guide slugs (or @states, @retake, @nasaa) and only show once their page exists. Keep it plain ASCII.",
+  "paths": [
+    {
+      "slug": "insurance-agent",
+      "title": "Sell insurance",
+      "icon": "shield",
+      "card": "Become a licensed agent for life, health, home or auto coverage.",
+      "chips": [["Life and Health", "and/or", "Property and Casualty"]],
+      "card_note": "@insurance-states",
+      "link": "See the insurance path",
+      "h1": "Become an insurance agent",
+      "lede": "Each state licenses its own insurance agents. Pick the line you want to sell, pass that state exam, then apply with your state.",
+      "steps": [
+        {"title": "Pick your line",
+         "body": "Life and Health covers life insurance, annuities and health plans. Property and Casualty covers homes, cars and businesses. Many agents end up with both.",
+         "guides": ["which-insurance-license-first", "life-health-vs-property-casualty"]},
+        {"title": "Pass your state exam",
+         "body": "Each state exam mixes general questions with that state's insurance laws. Practice both, and pick your state for the state law part.",
+         "exams": ["life-health", "property-casualty"]},
+        {"title": "Apply for your license",
+         "body": "After you pass, you apply with your state's insurance department. The steps and fees are set by each state.",
+         "guides": ["how-to-get-insurance-license", "@states", "@retake"]}
+      ],
+      "cross": ["Selling annuities or other products through a securities firm?", "financial-advisor"]
+    },
+    {
+      "slug": "financial-advisor",
+      "title": "Become a financial advisor",
+      "icon": "chart",
+      "card": "Work as a registered rep at a broker-dealer, bank or brokerage.",
+      "chips": [["SIE", ">", "Series 7 or 6", ">", "Series 63 or 66"]],
+      "card_note": "National exams, no state version",
+      "link": "See the advisor path",
+      "h1": "Become a financial advisor",
+      "lede": "Most new registered reps at a broker-dealer, bank or brokerage take three exams. Here is the usual order, with free practice for each step.",
+      "steps": [
+        {"title": "SIE",
+         "body": "The entry exam for the securities industry. You can take it on your own, before you have a job, so it is the usual first step.",
+         "exams": ["sie"]},
+        {"title": "Series 7 or Series 6",
+         "body": "Both need a sponsoring firm. The Series 7 covers most securities. The Series 6 is narrower: mutual funds, variable annuities and other packaged products.",
+         "exams": ["series-7", "series-6"],
+         "guides": ["sie-vs-series-6"]},
+        {"title": "Series 63 or Series 66",
+         "body": "The state law exam most states ask for. Take the Series 66 instead if you also plan to give advice for a fee, since it covers both.",
+         "exams": ["series-63", "series-66"],
+         "guides": ["@nasaa"]}
+      ],
+      "guides": ["how-to-get-securities-registered", "which-securities-exam", "sie-vs-series-6", "series-65-vs-series-66", "@nasaa", "securities-exam-week-before"],
+      "cross": ["Many advisors hold insurance licenses too. Selling annuities or life insurance needs a state Life and Health license.", "insurance-agent"]
+    },
+    {
+      "slug": "investment-adviser",
+      "title": "Become an investment adviser",
+      "icon": "clock",
+      "card": "Give advice for a fee as an investment adviser representative.",
+      "chips": [["Series 65", "or", "Series 66 with your Series 7"]],
+      "card_note": "National exams, no state version",
+      "link": "See the adviser path",
+      "h1": "Become an investment adviser",
+      "lede": "Investment adviser representatives give advice for a fee. There are two ways in, depending on whether you also hold the Series 7.",
+      "steps": [
+        {"title": "Series 65",
+         "body": "The usual exam for investment adviser representatives. You can take it without a sponsoring firm.",
+         "exams": ["series-65"],
+         "guides": ["series-65-vs-series-66"]},
+        {"title": "Or the Series 66, if you hold the Series 7",
+         "body": "The Series 66 covers the Series 63 and 65 in one exam, but it only counts for adviser work alongside a Series 7.",
+         "exams": ["series-66", "series-7"],
+         "guides": ["@nasaa"]}
+      ],
+      "cross": ["Want to sell securities on commission too?", "financial-advisor"]
+    },
+    {
+      "slug": "real-estate-agent",
+      "title": "Sell real estate",
+      "icon": "house",
+      "card": "Get your salesperson license and start as a real estate agent.",
+      "chips": [["Salesperson exam", "=", "National part", "+", "State part"]],
+      "card_note": "@re-states",
+      "link": "See the real estate path",
+      "h1": "Become a real estate agent",
+      "lede": "Each state licenses its own real estate salespeople. Finish your state's pre-license course, pass the exam, then work under a broker.",
+      "steps": [
+        {"title": "Finish pre-license education",
+         "body": "Every state requires a set number of course hours before the exam. The number of hours is different in each state."},
+        {"title": "Pass the salesperson exam",
+         "body": "Most states test a national part and a state part. Practice the national questions, then your state's law.",
+         "exams": ["real-estate"]},
+        {"title": "Work under a broker",
+         "body": "A new salesperson works under a licensed broker. Your state's real estate commission explains how to activate your license."}
+      ]
+    }
+  ],
+  "soon": [
+    {"title": "Mortgage loan originator (NMLS)", "issue": 847}
+  ]
+}

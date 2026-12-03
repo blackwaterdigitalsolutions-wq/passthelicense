@@ -1137,13 +1137,20 @@
     });
   });
 
-  document.querySelectorAll('[data-sample-tab]').forEach(function(b,i,tabs){
-    b.addEventListener('click',function(){
-      var boxes=document.querySelectorAll('[data-sample]');
+  (function(){
+    var tabs=document.querySelectorAll('[data-sample-tab]');if(!tabs.length)return;
+    function show(i){var boxes=document.querySelectorAll('[data-sample]');
       tabs.forEach(function(t,k){t.setAttribute('aria-pressed',k===i?'true':'false');});
-      boxes.forEach(function(x,k){x.hidden=k!==i;});
-    });
-  });
+      boxes.forEach(function(x,k){x.hidden=k!==i;});}
+    tabs.forEach(function(b,i){b.addEventListener('click',function(){show(i);});});
+    // Issue #1071: open on the field of the visitor's last-used exam, else rotate by day so no field always leads.
+    var start=Math.floor(Date.now()/864e5)%tabs.length;
+    try{var last=JSON.parse(localStorage.getItem('ptl-last-exam')||'null'),pick=document.querySelector('[data-state-pick]'),
+      routes=JSON.parse((pick&&pick.getAttribute('data-routes'))||'{}'),path=last&&typeof last.path==='string'?last.path.replace(/\.html$/,'').replace(/\/$/,''):'';
+      Object.keys(routes).some(function(k){var x=routes[k];if(x.test===path||Object.keys(x.states||{}).some(function(c){return x.states[c]===path;})){
+        tabs.forEach(function(t,i){if(t.getAttribute('data-field')===x.field)start=i;});return true;}return false;});}catch(_){}
+    show(start);
+  })();
 
   // home page state grids: one exam at a time once tabs are wired (the h3 repeats the tab, so it hides with tabs on)
   document.querySelectorAll('[data-xtabs]').forEach(function(bar){
@@ -1161,9 +1168,25 @@
   document.querySelectorAll('[data-state-pick]').forEach(function(f){
     var routes={};try{routes=JSON.parse(f.getAttribute('data-routes')||'{}');}catch(_){}
     var sel=f.querySelector('select'),note=f.querySelector('[data-pick-note]');
-    function exam(){var r=f.querySelector('[name=exam]:checked')||f.querySelector('[name=exam]');return r&&routes[r.value];}
+    // Issue #1071: no exam is picked by default. A single-exam site still sends its exam as a hidden input.
+    function exam(){var r=f.querySelector('[name=exam]:checked')||f.querySelector('input[type=hidden][name=exam]');return r&&routes[r.value];}
+    // Start from the visitor's last-used exam (saved on this device by the practice pages), and its state when
+    // that page was a state page. Skipped when the browser already restored a choice.
+    (function(){
+      if(f.querySelector('[name=exam]:checked'))return;
+      var last=null;try{last=JSON.parse(localStorage.getItem('ptl-last-exam')||'null');}catch(_){}
+      var path=last&&typeof last.path==='string'?last.path.replace(/\.html$/,'').replace(/\/$/,''):'';
+      if(!path)return;
+      Object.keys(routes).some(function(k){
+        var x=routes[k],code=null;
+        if(x.test!==path){Object.keys(x.states||{}).some(function(c){if(x.states[c]===path){code=c;return true;}return false;});if(!code)return false;}
+        var r=f.querySelector('[name=exam][value="'+k+'"]');if(!r)return false;
+        r.checked=true;if(code&&sel&&sel.querySelector('option[value="'+code+'"]'))sel.value=code;
+        return true;
+      });
+    })();
     function syncStep(){
-      var no=!!(exam()||{}).nostate;
+      var x=exam(),no=!x||!!x.nostate;
       f.querySelectorAll('[data-state-step]').forEach(function(el){el.hidden=no;});
       if(sel){sel.required=!no;sel.disabled=no;}
     }
@@ -1179,7 +1202,8 @@
     // the DOM (empty hides it via CSS), so screen readers hear the change when the choice changes.
     function update(){
       if(!note)return;var t=target(),nm=t&&t.x.name.toLowerCase(),st=t&&sel.options[sel.selectedIndex].text,msg='';
-      if(t&&t.nostate)msg='Starts the '+t.x.name+' practice test. Securities exams are national, so there is no state to pick.';
+      if(f.getAttribute('data-ask')==='1'&&!exam())msg='Pick an exam above to start.';
+      else if(t&&t.nostate)msg='Starts the '+t.x.name+' practice test. Securities exams are national, so there is no state to pick.';
       else if(t&&t.soon)msg=st+' '+nm+' state law is coming soon, so this starts the general '+nm+' practice test.';
       else if(t&&sel.value==='other')msg='This starts the general '+nm+' practice test, which covers what every state'+"'"+'s exam has in common.';
       else if(t)msg='Starts the '+st+' '+nm+' practice exam: general questions plus '+st+' state law.';
@@ -1195,7 +1219,12 @@
     window.addEventListener('pageshow',sync);
     setTimeout(sync,0);
     f.querySelectorAll('[type=submit]').forEach(function(b){b.addEventListener('click',sync);});
-    f.addEventListener('submit',function(e){e.preventDefault();sync();var t=target();if(t&&t.url)location.href=safeHref(t.url);});
+    // Start with nothing picked asks for an exam instead of doing nothing (issue #1071). The radios are also
+    // required, so the browser's own check usually speaks first; this covers browsers that skip it.
+    f.querySelectorAll('[type=submit]').forEach(function(b){b.addEventListener('click',function(){if(!exam()){f.setAttribute('data-ask','1');update();}});});
+    f.addEventListener('change',function(){f.removeAttribute('data-ask');});
+    f.addEventListener('submit',function(e){e.preventDefault();sync();if(!exam()){f.setAttribute('data-ask','1');update();var r=f.querySelector('[name=exam]');if(r)r.focus();return;}
+      var t=target();if(t&&t.url)location.href=safeHref(t.url);});
     sync();
   });
 
