@@ -141,23 +141,59 @@ def _variants(t):
     return [v for v in dict.fromkeys(out) if len(v) >= 2]
 
 
-def _pattern(v):
-    if v.isupper():  # acronyms match case, so 'IRA' does not count 'ira'
-        return re.compile(r'(?<![A-Za-z0-9])' + re.escape(v) + r'(?![A-Za-z0-9])')
-    return re.compile(r'(?<![A-Za-z0-9])' + re.escape(v) + r'(?![A-Za-z0-9])', re.I)
+_WORD = re.compile(r'[A-Za-z0-9]+')
+
+
+def _grams(text, wanted):
+    """The term keys from `wanted` (a set of n-gram keys, see _key) that appear in `text`. Only word runs that
+    start with the first word of some key are built, so this is a set lookup per word, not a regex scan."""
+    words = _WORD.findall(text)
+    low = [w.lower() for w in words]
+    firsts, lens = wanted['firsts'], wanted['lens']
+    out = set()
+    for i, w in enumerate(low):
+        if w in firsts:
+            for n in lens:
+                if i + n <= len(words):
+                    g = tuple(low[i:i + n])
+                    if g in wanted['keys']:
+                        out.add(g)
+        if words[i] in firsts:
+            for n in lens:
+                if i + n <= len(words):
+                    g = ('=',) + tuple(words[i:i + n])
+                    if g in wanted['keys']:
+                        out.add(g)
+    return out
+
+
+def _key(v):
+    """A variant as the n-gram key _grams makes: acronyms keep their case, everything else is lower case."""
+    words = _WORD.findall(v)
+    return (('=',) + tuple(words)) if v.isupper() else tuple(w.lower() for w in words)
 
 
 def top_terms(items, texts, n, max_share=0.2):
     """The n terms used in the most practice questions (`texts`, one string per question), most used first.
-    A term in more than `max_share` of the questions is background vocabulary ('insurance', 'insured')
-    and is skipped, so the list favors terms a reader is likely to look up."""
+    Whole words, case-insensitive (acronyms match case, so 'IRA' does not count 'ira'). A term in more than
+    `max_share` of the questions is background vocabulary ('insurance', 'insured') and is skipped, so the
+    list favors terms a reader is likely to look up. Counting is one pass over the questions (word n-grams),
+    so the build stays fast (issue #1088 review: tests rebuild the site many times)."""
     if not texts:
         return []
+    keys = {t['anchor']: [k for k in (_key(v) for v in _variants(t)) if k and k != ('=',)] for t in items}
+    allk = {k for ks in keys.values() for k in ks}
+    wanted = {'keys': allk, 'firsts': {k[1] if k[0] == '=' else k[0] for k in allk},
+              'lens': sorted({len(k) - (k[0] == '=') for k in allk})}
+    df = {}
+    for x in texts:
+        for g in _grams(x, wanted):
+            df[g] = df.get(g, 0) + 1
     cap = max_share * len(texts)
     scored = []
     for t in items:
-        pats = [_pattern(v) for v in _variants(t)]
-        hits = sum(1 for x in texts if any(p.search(x) for p in pats))
+        # A term with several names counts its most-used name (cheap, and close enough for a ranking).
+        hits = max((df.get(k, 0) for k in keys[t['anchor']]), default=0)
         if 0 < hits <= cap:
             scored.append((hits, t))
     scored.sort(key=lambda x: (-x[0], _sort_key(x[1]['term'])))
