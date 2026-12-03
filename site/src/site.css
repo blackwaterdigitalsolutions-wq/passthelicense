@@ -226,6 +226,14 @@ section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .states .nm{font-weight:700;font-size:16px}
 .states .ct{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
 .spop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+/* home page state strip (issue #1056): one compact row per insurance exam */
+.hstates{display:grid;gap:12px}
+.hstate{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 16px;align-items:baseline}
+.hstate > b{font-family:var(--head);font-weight:800;font-size:17px}
+.hstate-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+.hstate-links a{font-weight:600}
+.hstate-links .hstate-all{font-weight:800}
+@media (max-width:700px){.hstate{grid-template-columns:1fr}}
 @media (max-width:700px){.spop{grid-template-columns:repeat(2,1fr)}}
 .spop a{display:flex;flex-direction:column;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none}
 .spop a:hover{background:var(--wash)}
@@ -1305,6 +1313,8 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .exam-parts{margin:4px 0 0;font-size:14px;color:var(--muted)}.exam-parts a{font-weight:600;margin-right:10px;white-space:nowrap}
 .home-guides{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 24px}
 .home-guides li{font-weight:600}
+.home-guides-h{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 0}
+.home-guides-h + .home-guides{margin-top:8px}
 /* Issue #937: FAQ and guide links side by side from 900px; stacked (guides first) on smaller screens. */
 @media (min-width:900px){
   .home-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);grid-template-areas:"faq guides";gap:0 48px;align-items:start}
