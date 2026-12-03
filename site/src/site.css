@@ -848,6 +848,12 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .gf-block{border-top:3px solid var(--ink);padding-top:12px}
 .gf-rh{margin:0 0 12px;font-family:var(--body);font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy-2)}
 .gf-path{list-style:none;margin:0;padding:0}
+.gf-tracks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.gf-tracks button{font:inherit;font-size:14px;font-weight:700;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.gf-tracks button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.gf-tracks button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.gf-path-for{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-left:6px}
+.gf-path-for::before{content:"\00b7";margin-right:6px}
 .gf-path li{position:relative;padding:0 0 16px 40px}
 .gf-path li:last-child{padding-bottom:0}
 .gf-path li::before{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:1px;background:var(--line-strong)}
