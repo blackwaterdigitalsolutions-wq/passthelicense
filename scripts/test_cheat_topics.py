@@ -109,7 +109,8 @@ class Build(unittest.TestCase):
             html = (self.dist / f'cheat-sheets/{slug}.html').read_text()
             self.assertEqual(html.count('<figure class="cs-fig'), len(t['figures']), slug)
             self.assertIn('Based on:', html, slug)
-            self.assertNotIn('class="ad-slot', html, slug)
+            self.assertEqual(html.count('class="ad-slot"'), 1, slug)  # issue #1117: one slot below the sheet
+            self.assertIn('data-ad="sheet-below"', html, slug)
             self.assertIn(f'cheat-sheets/{slug}', hub, slug)
             main = (self.dist / f"cheat-sheets/{t['exam']}.html").read_text()
             self.assertIn(f'cheat-sheets/{slug}', main, slug)
