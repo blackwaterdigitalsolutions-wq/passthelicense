@@ -64,6 +64,8 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     if(width===320){await focus('.menu-btn');await page.keyboard.press('Enter');}
     await focus('nav.main a');
     if(width===320){await focus('.menu-btn');await page.keyboard.press('Enter');}
+    // #1071: nothing is picked by default, so pick Life and Health first (its state step stays visible on ArrowRight)
+    await page.evaluate(()=>{const r=document.querySelector('.xpick input[value="life-health"]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
     await focus('.xpick input:checked','.xpick input:checked + span');await shot('picker');
     await page.keyboard.press('ArrowRight');
     await focus('.state-pick select');

@@ -11,7 +11,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   await page.goto(origin+'/index.html');
   const nav=page.locator('nav.main'),study=nav.locator('.study-nav'),appearance=nav.locator('.appearance-nav');
   const studyButton=study.locator('summary'),appearanceButton=appearance.locator('summary');
-  assert.deepEqual(await nav.locator(':scope > a').allTextContents(),['Exams','States','Practice now']);
+  assert.deepEqual(await nav.locator(':scope > a').allTextContents(),['Paths','Exams','States','Practice now']);  // Paths: issue #1066
   assert.deepEqual(await study.locator('a').allTextContents(),['Study topics','Study plan','Flashcards','Glossary','Cheat sheets','Guides','Get licensed','Retake rules']);
   assert.equal(await nav.getByRole('link',{name:'Home',exact:true}).count(),0);
   assert.equal(await nav.getByRole('link',{name:'About',exact:true}).count(),0);
