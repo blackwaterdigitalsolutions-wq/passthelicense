@@ -85,7 +85,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
    const sectionKey=Object.keys(spec.functions)[0];
    assert.equal(run.history.section,sectionKey);
    assert.equal(await page.locator('.study .cite a').count(),run.qs.length);
-   assert.equal(await page.locator('.ad-slot[data-ad=topic-mid]').isVisible(),false);
+   assert.equal(await page.locator('.ad-slot[data-ad=topic-mid] ins.adsbygoogle[data-ad-slot="7357786153"]').count(),1);
    await page.reload();await page.locator('[data-act=resume]').click();
    assert.deepEqual((await saved()).qs,run.qs);
    const sections=await page.evaluate(ids=>[...new Set(ids.map(id=>window.QUESTIONS.find(q=>q.id===id).sec))],run.qs.map(q=>q[0]));

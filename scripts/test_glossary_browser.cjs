@@ -36,7 +36,7 @@ const LH=origin+'/glossary/life-health.html',SEC=origin+'/glossary/securities.ht
   await page.goto(LH);await page.waitForSelector('.gl-tools:not([hidden])');
   assert.equal((await page.locator('h1').textContent()).trim(),'Life and Health glossary');
   assert.equal(await count(),'15 terms');
-  assert.equal(await page.locator('.gl-ad, .ad-slot[data-ad="glossary-mid"]').isVisible(),false,'ad placeholder stays hidden');
+  assert.equal(await page.locator('.ad-slot[data-ad="glossary-mid"] ins.adsbygoogle[data-ad-slot="7357786153"]').count(),1,'ad slot holds the unit (#1117)');
   assert.equal(await page.locator('[name="gl-exam"]').count(),0,'no exam filter on an insurance glossary');
   assert.match(await text('#test-term-01'),/Alt name 1/,'also-called names show');
   assert.equal(await page.locator('#test-term-02 .gl-also a').getAttribute('href'),'#test-term-01','see-also links to the related term');

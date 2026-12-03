@@ -33,6 +33,17 @@ CONTACT = 'hello@passthelicense.com'
 ADSENSE_CLIENT = 'ca-pub-8375256374217128'
 ADSENSE_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                   f'?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>')
+# Manual display units (issue #1117, Trevor 2026-12-03): one responsive unit, "Pass the License - Responsive",
+# in every .ad-slot. page() fills each empty slot at build time; the quiz results slot is filled by quiz.js
+# when the results screen opens (a unit pushed while hidden has no width). The loader above stays the only
+# adsbygoogle.js include; ads.txt is unchanged.
+ADSENSE_UNIT = '7357786153'
+_AD_SLOT_RE = re.compile(r'<div class="ad-slot" data-ad="([a-z0-9-]+)"></div>')
+def fill_ad_slots(html):
+    return _AD_SLOT_RE.sub(lambda m: (
+        f'<div class="ad-slot" data-ad="{m.group(1)}"><ins class="adsbygoogle" style="display:block" '
+        f'data-ad-client="{ADSENSE_CLIENT}" data-ad-slot="{ADSENSE_UNIT}" data-ad-format="auto" '
+        'data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>'), html)
 # Google Analytics 4 (issue #213; property created 2026-10-20 under the
 # Blackwater Digital Solutions Google account). Cloudflare Web Analytics
 # stays on as well -- Trevor's call, 2026-10-20.
@@ -629,8 +640,11 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         if _fd:
             _cfg = {'deck': _fd['slug'], 'src': f"/assets/q-fc-{_fd['slug']}.js", 'study': f"/flashcards/{_fd['slug']}"}
             qjs += f'<script>window.PTL_TERMS_CFG={json.dumps(_cfg)};</script>\n<script defer src="{p}assets/termlinks.js"></script>\n'
+    if 'data-quiz' in body:  # results-screen ad unit, filled when results open (issue #1117)
+        qjs += f'<script>window.PTL_AD={json.dumps({"client": ADSENSE_CLIENT, "slot": ADSENSE_UNIT})};</script>\n'
     if 'data-quiz' in body and guide_page(GUIDE_FAILED):  # quiet results-screen link (issue #211)
         qjs += f'<script>window.PTL_GUIDE_FAILED="/guides/{GUIDE_FAILED}";</script>\n'
+    body = fill_ad_slots(body)
     return template('page.html', title=e(title), desc=e(desc),
                     robots_or_canonical='<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">',
                     canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
