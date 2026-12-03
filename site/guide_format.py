@@ -57,6 +57,25 @@ def track_for(g):
     if 'real-estate' in slug:
         return 'real-estate'
     return 'general'
+def credential_key(g):
+    """Issue #1130: which of Trevor's credential lines a guide shows (a key in author.json 'credentials'), or None
+    for name only. State guides cover insurance and securities, so they get 'both'; real estate and general guides
+    get none."""
+    if g.get('group') == 'state':
+        return 'both'
+    t = track_for(g)
+    return t if t in ('insurance', 'securities') else None
+
+
+def author_for(author, key):
+    """Byline pieces for one page: line and html are '' when key is None; bio is the field's sentence plus 'why'."""
+    c = author['credentials'].get(key) if key else None
+    if key and not c:
+        raise SystemExit(f"author.json has no credential line '{key}'")
+    return {'name': author['name'], 'headshot': author.get('headshot'), 'line': c['line'] if c else '', 'html': c['html'] if c else '',
+            'bio': ((c['bio'] + ' ') if c else '') + author['why']}
+
+
 TIMELINE = ['The week before', 'Exam day', 'If you failed', 'Second try']
 REQUIRED = ('title', 'stage', 'updated', 'summary', 'description', 'quick')
 

@@ -1,7 +1,24 @@
 {
   "name": "Trevor J. Phillips",
-  "credential": "Licensed in insurance and securities | Series 7 and 66",
-  "credential_html": "Licensed in insurance and securities &nbsp;|&nbsp; Series 7 and 66",
+  "_note": "Issue #1130: credentials show only where they belong. Pick one key per page: insurance pages use 'insurance', securities pages 'securities', pages that cover both (state guides, About) 'both'. Real estate, future fields and general pages show the name only (no key). Plain ASCII.",
+  "credentials": {
+    "insurance": {
+      "line": "Licensed in life, health, property and casualty insurance",
+      "html": "Licensed in life, health, property and casualty insurance",
+      "bio": "Trevor holds life, health, property and casualty insurance licenses."
+    },
+    "securities": {
+      "line": "Licensed in securities | Series 7 and 66",
+      "html": "Licensed in securities &nbsp;|&nbsp; Series 7 and 66",
+      "bio": "Trevor holds the Series 7 and Series 66."
+    },
+    "both": {
+      "line": "Licensed in insurance and securities | Series 7 and 66",
+      "html": "Licensed in insurance and securities &nbsp;|&nbsp; Series 7 and 66",
+      "bio": "Trevor holds life, health, property and casualty insurance licenses, along with the Series 7 and Series 66."
+    }
+  },
+  "why": "He started Pass the License because good, free practice questions were hard to find when he was studying.",
   "bio": "Trevor holds life, health, property and casualty insurance licenses, along with the Series 7 and Series 66. He started Pass the License because good, free practice questions were hard to find when he was studying.",
   "headshot": "trevor-headshot.webp"
 }

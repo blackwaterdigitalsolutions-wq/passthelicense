@@ -667,14 +667,16 @@ def _avatar(p, size):
     initials = ''.join(w[0] for w in a['name'].replace('.', '').split() if len(w) > 1)[:2]
     return f'<span class="avatar" style="width:{size}px;height:{size}px" aria-hidden="true">{initials}</span>'
 
-def author_box(p, size, label, text, link=''):
-    """Issue #304: photo, name, credentials and a short line. Empty until AUTHOR_LIVE."""
+def author_box(p, size, label, text, link='', cred=None):
+    """Issue #304: photo, name, a credential line and a short line. Empty until AUTHOR_LIVE.
+    Issue #1130: cred is a key in author.json 'credentials' ('insurance', 'securities', 'both'); None shows the name only."""
     if not AUTHOR_LIVE:
         return ''
-    a = GUIDE_AUTHOR
+    a = guide_format.author_for(GUIDE_AUTHOR, cred)
     more = f' <a href="{p}{link}">More about {e(a["name"].split()[0])}</a>' if link else ''
+    line = f'<p class="cred">{e(a["line"])}</p>' if a['line'] else ''
     return (f'<div class="trust"{" id=\"author\"" if not link else ""}>{_avatar(p, size)}<div><p class="lbl">{e(label)}</p>'
-            f'<p class="author-name">{e(a["name"])}</p><p class="cred">{e(a["credential"])}</p><p>{e(text)}{more}</p></div></div>')
+            f'<p class="author-name">{e(a["name"])}</p>{line}<p>{e(text)}{more}</p></div></div>')
 
 def crumbs(p, items):
     out = [f'<a href="{p}index.html">Home</a>']
@@ -1148,7 +1150,9 @@ def path_hub(pd):
     side += ('<section class="path-side-box"><h2>Other paths</h2><ul>' +
              ''.join(f'<li><a href="{p}{o["page"]}">{e(o["title"])}</a></li>' for o in PATHS if o is not pd) +
              ''.join(f'<li class="muted">{e(s["title"])} (coming later)</li>' for s in PATHS_SOON) + '</ul></section>')
-    byline = (f'<p class="path-byline">Written by <b>{e(GUIDE_AUTHOR["name"])}</b> - {e(GUIDE_AUTHOR["credential"])}</p>' if AUTHOR_LIVE else '')
+    _by = guide_format.author_for(GUIDE_AUTHOR, pd.get('credential'))  # issue #1130: the path's own field only
+    byline = (f'<p class="path-byline">Written by <b>{e(_by["name"])}</b>' + (f' - {e(_by["line"])}' if _by['line'] else '') + '</p>'
+              if AUTHOR_LIVE else '')
     return (f'\n<section class="path-hero"><div class="wrap">{crumbs(p, [(PATHS_INDEX, "Paths"), (None, pd["title"])])}'
             f'<h1>{e(pd["h1"])}</h1><p class="lede">{e(pd["lede"])}</p>{byline}</div></section>'
             f'<div class="wrap path-body"><div class="path-main"><h2>Your exams, in order</h2><ol class="path-steps">{steps}</ol>{cross}'
@@ -1851,7 +1855,7 @@ FILES['exams.html'] = page('exams.html', ttl('All Licensing Exam Practice Tests'
 body = content('about.html', crumbs=crumbs('', [(None, 'About')]), CONTACT=CONTACT, fields_text=FIELDS_TEXT, bw_credit=bw_credit('', big=True),
     re_about=(" Real estate exams pair a national portion with your state's law, the way Pearson VUE and PSI test it." if RE_NAT else ''),
     founder=(e(GUIDE_AUTHOR['name']) + ', ' if AUTHOR_LIVE else ''),
-    author_box=author_box('', 72, 'Founder', GUIDE_AUTHOR['bio']))
+    author_box=author_box('', 72, 'Founder', GUIDE_AUTHOR['bio'], cred='both'))  # About keeps the full bio (#1130)
 FILES['about.html'] = page('about.html', 'About | Pass the License',
     f'Free {FIELDS_TEXT} licensing exam practice tests, with state law questions, explanations, and sources.',
     body, 'about.html', [crumb_schema([('about.html', 'About')])] + ([{
@@ -2030,12 +2034,14 @@ for g in GUIDES:
                f'<span class="muted">Printable, {plural(guide_pdf_pages(g["slug"]), "page")}</span></p>' if g['pdf_ok'] else '')
     date_txt = f"{g['date'].strftime('%B')} {g['date'].day}, {g['date'].year}"
     items = [('guides/index.html', 'Guides'), (g['page'], g['h1'])]
-    # Every guide, state guides included, carries Trevor's byline and author box (Trevor, issue #884).
-    by = dict(name=GUIDE_AUTHOR['name'], cred=GUIDE_AUTHOR['credential_html'], bio=GUIDE_AUTHOR['bio'],
+    # Every guide, state guides included, carries Trevor's byline and author box (Trevor, issue #884), with only the
+    # credential line for the guide's own field (issue #1130).
+    _a = guide_format.author_for(GUIDE_AUTHOR, guide_format.credential_key(g))
+    by = dict(name=_a['name'], cred=_a['html'], line=_a['line'], bio=_a['bio'],
               lbl='About the author', av_sm=_avatar(p, 44), av_lg=_avatar(p, 52))
     body = body_template('guide.html', crumbs=crumbs(p, items[:1] + [(None, g['h1'])]), stage=e(g['stage']),
         h1=guide_format.h1_html(g), timeline=guide_format.timeline_html(g),
-        author=e(by['name']), credential=by['cred'], bio=e(by['bio']), author_lbl=by['lbl'],
+        author=e(by['name']), credential=(f'<br><span class="muted">{by["cred"]}</span>' if by['cred'] else ''), bio=e(by['bio']), author_lbl=by['lbl'],
         updated=date_txt, updated_iso=g['date'].isoformat(), mins=max(1, round(guide_format.word_count(g) / 220)),
         quick=guide_format.inline(g['quick'], link), toc=toc_html, article=article,
         pdf_btn=pdf_btn, next_box=next_box, related=related, avatar_sm=by['av_sm'], avatar_lg=by['av_lg'],
@@ -2043,7 +2049,7 @@ for g in GUIDES:
         ad_end=('<div class="ad-slot" data-ad="guide-end"></div>' if guide_format.word_count(g) >= 900 else ''))
     art = {'@context': 'https://schema.org', '@type': 'Article', 'headline': g['h1'], 'description': g['description'],
            'datePublished': g['date'].isoformat(), 'dateModified': g['date'].isoformat(),
-           'author': {'@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'jobTitle': GUIDE_AUTHOR['credential']},
+           'author': dict({'@type': 'Person', 'name': by['name']}, **({'jobTitle': by['line']} if by['line'] else {})),
            'publisher': {'@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/'},
            'mainEntityOfPage': SITE + '/' + g['page'][:-5]}
     hide = g['sample'] or not GUIDES_LIVE
@@ -2104,11 +2110,11 @@ if _paths:
     _label = ''.join(f'<span class="gf-path-for" data-track="{t}"' + ('' if i == 0 else ' hidden') + f'>{e(guide_format.TRACKS[t])}</span>'
                      for i, t in enumerate(_tracks)) if len(_tracks) > 1 else ''
     _path = (f'<nav class="gf-block" aria-labelledby="path-h"><h2 class="gf-rh" id="path-h">Your exam path {_label}</h2>{_paths}</nav>')
-_byline = (f'<p class="gf-by">{_avatar("../", 44)}<span>Written by <strong>{e(GUIDE_AUTHOR["name"])}</strong><br>'
-           f'<span class="muted">{GUIDE_AUTHOR["credential_html"]}</span></span></p>') if AUTHOR_LIVE else ''
+# The guides index covers every field, so it shows the name only (issue #1130).
+_byline = (f'<p class="gf-by">{_avatar("../", 44)}<span>Written by <strong>{e(GUIDE_AUTHOR["name"])}</strong></span></p>') if AUTHOR_LIVE else ''
 _author = (f'<section class="gf-block gf-author" aria-labelledby="author-h"><div><h2 class="gf-rh" id="author-h">About the author</h2>'
-           f'<div class="who">{_avatar("../", 48)}<div><p class="nm">{e(GUIDE_AUTHOR["name"])}</p><p class="cred">{GUIDE_AUTHOR["credential_html"]}</p></div></div>'
-           f'<p>{e(GUIDE_AUTHOR["bio"])}</p>'
+           f'<div class="who">{_avatar("../", 48)}<div><p class="nm">{e(GUIDE_AUTHOR["name"])}</p></div></div>'
+           f'<p>{e(guide_format.author_for(GUIDE_AUTHOR, None)["bio"])}</p>'
            f'<p><a href="../about.html#author">More about {e(GUIDE_AUTHOR["name"].split()[0])}</a></p></div></section>') if AUTHOR_LIVE else ''
 _tools = ''
 if GUIDES_LIVE:

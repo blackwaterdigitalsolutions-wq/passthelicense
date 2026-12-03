@@ -5,7 +5,7 @@
     <h1>{h1}</h1>
     {timeline}
   </header>
-  <div class="byline">{avatar_sm}<span class="who">By <strong>{author}</strong><br><span class="muted">{credential}</span></span><span class="meta">Updated <time datetime="{updated_iso}">{updated}</time><br>{mins} min read</span></div>
+  <div class="byline">{avatar_sm}<span class="who">By <strong>{author}</strong>{credential}</span><span class="meta">Updated <time datetime="{updated_iso}">{updated}</time><br>{mins} min read</span></div>
   <div class="guide-body">
     <div class="rail-stack"><aside class="rail quick" aria-label="Quick answer"><p class="rh">Quick answer</p><p>{quick}</p></aside>{toc}</div>
     <article class="prose guide-text">{article}</article>

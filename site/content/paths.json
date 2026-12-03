@@ -1,8 +1,9 @@
 {
-  "_note": "Career paths (issue #1066, approved by Trevor 2026-12-02). Each path is a card in the homepage hero and a hub page at paths/<slug>.html. Exams are exam slugs from the site's live exam list; an exam that is not live is skipped, and a path with no live exams is not built. Guides are guide slugs (or @states, @retake, @nasaa) and only show once their page exists. Keep it plain ASCII.",
+  "_note": "Career paths (issue #1066, approved by Trevor 2026-12-02). Each path is a card in the homepage hero and a hub page at paths/<slug>.html. Exams are exam slugs from the site's live exam list; an exam that is not live is skipped, and a path with no live exams is not built. Guides are guide slugs (or @states, @retake, @nasaa) and only show once their page exists. Keep it plain ASCII. credential (issue #1130) is the author.json credential key for the path byline (insurance, securities, both); leave it out for name only (real estate and future fields).",
   "paths": [
     {
       "slug": "insurance-agent",
+      "credential": "insurance",
       "title": "Sell insurance",
       "icon": "shield",
       "card": "Become a licensed agent for life, health, home or auto coverage.",
@@ -26,6 +27,7 @@
     },
     {
       "slug": "financial-advisor",
+      "credential": "securities",
       "title": "Become a financial advisor",
       "icon": "chart",
       "card": "Work as a registered rep at a broker-dealer, bank or brokerage.",
@@ -52,6 +54,7 @@
     },
     {
       "slug": "investment-adviser",
+      "credential": "securities",
       "title": "Become an investment adviser",
       "icon": "clock",
       "card": "Give advice for a fee as an investment adviser representative.",
