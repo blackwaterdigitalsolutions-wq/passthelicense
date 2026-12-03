@@ -15,6 +15,7 @@ import collections, csv, json, os, re, shutil, html, datetime, glob, posixpath
 from state_applicability import validate as validate_applicability, coverage as applicability_coverage
 import lastmod
 import guide_format
+import fields as field_registry
 import flashcards
 import glossary
 import guide_thumbs
@@ -946,20 +947,32 @@ def _sec_entry(d):
     return {'slug': d['slug'], 'name': d['name'], 'desc': d['desc'], 'page': d['page'], 'n': n,
             'sub': f"{plural(n, 'question')} across {plural(len(d['functions']), _sec_unit(d))}, no state step",
             'pick': plural(n, 'question'), 'state_step': False, 'links': links}
-FIELDS = []
-for _name, _live in (('Insurance', [_ins_entry(x) for x in EXAMS]), ('Securities', [_sec_entry(d) for d in LIVE_SECURITIES])):
-    _soon = ([(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] if _name == 'Insurance' else []) + \
-            [t for t in COMING_SOON if SOON_FIELD.get(t[0]) == _name]
-    if _live or _soon: FIELDS.append({'name': _name, 'slug': slugify(_name), 'live': _live, 'soon': _soon})
-if RE_BUILD and RE_NAT:  # real estate (#918): one exam card that opens the section hub
-    FIELDS.append({'name': 'Real Estate', 'slug': 'real-estate', 'soon': [], 'live': [{
+# Fields come from the registry (content/fields.json, issue #1131) in its order. Insurance, securities and
+# real estate still build their exam cards from their own code (legacy) until they move onto the shared exam
+# page (#1138-#1140); a new field lists the live exams it declares in the registry.
+_REG_CRED_KEYS = set(load_json('guides/author.json')['credentials'])
+REGISTRY_FIELDS, REGISTRY_EXAMS = field_registry.load(CONTENT, DATA, _REG_CRED_KEYS)
+if any(x['live'] for x in REGISTRY_EXAMS):  # pages for registry exams come with the shared exam template (#1132)
+    raise SystemExit('fields.json: registry exams cannot go live until the shared exam page (#1132) is built')
+# real estate (#918): one exam card that opens the section hub
+_RE_LIVE_ENTRIES = [] if not (RE_BUILD and RE_NAT) else [{
         'slug': 'real-estate', 'name': 'Real Estate', 'page': RE_HUB, 'n': len(RE_NAT) + sum(len(v) for v in RE_ST.values()),
         'desc': 'Entry-level real estate license exam: the national portion plus your state\'s law.',
         'sub': f"{plural(len(RE_NAT), 'national question')} plus state law for " + ('all 50 states plus DC' if len(RE_DONE) == 51 else plural(len(RE_DONE), 'state')),
         'pick': f"{plural(len(RE_NAT), 'question')} + state law", 'state_step': True,
         'links': [(RE_HUB + '#states', 'By state')] +  # national test: from the hub (#919 keeps the phone row compact)
                  ([('flashcards/real-estate.html', 'Flashcards')] if any(d.get('re') and d['cards'] for d in FC_DECKS) else []) +  # glossary: from the hub (#919 keeps the phone row compact)
-                 ([(cheat_page('real-estate'), 'Cheat sheet')] if cheat_page('real-estate') else [])}]})
+                 ([(cheat_page('real-estate'), 'Cheat sheet')] if cheat_page('real-estate') else [])}]
+_LEGACY_LIVE = {'insurance': [_ins_entry(x) for x in EXAMS], 'securities': [_sec_entry(d) for d in LIVE_SECURITIES],
+                'real-estate': _RE_LIVE_ENTRIES}
+FIELDS = []
+for _f in REGISTRY_FIELDS:
+    _live = _LEGACY_LIVE[_f['legacy']] if _f['legacy'] else []
+    _soon = ([(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] if _f['legacy'] == 'insurance' else []) + \
+            [t for t in COMING_SOON if SOON_FIELD.get(t[0]) == _f['name']]
+    if _live or _soon:
+        FIELDS.append({'name': _f['name'], 'slug': _f['slug'], 'live': _live, 'soon': _soon,
+                       'icon': _f['icon'], 'credential': _f['credential'], 'note': _f['note']})
 _other_soon = [t for t in COMING_SOON if SOON_FIELD.get(t[0]) not in {f['name'] for f in FIELDS}]
 if _other_soon: FIELDS.append({'name': 'More exams', 'slug': 'more-exams', 'live': [], 'soon': _other_soon})
 LIVE_ENTRIES = [x for f in FIELDS for x in f['live']]

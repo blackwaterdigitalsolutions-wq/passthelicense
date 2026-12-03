@@ -1,0 +1,30 @@
+{
+  "_note": "Field and exam registry (issue #1131, redesign #1123). Fields show in this order on the homepage and in the exam lists; a field shows only when it has a live exam. A new exam is an entry under exams plus its question banks in site/data/, no new template. Insurance, securities and real estate keep their exams in exams.json and real_estate_exams.json (legacy) until they move onto the shared exam page (#1138-#1140). Full format in site/fields.py. Plain ASCII.",
+  "fields": [
+    {
+      "slug": "insurance",
+      "name": "Insurance",
+      "icon": "shield",
+      "credential": "insurance",
+      "note": "All 50 states plus DC",
+      "legacy": "insurance"
+    },
+    {
+      "slug": "securities",
+      "name": "Securities",
+      "icon": "chart",
+      "credential": "securities",
+      "note": "National exams, no state step",
+      "legacy": "securities"
+    },
+    {
+      "slug": "real-estate",
+      "name": "Real Estate",
+      "icon": "house",
+      "credential": null,
+      "note": "National portion plus your state",
+      "legacy": "real-estate"
+    }
+  ],
+  "exams": []
+}

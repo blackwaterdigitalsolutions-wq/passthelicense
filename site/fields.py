@@ -1,0 +1,168 @@
+"""Field and exam registry (issue #1131, redesign #1123).
+
+content/fields.json lists the site's fields (Insurance, Securities, Real Estate, and later ones such as
+Transportation or Aviation) in the order they show, and the exams that run on the shared exam engine.
+
+A field:
+    slug, name        e.g. "insurance", "Insurance"
+    icon              one of ICONS (drawn by the site, no image files)
+    credential        author.json credential key for this field's bylines, or null for name only (#1130)
+    note              one short line for the field card, e.g. "All 50 states plus DC"
+    legacy            for the three fields that still run on their own code until they move onto the shared
+                      exam page (#1138-#1140): "insurance", "securities" or "real-estate". Leave it out
+                      for a new field: its exams come from "exams" below.
+
+An exam on the shared engine (a config entry plus question banks, no new template):
+    slug, field, name, desc
+    kind              "national" (field -> exam) or "state-run" (field -> exam -> state)
+    prefix            question ID prefix, e.g. "CDL" for CDL-001
+    bank              general bank CSV in site/data/ (ID, Section, Question, Choice A-D, Answer,
+                      Explanation, Source, Source URL, Source Type)
+    state_bank        state-run only: state bank CSV (ID, State, Topic, Question, Choice A-D, Answer,
+                      Explanation, Source, Source URL, Source Type); IDs look like <prefix>-<ST>-001
+    sections          optional {code: name} for the general bank's Section column
+    facts             {questions, minutes, passing_score, vendor}; state-run exams may also give
+                      per-state facts later
+    source_url        official page the facts come from (https)
+    live              false until the exam launches; a hidden exam is built noindex and unlinked
+
+Everything is validated here so a bad entry stops the build with a plain message.
+"""
+import csv
+import json
+import os
+import re
+
+ICONS = ('shield', 'chart', 'house', 'truck', 'plane', 'calculator', 'briefcase', 'scale')
+KINDS = ('national', 'state-run')
+LEGACY = ('insurance', 'securities', 'real-estate')
+SLUG = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*$')
+PREFIX = re.compile(r'[A-Z][A-Z0-9]{1,5}$')
+SOURCE_TYPES = ('Statute', 'Regulation', 'Official guidance')
+STATES = ('AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY '
+          'NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY').split()
+
+
+class RegistryError(SystemExit):
+    pass
+
+
+def _fail(msg):
+    raise RegistryError(f'fields.json: {msg}')
+
+
+def _rows(path):
+    with open(path, newline='', encoding='utf-8-sig') as fh:
+        for raw in csv.DictReader(fh):
+            yield {k: (v or '').strip() for k, v in raw.items() if k}
+
+
+def _question(row, path, line, sec):
+    if (row.get('Answer') not in ('A', 'B', 'C', 'D') or not row.get('Question') or
+            any(not row.get('Choice ' + c) for c in 'ABCD') or not row.get('Explanation') or
+            not row.get('Source') or not row.get('Source URL', '').startswith('https://') or
+            row.get('Source Type') not in SOURCE_TYPES):
+        _fail(f'invalid question {row.get("ID") or "(no ID)"} in {os.path.basename(path)}')
+    return {'id': row['ID'], 'q': row['Question'], 'c': [row['Choice ' + c] for c in 'ABCD'],
+            'a': 'ABCD'.index(row['Answer']), 'e': row['Explanation'], 'line': line, 'sec': sec,
+            'src': row['Source'], 'url': row['Source URL']}
+
+
+def load_general(data_dir, x):
+    """General bank for one exam. Secondary-sourced rows stay hidden, the same rule as every other bank."""
+    path = os.path.join(data_dir, x['bank'])
+    if not os.path.exists(path):
+        return []
+    out = []
+    for row in _rows(path):
+        if row.get('Source Type', '').startswith('Secondary'):
+            continue
+        if not re.fullmatch(re.escape(x['prefix']) + r'-\d{3}', row.get('ID', '')):
+            _fail(f'{x["slug"]}: ID {row.get("ID")!r} in {x["bank"]} must look like {x["prefix"]}-001')
+        sec = row.get('Section', '')
+        if x.get('sections') and sec not in x['sections']:
+            _fail(f'{x["slug"]}: {row["ID"]} has Section {sec!r}, not one of {sorted(x["sections"])}')
+        out.append(_question(row, path, x['name'], sec))
+    return out
+
+
+def load_states(data_dir, x):
+    """State bank for a state-run exam: {state code: [questions]}."""
+    if not x.get('state_bank'):
+        return {}
+    path = os.path.join(data_dir, x['state_bank'])
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    for row in _rows(path):
+        if row.get('Source Type', '').startswith('Secondary'):
+            continue
+        st = row.get('State', '')
+        if st not in STATES:
+            _fail(f'{x["slug"]}: {row.get("ID")} has unknown State {st!r}')
+        if not re.fullmatch(re.escape(x['prefix']) + '-' + st + r'-\d{3}', row.get('ID', '')):
+            _fail(f'{x["slug"]}: ID {row.get("ID")!r} in {x["state_bank"]} must look like {x["prefix"]}-{st}-001')
+        q = _question(row, path, x['name'], row.get('Topic', ''))
+        q['state'] = st
+        out.setdefault(st, []).append(q)
+    return out
+
+
+def load(content_dir, data_dir, credential_keys):
+    """Read and check content/fields.json. Returns (fields, exams); each exam carries its loaded
+    questions ('qs') and, for state-run exams, 'states' {code: [questions]}."""
+    with open(os.path.join(content_dir, 'fields.json'), encoding='utf-8') as fh:
+        reg = json.load(fh)
+    fields, seen = [], set()
+    for f in reg.get('fields', []):
+        for k in ('slug', 'name', 'icon', 'note'):
+            if not f.get(k):
+                _fail(f'a field is missing {k!r}: {f}')
+        if not SLUG.match(f['slug']) or f['slug'] in seen:
+            _fail(f'field slug {f["slug"]!r} must be unique, lower case and hyphenated')
+        seen.add(f['slug'])
+        if f['icon'] not in ICONS:
+            _fail(f'field {f["slug"]}: icon must be one of {ICONS}')
+        if f.get('credential') is not None and f['credential'] not in credential_keys:
+            _fail(f'field {f["slug"]}: credential must be one of {sorted(credential_keys)} or null')
+        if f.get('legacy') is not None and f['legacy'] not in LEGACY:
+            _fail(f'field {f["slug"]}: legacy must be one of {LEGACY}')
+        fields.append(dict(f, credential=f.get('credential'), legacy=f.get('legacy')))
+    by_field = {f['slug']: f for f in fields}
+    exams, xseen = [], set()
+    for x in reg.get('exams', []):
+        for k in ('slug', 'field', 'name', 'desc', 'kind', 'prefix', 'bank', 'facts', 'source_url'):
+            if not x.get(k):
+                _fail(f'an exam is missing {k!r}: {x.get("slug") or x}')
+        if not SLUG.match(x['slug']) or x['slug'] in xseen:
+            _fail(f'exam slug {x["slug"]!r} must be unique, lower case and hyphenated')
+        xseen.add(x['slug'])
+        if x['field'] not in by_field:
+            _fail(f'exam {x["slug"]}: unknown field {x["field"]!r}')
+        if by_field[x['field']]['legacy']:
+            _fail(f'exam {x["slug"]}: field {x["field"]} still runs on its own code; add its exams there until it moves over')
+        if x['kind'] not in KINDS:
+            _fail(f'exam {x["slug"]}: kind must be one of {KINDS}')
+        if x['kind'] == 'state-run' and not x.get('state_bank'):
+            _fail(f'exam {x["slug"]}: a state-run exam needs a state_bank')
+        if x['kind'] == 'national' and x.get('state_bank'):
+            _fail(f'exam {x["slug"]}: a national exam has no state_bank')
+        if not PREFIX.match(x['prefix']):
+            _fail(f'exam {x["slug"]}: prefix must be 2-6 capital letters or digits, starting with a letter')
+        missing = [k for k in ('questions', 'minutes', 'passing_score', 'vendor') if k not in x['facts']]
+        if missing:
+            _fail(f'exam {x["slug"]}: facts is missing {missing}')
+        if not str(x['source_url']).startswith('https://'):
+            _fail(f'exam {x["slug"]}: source_url must be an https link')
+        x = dict(x, live=bool(x.get('live')), page=x['slug'] + '-practice-test.html')
+        x['qs'] = load_general(data_dir, x)
+        x['states'] = load_states(data_dir, x)
+        if x['live'] and not x['qs']:
+            _fail(f'exam {x["slug"]}: live but its bank {x["bank"]} has no questions')
+        exams.append(x)
+    prefixes = [x['prefix'] for x in exams]
+    if len(set(prefixes)) != len(prefixes):
+        _fail('two exams share a prefix')
+    for f in fields:
+        f['exams'] = [x for x in exams if x['field'] == f['slug']]
+    return fields, exams

@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Field and exam registry checks (issue #1131): site/fields.py loads content/fields.json, the real
+registry builds the same field order as before, and a new exam needs only a config entry plus banks."""
+import json
+import os
+import shutil
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'site'))
+import fields  # noqa: E402
+
+CRED = {'insurance', 'securities', 'both'}
+HEAD = 'ID,Section,Question,Choice A,Choice B,Choice C,Choice D,Answer,Explanation,Source,Source URL,Source Type\n'
+SHEAD = 'ID,State,Topic,Question,Choice A,Choice B,Choice C,Choice D,Answer,Explanation,Source,Source URL,Source Type\n'
+ROW = ',Q?,a,b,c,d,B,Because.,Rule 1,https://example.gov/rule,Regulation\n'
+failures = []
+
+
+def check(name, ok):
+    print(('ok   ' if ok else 'FAIL ') + name)
+    if not ok:
+        failures.append(name)
+
+
+def registry(tmp, exams, field_extra=None):
+    f = {'slug': 'aviation', 'name': 'Aviation', 'icon': 'plane', 'credential': None, 'note': 'National exams'}
+    f.update(field_extra or {})
+    reg = {'fields': [{'slug': 'insurance', 'name': 'Insurance', 'icon': 'shield', 'credential': 'insurance',
+                       'note': 'x', 'legacy': 'insurance'}, f], 'exams': exams}
+    os.makedirs(os.path.join(tmp, 'content'), exist_ok=True)
+    os.makedirs(os.path.join(tmp, 'data'), exist_ok=True)
+    json.dump(reg, open(os.path.join(tmp, 'content', 'fields.json'), 'w'))
+
+
+def load(tmp):
+    return fields.load(os.path.join(tmp, 'content'), os.path.join(tmp, 'data'), CRED)
+
+
+def fails(tmp, needle):
+    try:
+        load(tmp)
+    except SystemExit as err:
+        return needle in str(err)
+    return False
+
+
+NAT = {'slug': 'part-107', 'field': 'aviation', 'name': 'FAA Part 107', 'desc': 'Remote pilot.', 'kind': 'national',
+       'prefix': 'P107', 'bank': 'P107_Bank.csv', 'sections': {'F1': 'Regulations'},
+       'facts': {'questions': 60, 'minutes': 120, 'passing_score': 70, 'vendor': 'PSI'},
+       'source_url': 'https://www.faa.gov/uas'}
+RUN = {'slug': 'cdl-general', 'field': 'aviation', 'name': 'CDL General Knowledge', 'desc': 'x', 'kind': 'state-run',
+       'prefix': 'CDL', 'bank': 'CDL_Bank.csv', 'state_bank': 'CDL_State.csv',
+       'facts': {'questions': 50, 'minutes': 60, 'passing_score': 80, 'vendor': 'State DMV'},
+       'source_url': 'https://www.fmcsa.dot.gov/'}
+
+tmp = tempfile.mkdtemp(prefix='ptl-fields-')
+try:
+    # 1. The real registry: same order as the site had before, all three fields legacy, credential keys valid.
+    real_author = json.load(open(os.path.join(ROOT, 'site', 'content', 'guides', 'author.json')))
+    fl, ex = fields.load(os.path.join(ROOT, 'site', 'content'), os.path.join(ROOT, 'site', 'data'),
+                         set(real_author['credentials']))
+    check('real registry order', [f['slug'] for f in fl] == ['insurance', 'securities', 'real-estate'])
+    check('real registry legacy fields', all(f['legacy'] for f in fl))
+    check('real estate shows name only', next(f for f in fl if f['slug'] == 'real-estate')['credential'] is None)
+
+    # 2. A national exam is a config entry plus a bank; Secondary rows stay hidden.
+    registry(tmp, [NAT])
+    open(os.path.join(tmp, 'data', 'P107_Bank.csv'), 'w').write(
+        HEAD + 'P107-001,F1' + ROW + 'P107-002,F1,Q2?,a,b,c,d,A,Why.,Src,https://example.gov/x,Secondary - blog\n')
+    fl, ex = load(tmp)
+    check('national exam loads', len(ex) == 1 and len(ex[0]['qs']) == 1 and ex[0]['states'] == {})
+    check('national exam page name', ex[0]['page'] == 'part-107-practice-test.html')
+    check('exam attached to its field', [x['slug'] for x in fl[1]['exams']] == ['part-107'])
+    check('hidden by default', ex[0]['live'] is False)
+
+    # 3. A state-run exam reads its state bank by state.
+    registry(tmp, [RUN])
+    open(os.path.join(tmp, 'data', 'CDL_Bank.csv'), 'w').write(HEAD + 'CDL-001,' + ROW)
+    open(os.path.join(tmp, 'data', 'CDL_State.csv'), 'w').write(SHEAD + 'CDL-TX-001,TX,Licensing' + ROW + 'CDL-WV-001,WV,Fees' + ROW)
+    fl, ex = load(tmp)
+    check('state-run exam loads states', sorted(ex[0]['states']) == ['TX', 'WV'])
+
+    # 4. Bad entries stop the build with a plain message.
+    registry(tmp, [dict(RUN, state_bank='')]);                check('state-run needs state bank', fails(tmp, 'needs a state_bank'))
+    registry(tmp, [dict(NAT, kind='regional')]);              check('bad kind', fails(tmp, 'kind must be'))
+    registry(tmp, [dict(NAT, field='trucking')]);             check('unknown field', fails(tmp, 'unknown field'))
+    registry(tmp, [dict(NAT, field='insurance')]);            check('legacy field refuses registry exams', fails(tmp, 'own code'))
+    registry(tmp, [NAT, dict(NAT, slug='other')]);            check('shared prefix', fails(tmp, 'share a prefix'))
+    registry(tmp, [dict(NAT, facts={'questions': 1})]);       check('facts required', fails(tmp, 'facts is missing'))
+    registry(tmp, [dict(NAT, source_url='http://x.gov')]);    check('https source', fails(tmp, 'https'))
+    registry(tmp, [NAT], {'icon': 'rocket'});                 check('bad icon', fails(tmp, 'icon must be'))
+    registry(tmp, [NAT], {'credential': 'aviation'});         check('bad credential', fails(tmp, 'credential must be'))
+    registry(tmp, [dict(NAT, live=True, bank='Empty.csv')]);  check('live needs questions', fails(tmp, 'no questions'))
+    registry(tmp, [NAT])
+    open(os.path.join(tmp, 'data', 'P107_Bank.csv'), 'w').write(HEAD + 'X-001,F1' + ROW)
+    check('ID must match prefix', fails(tmp, 'must look like P107-001'))
+    open(os.path.join(tmp, 'data', 'P107_Bank.csv'), 'w').write(HEAD + 'P107-001,F9' + ROW)
+    check('section must be declared', fails(tmp, 'Section'))
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
+print(f'{len(failures)} failure(s)' if failures else 'all registry checks passed')
+sys.exit(1 if failures else 0)
