@@ -163,7 +163,7 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 .sample .after{margin-top:14px;font-size:15px}
 
 /* career paths (issue #1066): hero cards, hub pages and the paths index */
-.hero-paths{padding:48px 0 44px}
+.hero-paths{padding:36px 0 44px}
 .hero-paths h1{max-width:none}
 .hero-paths .lede{max-width:52ch}
 .eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--on-navy-muted)}

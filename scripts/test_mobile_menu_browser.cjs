@@ -27,7 +27,8 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   // A tap outside the header closes it; a tap inside the menu does not
   await btn.click();await nav.locator('.appearance-nav > summary').click();await nav.locator('#theme-choice').selectOption('system');await check(true,'tap inside menu');
   const box=await nav.boundingBox();
-  await page.mouse.click(180,Math.min(790,box.y+box.height+20));await check(false,'tap outside');
+  // x=6 is the page margin, outside the homepage path cards (#1066), so the tap lands on no link
+  await page.mouse.click(6,Math.min(790,box.y+box.height+20));await check(false,'tap outside');
   assert.deepEqual(errors,[]);
   await browser.close();
   console.log('Mobile menu label, Escape and outside-tap checks passed.');

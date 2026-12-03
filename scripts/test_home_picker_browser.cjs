@@ -18,8 +18,10 @@ const state=p=>p.evaluate(()=>{const f=document.querySelector('[data-state-pick]
   const routes=await (async()=>{await page.goto(origin+'/');return page.evaluate(()=>JSON.parse(document.querySelector('[data-state-pick]').getAttribute('data-routes')));})();
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
     await page.setViewportSize(viewport);await page.goto(origin+'/');
-    const bounds=await page.locator('form[data-state-pick] [type=submit]').boundingBox();
-    assert.ok(bounds.y>=0&&bounds.y+bounds.height<=viewport.height,JSON.stringify({viewport,bounds}));
+    // Issue #1066: the career path cards fill the first screen and the picker ("Already know your exam?")
+    // sits right after them; the header's Practice now link still jumps straight to it.
+    assert.ok(await page.locator('.hero-paths').evaluate(el=>el.compareDocumentPosition(document.querySelector('[data-state-pick]'))&Node.DOCUMENT_POSITION_FOLLOWING));
+    assert.equal(await page.locator('[data-state-pick]').getAttribute('id'),'start');
     assert.ok(await page.locator('.hero-stats').evaluate(el=>el.compareDocumentPosition(document.querySelector('[data-state-pick]'))&Node.DOCUMENT_POSITION_PRECEDING));
   }
   await page.setViewportSize({width:390,height:844});
@@ -60,4 +62,4 @@ const state=p=>p.evaluate(()=>{const f=document.querySelector('[data-state-pick]
   await page.waitForURL(u=>new URL(u).pathname===routes['life-health'].states.TX);
   assert.deepEqual(errors,[]);
   await browser.close();console.log('Home picker: securities no-state route (pick, Back restore, no-event check) and insurance state route passed.');
-})().catch(e=>{console.error(e);process.exitCode=1;});
+})().catch(e=>{console.error(e);process.exit(1);});
