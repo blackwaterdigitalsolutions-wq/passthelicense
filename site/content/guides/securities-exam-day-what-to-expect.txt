@@ -1,0 +1,69 @@
+title: Securities Exam Day: Prometric Check-In, ID and Results | Pass the License
+h1: What to Expect on Securities Exam Day
+mark: Exam Day
+stage: Exam week
+step: 2
+order: 4
+updated: 2026-12-03
+summary: Check-in, ID, what the room allows, breaks, and how results work for the SIE, Series 6, 7, 63, 65 and 66 at Prometric.
+description: Securities exam day at Prometric for the SIE, Series 6, 7, 63, 65 and 66: arrival, ID, lockers, what is provided, breaks, online testing and your results.
+quick: Arrive 30 minutes early with one government photo ID in the exact name on your appointment. Everything personal goes in a locker. You get a calculator and erasable note boards, the clock never stops for breaks, and you see pass or fail on screen shortly after you finish.
+short: What to expect on exam day
+next: failed-securities-exam-score-report
+related: securities-exam-week-before
+---
+Knowing what happens at check-in takes a lot of the nerves out of the morning. FINRA exams and the NASAA exams (Series 63, 65 and 66) are both delivered through Prometric, so the day looks the same for all of them.
+
+## Getting there and checking in
+
+- **Arrive 30 minutes early.** FINRA asks for that to leave time for check-in. If you are late, you may only be let in if a seat is still free for your full exam time, so do not count on it.
+- **Bring one ID.** It must be valid, government-issued, and have your photo and signature. Expired IDs are not accepted.
+- **Match your name exactly.** The name on the ID has to be the exact name your exam is scheduled under. FINRA does not accept photocopies, faxes or electronic copies of an ID or name-change papers.
+- **Lock everything up.** You put personal items in an assigned locker. That includes your phone, watch, wallet and jewelry. Do not bring study materials to the test center at all.
+
+## In the testing room
+
+FINRA gives you what you need, and you return it at the end:
+
+- A four-function calculator
+- Erasable note boards with dry-erase markers
+
+::: rail box | Breaks
+FINRA says breaks are only for the restroom, and the exam timer does not pause. Plan water and bathroom trips before you start.
+:::
+
+Once the exam starts, write your dump sheet on the note board if you have one, then settle in. Read every question all the way through. Watch for words like "except," "not" and "most likely." One missed word can flip the answer.
+
+::: rail quote
+The nerves were worst for me right as the exam started, then faded as I worked through it. That is normal for everyone.
+-- Trevor J. Phillips
+:::
+
+**Pacing.** Know your time per question before you go in. The Series 7 gives you 3 hours 45 minutes for 125 questions. The SIE gives you 1 hour 45 minutes for 75. If a question stumps you, pick your best answer, flag it if you can, and come back at the end.
+
+**Changing answers.** In my experience, a lot of people who fail did not under-study. They second-guessed themselves and changed answers that were right. Only change one if you are sure, like when you misread the question.
+
+## If you test online
+
+FINRA exams can be taken online through Prometric's ProProctor.
+
+- Check in 30 minutes before your appointment.
+- You need a clean desk and no personal items. At check-in you show the proctor a 360-degree view of your workspace and room.
+- There is an onscreen calculator and a virtual notepad instead of a physical note board.
+- If you need an unscheduled break, tell the proctor first. The clock keeps running.
+- NASAA's Series 63, 65 and 66 are only offered online for candidates who need a testing accommodation.
+
+For my online exam, I had to pan my camera around the whole room, including under my desk and chair. I had to show behind my ears and turn my pockets inside out. There could be no noise and no one else around, or they could end your exam.
+
+## Getting your results
+
+- **At a test center** you see your result on screen shortly after you finish, and you get a printed report.
+- **Online** you see an unofficial pass or fail on screen. FINRA says official results are posted to its systems within three business days.
+- **If you pass,** that is all you get: FINRA does not give more scoring detail on a pass.
+- **If you fail,** the report shows your overall score and how you did in each topic section. Keep it. It is the best study tool you will have for the retake.
+
+> **If it did not go your way,** read [Failed a Securities Exam? Reading Your Score Report](/guides/failed-securities-exam-score-report) next. Plenty of people pass the second time.
+
+## Sources
+
+FINRA: [preparing for your test center appointment](https://www.finra.org/registration-exams-ce/qualification-exam/testcenter), [preparing for your online appointment](https://www.finra.org/registration-exams-ce/qualification-exams/testonline), [enrolling for an exam](https://www.finra.org/registration-exams-ce/qualification-exams/enroll), and the [SIE](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie) and [Series 7](https://www.finra.org/registration-exams-ce/qualification-exams/series7) exam pages. Checked December 2026.

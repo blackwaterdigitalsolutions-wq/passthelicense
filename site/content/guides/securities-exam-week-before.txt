@@ -1,0 +1,116 @@
+title: The Week Before Your Securities Exam (SIE, 6, 7, 63, 65, 66) | Pass the License
+h1: The Week Before Your Securities Exam
+mark: Week Before
+stage: Exam week
+step: 1
+order: 3
+updated: 2026-12-03
+summary: Light review, timed practice tests, your Prometric appointment and ID, and a night-before checklist for the SIE, Series 6, 7, 63, 65 and 66.
+description: The week before the SIE, Series 6, 7, 63, 65 or 66: light review, timed practice tests, confirm your Prometric appointment and ID, and a night-before checklist.
+quick: Do not try to relearn the outline. Work your weakest sections, take one or two full timed practice tests, confirm your Prometric appointment and ID early in the week, and keep the day before light so you show up rested.
+short: The week before your securities exam
+next: securities-exam-day-what-to-expect
+related: pass-securities-exam-second-try, how-to-get-securities-registered
+---
+The last seven days are about keeping what you know sharp, handling the logistics and showing up rested. This is the same approach I used before the SIE, the Series 7 and the Series 66.
+
+::: rail quote
+The nerves pick up the closer you get. For me they were worst right as the exam started, then faded as I worked through it. That is normal for everyone. The key is keeping them in check and trusting what you know.
+-- Trevor J. Phillips
+:::
+
+## Days 7 to 3: light review, not cramming
+
+- Look at your practice results by section and pick your two or three weakest. Spend most of your time there.
+- Review your notes and your dump sheet instead of rereading whole chapters.
+- Stop adding new books or courses this late.
+- Keep a normal sleep schedule. A late night of studying costs more than it gives back.
+
+The securities exams are built on published outlines, and the sections are weighted. On the Series 7, for example, one function is most of the exam. Put your time where the questions are. Our [topics page](/topics) breaks each exam into its sections so you can drill them one at a time.
+
+## Take timed practice tests from different sources
+
+This is the biggest thing I would tell anyone. I used four or five different question sources for every exam. When you only use one, you start memorizing how that source asks things instead of learning the material. Then the real exam words it another way and it feels new.
+
+- Take one or two full timed practice tests this week: the [SIE](/sie-practice-test), [Series 6](/series-6-practice-test), [Series 7](/series-7-practice-test), [Series 63](/series-63-practice-test), [Series 65](/series-65-practice-test) or [Series 66](/series-66-practice-test).
+- Review every miss, and every question you got right by guessing.
+- Watch the clock. The Series 7 gives you 3 hours 45 minutes for 125 questions. Know your pace before exam day.
+
+For the Series 66, give the law sections extra time. They were the hard part for me.
+
+## Confirm your appointment and ID
+
+Do this early in the week so there is time to fix a problem.
+
+- Log in to Prometric and check your date, time and test center, or your online appointment.
+- FINRA asks for one valid, unexpired, government-issued ID with your photo and signature.
+- The name on your ID must be the exact name your exam is scheduled under. FINRA says copies, faxes and electronic IDs are not accepted.
+- Read the cancellation and reschedule rules on your confirmation. Late changes can cost a fee.
+
+::: rail box | Sleep, food and water
+- Get on a normal sleep schedule this week so the night before is not your only good night.
+- Eat regular meals and plan a breakfast that sits well with you.
+- Drink water during the week and the morning of.
+:::
+
+## Test center or online?
+
+**At a test center:** plan to arrive 30 minutes early, which is what FINRA asks. Map the route ahead of time. Your phone, wallet and bag go in a locker, and you cannot bring study materials in.
+
+**Online:** FINRA exams can be taken online through Prometric's ProProctor. Run the system check this week on the same computer, connection and room you will use. You need a clean desk, a private room, and a 360-degree camera scan of your space at check-in. NASAA says the Series 63, 65 and 66 are only offered online for candidates who need a testing accommodation, so most people take those at a center.
+
+I took one of my exams online. Testing in person was smoother. Online, there were a lot of checks before I could start.
+
+## Build a short dump sheet
+
+A dump sheet is one page of the things you are most likely to blank on: formulas, numbers, deadlines and short lists. For the securities exams that might be yield and return formulas, margin numbers, options strategies and the key time limits in the rules.
+
+- Keep it to one page.
+- Use memory phrases you made up yourself.
+- Write it out from memory a few times this week until it is fast.
+
+> **The rules on writing it down.** You cannot bring notes in. At a test center FINRA gives you erasable note boards and a four-function calculator. Online exams use an onscreen calculator and a virtual notepad. Write your list only after the exam starts, and keep it short, because that time comes off your clock.
+
+## The day before
+
+Keep it very light. I looked over my dump sheet and then did things I enjoy. If you do not know something by now, the day before will not fix it.
+
+**Stop doing:** heavy studying, staying up late, and reading forum horror stories.
+
+::: wide printme
+## The night before: a one-page checklist
+
+### Documents
+
+- [ ] Government photo ID with signature, unexpired
+- [ ] Name on the ID matches your Prometric appointment exactly
+- [ ] Appointment confirmation with time and address, or online login details
+
+### Getting there
+
+- [ ] Route planned to arrive 30 minutes early
+- [ ] Plan for your phone and bag (locker)
+
+### If testing online
+
+- [ ] ProProctor system check passed on this computer and connection
+- [ ] Room private and quiet, desk cleared
+- [ ] Computer plugged in, other programs closed
+
+### Taking care of yourself
+
+- [ ] Good dinner and water
+- [ ] Alarm set, in bed at a normal time
+
+### Morning of
+
+- [ ] Light breakfast and water
+- [ ] Quick look at your dump sheet, no heavy studying
+- [ ] Documents checked before you leave
+
+Lay your stuff out, get some sleep and trust your prep.
+:::
+
+## Sources
+
+FINRA: [preparing for your test center appointment](https://www.finra.org/registration-exams-ce/qualification-exam/testcenter), [preparing for your online appointment](https://www.finra.org/registration-exams-ce/qualification-exams/testonline), and the [Series 7 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series7). FINRA [enrolling for an exam](https://www.finra.org/registration-exams-ce/qualification-exams/enroll) (NASAA exam online availability). Checked December 2026.

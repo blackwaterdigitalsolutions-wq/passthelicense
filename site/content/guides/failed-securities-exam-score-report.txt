@@ -1,0 +1,89 @@
+title: Failed a Securities Exam? Reading Your Score Report | Pass the License
+h1: Failed a Securities Exam? Reading Your Score Report
+mark: Score Report
+stage: After the exam
+step: 3
+order: 3
+updated: 2026-12-03
+summary: How to read a failed SIE, Series 6, 7, 63, 65 or 66 score report and turn the weak sections into a short study list.
+description: Failed the SIE, Series 6, 7, 63, 65 or 66? How to read your score report, what the section results mean, the retake wait, and how to build a short study list.
+quick: Keep your score report. It will not show the questions you missed, but it does show your overall score and how you did in each section. Circle the two or three weakest sections, weigh them by how many questions they carry, and study those first.
+short: Failed? Read your score report
+next: pass-securities-exam-second-try
+related: securities-exam-day-what-to-expect, securities-exam-week-before
+---
+A fail on a securities exam stings, especially if your firm is waiting on it. But it is not the end of anything. Plenty of reps needed more than one try, and the score report you just got is the most useful study tool you have right now.
+
+I have watched plenty of people fail their first try, and many of them passed easily the second time. What I tell them is the same thing I will tell you: don't beat yourself up. In my experience it is usually nerves, second guessing, or not trusting yourself, not a lack of studying.
+
+::: rail quote
+Someone I know failed the Series 66 on the first try. They went back, hit the areas they were not confident in with question banks and some light reading, and passed on the second try with no problem.
+-- Trevor J. Phillips
+:::
+
+## What to do first
+
+- **Keep the report.** Take a photo of it. You will build your whole plan from it.
+- **Write down what you remember** while it is fresh: topics that felt new, questions that confused you, whether you ran short on time.
+- **Take a day off.** A tired brain does not learn much.
+- **Talk to your firm if they sponsored you.** Ask what they need from you and when they want you to retest.
+
+**Avoid:** booking the first open date out of frustration, and buying a whole new course before you have looked at the report.
+
+## What the report shows
+
+For FINRA exams (SIE, Series 6, Series 7), FINRA says a failing report includes your overall score and your performance in each topic section. If you pass, you get no score detail at all, just the pass.
+
+- You see the result on screen shortly after you finish, and get a printed report at a test center.
+- Online, the on-screen result is unofficial. FINRA posts official results within three business days.
+- You will not see the questions you missed. The section results are what you have to work with.
+
+For the NASAA exams (Series 63, 65, 66), the results you get at the exam site are the results: NASAA says there is no other notification or certificate. NASAA also notes the parts of the exam are weighted differently, so you cannot average your section results to find your overall grade. Do not do the math. Just look for the low ones.
+
+::: rail box | What your score means
+**Close to passing:** you know most of it. Tighten two or three sections and work on test-day habits.
+
+**Well below:** fixable, but plan a full review with extra time on the weakest sections.
+
+Passing scores: SIE 70, Series 6 70, Series 7 72, Series 65 92 of 130, Series 66 73 of 100.
+:::
+
+## Turn the weak sections into a study list
+
+Not all weak sections matter the same. A weak score in a section with 91 questions costs you far more than one with 9. So weigh each weak spot by its size.
+
+1. List every section on your report with your result.
+2. Next to each, write how many questions it carries. FINRA and NASAA publish each exam's content outline with the question count for every section.
+3. Circle the two or three that are both weak **and** big. Those are your study list.
+4. Add one small section only if your score there was very low.
+
+On the Series 7, for example, the function on giving customers investment information, making recommendations, transferring assets and keeping records is 91 of the 125 questions. If that one is weak, it is where your points are.
+
+On the Series 66, 45 of the 100 scored questions are laws, regulations and ethics. That was the hard part for me, and it is a common weak spot.
+
+## Check the retake wait
+
+You cannot retest right away.
+
+- **FINRA exams:** 30 days after a first or second failed attempt, and 180 days after a third in a row within two years. FINRA is cutting those to 15 and 60 days on January 19, 2027.
+- **NASAA exams:** 30 days after a first or second failed attempt, and 180 days after a third. For enrollments opened on or after January 4, 2027, the third-attempt wait drops to 60 days. There is no limit on attempts.
+
+Our [retake rules page](/exam-retake-rules#securities) keeps these current with the official sources.
+
+## Next
+
+Now build the plan: [How to Pass a Securities Exam on Your Second Try](/guides/pass-securities-exam-second-try) picks up from the study list you just made. To drill a single section, use the [topics page](/topics).
+
+::: wide printme
+## My study list
+
+- [ ] Score report saved
+- [ ] Every section listed with my result and its question count
+- [ ] Two or three weak and big sections circled
+- [ ] Retake wait checked and date picked
+- [ ] Firm told, if they sponsored me
+:::
+
+## Sources
+
+FINRA: [preparing for your test center appointment](https://www.finra.org/registration-exams-ce/qualification-exam/testcenter), [preparing for your online appointment](https://www.finra.org/registration-exams-ce/qualification-exams/testonline), [Rule 1210](https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210), the [waiting periods FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/waiting-periods-faq) and the [Series 7 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series7). NASAA: the [exam FAQ](https://www.nasaa.org/exams/exam-faqs/), the [waiting period update](https://www.nasaa.org/82113/nasaa-approves-updated-waiting-period-for-series-63-65-and-66-exam-retests/) and the [Series 66 outline](https://www.nasaa.org/wp-content/uploads/2023/02/Series-66-Outline-June-2023.pdf). Checked December 2026.
