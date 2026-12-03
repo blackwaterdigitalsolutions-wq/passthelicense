@@ -1,44 +1,83 @@
-title: Maine Life and Health Insurance License Guide
-h1: How to Get a Maine Life and Health Insurance License
+title: Maine Insurance and Securities License Guide
+h1: How to Get Licensed in Maine
 mark: Maine
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-28
-summary: The Maine path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Maine life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Maine's insurance exams are given by Pearson VUE at test centers; online exams ended in May 2025. Licensed producers complete 24 hours of continuing education every two years.
+updated: 2026-12-03
+summary: The Maine steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Maine: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Maine's insurance exams are given by Pearson VUE at test centers; online exams ended in May 2025. Licensed producers complete 24 hours of continuing education every two years. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Maine license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Maine. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Maine, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
 
-We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) before you buy a course.
+### 1. Pre-licensing education
 
-## 2. The state exam
+We did not find a Life and Health pre-licensing rule on the pages we checked. Confirm it on the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) before you buy a course.
+
+### 2. The state exam
 
 - **Exam provider:** Pearson VUE, at a test center. Online exam registrations ended May 10, 2025. ([source](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information))
 - **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122000.pdf))
 - **Retakes:** Wait one day before scheduling a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122000.pdf))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
-We did not find a fingerprint rule on the pages we checked. Ask the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) what your application needs.
+We did not find a Life and Health fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) whether this application needs new prints.
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **License fee:** The resident producer application and license fee is $25. Pass the exam first, then apply electronically or send a paper application to the Bureau of Insurance. ([source](https://www.maine.gov/pfr/insurance/frequently-asked-questions/producers))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 24 credit hours every 2 years, including at least 3 in ethics. ([source](https://www.maine.gov/pfr/insurance/frequently-asked-questions/ce-for-producers-consultants))
 - **How to renew:** Maine renews resident producer licenses automatically on the first business day after the continuing education due date, as long as your continuing education is complete. There is no separate renewal application to file. ([source](https://www.maine.gov/pfr/insurance/frequently-asked-questions/producers))
 
-## Practice for the Maine exam
+## Property and Casualty license
 
-Practice with Maine state law questions in the [Maine Life and Health practice exam](/states/maine-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Maine's insurance exams are given by Pearson VUE at test centers; online exams ended in May 2025. Licensed producers complete 24 hours of continuing education every two years.
+
+### 1. Pre-licensing education
+
+We did not find a Property and Casualty pre-licensing rule on the pages we checked. Confirm it on the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) before you buy a course.
+
+### 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a test center. Online exam registrations ended May 10, 2025. ([source](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122000.pdf))
+- **Retakes:** Wait one day before scheduling a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122000.pdf))
+
+### 3. Fingerprints and background check
+
+We did not find a Property and Casualty fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information) whether this application needs new prints.
+
+### 4. Apply for the license
+
+Apply through the [Maine Bureau of Insurance](https://www.maine.gov/pfr/insurance/licensees/individuals-business-entities/ce-exam-information), usually online.
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 24 credit hours every 2 years, including at least 3 in ethics. ([source](https://www.maine.gov/pfr/insurance/frequently-asked-questions/ce-for-producers-consultants))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Maine as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Maine securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Maine exams
+
+Practice with Maine state law questions in the [Maine Life and Health practice exam](/states/maine-life-and-health-practice-exam) or the [Maine Property and Casualty practice exam](/states/maine-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
@@ -46,3 +85,8 @@ Practice with Maine state law questions in the [Maine Life and Health practice e
 - [Pearson VUE, Maine Insurance Licensing Candidate Handbook (Mar 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122000.pdf)
 - [Maine Bureau of Insurance, CE for Producers and Consultants FAQ](https://www.maine.gov/pfr/insurance/frequently-asked-questions/ce-for-producers-consultants)
 - [Maine Bureau of Insurance, Producers FAQs](https://www.maine.gov/pfr/insurance/frequently-asked-questions/producers)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)

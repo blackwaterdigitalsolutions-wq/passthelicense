@@ -1,50 +1,96 @@
-title: Missouri Life and Health Insurance License Guide
-h1: How to Get a Missouri Life and Health Insurance License
+title: Missouri Insurance and Securities License Guide
+h1: How to Get Licensed in Missouri
 mark: Missouri
 stage: Getting started
 group: state
-byline: sources
 order: 60
-updated: 2026-11-27
-summary: The Missouri path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Missouri life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Missouri has no pre-licensing education requirement, so you can go straight to the Pearson VUE exam. Scores are valid for one year.
+updated: 2026-12-03
+summary: The Missouri steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Missouri: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Missouri has no pre-licensing education requirement, so you can go straight to the Pearson VUE exam. Scores are valid for one year. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Missouri license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Missouri. Each fact links to the official page it came from, and the facts were checked on October 12, 2026. Rules and fees change, so confirm the details with the [Missouri Department of Commerce and Insurance](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Missouri, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 12, 2026 (Life and Health) and October 17, 2026 (Property and Casualty). Rules and fees change, so confirm the details with the [Missouri Department of Commerce and Insurance](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
+
+### 1. Pre-licensing education
 
 - **Pre-licensing education:** Not required. ([source](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements))
 
-## 2. The state exam
+### 2. The state exam
 
 - **Exam provider:** Pearson VUE. ([source](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements))
 - **Passing score:** 70 on a scaled score. The passing score is set by the Missouri Department of Insurance. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
 - **Exam length:** Life or accident and health alone: 2 hours. Combined life, accident and health: 3 hours. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
 - **Retakes:** Wait one day before scheduling a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
-We did not find a fingerprint rule on the pages we checked. Ask the [Missouri Department of Commerce and Insurance](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements) what your application needs.
+We did not find a Life and Health fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Missouri Department of Commerce and Insurance](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements) whether this application needs new prints.
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **Score valid for:** One year. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
 - **How to apply:** After passing the exam, submit the application through NIPR and pay the $100 fee. You must be 18 or older. ([source](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 16 hours every 2 years, including at least 3 hours of ethics. ([source](https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements))
 - **License term:** 2 years. ([source](https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements))
 
-## Practice for the Missouri exam
+## Property and Casualty license
 
-Practice with Missouri state law questions in the [Missouri Life and Health practice exam](/states/missouri-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Missouri does not require pre-licensing courses. The combined Pearson VUE property and casualty exam takes 3 hours and costs $40, and scores are valid for one year.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements))
+
+### 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements))
+- **Exam fee:** Property or casualty alone: $32. Combined property and casualty: $40. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
+- **Passing score:** 70 on a scaled score. The passing score is set by the Missouri Department of Insurance. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
+- **Exam length:** Property or casualty alone: 2 hours. Combined property and casualty: 3 hours. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
+- **Retakes:** Wait one day before scheduling a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
+
+### 3. Fingerprints and background check
+
+We did not find a Property and Casualty fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Missouri Department of Commerce and Insurance](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements) whether this application needs new prints.
+
+### 4. Apply for the license
+
+- **Application fee:** $100. ([source](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements))
+- **Score valid for:** One year. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf))
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 16 hours every 2 years, including at least 3 hours of ethics. ([source](https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Missouri as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Missouri securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Missouri exams
+
+Practice with Missouri state law questions in the [Missouri Life and Health practice exam](/states/missouri-life-and-health-practice-exam) or the [Missouri Property and Casualty practice exam](/states/missouri-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
 - [Missouri Department of Commerce and Insurance](https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements)
 - [Pearson VUE, Missouri Insurance Licensing Candidate Handbook (Mar 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122600.pdf)
 - [Missouri DCI, Agent/Producer Continuing Education Requirements](https://insurance.mo.gov/continuing-education/agent-producer-continuing-education-requirements)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)

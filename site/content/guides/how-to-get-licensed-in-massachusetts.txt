@@ -1,24 +1,25 @@
-title: Massachusetts Life and Health Insurance License Guide
-h1: How to Get a Massachusetts Life and Health Insurance License
+title: Massachusetts Insurance and Securities License Guide
+h1: How to Get Licensed in Massachusetts
 mark: Massachusetts
 stage: Getting started
 group: state
-byline: sources
 order: 60
-updated: 2026-11-27
-summary: The Massachusetts path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Massachusetts life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Massachusetts moved its insurance exams to Pearson VUE in July 2026. Each exam has a general section and a Massachusetts law section, and testing is in person only.
+updated: 2026-12-03
+summary: The Massachusetts steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Massachusetts: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Massachusetts moved its insurance exams to Pearson VUE in July 2026. Each exam has a general section and a Massachusetts law section, and testing is in person only. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Massachusetts license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Massachusetts. Each fact links to the official page it came from, and the facts were checked on October 8, 2026. Rules and fees change, so confirm the details with the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Massachusetts, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 8, 2026 (Life and Health) and October 17, 2026 (Property and Casualty). Rules and fees change, so confirm the details with the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
 
-We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education) before you buy a course.
+### 1. Pre-licensing education
 
-## 2. The state exam
+We did not find a Life and Health pre-licensing rule on the pages we checked. Confirm it on the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education) before you buy a course.
+
+### 2. The state exam
 
 - **Exam provider:** Pearson VUE, in person at a test center (no remote testing). ([source](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education))
 - **Exam fee:** $37 per exam (life, or accident and health). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
@@ -26,23 +27,68 @@ We did not find a pre-licensing rule on the pages we checked. Confirm it on the 
 - **Exam format:** Each exam has a general section (50 scored + 5 pretest questions) and a Massachusetts section (30 scored + 5 pretest questions). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
 - **Retakes:** Reapply and pay a new exam fee after a failed attempt. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
-We did not find a fingerprint rule on the pages we checked. Ask the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education) what your application needs.
+We did not find a Life and Health fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education) whether this application needs new prints.
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 Apply through the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education), usually online.
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 60 credits, including 3 ethics, for your first renewal. Then 45 credits, including 3 ethics, every 3 years. ([source](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education))
 
-## Practice for the Massachusetts exam
+## Property and Casualty license
 
-Practice with Massachusetts state law questions in the [Massachusetts Life and Health practice exam](/states/massachusetts-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Massachusetts gives property and casualty as separate Pearson VUE exams, $37 each, taken in person only. Each has 50 general and 30 Massachusetts scored questions, and you need a 70 to pass.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. Under M.G.L. c. 175, section 162L, prelicensing coursework is no longer required of individuals seeking licensure as insurance producers. ([source](https://www.mass.gov/doc/the-candidate-licensing-handbook/download))
+
+### 2. The state exam
+
+- **Exam provider:** Pearson VUE, in person at a test center (no remote testing). ([source](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education))
+- **Exam fee:** $37 per exam (property, or casualty). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
+- **Passing score:** 70 on a scaled score. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
+- **Exam format:** Each exam has a general section (50 scored + 5 pretest questions) and a Massachusetts section (30 scored + 5 pretest questions). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
+- **Retakes:** Reapply and pay a new exam fee after a failed attempt. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf))
+
+### 3. Fingerprints and background check
+
+We did not find a Property and Casualty fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education) whether this application needs new prints.
+
+### 4. Apply for the license
+
+Apply through the [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education), usually online.
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 60 credits, including 3 ethics, for your first renewal. Then 45 credits, including 3 ethics, every 3 years. ([source](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Massachusetts as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Massachusetts securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Massachusetts exams
+
+Practice with Massachusetts state law questions in the [Massachusetts Life and Health practice exam](/states/massachusetts-life-and-health-practice-exam) or the [Massachusetts Property and Casualty practice exam](/states/massachusetts-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
 - [Massachusetts Division of Insurance](https://www.mass.gov/info-details/insurance-examinations-and-continuing-education)
 - [Pearson VUE, Massachusetts Division of Insurance Candidate Handbook (Jun 2026)](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122300.pdf)
+- [Massachusetts Division of Insurance, Licensing Information Bulletin](https://www.mass.gov/doc/the-candidate-licensing-handbook/download)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)
