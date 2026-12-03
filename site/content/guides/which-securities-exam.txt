@@ -1,0 +1,84 @@
+title: Which Securities Exam Do You Need? SIE, 6, 7, 63, 65, 66 | Pass the License
+h1: Which Securities Exam Do You Need?
+mark: Which Exam?
+stage: Getting started
+order: 5
+updated: 2026-12-03
+summary: Match the job you want to the securities exams it takes: the SIE, Series 6, Series 7, Series 63, Series 65 and Series 66, and the order to take them.
+description: Which securities exam do you need? Match your job to the SIE, Series 6, 7, 63, 65 or 66, see which need a firm sponsor, and the order most people take them.
+quick: Almost everyone starts with the SIE. Then it depends on the job. Selling mutual funds and annuities through a firm is the Series 6. Selling stocks, bonds and everything else is the Series 7. Most states also want a state law exam, the Series 63, or the Series 66 if you will also give advice. Advice only is the Series 65.
+cover: photo
+short: Which securities exam
+next: how-to-get-securities-registered
+related: sie-vs-series-6, series-65-vs-series-66, which-insurance-license-first
+---
+There are six securities exams most people run into, and the names do not tell you much. The good news is you never need all six. Start from the job you want, and the exams follow from it.
+
+## Start with the job, not the exam
+
+::: rail box | The six exams
+@@html
+<table>
+<tr><th>Exam</th><th>Run by</th><th>Firm needed to sit</th></tr>
+<tr><td>SIE</td><td>FINRA</td><td>No</td></tr>
+<tr><td>Series 6</td><td>FINRA</td><td>Yes</td></tr>
+<tr><td>Series 7</td><td>FINRA</td><td>Yes</td></tr>
+<tr><td>Series 63</td><td>NASAA</td><td>No</td></tr>
+<tr><td>Series 65</td><td>NASAA</td><td>No</td></tr>
+<tr><td>Series 66</td><td>NASAA</td><td>No (but needs the Series 7)</td></tr>
+</table>
+@@
+From FINRA's exam pages and NASAA's exam FAQ, checked December 2026.
+:::
+
+**You want to sell mutual funds, variable annuities or 529 plans.** You need the SIE and the Series 6, plus the Series 63 in most states. The firm sponsors you for the Series 6.
+
+**You want to sell stocks, bonds, options and the full range of products.** That is the Series 7 with the SIE, and usually the Series 63. This is the broadest rep license, and it opens the door to the Series 66 later.
+
+**You want to give investment advice for a fee.** That is the investment adviser representative role. The Series 65 is the standalone exam for it, and you do not need a firm to sit for it.
+
+**You want to do both: sell through a broker-dealer and give advice.** The common path is the SIE, the Series 7 and the Series 66. The 66 covers both the agent and the adviser state law, so it can replace taking the 63 and the 65 separately. It only works with the Series 7.
+
+**You are not sure yet.** Take the SIE. It is the one exam everyone needs, you can take it without a firm, and a pass is good for four years. It also shows a hiring manager you are serious.
+
+## The order most people take them
+
+1. **SIE** on your own, before or right after you are hired.
+2. **Series 6 or Series 7** once a firm sponsors you.
+3. **Series 63, 65 or 66**, depending on the role.
+
+My order was Life and Health, Property and Casualty, the SIE, the Series 7, then the Series 66. The Series 66 was the hardest of them all for me, mostly because of the law sections.
+
+::: rail quote
+I studied about three weeks for the SIE, and it felt faster to get through than the insurance exams did.
+-- Trevor J. Phillips
+:::
+
+## How big is each exam?
+
+- **SIE:** 75 questions, 1 hour 45 minutes, 70 to pass.
+- **Series 6:** 50 questions, 1 hour 30 minutes, 70 to pass.
+- **Series 7:** 125 questions, 3 hours 45 minutes, 72 to pass.
+- **Series 65:** 130 scored questions plus 10 unscored, 3 hours, 92 correct to pass.
+- **Series 66:** 100 scored questions plus 10 unscored, 2 hours 30 minutes, 73 correct to pass.
+
+For the Series 63, see the [Series 63 practice test](/series-63-practice-test) page for its current format.
+
+## A few things people get wrong
+
+- **"The SIE lets me sell."** It does not. FINRA says you need the SIE plus a qualification exam, and a firm, to be registered.
+- **"I can take the Series 7 now and find a firm later."** You cannot. The Series 6 and 7 need a firm to sponsor you before you can sit.
+- **"The 66 replaces the 7."** It does not. The Series 7 is a corequisite of the Series 66, so the 66 is only useful with the 7.
+- **"I need every exam."** You do not. Your job decides which ones, and most paths need three or four.
+
+> **Bottom line.** Take the SIE now if you are unsure. Pick the 6 or the 7 based on what you will sell, and add the 63, 65 or 66 based on whether you will also give advice. When in doubt, ask the firm that is hiring you which exams they sponsor.
+
+## Next steps
+
+- Read the full path in [How to Get Registered for Securities, Step by Step](/guides/how-to-get-securities-registered).
+- Compare two exams side by side: [SIE vs Series 6](/guides/sie-vs-series-6) and [Series 65 vs Series 66](/guides/series-65-vs-series-66).
+- Try a free practice test: [SIE](/sie-practice-test), [Series 6](/series-6-practice-test), [Series 7](/series-7-practice-test), [Series 65](/series-65-practice-test) or [Series 66](/series-66-practice-test).
+
+## Sources
+
+FINRA: the [SIE](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie), [Series 6](https://www.finra.org/registration-exams-ce/qualification-exams/series6), [Series 7](https://www.finra.org/registration-exams-ce/qualification-exams/series7), [Series 65](https://www.finra.org/registration-exams-ce/qualification-exams/series65) and [Series 66](https://www.finra.org/registration-exams-ce/qualification-exams/series66) exam pages, and the [qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq). NASAA: the [exam FAQ](https://www.nasaa.org/exams/exam-faqs/). Checked December 2026.
