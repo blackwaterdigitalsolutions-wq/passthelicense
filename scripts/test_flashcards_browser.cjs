@@ -41,7 +41,7 @@ const DECK=origin+'/flashcards/life-health.html';
   assert.match(await text('.fc-pick:has(input[value="all"]) small'),/15 cards/);
   assert.deepEqual(await page.locator('.fc-group').allTextContents(),['Life','Health']);
   assert.ok(await page.locator('.ad-slot[data-ad="cards-below"]').count()===1,'one ad placeholder');
-  assert.equal(await page.locator('.ad-slot[data-ad="cards-below"]').isVisible(),false,'ad placeholder stays hidden');
+  assert.equal(await page.locator('.ad-slot[data-ad="cards-below"] ins.adsbygoogle[data-ad-slot="7357786153"]').count(),1,'ad slot holds the unit (#1117)');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'no sideways scroll on setup');
   assert.equal(await page.locator('.fc-resume').count(),0,'no resume banner on a first visit');
 

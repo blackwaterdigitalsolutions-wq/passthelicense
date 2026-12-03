@@ -522,6 +522,18 @@
       if(v==='quiz')quizToTop(); else if(top<0||top>window.innerHeight*0.5) root.scrollIntoView({block:'start'});
       if(v==='setup')focus($('[data-act="resume"]')||$('[data-act="start"]'));
       else if(v==='results')focus(r('rtitle'));
+      if(v==='results')fillResultsAd();
+    }
+    // Issue #1117: the results ad unit goes in only once the results screen is showing, so it has a width.
+    function fillResultsAd(){
+      var slot=$('[data-v="results"] .ad-slot'),cfg=window.PTL_AD;
+      if(!slot||!cfg||slot.querySelector('ins'))return;
+      var ins=document.createElement('ins');
+      ins.className='adsbygoogle';ins.style.display='block';
+      ins.setAttribute('data-ad-client',cfg.client);ins.setAttribute('data-ad-slot',cfg.slot);
+      ins.setAttribute('data-ad-format','auto');ins.setAttribute('data-full-width-responsive','true');
+      slot.appendChild(ins);
+      try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
     }
     // questions on this page that are in the saved missed list
     function savedPool(){

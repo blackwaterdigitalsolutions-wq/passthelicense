@@ -275,7 +275,8 @@ section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .prose p,.prose ul{margin:0 0 12px}
 .brand-card{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:4px 0 14px}
 .muted{color:var(--muted)}
-.ad-slot{display:none}
+.ad-slot{display:block;margin:24px 0;overflow:hidden;clear:both}
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none}
 .note{color:var(--muted);font-size:15px;margin-top:14px}
 
 /* states: rows that start with a filled bubble holding the state code */

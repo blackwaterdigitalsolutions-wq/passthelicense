@@ -24,6 +24,8 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
  await page.locator('[data-act=start]').click();
  await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
  await page.locator('[data-v=results]').waitFor({state:'visible'});
+ // Issue #1117: the results ad unit goes in when the results screen opens, once.
+ assert.equal(await page.locator('[data-ad=results] ins.adsbygoogle[data-ad-slot="7357786153"]').count(),1,'results ad unit filled on open');
  await page.emulateMedia({media:'print'});
  const result=await page.evaluate(()=>{
    const visible=s=>getComputedStyle(document.querySelector(s)).display!=='none';

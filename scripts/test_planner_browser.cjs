@@ -146,10 +146,10 @@ const inDays = n => { const d = new Date(); return ymd(new Date(d.getFullYear(),
   assert.ok(await page.locator('footer a[href="/study-plan"]').count() >= 1);
   assert.ok(await page.locator('nav.main a[href="/study-plan"]').count() >= 1);
 
-  // Issue #1117: one hidden ad placeholder below the generator; ads.txt untouched.
+  // Issue #1117: one ad slot below the generator, holding the responsive unit; ads.txt untouched.
   await go('/study-plan.html');
   assert.equal(await page.locator('.ad-slot').count(), 1);
-  assert.equal(await page.locator('.ad-slot[data-ad="plan-below"]').isVisible(), false);
+  assert.equal(await page.locator('.ad-slot[data-ad="plan-below"] ins.adsbygoogle[data-ad-slot="7357786153"]').count(), 1);
   assert.deepEqual(errors, []);
   await browser.close();
   console.log('planner browser tests OK');
