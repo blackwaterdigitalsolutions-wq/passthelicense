@@ -20,9 +20,12 @@ An exam on the shared engine (a config entry plus question banks, no new templat
                       Explanation, Source, Source URL, Source Type)
     state_bank        state-run only: state bank CSV (ID, State, Topic, Question, Choice A-D, Answer,
                       Explanation, Source, Source URL, Source Type); IDs look like <prefix>-<ST>-001
-    sections          optional {code: name} for the general bank's Section column
-    facts             {questions, minutes, passing_score, vendor}; state-run exams may also give
-                      per-state facts later
+    sections          optional {code: {name, count}}: the general bank's Section codes and how many scored
+                      questions each has on the real exam. Without sections the general bank is one section,
+                      GEN, with every general question.
+    facts             {questions, minutes, passing_score, vendor}; questions is the scored total. State-run
+                      exams also give state_questions, the scored state portion. Section counts plus
+                      state_questions must add up to questions.
     source_url        official page the facts come from (https)
     live              false until the exam launches; a hidden exam is built noindex and unlinked
 
@@ -79,10 +82,10 @@ def load_general(data_dir, x):
             continue
         if not re.fullmatch(re.escape(x['prefix']) + r'-\d{3}', row.get('ID', '')):
             _fail(f'{x["slug"]}: ID {row.get("ID")!r} in {x["bank"]} must look like {x["prefix"]}-001')
-        sec = row.get('Section', '')
-        if x.get('sections') and sec not in x['sections']:
-            _fail(f'{x["slug"]}: {row["ID"]} has Section {sec!r}, not one of {sorted(x["sections"])}')
-        out.append(_question(row, path, x['name'], sec))
+        sec = row.get('Section', '') if x.get('sections') else 'GEN'
+        if sec not in x['functions']:
+            _fail(f'{x["slug"]}: {row["ID"]} has Section {sec!r}, not one of {sorted(x["functions"])}')
+        out.append(_question(row, path, 'General', sec))
     return out
 
 
@@ -102,9 +105,31 @@ def load_states(data_dir, x):
             _fail(f'{x["slug"]}: {row.get("ID")} has unknown State {st!r}')
         if not re.fullmatch(re.escape(x['prefix']) + '-' + st + r'-\d{3}', row.get('ID', '')):
             _fail(f'{x["slug"]}: ID {row.get("ID")!r} in {x["state_bank"]} must look like {x["prefix"]}-{st}-001')
-        q = _question(row, path, x['name'], row.get('Topic', ''))
+        if not row.get('Topic'):
+            _fail(f'{x["slug"]}: {row.get("ID")} needs a Topic')
+        q = _question(row, path, '', row['Topic'])
         q['state'] = st
         out.setdefault(st, []).append(q)
+    return out
+
+
+def _functions(x):
+    """The general bank's scored sections, {code: {name, count}}, checked against facts.questions."""
+    facts = x['facts']
+    state_n = facts.get('state_questions', 0) if x['kind'] == 'state-run' else 0
+    if x['kind'] == 'state-run' and not isinstance(facts.get('state_questions'), int):
+        _fail(f'exam {x["slug"]}: a state-run exam needs facts.state_questions (the scored state portion)')
+    if not isinstance(facts['questions'], int) or facts['questions'] <= state_n:
+        _fail(f'exam {x["slug"]}: facts.questions must be a whole number above the state portion')
+    if not x.get('sections'):
+        return {'GEN': {'name': 'General', 'count': facts['questions'] - state_n}}
+    out = {}
+    for code, sdef in x['sections'].items():
+        if not isinstance(sdef, dict) or not sdef.get('name') or not isinstance(sdef.get('count'), int) or sdef['count'] < 1:
+            _fail(f'exam {x["slug"]}: section {code} needs a name and a scored count')
+        out[code] = {'name': sdef['name'], 'count': sdef['count']}
+    if sum(v['count'] for v in out.values()) + state_n != facts['questions']:
+        _fail(f'exam {x["slug"]}: section counts plus the state portion must add up to facts.questions')
     return out
 
 
@@ -155,6 +180,7 @@ def load(content_dir, data_dir, credential_keys):
         if not str(x['source_url']).startswith('https://'):
             _fail(f'exam {x["slug"]}: source_url must be an https link')
         x = dict(x, live=bool(x.get('live')), page=x['slug'] + '-practice-test.html')
+        x['functions'] = _functions(x)
         x['qs'] = load_general(data_dir, x)
         x['states'] = load_states(data_dir, x)
         if x['live'] and not x['qs']:

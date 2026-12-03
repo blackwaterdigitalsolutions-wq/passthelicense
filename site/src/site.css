@@ -1493,3 +1493,35 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
   .cs .fig-grp b{display:inline;color:#1d2b6b!important}
   .cs .fig-grp b::after{content:": "}
 }
+/* Shared exam pages (issue #1132): field icon, progress and weak spots (filled by the progress script) */
+.exam-title{display:flex;align-items:center;gap:14px}
+.exam-title h1{margin:10px 0 12px}
+.field-icon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--hl);color:#1d2b6b}
+.prog{margin:24px 0;padding:22px 24px;border:1px solid #f0dd7a;border-radius:14px;background:#fff8d1;color:#141b3d}
+.prog[hidden]{display:none}
+.prog .muted{color:#525b78}
+.prog-top{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
+.prog-main{flex:1 1 280px;display:flex;flex-direction:column;gap:10px}
+.prog-h{font-family:var(--head);font-size:24px;margin:0}
+.prog-row{display:flex;align-items:center;gap:12px}
+.prog-bar{flex:1 1 auto;height:10px;border-radius:999px;background:#fff;border:1px solid #f0dd7a;overflow:hidden}
+.prog-bar span{display:block;height:100%;background:#1d2b6b}
+.prog-bar.weak{background:#fde8e6;border-color:#f3c3be}
+.prog-bar.weak span{background:#c42d24}
+.prog-stats{display:flex;gap:12px}
+.prog-stat{background:#fff;border:1px solid #f0dd7a;border-radius:10px;padding:8px 16px;text-align:center}
+.prog-stat p{margin:0}
+.prog-stat .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#525b78}
+.prog-stat .val{font-family:var(--head);font-size:24px;font-weight:800}
+.prog .btn{background:#1d2b6b;border-color:#1d2b6b;color:#fff}
+.prog .btn.ghost{background:transparent;color:#1d2b6b}
+.prog-weak{margin-top:20px;padding:18px 20px;background:#fff;border:1px solid #f0dd7a;border-radius:12px}
+.prog-weak h3{margin:0 0 4px;font-size:17px}
+.prog-weak>p{margin:0 0 12px;font-size:14px}
+.prog-weak-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
+.prog-weak-list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px}
+.prog-topic{flex:0 0 220px}
+.prog-weak-list .prog-bar{flex:1 1 140px}
+.prog-weak-list a{color:#2a43c0;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:600px){.prog{padding:18px}.prog-topic{flex-basis:100%}.prog-stats{width:100%}.prog-stat{flex:1 1 0}}
+.practice-focus{font-weight:700}

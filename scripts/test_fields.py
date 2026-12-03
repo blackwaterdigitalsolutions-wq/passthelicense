@@ -47,12 +47,12 @@ def fails(tmp, needle):
 
 
 NAT = {'slug': 'part-107', 'field': 'aviation', 'name': 'FAA Part 107', 'desc': 'Remote pilot.', 'kind': 'national',
-       'prefix': 'P107', 'bank': 'P107_Bank.csv', 'sections': {'F1': 'Regulations'},
+       'prefix': 'P107', 'bank': 'P107_Bank.csv', 'sections': {'F1': {'name': 'Regulations', 'count': 60}},
        'facts': {'questions': 60, 'minutes': 120, 'passing_score': 70, 'vendor': 'PSI'},
        'source_url': 'https://www.faa.gov/uas'}
 RUN = {'slug': 'cdl-general', 'field': 'aviation', 'name': 'CDL General Knowledge', 'desc': 'x', 'kind': 'state-run',
        'prefix': 'CDL', 'bank': 'CDL_Bank.csv', 'state_bank': 'CDL_State.csv',
-       'facts': {'questions': 50, 'minutes': 60, 'passing_score': 80, 'vendor': 'State DMV'},
+       'facts': {'questions': 50, 'state_questions': 10, 'minutes': 60, 'passing_score': 80, 'vendor': 'State DMV'},
        'source_url': 'https://www.fmcsa.dot.gov/'}
 
 tmp = tempfile.mkdtemp(prefix='ptl-fields-')
@@ -81,6 +81,7 @@ try:
     open(os.path.join(tmp, 'data', 'CDL_State.csv'), 'w').write(SHEAD + 'CDL-TX-001,TX,Licensing' + ROW + 'CDL-WV-001,WV,Fees' + ROW)
     fl, ex = load(tmp)
     check('state-run exam loads states', sorted(ex[0]['states']) == ['TX', 'WV'])
+    check('no sections means one GEN section of the general portion', ex[0]['functions'] == {'GEN': {'name': 'General', 'count': 40}})
 
     # 4. Bad entries stop the build with a plain message.
     registry(tmp, [dict(RUN, state_bank='')]);                check('state-run needs state bank', fails(tmp, 'needs a state_bank'))
@@ -98,6 +99,8 @@ try:
     check('ID must match prefix', fails(tmp, 'must look like P107-001'))
     open(os.path.join(tmp, 'data', 'P107_Bank.csv'), 'w').write(HEAD + 'P107-001,F9' + ROW)
     check('section must be declared', fails(tmp, 'Section'))
+    registry(tmp, [dict(NAT, sections={'F1': {'name': 'Regs', 'count': 10}})]); check('counts add up', fails(tmp, 'add up'))
+    registry(tmp, [dict(RUN, facts=dict(RUN['facts'], state_questions=None))]); check('state portion required', fails(tmp, 'state_questions'))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 

@@ -1,0 +1,26 @@
+<div class="wrap study-layout" data-study-layout="test">
+  <div class="study-main">
+    {rail_skip}
+  <div class="page-head exam-head">
+    {crumbs}
+    <div class="exam-title">{icon}<h1>{h1}</h1></div>
+    <p class="lede">{lede}</p>
+    {byline}
+  </div>
+  <section class="prog" data-progress data-exam="{exam}" data-pass="{passing}" data-topics="{topics}" aria-label="Your progress" hidden></section>
+  {quiz}
+  <div class="ad-slot" data-ad="test-below"></div>
+  <section class="block narrow" id="exam-facts">
+    <h2>{name} at a glance</h2>
+    <dl class="facts glance">{facts}</dl>
+    <p class="note">Exam facts from the <a href="{source_url}" target="_blank" rel="noopener">official exam page</a>. Always confirm with the exam provider before you test.</p>
+  </section>
+  <section class="block narrow" id="sections">
+    <h2>What the exam covers</h2>
+    <p class="sub">{covers_sub}</p>
+    <div class="tlist fnlist">{functions}</div>
+  </section>
+  {state_block}
+  </div>
+  {rail}
+</div>
