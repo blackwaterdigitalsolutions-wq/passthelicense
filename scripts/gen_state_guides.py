@@ -79,6 +79,7 @@ SEC_SOURCES = [
     ('FINRA, Series 63 exam', 'https://www.finra.org/registration-exams-ce/qualification-exams/series63'),
     ('NASAA, Exam FAQs', 'https://www.nasaa.org/exams/exam-faqs/'),
     ('NASAA, Contact your regulator', 'https://www.nasaa.org/contact-your-regulator/'),
+    ('FINRA, Series 7 exam', 'https://www.finra.org/registration-exams-ce/qualification-exams/series7'),
 ]
 
 
@@ -87,7 +88,7 @@ def securities(nm):
         f"Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in {nm} as everywhere else.",
         '',
         f"- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source]({SEC_SOURCES[0][1]}))",
-        f"- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source]({SEC_SOURCES[0][1]}))",
+        f"- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source]({SEC_SOURCES[5][1]}))",
         f"- **State law exam:** most states require the Series 63 for people who will sell securities. ([source]({SEC_SOURCES[1][1]})) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source]({SEC_SOURCES[3][1]}))",
         f"- **{nm} securities regulator:** find it on NASAA's [contact your regulator]({SEC_SOURCES[4][1]}) page. Your firm handles the registration filing.",
         '',
