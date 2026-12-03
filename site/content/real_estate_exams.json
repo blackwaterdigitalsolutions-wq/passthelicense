@@ -254,7 +254,7 @@
   },
   "KY": {
    "name": "Kentucky",
-   "license_name": "Sales Associate",
+   "license_name": "Sales associate",
    "vendor": "PSI",
    "shape": "National + state",
    "vendor_status": "confirmed",
@@ -282,7 +282,7 @@
   },
   "ME": {
    "name": "Maine",
-   "license_name": "Sales Agent",
+   "license_name": "Sales agent",
    "vendor": "Pearson VUE",
    "shape": "National + state",
    "vendor_status": "confirmed",
@@ -450,7 +450,7 @@
   },
   "NM": {
    "name": "New Mexico",
-   "license_name": "Associate Broker",
+   "license_name": "Associate broker",
    "vendor": "PSI",
    "shape": "National + state",
    "vendor_status": "confirmed",
@@ -520,7 +520,7 @@
   },
   "OK": {
    "name": "Oklahoma",
-   "license_name": "Sales Associate",
+   "license_name": "Sales associate",
    "vendor": "Pearson VUE",
    "shape": "National + state",
    "vendor_status": "confirmed",
@@ -590,7 +590,7 @@
   },
   "SD": {
    "name": "South Dakota",
-   "license_name": "Broker Associate",
+   "license_name": "Broker associate",
    "vendor": "PSI",
    "shape": "National + state",
    "vendor_status": "confirmed",
@@ -604,7 +604,7 @@
   },
   "TN": {
    "name": "Tennessee",
-   "license_name": "Affiliate Broker",
+   "license_name": "Affiliate broker",
    "vendor": "PSI",
    "shape": "National + state",
    "vendor_status": "confirmed",
@@ -632,7 +632,7 @@
   },
   "UT": {
    "name": "Utah",
-   "license_name": "Sales Agent",
+   "license_name": "Sales agent",
    "vendor": "Pearson VUE",
    "shape": "National + state",
    "vendor_status": "confirmed",
