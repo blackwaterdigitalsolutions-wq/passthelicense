@@ -14,6 +14,7 @@ A guide is one plain-text file in content/guides/<slug>.txt:
     description: meta description
     quick: the quick answer, 2-3 sentences
     cover: thumbnail picture from guide_thumbs, e.g. photo for the author photo (optional)
+    track: insurance | securities | real-estate | general (optional; see track_for, issue #1064)
     short: short title for the PDF footer (optional)
     next: slug of the next guide (optional)
     related: slug, slug (optional)
@@ -36,6 +37,26 @@ are placeholders for Trevor's edits; a live guide may not contain any.
 import html, re, datetime
 
 STAGES = ['Getting started', 'Studying', 'Exam week', 'After the exam']
+TRACKS = {'insurance': 'Insurance', 'securities': 'Securities', 'real-estate': 'Real estate'}  # 'general' shows under every track
+
+
+def track_for(g):
+    """Which exam family a guide belongs to, for the guides hub toggle (issue #1064). A 'track:' line wins; otherwise
+    it comes from the slug, so existing guides (and their PDFs, which hash the file) need no edit. New guides should
+    put the family in the slug (insurance, securities, real-estate, sie-, series-) or set 'track:'."""
+    t = (g.get('track') or '').strip().lower()
+    if t:
+        if t not in TRACKS and t != 'general':
+            raise SystemExit(f"Guide {g.get('slug', '?')}: track must be one of {sorted(TRACKS) + ['general']}")
+        return t
+    slug = g.get('slug', '')
+    if g.get('group') == 'state' or 'insurance' in slug or slug in ('life-health-vs-property-casualty',):
+        return 'insurance'
+    if 'securit' in slug or slug.startswith(('sie-', 'series-')):
+        return 'securities'
+    if 'real-estate' in slug:
+        return 'real-estate'
+    return 'general'
 TIMELINE = ['The week before', 'Exam day', 'If you failed', 'Second try']
 REQUIRED = ('title', 'stage', 'updated', 'summary', 'description', 'quick')
 

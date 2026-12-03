@@ -617,6 +617,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/study-layout.js"></script>\n'
     if 'data-planner' in body:  # study plan generator (issue #848); the plan data loads from the page itself
         qjs += f'<script defer src="{p}assets/plan-data.js"></script>\n<script defer src="{p}assets/planner.js"></script>\n'
+    if 'data-guides-hub' in body:  # guides hub track toggle (issue #1064)
+        qjs += f'<script defer src="{p}assets/guides-hub.js"></script>\n'
     if 'data-glossary' in body:  # search, exam filter and the A-Z / By topic switch (issue #467)
         qjs += f'<script defer src="{p}assets/glossary.js"></script>\n'
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
@@ -1936,7 +1938,7 @@ def _guide_row(g):
     kick = f"Step {step} &middot; {e(guide_format.TIMELINE[step - 1])}" if 1 <= step <= len(guide_format.TIMELINE) else e(g['stage'])
     mins = max(1, round(guide_format.word_count(g) / 220))
     meta = f'{mins} min read' + (' &middot; Printable PDF' if g.get('pdf_ok') else '')
-    return (f'<li><a class="gf-row" href="../{g["page"]}"><span class="gf-thumb">{guide_thumbs.thumb(guide_thumbs.kind_for(g), "meet")}</span>'
+    return (f'<li data-track="{guide_format.track_for(g)}"><a class="gf-row" href="../{g["page"]}"><span class="gf-thumb">{guide_thumbs.thumb(guide_thumbs.kind_for(g), "meet")}</span>'
             f'<span class="gf-text"><span class="gf-kick">{kick}</span><h3>{e(g["h1"])}</h3><span class="gf-sum">{e(g["summary"])}</span>'
             f'<span class="gf-meta">{meta}</span></span></a></li>')
 
@@ -1944,28 +1946,46 @@ _stages = ''
 for _si, st in enumerate(GUIDE_STAGES):
     gs = sorted((g for g in LISTED_GUIDES if g['stage'] == st and g.get('group') != 'state'), key=lambda g: (g['order'], g['h1']))
     if gs:  # stages with no guides stay hidden
-        _stages += (f'<section aria-labelledby="stage-{_si}"><h2 class="gf-stage" id="stage-{_si}">{e(st)}</h2>'
+        _stages += (f'<section class="gf-sec" aria-labelledby="stage-{_si}"><h2 class="gf-stage" id="stage-{_si}">{e(st)}</h2>'
                     '<ul class="gf-list">' + ''.join(_guide_row(g) for g in gs) + '</ul></section>')
 
 # Issue #844: one compact list for the how-to-get-licensed state guides (51 rows would bury the other guides)
 _state_gs = sorted((g for g in LISTED_GUIDES if g.get('group') == 'state'), key=lambda g: g['mark'])
 if _state_gs:
-    _stages += ('<section aria-labelledby="stage-states"><h2 class="gf-stage" id="stage-states">How to get licensed, by state</h2>'
+    _stages += ('<section class="gf-sec" data-track="insurance" aria-labelledby="stage-states"><h2 class="gf-stage" id="stage-states">How to get licensed, by state</h2>'
                 '<ul class="gf-states">' + ''.join(f'<li><a href="../{g["page"]}">{e(g["mark"])}</a></li>' for g in _state_gs) + '</ul></section>')
 
-# Side rail: the exam path (one stop per timeline step, linked to that step's guide), the author, and two tools.
-_by_step = {}
-for g in LISTED_GUIDES:
-    if g.get('step'): _by_step.setdefault(int(g['step']), g)
+# Issue #1064: guides belong to an exam family (guide_format.track_for). A toggle above the list (All, Insurance,
+# Securities, and Real estate once it has guides) filters the list, and the exam path in the rail follows it: one
+# path per family, the first family's shown by default and the others hidden until picked (guides-hub.js). With no
+# script every guide still shows and the first family's path is the one in the rail.
+_tracks = [t for t in guide_format.TRACKS if any(guide_format.track_for(g) == t for g in LISTED_GUIDES)]
+_toggle = ''
+if len(_tracks) > 1:
+    _toggle = ('<div class="gf-tracks" role="group" aria-label="Show guides for" data-guides-hub>'
+               '<button type="button" data-track="all" aria-pressed="true">All</button>' +
+               ''.join(f'<button type="button" data-track="{t}" aria-pressed="false">{e(guide_format.TRACKS[t])}</button>' for t in _tracks) +
+               '</div>')
+# Side rail: the exam path (one stop per timeline step, linked to that step's guide), the author, and the tools.
+_paths = ''
+for _ti, _t in enumerate(_tracks or ['general']):
+    _by_step = {}
+    for g in LISTED_GUIDES:
+        if g.get('step') and guide_format.track_for(g) in (_t, 'general'): _by_step.setdefault(int(g['step']), g)
+    _stops = ''
+    for i, name in enumerate(guide_format.TIMELINE, 1):
+        g = _by_step.get(i)
+        if g:
+            _mins = max(1, round(guide_format.word_count(g) / 220))
+            _stops += (f'<li><span class="n" aria-hidden="true">{i}</span><a href="../{g["page"]}"><b>{e(name)}</b>'
+                       f'<em>{_mins} min read</em></a></li>')
+    if _stops:
+        _paths += (f'<ol class="gf-path" data-track="{_t}"' + (' hidden' if _paths else '') + '>' + _stops + '</ol>')
 _path = ''
-for i, name in enumerate(guide_format.TIMELINE, 1):
-    g = _by_step.get(i)
-    if g:
-        _mins = max(1, round(guide_format.word_count(g) / 220))
-        _path += (f'<li><span class="n" aria-hidden="true">{i}</span><a href="../{g["page"]}"><b>{e(name)}</b>'
-                  f'<em>{_mins} min read</em></a></li>')
-if _path:
-    _path = f'<nav class="gf-block" aria-labelledby="path-h"><h2 class="gf-rh" id="path-h">Your exam path</h2><ol class="gf-path">{_path}</ol></nav>'
+if _paths:
+    _label = ''.join(f'<span class="gf-path-for" data-track="{t}"' + ('' if i == 0 else ' hidden') + f'>{e(guide_format.TRACKS[t])}</span>'
+                     for i, t in enumerate(_tracks)) if len(_tracks) > 1 else ''
+    _path = (f'<nav class="gf-block" aria-labelledby="path-h"><h2 class="gf-rh" id="path-h">Your exam path {_label}</h2>{_paths}</nav>')
 _byline = (f'<p class="gf-by">{_avatar("../", 44)}<span>Written by <strong>{e(GUIDE_AUTHOR["name"])}</strong><br>'
            f'<span class="muted">{GUIDE_AUTHOR["credential_html"]}</span></span></p>') if AUTHOR_LIVE else ''
 _author = (f'<section class="gf-block gf-author" aria-labelledby="author-h"><div><h2 class="gf-rh" id="author-h">About the author</h2>'
@@ -1979,7 +1999,7 @@ if GUIDES_LIVE:
         f'<li><a href="../{RETAKE_PAGE}">Retake rules</a><span>How long you wait to retest, for insurance by state and for securities exams, with sources.</span></li>'
         '<li><a href="../exams.html">Take a practice test</a><span>Free questions with an explanation for every answer.</span></li>'
         '</ul></section>')
-body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages, fields_text=FIELDS_TEXT,
+body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_toggle + _stages, fields_text=FIELDS_TEXT,
                      path=_path, byline=_byline, author=_author, tools=_tools)
 _ld = [crumb_schema([('guides/index.html', 'Guides')]), {'@context': 'https://schema.org', '@type': 'CollectionPage',
        'name': 'Licensing Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
@@ -2391,6 +2411,10 @@ with open(os.path.join(SRC, 'glossary.js'), encoding='utf-8') as _fh:  # glossar
     _gl_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'glossary.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_gl_src))
+with open(os.path.join(SRC, 'guides-hub.js'), encoding='utf-8') as _fh:  # guides hub track toggle (issue #1064)
+    _gh_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'guides-hub.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_gh_src))
 with open(os.path.join(SRC, 'planner.js'), encoding='utf-8') as _fh:  # study plan generator (issue #848)
     _pl_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'planner.js'), 'w', encoding='utf-8') as _fh:
