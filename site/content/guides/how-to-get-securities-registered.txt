@@ -1,0 +1,111 @@
+title: How to Get Registered for Securities, Step by Step | Pass the License
+h1: How to Get Registered for Securities, Step by Step
+mark: Step by Step
+stage: Getting started
+order: 6
+updated: 2026-12-02
+summary: The whole path to becoming a registered rep: the SIE, a sponsoring firm, the Series 6 or 7, the Series 63 or 66, Form U4, fingerprints, state registration and yearly CE.
+description: How to get registered to sell securities: the SIE, finding a sponsoring firm, the Series 6 or 7, the Series 63 or 66, Form U4, fingerprints and CE.
+quick: Pass the SIE (anyone 18 or older can take it, no firm needed). Get hired and sponsored by a FINRA member firm. Pass the Series 6 or Series 7, plus the Series 63 or Series 66 for the states. Your firm files your Form U4 and fingerprints, which register you with FINRA and the states. Then keep it active with yearly continuing education.
+cover: photo
+short: How securities registration works
+related: sie-vs-series-6, series-65-vs-series-66
+---
+Getting registered to sell securities works differently from getting an insurance license. With insurance, you apply for the license yourself. With securities, a firm has to bring you on and file for you, and you cannot sell anything until it does. Here is the whole path, in order, with links to the official FINRA and NASAA pages for every rule.
+
+My order was Life and Health, Property and Casualty, the SIE, the Series 7, then the Series 66.
+
+[TREVOR: One or two sentences on why you added securities after insurance, in your own words.]
+
+## 1. Pass the SIE
+
+The [Securities Industry Essentials (SIE)](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie) exam is the entry exam, and the only one you can take entirely on your own.
+
+- Anyone 18 or older can take it. FINRA says you do not need to be with a firm.
+- 75 questions, 1 hour 45 minutes, 70 to pass, $100.
+- You enroll on FINRA's site and test at a Prometric center or online.
+- A passing result is good for four years.
+
+One thing to know up front: FINRA says passing the SIE alone does not qualify you for registration. It shows a firm you are serious, but you still need a qualification exam and a firm.
+
+I studied about 3 weeks for the SIE. For how it compares with the Series 6, read [SIE vs Series 6](/guides/sie-vs-series-6).
+
+## 2. Get sponsored by a firm
+
+This is the step that surprises people. To take the Series 6 or Series 7, FINRA says you must be associated with and sponsored by a FINRA member firm. You cannot sign up for either one on your own.
+
+In practice, that means you get hired first. Banks, broker-dealers, insurance companies with a broker-dealer, and wealth management firms all hire people and sponsor them for exams. When you interview, ask which exams they sponsor, who pays the fees, and how long you have to pass.
+
+[TREVOR: How you got sponsored, for example when your firm brought you on and how soon they enrolled you. Keep the firm name out if you prefer.]
+
+::: rail box | Ask before you accept
+Which exams will you sponsor? Who pays the exam fees? How long do I have to pass? Will I sit for the 63 or the 66?
+:::
+
+## 3. Pass the Series 6 or Series 7
+
+Your firm enrolls you in the exam that fits your job. The SIE is a corequisite for both, so you need to pass the SIE and the one your firm picks.
+
+- **Series 6:** a shorter list of products, like mutual funds, variable annuities and variable life. 50 questions, 1 hour 30 minutes, 70 to pass, $100.
+- **Series 7:** the full range, including stocks, bonds and options. 125 questions, 3 hours 45 minutes, 72 to pass, $395.
+
+Details from the [Series 6](https://www.finra.org/registration-exams-ce/qualification-exams/series6) and [Series 7](https://www.finra.org/registration-exams-ce/qualification-exams/series7) pages on FINRA, checked December 2026.
+
+[TREVOR: How long you studied for the Series 7 and what helped most.]
+
+## 4. Pass the Series 63 or Series 66 for the states
+
+FINRA handles the federal side. The states have their own exam. NASAA, the group of state securities regulators, says most states require the [Series 63](https://www.nasaa.org/industry-resources/exams/series-63-exam/) to register as an agent, on top of the FINRA exams.
+
+- **Series 63:** state law for agents. 60 questions, 1 hour 15 minutes, 43 correct to pass, $147.
+- **Series 66:** state law plus investment adviser material. 100 questions, 2 hours 30 minutes, 73 correct to pass, $177. NASAA says a Series 66 pass can also count for the 63 when you register as an agent. It needs the SIE and Series 7 at registration.
+
+Unlike the 6 and 7, NASAA says you do not need a firm to sit for these. If you enroll on your own, FINRA gives you a 120-day window to take the exam. Most people still take it through their firm.
+
+Which one you need depends on your job. If you will also give investment advice for a fee, the 66 (or the 65) usually comes in. For the difference, read [Series 65 vs Series 66](/guides/series-65-vs-series-66).
+
+[TREVOR: Why you took the 66 instead of the 63, and how long you studied for it.]
+
+## 5. Your firm files Form U4
+
+[Form U4](https://www.finra.org/registration-exams-ce/broker-dealers/registration-forms/form-u4) is the application that registers you with FINRA and the states. Your firm files it, not you. FINRA says representatives cannot submit it themselves, though a firm can let you help fill out a draft.
+
+It asks for your employment history and a set of disclosure questions about things like past criminal charges, regulatory actions and some financial matters. Answer every question honestly. A past issue does not always stop you, but leaving something off can cause far bigger problems. Your U4 also feeds your public record on [BrokerCheck](https://brokercheck.finra.org), so anyone can look you up.
+
+## 6. Fingerprints
+
+Your firm also submits your fingerprints. Per FINRA's [fingerprint FAQ](https://www.finra.org/registration-exams-ce/classic-crd/fingerprints/faq), they must be received within 30 days after your U4 is filed. If they are not, your status changes to "Inactive Prints" and you have to stop doing business until they clear. Get them done as soon as your firm asks.
+
+[TREVOR: Anything about the U4 and fingerprint step that caught you off guard.]
+
+## 7. State registration
+
+Your registration covers only the states your firm registers you in. If you will work with clients in more than one state, the firm registers you in each one, and each state can have its own rules and fees. To look up your state's rules, use NASAA's [list of state securities regulators](https://www.nasaa.org/contact-your-regulator/).
+
+## 8. Watch the clock
+
+Every exam result has a shelf life, according to FINRA's [exam validity page](https://www.finra.org/registration-exams-ce/qualification-exams/exam-credit-validity) and [NASAA](https://www.nasaa.org/exams/exam-faqs/):
+
+- **SIE:** four years. Plan to pass your Series 6 or 7 and get registered before it runs out.
+- **Series 6 and 7:** two years from passing if you never register, or two years from when you leave a registered job.
+- **Series 63, 65 and 66:** most states give you two years from passing to get registered.
+- **Leaving the industry:** FINRA's Maintaining Qualifications Program can keep your exams valid for up to five years if you do yearly CE. NASAA has a similar program for the 63 and 65 in states that adopt it.
+
+## 9. Keep it active with CE
+
+Once you are registered, FINRA requires continuing education every year. The [Regulatory Element](https://www.finra.org/registration-exams-ce/continuing-education) is due by December 31 for each registration you hold, and you do it online. Your firm also runs its own Firm Element training. Extensions are only for circumstances outside your control, so do not leave it for the last week of December.
+
+::: wide printme
+## Your registration checklist
+
+- [ ] Passed the SIE (good for four years)
+- [ ] Hired and sponsored by a FINRA member firm
+- [ ] Passed the Series 6 or Series 7
+- [ ] Passed the Series 63 or Series 66
+- [ ] Answered every Form U4 question honestly
+- [ ] Fingerprints submitted within 30 days of the U4
+- [ ] Registered in every state where I will have clients
+- [ ] Regulatory Element CE on my calendar for each year by December 31
+:::
+
+Ready to start? Try a free [SIE practice test](/sie-practice-test), or the [Series 7 practice test](/series-7-practice-test) if a firm is already sponsoring you.
