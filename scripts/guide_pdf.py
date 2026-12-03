@@ -62,7 +62,7 @@ def page_html(g, author, draft):
   {gf.timeline_html(g)}
 </header>
 <div class="byline">{avatar}
-  <span class="who">By <b>{e(author["name"])}</b><br>{author["credential_html"]}</span>
+  <span class="who">By <b>{e(author["name"])}</b>{"<br>" + author["html"] if author["html"] else ""}</span>
   <span class="meta">Updated {g["date"].strftime("%B")} {g["date"].year}<br>{mins} min read</span></div>
 <main class="body">
 <aside class="rail quick"><p class="rh">Quick answer</p><p>{gf.inline(g["quick"], link)}</p></aside>
@@ -110,7 +110,7 @@ def main(argv):
         g['slug'] = name.lstrip('_')
         if g['has_placeholders'] and not draft:
             raise SystemExit(f'{name}: still has [TREVOR: ...] placeholders; use --draft for a preview')
-        doc = page_html(g, author, draft)
+        doc = page_html(g, gf.author_for(author, gf.credential_key(g)), draft)  # only the guide's own field (#1130)
         bad = sorted({c for c in doc if ord(c) > 127})
         if bad:
             raise SystemExit(f'{name}: non-ASCII characters {bad}')
