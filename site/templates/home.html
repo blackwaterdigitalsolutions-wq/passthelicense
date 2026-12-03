@@ -1,10 +1,16 @@
-<section class="hero">
+<section class="hero hero-paths">
+  <div class="wrap">
+    <p class="eyebrow">{hero_eyebrow}</p>
+    <h1>What do you want to do?</h1>
+    <p class="lede">Pick a career and see which exams you need, in what order, with free practice and guides for each one.</p>
+    {path_cards}
+  </div>
+</section>
+<section class="hero hero-quick">
   <div class="wrap hero-grid">
     <div>
-      <h1>Practice for your licensing exam</h1>
-      <p class="lede"><span class="hero-lede-full">{hero_lede}</span><span class="hero-lede-short">Free exam practice with every answer explained. No account needed.</span></p>
       <form class="state-pick" id="start" data-state-pick data-routes="{routes_attr}" aria-labelledby="start-h">
-        <h2 id="start-h">Start a free practice test</h2>
+        <h2 id="start-h">Already know your exam?</h2>
         {exam_pick}
         <label for="hs" data-state-step>{step2}Which state are you testing in?</label>
         <div class="row">

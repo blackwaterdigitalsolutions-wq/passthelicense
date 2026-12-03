@@ -52,7 +52,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     }
     assert.deepEqual(await page.locator('.gf-stage').allTextContents(),['Getting started','Studying','Exam week','After the exam'].concat(wantStates?['How to get licensed, by state']:[]),label+': stage headings');
     // the rail: four path stops that link to guides, the author, and two working tools
-    const stops=page.locator('.gf-path li');
+    const stops=page.locator('.gf-path:not([hidden]) li');
     assert.equal(await stops.count(),4,label+': exam path stops');
     for(let i=0;i<4;i++)assert.equal(await reachable(await stops.nth(i).locator('a').getAttribute('href')),200,label+': path stop '+(i+1));
     assert.match(await page.locator('.gf-author').textContent(),/Trevor J\. Phillips/,label+': author block');
@@ -68,6 +68,37 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     assert.ok(Math.abs(thumb.width/thumb.height-1.5)<0.05,label+': cover picture is 3:2');
     assert.deepEqual(errors,[],label+': page errors');
   }
+  // Issue #1064: the track toggle filters the list and swaps the exam path; #securities links straight to it
+  await page.setViewportSize({width:1280,height:900});
+  await page.goto(origin+'/guides/index.html');
+  await page.evaluate(()=>{try{localStorage.removeItem('ptl-guides-track')}catch(e){}});
+  await page.reload();
+  const toggle=page.locator('.gf-tracks button');
+  assert.deepEqual(await toggle.allTextContents(),['All','Insurance','Securities'],'track buttons');
+  assert.equal(await page.locator('.gf-tracks button[aria-pressed="true"]').textContent(),'All','All pressed by default');
+  const allRows=await page.locator('.gf-main li[data-track]:visible').count();
+  const visTracks=()=>page.locator('.gf-main li[data-track]:visible').evaluateAll(els=>[...new Set(els.map(e=>e.dataset.track))].sort());
+  const pathTrack=()=>page.locator('.gf-path:not([hidden])').getAttribute('data-track');
+  for(const t of ['securities','insurance']){
+    await page.locator(`.gf-tracks button[data-track="${t}"]`).click();
+    assert.equal(await page.locator(`.gf-tracks button[data-track="${t}"]`).getAttribute('aria-pressed'),'true',t+': pressed');
+    for(const v of await visTracks())assert.ok([t,'general'].includes(v),t+': only '+t+' guides shown, saw '+v);
+    assert.ok(await page.locator('.gf-main li[data-track]:visible').count()<allRows,t+': list is filtered');
+    assert.equal(await pathTrack(),t,t+': exam path follows the toggle');
+    assert.equal(await page.locator('.gf-path:not([hidden]) li').count(),4,t+': four path stops');
+    for(const a of await page.locator('.gf-path:not([hidden]) li a').all()){
+      const href=await a.getAttribute('href');
+      assert.equal(await reachable(href),200,t+': path link works');
+      assert.ok(href.includes(t),t+': path stop is a '+t+' guide ('+href+')');
+    }
+    assert.equal(await page.locator('#stage-states').isVisible(),t==='insurance',t+': by-state list only under insurance');
+    for(const sec of await page.locator('.gf-main .gf-sec:visible').all())assert.ok(await sec.locator('li[data-track]:visible, .gf-states').count()>0,t+': no empty sections');
+  }
+  await page.locator('.gf-tracks button[data-track="all"]').click();
+  assert.equal(await page.locator('.gf-main li[data-track]:visible').count(),allRows,'All shows every guide again');
+  await page.goto(origin+'/guides/index.html#securities');
+  assert.equal(await pathTrack(),'securities','#securities opens the securities view');
+  assert.deepEqual(errors,[],'toggle: page errors');
   // article pages: serif headings, and the next and related cards carry a cover picture
   await page.setViewportSize({width:1280,height:900});
   await page.goto(origin+'/guides/insurance-exam-week-before.html');

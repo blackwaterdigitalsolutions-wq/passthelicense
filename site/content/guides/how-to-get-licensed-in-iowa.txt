@@ -1,46 +1,86 @@
-title: Iowa Life and Health Insurance License Guide
-h1: How to Get an Iowa Life and Health Insurance License
+title: Iowa Insurance and Securities License Guide
+h1: How to Get Licensed in Iowa
 mark: Iowa
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-27
-summary: The Iowa path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get an Iowa life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Iowa gives life and accident and health as separate 2-hour Pearson VUE exams, $44 each. After you pass, you have 90 days to complete your application.
+updated: 2026-12-03
+summary: The Iowa steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Iowa: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Iowa gives life and accident and health as separate 2-hour Pearson VUE exams, $44 each. After you pass, you have 90 days to complete your application. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Iowa license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Iowa. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Iowa Insurance Division](https://iid.iowa.gov/obtaining-a-new-license-or-authority) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Iowa, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 14, 2026. Rules and fees change, so confirm the details with the [Iowa Insurance Division](https://iid.iowa.gov/obtaining-a-new-license-or-authority) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
 
-We did not find a pre-licensing rule on the pages we checked. Confirm it on the [Iowa Insurance Division](https://iid.iowa.gov/obtaining-a-new-license-or-authority) before you buy a course.
+### 1. Pre-licensing education
 
-## 2. The state exam
+We did not find a Life and Health pre-licensing rule on the pages we checked. Confirm it on the [Iowa Insurance Division](https://iid.iowa.gov/obtaining-a-new-license-or-authority) before you buy a course.
+
+### 2. The state exam
 
 - **Exam provider:** Pearson VUE. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
 - **Exam fee:** $44 per exam (life, or accident and health). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
 - **Exam format:** Life: 50 general + 27 Iowa scored questions. Accident and health: 50 general + 30 Iowa scored questions. Each adds 10 pretest questions and allows 2 hours. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
 - **Retakes:** Wait 24 hours before booking a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
 - **Fingerprints:** Required for an initial Iowa resident producer license, and again at renewal, reinstatement or reissuance. Apply in NIPR first to get your IID Fieldprint Code, then book at a Fieldprint site. The fee is $37.35 at an Iowa site and $39.35 outside Iowa, and prints taken for any other purpose do not count. ([source](https://iid.iowa.gov/producer-fingerprinting-and-criminal-history-checks))
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **After you pass:** Complete the application within 90 days. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
 - **License fee:** $50 license fee for an individual producer license. ([source](https://www.legis.iowa.gov/docs/code/2023/522B.5.pdf))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 36 credits each CE term, including 3 credits of ethics. ([source](https://iid.iowa.gov/summary-resident-iowa-continuing-education))
 - **License term and renewal:** Three-year term. The first term ends on the last day of your birth month in the year the license was issued, and each renewal term is three years. A license ends automatically if you do not renew it. ([source](https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.191.10.6.pdf))
 
-## Practice for the Iowa exam
+## Property and Casualty license
 
-Practice with Iowa state law questions in the [Iowa Life and Health practice exam](/states/iowa-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Iowa gives property and casualty as separate 2-hour Pearson VUE exams, $44 each. After you pass, you have 90 days to complete your application.
+
+### 1. Pre-licensing education
+
+We did not find a Property and Casualty pre-licensing rule on the pages we checked. Confirm it on the [Iowa Insurance Division](https://iid.iowa.gov/obtaining-a-new-license-or-authority) before you buy a course.
+
+### 2. The state exam
+
+- **Exam provider:** Pearson VUE. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
+- **Exam fee:** $44 per exam (property, or casualty). ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
+- **Exam format:** Property: 50 general + 31 Iowa scored questions. Casualty: 50 general + 33 Iowa scored questions. Each adds 10 pretest questions and allows 2 hours. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
+- **Retakes:** Wait 24 hours before booking a retake. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
+
+### 3. Fingerprints and background check
+
+We did not find a Property and Casualty fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [Iowa Insurance Division](https://iid.iowa.gov/obtaining-a-new-license-or-authority) whether this application needs new prints.
+
+### 4. Apply for the license
+
+- **After you pass:** Complete the application within 90 days. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121600.pdf))
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 36 credits each CE term, including 3 credits of ethics. ([source](https://iid.iowa.gov/summary-resident-iowa-continuing-education))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Iowa as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/series7))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Iowa securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Iowa exams
+
+Practice with Iowa state law questions in the [Iowa Life and Health practice exam](/states/iowa-life-and-health-practice-exam) or the [Iowa Property and Casualty practice exam](/states/iowa-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
@@ -50,3 +90,9 @@ Practice with Iowa state law questions in the [Iowa Life and Health practice exa
 - [Iowa Insurance Division, Producer fingerprinting and criminal history checks](https://iid.iowa.gov/producer-fingerprinting-and-criminal-history-checks)
 - [Iowa Code, Section 522B.5](https://www.legis.iowa.gov/docs/code/2023/522B.5.pdf)
 - [Iowa Administrative Code, Rule 191-10.6](https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.191.10.6.pdf)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)
+- [FINRA, Series 7 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series7)

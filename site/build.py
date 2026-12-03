@@ -593,7 +593,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         return f'<a href="{p}{h}"' + (' aria-current="page"' if h == active or h == path else '') + f'>{t}</a>'
     _sn = study_nav()
     study_current = active in dict(_sn) or path == RETAKE_PAGE or path.startswith(('guides/', 'flashcards/', 'glossary/', 'cheat-sheets/'))
-    nav = nav_link('exams.html', 'Exams')
+    nav = (nav_link(PATHS_INDEX, 'Paths') if PATHS else '') + nav_link('exams.html', 'Exams')
     nav += ('<details class="nav-group study-nav"><summary' + (' class="section-current"' if study_current else '') +
             '>Study</summary><div class="nav-panel">' + ''.join(nav_link(h, t) for h, t in _sn) + '</div></details>')
     nav += nav_link('states.html', 'States')
@@ -617,6 +617,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/study-layout.js"></script>\n'
     if 'data-planner' in body:  # study plan generator (issue #848); the plan data loads from the page itself
         qjs += f'<script defer src="{p}assets/plan-data.js"></script>\n<script defer src="{p}assets/planner.js"></script>\n'
+    if 'data-guides-hub' in body:  # guides hub track toggle (issue #1064)
+        qjs += f'<script defer src="{p}assets/guides-hub.js"></script>\n'
     if 'data-glossary' in body:  # search, exam filter and the A-Z / By topic switch (issue #467)
         qjs += f'<script defer src="{p}assets/glossary.js"></script>\n'
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
@@ -1053,6 +1055,91 @@ home_topic_links = ''.join(
     for x in EXAMS for line in x['all_lines'] for ts in [[t for t in TOPICS if t['line'] == line]] if ts) + ''.join(
     f'<a href="topics.html#{d["slug"]}">{e(d["name"])}<span>{plural(len(d["function_pages"]), _sec_unit(d))}, {plural(len(d["qs"]), "question")}</span></a>'
     for d in LIVE_SECURITIES if d['function_pages'])
+# ---------------------------------------------------------------- career paths (issue #1066)
+# Trevor approved 2026-12-02: the homepage hero asks "What do you want to do?" and offers four career paths,
+# each with a hub page at paths/<slug>.html listing its exams in order, practice links, guides and the
+# other paths. Content lives in content/paths.json. An exam that is not live is skipped, and a path with no
+# live exam is not built. "soon" entries (NMLS, #847) show as a dashed "coming later" line.
+PATHS_DATA = load_json('paths.json')
+_LIVE_BY_SLUG = {x['slug']: x for x in LIVE_ENTRIES}
+PATHS_INDEX = 'paths/index.html'
+PATH_ICONS = {
+    'shield': '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    'chart': '<path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+    'clock': '<circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/>',
+    'house': '<path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>'}
+def _path_exams(slugs): return [_LIVE_BY_SLUG[s] for s in slugs if s in _LIVE_BY_SLUG]
+PATHS = [dict(pd, page=f"paths/{pd['slug']}.html") for pd in PATHS_DATA['paths']
+         if any(_path_exams(st.get('exams', [])) for st in pd['steps'])]
+PATH_BY_SLUG = {pd['slug']: pd for pd in PATHS}
+PATHS_SOON = PATHS_DATA.get('soon', [])
+_GUIDE_TITLES = {sl: t for _, items in HOME_GUIDES for sl, t in items}
+def _guide_title(sl):
+    if sl in _GUIDE_TITLES: return _GUIDE_TITLES[sl]
+    m = re.search(r'^h1:\s*(.+)$', _read(os.path.join(CONTENT, 'guides', sl + '.txt')), re.M) if guide_page(sl) else None
+    return m.group(1).strip() if m else sl.replace('-', ' ').capitalize()
+def _path_guides(slugs, p):
+    return [(p + h, _guide_title(sl)) for sl in slugs for h in [_home_guide_href(sl)] if h]
+def _path_card_note(pd):
+    n = pd.get('card_note', '')
+    if n == '@insurance-states':
+        return ('State exam, all 50 states plus DC' if EXAMS and all(complete(x) for x in EXAMS)
+                else 'State exam, state law for ' + plural(len({s['code'] for s in STATES}), 'state'))
+    if n == '@re-states':
+        return 'State law for all 50 states plus DC' if len(RE_DONE) == 51 else 'State law for ' + plural(len(RE_DONE), 'state')
+    return n
+_ARROW = '<svg class="path-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
+def _path_seq(pd):
+    out = ''
+    for row in pd.get('chips', []):
+        out += '<span class="path-seq">' + ''.join(
+            (_ARROW + '<span class="sr-only"> then </span>') if c == '>' else
+            f'<span class="path-join">{e(c)}</span>' if c in ('or', 'and/or', '=', '+') else f'<span class="chip-x">{e(c)}</span>'
+            for c in row) + '</span>'
+    return out
+def path_cards(p, h='h2'):
+    """The path cards: homepage hero and the paths index."""
+    cards = ''.join(
+        f'<a class="path-card" href="{p}{pd["page"]}"><span class="path-top"><span class="path-ico" aria-hidden="true">'
+        f'<svg width="24" height="24" viewBox="0 0 24 24">{PATH_ICONS.get(pd.get("icon"), "")}</svg></span>'
+        f'<{h} class="path-h">{e(pd["title"])}</{h}></span><span class="path-blurb">{e(pd["card"])}</span>{_path_seq(pd)}'
+        f'<span class="path-note">{e(_path_card_note(pd))}</span><span class="path-go">{e(pd["link"])}</span></a>' for pd in PATHS)
+    soon = ''.join(f'<span><b>{e(s["title"])}</b> - path coming later</span>' for s in PATHS_SOON)
+    more = (f'<div class="paths-more">{soon}<a href="{p}exams.html">Not sure which path fits? See every exam</a></div>')
+    return f'<div class="paths">{cards}</div>{more}'
+def _path_tests(x, p):
+    test = RE_TEST if x['slug'] == 'real-estate' else x['page']
+    label = 'National practice test' if x['slug'] == 'real-estate' else f'{x["name"]} practice test'
+    extra = ''.join(f'<a class="btn small ghost" href="{p}{u}">{e(t if t != "By state" else "Pick your state")}</a>'
+                    for u, t in x['links'] if t in ('By state', 'Flashcards', 'Cheat sheet'))
+    return (f'<div class="path-test"><a class="btn small" href="{p}{test}">{e(label)} <span class="path-n">({plural(x["n"], "question")})</span></a>'
+            f'{extra}</div>')
+def path_hub(pd):
+    p = '../'
+    steps = ''
+    for i, st in enumerate(pd['steps'], 1):
+        xs = _path_exams(st.get('exams', []))
+        gl = _path_guides(st.get('guides', []), p)
+        steps += (f'<li class="path-step"><span class="path-num" aria-hidden="true">{i}</span><div class="path-step-body">'
+                  f'<h3>{e(st["title"])}</h3><p>{e(st["body"])}</p>' + ''.join(_path_tests(x, p) for x in xs) +
+                  (('<p class="path-glinks">' + ' '.join(f'<a href="{h}">Guide: {e(t)}</a>' for h, t in gl) + '</p>') if gl else '') +
+                  '</div></li>')
+    cross = ''
+    if pd.get('cross') and pd['cross'][1] in PATH_BY_SLUG:
+        o = PATH_BY_SLUG[pd['cross'][1]]
+        cross = f'<div class="path-cross"><p>{e(pd["cross"][0])} <a href="{p}{o["page"]}">{e(o["title"])}: see that path</a></p></div>'
+    side_guides = _path_guides(pd.get('guides') or [g for st in pd['steps'] for g in st.get('guides', [])], p)
+    side = ((f'<section class="path-side-box"><h2>Guides for this path</h2><ul>' +
+             ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in dict.fromkeys(side_guides)) + '</ul></section>') if side_guides else '')
+    side += ('<section class="path-side-box"><h2>Other paths</h2><ul>' +
+             ''.join(f'<li><a href="{p}{o["page"]}">{e(o["title"])}</a></li>' for o in PATHS if o is not pd) +
+             ''.join(f'<li class="muted">{e(s["title"])} (coming later)</li>' for s in PATHS_SOON) + '</ul></section>')
+    byline = (f'<p class="path-byline">Written by <b>{e(GUIDE_AUTHOR["name"])}</b> - {e(GUIDE_AUTHOR["credential"])}</p>' if AUTHOR_LIVE else '')
+    return (f'\n<section class="path-hero"><div class="wrap">{crumbs(p, [(PATHS_INDEX, "Paths"), (None, pd["title"])])}'
+            f'<h1>{e(pd["h1"])}</h1><p class="lede">{e(pd["lede"])}</p>{byline}</div></section>'
+            f'<div class="wrap path-body"><div class="path-main"><h2>Your exams, in order</h2><ol class="path-steps">{steps}</ol>{cross}</div>'
+            f'<aside class="path-side">{side}</aside></div>')
+
 # Hero picker (issue #243, grouped by field in #612): choose the exam, then the state for exams with a
 # state step. quiz.js sends you to that exam's state page, or to the exam's general test when that state
 # (or that exam's state law) is not live yet. Exams without a state step go straight to their test and
@@ -1063,9 +1150,14 @@ _routes = {x['slug']: {'name': x['name'], 'test': _clean(x['page']),
 _routes.update({d['slug']: {'name': d['name'], 'test': _clean(d['page']), 'nostate': 1} for d in LIVE_SECURITIES})
 if RE_BUILD and RE_NAT:
     _routes['real-estate'] = {'name': 'Real Estate', 'test': _clean(RE_TEST), 'states': {c: _clean(re_state_page(c)) for c in RE_DONE}}
+for _f in FIELDS:  # issue #1071: the sample question follows the field of the visitor's last-used exam
+    for _x in _f['live']:
+        if _x['slug'] in _routes: _routes[_x['slug']]['field'] = _f['name']
 _pick_codes = sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c, c))
 state_opts = ''.join(f'<option value="{c}">{e(STATE_NAMES.get(c, c))}</option>' for c in _pick_codes)
-def _pick_opt(x): return (f'<label><input type="radio" name="exam" value="{x["slug"]}"{" checked" if x["slug"] == MAIN["slug"] else ""}>'
+# Issue #1071: nothing is picked by default (quiz.js picks the visitor's last-used exam when one is saved),
+# and the radios are required, so Start with nothing picked asks for an exam.
+def _pick_opt(x): return (f'<label><input type="radio" name="exam" value="{x["slug"]}" required>'
                           f'<span><b>{e(x["name"])}</b><small>{e(x["pick"])}</small></span></label>')
 _multi_field = sum(1 for f in FIELDS if f['live']) > 1
 exam_pick = ('<fieldset class="xpick"><legend><span class="stepn" aria-hidden="true">1</span>Which exam?</legend>' +
@@ -1088,7 +1180,7 @@ def _sample_for(field):
     return d and (d['qs'][0]['id'], d['page'])
 _samples = [(f['name'], s) for f in FIELDS if f['live'] for s in [_sample_for(f['name'])] if s]
 sample_tabs = ('<div class="sample-tabs" role="group" aria-label="Sample question topic">' +
-               ''.join(f'<button type="button" class="chip" data-sample-tab="{i}" aria-pressed="{"true" if i == 0 else "false"}">{e(n)}</button>'
+               ''.join(f'<button type="button" class="chip" data-sample-tab="{i}" data-field="{e(n)}" aria-pressed="{"true" if i == 0 else "false"}">{e(n)}</button>'
                        for i, (n, _) in enumerate(_samples)) + '</div>') if len(_samples) > 1 else ''
 samples_html = ''.join(f'<div class="sample" data-sample="{sid}" data-next="{nxt}"{" hidden" if i else ""}></div>'
                        for i, (_, (sid, nxt)) in enumerate(_samples))
@@ -1100,11 +1192,8 @@ hero_stats = (f'<ul class="hero-stats"><li><b>{_n_questions:,}</b> practice ques
 _fields_phrase = _and(_field_names) if _field_names else 'licensing'
 body = body_template('home.html',
     routes_attr=e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':'))),
-    hero_lede=e(f'Free exam-style questions for {_fields_phrase} licenses, every answer explained.'
-                if RE_NAT else
-                f'Exam-style questions for {_fields_phrase} licenses, with every answer explained.' +
-                (" Insurance tests mix in your state's laws the way the real exam does." if EXAMS and any(x['states'] for x in EXAMS) else '') +
-                ' Free, no account.'),
+    hero_eyebrow=e(f'Free practice for {_fields_phrase} licenses'),
+    path_cards=path_cards(''),
     hero_stats=hero_stats,
     exam_pick=exam_pick, state_opts=state_opts,
     other_option='' if ALL_LISTED else '<option value="other">My state is not listed</option>',
@@ -1134,6 +1223,19 @@ FILES['index.html'] = page('index.html', ttl('Free Licensing Exam Practice Tests
          'logo': SITE + '/assets/logo-512.png',
          'parentOrganization': {'@type': 'Organization', 'name': 'Blackwater Digital Solutions'}},
         faq_schema(home_faqs)])
+
+# ---------------------------------------------------------------- career path hubs (issue #1066)
+for _pd in PATHS:
+    _xs = [x['name'] for st in _pd['steps'] for x in _path_exams(st.get('exams', []))]
+    FILES[_pd['page']] = page(_pd['page'], fit_title(f"{_pd['h1']}: Exams in Order and Free Practice", f"{_pd['h1']}: Exams and Practice"),
+        f"{_pd['lede']} Free practice for the {_and(list(dict.fromkeys(_xs)))}.", path_hub(_pd), PATHS_INDEX,
+        [crumb_schema([(PATHS_INDEX, 'Paths'), (_pd['page'], _pd['title'])])])
+if PATHS:
+    FILES[PATHS_INDEX] = page(PATHS_INDEX, ttl('Licensing Career Paths: Which Exams You Need'),
+        'Pick a career, from insurance agent to financial advisor, investment adviser or real estate agent, and see which licensing exams you need and in what order.',
+        '\n<section class="path-hero"><div class="wrap">' + crumbs('../', [(None, 'Paths')]) +
+        '<h1>Pick your career path</h1><p class="lede">Each path lists the exams you need, in the usual order, with free practice and guides for each one.</p>'
+        '</div></section><div class="wrap path-index">' + path_cards('../') + '</div>', PATHS_INDEX, [crumb_schema([(PATHS_INDEX, 'Paths')])])
 
 # ---------------------------------------------------------------- exam + line practice tests
 def test_faqs(x):
@@ -1652,8 +1754,8 @@ for s in STATES:
         retake_more = ''.join(f'<br><a href="{p}{h}">{t}</a>' for h, t in
                               [(guide_page(GUIDE_RETAKE), 'How to plan your retake'), (RETAKE_PAGE + '#insurance', 'Retake rules by state')]
                               if GUIDES_LIVE and h)
-        # Issue #844: link to the state's how-to-get-licensed guide (Life and Health pages only)
-        _sg = guide_page('how-to-get-licensed-in-' + slugify(nm)) if x['slug'] == 'life-health' else ''
+        # Issue #844: link to the state's how-to-get-licensed guide; it covers Property and Casualty too since #1065
+        _sg = guide_page('how-to-get-licensed-in-' + slugify(nm)) if x['slug'] in ('life-health', 'property-casualty') else ''
         guide_more = f'<br><a href="{p}{_sg}">How to get licensed in {e(nm)}, step by step</a>' if GUIDES_LIVE and _sg else ''
         # The guide link sits on the Exam provider row; a state with no such row (KY) gets it on its first row.
         _gl = 'Exam provider' if any(f['label'] == 'Exam provider' for f in st['facts']) else st['facts'][0]['label']
@@ -1936,7 +2038,7 @@ def _guide_row(g):
     kick = f"Step {step} &middot; {e(guide_format.TIMELINE[step - 1])}" if 1 <= step <= len(guide_format.TIMELINE) else e(g['stage'])
     mins = max(1, round(guide_format.word_count(g) / 220))
     meta = f'{mins} min read' + (' &middot; Printable PDF' if g.get('pdf_ok') else '')
-    return (f'<li><a class="gf-row" href="../{g["page"]}"><span class="gf-thumb">{guide_thumbs.thumb(guide_thumbs.kind_for(g), "meet")}</span>'
+    return (f'<li data-track="{guide_format.track_for(g)}"><a class="gf-row" href="../{g["page"]}"><span class="gf-thumb">{guide_thumbs.thumb(guide_thumbs.kind_for(g), "meet")}</span>'
             f'<span class="gf-text"><span class="gf-kick">{kick}</span><h3>{e(g["h1"])}</h3><span class="gf-sum">{e(g["summary"])}</span>'
             f'<span class="gf-meta">{meta}</span></span></a></li>')
 
@@ -1944,28 +2046,46 @@ _stages = ''
 for _si, st in enumerate(GUIDE_STAGES):
     gs = sorted((g for g in LISTED_GUIDES if g['stage'] == st and g.get('group') != 'state'), key=lambda g: (g['order'], g['h1']))
     if gs:  # stages with no guides stay hidden
-        _stages += (f'<section aria-labelledby="stage-{_si}"><h2 class="gf-stage" id="stage-{_si}">{e(st)}</h2>'
+        _stages += (f'<section class="gf-sec" aria-labelledby="stage-{_si}"><h2 class="gf-stage" id="stage-{_si}">{e(st)}</h2>'
                     '<ul class="gf-list">' + ''.join(_guide_row(g) for g in gs) + '</ul></section>')
 
 # Issue #844: one compact list for the how-to-get-licensed state guides (51 rows would bury the other guides)
 _state_gs = sorted((g for g in LISTED_GUIDES if g.get('group') == 'state'), key=lambda g: g['mark'])
 if _state_gs:
-    _stages += ('<section aria-labelledby="stage-states"><h2 class="gf-stage" id="stage-states">How to get licensed, by state</h2>'
+    _stages += ('<section class="gf-sec" data-track="insurance" aria-labelledby="stage-states"><h2 class="gf-stage" id="stage-states">How to get licensed, by state</h2>'
                 '<ul class="gf-states">' + ''.join(f'<li><a href="../{g["page"]}">{e(g["mark"])}</a></li>' for g in _state_gs) + '</ul></section>')
 
-# Side rail: the exam path (one stop per timeline step, linked to that step's guide), the author, and two tools.
-_by_step = {}
-for g in LISTED_GUIDES:
-    if g.get('step'): _by_step.setdefault(int(g['step']), g)
+# Issue #1064: guides belong to an exam family (guide_format.track_for). A toggle above the list (All, Insurance,
+# Securities, and Real estate once it has guides) filters the list, and the exam path in the rail follows it: one
+# path per family, the first family's shown by default and the others hidden until picked (guides-hub.js). With no
+# script every guide still shows and the first family's path is the one in the rail.
+_tracks = [t for t in guide_format.TRACKS if any(guide_format.track_for(g) == t for g in LISTED_GUIDES)]
+_toggle = ''
+if len(_tracks) > 1:
+    _toggle = ('<div class="gf-tracks" role="group" aria-label="Show guides for" data-guides-hub>'
+               '<button type="button" data-track="all" aria-pressed="true">All</button>' +
+               ''.join(f'<button type="button" data-track="{t}" aria-pressed="false">{e(guide_format.TRACKS[t])}</button>' for t in _tracks) +
+               '</div>')
+# Side rail: the exam path (one stop per timeline step, linked to that step's guide), the author, and the tools.
+_paths = ''
+for _ti, _t in enumerate(_tracks or ['general']):
+    _by_step = {}
+    for g in LISTED_GUIDES:
+        if g.get('step') and guide_format.track_for(g) in (_t, 'general'): _by_step.setdefault(int(g['step']), g)
+    _stops = ''
+    for i, name in enumerate(guide_format.TIMELINE, 1):
+        g = _by_step.get(i)
+        if g:
+            _mins = max(1, round(guide_format.word_count(g) / 220))
+            _stops += (f'<li><span class="n" aria-hidden="true">{i}</span><a href="../{g["page"]}"><b>{e(name)}</b>'
+                       f'<em>{_mins} min read</em></a></li>')
+    if _stops:
+        _paths += (f'<ol class="gf-path" data-track="{_t}"' + (' hidden' if _paths else '') + '>' + _stops + '</ol>')
 _path = ''
-for i, name in enumerate(guide_format.TIMELINE, 1):
-    g = _by_step.get(i)
-    if g:
-        _mins = max(1, round(guide_format.word_count(g) / 220))
-        _path += (f'<li><span class="n" aria-hidden="true">{i}</span><a href="../{g["page"]}"><b>{e(name)}</b>'
-                  f'<em>{_mins} min read</em></a></li>')
-if _path:
-    _path = f'<nav class="gf-block" aria-labelledby="path-h"><h2 class="gf-rh" id="path-h">Your exam path</h2><ol class="gf-path">{_path}</ol></nav>'
+if _paths:
+    _label = ''.join(f'<span class="gf-path-for" data-track="{t}"' + ('' if i == 0 else ' hidden') + f'>{e(guide_format.TRACKS[t])}</span>'
+                     for i, t in enumerate(_tracks)) if len(_tracks) > 1 else ''
+    _path = (f'<nav class="gf-block" aria-labelledby="path-h"><h2 class="gf-rh" id="path-h">Your exam path {_label}</h2>{_paths}</nav>')
 _byline = (f'<p class="gf-by">{_avatar("../", 44)}<span>Written by <strong>{e(GUIDE_AUTHOR["name"])}</strong><br>'
            f'<span class="muted">{GUIDE_AUTHOR["credential_html"]}</span></span></p>') if AUTHOR_LIVE else ''
 _author = (f'<section class="gf-block gf-author" aria-labelledby="author-h"><div><h2 class="gf-rh" id="author-h">About the author</h2>'
@@ -1979,7 +2099,7 @@ if GUIDES_LIVE:
         f'<li><a href="../{RETAKE_PAGE}">Retake rules</a><span>How long you wait to retest, for insurance by state and for securities exams, with sources.</span></li>'
         '<li><a href="../exams.html">Take a practice test</a><span>Free questions with an explanation for every answer.</span></li>'
         '</ul></section>')
-body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages, fields_text=FIELDS_TEXT,
+body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_toggle + _stages, fields_text=FIELDS_TEXT,
                      path=_path, byline=_byline, author=_author, tools=_tools)
 _ld = [crumb_schema([('guides/index.html', 'Guides')]), {'@context': 'https://schema.org', '@type': 'CollectionPage',
        'name': 'Licensing Exam Guides', 'url': SITE + '/guides/', 'mainEntity': {'@type': 'ItemList', 'itemListElement': [
@@ -2367,6 +2487,7 @@ FILES = {f: clean_links(f, c) for f, c in FILES.items()}
 if os.path.exists(DIST): shutil.rmtree(DIST)
 for d in ('assets', 'topics', 'states', 'guides', 'flashcards', 'glossary', 'cheat-sheets', 'assets/guides'): os.makedirs(os.path.join(DIST, d))
 if RE_PAGES: os.makedirs(os.path.join(DIST, 'real-estate'))  # #918
+if PATHS: os.makedirs(os.path.join(DIST, 'paths'))  # career path hubs (#1066)
 for f, c in FILES.items():
     # Performance optimization: str.isascii() runs in C without Python-level generator or ord() loop overhead
     if not c.isascii():
@@ -2391,6 +2512,10 @@ with open(os.path.join(SRC, 'glossary.js'), encoding='utf-8') as _fh:  # glossar
     _gl_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'glossary.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_gl_src))
+with open(os.path.join(SRC, 'guides-hub.js'), encoding='utf-8') as _fh:  # guides hub track toggle (issue #1064)
+    _gh_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'guides-hub.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_gh_src))
 with open(os.path.join(SRC, 'planner.js'), encoding='utf-8') as _fh:  # study plan generator (issue #848)
     _pl_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'planner.js'), 'w', encoding='utf-8') as _fh:

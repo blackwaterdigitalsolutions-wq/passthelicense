@@ -1,0 +1,108 @@
+title: How to Get Registered for Securities, Step by Step | Pass the License
+h1: How to Get Registered for Securities, Step by Step
+mark: Step by Step
+stage: Getting started
+order: 6
+updated: 2026-12-03
+summary: The whole path from the SIE to your first day as a registered rep: the firm, the qualification exam, the state exam, Form U4, fingerprints and keeping it active.
+description: How to get securities registered: the SIE, a sponsoring firm, the Series 6 or 7, the Series 63, 65 or 66, Form U4, fingerprints and yearly CE.
+quick: Pass the SIE on your own, get hired by a FINRA member firm that will sponsor you, pass the qualification exam your job needs (usually the Series 6 or 7), add the state exam your role needs (the Series 63, 65 or 66), and let your firm file your Form U4 and fingerprints. Then keep it active with yearly continuing education.
+cover: photo
+short: How securities registration works
+next: securities-exam-week-before
+related: which-securities-exam, sie-vs-series-6, series-65-vs-series-66
+---
+Securities registration works differently from insurance. With insurance, you apply to your state yourself. With securities, most of the path runs through a firm. You can start on your own, but at some point a FINRA member firm has to sponsor you and file for you. Here is the whole path, in order.
+
+My order was Life and Health, Property and Casualty, the SIE, the Series 7, then the Series 66. Getting my insurance licenses after the exams was trial and error with no real guidance. This guide is the map I wish I had for the securities side.
+
+## Step 1: Know which job you want
+
+Your job decides your exams. Selling mutual funds and variable annuities is a different registration than selling stocks and bonds, and giving investment advice is different again. If you are not sure yet, read [Which Securities Exam Do You Need?](/guides/which-securities-exam) first, or ask the firm you want to join which exams they will sponsor.
+
+## Step 2: Take the SIE
+
+The Securities Industry Essentials exam is the one exam you can take with no firm at all.
+
+::: rail box | SIE at a glance
+- 75 questions in 1 hour 45 minutes
+- Passing score: 70
+- Fee: $100
+- Open to anyone 18 or older
+- No firm needed
+- A pass is good for four years
+
+From FINRA's SIE page, checked December 2026.
+:::
+
+- Create an account with FINRA, enroll, pay, then schedule your appointment with Prometric.
+- You see your pass or fail result right after the exam.
+- Passing the SIE alone does not register you or let you sell anything. FINRA says you need the SIE plus a qualification exam for your type of business.
+
+I studied about three weeks for the SIE, and it felt faster to get through than the insurance exams did. Our free [SIE practice test](/sie-practice-test) is a good way to see where you stand before you schedule.
+
+## Step 3: Get hired and sponsored by a firm
+
+To take a FINRA qualification exam like the Series 6 or Series 7, FINRA says you must be associated with and sponsored by a FINRA member firm. In practice that means you are hired first, and your firm requests the exam for you. FINRA notes your firm may need to submit a Form U4 to request the exam on your behalf.
+
+This is why so many people take the SIE before they apply. It shows a firm you are serious and gets one exam out of the way.
+
+## Step 4: Pass your qualification exam
+
+The two most common are:
+
+- **Series 6** for mutual funds, variable annuities, variable life and a few other packaged products. 50 questions, 70 to pass.
+- **Series 7** for the full range: stocks, bonds, options and more. 125 questions in 3 hours 45 minutes, 72 to pass.
+
+FINRA treats the SIE as a corequisite for both. You need to pass the SIE and the qualification exam to get the registration, in either order. Practice with the free [Series 6](/series-6-practice-test) and [Series 7](/series-7-practice-test) tests.
+
+## Step 5: Add the state exam your role needs
+
+The Series 63, 65 and 66 are NASAA exams, administered by FINRA. They cover state securities law, and which one you need depends on the work:
+
+- **Series 63:** most states require it for agents who sell securities.
+- **Series 65:** for investment adviser representatives. It stands on its own.
+- **Series 66:** covers both roles in one exam, but the Series 7 is a corequisite.
+
+NASAA says you do not need a firm to enroll for these. Most states follow a two-year rule: after you pass, you have two years to get registered before the result expires. Our guide [Series 65 vs Series 66](/guides/series-65-vs-series-66) compares the two adviser paths.
+
+::: rail quote
+The Series 66 was the hardest exam I took, and the law sections were the difficult part.
+-- Trevor J. Phillips
+:::
+
+## Step 6: Form U4 and fingerprints
+
+Once you pass, your firm files the paperwork. Compared with insurance, where you apply to the state yourself, the firm does most of the work here.
+
+- **Form U4.** Your firm files it in FINRA's system to register you. It asks about your work history, addresses and any disclosures. Answer every question fully and honestly. Leaving something off is a bigger problem than whatever you left off.
+- **Fingerprints.** The SEC requires firms to submit fingerprints for their partners, directors, officers and employees, with a few exceptions for people who do not sell or handle securities. Your firm tells you where and how to get them taken.
+
+Ask your compliance or licensing team what they need from you and by when.
+
+## Step 7: Keep your registration active
+
+Passing is the start, not the finish.
+
+- **Continuing education every year.** FINRA Rule 1240 requires the Regulatory Element every year, due by December 31. If you miss it, your registration is made inactive until you finish, and you cannot do registered work while it is inactive. Your firm may also have its own training.
+- **If you leave the industry.** Your exams stay valid for two years after your registration ends. The SIE is good for four years. FINRA's Maintaining Qualifications Program can stretch that to five years if you sign up within two years and keep doing yearly CE.
+
+> **Bottom line.** Take the SIE on your own, get a firm to sponsor you, pass the qualification and state exams your job needs, and let your firm file the U4 and fingerprints. Then keep up with CE every year.
+
+::: wide printme
+## Registration checklist
+
+- [ ] Job and exams decided (ask the firm which exams they sponsor)
+- [ ] SIE passed (good for four years)
+- [ ] Hired and sponsored by a FINRA member firm
+- [ ] Series 6 or 7 passed
+- [ ] Series 63, 65 or 66 passed, if your role needs it
+- [ ] Form U4 details gathered: work history, addresses, disclosures
+- [ ] Fingerprints taken where your firm says
+- [ ] Registration approved before you do any registered work
+- [ ] Reminder set for yearly CE, due December 31
+:::
+
+## Sources
+
+FINRA: the [SIE exam page](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie), the [Series 7 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series7), [enrolling for an exam](https://www.finra.org/registration-exams-ce/qualification-exams/enroll), the [fingerprint FAQ](https://www.finra.org/registration-exams-ce/fingerprints/faq), [Rule 1240 on continuing education](https://www.finra.org/rules-guidance/rulebooks/finra-rules/1240), the [qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq) and the [Maintaining Qualifications Program](https://www.finra.org/registration-exams-ce/qualification-exams/mqp). NASAA: the [exam FAQ](https://www.nasaa.org/exams/exam-faqs/). Checked December 2026.

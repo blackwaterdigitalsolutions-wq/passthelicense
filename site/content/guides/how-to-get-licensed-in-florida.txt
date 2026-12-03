@@ -1,23 +1,25 @@
-title: Florida Life and Health Insurance License Guide
-h1: How to Get a Florida Life and Health Insurance License
+title: Florida Insurance and Securities License Guide
+h1: How to Get Licensed in Florida
 mark: Florida
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-27
-summary: The Florida path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Florida life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Florida's 2-15 Health and Life (including Annuities and Variable Contracts) license requires 60 hours of approved pre-licensing study. The exam is taken in person at a Pearson VUE test center, and a passing score is good for one year.
+updated: 2026-12-03
+summary: The Florida steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Florida: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Florida's 2-15 Health and Life (including Annuities and Variable Contracts) license requires 60 hours of approved pre-licensing study. The exam is taken in person at a Pearson VUE test center, and a passing score is good for one year. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Florida license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Florida. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [Florida Department of Financial Services](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/qualifications) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Florida, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 7, 2026 (Life and Health) and October 17, 2026 (Property and Casualty). Rules and fees change, so confirm the details with the [Florida Department of Financial Services](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/qualifications) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
+
+### 1. Pre-licensing education
 
 - **Pre-licensing education:** 60-hour approved life and health course (including variable annuities), completed within 4 years of applying. ([source](https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-15-resident-health-life-agent-license.pdf))
 
-## 2. The state exam
+### 2. The state exam
 
 - **Exam provider:** Pearson VUE, at a physical test center only (no online proctoring for new reservations). ([source](https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams))
 - **Exam fee:** $44, paid to the exam vendor. ([source](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees))
@@ -26,23 +28,64 @@ This guide covers the Life and Health producer license in Florida. Each fact lin
 - **Time limit:** 2 hours, 45 minutes. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf))
 - **Retakes:** Up to 5 attempts at the same exam in a 12-month period. ([source](https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
 - **Fingerprints:** Required. $52.50, paid to the fingerprinting vendor. ([source](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees))
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **Application fee:** $50, plus a $5 license ID fee. ([source](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees))
 - **Score valid for:** 1 year from the date you pass. ([source](https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 24 hours every 2 years, due by the end of your birth month. ([source](https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-15-resident-health-life-agent-license.pdf))
 - **Keeping the license active:** The license stays in force as long as an insurer keeps you appointed. Appointments renew every 24 months in your birth month, and a license expires after 48 months without an appointment. ([source](https://myfloridacfo.com/division/agents/licensing/faq))
 
-## Practice for the Florida exam
+## Property and Casualty license
 
-Practice with Florida state law questions in the [Florida Life and Health practice exam](/states/florida-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Florida's 2-20 General Lines license takes a 200-hour approved property and casualty course. The exam is 160 scored questions in 3 hours at a Pearson VUE test center, and a passing score is good for one year.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** 200-hour approved property and casualty course, completed within 4 years of applying. ([source](https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-20-resident-general-lines.pdf))
+
+### 2. The state exam
+
+- **Exam provider:** Pearson VUE, at a physical test center only (no online proctoring for new reservations). ([source](https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams))
+- **Exam fee:** $44, paid to the exam vendor. ([source](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees))
+- **Passing score:** 70 percent. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf))
+- **Questions:** 160 scored questions plus 15 pretest questions on the General Lines exam. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121003.pdf))
+- **Time limit:** 3 hours. ([source](https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121000.pdf))
+- **Retakes:** Up to 5 attempts at the same exam in a 12-month period. ([source](https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams))
+
+### 3. Fingerprints and background check
+
+- **Fingerprints:** Required. $52.50, paid to the fingerprinting vendor. ([source](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees))
+
+### 4. Apply for the license
+
+- **Application fee:** $50, plus a $5 license ID fee. ([source](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees))
+- **Score valid for:** 1 year from the date you pass. ([source](https://myfloridacfo.com/division/agents/licensing/agents-and-adjusters/exams))
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 24 hours every 2 years, due by the end of your birth month. ([source](https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-20-resident-general-lines.pdf))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Florida as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/series7))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Florida securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Florida exams
+
+Practice with Florida state law questions in the [Florida Life and Health practice exam](/states/florida-life-and-health-practice-exam) or the [Florida Property and Casualty practice exam](/states/florida-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
@@ -53,3 +96,10 @@ Practice with Florida state law questions in the [Florida Life and Health practi
 - [Florida DFS, Fees and Payment Methods](https://www.myfloridacfo.com/division/agents/licensing/agents-and-adjusters/fees)
 - [Florida DFS, 2-15 Resident Health and Life license requirements](https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-15-resident-health-life-agent-license.pdf)
 - [Florida Department of Financial Services, Licensing FAQ](https://myfloridacfo.com/division/agents/licensing/faq)
+- [Florida DFS, 2-20 Resident General Lines license requirements](https://www.myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/agents-adjusters/2-20-resident-general-lines.pdf)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)
+- [FINRA, Series 7 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series7)

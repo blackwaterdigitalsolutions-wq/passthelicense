@@ -1,0 +1,107 @@
+title: How to Pass a Securities Exam on Your Second Try | Pass the License
+h1: How to Pass a Securities Exam on Your Second Try
+mark: Second Try
+stage: After the exam
+step: 4
+order: 4
+updated: 2026-12-03
+summary: A plain restudy plan for the SIE, Series 6, 7, 63, 65 or 66, built on your score report, several question sources and better test-day habits.
+description: Failed the SIE, Series 6, 7, 63, 65 or 66? A plan to pass on your second try: target weighted sections, mix question sources, fix test-day habits.
+quick: Use the waiting period, do not just sit through it. Spend about two thirds of your time on the weak sections that carry the most questions, practice with more than one question source, take full timed tests in the last week, and do not change answers unless you are sure.
+short: Pass on your second try
+related: failed-securities-exam-score-report, securities-exam-week-before
+---
+You now have something you did not have the first time: a score report that shows where you lost points, and a waiting period to fix them. This guide is a plain plan for using both. No new course, just focused study and better habits on test day.
+
+If you have not gone through your score report yet, start with [Failed a Securities Exam? Reading Your Score Report](/guides/failed-securities-exam-score-report). This plan picks up from the study list you make there.
+
+## Step 1: Use the waiting period
+
+You cannot retake right away. FINRA exams (SIE, Series 6, 7) make you wait 30 days after a first or second failed attempt, and FINRA cuts that to 15 days on January 19, 2027. NASAA exams (Series 63, 65, 66) are 30 days. Longer waits apply after a third try. Check the current rule on our [retake rules page](/exam-retake-rules#securities).
+
+Treat that wait as study time, not a break. Book your retake for the first date that gives you a real plan, not the first open seat. If you scored well below passing, give yourself more than the minimum.
+
+## Step 2: Spend most of your time on the big weak sections
+
+::: rail box | Split your time
+**About two thirds** on the two or three weak sections that carry the most questions.
+
+**About one third** on everything else, so you do not slip on the sections you passed.
+:::
+
+For each section on your list:
+
+1. Reread that part of the study material you already have.
+2. Do practice questions on just that section. Our [topics page](/topics) has a set for every section of every securities exam we cover.
+3. Read the explanation for every miss, and for any you got right by guessing.
+4. Move on when you are scoring well, then come back a few days later to make sure it stuck.
+
+On the Series 7, the investment information, recommendations and records function is 91 of the 125 questions, so it is usually where a retake is won. On the Series 66, nearly half the scored questions are law, regulations and ethics. That was the hardest part for me.
+
+## Step 3: Use several different question sources
+
+This is the biggest thing I would change for anyone on a second try.
+
+If you only use one question bank, you start to memorize the wording of its questions instead of learning the material. Then the real exam asks the same idea in different words and it does not click.
+
+I used four or five different question sources for each exam: a main paid course, plus whatever I could find online, like videos, podcasts and other question sets. After a while you stop recognizing questions and start recognizing the concept behind them.
+
+::: rail quote
+Finding free question banks was the hard part. Most sites gave me maybe 10 questions before I hit a paywall or a sign-up page. That is a big part of why I built this site.
+-- Trevor J. Phillips
+:::
+
+Free places to add variety:
+
+- Our [SIE](/sie-practice-test), [Series 6](/series-6-practice-test), [Series 7](/series-7-practice-test), [Series 63](/series-63-practice-test), [Series 65](/series-65-practice-test) and [Series 66](/series-66-practice-test) practice tests, with an explanation for every answer.
+- The [flashcards](/flashcards/) and [glossary](/glossary/) for the terms that keep tripping you up.
+- The practice questions in the course you already have.
+
+## Step 4: Take notes as you go
+
+I took a lot of notes for my exams. Writing things down helped me remember them, and it saves time when you review.
+
+- Keep one page per weak section.
+- Write every rule you keep getting wrong in one short sentence.
+- Write down the numbers that keep showing up: formulas, time limits, dollar limits, deadlines.
+- Make up short memory phrases for lists.
+
+Those pages become your dump sheet and your review for the last few days.
+
+## Step 5: Practice the way you will test
+
+In the last week, take two or three full-length practice tests in one sitting, timed, from different sources if you can.
+
+- **Pace yourself.** The Series 7 is 3 hours 45 minutes for 125 questions, and the clock does not stop for breaks.
+- **Flag and move on.** If a question stumps you, pick your best answer, flag it if you can, and come back at the end.
+- **Do not change answers unless you are sure.** In my experience, many people who fail did not under-study. They second-guessed themselves and changed answers that were right.
+- **Never leave one blank.** A guess has a chance. A blank does not.
+
+## Step 6: Go in expecting to pass
+
+Walking into a retake, it is easy to expect the worst. Flip that. You studied the right sections, and you know what the exam feels like now.
+
+You will still be nervous at the start. That is normal. Take a breath and remember that you know this material. The day before, keep it light: a look over your notes, your documents ready, a good meal, water and a full night of sleep.
+
+You already did the hard part once. Don't overthink it. You know more than you think you do. Trust your first answer and go pass this thing.
+
+## What not to spend time or money on
+
+- **Another full course.** If you already have one, you probably do not need a second. Add question sources instead.
+- **Old material.** FINRA and NASAA update their outlines and rules. Double-check anything with numbers, dates or limits against current material.
+- **Rereading everything cover to cover.** Practice questions on your weak sections will move your score more.
+
+::: wide printme
+## Quick checklist
+
+- [ ] Score report reviewed, weak and big sections listed
+- [ ] Retake wait checked and date booked
+- [ ] Daily practice on weak sections, from more than one source
+- [ ] Notes page for each weak section
+- [ ] Two or three full timed practice tests in the last week
+- [ ] Light review only the day before
+:::
+
+## Sources
+
+FINRA: [Rule 1210](https://www.finra.org/rules-guidance/rulebooks/finra-rules/1210), the [waiting periods FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/waiting-periods-faq), [preparing for your test center appointment](https://www.finra.org/registration-exams-ce/qualification-exam/testcenter) and the [Series 7 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series7). NASAA: the [exam FAQ](https://www.nasaa.org/exams/exam-faqs/) and the [Series 66 outline](https://www.nasaa.org/wp-content/uploads/2023/02/Series-66-Outline-June-2023.pdf). Checked December 2026.

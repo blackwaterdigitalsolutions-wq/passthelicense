@@ -1,23 +1,25 @@
-title: Minnesota Life and Health Insurance License Guide
-h1: How to Get a Minnesota Life and Health Insurance License
+title: Minnesota Insurance and Securities License Guide
+h1: How to Get Licensed in Minnesota
 mark: Minnesota
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-27
-summary: The Minnesota path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Minnesota life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Minnesota requires 20 hours of pre-licensing education per line before your first exam. The combined life, accident and health exam takes 3 hours, and a passing result is valid for three years.
+updated: 2026-12-03
+summary: The Minnesota steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Minnesota: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Minnesota requires 20 hours of pre-licensing education per line before your first exam. The combined life, accident and health exam takes 3 hours, and a passing result is valid for three years. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Minnesota license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Minnesota. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Minnesota Department of Commerce](https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Minnesota, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 11, 2026 (Life and Health) and October 17, 2026 (Property and Casualty). Rules and fees change, so confirm the details with the [Minnesota Department of Commerce](https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
+
+### 1. Pre-licensing education
 
 - **Pre-licensing education:** 20 hours per line of authority for first-time applicants. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
 
-## 2. The state exam
+### 2. The state exam
 
 - **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
 - **Exam fee:** $45 for the combined life, accident and health exam. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
@@ -25,23 +27,62 @@ This guide covers the Life and Health producer license in Minnesota. Each fact l
 - **Exam length:** Combined life, accident and health: 3 hours. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
 - **Retakes:** You cannot book a new exam on the same day you test. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
 - **Fingerprints:** Required. Electronic fingerprinting at a PSI site costs $66.75. ([source](https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp))
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **Result valid for:** Three years from the exam date. ([source](https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp))
 - **License fee:** $50 per line of authority for an initial individual license. A technology surcharge of up to $40 can also apply. ([source](https://www.revisor.mn.gov/statutes/cite/60K.55))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 24 hours each licensing period, including 3 hours of ethics. ([source](https://www.revisor.mn.gov/statutes/cite/60K.56))
 - **License term and renewal:** Two-year term. An individual license expires on the last day of your birth month, and the renewal fee is $50 per line of authority. ([source](https://mn.gov/elicense/a-z/?id=1083-231667))
 
-## Practice for the Minnesota exam
+## Property and Casualty license
 
-Practice with Minnesota state law questions in the [Minnesota Life and Health practice exam](/states/minnesota-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Minnesota's combined property and casualty exam allows 3 hours and costs $45 through PSI. You need 20 hours of pre-licensing per line, and exam results are good for three years.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** 20 hours per line of authority for first-time applicants. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+
+### 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+- **Exam fee:** $45 for property, casualty, or the combined exam. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+- **Exam length:** Property: 75 scored questions plus 10 pretest, 2 hours. Casualty: 75 scored plus 10 pretest, 2 hours. Combined property and casualty: 100 scored plus 10 pretest, 3 hours. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+- **Retakes:** You cannot book a new exam on the same day you test. ([source](https://test-takers.psiexams.com/api/content/bulletin/10984))
+
+### 3. Fingerprints and background check
+
+- **Fingerprints:** Required. Electronic fingerprinting at a PSI site costs $66.75. ([source](https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp))
+
+### 4. Apply for the license
+
+- **Result valid for:** Three years from the exam date. ([source](https://mn.gov/commerce/licensing/list/insurance/resident-producers.jsp))
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 24 hours each licensing period, including 3 hours of ethics. ([source](https://www.revisor.mn.gov/statutes/cite/60K.56))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Minnesota as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/series7))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Minnesota securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Minnesota exams
+
+Practice with Minnesota state law questions in the [Minnesota Life and Health practice exam](/states/minnesota-life-and-health-practice-exam) or the [Minnesota Property and Casualty practice exam](/states/minnesota-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
@@ -50,3 +91,9 @@ Practice with Minnesota state law questions in the [Minnesota Life and Health pr
 - [Minnesota Statutes, Section 60K.56](https://www.revisor.mn.gov/statutes/cite/60K.56)
 - [Minnesota Statutes, Section 60K.55](https://www.revisor.mn.gov/statutes/cite/60K.55)
 - [Minnesota Department of Commerce, Insurance license fees and terms (MN eLicense)](https://mn.gov/elicense/a-z/?id=1083-231667)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)
+- [FINRA, Series 7 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series7)

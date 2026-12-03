@@ -1,45 +1,86 @@
-title: Louisiana Life and Health Insurance License Guide
-h1: How to Get a Louisiana Life and Health Insurance License
+title: Louisiana Insurance and Securities License Guide
+h1: How to Get Licensed in Louisiana
 mark: Louisiana
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-27
-summary: The Louisiana path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a Louisiana life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Louisiana has no pre-licensing education requirement for life or health. Exams are given by PSI at test centers only, and the combined exam costs $58.
+updated: 2026-12-03
+summary: The Louisiana steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Louisiana: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Louisiana has no pre-licensing education requirement for life or health. Exams are given by PSI at test centers only, and the combined exam costs $58. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Louisiana license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Louisiana. Each fact links to the official page it came from, and the facts were checked on October 11, 2026. Rules and fees change, so confirm the details with the [Louisiana Department of Insurance](https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Louisiana, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 11, 2026 (Life and Health) and October 17, 2026 (Property and Casualty). Rules and fees change, so confirm the details with the [Louisiana Department of Insurance](https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
+
+### 1. Pre-licensing education
 
 - **Pre-licensing education:** Not required. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
 
-## 2. The state exam
+### 2. The state exam
 
 - **Exam provider:** PSI, at test centers only (no remote testing). ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
 - **Exam fee:** Life or health alone: $36. Combined life, health and accident: $58. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
 - **Passing score:** 70 percent. ([source](https://proctor2.psionline.com/programs/lains/Life%20Health%20and%20Acc%20103.pdf))
 - **Retakes:** No limit on attempts within one year. You cannot book a new exam on the same day. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
 - **Fingerprints:** Required, by Livescan through IdentoGO. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **License fee:** $75 for a first-time applicant in the life, health and accident lines. ([source](https://www.legis.la.gov/Legis/LawPrint.aspx?d=507599))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 24 hours, including 3 hours of ethics. ([source](https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements))
 - **License term and renewal:** Renew every two years. The statute sets the producer renewal fee at $75, and a late renewal adds $50 per license. ([source](https://www.legis.la.gov/Legis/LawPrint.aspx?d=507599))
 
-## Practice for the Louisiana exam
+## Property and Casualty license
 
-Practice with Louisiana state law questions in the [Louisiana Life and Health practice exam](/states/louisiana-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Louisiana's combined property and casualty exam costs $58 through PSI at a test center, with no pre-licensing requirement. Continuing education includes 3 hours on flood.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** Not required. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
+
+### 2. The state exam
+
+- **Exam provider:** PSI, at test centers only (no remote testing). ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
+- **Exam fee:** Property or casualty alone: $36. Combined property and casualty: $58. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
+- **Passing score:** 70 percent correct. ([source](https://proctor2.psionline.com/programs/lains/Property%20and%20Cas%20106.pdf))
+- **Exam length:** Property and casualty (Series 106): 150 questions, 160 minutes. ([source](https://proctor2.psionline.com/programs/lains/Property%20and%20Cas%20106.pdf))
+- **Retakes:** No limit on attempts within one year. You cannot book a new exam on the same day. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
+
+### 3. Fingerprints and background check
+
+- **Fingerprints:** Required for property, casualty and personal lines producer licenses. ([source](https://test-takers.psiexams.com/api/content/bulletin/4088))
+
+### 4. Apply for the license
+
+Apply through the [Louisiana Department of Insurance](https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements), usually online.
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 24 hours, including 3 hours of ethics and 3 hours of flood. Starting with July 2027 renewals, 2 hours of legislative updates are also required. ([source](https://ldi.la.gov/industry/producer-adjuster/education/continuing-education-information/continuing-education-requirements))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Louisiana as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/series7))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Louisiana securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Louisiana exams
+
+Practice with Louisiana state law questions in the [Louisiana Life and Health practice exam](/states/louisiana-life-and-health-practice-exam) or the [Louisiana Property and Casualty practice exam](/states/louisiana-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
@@ -47,3 +88,10 @@ Practice with Louisiana state law questions in the [Louisiana Life and Health pr
 - [PSI, Louisiana Department of Insurance Candidate Information Bulletin (Jan 2025)](https://test-takers.psiexams.com/api/content/bulletin/4088)
 - [PSI, Louisiana Examination for Life, Health and Accident Insurance, Series 103, Content Outline](https://proctor2.psionline.com/programs/lains/Life%20Health%20and%20Acc%20103.pdf)
 - [Louisiana Revised Statutes 22:821 (producer fees)](https://www.legis.la.gov/Legis/LawPrint.aspx?d=507599)
+- [PSI, Louisiana Examination for Property and Casualty Insurance, Series 106, Content Outline](https://proctor2.psionline.com/programs/lains/Property%20and%20Cas%20106.pdf)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)
+- [FINRA, Series 7 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series7)

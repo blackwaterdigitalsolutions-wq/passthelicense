@@ -1,23 +1,25 @@
-title: Ohio Life and Health Insurance License Guide
-h1: How to Get an Ohio Life and Health Insurance License
+title: Ohio Insurance and Securities License Guide
+h1: How to Get Licensed in Ohio
 mark: Ohio
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-27
-summary: The Ohio path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get an Ohio life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: Ohio's state application fee is only $10 per line, but you need 20 hours of pre-licensing for each line and a BCI and FBI background check. The combined exam is 150 questions through PSI.
+updated: 2026-12-03
+summary: The Ohio steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in Ohio: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: Ohio's state application fee is only $10 per line, but you need 20 hours of pre-licensing for each line and a BCI and FBI background check. The combined exam is 150 questions through PSI. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: Ohio license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in Ohio. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [Ohio Department of Insurance](https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in Ohio, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 7, 2026 (Life and Health) and October 17, 2026 (Property and Casualty). Rules and fees change, so confirm the details with the [Ohio Department of Insurance](https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
+
+### 1. Pre-licensing education
 
 - **Pre-licensing education:** 20 hours for life and 20 hours for accident and health. Certificates are valid 180 days and must be shown on test day. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
 
-## 2. The state exam
+### 2. The state exam
 
 - **Exam provider:** PSI. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
 - **Exam fee:** $49, good for 1 year from payment. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
@@ -25,21 +27,60 @@ This guide covers the Life and Health producer license in Ohio. Each fact links 
 - **Exam length:** Life, accident and health (Series 11-35): 150 questions in 2.5 hours. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
 - **Retakes:** No limit on attempts. You cannot book a new appointment the same day. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
 - **Background check:** BCI and FBI check through a WebCheck vendor, required for all resident applicants. Combined fees are capped at $72.25. ([source](https://insurance.ohio.gov/agents-and-agencies/agent-education/background-check))
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **Application fee:** $10 per line (life, accident and health). ([source](https://insurance.ohio.gov/agents-and-agencies/ohio-license-fees-appliction-fee-chart))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 24 credits every 2 years, including 3 ethics credits. ([source](https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual))
 
-## Practice for the Ohio exam
+## Property and Casualty license
 
-Practice with Ohio state law questions in the [Ohio Life and Health practice exam](/states/ohio-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+Ohio's property and casualty exam (Series 11-36) has 150 questions in 2.5 hours through PSI, and you need 70 percent to pass. You need 20 hours of pre-licensing for each line first.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** 20 hours for property and 20 hours for casualty. Certificates are valid 180 days. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+
+### 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+- **Exam fee:** $49. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+- **Passing score:** 70 percent. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+- **Exam length:** Property and casualty (Series 11-36): 150 questions in 2.5 hours. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+- **Retakes:** No limit on attempts. You cannot book a new appointment the same day. ([source](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf))
+
+### 3. Fingerprints and background check
+
+- **Background check:** BCI and FBI check through a WebCheck vendor, required for all resident applicants. Combined fees are capped at $72.25. ([source](https://insurance.ohio.gov/agents-and-agencies/agent-education/background-check))
+
+### 4. Apply for the license
+
+- **Application fee:** $10 per line (property, casualty). ([source](https://insurance.ohio.gov/agents-and-agencies/ohio-license-fees-appliction-fee-chart))
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 24 credits every 2 years, including 3 ethics credits. ([source](https://insurance.ohio.gov/agents-and-agencies/individual-agent/major-lines-resident-individual))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in Ohio as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/series7))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **Ohio securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the Ohio exams
+
+Practice with Ohio state law questions in the [Ohio Life and Health practice exam](/states/ohio-life-and-health-practice-exam) or the [Ohio Property and Casualty practice exam](/states/ohio-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
@@ -47,3 +88,9 @@ Practice with Ohio state law questions in the [Ohio Life and Health practice exa
 - [PSI, Ohio Insurance Candidate Handbook (Jul 2023), hosted by ODI](https://dam.assets.ohio.gov/image/upload/insurance.ohio.gov/Agent/Documents/PSI%20Candiate%20Handbook%20updated%208.1.23[51].pdf)
 - [ODI, Ohio License Fees - Application Fee Chart](https://insurance.ohio.gov/agents-and-agencies/ohio-license-fees-appliction-fee-chart)
 - [ODI, Background Check](https://insurance.ohio.gov/agents-and-agencies/agent-education/background-check)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)
+- [FINRA, Series 7 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series7)

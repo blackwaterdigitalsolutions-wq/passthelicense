@@ -1,23 +1,25 @@
-title: New York Life and Health Insurance License Guide
-h1: How to Get a New York Life and Health Insurance License
+title: New York Insurance and Securities License Guide
+h1: How to Get Licensed in New York
 mark: New York
 stage: Getting started
 group: state
 order: 60
-updated: 2026-11-27
-summary: The New York path in five steps: pre-licensing education, exam, fingerprints, application and renewal, with official sources.
-description: How to get a New York life and health license: pre-licensing, the exam, fingerprints, applying and renewal, each step linked to an official source.
-quick: New York's combined life, accident, and health agent license takes 40 hours of pre-licensing education and a 150-question PSI exam. New York's continuing education rules also differ from most states: 15 credits per licensing period, with set hours on insurance law, ethics, and diversity.
+updated: 2026-12-03
+summary: The New York steps for Life and Health and Property and Casualty licenses, plus how securities registration works, with official sources.
+description: How to get licensed in New York: Life and Health and Property and Casualty steps, and how securities registration works, linked to official sources.
+quick: New York's combined life, accident, and health agent license takes 40 hours of pre-licensing education and a 150-question PSI exam. New York's continuing education rules also differ from most states: 15 credits per licensing period, with set hours on insurance law, ethics, and diversity. Property and Casualty has its own exam and application, and securities exams are national, with a firm sponsoring you.
 short: New York license guide
-related: how-to-get-insurance-license
+related: how-to-get-insurance-license, how-to-get-securities-registered
 ---
-This guide covers the Life and Health producer license in New York. Each fact links to the official page it came from, and the facts were checked on October 7, 2026. Rules and fees change, so confirm the details with the [New York State Department of Financial Services](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers) before you pay for anything.
+This guide covers the Life and Health and the Property and Casualty producer licenses in New York, and how securities registration works there. Each fact links to the official page it came from, and the facts were checked on October 7, 2026 (Life and Health) and October 17, 2026 (Property and Casualty). Rules and fees change, so confirm the details with the [New York State Department of Financial Services](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers) before you pay for anything.
 
-## 1. Pre-licensing education
+## Life and Health license
+
+### 1. Pre-licensing education
 
 - **Pre-licensing education:** 40 hours for life, accident and health combined. 20 hours for life only or accident and health only. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/prelicensing_education))
 
-## 2. The state exam
+### 2. The state exam
 
 - **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
 - **Exam fee:** $40, forfeited if you do not test within 1 year. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
@@ -25,30 +27,77 @@ This guide covers the Life and Health producer license in New York. Each fact li
 - **Exam length:** Combined life, accident and health: 150 questions in 2.5 hours. Life or accident and health alone: 100 questions in 2 hours. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
 - **Retakes:** No new appointment on the same day. Call PSI the next day; you may retest as soon as the following day. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
 
-## 3. Fingerprints and background check
+### 3. Fingerprints and background check
 
-We did not find a fingerprint rule on the pages we checked. Ask the [New York State Department of Financial Services](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers) what your application needs.
+We did not find a Life and Health fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [New York State Department of Financial Services](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers) whether this application needs new prints.
 
-## 4. Apply for the license
+### 4. Apply for the license
 
 - **License fee:** $80. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/fee_schedules/life))
 - **Exam valid for:** Apply within 2 years of the exam. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_la_lb_inst))
 
-## 5. Renew and keep it active
+### 5. Renew and keep it active
 
 - **Continuing education:** 15 credits per licensing period, including 1 hour of insurance law, 1 hour of ethics, and 1 hour of diversity, inclusion, and elimination of bias. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/continuing_education))
 - **How to renew:** Renew online in NY LINX, up to 180 days before the license expires. Finish your continuing education first. An expired license cannot be renewed, and if you have been inactive more than 2 years you need an appointment from a New York licensed insurer before renewal is available. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/renewal_of_license))
 
-## Practice for the New York exam
+## Property and Casualty license
 
-Practice with New York state law questions in the [New York Life and Health practice exam](/states/new-york-life-and-health-practice-exam), or start with the [Life and Health practice test](/life-health-practice-test). If you are still choosing which license to get first, read [which insurance license to get first](/guides/which-insurance-license-first), and for the national picture see [how to get your insurance license, step by step](/guides/how-to-get-insurance-license).
+New York's property and casualty agent or broker license takes 90 hours of pre-licensing education and a PSI exam passed within 2 years of applying. You need 70 percent to pass.
+
+### 1. Pre-licensing education
+
+- **Pre-licensing education:** 90 hours for property and casualty agent or broker. 40 hours for personal lines. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/prelicensing_education))
+
+### 2. The state exam
+
+- **Exam provider:** PSI. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
+- **Exam fee:** $40, forfeited if you do not test within 1 year. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
+- **Passing score:** 70 percent. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
+- **Exam length:** Property and casualty agent/broker (17-56): 150 questions, 2.5-hour time limit. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
+- **Retakes:** No new appointment on the same day. Call PSI the next day; you may retest as soon as the following day. ([source](https://test-takers.psiexams.com/api/content/bulletin/7228))
+
+### 3. Fingerprints and background check
+
+We did not find a Property and Casualty fingerprint rule on the pages we checked. If you already got fingerprinted for another license, ask the [New York State Department of Financial Services](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_pc_br) whether this application needs new prints.
+
+### 4. Apply for the license
+
+- **License fee:** $80 for a New York resident. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_pc_br))
+- **Exam valid for:** Pass the exam within 2 years of applying for the license. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_pc_br))
+
+### 5. Renew and keep it active
+
+- **Continuing education:** 15 credits per licensing period, including at least 1 hour of flood insurance for property and casualty licensees. ([source](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/continuing_education))
+
+## Securities registration
+
+Securities exams are not state exams. The SIE, Series 6 and Series 7 come from FINRA, and the Series 63, 65 and 66 are NASAA exams that FINRA administers. They are the same in New York as everywhere else.
+
+- **The SIE:** open to anyone 18 or older, no firm needed, and a pass is good for four years. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie))
+- **Series 6 or 7:** you must be associated with a FINRA member firm, which sponsors you. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/series7))
+- **State law exam:** most states require the Series 63 for people who will sell securities. ([source](https://www.finra.org/registration-exams-ce/qualification-exams/faq)) The Series 65 or 66 covers investment advice. NASAA says you do not need a firm to enroll for these. ([source](https://www.nasaa.org/exams/exam-faqs/))
+- **New York securities regulator:** find it on NASAA's [contact your regulator](https://www.nasaa.org/contact-your-regulator/) page. Your firm handles the registration filing.
+
+For the whole path, read [how to get registered for securities, step by step](/guides/how-to-get-securities-registered), or see [which securities exam you need](/guides/which-securities-exam).
+
+## Practice for the New York exams
+
+Practice with New York state law questions in the [New York Life and Health practice exam](/states/new-york-life-and-health-practice-exam) or the [New York Property and Casualty practice exam](/states/new-york-property-and-casualty-practice-exam), or try the [SIE practice test](/sie-practice-test). If you are still choosing, read [which insurance license to get first](/guides/which-insurance-license-first) or [which securities exam you need](/guides/which-securities-exam).
 
 ## Official sources
 
 - [New York State Department of Financial Services](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers)
+- [New York State Department of Financial Services](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_pc_br)
 - [PSI, New York Insurance Candidate Information Bulletin](https://test-takers.psiexams.com/api/content/bulletin/7228)
 - [NY DFS, Life/A&H Agents and Broker Fee Schedules](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/fee_schedules/life)
 - [NY DFS, Agent and Broker Prelicensing Education](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/prelicensing_education)
 - [NY DFS, Licensing Application Instructions (LA/LB)](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/lic_app_la_lb_inst)
 - [NY DFS, Continuing Education](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/continuing_education)
 - [New York Department of Financial Services, Renew a License](https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/renewal_of_license)
+- [FINRA, Securities Industry Essentials (SIE) exam](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam-sie)
+- [FINRA, Qualification exam FAQ](https://www.finra.org/registration-exams-ce/qualification-exams/faq)
+- [FINRA, Series 63 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series63)
+- [NASAA, Exam FAQs](https://www.nasaa.org/exams/exam-faqs/)
+- [NASAA, Contact your regulator](https://www.nasaa.org/contact-your-regulator/)
+- [FINRA, Series 7 exam](https://www.finra.org/registration-exams-ce/qualification-exams/series7)
