@@ -1,5 +1,5 @@
 // Issues #477, #487: the guides front page is an editorial layout: a quiet masthead, a list of guides with a
-// cover picture, and a side rail with the exam path, the author and two tools. Build and serve site/dist at
+// cover picture, and a side rail with the exam path, the author and three tools. Build and serve site/dist at
 // localhost:8765, then run with Playwright.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -57,8 +57,8 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     for(let i=0;i<4;i++)assert.equal(await reachable(await stops.nth(i).locator('a').getAttribute('href')),200,label+': path stop '+(i+1));
     assert.match(await page.locator('.gf-author').textContent(),/Trevor J\. Phillips/,label+': author block');
     const tools=page.locator('.gf-tools a');
-    assert.equal(await tools.count(),2,label+': two tools');
-    for(let i=0;i<2;i++)assert.equal(await reachable(await tools.nth(i).getAttribute('href')),200,label+': tool '+i);
+    assert.equal(await tools.count(),3,label+': three tools (get licensed, retake rules, practice; #1051)');
+    for(let i=0;i<3;i++)assert.equal(await reachable(await tools.nth(i).getAttribute('href')),200,label+': tool '+i);
     // layout: rail beside the list on desktop and below it on phones; nothing wider than the screen
     const pos=await page.evaluate(()=>{const m=document.querySelector('.gf-main').getBoundingClientRect(),r=document.querySelector('.gf-rail').getBoundingClientRect();return {beside:r.left>=m.right-1,below:r.top>=m.bottom-1};});
     if(width>900)assert.equal(pos.beside,true,label+': rail beside the list');

@@ -130,7 +130,9 @@ AUTHOR_LIVE = True  # compliance clearance confirmed by Trevor 2026-10-24, recor
 # guide is linked only once its content/guides/<slug>.txt exists (checked against FILES before writing).
 GUIDE_FAILED = 'failed-insurance-exam-score-report'  # quiz results screen, under a score below passing
 GUIDE_RETAKE = 'pass-insurance-exam-second-try'      # state pages, next to the retake rule
-RETAKE_PAGE = 'insurance-exam-retake-rules.html'  # retake rules by state (issue #210), built below
+RETAKE_PAGE = 'exam-retake-rules.html'  # retake rules: insurance by state (#210) and securities (#1052); old insurance URL 301s here
+OLD_RETAKE_URL = '/insurance-exam-retake-rules'
+LICENSED_PAGE = 'get-licensed.html'  # Get licensed hub (#1051): insurance by state and securities registration
 NASAA_PATHS_PAGE = 'series-66-or-63-and-65.html'  # built further down once all three NASAA exams are live (issue #770)
 def guide_page(slug):
     """'guides/<slug>.html' when the guides are live and that guide exists, else ''."""
@@ -520,8 +522,8 @@ def study_nav():
     return ([('topics.html', 'Study topics'), ('study-plan.html', 'Study plan')] +
             ([('flashcards/index.html', 'Flashcards'), ('glossary/index.html', 'Glossary')] if FC_LIVE else []) +
             ([('cheat-sheets/index.html', 'Cheat sheets')] if CHEAT_SHEETS else []) +
-            ([('guides/index.html', 'Guides'), ('guides/index.html#stage-states', 'Get licensed in your state'),
-              (RETAKE_PAGE, 'Retake rules by state')] if GUIDES_LIVE else []))
+            ([('guides/index.html', 'Guides'), (LICENSED_PAGE, 'Get licensed'),
+              (RETAKE_PAGE, 'Retake rules')] if GUIDES_LIVE else []))
 MAIN = EXAMS[0]
 
 def bw_credit(p, big=False, on_dark=False):
@@ -632,8 +634,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
                     canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
                     CONSENT_HEAD=CONSENT_HEAD, GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
                     col_states=col_states, col_topics=col_topics, year=TODAY.year,
-                    col_guides=(f'<a href="{p}guides/index.html">Guides</a><a href="{p}guides/index.html#stage-states">Get licensed in your state</a>'
-                                f'<a href="{p}{RETAKE_PAGE}">Retake rules by state</a>' if GUIDES_LIVE else '') +
+                    col_guides=(f'<a href="{p}guides/index.html">Guides</a><a href="{p}{LICENSED_PAGE}">Get licensed</a>'
+                                f'<a href="{p}{RETAKE_PAGE}">Retake rules</a>' if GUIDES_LIVE else '') +
                     (f'<a href="{p}flashcards/index.html">Flashcards</a>' + (f'<a href="{p}cheat-sheets/index.html">Cheat sheets</a>' if CHEAT_SHEETS else '') +
                      f'<a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else '') +
                     (f'<a href="{p}resources.html">Recommended courses</a>' if RESOURCES_LIVE else ''),
@@ -1000,7 +1002,7 @@ HOME_GUIDES = [
     ('Insurance', [('which-insurance-license-first', 'Which insurance license should you get first?'),
                    ('how-to-get-insurance-license', 'How to get your insurance license, step by step'),
                    ('@states', 'How to get licensed in your state'),
-                   ('@retake', 'Insurance retake rules by state'),
+                   ('@retake', 'Retake rules by state'),
                    ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty')]),
     ('Securities', [('how-to-get-securities-registered', 'How to get registered for securities, step by step'),  # #1058
                     ('which-securities-exam', 'Which securities exam do you need?'),                          # #1059
@@ -1010,8 +1012,8 @@ HOME_GUIDES = [
                     ('securities-exam-week-before', 'The week before your securities exam')]),             # #1060
 ]
 def _home_guide_href(sl):
-    if sl == '@states': return 'guides/index.html#stage-states' if GUIDES_LIVE else ''
-    if sl == '@retake': return RETAKE_PAGE if GUIDES_LIVE else ''
+    if sl == '@states': return LICENSED_PAGE + '#insurance' if GUIDES_LIVE else ''
+    if sl == '@retake': return RETAKE_PAGE + '#insurance' if GUIDES_LIVE else ''
     if sl == '@nasaa':  # built later in this file, only once all three NASAA exams are live (issue #770)
         return NASAA_PATHS_PAGE if len({d['prefix'] for d in LIVE_SECURITIES} & {'S63', 'S65', 'S66'}) == 3 else ''
     return guide_page(sl)
@@ -1648,7 +1650,7 @@ for s in STATES:
         d = datetime.date.fromisoformat(st['verified'])
         # Issue #211: next to the retake rule, links to the retake guide and the retake rules page (live only)
         retake_more = ''.join(f'<br><a href="{p}{h}">{t}</a>' for h, t in
-                              [(guide_page(GUIDE_RETAKE), 'How to plan your retake'), (RETAKE_PAGE, 'Retake rules by state')]
+                              [(guide_page(GUIDE_RETAKE), 'How to plan your retake'), (RETAKE_PAGE + '#insurance', 'Retake rules by state')]
                               if GUIDES_LIVE and h)
         # Issue #844: link to the state's how-to-get-licensed guide (Life and Health pages only)
         _sg = guide_page('how-to-get-licensed-in-' + slugify(nm)) if x['slug'] == 'life-health' else ''
@@ -1710,8 +1712,9 @@ exam_sections = ''.join(f'<section class="block exam-sec" id="{x["slug"]}"><h2>{
            '</section>' for x in EXAMS)
 body = body_template('states.html', crumbs=crumbs('', [(None, 'States')]), states_adding=states_adding,
     exam_jump=exam_jump(EXAMS), exam_sections=exam_sections, not_listed=not_listed,
-    states_guides=('<p class="note">Getting licensed? Read <a href="guides/index.html#stage-states">how to get licensed in your state</a> '
-                   f'or check the <a href="{RETAKE_PAGE}">retake rules by state</a>.</p>') if GUIDES_LIVE else '')
+    states_guides=('<p class="note">Getting licensed? Read <a href="' + LICENSED_PAGE + '#insurance">how to get licensed in your state</a> '
+                   f'or check the <a href="{RETAKE_PAGE}#insurance">retake rules by state</a>. Securities exams (SIE, Series 6, 7, 63, 65 and 66) '
+                   f'are national, so they have no state version: see <a href="{LICENSED_PAGE}#securities">how securities registration works</a>.</p>') if GUIDES_LIVE else '')
 FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests | Pass the License',
     'Free state-specific insurance licensing practice exams with state law questions, explanations, and sources.',
     body, 'states.html', [crumb_schema([('states.html', 'States')])])
@@ -1972,7 +1975,8 @@ _author = (f'<section class="gf-block gf-author" aria-labelledby="author-h"><div
 _tools = ''
 if GUIDES_LIVE:
     _tools = ('<section class="gf-block" aria-labelledby="tools-h"><h2 class="gf-rh" id="tools-h">Tools</h2><ul class="gf-tools">'
-        f'<li><a href="../{RETAKE_PAGE}">Retake rules by state</a><span>How long you wait and how many times you can retake, with sources.</span></li>'
+        f'<li><a href="../{LICENSED_PAGE}">Get licensed</a><span>Insurance by state, and how securities registration works.</span></li>'
+        f'<li><a href="../{RETAKE_PAGE}">Retake rules</a><span>How long you wait to retest, for insurance by state and for securities exams, with sources.</span></li>'
         '<li><a href="../exams.html">Take a practice test</a><span>Free questions with an explanation for every answer.</span></li>'
         '</ul></section>')
 body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_stages, fields_text=FIELDS_TEXT,
@@ -2257,11 +2261,57 @@ for code in sorted({s['code'] for s in STATES}, key=lambda c: STATE_NAMES.get(c,
     links = ' '.join(f'<a href="{STATE_PAGE[(x["slug"], code)]["page"]}">{e(x["name"])}</a>'
                      for x in EXAMS if (x['slug'], code) in STATE_PAGE)
     _rows += f'<tr><th scope="row">{e(nm)}</th><td data-label="Retake rule">{rule}</td><td data-label="Practice" class="rprac">{links}</td></tr>'
-rbody = body_template('retake_rules.html', crumbs=crumbs('', [(None, 'Retake rules by state')]), rows=_rows,
-    n_rules=_n_rules, n_states=len({s['code'] for s in STATES}))
-FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Insurance Exam Retake Rules by State: Waits and Limits',
-    'How soon you can retake the insurance license exam in every state, with each rule linked to its official source.',
-    rbody, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules by state')])], noindex=RETAKE_PAGE in HIDDEN_PAGES)
+# Securities retake rules (issue #1052): FINRA and NASAA waiting periods are national, so one short table. Each
+# group lists rule versions with an optional start date; the build shows the version in force today as the rule
+# and the next one as a dated change, so the page updates itself on the first deploy after a change date.
+def _sec_retakes():
+    rows, today = '', TODAY.isoformat()
+    for g in load_json('securities_retakes.json')['groups']:
+        vs = g['versions']
+        now = [v for v in vs if v.get('from', '') <= today][-1]
+        nxt = next((v for v in vs if v.get('from', '') > today), None)
+        def cite(v): return f'<a class="rsrc" href="{e(v["url"])}" target="_blank" rel="nofollow noopener">Source: {e(v["source"])}</a>'
+        rule = f'<p>After a first or second failed attempt: wait <b>{e(now["after_1_2"])}</b>.</p><p>Then: {e(now["after_3"])}.</p>{cite(now)}'
+        if nxt:
+            d = datetime.date.fromisoformat(nxt['from'])
+            rule += (f'<p class="rchange"><b>Changing {d.strftime("%B")} {d.day}, {d.year}:</b> '
+                     + (f'{e(nxt["after_1_2"])} after a first or second failed attempt, and ' if nxt['after_1_2'] != now['after_1_2'] else '')
+                     + f'{e(nxt["after_3"])}.</p>{cite(nxt)}')
+        notes = ''.join(f'<p class="rnote">{e(n["text"])}</p>' for n in g.get('notes', []) if n.get('until', '9999') > today)
+        rows += (f'<tr><th scope="row">{e(g["name"])}<br><span class="muted">{e(g["exams"])}</span></th>'
+                 f'<td data-label="Retake rule">{rule}{notes}</td></tr>')
+    return rows
+_sec_links = ', '.join(f'<a href="{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES)
+rbody = body_template('retake_rules.html', crumbs=crumbs('', [(None, 'Retake rules')]), rows=_rows,
+    n_rules=_n_rules, n_states=len({s['code'] for s in STATES}), sec_rows=_sec_retakes(),
+    sec_practice=(f'<p class="note">Practice for your retake: {_sec_links}.</p>' if _sec_links else ''))
+FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Exam Retake Rules: Insurance by State, FINRA and NASAA',
+    'How soon you can retake a failed insurance exam in every state, plus FINRA and NASAA waiting periods for securities exams, with sources.',
+    rbody, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules')])], noindex=RETAKE_PAGE in HIDDEN_PAGES)
+
+# ---------------------------------------------------------------- get licensed hub (issue #1051)
+# One place for "how do I get licensed": insurance is state by state (links to the 51 state guides), securities
+# is national (a few sourced facts plus the comparison guides). Real estate joins when its state guides exist.
+if not GUIDES_LIVE: HIDDEN_PAGES.add(LICENSED_PAGE)
+_lic_states = sorted((g for g in LISTED_GUIDES if g.get('group') == 'state'), key=lambda g: g['mark'])
+_lic_ins_guides = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in
+    [(guide_page('how-to-get-insurance-license'), 'How to get your insurance license, step by step'),
+     (guide_page('which-insurance-license-first'), 'Which insurance license should you get first?'),
+     (RETAKE_PAGE + '#insurance', 'Insurance retake rules by state')] if h)
+_lic_sec_guides = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in
+    [(guide_page('how-to-get-securities-registered'), 'How to get registered for securities, step by step'),  # #1058
+     (guide_page('which-securities-exam'), 'Which securities exam do you need?'),                          # #1059
+     (guide_page('sie-vs-series-6'), 'SIE vs Series 6'),
+     (guide_page('series-65-vs-series-66'), 'Series 65 vs Series 66'),
+     (NASAA_PATHS_PAGE if len({d['prefix'] for d in LIVE_SECURITIES} & {'S63', 'S65', 'S66'}) == 3 else '', 'Series 66, or Series 63 and 65?'),
+     (RETAKE_PAGE + '#securities', 'FINRA and NASAA retake rules')] if h)
+lbody = body_template('get_licensed.html', crumbs=crumbs('', [(None, 'Get licensed')]),
+    states=''.join(f'<li><a href="{g["page"]}">{e(g["mark"])}</a></li>' for g in _lic_states),
+    n_states=len(_lic_states), ins_guides=_lic_ins_guides, sec_guides=_lic_sec_guides,
+    sec_practice=', '.join(f'<a href="{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES))
+FILES[LICENSED_PAGE] = page(LICENSED_PAGE, 'How to Get Licensed: Insurance and Securities',
+    'How to get your insurance license in your state, and how securities registration works: the SIE, firm sponsorship and the NASAA exams, with sources.',
+    lbody, '', [crumb_schema([(LICENSED_PAGE, 'Get licensed')])], noindex=LICENSED_PAGE in HIDDEN_PAGES)
 
 # ---------------------------------------------------------------- recommended courses (issue #849)
 # The only page that may carry affiliate links. Hidden (noindex, out of the sitemap, unlinked) until
@@ -2522,6 +2572,7 @@ for u in urls:
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
 open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+open(os.path.join(DIST, '_redirects'), 'w').write(f'{OLD_RETAKE_URL} /{RETAKE_PAGE[:-5]} 301\n{OLD_RETAKE_URL}.html /{RETAKE_PAGE[:-5]} 301\n')  # #1052: old insurance-only URL (guide PDFs link it)
 open(os.path.join(DIST, 'ads.txt'), 'w').write(f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
 # CSP: Google's published lists for AdSense and GA4 (issue #277). Everything not listed stays blocked.
 # EEA/UK consent banner (issue #843): Google's Privacy & messaging CMP is injected by the AdSense

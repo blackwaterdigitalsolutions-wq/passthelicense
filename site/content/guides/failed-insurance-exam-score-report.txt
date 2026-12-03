@@ -103,4 +103,4 @@ When someone tells me they failed, I feel for them. They worked hard for this an
 ## What comes next
 
 - Read [How to Pass the Insurance Exam on Your Second Try](/guides/pass-insurance-exam-second-try) for a step-by-step restudy plan built on the list you just made.
-- Check [Insurance Exam Retake Rules by State](/insurance-exam-retake-rules) before you book. Your state sets the waiting period and any limit on attempts, and that page lists each rule with its official source.
+- Check [Insurance Exam Retake Rules by State](/exam-retake-rules#insurance) before you book. Your state sets the waiting period and any limit on attempts, and that page lists each rule with its official source.
