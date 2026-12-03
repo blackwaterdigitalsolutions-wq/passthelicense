@@ -28,7 +28,7 @@ FAST = [
     'test_securities.py', 'test_flashcards.py', 'test_seo_lengths.py', 'test_securities.cjs',
     'test_applicability.py', 'test_official_pass.py', 'test_stale_facts.py',
     'test_applicability.cjs', 'test_history.cjs', 'test_results_copy.cjs', 'test_planner.cjs',
-    'test_subscribe_sync.mjs', 'test_api_handlers.mjs', 'test_api_schema.py', 'test_ci_fixtures.py',
+    'test_subscribe_sync.mjs', 'test_api_handlers.mjs', 'test_api_schema.py', 'test_ci_fixtures.py', 'test_fields.py',
 ]
 
 # Exam or topic prefix -> slow fixtures that read that data. An empty list means the fast
