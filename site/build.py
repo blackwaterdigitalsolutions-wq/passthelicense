@@ -156,6 +156,14 @@ COMPARE_GUIDES = [('sie-vs-series-6', 'SIE vs Series 6', {'SIE', 'S6'}),
                   ('series-65-vs-series-66', 'Series 65 vs Series 66', {'S65', 'S66'}),
                   ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty', {'life-health', 'property-casualty'})]
 
+# Issue #1153: the 2027 tax quick reference in the study rails of the exams that test tax rules most.
+TAX_GUIDE, TAX_GUIDE_KEYS = '2027-tax-reference-guide', {'series-7', 'series-66', 'life-health'}
+
+def tax_rail(key, p=''):
+    """Rail link to the tax quick reference for the exams in TAX_GUIDE_KEYS, or '' when it is not live."""
+    return (f'<p class="rail-plan"><a href="{p}{guide_page(TAX_GUIDE)}">2027 tax quick reference</a></p>'
+            if key in TAX_GUIDE_KEYS and guide_page(TAX_GUIDE) else '')
+
 def compare_note(key, p=''):
     """'Deciding between exams?' note for an exam page, or '' when no live guide compares it."""
     links = [f'<a href="{p}{guide_page(slug)}">{name}</a>' for slug, name, keys in COMPARE_GUIDES
@@ -1438,7 +1446,7 @@ def securities_rail(d, p=''):
     links = ''.join(f'<li><a href="{p}{path}">{e(k)}: {e(d["functions"][k]["name"])}</a></li>'
                     for k, path in d['function_pages'].items())
     plan = f'<p class="rail-plan"><a href="/study-plan?exam={d["slug"]}">Build a study plan</a></p>'
-    return f'<nav aria-label="Exam sections"><h2>Study sections</h2><ul>{links}</ul></nav>' + plan
+    return f'<nav aria-label="Exam sections"><h2>Study sections</h2><ul>{links}</ul></nav>' + plan + tax_rail(d['slug'], p)
 
 
 INS_ICON = field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'insurance'))
@@ -1482,7 +1490,7 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
                f'answer, plus a quiz for just that section.</p>{tlinks}{fc_note}{compare_note(x["slug"])}</section>'
                f'<section class="block narrow"><h2>About this practice test</h2>{faq_html(base_faqs)}</section>')
     body = exam_shell('', field_crumb('insurance') + [(None, label)], INS_ICON, h1, intro, field_byline('insurance'), x['slug'], '',
-        ins_topics(lines), _quiz, _blocks, rail=study_rail('', x, lines) + fc_rail)
+        ins_topics(lines), _quiz, _blocks, rail=study_rail('', x, lines) + fc_rail + tax_rail(x['slug'] if 'Life' in lines else ''))
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema(field_crumb('insurance') + [(fname, label)]), faq_schema(base_faqs)])
 
 for x in EXAMS:
@@ -2923,7 +2931,7 @@ FILES['resources.html'] = page('resources.html', 'Recommended Licensing Exam Cou
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
-for _slug in (GUIDE_FAILED, GUIDE_RETAKE, *(c[0] for c in COMPARE_GUIDES)):  # never link a guide page that was not built (issue #211)
+for _slug in (GUIDE_FAILED, GUIDE_RETAKE, TAX_GUIDE, *(c[0] for c in COMPARE_GUIDES)):  # never link a guide page that was not built (issue #211)
     if guide_page(_slug) and guide_page(_slug) not in FILES: raise SystemExit(f'Guide link to missing page: {_slug}')
 
 # ---------------------------------------------------------------- clean links
