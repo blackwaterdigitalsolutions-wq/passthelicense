@@ -998,6 +998,10 @@ for _f in REGISTRY_FIELDS:
     if _live or _soon:
         FIELDS.append({'name': _f['name'], 'slug': _f['slug'], 'live': _live, 'soon': _soon,
                        'icon': _f['icon'], 'credential': _f['credential'], 'note': _f['note'], 'legacy': _f['legacy']})
+# Homepage Top exams (issue #1134): ranked by outside numbers in content/top_exams.json, live exams only.
+TOP_EXAMS = field_registry.load_top(CONTENT, {
+    'live': {x['slug']: x for _f in FIELDS for x in _f['live']},
+    'all': {d['slug'] for d in EXAM_DEFS} | {d['slug'] for d in SECURITIES_DEFS} | {'real-estate'} | {x['slug'] for x in REGISTRY_EXAMS}})
 _other_soon = [t for t in COMING_SOON if SOON_FIELD.get(t[0]) not in {f['name'] for f in FIELDS}]
 if _other_soon: FIELDS.append({'name': 'More exams', 'slug': 'more-exams', 'live': [], 'soon': _other_soon})
 LIVE_ENTRIES = [x for f in FIELDS for x in f['live']]

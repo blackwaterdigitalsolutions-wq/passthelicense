@@ -192,3 +192,32 @@ def load(content_dir, data_dir, credential_keys):
     for f in fields:
         f['exams'] = [x for x in exams if x['field'] == f['slug']]
     return fields, exams
+
+
+def load_top(content_dir, live):
+    """Homepage Top exams (issue #1134): content/top_exams.json in ranked order. live maps exam slug to its card
+    entry; returns the first 'show' live entries, each with the figure and source it was ranked on. Every listed
+    exam must exist on the site (live or not) and carry an https source."""
+    with open(os.path.join(content_dir, 'top_exams.json'), encoding='utf-8') as fh:
+        top = json.load(fh)
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(top.get('refreshed', ''))):
+        raise RegistryError('top_exams.json: refreshed must be a YYYY-MM-DD date')
+    show, seen, out = top.get('show'), set(), []
+    if not isinstance(show, int) or show < 1:
+        raise RegistryError('top_exams.json: show must be a whole number above 0')
+    for t in top.get('exams', []):
+        slug = t.get('exam')
+        if slug in seen:
+            raise RegistryError(f'top_exams.json: {slug} is listed twice')
+        seen.add(slug)
+        for k in ('figure', 'basis', 'source', 'source_url'):
+            if not t.get(k):
+                raise RegistryError(f'top_exams.json: {slug} is missing {k!r}')
+        for k in ('source_url', 'source_2_url'):
+            if k in t and not str(t[k]).startswith('https://'):
+                raise RegistryError(f'top_exams.json: {slug} {k} must be an https link')
+        if slug not in live['all']:
+            raise RegistryError(f'top_exams.json: {slug!r} is not an exam on the site')
+        if slug in live['live'] and len(out) < show:
+            out.append(dict(live['live'][slug], top=t))
+    return out

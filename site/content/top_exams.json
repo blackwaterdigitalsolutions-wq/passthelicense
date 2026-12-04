@@ -1,0 +1,74 @@
+{
+  "_note": "Homepage Top exams order (issue #1134, redesign #1123): ranked by outside numbers (how many people take each exam), not by our own traffic. Each entry names the exam (its slug in exams.json, fields.json or real-estate), the figure we ranked on, what that figure covers, and the official or best available source. Most exams have no national count: insurance and real estate are run state by state, and FINRA and NASAA do not publish yearly counts, so the figures are single-state or partial-year samples and the order is a judgment from them. Refresh a few times a year (next check: March 2027) and note the date in refreshed. The homepage shows the first 6 that are live. Plain ASCII.",
+  "refreshed": "2026-12-04",
+  "show": 6,
+  "exams": [
+    {
+      "exam": "life-health",
+      "figure": "61,492 exams in Florida alone in 2025 (Health and Life 33,218, Life 19,127, Health 9,147); Texas graded 52,437 English Life and Life, Accident and Health exams in January to August 2024",
+      "basis": "Largest single-state counts of any exam on the site (Florida has about 7 percent of the US population); every state requires it to sell life or health insurance",
+      "source": "Florida Department of Financial Services, Annual Exam Report 2025",
+      "source_url": "https://myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/education/reports/annual-exam-report-2025.pdf",
+      "source_2": "Pearson VUE for the Texas Department of Insurance, Examination Pass Rates January-August 2024",
+      "source_2_url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/clients/tx-insurance/2024-summary.pdf"
+    },
+    {
+      "exam": "real-estate",
+      "figure": "32,014 salesperson exams administered in California in fiscal year 2024/2025 (July 2024 to June 2025)",
+      "basis": "California has about 12 percent of the US population, so scaled up the national total is far above the SIE's; real estate is also licensed in every state",
+      "source": "California Department of Real Estate, Licensee/Examinee Statistics for Fiscal Year 2024/2025",
+      "source_url": "https://dre.ca.gov/Stats/2024-2025.html"
+    },
+    {
+      "exam": "property-casualty",
+      "figure": "12,246 exams in Florida in 2025 (General Lines 6,898, Personal Lines 5,348); Texas graded 12,763 Property and Casualty exams in January to August 2024",
+      "basis": "Florida and Texas (about 15 percent of the US population) come to roughly 31,000 a year between them, so scaled up the national total is well above the SIE's",
+      "source": "Florida Department of Financial Services, Annual Exam Report 2025",
+      "source_url": "https://myfloridacfo.com/docs-sf/insurance-agents-and-agency-services-libraries/agents-docs/licensure/education/reports/annual-exam-report-2025.pdf",
+      "source_2": "Pearson VUE for the Texas Department of Insurance, Examination Pass Rates January-August 2024",
+      "source_2_url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/clients/tx-insurance/2024-summary.pdf"
+    },
+    {
+      "exam": "sie",
+      "figure": "29,181 SIE exams taken from October 2018 to March 31, 2019 (about 58,000 a year at that pace), national",
+      "basis": "FINRA figures shared at its 2019 Annual Conference, as reported by Knopman Marks; FINRA publishes no yearly count",
+      "source": "Knopman Marks, FINRA Conference Report: Updated SIE and Securities Exam Statistics (May 2019), citing FINRA",
+      "source_url": "https://knopman.com/blog/2019/05/22/finra-conference-report-sie-securities-exam-statistics"
+    },
+    {
+      "exam": "series-7",
+      "figure": "10,542 Series 7 exams taken from October 2018 to March 31, 2019 (about 21,000 a year at that pace), national",
+      "basis": "Same FINRA 2019 conference figures",
+      "source": "Knopman Marks, FINRA Conference Report: Updated SIE and Securities Exam Statistics (May 2019), citing FINRA",
+      "source_url": "https://knopman.com/blog/2019/05/22/finra-conference-report-sie-securities-exam-statistics"
+    },
+    {
+      "exam": "series-6",
+      "figure": "4,615 Series 6 exams taken from October 2018 to March 31, 2019 (about 9,000 a year at that pace), national",
+      "basis": "Same FINRA 2019 conference figures; the only one of the remaining securities exams with any published count",
+      "source": "Knopman Marks, FINRA Conference Report: Updated SIE and Securities Exam Statistics (May 2019), citing FINRA",
+      "source_url": "https://knopman.com/blog/2019/05/22/finra-conference-report-sie-securities-exam-statistics"
+    },
+    {
+      "exam": "series-66",
+      "figure": "No published count",
+      "basis": "NASAA publishes no candidate counts (checked its exam information page); Google Trends could not be reached from our tools. Unranked: listed after the exams with counts",
+      "source": "NASAA, General Exam Information",
+      "source_url": "https://www.nasaa.org/exams/general-exam-information/"
+    },
+    {
+      "exam": "series-63",
+      "figure": "No published count",
+      "basis": "As for the Series 66. Unranked",
+      "source": "NASAA, General Exam Information",
+      "source_url": "https://www.nasaa.org/exams/general-exam-information/"
+    },
+    {
+      "exam": "series-65",
+      "figure": "No published count",
+      "basis": "As for the Series 66. Unranked",
+      "source": "NASAA, General Exam Information",
+      "source_url": "https://www.nasaa.org/exams/general-exam-information/"
+    }
+  ]
+}
