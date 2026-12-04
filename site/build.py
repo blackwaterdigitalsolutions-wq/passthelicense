@@ -2324,7 +2324,8 @@ for _f in REGISTRY_FIELDS:
 # /insurance, /securities and any registry field with a live exam. Real estate's own hub page is its field
 # page (built with the real estate section), so it only gets the guides list filled in here.
 def field_guides(f, p=''):
-    gl = [g for g in LISTED_GUIDES if guide_format.track_for(g) == f['slug']] if GUIDES_LIVE else []
+    gl = [g for g in LISTED_GUIDES if guide_format.track_for(g) == f['slug'] or
+          f['slug'] in [x.strip() for x in g.get('fields', '').split(',')]] if GUIDES_LIVE else []  # fields: issue #1153
     if not gl: return ''
     return (f'<section class="block field-guides" id="guides"><h2>{e(f["name"])} guides</h2>'
             '<p class="sub">Plain-English help for this field, from picking an exam to getting licensed.</p><ul class="home-guides">' +
@@ -2394,6 +2395,8 @@ def guide_pdf_pages(slug):
 def guide_pdf_ok(g):
     pdf = os.path.join(GUIDE_PDF_DIR, g['slug'] + '.pdf')
     if g['sample'] or not os.path.exists(pdf): return False
+    if g.get('pdf') == 'provided':  # a finished PDF Trevor supplied (issue #1153): offered as is, never regenerated
+        return True
     try: made_from = open(pdf + '.src').read().strip()
     except OSError: made_from = ''
     if made_from != guide_source_hash(g['src']):

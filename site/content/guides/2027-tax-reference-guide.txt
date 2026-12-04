@@ -1,0 +1,473 @@
+title: 2027 Tax and Retirement Quick Reference | Pass the License
+h1: 2027 Tax and Retirement Quick Reference
+mark: 2027
+stage: Studying
+order: 40
+updated: 2026-12-04
+summary: Every key 2027 tax and retirement figure in one place: IRA and plan limits, RMDs, brackets, estate and gift, Social Security and Medicare.
+description: 2027 tax and retirement figures in one place: IRA and 401(k) limits, RMD tables, tax brackets, estate and gift, Social Security and Medicare.
+quick: These are the 2027 numbers (returns filed in 2028) for IRAs, qualified plans, RMDs, income tax brackets, estate and gift tax, Social Security and Medicare, each tied to its IRS, SSA or CMS source. Download the one-page printable version to keep at your desk.
+track: general
+fields: securities, insurance
+pdf: provided
+short: 2027 Tax Quick Reference
+---
+Every figure on this page is for tax year 2027, the returns you file in 2028. It matches our printable one-page guide, so you can keep the PDF at your desk and use this page to look things up. Each section lists the official source the numbers come from.
+
+> This guide is general educational information, not tax advice. Laws and amounts can change. Check the official source and talk to a qualified tax professional before you act.
+
+## Traditional and Roth IRAs
+
+### Contribution limits
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Item</th><th>2027</th></tr></thead><tbody>
+<tr><th>Regular (traditional and Roth)</th><td>$7,500</td></tr>
+<tr><th>Catch-up (age 50 and over)</th><td>$1,100</td></tr>
+</tbody></table></div>
+@@
+:::
+
+### Roth contribution phaseout (MAGI)
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Married filing jointly</th><th>Married filing separately</th><th>Single or head of household</th></tr></thead><tbody>
+<tr><th>$250,000 - $260,000</th><td>$0 - $10,000</td><td>$158,000 - $173,000</td></tr>
+</tbody></table></div>
+@@
+:::
+
+There is no income limit to convert a traditional IRA to a Roth IRA. Roth contributions are permitted for SIMPLE and SEP IRAs under SECURE 2.0.
+
+### Traditional IRA deductibility
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Covered by an employer plan?</th><th>MAGI 2027</th><th>Deduction</th></tr></thead><tbody>
+<tr class="tax-sub"><th colspan="3">Single or head of household</th></tr>
+<tr><th>No</th><td>Any amount</td><td>Full</td></tr>
+<tr><th>Yes</th><td>$83,000 or less</td><td>Full</td></tr>
+<tr><th>Yes</th><td>$83,001 - $92,999</td><td>Partial</td></tr>
+<tr><th>Yes</th><td>$93,000 or more</td><td>No deduction</td></tr>
+<tr class="tax-sub"><th colspan="3">Married filing jointly</th></tr>
+<tr><th>Neither spouse</th><td>Any amount</td><td>Full</td></tr>
+<tr><th>Both spouses, or contributor is covered</th><td>$133,000 or less</td><td>Full</td></tr>
+<tr><th>Both spouses, or contributor is covered</th><td>$133,001 - $152,999</td><td>Partial</td></tr>
+<tr><th>Both spouses, or contributor is covered</th><td>$153,000 or more</td><td>No deduction</td></tr>
+<tr><th>Contributor not covered, spouse is</th><td>$250,000 or less</td><td>Full</td></tr>
+<tr><th>Contributor not covered, spouse is</th><td>$250,001 - $259,999</td><td>Partial</td></tr>
+<tr><th>Contributor not covered, spouse is</th><td>$260,000 or more</td><td>No deduction</td></tr>
+<tr class="tax-sub"><th colspan="3">Married filing separately</th></tr>
+<tr><th>Yes</th><td>$0 - $9,999 / $10,000 or more</td><td>Partial / None</td></tr>
+</tbody></table></div>
+@@
+:::
+
+### Saver's Match (new for 2027)
+
+The Saver's Match replaces the Saver's Credit (which still applies to ABLE contributions). It is a federal deposit of 50 percent of up to $2,000 of contributions, so up to $1,000, claimed on Form 8880-A.
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>MAGI</th><th>Full 50% match</th><th>No match at</th></tr></thead><tbody>
+<tr><th>Married filing jointly</th><td>$41,000 or less</td><td>$71,000</td></tr>
+<tr><th>Head of household</th><td>$30,750 or less</td><td>$53,250</td></tr>
+<tr><th>Single or married filing separately</th><td>$20,500 or less</td><td>$35,500</td></tr>
+</tbody></table></div>
+@@
+:::
+
+Source: [IRS Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf); [Internal Revenue Code section 6433 (Saver's Match, added by SECURE 2.0)](https://www.law.cornell.edu/uscode/text/26/6433).
+
+## Required minimum distributions
+
+### Uniform Lifetime Table
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Age</th><th>Distribution period</th><th>Age</th><th>Distribution period</th></tr></thead><tbody>
+<tr><th>72</th><td>27.4</td><td>97</td><td>7.8</td></tr>
+<tr><th>73</th><td>26.5</td><td>98</td><td>7.3</td></tr>
+<tr><th>74</th><td>25.5</td><td>99</td><td>6.8</td></tr>
+<tr><th>75</th><td>24.6</td><td>100</td><td>6.4</td></tr>
+<tr><th>76</th><td>23.7</td><td>101</td><td>6.0</td></tr>
+<tr><th>77</th><td>22.9</td><td>102</td><td>5.6</td></tr>
+<tr><th>78</th><td>22.0</td><td>103</td><td>5.2</td></tr>
+<tr><th>79</th><td>21.1</td><td>104</td><td>4.9</td></tr>
+<tr><th>80</th><td>20.2</td><td>105</td><td>4.6</td></tr>
+<tr><th>81</th><td>19.4</td><td>106</td><td>4.3</td></tr>
+<tr><th>82</th><td>18.5</td><td>107</td><td>4.1</td></tr>
+<tr><th>83</th><td>17.7</td><td>108</td><td>3.9</td></tr>
+<tr><th>84</th><td>16.8</td><td>109</td><td>3.7</td></tr>
+<tr><th>85</th><td>16.0</td><td>110</td><td>3.5</td></tr>
+<tr><th>86</th><td>15.2</td><td>111</td><td>3.4</td></tr>
+<tr><th>87</th><td>14.4</td><td>112</td><td>3.3</td></tr>
+<tr><th>88</th><td>13.7</td><td>113</td><td>3.1</td></tr>
+<tr><th>89</th><td>12.9</td><td>114</td><td>3.0</td></tr>
+<tr><th>90</th><td>12.2</td><td>115</td><td>2.9</td></tr>
+<tr><th>91</th><td>11.5</td><td>116</td><td>2.8</td></tr>
+<tr><th>92</th><td>10.8</td><td>117</td><td>2.7</td></tr>
+<tr><th>93</th><td>10.1</td><td>118</td><td>2.5</td></tr>
+<tr><th>94</th><td>9.5</td><td>119</td><td>2.3</td></tr>
+<tr><th>95</th><td>8.9</td><td>120+</td><td>2.0</td></tr>
+<tr><th>96</th><td>8.4</td><td></td><td></td></tr>
+</tbody></table></div>
+@@
+:::
+
+The excise tax for a missed RMD is 25 percent (10 percent if corrected in time). Your first RMD may be delayed to April 1 of the year after you reach the applicable age.
+
+### RMD applicable age
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>If you were born</th><th>Applicable age</th></tr></thead><tbody>
+<tr><th>On or before June 30, 1949</th><td>70 1/2</td></tr>
+<tr><th>July 1, 1949 - 1950</th><td>72</td></tr>
+<tr><th>1951 - 1959</th><td>73</td></tr>
+<tr><th>1960 or later</th><td>75</td></tr>
+</tbody></table></div>
+@@
+:::
+
+### Qualified charitable distributions (age 70 1/2 and over)
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Item</th><th>2027</th></tr></thead><tbody>
+<tr><th>Annual QCD limit, per IRA owner</th><td>$114,000</td></tr>
+<tr><th>One-time QCD to a CGA, CRUT or CRAT</th><td>$57,000</td></tr>
+</tbody></table></div>
+@@
+:::
+
+QCDs count toward the year's RMD and are excluded from AGI.
+
+Source: [IRS Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf); [IRS Publication 590-B, Uniform Lifetime Table](https://www.irs.gov/publications/p590b).
+
+## Qualified plans
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Item</th><th>2027</th></tr></thead><tbody>
+<tr><th>Elective deferral: 401(k), 403(b), 457, SARSEP</th><td>$25,500</td></tr>
+<tr><th>Elective deferral: SIMPLE IRA and SIMPLE 401(k)</th><td>$17,500</td></tr>
+<tr><th>Small employer SIMPLE deferral limit</th><td>$19,100</td></tr>
+<tr><th>Annual comp threshold requiring a SEP contribution</th><td>$800</td></tr>
+<tr><th>Annual additions limit: DC and SEP plans</th><td>$75,000</td></tr>
+<tr><th>Max compensation considered for contributions</th><td>$375,000</td></tr>
+<tr><th>Annual benefit limit: defined benefit plans</th><td>$300,000</td></tr>
+<tr><th>Highly compensated employee threshold</th><td>$170,000</td></tr>
+<tr><th>Key employee / officer (top-heavy plans)</th><td>$245,000</td></tr>
+<tr><th>Mandatory Roth catch-up if 2026 FICA wages exceed</th><td>$155,000</td></tr>
+</tbody></table></div>
+@@
+:::
+
+### Catch-up limits for other qualified plans
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Item</th><th>2027</th></tr></thead><tbody>
+<tr><th>401(k), 403(b), SARSEP and 457 plans (age 50 and over)</th><td>$8,500</td></tr>
+<tr><th>401(k), 403(b), 457 plans, attained ages 60 - 63</th><td>$11,750</td></tr>
+<tr><th>SIMPLE standard / small employer limit</th><td>$4,000 / $3,850</td></tr>
+<tr><th>SIMPLE increased limit, ages 60 - 63</th><td>$5,250</td></tr>
+</tbody></table></div>
+@@
+:::
+
+Source: [IRS Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf).
+
+## 2027 estate and gift tax
+
+The top rate on estates and lifetime gifts is 40 percent.
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Estate tax</th><th>Exclusion amount</th><th>Federal credit</th><th>Gift tax exclusion</th></tr></thead><tbody>
+<tr><th>2027</th><td>$15,480,000</td><td>$6,137,800</td><td>$15,480,000</td></tr>
+</tbody></table></div>
+@@
+:::
+
+States with an estate or inheritance tax: CT, DC, HI, IL, KY, ME, MD, MA, MN, NE, NJ, NY, OR, PA, RI, VT, WA.
+
+### Other estate and gift planning items
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Item</th><th>2027</th></tr></thead><tbody>
+<tr><th>Annual gift tax exclusion</th><td>$20,000</td></tr>
+<tr><th>Annual exclusion, gifts to a non-U.S. citizen spouse</th><td>$201,000</td></tr>
+<tr><th>Generation-skipping transfer (GST) exemption</th><td>$15,480,000</td></tr>
+<tr><th>IRC 6166 2% portion, deferred estate tax</th><td>$2,010,000</td></tr>
+<tr><th>Special use valuation, qualified real property</th><td>$1,500,000</td></tr>
+<tr><th>Report gifts from foreign persons over</th><td>$21,240</td></tr>
+</tbody></table></div>
+@@
+:::
+
+Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf); [IRS news release IR-2026-133](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts).
+
+## Key dates
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Date</th><th>What is due</th></tr></thead><tbody>
+<tr><th>Jan 15, 2027</th><td>Q4 2026 estimated tax payment due</td></tr>
+<tr><th>Apr 1, 2027</th><td>First RMD deadline if the applicable age was reached in 2026</td></tr>
+<tr><th>Apr 15, 2027</th><td>2026 returns due; last day for 2026 IRA and HSA contributions; Q1 2027 estimate</td></tr>
+<tr><th>Jun 15 / Sep 15</th><td>Q2 / Q3 2027 estimated payments due</td></tr>
+<tr><th>Oct 15, 2027</th><td>Extended 2026 returns due; Medicare open enrollment begins (to Dec 7)</td></tr>
+<tr><th>Dec 31, 2027</th><td>2027 RMDs, QCDs, Roth conversions and 401(k) deferrals</td></tr>
+</tbody></table></div>
+@@
+:::
+
+## Personal tax items
+
+### Standard deductions
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Filing status</th><th>Annual</th><th>Additional, age 65+ or blind</th></tr></thead><tbody>
+<tr><th>Married filing jointly</th><td>$33,200</td><td>$1,700</td></tr>
+<tr><th>Head of household</th><td>$24,925</td><td>$2,100</td></tr>
+<tr><th>Single</th><td>$16,600</td><td>$2,100</td></tr>
+<tr><th>Married filing separately</th><td>$16,600</td><td>$1,700</td></tr>
+</tbody></table></div>
+@@
+:::
+
+Dependents: $1,400, or $500 plus earned income if greater. Senior deduction: an extra $6,000 per person age 65 and over (2025 - 2028), reduced by 6 percent of MAGI over $75,000 ($150,000 married filing jointly).
+
+### Long-term capital gains and qualified dividends
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Rate</th><th>Single</th><th>Married filing jointly</th><th>Head of household</th></tr></thead><tbody>
+<tr><th>0%</th><td>$0 - $51,050</td><td>$0 - $102,100</td><td>$0 - $68,350</td></tr>
+<tr><th>15%</th><td>to $563,200</td><td>to $633,600</td><td>to $598,400</td></tr>
+<tr><th>20%</th><td>Above $563,200</td><td>Above $633,600</td><td>Above $598,400</td></tr>
+</tbody></table></div>
+@@
+:::
+
+Married filing separately: 0 percent to $51,050; 15 percent to $316,800. Short-term gains (held one year or less) are taxed at ordinary rates. The 3.8 percent net investment income tax applies on MAGI over $200,000 single or $250,000 married filing jointly.
+
+### Alternative minimum tax
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Filing status</th><th>Exemption</th><th>28% above</th><th>Phaseout begins</th></tr></thead><tbody>
+<tr><th>Single</th><td>$93,000</td><td>$252,500</td><td>$515,950</td></tr>
+<tr><th>Married filing jointly</th><td>$144,700</td><td>$252,500</td><td>$1,031,900</td></tr>
+<tr><th>Married filing separately</th><td>$72,350</td><td>$126,250</td><td>$515,950</td></tr>
+<tr><th>Estates and trusts</th><td>$32,500</td><td>$252,500</td><td>$108,200</td></tr>
+</tbody></table></div>
+@@
+:::
+
+### Kiddie tax (parent election: child income over $1,400 and under $14,000)
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Income</th><th>How it is taxed</th></tr></thead><tbody>
+<tr><th>Earned income</th><td>Taxed at the child's own (single) rates</td></tr>
+<tr><th>Unearned income</th><td>Over $2,800 taxed at the parents' rate</td></tr>
+</tbody></table></div>
+@@
+:::
+
+### Child tax credit (phaseout over $400,000 married filing jointly, $200,000 others)
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Who</th><th>Credit</th><th>Refundable</th></tr></thead><tbody>
+<tr><th>Child under age 17</th><td>$2,300</td><td>$1,800</td></tr>
+<tr><th>Other dependents</th><td>$500</td><td>$0</td></tr>
+</tbody></table></div>
+@@
+:::
+
+### Health savings accounts (HSA)
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Coverage</th><th>Contribution</th><th>HDHP minimum deductible</th></tr></thead><tbody>
+<tr><th>Self-only</th><td>$4,500</td><td>$1,750</td></tr>
+<tr><th>Family</th><td>$9,000</td><td>$3,500</td></tr>
+</tbody></table></div>
+@@
+:::
+
+Catch-up at age 55 and over: $1,000. HDHP out-of-pocket maximum: $8,700 self-only, $17,400 family.
+
+### Medicare premiums by income
+
+Your 2027 monthly premiums depend on the MAGI on your 2025 tax return.
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Single, 2025 MAGI</th><th>Married filing jointly, 2025 MAGI</th><th>Part B premium</th><th>Part D IRMAA*</th></tr></thead><tbody>
+<tr><th>$112,000 or less</th><td>$224,000 or less</td><td>$209.40</td><td>$0</td></tr>
+<tr><th>$112,001 - $141,000</th><td>$224,001 - $282,000</td><td>$293.10</td><td>$15.40</td></tr>
+<tr><th>$141,001 - $177,000</th><td>$282,001 - $354,000</td><td>$418.80</td><td>$39.70</td></tr>
+<tr><th>$177,001 - $212,000</th><td>$354,001 - $424,000</td><td>$544.40</td><td>$64.00</td></tr>
+<tr><th>$212,001 - $499,999</th><td>$424,001 - $749,999</td><td>$670.00</td><td>$88.30</td></tr>
+<tr><th>$500,000 or over</th><td>$750,000 or over</td><td>$711.80</td><td>$96.40</td></tr>
+</tbody></table></div>
+@@
+:::
+
+*Added to the drug plan's own premium. Part B deductible: $292. Part A hospital deductible: $1,776.
+
+### Long-term care premiums
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Age</th><th>40 or less</th><th>41 - 50</th><th>51 - 60</th><th>61 - 70</th><th>Over 70</th></tr></thead><tbody>
+<tr><th>Max deductible</th><td>$500</td><td>$945</td><td>$1,890</td><td>$5,030</td><td>$6,290</td></tr>
+</tbody></table></div>
+@@
+:::
+
+Qualified LTC contract per diem limit: $445.
+
+Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf); [IRS Rev. Proc. 2026-24 (HSA)](https://www.irs.gov/pub/irs-drop/rp-26-24.pdf); [CMS notice of 2027 Part B premiums](https://public-inspection.federalregister.gov/2026-23601.pdf); [CMS 2027 Part A and B amounts](https://www.cms.gov/files/document/r14055gi.pdf).
+
+## 2027 income tax brackets
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Over</th><th>But not over</th><th>The tax is</th><th>Of amount over</th></tr></thead><tbody>
+<tr class="tax-sub"><th colspan="4">Married filing jointly and surviving spouses</th></tr>
+<tr><th>$0</th><td>$25,600</td><td>+ 10%</td><td>$0</td></tr>
+<tr><th>$25,600</th><td>$104,050</td><td>$2,560 + 12%</td><td>$25,600</td></tr>
+<tr><th>$104,050</th><td>$218,250</td><td>$11,974 + 22%</td><td>$104,050</td></tr>
+<tr><th>$218,250</th><td>$416,650</td><td>$37,098 + 24%</td><td>$218,250</td></tr>
+<tr><th>$416,650</th><td>$529,100</td><td>$84,714 + 32%</td><td>$416,650</td></tr>
+<tr><th>$529,100</th><td>$793,650</td><td>$120,698 + 35%</td><td>$529,100</td></tr>
+<tr><th>$793,650</th><td>-</td><td>$213,290.50 + 37%</td><td>$793,650</td></tr>
+<tr class="tax-sub"><th colspan="4">Unmarried individual</th></tr>
+<tr><th>$0</th><td>$12,800</td><td>+ 10%</td><td>$0</td></tr>
+<tr><th>$12,800</th><td>$52,025</td><td>$1,280 + 12%</td><td>$12,800</td></tr>
+<tr><th>$52,025</th><td>$109,125</td><td>$5,987 + 22%</td><td>$52,025</td></tr>
+<tr><th>$109,125</th><td>$208,325</td><td>$18,549 + 24%</td><td>$109,125</td></tr>
+<tr><th>$208,325</th><td>$264,550</td><td>$42,357 + 32%</td><td>$208,325</td></tr>
+<tr><th>$264,550</th><td>$661,375</td><td>$60,349 + 35%</td><td>$264,550</td></tr>
+<tr><th>$661,375</th><td>-</td><td>$199,237.75 + 37%</td><td>$661,375</td></tr>
+<tr class="tax-sub"><th colspan="4">Married filing separately</th></tr>
+<tr><th>$0</th><td>$12,800</td><td>+ 10%</td><td>$0</td></tr>
+<tr><th>$12,800</th><td>$52,025</td><td>$1,280 + 12%</td><td>$12,800</td></tr>
+<tr><th>$52,025</th><td>$109,125</td><td>$5,987 + 22%</td><td>$52,025</td></tr>
+<tr><th>$109,125</th><td>$208,325</td><td>$18,549 + 24%</td><td>$109,125</td></tr>
+<tr><th>$208,325</th><td>$264,550</td><td>$42,357 + 32%</td><td>$208,325</td></tr>
+<tr><th>$264,550</th><td>$396,825</td><td>$60,349 + 35%</td><td>$264,550</td></tr>
+<tr><th>$396,825</th><td>-</td><td>$106,645.25 + 37%</td><td>$396,825</td></tr>
+<tr class="tax-sub"><th colspan="4">Head of household</th></tr>
+<tr><th>$0</th><td>$18,250</td><td>+ 10%</td><td>$0</td></tr>
+<tr><th>$18,250</th><td>$69,650</td><td>$1,825 + 12%</td><td>$18,250</td></tr>
+<tr><th>$69,650</th><td>$109,100</td><td>$7,993 + 22%</td><td>$69,650</td></tr>
+<tr><th>$109,100</th><td>$208,300</td><td>$16,672 + 24%</td><td>$109,100</td></tr>
+<tr><th>$208,300</th><td>$264,550</td><td>$40,480 + 32%</td><td>$208,300</td></tr>
+<tr><th>$264,550</th><td>$661,350</td><td>$58,480 + 35%</td><td>$264,550</td></tr>
+<tr><th>$661,350</th><td>-</td><td>$197,360 + 37%</td><td>$661,350</td></tr>
+<tr class="tax-sub"><th colspan="4">Estates and trusts (max 15% long-term capital gains rate to $16,750)</th></tr>
+<tr><th>$0</th><td>$3,400</td><td>+ 10%</td><td>$0</td></tr>
+<tr><th>$3,400</th><td>$12,100</td><td>$340 + 24%</td><td>$3,400</td></tr>
+<tr><th>$12,100</th><td>$16,500</td><td>$2,428 + 35%</td><td>$12,100</td></tr>
+<tr><th>$16,500</th><td>-</td><td>$3,968 + 37%</td><td>$16,500</td></tr>
+</tbody></table></div>
+@@
+:::
+
+Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf).
+
+## Deductions and other personal items
+
+- **SALT:** capped at $40,804 ($20,402 married filing separately); the cap is reduced by 30 percent of MAGI over $510,050 ($255,025 married filing separately), but not below $10,000.
+- **Itemized:** medical above 7.5 percent of AGI; mortgage interest on up to $750,000 of debt; the benefit is capped at 35 percent for the 37 percent bracket.
+- **Charitable:** non-itemizers deduct up to $1,000 ($2,000 married filing jointly); itemizers face a 0.5-percent-of-AGI floor.
+- **Tips and overtime (2025 - 2028):** tips up to $25,000; overtime premium up to $12,500 ($25,000 married filing jointly); phase out over $150,000 MAGI ($300,000 married filing jointly).
+- **Car loan interest (2025 - 2028):** up to $10,000 on new U.S.-assembled vehicles; phases out over $100,000 MAGI ($200,000 married filing jointly).
+- **Trump Accounts:** up to $5,000 a year per child (an employer can add up to $2,500 tax-free); $1,000 Treasury seed for children born 2025 - 2028.
+
+Source: [Public Law 119-21](https://www.congress.gov/bill/119th-congress/house-bill/1); [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf).
+
+## Education incentives
+
+- **529 plans:** tax-free for college; up to $20,000 a year for K-12 tuition and expenses; trade and credentialing programs; up to $10,000 lifetime for student loans. Up to $35,000 lifetime may roll to the beneficiary's Roth IRA (the account must be 15 years old, subject to annual limits).
+- **Lifetime Learning Credit:** 20 percent of up to $10,000 per return. **American Opportunity Credit:** 100 percent of the first $2,000 and 25 percent of the next $2,000; 40 percent refundable. Both phase out at MAGI of $80,000 - $90,000 ($160,000 - $180,000 married filing jointly).
+- **Student loan interest:** up to $2,500; phases out at MAGI of $90,000 - $105,000 ($180,000 - $210,000 married filing jointly).
+- **Employer educational assistance:** $5,400 excludable. **EE/I savings bond exclusion** phases out at $105,100 - $120,100 ($157,600 - $187,600 married filing jointly).
+
+Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf); [IRS news release IR-2026-133](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts); [Public Law 119-21](https://www.congress.gov/bill/119th-congress/house-bill/1).
+
+## Social Security
+
+2027 COLA: 3.6 percent. One quarter of coverage: $1,970 of earnings (up to four a year).
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Provisional income making benefits taxable</th><th>Up to 50%</th><th>Up to 85%</th></tr></thead><tbody>
+<tr><th>Married filing jointly</th><td>$32,000</td><td>$44,000</td></tr>
+<tr><th>Single</th><td>$25,000</td><td>$34,000</td></tr>
+</tbody></table></div>
+@@
+:::
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Earnings test (before benefits are reduced)</th><th>2027</th></tr></thead><tbody>
+<tr><th>Under full retirement age: lose $1 for every $2 earned above</th><td>$25,560</td></tr>
+<tr><th>Year FRA is reached: lose $1 for every $3 above (months before FRA)</th><td>$67,920</td></tr>
+<tr><th>At full retirement age</th><td>No limit</td></tr>
+</tbody></table></div>
+@@
+:::
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Max compensation subject to FICA</th><th>2027</th></tr></thead><tbody>
+<tr><th>OASDI (Social Security) wage base</th><td>$192,300</td></tr>
+<tr><th>HI (Medicare)</th><td>No limit</td></tr>
+</tbody></table></div>
+@@
+:::
+
+FICA: OASDI is 6.2 percent for the employee plus 6.2 percent for the employer; HI is 1.45 percent each; 15.3 percent for the self-employed. Additional Medicare tax: 0.9 percent on wages over $250,000 married filing jointly, $125,000 married filing separately and $200,000 for others.
+
+Source: [SSA 2027 COLA fact sheet](https://www.ssa.gov/cola/factsheets/2027.html).
+
+## Business and employee benefits
+
+- Corporations are taxed at a flat 21 percent. Section 179 expensing is up to $2,640,000; the phaseout begins at $4,230,000; the SUV limit is $33,100.
+- QBI (199A) threshold and phase-in: $416,600 - $566,600 (married filing jointly); $208,300 - $283,300 (others). Excess business loss limit: $264,000 ($528,000 married filing jointly).
+
+::: table
+@@html
+<div class="fig-tscroll"><table class="fig-table tax-table"><thead><tr><th>Benefit</th><th>2027</th></tr></thead><tbody>
+<tr><th>Health FSA salary reduction (carryover max $700)</th><td>$3,500</td></tr>
+<tr><th>Dependent care FSA (per household)</th><td>$7,500</td></tr>
+<tr><th>Transit pass / qualified parking, per month</th><td>$350 / $350</td></tr>
+<tr><th>Adoption credit (refundable up to $5,280)</th><td>$18,250</td></tr>
+<tr><th>Max EITC, 3 or more children</th><td>$8,496</td></tr>
+</tbody></table></div>
+@@
+:::
+
+Many individual, estate and business provisions were made permanent by the 2025 tax law (Public Law 119-21).
+
+Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf); [IRS news release IR-2026-133](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts); [Public Law 119-21](https://www.congress.gov/bill/119th-congress/house-bill/1).
+
+## Important disclosures
+
+This guide is general educational information provided by Pass the License, a website of Blackwater Digital Solutions. It is not tax, legal, investment or insurance advice, and it is not an offer or solicitation to buy or sell any security or insurance product. It does not consider any individual's circumstances.
+
+Pass the License and Blackwater Digital Solutions are not affiliated with or endorsed by the IRS, SSA, CMS, or any bank, broker-dealer, investment adviser or insurance company.
+
+Figures are 2027 amounts from IRS Rev. Proc. 2026-35, IRS Notice 2026-66, Rev. Proc. 2026-24, the SSA 2027 COLA fact sheet and the CMS 2027 Medicare fact sheet, current as of December 4, 2026. Laws and amounts can change, and errors are possible; verify with official sources and consult a qualified tax, legal or financial professional before acting. Provided as is, without warranty.
