@@ -44,6 +44,9 @@ SECURITIES_WAVE_HEADERS = banks.SECURITIES_HEADERS + ['Reviewed']
 NASAA_WAVE_HEADERS = banks.NASAA_HEADERS + ['Reviewed']
 RE_GENERAL_WAVE_HEADERS = banks.RE_GENERAL_HEADERS + ['Reviewed']
 RE_STATE_WAVE_HEADERS = banks.RE_STATE_HEADERS + ['Reviewed']
+DP_GENERAL_WAVE_HEADERS = banks.DP_GENERAL_HEADERS + ['Reviewed']
+DP_STATE_WAVE_HEADERS = banks.DP_STATE_HEADERS + ['Reviewed']
+IMAGE_NAME = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|webp)$')
 # Kept for older callers: the Life and Health state wave header.
 EXPECTED_HEADERS = STATE_WAVE_HEADERS
 errors = []
@@ -118,9 +121,10 @@ def read_wave(path):
 
 def kind_of(header):
     """'state', 'general', or None from a file's header row."""
-    if header in (STATE_WAVE_HEADERS, RE_STATE_WAVE_HEADERS):
+    if header in (STATE_WAVE_HEADERS, RE_STATE_WAVE_HEADERS, DP_STATE_WAVE_HEADERS):
         return 'state'
-    if header in (GENERAL_WAVE_HEADERS, SECURITIES_WAVE_HEADERS, NASAA_WAVE_HEADERS, RE_GENERAL_WAVE_HEADERS):
+    if header in (GENERAL_WAVE_HEADERS, SECURITIES_WAVE_HEADERS, NASAA_WAVE_HEADERS, RE_GENERAL_WAVE_HEADERS,
+                  DP_GENERAL_WAVE_HEADERS):
         return 'general'
     return None
 
@@ -164,6 +168,17 @@ def check_common(path, tag, q, cols):
             break
     if q['Reviewed'].strip():
         err(path, f'{tag}: Reviewed column must be left empty')
+
+
+def check_image(path, tag, q):
+    """Optional question image (#1163, #1164): a plain file name, and alt text whenever an image is set."""
+    img, alt = q.get('Image', '').strip(), q.get('Image Alt', '').strip()
+    if img and not IMAGE_NAME.match(img):
+        err(path, f'{tag}: Image must be a lower-case file name like stop-sign.svg (svg, png or webp)')
+    if img and not alt:
+        err(path, f'{tag}: a row with an Image needs Image Alt text')
+    if alt and not img:
+        err(path, f'{tag}: Image Alt is set but Image is blank')
 
 
 # Highest ID number per (bank prefix, kind, key) seen in earlier files of this run.
@@ -286,6 +301,8 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
                     err(path, f'{tag}: {col} must be one of {", ".join(allowed)}')
                 elif kind == 'state' and val:
                     err(path, f'{tag}: {col} must be blank on state rows')
+            if exam.get('images'):
+                check_image(path, tag, q)
             for col in ('Source', 'Source URL', 'Source Type'):
                 if not q[col].strip():
                     err(path, f'{tag}: {col} is required')

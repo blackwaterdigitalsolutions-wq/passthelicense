@@ -25,7 +25,8 @@ def build(target, live):
     shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
     reg = json.loads((target / 'site/content/fields.json').read_text())
     reg['fields'].append({'slug': 'aviation', 'name': 'Aviation', 'icon': 'plane', 'credential': None, 'note': 'National exams'})
-    reg['fields'].append({'slug': 'transportation', 'name': 'Transportation', 'icon': 'truck', 'credential': None, 'note': 'Every state'})
+    if not any(f['slug'] == 'transportation' for f in reg['fields']):  # real since the driver permit setup (#1163)
+        reg['fields'].append({'slug': 'transportation', 'name': 'Transportation', 'icon': 'truck', 'credential': None, 'note': 'Every state'})
     reg['exams'] = [
         {'slug': 'part-107', 'field': 'aviation', 'name': 'FAA Part 107', 'desc': 'Remote pilot certificate.', 'kind': 'national',
          'prefix': 'P107', 'bank': 'P107_Bank.csv', 'live': live,

@@ -1,0 +1,205 @@
+"""Driver permit pipeline regressions (setup #1163, master #1161). Fixtures stay in temporary directories."""
+import csv
+import html
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import banks
+import cards
+import merge_wave
+import validate_wave as validator
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'site'))
+import fields  # noqa: E402
+
+URL = 'https://mutcd.fhwa.dot.gov/kno_11th_Editionr1.htm'
+STATE_URL = 'https://www.flhsmv.gov/driver-licenses-id-cards/'
+
+
+def general_rows(n=3, start=1, section='Regulatory signs', image=''):
+    out = []
+    for i in range(start, start + n):
+        out.append(dict(zip(banks.DP_GENERAL_HEADERS, [
+            f'DP-{i:03d}', '1', 'Drivers Permit', section, f'Fixture sign question {i}?',
+            'One', 'Two', 'Six', 'Ten', 'A', 'Temporary fixture explanation.',
+            'MUTCD 2B.04', URL, 'Official guidance', image, 'Red eight-sided sign' if image else ''])))
+    return out
+
+
+def state_rows(st='FL', n=3, start=1):
+    out = []
+    for i in range(start, start + n):
+        out.append(dict(zip(banks.DP_STATE_HEADERS, [
+            f'DP-{st}-{i:03d}', st, 'Right of way', f'Fixture {st} state question {i}?',
+            'One', 'Two', 'Six', 'Ten', 'B', 'Temporary fixture explanation.',
+            'Fixture manual section', STATE_URL, 'Official guidance', '', ''])))
+    return out
+
+
+def write(path, items, headers, reviewed=True):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=headers + (['Reviewed'] if reviewed else []))
+        w.writeheader()
+        w.writerows(items)
+
+
+def load(path):
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def registry_exam():
+    return next(x for x in load(ROOT / 'site/content/fields.json')['exams'] if x['slug'] == 'drivers-permit')
+
+
+class DriversPermit(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = os.getcwd()
+        os.chdir(self.tmp.name)
+
+    def tearDown(self):
+        os.chdir(self.old)
+        self.tmp.cleanup()
+
+    def check(self, path):
+        validator.errors = []
+        validator.validate(str(path))
+        return validator.errors
+
+    def test_registry(self):
+        cfg = banks.EXAMS['DP']
+        self.assertEqual(banks.exam_for_file('incoming/DP_General_1.csv'), 'DP')
+        self.assertEqual(banks.exam_for_file('incoming/DP_Wave_1_CA.csv'), 'DP')
+        for name in (cfg['general_bank'], cfg['state_bank'], 'DP_Cards.csv', 'DP_State_Cards.csv'):
+            for folder in ('question-bank', 'site/data'):
+                self.assertTrue((ROOT / folder / name).exists(), name)
+            self.assertEqual((ROOT / 'question-bank' / name).read_bytes(), (ROOT / 'site/data' / name).read_bytes())
+        x = registry_exam()
+        self.assertFalse(x['live'])  # hidden until launch #1205
+        self.assertEqual((x['prefix'], x['bank'], x['state_bank']), ('DP', cfg['general_bank'], cfg['state_bank']))
+        self.assertEqual(tuple(x['sections']), banks.DP_SECTIONS)  # validator and site agree on the national sections
+        field = next(f for f in load(ROOT / 'site/content/fields.json')['fields'] if f['slug'] == x['field'])
+        self.assertIsNone(field['credential'])  # non-finance field: name-only byline (#1123)
+
+    def test_state_facts_file(self):
+        x = fields.load(str(ROOT / 'site/content'), str(ROOT / 'site/data'), {'insurance', 'securities'})[1]
+        dp = next(e for e in x if e['slug'] == 'drivers-permit')
+        self.assertEqual(len(dp['state_facts']), 51)
+        self.assertEqual(dp['state_facts']['FL']['questions'], 50)
+        self.assertEqual(dp['national_share'], 25)
+        data = load(ROOT / 'site/content/permit_exams.json')
+        for bad in ({'questions': '50'}, {'passing_pct': 180}, {'official_page': 'http://x'}, {'agency': 'caf\u00e9'}):
+            broken = json.loads(json.dumps(data))
+            broken['states']['FL'].update(bad)
+            Path('content').mkdir(exist_ok=True)
+            Path('content/permit_exams.json').write_text(json.dumps(broken))
+            with self.assertRaises(fields.RegistryError, msg=bad):
+                fields.load_state_facts('content', {'slug': 'drivers-permit', 'state_facts': 'permit_exams.json'})
+        del data['states']['WY']
+        Path('content/permit_exams.json').write_text(json.dumps(data))
+        with self.assertRaises(fields.RegistryError):
+            fields.load_state_facts('content', {'slug': 'drivers-permit', 'state_facts': 'permit_exams.json'})
+
+    def test_national_batch_and_images(self):
+        p = Path('incoming/DP_General_1.csv')
+        rows = general_rows() + general_rows(1, 4, 'Warning and guide signs', 'stop-sign.svg')
+        write(p, rows, banks.DP_GENERAL_HEADERS)
+        self.assertEqual(self.check(p), [])
+        ok, info = merge_wave.merge_one(str(p))
+        self.assertTrue(ok, info)
+        a, b = (Path(x) for x in banks.bank_paths('DP', 'general'))
+        self.assertEqual(a.read_bytes(), b.read_bytes())
+        self.assertEqual(validator.load_bank('DP', 'general')[1], {'DP': 4})
+
+    def test_national_rejects(self):
+        p = Path('incoming/DP_General_1.csv')
+        for col, val in [('Section', 'Road signs'), ('Line', 'Real Estate'), ('ID', 'DP-CA-001'), ('Batch', '2'),
+                         ('Source URL', 'http://x'), ('Source Type', 'Guess'), ('Image', 'Stop Sign.SVG'),
+                         ('Image Alt', 'alt with no image')]:
+            rows = general_rows()
+            rows[0][col] = val
+            write(p, rows, banks.DP_GENERAL_HEADERS)
+            self.assertTrue(self.check(p), (col, val))
+        rows = general_rows()
+        rows[0]['Image'] = 'stop-sign.svg'  # image without alt text
+        write(p, rows, banks.DP_GENERAL_HEADERS)
+        self.assertTrue(any('Image Alt' in e for e in self.check(p)))
+        write(Path('incoming/DP_General_X.csv'), general_rows(), banks.DP_GENERAL_HEADERS)
+        self.assertTrue(self.check('incoming/DP_General_X.csv'))
+
+    def test_state_wave(self):
+        p = Path('incoming/DP_Wave_1_FL.csv')
+        write(p, state_rows(), banks.DP_STATE_HEADERS)
+        self.assertEqual(self.check(p), [])
+        ok, info = merge_wave.merge_one(str(p))
+        self.assertTrue(ok, info)
+        self.assertEqual(validator.load_bank('DP', 'state')[1], {'FL': 3})
+        for other in ('LH', 'PC', 'RE'):
+            self.assertIsNone(banks.EXAMS[other]['state_id'].match('DP-FL-001'))
+        write(p, state_rows('CA'), banks.DP_STATE_HEADERS)  # CA rows in an FL-named file
+        self.assertTrue(self.check(p))
+        rows = state_rows()
+        rows[0]['Source URL'] = ''
+        write(p, rows, banks.DP_STATE_HEADERS)
+        self.assertTrue(self.check(p))
+
+    def test_cards_names(self):
+        self.assertEqual(cards.parse_name('incoming/FC_DP_1.csv')[:3], ('DP', 'general', 1))
+        self.assertEqual(cards.parse_name('incoming/FC_DP_Wave_2_CA-TX.csv')[:3], ('DP', 'state', 2))
+        self.assertEqual(cards.id_pattern('DP', 'general').match('FC-DP-001').groups(), ('DP', '001'))
+        self.assertEqual(cards.id_pattern('DP', 'state').match('FC-DP-CA-001').groups(), ('CA', '001'))
+        self.assertIsNone(cards.id_pattern('RE', 'general').match('FC-DP-001'))
+
+    def test_hidden_build_uses_state_facts(self):
+        target = Path('b')
+        shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+        rows = general_rows(4) + general_rows(4, 5, 'Warning and guide signs') + general_rows(2, 9, 'Signals and markings') + \
+            general_rows(2, 11, 'Safe driving')
+        write(target / 'site/data/DP_General_Bank.csv', rows, banks.DP_GENERAL_HEADERS, reviewed=False)
+        write(target / 'site/data/DP_State_Questions.csv', state_rows('FL') + state_rows('CA') + state_rows('NY'),
+              banks.DP_STATE_HEADERS, reviewed=False)
+        subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+        dist = target / 'site/dist'
+        hub = dist / 'drivers-permit-practice-test.html'
+        fl = dist / 'states/florida-drivers-permit-practice-exam.html'
+        ca = dist / 'states/california-drivers-permit-practice-exam.html'
+        for page in (hub, fl, ca):
+            self.assertTrue(page.exists(), page)
+            self.assertIn('noindex', page.read_text())  # hidden until launch #1205
+        sitemap = (dist / 'sitemap.xml').read_text()
+        self.assertNotIn('drivers-permit', sitemap)
+        for page in ('index.html', 'exams.html'):
+            self.assertNotIn('drivers-permit', (dist / page).read_text())
+        self.assertIn('Set by each state', hub.read_text())
+
+        def spec(page):
+            raw = re.search(r'data-securities="([^"]+)"', page.read_text()).group(1)
+            return json.loads(html.unescape(raw))
+        s = spec(fl)  # Florida: 50 questions, 80% -> 13 national (25%, half up) plus up to 37 state
+        national = sum(v['count'] for k, v in s['functions'].items() if 'state portion' not in k)
+        self.assertEqual(national, 13)
+        self.assertEqual(s['passing_score'], 80)
+        self.assertEqual(s['functions']['Florida state portion']['count'], 3)  # only 3 fixture rows
+        self.assertTrue(s['source_url'].startswith('https://www.flhsmv.gov/'))
+        self.assertIn('40 of 50 (80%)', fl.read_text())
+        s = spec(ca)  # California publishes no count: fallback practice set, the state's own passing score
+        national = sum(v['count'] for k, v in s['functions'].items() if 'state portion' not in k)
+        self.assertEqual(national, 10)
+        self.assertEqual(s['passing_score'], 80)
+        self.assertIn('Not published by the state', ca.read_text())
+        self.assertEqual(spec(dist / 'states/new-york-drivers-permit-practice-exam.html')['passing_score'], 70)
+
+
+if __name__ == '__main__':
+    unittest.main()

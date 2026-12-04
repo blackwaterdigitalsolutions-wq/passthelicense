@@ -2,7 +2,7 @@
 """Run the validate-waves fixture tests, skipping the slow ones a data-only PR cannot affect.
 
 Cuts Actions minutes (Trevor, 2026-12-02). The slow fixtures (test_s7_site, test_nasaa, test_re,
-test_s7, test_cards, test_sie, test_cheat_topics: about 4.5 of the 5 fixture minutes) mostly check
+test_dp, test_s7, test_cards, test_sie, test_cheat_topics: about 4.5 of the 5 fixture minutes) mostly check
 site code against temporary sample banks. A PR that only adds question, card or fact data for one
 exam only needs that exam's slow fixture; the fast fixtures always run.
 
@@ -40,12 +40,13 @@ SLOW = {
     'NASAA': ['test_nasaa.py'],
     'SEC': ['test_sie.py', 'test_s7.py', 'test_nasaa.py'],
     'RE': ['test_re.py'],
+    'DP': ['test_dp.py'],
     'CARDS': ['test_cards.py'],
     'CHEAT': ['test_cheat_topics.py'],
     'NONE': [],
 }
 
-ALL_SLOW = ['test_sie.py', 'test_s7.py', 'test_s7_site.py', 'test_nasaa.py', 'test_re.py', 'test_ad_slots.py',
+ALL_SLOW = ['test_sie.py', 'test_s7.py', 'test_s7_site.py', 'test_nasaa.py', 'test_re.py', 'test_dp.py', 'test_ad_slots.py',
             'test_cards.py', 'test_cheat_topics.py', 'test_exam_page.py']
 
 # Data files and how to find their topic. Anything else is code and runs everything.
@@ -54,7 +55,7 @@ NO_SLOW_DATA = ['site/data/state_facts*.json', 'site/data/state_license_guides.j
                 'site/content/guides/*', 'site/src/guides/*', 'site/print/*']
 CHEAT_DATA = ['site/content/cheat_sheets.json', 'site/content/cheat_topics.json']
 EXAM_JSON = 'site/content/*_exams.json'   # per-state exam facts, e.g. real_estate_exams.json
-EXAM_JSON_TOPIC = {'real_estate': 'RE'}   # file stem before _exams.json -> SLOW prefix
+EXAM_JSON_TOPIC = {'real_estate': 'RE', 'permit': 'DP'}   # file stem before _exams.json -> SLOW prefix
 
 
 def topics_for(path):
