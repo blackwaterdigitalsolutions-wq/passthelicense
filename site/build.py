@@ -2469,34 +2469,52 @@ for g in GUIDES:
     FILES[g['page']] = page(g['page'], g['title'], g['description'], body, '', [art, crumb_schema(items)], noindex=hide)
     if hide: HIDDEN_PAGES.add(g['page'])
 
-def _guide_row(g):
+def _guide_row(g, track=None):
     step = int(g['step']) if g.get('step') else 0
     kick = f"Step {step} &middot; {e(guide_format.TIMELINE[step - 1])}" if 1 <= step <= len(guide_format.TIMELINE) else e(g['stage'])
     mins = max(1, round(guide_format.word_count(g) / 220))
     meta = f'{mins} min read' + (' &middot; Printable PDF' if g.get('pdf_ok') else '')
-    return (f'<li data-track="{guide_format.track_for(g)}"><a class="gf-row" href="../{g["page"]}"><span class="gf-thumb">{guide_thumbs.thumb(guide_thumbs.kind_for(g), "meet")}</span>'
+    return (f'<li data-track="{track or guide_format.track_for(g)}"><a class="gf-row" href="../{g["page"]}"><span class="gf-thumb">{guide_thumbs.thumb(guide_thumbs.kind_for(g), "meet")}</span>'
             f'<span class="gf-text"><span class="gf-kick">{kick}</span><h3>{e(g["h1"])}</h3><span class="gf-sum">{e(g["summary"])}</span>'
             f'<span class="gf-meta">{meta}</span></span></a></li>')
 
-_stages = ''
-for _si, st in enumerate(GUIDE_STAGES):
-    gs = sorted((g for g in LISTED_GUIDES if g['stage'] == st and g.get('group') != 'state'), key=lambda g: (g['order'], g['h1']))
-    if gs:  # stages with no guides stay hidden
-        _stages += (f'<section class="gf-sec" aria-labelledby="stage-{_si}"><h2 class="gf-stage" id="stage-{_si}">{e(st)}</h2>'
-                    '<ul class="gf-list">' + ''.join(_guide_row(g) for g in gs) + '</ul></section>')
-        if _stages.count('class="gf-sec"') == 2: _stages += '<div class="ad-slot" data-ad="guides-hub-mid"></div>'  # issue #1117
-
-# Issue #844: one compact list for the how-to-get-licensed state guides (51 rows would bury the other guides)
+# Issue #1158: one section per field (registry order, content/fields.json), each with the field's icon heading like
+# the grouped hubs (#1137), and the exam timeline (Getting started, Studying, Exam week, After the exam) kept inside
+# it. A field shows once it has guides of its own; general guides, and guides that name the field on a "fields:"
+# line, are listed under every field shown, so each field's timeline is complete. Insurance also gets the compact
+# by-state list (#844). A field with no guides of its own is left out.
+def _in_field(g, f):
+    t = guide_format.track_for(g)
+    return t == f or (t == 'general' and f in GUIDE_FIELD_SLUGS) or f in _guide_fields(g)
+def _guide_fields(g): return [x.strip() for x in (g.get('fields') or '').split(',') if x.strip()]
+_flat = [g for g in LISTED_GUIDES if g.get('group') != 'state']
+GUIDE_FIELD_SLUGS = [f['slug'] for f in REGISTRY_FIELDS if f['slug'] in guide_format.TRACKS and
+                     (any(guide_format.track_for(g) == f['slug'] for g in _flat) or
+                      (f['slug'] == 'insurance' and any(g.get('group') == 'state' for g in LISTED_GUIDES)))]
 _state_gs = sorted((g for g in LISTED_GUIDES if g.get('group') == 'state'), key=lambda g: g['mark'])
-if _state_gs:
-    _stages += ('<section class="gf-sec" data-track="insurance" aria-labelledby="stage-states"><h2 class="gf-stage" id="stage-states">How to get licensed, by state</h2>'
-                '<ul class="gf-states">' + ''.join(f'<li><a href="../{g["page"]}">{e(g["mark"])}</a></li>' for g in _state_gs) + '</ul></section>')
+_stages = ''
+for f in REGISTRY_FIELDS:
+    if f['slug'] not in GUIDE_FIELD_SLUGS: continue
+    _fs = f['slug']
+    _inner = ''
+    for _si, st in enumerate(GUIDE_STAGES):
+        gs = sorted((g for g in _flat if g['stage'] == st and _in_field(g, _fs)), key=lambda g: (g['order'], g['h1']))
+        if gs:  # stages with no guides stay hidden
+            _inner += (f'<div class="gf-step" aria-labelledby="stage-{_fs}-{_si}"><h3 class="gf-stage" id="stage-{_fs}-{_si}">{e(st)}</h3>'
+                       '<ul class="gf-list">' + ''.join(_guide_row(g, _fs) for g in gs) + '</ul></div>')
+    if _fs == 'insurance' and _state_gs:
+        _inner += ('<div class="gf-step" aria-labelledby="stage-states"><h3 class="gf-stage" id="stage-states">How to get licensed, by state</h3>'
+                   '<ul class="gf-states">' + ''.join(f'<li><a href="../{g["page"]}">{e(g["mark"])}</a></li>' for g in _state_gs) + '</ul></div>')
+    if _inner:
+        _stages += (f'<section class="gf-sec hub-field" id="field-{_fs}" data-track="{_fs}" aria-labelledby="hub-{_fs}">'
+                    f'<h2 class="hub-field-h" id="hub-{_fs}">{field_icon(f["icon"], 22)}{e(f["name"])}</h2>{_inner}</section>')
+        if _stages.count('class="gf-sec') == 1: _stages += '<div class="ad-slot" data-ad="guides-hub-mid"></div>'  # issue #1117
 
 # Issue #1064: guides belong to an exam family (guide_format.track_for). A toggle above the list (All, Insurance,
 # Securities, and Real estate once it has guides) filters the list, and the exam path in the rail follows it: one
 # path per family, the first family's shown by default and the others hidden until picked (guides-hub.js). With no
 # script every guide still shows and the first family's path is the one in the rail.
-_tracks = [t for t in guide_format.TRACKS if any(guide_format.track_for(g) == t for g in LISTED_GUIDES)]
+_tracks = GUIDE_FIELD_SLUGS  # issue #1158: one button per field section shown
 _toggle = ''
 if len(_tracks) > 1:
     _toggle = ('<div class="gf-tracks" role="group" aria-label="Show guides for" data-guides-hub>'
