@@ -79,7 +79,7 @@ The Saver's Match replaces the Saver's Credit (which still applies to ABLE contr
 @@
 :::
 
-Source: [IRS Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf); [Internal Revenue Code section 6433 (Saver's Match, added by SECURE 2.0)](https://www.law.cornell.edu/uscode/text/26/6433).
+Source: [IRS Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf); [26 U.S.C. 6433 (Saver's Match, added by SECURE 2.0)](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section6433&num=0&edition=prelim).
 
 ## Required minimum distributions
 
@@ -193,7 +193,7 @@ The top rate on estates and lifetime gifts is 40 percent.
 @@
 :::
 
-States with an estate or inheritance tax: CT, DC, HI, IL, KY, ME, MD, MA, MN, NE, NJ, NY, OR, PA, RI, VT, WA.
+States with an estate or inheritance tax: CT, DC, HI, IL, KY, ME, MD, MA, MN, NE, NJ, NY, OR, PA, RI, VT, WA. Check your state's revenue department for its current exemption and rates.
 
 ### Other estate and gift planning items
 
@@ -226,6 +226,8 @@ Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf);
 </tbody></table></div>
 @@
 :::
+
+Source: [IRS: Estimated tax due dates](https://www.irs.gov/faqs/estimated-tax/individuals/individuals-2); [IRS Publication 590-B](https://www.irs.gov/publications/p590b).
 
 ## Personal tax items
 
@@ -337,7 +339,7 @@ Your 2027 monthly premiums depend on the MAGI on your 2025 tax return.
 
 Qualified LTC contract per diem limit: $445.
 
-Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf); [IRS Rev. Proc. 2026-24 (HSA)](https://www.irs.gov/pub/irs-drop/rp-26-24.pdf); [CMS notice of 2027 Part B premiums](https://public-inspection.federalregister.gov/2026-23601.pdf); [CMS 2027 Part A and B amounts](https://www.cms.gov/files/document/r14055gi.pdf).
+Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf); [IRS Rev. Proc. 2026-24 (HSA)](https://www.irs.gov/pub/irs-drop/rp-26-24.pdf); [CMS fact sheet: 2027 Medicare Parts A and B premiums and deductibles, with Part D IRMAA](https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles); [CMS notice of 2027 Part B premiums](https://public-inspection.federalregister.gov/2026-23601.pdf); [CMS 2027 Part A and B amounts](https://www.cms.gov/files/document/r14055gi.pdf); [IRS Topic 559, Net investment income tax](https://www.irs.gov/taxtopics/tc559).
 
 ## 2027 income tax brackets
 
@@ -396,7 +398,7 @@ Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf).
 - **Car loan interest (2025 - 2028):** up to $10,000 on new U.S.-assembled vehicles; phases out over $100,000 MAGI ($200,000 married filing jointly).
 - **Trump Accounts:** up to $5,000 a year per child (an employer can add up to $2,500 tax-free); $1,000 Treasury seed for children born 2025 - 2028.
 
-Source: [Public Law 119-21](https://www.congress.gov/bill/119th-congress/house-bill/1); [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf).
+Source: [Public Law 119-21](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) (SALT, sec. 70120; itemized limit, sec. 70111; charitable, secs. 70424-70425); [IRS: One Big Beautiful Bill provisions](https://www.irs.gov/newsroom/one-big-beautiful-bill-provisions); [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf).
 
 ## Education incentives
 
@@ -405,7 +407,7 @@ Source: [Public Law 119-21](https://www.congress.gov/bill/119th-congress/house-b
 - **Student loan interest:** up to $2,500; phases out at MAGI of $90,000 - $105,000 ($180,000 - $210,000 married filing jointly).
 - **Employer educational assistance:** $5,400 excludable. **EE/I savings bond exclusion** phases out at $105,100 - $120,100 ($157,600 - $187,600 married filing jointly).
 
-Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf); [IRS news release IR-2026-133](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts); [Public Law 119-21](https://www.congress.gov/bill/119th-congress/house-bill/1).
+Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf); [IRS news release IR-2026-133](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts); [Public Law 119-21](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) (529, secs. 70413-70414); [IRS: Education credits, AOTC and LLC](https://www.irs.gov/credits-deductions/individuals/education-credits-aotc-llc).
 
 ## Social Security
 
@@ -441,7 +443,7 @@ Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf);
 
 FICA: OASDI is 6.2 percent for the employee plus 6.2 percent for the employer; HI is 1.45 percent each; 15.3 percent for the self-employed. Additional Medicare tax: 0.9 percent on wages over $250,000 married filing jointly, $125,000 married filing separately and $200,000 for others.
 
-Source: [SSA 2027 COLA fact sheet](https://www.ssa.gov/cola/factsheets/2027.html).
+Source: [SSA 2027 COLA fact sheet](https://www.ssa.gov/cola/factsheets/2027.html); [IRS Topic 560, Additional Medicare tax](https://www.irs.gov/taxtopics/tc560); [SSA: Income taxes and your Social Security benefit](https://www.ssa.gov/benefits/retirement/planner/taxes.html).
 
 ## Business and employee benefits
 
@@ -462,7 +464,7 @@ Source: [SSA 2027 COLA fact sheet](https://www.ssa.gov/cola/factsheets/2027.html
 
 Many individual, estate and business provisions were made permanent by the 2025 tax law (Public Law 119-21).
 
-Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf); [IRS news release IR-2026-133](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts); [Public Law 119-21](https://www.congress.gov/bill/119th-congress/house-bill/1).
+Source: [IRS Rev. Proc. 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf); [IRS news release IR-2026-133](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts); [Public Law 119-21](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) (dependent care, sec. 70404).
 
 ## Important disclosures
 
