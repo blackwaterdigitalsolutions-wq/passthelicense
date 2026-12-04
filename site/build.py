@@ -1019,6 +1019,25 @@ for _f in REGISTRY_FIELDS:
     if _live or _soon:
         FIELDS.append({'name': _f['name'], 'slug': _f['slug'], 'live': _live, 'soon': _soon,
                        'icon': _f['icon'], 'credential': _f['credential'], 'note': _f['note']})
+# Field icons (issues #1132, #1135), drawn inline so they need no image files.
+ICON_SVG = {
+    'shield': '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    'chart': '<path d="M4 19h16"/><path d="M5 15l4-4 3 3 7-7"/><path d="M15 7h4v4"/>',
+    'house': '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+    'truck': '<path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    'plane': '<path d="M2 13l20-8-6 16-4-7z"/><path d="M12 14l4-4"/>',
+    'calculator': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/>',
+    'briefcase': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+    'scale': '<path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-3 6h6zM19 8l-3 6h6z"/>',
+}
+def field_icon(name, size=28):
+    return (f'<span class="field-icon" aria-hidden="true"><svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICON_SVG[name]}</svg></span>')
+
+# Homepage Top exams (issue #1134): ranked by outside numbers in content/top_exams.json, live exams only.
+TOP_EXAMS = field_registry.load_top(CONTENT, {
+    'live': {x['slug']: x for _f in FIELDS for x in _f['live']},
+    'all': {d['slug'] for d in EXAM_DEFS} | {d['slug'] for d in SECURITIES_DEFS} | {'real-estate'} | {x['slug'] for x in REGISTRY_EXAMS}})
 _other_soon = [t for t in COMING_SOON if SOON_FIELD.get(t[0]) not in {f['name'] for f in FIELDS}]
 if _other_soon: FIELDS.append({'name': 'More exams', 'slug': 'more-exams', 'live': [], 'soon': _other_soon})
 LIVE_ENTRIES = [x for f in FIELDS for x in f['live']]
@@ -1268,16 +1287,36 @@ hero_stats = (f'<ul class="hero-stats"><li><b>{_n_questions:,}</b> practice ques
               f'<li><b>{len(LIVE_ENTRIES)}</b> {noun(len(LIVE_ENTRIES), "exam")}</li>' +
               (f'<li><b>{len(_pick_codes)}</b> state law {noun(len(_pick_codes), "jurisdiction")}</li>' if _pick_codes else '') + '</ul>')
 _fields_phrase = _and(_field_names) if _field_names else 'licensing'
+# Homepage version 2 (issue #1135): free strip, exam search with quick picks, top exams, field cards.
+_CHECK = ('<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" '
+          'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+_free_strip = ''.join(f'<li>{_CHECK}{t}</li>' for t in ('Free', 'No sign-up', 'An explanation for every question'))
+_field_of = {x['slug']: _f for _f in FIELDS for x in _f['live']}
+_all_live = [x for _f in FIELDS for x in _f['live']]
+_exam_options = ''.join(f'<option value="{e(x["name"])}" data-href="./{e(x["page"])}"></option>' for x in _all_live)
+_quick_picks = ''.join(f'<a class="chip" href="{e(x["page"])}">{e(x["name"])}</a>' for x in TOP_EXAMS[:4])
+_top_cards = ''.join(
+    f'<a class="top-card" href="{e(x["page"])}"><span class="top-field">{e(_field_of[x["slug"]]["name"])}</span>'
+    f'<span class="top-name">{e(x["name"])}</span><span class="top-desc">{e(x["desc"])}</span>'
+    f'<span class="top-go">Start practice test</span></a>' for x in TOP_EXAMS)
+def _field_card(f):
+    n = len(f['live'])
+    names = ', '.join(x['name'] for x in f['live'])
+    return (f'<a class="field-card" href="exams.html#{f["slug"]}-exams"><span class="field-card-top">{field_icon(f["icon"])}'
+            f'<span class="field-count">{plural(n, "exam")}</span></span><span class="field-name">{e(f["name"])}</span>'
+            f'<span class="field-exams">{e(names)}</span><span class="field-note">{e(f["note"])}</span>'
+            f'<span class="field-go">See {e(f["name"])} exams</span></a>')
+_field_cards = ''.join(_field_card(f) for f in FIELDS if f['live'])
 body = body_template('home.html',
     routes_attr=e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':'))),
     hero_eyebrow=e(f'Free practice for {_fields_phrase} licenses'),
     path_cards=path_cards(''),
-    hero_stats=hero_stats,
+    free_strip=_free_strip, exam_options=_exam_options, quick_picks=_quick_picks, top_cards=_top_cards, field_cards=_field_cards,
     exam_pick=exam_pick, state_opts=state_opts,
     other_option='' if ALL_LISTED else '<option value="other">My state is not listed</option>',
     sample_tabs=sample_tabs, samples_html=samples_html,
     step2='<span class="stepn" aria-hidden="true">2</span>' if len(LIVE_ENTRIES) > 1 else '',
-    exam_cards=exam_cards('', compact_soon=True, home=True), state_law_all=home_state_strip(''),
+    state_law_all=home_state_strip(''),
     testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
     state_sub=('General questions plus that state' + "'" + 's insurance laws, each linked to its source.' +
                (' Securities exams are national, so they have no state version.' if _sec_names else '')),
@@ -1288,8 +1327,8 @@ body = body_template('home.html',
                      f'or look a word up in the '
                      f'<a href="glossary/index.html">glossary</a>.</p>' if FC_LIVE else ''),
     home_guides=home_guides_block(),
-    home_author=('<section class="block home-author">' + author_box('', 64, 'Who is behind this site',
-        'Started Pass the License because good, free practice questions were hard to find when he was studying.', 'about.html#author') + '</section>') if AUTHOR_LIVE else '')
+    home_author=('<section class="block home-author">' + author_box('', 64, 'Who built this',
+        'I built Pass the License because good, free practice questions were hard to find when I was studying.', 'about.html#author') + '</section>') if AUTHOR_LIVE else '')
 _all_names = [x['name'] for x in LIVE_ENTRIES]
 FILES['index.html'] = page('index.html', ttl('Free Licensing Exam Practice Tests'),
     # Issue #970: written by hand to fit in search results; the exam names are on the page itself.
@@ -2041,20 +2080,6 @@ for g in GUIDES:
 # questions. Hidden exams are built noindex, out of the sitemap and unlinked. Each page has "Your progress" and
 # "Your weak spots" (assets/progress.js, this device only), the quiz, the exam at a glance, what it covers, and
 # a side column with this field's guides.
-ICON_SVG = {
-    'shield': '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
-    'chart': '<path d="M4 19h16"/><path d="M5 15l4-4 3 3 7-7"/><path d="M15 7h4v4"/>',
-    'house': '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
-    'truck': '<path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
-    'plane': '<path d="M2 13l20-8-6 16-4-7z"/><path d="M12 14l4-4"/>',
-    'calculator': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/>',
-    'briefcase': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
-    'scale': '<path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-3 6h6zM19 8l-3 6h6z"/>',
-}
-def field_icon(name, size=28):
-    return (f'<span class="field-icon" aria-hidden="true"><svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
-            f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICON_SVG[name]}</svg></span>')
-
 REG_PAGES = set()
 def _reg_state_page(x, c): return f"states/{slugify(STATE_NAMES[c])}-{x['slug']}-practice-exam.html"
 def _reg_minutes(m):
@@ -2892,8 +2917,12 @@ for d in LIVE_SECURITIES:
             entry[3][d['slug']] = q['sec']
         else:
             resume_ids[q['id']] = [d['slug'], len(q['c']), '']
+# Homepage welcome back bar (issue #1135): one national passing score per exam key, where the exam has one.
+RESUME_PASS = {d['slug']: round(d['passing_score']) for d in LIVE_SECURITIES if isinstance(d.get('passing_score'), (int, float))}
+RESUME_PASS.update({x['slug']: round(x['facts']['passing_score']) for x in REGISTRY_EXAMS
+                    if x['live'] and isinstance(x['facts']['passing_score'], (int, float))})
 open(os.path.join(DIST, 'assets', 'q-resume-index.js'), 'w', encoding='ascii').write(
-    'window.PTL_RESUME_INDEX=' + json.dumps({'routes': resume_routes, 'ids': resume_ids, 'states': states_js},
+    'window.PTL_RESUME_INDEX=' + json.dumps({'routes': resume_routes, 'ids': resume_ids, 'states': states_js, 'pass': RESUME_PASS},
                                              ensure_ascii=True, separators=(',', ':')) + ';\n')
 urls = [u for u in FILES if u != '404.html' and u not in HIDDEN_PAGES]
 # Issue #280: lastmod comes from the git history of each page's own inputs, so unchanged pages keep a

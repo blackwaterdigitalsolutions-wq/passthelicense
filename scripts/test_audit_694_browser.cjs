@@ -25,8 +25,9 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   assert.equal(await page.locator('footer.site .fine img').count(),0);
   assert.match(await page.locator('footer.site .fine').last().textContent(),/A Blackwater Digital Solutions site\./);
   await page.close();
-  // Item 6: exam cards fill the row on desktop (no empty grid track).
-  page=await open(1280,900,'/index.html');
+  // Item 6: exam cards fill the row on desktop (no empty grid track). The homepage moved to top exam and
+  // field cards (issue #1135), so this checks the exam list page.
+  page=await open(1280,900,'/exams.html');
   const grid=await page.evaluate(()=>{const g=document.querySelector('.exams');return {cols:getComputedStyle(g).gridTemplateColumns.split(' ').filter(v=>parseFloat(v)>0).length,cards:g.children.length};});
   assert.ok(grid.cols<=grid.cards,`exam grid has ${grid.cols} columns for ${grid.cards} cards`);
   await page.close();

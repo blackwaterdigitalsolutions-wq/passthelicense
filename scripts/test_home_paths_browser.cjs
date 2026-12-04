@@ -1,7 +1,7 @@
 // Career path homepage (issue #1066) and the no-default exam picker (issue #1071), against the real built site:
 //   python3 -m http.server 8765 --bind 127.0.0.1 --directory site/dist
 //   node scripts/test_home_paths_browser.cjs
-// - The hero shows one card per career path, each linking its hub page, plus the "coming later" line.
+// - The "Not sure which exam you need?" section (moved below the top exams in issue #1135) shows one card per career path, each linking its hub page, plus the "coming later" line.
 // - Each hub page lists numbered steps with practice test links, and the paths index lists every path.
 // - The picker starts with nothing picked and the state step hidden; Start with nothing picked asks for an exam.
 // - A saved last-used exam (ptl-last-exam) preselects that exam (and state) and opens the sample on its field.
@@ -19,12 +19,12 @@ const pick=p=>p.evaluate(()=>{const f=document.querySelector('[data-state-pick]'
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
 
-  // hero path cards
+  // career path cards
   await page.goto(origin+'/');
-  const cards=await page.$$eval('.hero-paths .path-card',as=>as.map(a=>({href:a.getAttribute('href'),h:a.querySelector('.path-h').textContent})));
+  const cards=await page.$$eval('.home-paths .path-card',as=>as.map(a=>({href:a.getAttribute('href'),h:a.querySelector('.path-h').textContent})));
   assert.deepEqual(cards.map(c=>c.h),['Sell insurance','Become a financial advisor','Become an investment adviser','Sell real estate']);
   cards.forEach(c=>assert.match(c.href,/^\/paths\/[a-z-]+$/,c.h));
-  assert.match(await page.locator('.hero-paths .paths-more').innerText(),/Mortgage loan originator \(NMLS\).*coming later/);
+  assert.match(await page.locator('.home-paths .paths-more').innerText(),/Mortgage loan originator \(NMLS\).*coming later/);
   assert.equal(await page.locator('nav.main a',{hasText:'Paths'}).getAttribute('href'),'/paths/');
 
   // nothing picked, state step hidden, Start asks for an exam and stays on the page
@@ -62,7 +62,7 @@ const pick=p=>p.evaluate(()=>{const f=document.querySelector('[data-state-pick]'
 
   // phone: cards stack in one column
   await page.setViewportSize({width:390,height:844});await page.goto(origin+'/');
-  const xs=await page.$$eval('.hero-paths .path-card',as=>as.map(a=>Math.round(a.getBoundingClientRect().left)));
+  const xs=await page.$$eval('.home-paths .path-card',as=>as.map(a=>Math.round(a.getBoundingClientRect().left)));
   assert.equal(new Set(xs).size,1,'one column on phones');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scroll');
 
