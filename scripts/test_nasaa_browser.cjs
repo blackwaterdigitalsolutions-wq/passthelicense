@@ -41,10 +41,10 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
    assert.deepEqual(count,Object.fromEntries(Object.entries(spec.functions).map(([s,f])=>[s,f.count])));
    await page.reload();await page.locator('[data-act=resume]').click();assert.deepEqual((await saved()).qs.map(q=>q[0]),ids);
    // Home continuation must recognize IDs tagged for more than one live exam.
-   await page.goto(origin+'/');await page.locator('[data-continue] a').waitFor();
+   await page.goto(origin+'/');await page.locator('[data-continue] a:not([data-all-progress])').waitFor();
    assert.deepEqual(await page.evaluate(()=>window.PTL_RESUME_INDEX.ids['NASAA-001'][0]),['series-63','series-65','series-66']);
-   assert.equal(await page.locator('[data-continue] a').getAttribute('href'),route);
-   await page.locator('[data-continue] a').click();await page.locator('[data-act=resume]').click();
+   assert.equal(await page.locator('[data-continue] a:not([data-all-progress])').getAttribute('href'),route);
+   await page.locator('[data-continue] a:not([data-all-progress])').click();await page.locator('[data-act=resume]').click();
    // Fixture answers are A. Modify only the temporary saved answers, then resume.
    await page.goto(origin+'/');
    await page.evaluate(({correct,route})=>{

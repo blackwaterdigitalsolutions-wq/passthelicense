@@ -91,7 +91,9 @@
         if(stats.childNodes.length)box.appendChild(stats);
       }
       var a=document.createElement('a');a.className='btn';a.href=safeHref(best.path);a.textContent='Keep going';
-      box.appendChild(a);box.hidden=false;
+      box.appendChild(a);
+      var all=document.createElement('a');all.className='btn ghost';all.href='progress.html';all.textContent='See all my progress';all.setAttribute('data-all-progress','');
+      box.appendChild(all);box.hidden=false;
       var band=box.closest('.home-welcome');if(band)band.hidden=false;
     };
     document.head.appendChild(script);

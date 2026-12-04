@@ -22,7 +22,7 @@
   var pageState=document.body&&document.body.getAttribute('data-page-state');
   if(pageState&&NAMES.hasOwnProperty(pageState)&&get()!==pageState)set(pageState);
 
-  var btn=document.querySelector('[data-state-btn]'),dlg=null;
+  var btn=document.querySelector('[data-state-btn]'),dlg=null,opener=null;
   function apply(){
     var c=get();
     if(btn){
@@ -36,6 +36,9 @@
       a.setAttribute('href',c&&m[c]?m[c]:a.getAttribute('data-state-base'));
     });
     document.querySelectorAll('[data-state-show]').forEach(function(el){el.textContent=c?NAMES[c]:'';el.hidden=!c;});
+    // Field pages (#1136): the "your state" line shows once a state is remembered, the "pick your state" line until then.
+    document.querySelectorAll('[data-field-state]').forEach(function(el){el.hidden=!c;});
+    document.querySelectorAll('[data-field-nostate]').forEach(function(el){el.hidden=!!c;});
   }
   function el(tag,attrs,text){var n=document.createElement(tag);for(var k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;return n;}
   function open(){
@@ -58,7 +61,7 @@
       dlg.addEventListener('close',function(){
         if(dlg.returnValue==='save'&&sel.value)set(sel.value);
         else if(dlg.returnValue==='clear')set('');
-        if(btn)btn.focus();
+        var back=opener||btn;opener=null;if(back)back.focus();
       });
     }
     dlg.querySelector('select').value=get();
@@ -66,6 +69,11 @@
     dlg.querySelector('select').focus();
   }
   if(btn){btn.hidden=false;btn.addEventListener('click',open);}
+  // "Change state" / "Pick your state" buttons inside a page open the same dialog as the header button.
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('[data-state-open]'):null;
+    if(t){opener=t;open();}
+  });
   apply();
 
   // A practice test's "Add state law questions" list: remember a pick (the list itself is left alone).
