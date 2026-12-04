@@ -21,7 +21,9 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   async function home(){await go('/');await page.locator('[data-continue] a').waitFor();}
   await saveOne('/states/new-york-life-and-health-practice-exam.html');
   await home();
-  assert.match(await page.locator('[data-continue]').innerText(),/New York Life and Health practice exam - 1 of 25 answered/);
+  assert.match(await page.locator('[data-continue]').innerText(),/New York Life and Health practice exam\. Saved on this device\./);
+  assert.match(await page.locator('[data-continue]').innerText(),/1 of 25 done/);  // welcome back bar (issue #1135)
+  assert.equal(await page.locator('.home-welcome').isVisible(),true);
   if(evidence){await page.locator('[data-continue]').evaluate(el=>el.scrollIntoView({block:'center'}));await page.screenshot({path:evidence+'/continue-phone.png'});}
   await page.locator('[data-continue] a').click();
   await page.waitForURL(/new-york-life-and-health-practice-exam/);

@@ -1,14 +1,43 @@
-<section class="hero hero-paths">
+<section class="home-welcome" aria-label="Welcome back" hidden>
   <div class="wrap">
-    <p class="eyebrow">{hero_eyebrow}</p>
-    <h1>What do you want to do?</h1>
-    <p class="lede">Pick a career and see which exams you need, in what order, with free practice and guides for each one.</p>
-    {path_cards}
+    <div class="resume home-resume" data-continue hidden role="status" aria-live="polite"></div>
   </div>
 </section>
-<section class="hero hero-quick">
-  <div class="wrap hero-grid">
-    <div>
+<section class="hero home-hero">
+  <div class="wrap">
+    <p class="eyebrow">{hero_eyebrow}</p>
+    <h1>Free practice tests for your licensing exam</h1>
+    <p class="lede">Real exam-style questions with plain-English explanations. Find your exam and start in under a minute.</p>
+    <ul class="free-strip">{free_strip}</ul>
+    <form class="exam-find" role="search" action="exams.html" data-exam-find aria-label="Find your exam">
+      <label for="find-exam" class="sr-only">Find your exam</label>
+      <input id="find-exam" name="q" type="search" list="exam-list" autocomplete="off" placeholder="Find your exam, like Series 7 or Life and Health">
+      <datalist id="exam-list">{exam_options}</datalist>
+      <button class="btn" type="submit">Search</button>
+      <p class="find-note" data-find-note aria-live="polite"></p>
+    </form>
+    <p class="quick-picks"><span>Popular:</span> {quick_picks}</p>
+  </div>
+</section>
+<div class="wrap">
+  <div class="ad-slot" data-ad="home-top"></div>
+  <section class="block" id="top-exams">
+    <div class="head-row"><h2>Top exams</h2><p class="sub">Ranked by how many people take each exam</p></div>
+    <div class="top-grid">{top_cards}</div>
+  </section>
+  <section class="block" id="fields">
+    <h2>Browse by field</h2>
+    <p class="sub">Pick your field, then your exam. State exams ask for your state, and we remember it next time.</p>
+    <div class="field-grid">{field_cards}</div>
+    {home_flashcards}
+  </section>
+  <section class="block home-paths" id="paths">
+    <h2>Not sure which exam you need?</h2>
+    <p class="sub">Start from the job you want and see which exams to take, in order.</p>
+    {path_cards}
+  </section>
+  <section class="block home-start">
+    <div class="hero-grid">
       <form class="state-pick" id="start" data-state-pick data-routes="{routes_attr}" aria-labelledby="start-h">
         <h2 id="start-h">Already know your exam?</h2>
         {exam_pick}
@@ -19,37 +48,23 @@
         </div>
         <p class="pick-note" data-pick-note aria-live="polite"></p>
       </form>
-      {hero_stats}
-      <div class="resume home-resume" data-continue hidden role="status" aria-live="polite"></div>
+      <aside class="sample-wrap" aria-labelledby="sample-h">
+        <h2 id="sample-h" class="sample-h">Not sure yet? Try a sample question</h2>
+        {sample_tabs}
+        {samples_html}
+      </aside>
     </div>
-    <aside class="sample-wrap" aria-labelledby="sample-h">
-      <h2 id="sample-h" class="sample-h">Not sure yet? Try a sample question</h2>
-      {sample_tabs}
-      {samples_html}
-    </aside>
-  </div>
-</section>
-<div class="wrap">
-  <div class="ad-slot" data-ad="home-top"></div>
-  <section class="block" id="exams">
-    <h2>Choose your exam</h2>
-    <p class="sub">Every exam has a full practice test with explanations. Pick one to start, or jump to its topics and flashcards.</p>
-    {exam_cards}
-    <p class="note"><a href="exams.html">See all exams</a> or <a href="topics.html">study by topic</a>.</p>
-    {home_flashcards}
   </section>
-
   <section class="block home-states">
     <h2>Insurance exams by state</h2>
     <p class="sub">{state_sub}</p>
     {state_law_all}
     {testing_elsewhere_note}
   </section>
-
-  {home_author}
 </div>
 <div class="wrap home-lower">
   {home_guides}
+  {home_author}
   <div class="ad-slot" data-ad="home-lower"></div>
   <section class="block home-faq" id="faqs">
     <h2>Common questions</h2>
