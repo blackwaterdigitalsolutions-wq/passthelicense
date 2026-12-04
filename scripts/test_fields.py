@@ -101,6 +101,26 @@ try:
     check('section must be declared', fails(tmp, 'Section'))
     registry(tmp, [dict(NAT, sections={'F1': {'name': 'Regs', 'count': 10}})]); check('counts add up', fails(tmp, 'add up'))
     registry(tmp, [dict(RUN, facts=dict(RUN['facts'], state_questions=None))]); check('state portion required', fails(tmp, 'state_questions'))
+    # 5. Top exams (issue #1134): the real list loads in order; bad entries stop the build.
+    every = {'life-health', 'property-casualty', 'sie', 'series-6', 'series-7', 'series-63', 'series-65', 'series-66', 'real-estate'}
+    top = fields.load_top(os.path.join(ROOT, 'site', 'content'), {'live': {x: {'slug': x} for x in every}, 'all': every})
+    check('top exams: six, in ranked order', [x['slug'] for x in top] == ['life-health', 'real-estate', 'property-casualty', 'sie', 'series-7', 'series-6'])
+    check('top exams carry their source', all(x['top']['source_url'].startswith('https://') for x in top))
+    top = fields.load_top(os.path.join(ROOT, 'site', 'content'), {'live': {x: {'slug': x} for x in every - {'real-estate'}}, 'all': every})
+    check('top exams skip an exam that is not live', 'real-estate' not in [x['slug'] for x in top] and len(top) == 6)
+    def top_fails(doc, needle):
+        json.dump(doc, open(os.path.join(tmp, 'content', 'top_exams.json'), 'w'))
+        try:
+            fields.load_top(os.path.join(tmp, 'content'), {'live': {}, 'all': {'sie'}})
+        except SystemExit as err:
+            return needle in str(err)
+        return False
+    good = {'exam': 'sie', 'figure': 'x', 'basis': 'x', 'source': 'x', 'source_url': 'https://x.gov'}
+    check('top exams: unknown exam', top_fails({'refreshed': '2026-12-04', 'show': 6, 'exams': [dict(good, exam='cpa')]}, 'not an exam'))
+    check('top exams: listed twice', top_fails({'refreshed': '2026-12-04', 'show': 6, 'exams': [good, good]}, 'twice'))
+    check('top exams: https source', top_fails({'refreshed': '2026-12-04', 'show': 6, 'exams': [dict(good, source_url='http://x')]}, 'https'))
+    check('top exams: refreshed date', top_fails({'refreshed': 'soon', 'show': 6, 'exams': [good]}, 'refreshed'))
+    check('top exams: figure required', top_fails({'refreshed': '2026-12-04', 'show': 6, 'exams': [dict(good, figure='')]}, 'figure'))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
