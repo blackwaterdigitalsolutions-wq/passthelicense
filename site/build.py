@@ -227,8 +227,10 @@ EXAM_DEFS = [dict(d, line_pages={k: tuple(v) for k, v in d['line_pages'].items()
 GEN_INDEX_EXAMS = {d['slug'] for d in _exams_json['exam_defs']}
 SECURITIES_DEFS = _exams_json.get('securities_defs', [])
 SECURITIES = [dict(d, qs=securities.load_bank(DATA, d), page=d['slug'] + '-practice-test.html') for d in SECURITIES_DEFS]
+# Exams whose practice, cards and glossary entries publish together: nothing shows until both flags are on.
+COUPLED_LAUNCH = {'S7', 'S24'}  # Series 7 (#654) and Series 24 (#1220)
 LIVE_SECURITIES = [d for d in SECURITIES if d.get('live') and d['qs']
-                   and (not (d['prefix'] == 'S7' or d.get('shared_bank')) or d.get('flashcards_live'))]
+                   and (not (d['prefix'] in COUPLED_LAUNCH or d.get('shared_bank')) or d.get('flashcards_live'))]
 # Function study pages (issue #437): one per function once the exam is live and the function has at least
 # as many questions as its scored allocation. The hub links only the pages that exist.
 for _d in LIVE_SECURITIES:
@@ -246,10 +248,10 @@ for _d in EXAM_DEFS:
 for _d in SECURITIES:
     _cs = flashcards.load_securities(DATA, 'SEC_Cards.csv', _d['prefix'], _d['functions'])
     _names = {k: f"{k}: {f['name']}" for k, f in _d['functions'].items()}
-    # SIE and Series 7 publish practice, cards and glossary together.
-    _card_live = bool(_d.get('flashcards_live') and (not (_d['prefix'] in ('SIE', 'S7') or _d.get('shared_bank')) or _d in LIVE_SECURITIES))
-    if (_d['prefix'] == 'S7' or _d.get('shared_bank')) and not _card_live:
-        continue  # Series 7 setup publishes neither preview routes nor card assets before launch.
+    # SIE, Series 7 and Series 24 publish practice, cards and glossary together.
+    _card_live = bool(_d.get('flashcards_live') and (not (_d['prefix'] in COUPLED_LAUNCH | {'SIE'} or _d.get('shared_bank')) or _d in LIVE_SECURITIES))
+    if (_d['prefix'] in COUPLED_LAUNCH or _d.get('shared_bank')) and not _card_live:
+        continue  # Before launch these exams publish neither preview routes nor card assets.
     FC_DECKS.append({'slug': _d['slug'], 'name': _d['name'], 'desc': _d['desc'], 'live': _card_live,
                      'cards': _cs, 'topics': flashcards.topics(_cs, names=_names), 'practice': _d['slug'], 'securities': True, 'states': {}})
 
@@ -2744,7 +2746,7 @@ if CHEAT_SHEETS:
 # and unlinked until the exam's `flashcards_live` flag is on (the launch switch, issue #473). The securities page
 # shows only live exams' cards once any securities exam is live.
 OUTLINES = _exams_json.get('securities_outlines', {})
-SEC_ORDER = list(OUTLINES) or ['SIE', 'S6', 'S7', 'S63', 'S65', 'S66']
+SEC_ORDER = list(OUTLINES) or ['SIE', 'S6', 'S7', 'S63', 'S65', 'S66', 'S24']
 def _sec_name(tag): return (OUTLINES.get(tag) or {}).get('name') or tag
 def _sec_label(tag, sec):
     nm = ((OUTLINES.get(tag) or {}).get('sections') or {}).get(sec)
@@ -2772,7 +2774,7 @@ if _sec_all:
     _live_tags = {d['prefix'] for d in SECURITIES if any(fd['slug'] == d['slug'] for fd in FC_LIVE)}
     _cards = []
     for c in _sec_all:
-        ex = {t: s for t, s in c['exams'].items() if (not _live_tags or t in _live_tags) and (t not in ('S7', 'S63', 'S65', 'S66') or t in _live_tags)}
+        ex = {t: s for t, s in c['exams'].items() if (not _live_tags or t in _live_tags) and (t not in COUPLED_LAUNCH | {'S63', 'S65', 'S66'} or t in _live_tags)}
         if ex: _cards.append(dict(c, exams=ex))
     if _cards:
         _tags = [t for t in SEC_ORDER if any(t in c['exams'] for c in _cards)]

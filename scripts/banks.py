@@ -90,6 +90,11 @@ EXAMS['S7'] = {
     'lines': {'Series 7': 'S7'}, 'general_id': re.compile(r'^(S7)-(\d{3})$'),
     'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2', 'F3', 'F4'),
 }
+EXAMS['S24'] = {
+    'name': 'Series 24', 'state_bank': None, 'general_bank': 'S24_Bank.csv',
+    'lines': {'Series 24': 'S24'}, 'general_id': re.compile(r'^(S24)-(\d{3})$'),
+    'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2', 'F3', 'F4', 'F5'),
+}
 DEFAULT_EXAM = 'LH'
 EXAMS['NASAA'] = {
     'name': 'NASAA', 'state_bank': None, 'general_bank': 'NASAA_Bank.csv',
@@ -190,9 +195,9 @@ CARD_DECKS = {
             'state_bank': None},
 }
 # Securities exam tags allowed in Exams. Sections are checked only for exams
-# whose question bank defines them in EXAMS (Series 6, SIE and Series 7 today); the others
+# whose question bank defines them in EXAMS (Series 6, SIE, Series 7 and Series 24 today); the others
 # accept any non-empty section until their setup PR lists the outline.
-SEC_CARD_EXAMS = {'SIE': 'SIE', 'S6': 'S6', 'S7': 'S7', 'S63': 'S63', 'S65': 'S65', 'S66': 'S66'}
+SEC_CARD_EXAMS = {'SIE': 'SIE', 'S6': 'S6', 'S7': 'S7', 'S63': 'S63', 'S65': 'S65', 'S66': 'S66', 'S24': 'S24'}
 
 
 def card_sections(exam):
