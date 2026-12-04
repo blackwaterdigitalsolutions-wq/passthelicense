@@ -1560,6 +1560,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .welcome-row{display:flex;align-items:center;gap:12px;margin-top:6px}
 .welcome-count{font-size:14px;color:#525b78;white-space:nowrap}
 .home-welcome .btn{background:#1d2b6b;border-color:#1d2b6b;color:#fff}
+.home-welcome .btn.ghost{background:transparent;color:#1d2b6b;border-color:#1d2b6b}
 .home-hero{padding:36px 0 36px}
 .home-hero h1{max-width:760px}
 .free-strip{list-style:none;margin:6px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:700}

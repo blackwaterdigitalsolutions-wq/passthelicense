@@ -18,14 +18,15 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     await page.waitForFunction(()=>!!localStorage.getItem('ptl-run:'+location.pathname),null,{timeout:5000}); // the save may be followed by a navigation (#676)
     assert.ok(await key());
   }
-  async function home(){await go('/');await page.locator('[data-continue] a').waitFor();}
+  async function home(){await go('/');await page.locator('[data-continue] a:not([data-all-progress])').waitFor();}
   await saveOne('/states/new-york-life-and-health-practice-exam.html');
   await home();
   assert.match(await page.locator('[data-continue]').innerText(),/New York Life and Health practice exam\. Saved on this device\./);
   assert.match(await page.locator('[data-continue]').innerText(),/1 of 25 done/);  // welcome back bar (issue #1135)
   assert.equal(await page.locator('.home-welcome').isVisible(),true);
+  assert.equal(await page.locator('[data-continue] a[data-all-progress]').getAttribute('href'),'progress.html');  // issue #1149
   if(evidence){await page.locator('[data-continue]').evaluate(el=>el.scrollIntoView({block:'center'}));await page.screenshot({path:evidence+'/continue-phone.png'});}
-  await page.locator('[data-continue] a').click();
+  await page.locator('[data-continue] a:not([data-all-progress])').click();
   await page.waitForURL(/new-york-life-and-health-practice-exam/);
   await page.locator('[data-act=resume]').click();await page.locator('[data-r=count]').filter({hasText:/Question 1 of 25/}).waitFor();assert.match(await page.locator('[data-r=count]').innerText(),/Question 1 of 25/);
   await page.locator('[data-act=quit]').click();await page.locator('[data-act=leave-save]').click();
@@ -42,7 +43,7 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     d.qs[0][0]='PC-001';d.at=Date.now()-31*864e5;localStorage.setItem(k,JSON.stringify(d));
   });
   await home();assert.match(await page.locator('[data-continue]').innerText(),/New York Life and Health/);
-  await page.locator('[data-continue] a').click();await page.locator('[data-act=discard]').click();
+  await page.locator('[data-continue] a:not([data-all-progress])').click();await page.locator('[data-act=discard]').click();
   assert.equal(await key(),null);
   await go('/');assert.ok(await page.locator('[data-continue]').isHidden());
   // Completing a run clears its discovery entry as well.
