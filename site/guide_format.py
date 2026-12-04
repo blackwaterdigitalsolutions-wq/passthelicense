@@ -15,6 +15,8 @@ A guide is one plain-text file in content/guides/<slug>.txt:
     quick: the quick answer, 2-3 sentences
     cover: thumbnail picture from guide_thumbs, e.g. photo for the author photo (optional)
     track: insurance | securities | real-estate | general (optional; see track_for, issue #1064)
+    fields: securities, insurance (optional: extra field pages that list this guide, issue #1153)
+    pdf: provided (optional: the printable PDF is a finished file Trevor supplied, not made by scripts/guide_pdf.py)
     short: short title for the PDF footer (optional)
     next: slug of the next guide (optional)
     related: slug, slug (optional)
@@ -28,6 +30,8 @@ Article syntax: "## " and "### " headings, "- " lists, "1. " steps, "- [ ] " che
     ...                      floats into the side column (inline on phones)
     :::
     ::: wide printme         full-width box (used for the printable checklist)
+    :::
+    ::: table                a data table in the article column (put the <table> in @@html ... @@)
     :::
     @@html ... @@            raw HTML inside a block (small tables, the time-split bar)
 
@@ -219,6 +223,8 @@ def article(g, link, toc=None, show_placeholders=True, h2_hook=None):
                 out.append(f'<aside class="rail {variant}" aria-label="{e(head.strip())}">{h}{content}</aside>')
             else:
                 out.append(f'<div class="rail {variant}">{h}{content}</div>')
+        elif kind == 'table':  # a data table in the article column (issue #1153), raw HTML inside @@html
+            out.append(f'<div class="g-table">{_raw_or_blocks(inner, link, **kw)}</div>')
         elif kind == 'wide':
             # headings inside a wide block still go in the table of contents
             out.append(f'<div class="wide {e(arg)}">{_raw_or_blocks(inner, link, toc=toc, **kw)}</div>')

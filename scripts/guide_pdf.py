@@ -108,6 +108,9 @@ def main(argv):
         path = os.path.join(GUIDES, name + '.txt')
         g = gf.parse(path, name)
         g['slug'] = name.lstrip('_')
+        if g.get('pdf') == 'provided':  # Trevor's finished PDF (issue #1153): never overwrite it
+            print(f'{name}: provided PDF, skipped')
+            continue
         if g['has_placeholders'] and not draft:
             raise SystemExit(f'{name}: still has [TREVOR: ...] placeholders; use --draft for a preview')
         doc = page_html(g, gf.author_for(author, gf.credential_key(g)), draft)  # only the guide's own field (#1130)

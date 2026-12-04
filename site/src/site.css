@@ -1609,3 +1609,10 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 /* Shared exam pages on phones (issue #1140): the title keeps the full width so the practice test's Start button
    stays on the first screen; the field icon shows from tablet width up. */
 @media (max-width:600px){.exam-title .field-icon{display:none}.exam-head .path-byline{margin:6px 0 10px;font-size:14px}}
+/* Data tables inside a guide article (issue #1153, the 2027 tax quick reference) */
+.g-table{margin:12px 0 18px}
+.g-table .tax-table td{white-space:nowrap}
+.g-table .tax-table td:not(:last-child){white-space:normal}
+.g-table .tax-table td:last-child,.g-table .tax-table thead th:not(:first-child){text-align:right}
+.g-table .tax-table tbody th{white-space:normal;font-weight:600}
+.g-table .tax-sub th{background:var(--wash);color:var(--ink);text-align:center;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
