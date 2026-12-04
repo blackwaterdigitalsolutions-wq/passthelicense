@@ -1594,3 +1594,6 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .field-exams,.field-note{font-size:15px;color:#c4ccec}
 .field-card .field-go{color:var(--hl)}
 .home-start .hero-grid{margin-top:0}
+/* Shared exam pages on phones (issue #1140): the title keeps the full width so the practice test's Start button
+   stays on the first screen; the field icon shows from tablet width up. */
+@media (max-width:600px){.exam-title .field-icon{display:none}.exam-head .path-byline{margin:6px 0 10px;font-size:14px}}
