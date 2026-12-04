@@ -29,11 +29,12 @@
 {GA_SCRIPT}
 {POSTHOG_SCRIPT}
 </head>
-<body>
+<body{body_attr}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="{p}index.html" aria-label="Pass the License home">{MARK}Pass the License</a>
+    <button class="state-btn" type="button" data-state-btn aria-label="Pick your state" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg><span class="state-name" data-state-name>Pick your state</span><span class="state-code" data-state-abbr></span></button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="main" id="nav" aria-label="Main">{nav}<details class="nav-group appearance-nav"><summary aria-label="Appearance" title="Appearance"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg><span class="appearance-label">Appearance</span></summary><div class="nav-panel"><label class="theme-control" for="theme-choice"><span>Theme</span> <select id="theme-choice" autocomplete="off"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></details></nav>
   </div>
@@ -73,6 +74,7 @@
 </footer>
 <script defer src="{p}assets/consent.js"></script>
 <script defer src="{p}assets/pwa.js"></script>
+<script defer src="{p}assets/state.js"></script>
 {qjs}<script>window.PTL_EMAIL_ENDPOINT="{EMAIL_ENDPOINT}";window.PTL_FEEDBACK_ENDPOINT="{FEEDBACK_ENDPOINT}";
 (function(){var header=document.querySelector('header.top'),button=header&&header.querySelector('.menu-btn'),nav=header&&header.querySelector('nav.main');
 if(!button||!nav)return;

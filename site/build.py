@@ -591,6 +591,17 @@ def _quiz_scripts(body, p):
     return tags
 
 
+_STATE_SLUGS = sorted(((slugify(n), c) for c, n in STATE_NAMES.items()), key=lambda t: -len(t[0]))
+def page_state(path):
+    """Issue #1133: the state a page is about, or ''. State exam pages (states/texas-...), real estate
+    state pages (real-estate/texas.html) and state licensing guides."""
+    for sl, c in _STATE_SLUGS:
+        if (path.startswith(f'states/{sl}-') or path == f'real-estate/{sl}.html'
+                or path == f'guides/how-to-get-licensed-in-{sl}.html'):
+            return c
+    return ''
+
+
 def page(path, title, desc, body, active='', schema=None, noindex=False):
     p = '../' * path.count('/')
     # Issue #970: drop the site name from any title it would push past what search results show in full.
@@ -651,7 +662,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     if 'data-quiz' in body and guide_page(GUIDE_FAILED):  # quiet results-screen link (issue #211)
         qjs += f'<script>window.PTL_GUIDE_FAILED="/guides/{GUIDE_FAILED}";</script>\n'
     body = fill_ad_slots(body)
-    return template('page.html', title=e(title), desc=e(desc),
+    pst = page_state(path)  # issue #1133: a state's page remembers that state for the visitor
+    return template('page.html', title=e(title), desc=e(desc), body_attr=f' data-page-state="{pst}"' if pst else '',
                     robots_or_canonical='<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">',
                     canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
                     CONSENT_HEAD=CONSENT_HEAD, GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
@@ -1295,7 +1307,7 @@ def study_rail(p, x, lines=None):
     states = sorted([s for s in STATES if s['exam'] is x], key=lambda s: s['name'])
     picker = ''
     if states:
-        options = ''.join(f'<option value="{p}{st["page"]}">{e(st["name"])}</option>' for st in states)
+        options = ''.join(f'<option value="{p}{st["page"]}" data-state-code="{st["code"]}">{e(st["name"])}</option>' for st in states)
         picker = (f'<form data-rail-state-form><label for="rail-state">Practice for your state</label>'
                   f'<select id="rail-state" required><option value="">Choose your state</option>{options}</select>'
                   '<button class="btn ghost" type="submit">Go to state practice</button></form>')
@@ -2747,6 +2759,11 @@ with open(os.path.join(SRC, 'sw.js'), encoding='utf-8') as _fh: _sw_src = _fh.re
 import hashlib
 _sw_version = hashlib.sha256((_sw_src + OFFLINE_HTML).encode('utf-8')).hexdigest()[:10]
 open(os.path.join(DIST, 'sw.js'), 'w').write(_sw_src.replace('__VERSION__', _sw_version))
+with open(os.path.join(SRC, 'state.js'), encoding='utf-8') as _fh:  # issue #1133: the remembered state and header button
+    _sj = _fh.read()
+assert '/*STATES*/{}' in _sj
+with open(os.path.join(DIST, 'assets', 'state.js'), 'w', encoding='utf-8') as _out:
+    _out.write(jsmin.minify(_sj.replace('/*STATES*/{}', json.dumps(dict(sorted(STATE_NAMES.items())), separators=(',', ':')))))
 with open(os.path.join(SRC, 'consent.js'), encoding='utf-8') as _fh:
     with open(os.path.join(DIST, 'assets', 'consent.js'), 'w', encoding='utf-8') as _out: _out.write(jsmin.minify(_fh.read()))
 with open(os.path.join(SRC, 'pwa.js'), encoding='utf-8') as _fh:
