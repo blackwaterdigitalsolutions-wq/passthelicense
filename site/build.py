@@ -571,6 +571,11 @@ def _quiz_scripts(body, p):
         return (f'<script defer src="{p}assets/q-meta.js"></script>\n' +
                 ''.join(f'<script defer src="{p}assets/{f}"></script>\n' for f in files) +
                 f'<script defer src="{p}assets/re-vendor.js"></script>\n')
+    mfiles = re.search(r'data-files="([a-z0-9.,-]+)"', body)  # shared exam pages (#1132): the files they name
+    if mfiles:
+        return (f'<script defer src="{p}assets/q-meta.js"></script>\n' +
+                ''.join(f'<script defer src="{p}assets/{f}"></script>\n' for f in mfiles.group(1).split(',')) +
+                (f'<script defer src="{p}assets/progress.js"></script>\n' if 'data-progress' in body else ''))
     # Topic pages (data-topic) load only that topic's questions (issue #302); quiz.js fetches the
     # whole-exam file on demand if a saved run needs questions from other topics.
     mt = re.search(r'data-topic="([a-z0-9-]+)"', body)
@@ -952,8 +957,12 @@ def _sec_entry(d):
 # page (#1138-#1140); a new field lists the live exams it declares in the registry.
 _REG_CRED_KEYS = set(load_json('guides/author.json')['credentials'])
 REGISTRY_FIELDS, REGISTRY_EXAMS = field_registry.load(CONTENT, DATA, _REG_CRED_KEYS)
-if any(x['live'] for x in REGISTRY_EXAMS):  # pages for registry exams come with the shared exam template (#1132)
-    raise SystemExit('fields.json: registry exams cannot go live until the shared exam page (#1132) is built')
+def _reg_entry(x):  # exam card for a live registry exam (#1132)
+    n = len(x['qs']) + sum(len(v) for v in x['states'].values())
+    return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': n,
+            'sub': (f"{plural(len(x['qs']), 'question')} plus state law for {plural(len(x['states']), 'state')}" if x['kind'] == 'state-run'
+                    else f"{plural(n, 'question')}, no state step"),
+            'pick': plural(n, 'question'), 'state_step': x['kind'] == 'state-run', 'links': []}
 # real estate (#918): one exam card that opens the section hub
 _RE_LIVE_ENTRIES = [] if not (RE_BUILD and RE_NAT) else [{
         'slug': 'real-estate', 'name': 'Real Estate', 'page': RE_HUB, 'n': len(RE_NAT) + sum(len(v) for v in RE_ST.values()),
@@ -963,11 +972,15 @@ _RE_LIVE_ENTRIES = [] if not (RE_BUILD and RE_NAT) else [{
         'links': [(RE_HUB + '#states', 'By state')] +  # national test: from the hub (#919 keeps the phone row compact)
                  ([('flashcards/real-estate.html', 'Flashcards')] if any(d.get('re') and d['cards'] for d in FC_DECKS) else []) +  # glossary: from the hub (#919 keeps the phone row compact)
                  ([(cheat_page('real-estate'), 'Cheat sheet')] if cheat_page('real-estate') else [])}]
+_taken = {d['slug'] for d in EXAM_DEFS} | {d['slug'] for d in SECURITIES_DEFS} | {'real-estate'}
+for _x in REGISTRY_EXAMS:  # a registry exam must not reuse a legacy exam's slug (its pages and data files would collide)
+    if _x['slug'] in _taken or _x['slug'].startswith('real-estate'):
+        raise SystemExit(f"fields.json: exam slug {_x['slug']!r} is already used by an existing exam")
 _LEGACY_LIVE = {'insurance': [_ins_entry(x) for x in EXAMS], 'securities': [_sec_entry(d) for d in LIVE_SECURITIES],
                 'real-estate': _RE_LIVE_ENTRIES}
 FIELDS = []
 for _f in REGISTRY_FIELDS:
-    _live = _LEGACY_LIVE[_f['legacy']] if _f['legacy'] else []
+    _live = _LEGACY_LIVE[_f['legacy']] if _f['legacy'] else [_reg_entry(x) for x in _f['exams'] if x['live']]
     _soon = ([(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] if _f['legacy'] == 'insurance' else []) + \
             [t for t in COMING_SOON if SOON_FIELD.get(t[0]) == _f['name']]
     if _live or _soon:
@@ -1989,6 +2002,125 @@ for g in GUIDES:
     for r in ([g['next']] if g.get('next') else []) + g['related']:
         if r not in _gby: raise SystemExit(f"Guide {g['slug']}: links to unknown guide '{r}'")
 
+# ---------------------------------------------------------------- shared exam pages (issue #1132)
+# One template (templates/exam.html) for every exam in the registry (content/fields.json): a national exam gets
+# one page; a state-run exam gets a hub page (general practice and the state list) and one page per state with
+# questions. Hidden exams are built noindex, out of the sitemap and unlinked. Each page has "Your progress" and
+# "Your weak spots" (assets/progress.js, this device only), the quiz, the exam at a glance, what it covers, and
+# a side column with this field's guides.
+ICON_SVG = {
+    'shield': '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+    'chart': '<path d="M4 19h16"/><path d="M5 15l4-4 3 3 7-7"/><path d="M15 7h4v4"/>',
+    'house': '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+    'truck': '<path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    'plane': '<path d="M2 13l20-8-6 16-4-7z"/><path d="M12 14l4-4"/>',
+    'calculator': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12v5M8 16h2M12 16h2"/>',
+    'briefcase': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+    'scale': '<path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-3 6h6zM19 8l-3 6h6z"/>',
+}
+def field_icon(name, size=28):
+    return (f'<span class="field-icon" aria-hidden="true"><svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICON_SVG[name]}</svg></span>')
+
+REG_PAGES = set()
+def _reg_state_page(x, c): return f"states/{slugify(STATE_NAMES[c])}-{x['slug']}-practice-exam.html"
+def _reg_minutes(m):
+    h, r = divmod(m, 60)
+    return ' '.join(x for x in (plural(h, 'hour') if h else '', plural(r, 'minute') if r else '') if x)
+def _reg_byline(f):
+    if not AUTHOR_LIVE: return ''
+    a = guide_format.author_for(GUIDE_AUTHOR, f['credential'])
+    return f'<p class="path-byline">Written by <b>{e(a["name"])}</b>' + (f' - {e(a["line"])}' if a['line'] else '') + '</p>'
+def _reg_rail(x, f, p):
+    gl = [g for g in LISTED_GUIDES if guide_format.track_for(g) == f['slug']]
+    out = ''
+    if gl:
+        out += (f'<nav aria-label="{e(f["name"])} guides"><h2>{e(f["name"])} guides</h2><ul>' +
+                ''.join(f'<li><a href="{p}{g["page"]}">{e(g.get("short") or g["h1"])}</a></li>' for g in gl[:6]) + '</ul></nav>')
+    if x['kind'] == 'state-run':
+        out += f'<p class="rail-plan"><a href="{p}{x["page"]}#states">All states for {e(x["name"])}</a></p>'
+    return out
+def _reg_facts(x, state_name=''):
+    fa = x['facts']
+    rows = [('Questions', f"{fa['questions']} scored" + (f", including {fa['state_questions']} on {state_name or 'state'} law" if x['kind'] == 'state-run' else '')),
+            ('Time', _reg_minutes(fa['minutes']) if isinstance(fa['minutes'], int) else str(fa['minutes'])),
+            ('Passing score', f"{fa['passing_score']}%" if isinstance(fa['passing_score'], (int, float)) else str(fa['passing_score'])),
+            ('Test vendor', str(fa['vendor']))]
+    return ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows if v)
+def _reg_spec(x, state=None):
+    fns = {k: dict(v) for k, v in x['functions'].items()}
+    total = sum(v['count'] for v in fns.values())
+    if state:
+        c, qs = state
+        topics = list(dict.fromkeys(q['sec'] for q in qs))
+        n = min(x['facts']['state_questions'], len(qs))
+        fns[f'{STATE_NAMES[c]} state portion'] = {'name': f'{STATE_NAMES[c]} state portion', 'count': n, 'keys': topics, 'line': f'{STATE_NAMES[c]} law'}
+        total += n
+    passing = x['facts']['passing_score'] if isinstance(x['facts']['passing_score'], (int, float)) else ''
+    return {'name': x['name'], 'questions': total, 'minutes': x['facts']['minutes'] if isinstance(x['facts']['minutes'], int) else round(total * 1.5),
+            'passing_score': passing, 'functions': fns, 'source_url': x['source_url'], 'section_label': 'section',
+            'official_note': 'This practice result is not an official result or a guarantee of passing.'}
+def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, state_block, title, desc, state=None):
+    p = '../' * path.count('/')
+    topics = {k: v['name'] for k, v in x['functions'].items()}
+    if state:
+        topics.update({t: t for t in spec['functions'][f'{STATE_NAMES[state]} state portion']['keys']})
+    quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{e(exam_key)}" data-lines="{e(lines)}" data-files="{files}" '
+            f'data-securities="{e(json.dumps(spec, separators=(",", ":")))}" data-title="Build your practice test">'
+            '<p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
+            '<noscript><p class="note">Turn on JavaScript to take the practice test.</p></noscript></div>')
+    rail = _reg_rail(x, f, p)  # no side column when there is nothing to put in it
+    rail_skip = '<a class="rail-skip" href="#study-shortcuts">Skip to study shortcuts</a>' if rail else ''
+    rail = (f'<aside class="study-rail" id="study-shortcuts" tabindex="-1" data-study-rail aria-label="Study shortcuts" hidden>'
+            f'<div class="study-rail-inner">{rail}</div></aside>') if rail else ''
+    fn = ''.join(f'<div class="fn">{e(v["name"])}<span>{v["count"]} on the exam, {plural(sum(q["sec"] == k for q in x["qs"]), "practice question")}</span></div>'
+                 for k, v in x['functions'].items())
+    body = body_template('exam.html', crumbs=crumbs(p, crumb_items), icon=field_icon(f['icon']), h1=e(h1), lede=e(lede),
+        byline=_reg_byline(f) + (f'<p class="note">Not testing in {e(STATE_NAMES[state])}? <a href="{p}{x["page"]}#states">Change state</a></p>' if state else ''),
+        exam=e(exam_key), passing=e(spec['passing_score']), topics=e(json.dumps(topics, separators=(',', ':'))),
+        quiz=quiz, name=e(x['name'] if not state else f'{STATE_NAMES[state]} {x["name"]}'), facts=_reg_facts(x, STATE_NAMES.get(state, '')),
+        source_url=e(x['source_url']),
+        covers_sub=e('A full practice exam takes as many questions from each part as the real exam scores.'),
+        functions=fn, state_block=state_block, rail=rail, rail_skip=rail_skip)
+    hide = not x['live']
+    FILES[path] = page(path, title, desc, body, 'exams.html', [crumb_schema(crumb_items[:-1] + [(path, crumb_items[-1][1])])], noindex=hide)
+    REG_PAGES.add(path)
+    if hide: HIDDEN_PAGES.add(path)
+
+for _f in REGISTRY_FIELDS:
+    for _x in _f['exams']:
+        if not _x['qs']:
+            continue  # nothing to practice yet
+        _crumb = [('exams.html', 'Exams'), (None, _x['name'])]
+        if _x['kind'] == 'national':
+            _reg_page(_x, _f, _x['page'], f"{_x['name']} practice test",
+                f"Free {_x['name']} practice: {plural(len(_x['qs']), 'question')}, each with an explanation and its source.",
+                _crumb, _x['slug'], f"q-{_x['slug']}.js", 'General', _reg_spec(_x), '',
+                ttl(f"Free {_x['name']} Practice Test"), f"Free {_x['name']} practice test with explanations and official sources.")
+            continue
+        _states = sorted(_x['states'], key=lambda c: STATE_NAMES[c])
+        _grid = ''.join(f'<a href="{{p}}{_reg_state_page(_x, c)}">{e(STATE_NAMES[c])}<span>{plural(len(_x["states"][c]), "state question")}</span></a>' for c in _states)
+        _sblock = (f'<section class="block" id="states"><h2>Pick your state</h2><p class="sub">Each state page adds that state\'s law to the general questions.</p>'
+                   f'<div class="tlist">{_grid}</div></section>')
+        _reg_page(_x, _f, _x['page'], f"{_x['name']} practice test",
+            f"Free {_x['name']} practice: {plural(len(_x['qs']), 'general question')} here, plus state law on each state page.",
+            _crumb, _x['slug'], f"q-{_x['slug']}.js", 'General', _reg_spec(_x), _sblock.replace('{p}', ''),
+            ttl(f"Free {_x['name']} Practice Test"), f"Free {_x['name']} practice test: general questions here and your state's law on its state page.")
+        for c in _states:
+            _sq, _nm, _path = _x['states'][c], STATE_NAMES[c], _reg_state_page(_x, c)
+            _secs = ''
+            for _tp in dict.fromkeys(q['sec'] for q in _sq):
+                _tq = [q for q in _sq if q['sec'] == _tp]
+                _secs += (f'<details class="sect"{" open" if not _secs else ""}><summary><h3>{e(_tp)}</h3><span>{plural(len(_tq), "question")}</span></summary>'
+                          f'<div class="study">{study_list(_tq, show_source=True)}</div></details>')
+            _sblock = f'<section class="block narrow" id="state-law"><h2>{e(_nm)} state law questions</h2><p class="sub">Every {e(_nm)} question with its answer, explanation and source.</p>{_secs}</section>'
+            _reg_page(_x, _f, _path, f"{_nm} {_x['name']} practice exam",
+                f"Free {_x['name']} practice for {_nm}: general questions plus {plural(len(_sq), _nm + ' law question')}, each with an explanation and its source.",
+                [('exams.html', 'Exams'), (_x['page'], _x['name']), (None, _nm)], f"{_x['slug']}-{c.lower()}",
+                f"q-{_x['slug']}.js,q-{_x['slug']}-{c.lower()}.js", f'General,{_nm} law', _reg_spec(_x, (c, _sq)), _sblock,
+                ttl(f"Free {_nm} {_x['name']} Practice Exam"), f"Free {_nm} {_x['name']} practice exam with state law questions, explanations and official sources.",
+                state=c)
+
 def guide_pdf_pages(slug):
     """Page count of a built guide PDF (counts its /Type /Page objects)."""
     with open(os.path.join(GUIDE_PDF_DIR, slug + '.pdf'), 'rb') as f:
@@ -2565,6 +2697,11 @@ shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.j
 # copied verbatim (see the header comment in site/src/rollbar.js).
 shutil.copy(os.path.join(SRC, 'rollbar.js'), os.path.join(DIST, 'assets', 'rollbar.js'))
 shutil.copy(os.path.join(SRC, 'study-layout.js'), os.path.join(DIST, 'assets', 'study-layout.js'))
+if REG_PAGES:  # shared exam pages (#1132): progress and weak spots
+    with open(os.path.join(SRC, 'progress.js'), encoding='utf-8') as _fh:
+        _pg = _fh.read()
+    with open(os.path.join(DIST, 'assets', 'progress.js'), 'w', encoding='utf-8') as _fh:
+        _fh.write(jsmin.minify(_pg))
 if RE_PAGES:  # real estate (#918): vendor picker script; question files are written with the other q- files
     with open(os.path.join(SRC, 're-vendor.js'), encoding='utf-8') as _fh:
         _rv = _fh.read()
@@ -2643,6 +2780,12 @@ if RE_PAGES:  # real estate (#918): one national file shared by every page, one 
     _qfile('q-real-estate.js', RE_NAT)
     for _c in RE_DONE:
         _qfile(f'q-real-estate-{_c.lower()}.js', RE_ST[_c])
+for _f in REGISTRY_FIELDS:  # shared exam pages (#1132): general file plus one file per state, state questions tagged '<State> law'
+    for _x in _f['exams']:
+        if _x['qs']:
+            _qfile(f"q-{_x['slug']}.js", _x['qs'])
+            for _c, _sq in _x['states'].items():
+                _qfile(f"q-{_x['slug']}-{_c.lower()}.js", [dict(q, line=f'{STATE_NAMES[_c]} law') for q in _sq])
 for _xd in EXAM_DEFS:
     _qfile(f"q-{_xd['slug']}.js", [q for q in GEN if q['line'] in _xd['lines']])
     # ID and line only, for state pages' setup counts and saved-miss lists before Start (issue #402)
@@ -2689,6 +2832,15 @@ if REAL_ESTATE_LIVE and RE_PAGES:  # real estate (#919): one exam key; a state p
         _resume_route(re_state_page(_c), 'real-estate', f"{STATE_NAMES[_c]} real estate practice exam", _c)
     resume_ids.update({q['id']: ['real-estate', len(q['c']), ''] for q in RE_NAT})
     resume_ids.update({q['id']: ['real-estate', len(q['c']), _c] for _c in RE_DONE for q in RE_ST[_c]})
+for _f in REGISTRY_FIELDS:  # shared exam pages (#1132): one exam key per exam; a state page's route carries its state
+    for _x in _f['exams']:
+        if not (_x['live'] and _x['qs']):
+            continue
+        _resume_route(_x['page'], _x['slug'], _x['name'] + ' practice test')
+        resume_ids.update({q['id']: [_x['slug'], len(q['c']), ''] for q in _x['qs']})
+        for _c, _sq in _x['states'].items():
+            _resume_route(_reg_state_page(_x, _c), _x['slug'], f"{STATE_NAMES[_c]} {_x['name']} practice exam", _c)
+            resume_ids.update({q['id']: [_x['slug'], len(q['c']), _c] for q in _sq})
 for d in LIVE_SECURITIES:
     for q in d['qs']:
         if d.get('shared_bank'):

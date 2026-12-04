@@ -168,7 +168,17 @@
   }
   function loadMissed(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
   function saveMissed(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(-500)));}catch(e){}}
-  function record(id,ok){var m=loadMissed(),i=m.indexOf(id);if(ok){if(i>-1)m.splice(i,1);}else if(i<0)m.push(id);saveMissed(m);}
+  // Issue #1132: right/seen counts per exam topic, on this device only, for the "Your weak spots" box (assets/progress.js).
+  var TKEY='ptl-topics';
+  function loadTopics(){try{var o=JSON.parse(localStorage.getItem(TKEY)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}catch(e){return {};}}
+  function tallyTopic(ex,sec,ok){
+    if(!ex||!sec||typeof ex!=='string'||typeof sec!=='string')return;
+    var o=loadTopics(),t=o[ex];if(!t||typeof t!=='object'||Array.isArray(t))t=o[ex]={};
+    var c=t[sec];if(!Array.isArray(c)||c.length!==2)c=[0,0];
+    c=[Math.min(c[0]+(ok?1:0),9999),Math.min(c[1]+1,9999)];t[sec]=c;
+    try{localStorage.setItem(TKEY,JSON.stringify(o));}catch(e){}
+  }
+  function record(id,ok,ex,sec){var m=loadMissed(),i=m.indexOf(id);if(ok){if(i>-1)m.splice(i,1);}else if(i<0)m.push(id);saveMissed(m);tallyTopic(ex,sec,ok);}
 
   /* results-copy:start (pure helpers; scripts/test_results_copy.cjs runs this block as written)
      Issue #233: a score describes the set that was taken, never readiness or a pass/fail verdict.
@@ -883,7 +893,7 @@
     function choose(k,moveFocus){
       if(!run||run.done||run.grid||!r('leave').hidden) return;
       var it=run.qs[run.i];if(run.mode==='practice'&&it.pick!==null)return;
-      it.pick=k; if(run.mode==='practice') record(it.src.id,k===it.answer);
+      it.pick=k; if(run.mode==='practice') record(it.src.id,k===it.answer,exam,it.src.sec);
       saveRun(); render();
       if(moveFocus)focus($('[data-k="'+k+'"]'));
       // Pointer/touch practice reveals the teaching text; keyboard users keep their focus in view.
@@ -925,7 +935,7 @@
     function finish(timeup){
       clearInterval(timer); run.done=true; clearRun();
       r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
-      if(run.mode==='exam') run.qs.forEach(function(x){record(x.src.id,x.pick===x.answer);});
+      if(run.mode==='exam') run.qs.forEach(function(x){record(x.src.id,x.pick===x.answer,exam,x.src.sec);});
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
       var pct=Math.round(correct/n*100);
       // Scope is captured at start and survives resume, rather than using today's setup selections.
@@ -1279,7 +1289,7 @@
   // checks the file and merges it in. Nothing is replaced, duplicate scores are skipped, and for an
   // unfinished test saved on both devices the newer one wins. No personal data is in either side.
   var PROGRESS_FMT='passthelicense-progress';
-  var ID_RE=/^(?:S6|S7|SIE|NASAA|[A-Z]{1,2}(?:-[A-Z]{2})?)-\d{1,4}$/,RUN_RE=/^ptl-run:\/[a-z0-9\/-]*(?:#\d+)?$/;
+  var ID_RE=/^(?:S6|S7|SIE|NASAA|[A-Z][A-Z0-9]{0,5}(?:-[A-Z]{2})?)-\d{1,4}$/,RUN_RE=/^ptl-run:\/[a-z0-9\/-]*(?:#\d+)?$/;
   function okRun(d){return validSavedRun(d,function(a){return Array.isArray(a)&&ID_RE.test(a[0])&&Array.isArray(a[1])?a[1].length:0;});}
   function okHist(x){return x&&typeof x==='object'&&typeof x.exam==='string'&&typeof x.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}
   // Flashcard marks (issue #472): ptl-fc-marks:<deck> holds {cardId:'g'|'l'} (Got it / Still learning).
