@@ -1549,6 +1549,10 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 @media (max-width:440px){.state-btn{min-width:44px;padding:0 9px;gap:4px;justify-content:center}}
 /* with the state button in the header, the wordmark steps down a little sooner so the row still fits */
 @media (max-width:380px){header.top .wrap{gap:8px}.state-btn{flex:none}.logo{font-size:18px;gap:8px}.logo .mark{width:28px;height:28px}}
+/* Hub pages grouped by field (issue #1137) */
+.hub-field-h{display:flex;align-items:center;gap:12px}
+.hub-field-h .field-icon{width:40px;height:40px;border-radius:10px}
+.hub-field .exams .exam h3{margin:6px 0 4px;font-size:22px}
 /* Field pages (issue #1136) */
 .field-state{margin:10px 0 0;font-size:15px;color:var(--muted)}
 .field-state b{color:var(--ink)}
