@@ -1549,6 +1549,13 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 @media (max-width:440px){.state-btn{min-width:44px;padding:0 9px;gap:4px;justify-content:center}}
 /* with the state button in the header, the wordmark steps down a little sooner so the row still fits */
 @media (max-width:380px){header.top .wrap{gap:8px}.state-btn{flex:none}.logo{font-size:18px;gap:8px}.logo .mark{width:28px;height:28px}}
+/* Field pages (issue #1136) */
+.field-state{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.field-state b{color:var(--ink)}
+.field-state button.linklike{color:var(--link,inherit);font-weight:600}
+.field-state[hidden]{display:none}
+.field-pick .state-pick{max-width:720px}
+.field-guides .home-guides{margin-top:0}
 /* Homepage version 2 (issue #1135) */
 .home-welcome{background:#fff8d1;border-bottom:1px solid #f0dd7a;color:#141b3d}
 .home-welcome[hidden]{display:none}
