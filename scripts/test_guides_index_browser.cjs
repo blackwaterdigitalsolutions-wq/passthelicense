@@ -32,13 +32,14 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     // the list: every guide has a cover picture, kicker, serif title, summary and reading time, and links to a real page
     const rows=page.locator('.gf-row');
     const n=await rows.count();
+    const uniq=new Set(await rows.evaluateAll(els=>els.map(a=>a.getAttribute('href')))).size;  // general guides show under each field (#1158)
     // every guide file not starting with '_' is listed
     // State guides (header "group: state", issue #844) are one compact list, not cover rows.
     const fs=require('node:fs'),gdir=require('node:path').join(__dirname,'..','site','content','guides');
     const files=fs.readdirSync(gdir).filter(f=>f.endsWith('.txt')&&!f.startsWith('_'));
     const isState=f=>/^group:\s*state\s*$/m.test(fs.readFileSync(require('node:path').join(gdir,f),'utf8').split('\n---')[0]);
     const want=files.filter(f=>!isState(f)).length,wantStates=files.filter(isState).length;
-    assert.equal(n,want,label+': all '+want+' guides listed');
+    assert.equal(uniq,want,label+': all '+want+' guides listed');
     assert.equal(await page.locator('.gf-states li a').count(),wantStates,label+': all '+wantStates+' state guides in the by-state list');
     for(const a of await page.locator('.gf-states li a').all())assert.equal(await reachable(await a.getAttribute('href')),200,label+': state guide link works');
     for(let i=0;i<n;i++){
@@ -50,7 +51,16 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       assert.match(await r.locator('.gf-meta').textContent(),/\d+ min read/,label+': row '+i+' reading time');
       assert.equal(await reachable(await r.getAttribute('href')),200,label+': row '+i+' link');
     }
-    assert.deepEqual(await page.locator('.gf-stage').allTextContents(),['Getting started','Studying','Exam week','After the exam'].concat(wantStates?['How to get licensed, by state']:[]),label+': stage headings');
+    // Issue #1158: one section per field, in registry order, each keeping the exam timeline inside it
+    assert.deepEqual(await page.locator('.gf-main .hub-field-h').allTextContents(),['Insurance','Securities'],label+': field sections');
+    const order=['Getting started','Studying','Exam week','After the exam','How to get licensed, by state'];
+    for(const sec of await page.locator('.gf-main .hub-field').all()){
+      const st=await sec.locator('.gf-stage').allTextContents();
+      assert.ok(st.length>=3,label+': field keeps its timeline');
+      assert.deepEqual(st,order.filter(x=>st.includes(x)),label+': timeline in order inside the field');
+      assert.equal(await sec.locator('.field-icon').count(),1,label+': field icon heading');
+    }
+    assert.equal(await page.locator('.gf-main #field-insurance #stage-states').count(),wantStates?1:0,label+': by-state list sits under insurance');
     // the rail: four path stops that link to guides, the author, and two working tools
     const stops=page.locator('.gf-path:not([hidden]) li');
     assert.equal(await stops.count(),4,label+': exam path stops');

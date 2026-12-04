@@ -1,5 +1,5 @@
 // Guides hub: show guides for one exam family (issue #1064). Buttons in [data-guides-hub] filter the guide rows
-// (li[data-track]) and sections, and swap the rail's exam path to that family. "All" shows every guide and the
+// (li[data-track]) and the field sections (#1158: section.gf-sec[data-track], one per field), and swap the rail's exam path to that family. "All" shows every guide and the
 // first family's path. The choice is remembered on this device and can be linked with #insurance / #securities.
 (function () {
   var bar = document.querySelector('[data-guides-hub]');
