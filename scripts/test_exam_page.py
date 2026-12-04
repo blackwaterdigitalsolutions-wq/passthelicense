@@ -102,6 +102,20 @@ class ExamPage(unittest.TestCase):
         for path in ('life-health-practice-test.html', 'real-estate.html', 'sie-practice-test.html'):
             self.assertNotIn('data-progress', self.page(self.live, path))
 
+    def test_real_estate_on_the_shared_page(self):
+        # Issue #1138: real estate's national and state pages build through the shared exam page.
+        nat = self.page(self.live, 'real-estate-practice-test.html')
+        self.assertIn('data-progress data-exam="real-estate"', nat)
+        self.assertIn('class="field-icon"', nat)
+        self.assertIn('data-re-picker', nat)
+        self.assertIn('assets/progress.js', nat)
+        self.assertLess(nat.index('assets/progress.js'), nat.index('assets/quiz.js'))
+        st = self.page(self.live, 'real-estate/texas.html')
+        self.assertIn('data-progress data-exam="real-estate-tx"', st)
+        self.assertIn('data-ad="state-mid"', st)
+        self.assertIn('Texas real estate law questions', st)
+        self.assertNotIn('Licensed in', nat + st)  # real estate bylines show the name only (#1130)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)
