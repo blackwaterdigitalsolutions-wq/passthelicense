@@ -596,7 +596,7 @@ def _quiz_scripts(body, p):
     if mfiles:
         return (f'<script defer src="{p}assets/q-meta.js"></script>\n' +
                 ''.join(f'<script defer src="{p}assets/{f}"></script>\n' for f in mfiles.group(1).split(',')) +
-                (f'<script defer src="{p}assets/progress.js"></script>\n' if 'data-progress' in body else ''))
+                '')
     # Topic pages (data-topic) load only that topic's questions (issue #302); quiz.js fetches the
     # whole-exam file on demand if a saved run needs questions from other topics.
     mt = re.search(r'data-topic="([a-z0-9-]+)"', body)
@@ -662,6 +662,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     col_topics += ''.join(f'<a href="{p}topics.html#{d["slug"]}">{e(d["name"])} topics</a>' for d in LIVE_SECURITIES)  # securities too, not just insurance
     col_topics += f'<a href="{p}topics.html">All topics</a>'
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
+    if 'data-progress' in body:  # Your progress / weak spots (#1132, #1138): before quiz.js so ?topic= reaches the quiz
+        qjs += f'<script defer src="{p}assets/progress.js"></script>\n'
     if 'data-study-layout' in body:
         qjs += f'<script defer src="{p}assets/study-layout.js"></script>\n'
     if 'data-planner' in body:  # study plan generator (issue #848); the plan data loads from the page itself
@@ -1033,6 +1035,27 @@ ICON_SVG = {
 def field_icon(name, size=28):
     return (f'<span class="field-icon" aria-hidden="true"><svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
             f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICON_SVG[name]}</svg></span>')
+
+
+def field_byline(field_slug, p=''):
+    """Byline for an exam page: the author's name plus only that field's credential line (#1130)."""
+    if not AUTHOR_LIVE:
+        return ''
+    f = next((f for f in REGISTRY_FIELDS if f['slug'] == field_slug), None)
+    a = guide_format.author_for(GUIDE_AUTHOR, f['credential'] if f else None)
+    return f'<p class="path-byline">Written by <b>{e(a["name"])}</b>' + (f' - {e(a["line"])}' if a['line'] else '') + '</p>'
+
+
+def exam_shell(p, crumb_items, icon, h1, lede, byline, exam_key, passing, topics, quiz, blocks, rail='', pre_quiz='', ad='test-below'):
+    """The shared exam page (templates/exam.html, issues #1132 and #1138): head with the field icon and byline, Your
+    progress and Your weak spots (assets/progress.js), the quiz, an ad slot, then the page's own sections and an
+    optional side column. Registry exams and the fields that have moved onto it all build through here."""
+    rail_skip = '<a class="rail-skip" href="#study-shortcuts">Skip to study shortcuts</a>' if rail else ''
+    rail = (f'<aside class="study-rail" id="study-shortcuts" tabindex="-1" data-study-rail aria-label="Study shortcuts" hidden>'
+            f'<div class="study-rail-inner">{rail}</div></aside>') if rail else ''
+    return body_template('exam.html', crumbs=crumbs(p, crumb_items), icon=icon, h1=e(h1), lede=e(lede), byline=byline,
+        exam=e(exam_key), passing=e(passing), topics=e(json.dumps(topics, separators=(',', ':'))),
+        pre_quiz=pre_quiz, quiz=quiz, ad=ad, blocks=blocks, rail=rail, rail_skip=rail_skip)
 
 # Homepage Top exams (issue #1134): ranked by outside numbers in content/top_exams.json, live exams only.
 TOP_EXAMS = field_registry.load_top(CONTENT, {
@@ -1690,11 +1713,40 @@ if RE_BUILD and RE_NAT:
     if cheat_page('real-estate'):  # #1019
         _stl += (f'<p class="note cs-link">Want the key facts on paper? <a href="{cheat_page("real-estate")}">Print cheat sheet</a>' +
                  ''.join(f' or <a href="{t["page"]}">{e(t["title"])}</a>' for t in cheat_topics('real-estate')) + '</p>')
-    body = body_template('re_test.html', crumbs=crumbs('', [(RE_HUB, 'Real Estate'), (None, 'National practice exam')]),
-        n_national=len(RE_NAT), state_opts=_opts, minutes=realestate.PRACTICE_MINUTES,
-        spec=e(json.dumps(_specs['Pearson VUE'], separators=(',', ':'))), specs=e(json.dumps(_specs, separators=(',', ':'))),
-        states_json=e(json.dumps(_info, separators=(',', ':'))), outlines=_re_outline_lists(), study_links=_stl,
-        state_links=_state_links, faqs_html=faq_html(_nat_faqs))
+    def _re_pass_pct(t):
+        """A single passing percentage for the progress box, only when the state's rule is one plain percent
+        ("70%", "75 percent on each portion"); scaled scores and counts show no passing figure."""
+        m = re.fullmatch(r'\D*?(\d{2})\s*(?:%|percent\b)[^\d]*', str(t or ''))
+        return m.group(1) if m else ''
+    # Issue #1138: real estate builds on the shared exam page (templates/exam.html via exam_shell): field icon, byline,
+    # Your progress and Your weak spots, then its own sections, unchanged.
+    _re_icon = field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'real-estate'))
+    _re_nat_topics = {n: n for tbl in (realestate.PEARSON, realestate.PSI) for (n, _) in tbl.values()}
+    _quiz = ('<div class="quiz" id="practice" data-quiz data-re data-exam="real-estate" data-lines="National" '
+             f'data-securities="{e(json.dumps(_specs["Pearson VUE"], separators=(",", ":")))}" data-re-specs="{e(json.dumps(_specs, separators=(",", ":")))}" '
+             f'data-re-states="{e(json.dumps(_info, separators=(",", ":")))}" data-title="Build your real estate practice test">'
+             '<p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
+             '<noscript><p class="note">Turn on JavaScript to take the practice test.</p></noscript></div>')
+    _picker = ('<div class="card re-picker" data-re-picker hidden><label class="l" for="re-state">Which state are you testing in?</label>'
+               f'<select class="select" id="re-state"><option value="">My state is not listed</option>{_opts}</select>'
+               '<p class="note" data-re-note role="status" aria-live="polite"></p></div>')
+    _blocks = ('<section class="block narrow" id="sections"><h2>What the national portion covers</h2>'
+               '<p class="sub">The full practice exam takes as many questions from each section as your vendor\'s outline lists for 80 scored questions. '
+               'Right now it follows the <b data-re-vendor-label>Pearson VUE</b> outline.</p>' + _re_outline_lists() + _stl + '</section>'
+               '<section class="block" id="states"><h2>Add your state\'s law</h2><p class="sub">State pages combine these national questions with that '
+               f'state\'s own law questions, in that state\'s exam format.</p><div class="tlist">{_state_links}</div></section>'
+               '<section class="block narrow prose" id="how-to-use"><h2>How to use this practice</h2><p>Start with short sets in practice mode to learn '
+               'the material. When you are scoring well, take the full 80-question set in exam mode. Your results break down by outline section so you '
+               'can see where to study next.</p><p>The real exam may add a few unscored pretest questions, and states set their own time limits and '
+               f'passing scores. The timer here is a practice allowance of {realestate.PRACTICE_MINUTES} minutes for 80 questions. A practice score is '
+               'not an official result.</p><p>Independent study material. Pass the License is not affiliated with any state real estate commission, '
+               'Pearson VUE or PSI.</p></section>'
+               f'<section class="block narrow" id="faqs"><h2>National exam FAQs</h2>{faq_html(_nat_faqs)}</section>')
+    body = exam_shell('', [(RE_HUB, 'Real Estate'), (None, 'National practice exam')], _re_icon,
+        'Real estate national practice exam',
+        f'{len(RE_NAT)} exam-style questions for the national portion of the entry-level real estate license exam, each with an explanation '
+        'and source. Take a full 80-question exam in your vendor\'s section mix, or a short set to warm up.',
+        field_byline('real-estate'), 'real-estate', '', _re_nat_topics, _quiz, _blocks, pre_quiz=_picker)
     _re_add(RE_TEST, ttl('Free Real Estate National Practice Exam'),
         f'Free real estate national practice exam: {len(RE_NAT)} questions with explanations, full 80-question tests in the Pearson VUE or PSI section mix, and scores by section.',
         body, [(RE_HUB, 'Real Estate'), (RE_TEST, 'National practice exam')], _nat_faqs)
@@ -1757,12 +1809,27 @@ if RE_BUILD and RE_NAT:
         if d.get('passing'):
             faqs.append((f'What score do I need to pass the {nm} exam?', f"{d['passing']}. Confirm in the current candidate handbook before you test.", _re_source_label(d['source']), d['source']))
         faqs.append(('Are these the real exam questions?', 'No. They are original practice questions written from the state law, commission rules and national outline topics, each linked to its source.', '', ''))
-        body = body_template('re_state.html',
-            crumbs=crumbs('../', [(RE_HUB, 'Real Estate'), (None, nm)]),
-            h1=e(f'{nm} {lic_l} practice exam'), lede=e(lede), nm=e(nm), exam=f'real-estate-{c.lower()}', lines=e(lines),
-            vendor=e(vendor_attr), files=files, spec_attr=f' data-securities="{e(json.dumps(spec, separators=(",", ":")))}"' if spec else '',
-            license_lower=e(lic_l), facts=facts_html, source=e(d['source']), source_label=e(_re_source_label(d['source'])),
-            cover_sub=e(cover), functions=fn, sections=sections, keep=keep, faqs_html=faq_html(faqs))
+        _spec_attr = f' data-securities="{e(json.dumps(spec, separators=(",", ":")))}"' if spec else ''
+        _quiz = (f'<div class="quiz" id="practice" data-quiz data-re data-exam="real-estate-{c.lower()}" data-deck="real-estate" data-lines="{e(lines)}" '
+                 f'data-re-vendor="{e(vendor_attr)}" data-re-files="{files}"{_spec_attr} data-title="Build your {e(nm)} practice exam">'
+                 '<p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
+                 '<noscript><p class="note">Turn on JavaScript to take the practice test, or scroll down to study the questions.</p></noscript></div>')
+        _blocks = (f'<section class="block narrow" id="exam-facts"><h2>The {e(nm)} {e(lic_l)} exam at a glance</h2><dl class="facts">{facts_html}</dl>'
+                   f'<p class="note">Checked against the <a href="{e(d["source"])}" target="_blank" rel="noopener">official {e(_re_source_label(d["source"]))}</a>. '
+                   'Fees, times and passing rules change, so confirm before you book.</p></section>'
+                   f'<section class="block narrow" id="sections"><h2>What the {e(nm)} exam covers</h2><p class="sub">{e(cover)}</p>'
+                   f'<div class="tlist fnlist">{fn}</div></section>'
+                   f'<section class="block narrow" id="state-law"><h2>{e(nm)} real estate law questions</h2>'
+                   f'<p class="sub">Every {e(nm)} question with its answer, explanation and the law or rule it comes from.</p>'
+                   f'<div class="callout">State laws change. Always confirm details with the {e(nm)} real estate regulator and your exam\'s candidate handbook.</div>'
+                   f'{sections}</section>'
+                   f'<section class="block" id="keep-studying"><h2>Keep studying</h2><div class="tlist">{keep}</div></section>'
+                   f'<section class="block narrow" id="faqs"><h2>{e(nm)} {e(lic_l)} exam questions</h2>{faq_html(faqs)}'
+                   '<p class="note">Independent study material. Pass the License is not affiliated with any state real estate commission, Pearson VUE or PSI.</p></section>')
+        _topics = dict({} if single else _re_nat_topics, **{t: t for t in topics})
+        body = exam_shell('../', [(RE_HUB, 'Real Estate'), (None, nm)], _re_icon,
+            f'{nm} {lic_l} practice exam', lede, field_byline('real-estate'), f'real-estate-{c.lower()}', _re_pass_pct(d.get('passing', '')),
+            _topics, _quiz, _blocks, ad='state-mid')
         _desc = (f'Free {nm} real estate {lic_l} practice exam: {plural(len(qs), "state law question")}' + ('' if single else ' plus national questions') +
                  ', with answers, explanations and official sources.')
         if len(_desc) > 160: _desc = _desc.replace(', with answers, explanations and official sources.', ', with explanations and official sources.')
@@ -2157,19 +2224,18 @@ def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, s
             f'data-securities="{e(json.dumps(spec, separators=(",", ":")))}" data-title="Build your practice test">'
             '<p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
             '<noscript><p class="note">Turn on JavaScript to take the practice test.</p></noscript></div>')
-    rail = _reg_rail(x, f, p)  # no side column when there is nothing to put in it
-    rail_skip = '<a class="rail-skip" href="#study-shortcuts">Skip to study shortcuts</a>' if rail else ''
-    rail = (f'<aside class="study-rail" id="study-shortcuts" tabindex="-1" data-study-rail aria-label="Study shortcuts" hidden>'
-            f'<div class="study-rail-inner">{rail}</div></aside>') if rail else ''
     fn = ''.join(f'<div class="fn">{e(v["name"])}<span>{v["count"]} on the exam, {plural(sum(q["sec"] == k for q in x["qs"]), "practice question")}</span></div>'
                  for k, v in x['functions'].items())
-    body = body_template('exam.html', crumbs=crumbs(p, crumb_items), icon=field_icon(f['icon']), h1=e(h1), lede=e(lede),
-        byline=_reg_byline(f) + (f'<p class="note">Not testing in {e(STATE_NAMES[state])}? <a href="{p}{x["page"]}#states">Change state</a></p>' if state else ''),
-        exam=e(exam_key), passing=e(spec['passing_score']), topics=e(json.dumps(topics, separators=(',', ':'))),
-        quiz=quiz, name=e(x['name'] if not state else f'{STATE_NAMES[state]} {x["name"]}'), facts=_reg_facts(x, STATE_NAMES.get(state, '')),
-        source_url=e(x['source_url']),
-        covers_sub=e('A full practice exam takes as many questions from each part as the real exam scores.'),
-        functions=fn, state_block=state_block, rail=rail, rail_skip=rail_skip)
+    name = e(x['name'] if not state else f'{STATE_NAMES[state]} {x["name"]}')
+    blocks = (f'<section class="block narrow" id="exam-facts"><h2>{name} at a glance</h2><dl class="facts glance">{_reg_facts(x, STATE_NAMES.get(state, ""))}</dl>'
+              f'<p class="note">Exam facts from the <a href="{e(x["source_url"])}" target="_blank" rel="noopener">official exam page</a>. '
+              'Always confirm with the exam provider before you test.</p></section>'
+              '<section class="block narrow" id="sections"><h2>What the exam covers</h2>'
+              '<p class="sub">A full practice exam takes as many questions from each part as the real exam scores.</p>'
+              f'<div class="tlist fnlist">{fn}</div></section>' + state_block)
+    body = exam_shell(p, crumb_items, field_icon(f['icon']), h1, lede,
+        _reg_byline(f) + (f'<p class="note">Not testing in {e(STATE_NAMES[state])}? <a href="{p}{x["page"]}#states">Change state</a></p>' if state else ''),
+        exam_key, spec['passing_score'], topics, quiz, blocks, rail=_reg_rail(x, f, p))
     hide = not x['live']
     FILES[path] = page(path, title, desc, body, 'exams.html', [crumb_schema(crumb_items[:-1] + [(path, crumb_items[-1][1])])], noindex=hide)
     REG_PAGES.add(path)
@@ -2854,7 +2920,7 @@ shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.j
 # copied verbatim (see the header comment in site/src/rollbar.js).
 shutil.copy(os.path.join(SRC, 'rollbar.js'), os.path.join(DIST, 'assets', 'rollbar.js'))
 shutil.copy(os.path.join(SRC, 'study-layout.js'), os.path.join(DIST, 'assets', 'study-layout.js'))
-if REG_PAGES:  # shared exam pages (#1132): progress and weak spots
+if True:  # shared exam pages (#1132, #1138): progress and weak spots
     with open(os.path.join(SRC, 'progress.js'), encoding='utf-8') as _fh:
         _pg = _fh.read()
     with open(os.path.join(DIST, 'assets', 'progress.js'), 'w', encoding='utf-8') as _fh:

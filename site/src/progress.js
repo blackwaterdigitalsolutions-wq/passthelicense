@@ -4,7 +4,7 @@
    - recent scores: ptl-history entries for this exam
    - weak spots: ptl-topics[exam][section] = [right, seen] (tallied by quiz.js as questions are answered)
    Mount: <section data-progress data-exam="slug" data-pass="70" data-topics='{"F1":"Name"}' hidden>
-   ?topic=CODE practices one weak topic: this runs before quiz.js and sets data-sec on the quiz, so
+   ?topic=<section code or name> practices one weak topic: this runs before quiz.js and sets data-sec on the quiz, so
    the quiz builds from that topic only. First-time visitors see nothing here. */
 (function(){
   var box=document.querySelector('[data-progress]');
@@ -16,7 +16,7 @@
   function read(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}}
 
   // Practice one topic: ?topic=CODE (only a code this exam declares).
-  var m=/[?&]topic=([A-Za-z0-9_-]{1,20})(?:&|$)/.exec(location.search),focus=m&&names.hasOwnProperty(m[1])?m[1]:'';
+  var focus='';try{var tp=new URLSearchParams(location.search).get('topic');if(tp&&tp.length<=160&&names.hasOwnProperty(tp))focus=tp;}catch(e){}
   if(focus&&quiz){
     quiz.setAttribute('data-sec',focus);
     var note=el('p','note practice-focus');
