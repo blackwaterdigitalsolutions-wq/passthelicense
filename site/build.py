@@ -999,7 +999,7 @@ for _f in REGISTRY_FIELDS:
             [t for t in COMING_SOON if SOON_FIELD.get(t[0]) == _f['name']]
     if _live or _soon:
         FIELDS.append({'name': _f['name'], 'slug': _f['slug'], 'live': _live, 'soon': _soon,
-                       'icon': _f['icon'], 'credential': _f['credential'], 'note': _f['note']})
+                       'icon': _f['icon'], 'credential': _f['credential'], 'note': _f['note'], 'legacy': _f['legacy']})
 # Field icons (issues #1132, #1135), drawn inline so they need no image files.
 ICON_SVG = {
     'shield': '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
@@ -1043,14 +1043,46 @@ TOP_EXAMS = field_registry.load_top(CONTENT, {
 _other_soon = [t for t in COMING_SOON if SOON_FIELD.get(t[0]) not in {f['name'] for f in FIELDS}]
 if _other_soon: FIELDS.append({'name': 'More exams', 'slug': 'more-exams', 'live': [], 'soon': _other_soon})
 LIVE_ENTRIES = [x for f in FIELDS for x in f['live']]
+# Field pages (issue #1136): one page per field that has a live exam, at /insurance, /securities and so on.
+# Real estate keeps its existing URL (real-estate.html), which becomes its field page.
+FIELD_PAGES = {f['slug']: (RE_HUB if f['slug'] == 'real-estate' else f['slug'] + '.html') for f in FIELDS if f['live']}
+def field_crumb(slug):
+    """Breadcrumb step for a field: its field page, or the all-exams page when the field has none."""
+    f = next((f for f in FIELDS if f['slug'] == slug), None)
+    return [(FIELD_PAGES[slug], f['name'])] if f and slug in FIELD_PAGES else [('exams.html', 'Exams')]
 
-def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, home=False):
+def _reg_byline(f):
+    if not AUTHOR_LIVE: return ''
+    a = guide_format.author_for(GUIDE_AUTHOR, f['credential'])
+    return f'<p class="path-byline">Written by <b>{e(a["name"])}</b>' + (f' - {e(a["line"])}' if a['line'] else '') + '</p>'
+
+def _entry_state_urls(f, x):
+    """{state code: clean URL} for a live exam entry of a state-run field, or {} when it has no state pages."""
+    if x['slug'] in _routes and _routes[x['slug']].get('states'): return _routes[x['slug']]['states']
+    rx = next((r for r in REGISTRY_EXAMS if r['slug'] == x['slug'] and r['kind'] == 'state-run'), None)
+    return {c: '/' + _reg_state_page(rx, c)[:-5] for c in rx['states']} if rx else {}
+def field_state_line(f):
+    """Remembered-state line for a state-run field (issue #1136). state.js shows it once the visitor has a
+    state: links open that state's page for each exam, and Change state opens the same dialog as the header."""
+    ents = [x for x in f['live'] if x.get('state_step')]
+    if not ents: return ''
+    multi = len(ents) > 1
+    links = ', '.join(
+        f'<a href="{x["page"]}" data-state-href=\'{json.dumps(_entry_state_urls(f, x), separators=(",", ":"))}\'>'
+        f'{e(x["name"]) if multi else "your state&#39;s practice exam"}</a>' for x in ents)
+    return (f'<p class="field-state" data-field-state hidden>Your state: <b data-state-show></b>. Open {links}. '
+            '<button type="button" class="linklike" data-state-open>Change state</button></p>'
+            '<p class="field-state" data-field-nostate>State law is part of this exam. '
+            '<button type="button" class="linklike" data-state-open>Pick your state</button> to open its practice tests first.</p>')
+
+def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, home=False, only=None, heading=True):
     """Exam cards, one group per field. Each live card links its practice test, then its topics,
     state pages and flashcards where they exist. Coming-soon exams sit in their field as dashed cards,
     or as one short line under the field with compact_soon (home page, to keep it short on phones).
     home=True marks the groups so phones show each live exam as a compact row: name, then its links (issue #701)."""
     out = ''
     for f in FIELDS:
+        if only and f['slug'] != only: continue
         cards = ''
         for x in f['live']:
             links = ''.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['links'])
@@ -1066,7 +1098,7 @@ def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, h
             for name, d in f['soon']:
                 cards += f'<div class="exam dim"><span class="pill soon">Coming soon</span><{h}>{e(name)}</{h}><p>{e(d)}</p></div>'
         if cards or soon:
-            out += (f'<div class="xfield" id="{f["slug"]}-exams"><{field_h} class="xfield-h">{e(f["name"])}</{field_h}>' +
+            out += (f'<div class="xfield" id="{f["slug"]}-exams">' + (f'<{field_h} class="xfield-h">{e(f["name"])}</{field_h}>' if heading else '') +
                     (f'<div class="exams{" exams-home" if home else ""}">{cards}</div>' if cards else '') + soon + '</div>')
     return out
 
@@ -1409,11 +1441,11 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
                     (' or a topic sheet: ' + ', '.join(f'<a href="{t["page"]}">{e(t["title"])}</a>' for t in _tp) if _tp else '') + '</p>')
         fc_rail += (f'<nav aria-label="Cheat sheet"><h2>Cheat sheet</h2><ul><li><a href="{cs}">Print cheat sheet</a></li>' +
                     ''.join(f'<li><a href="{t["page"]}">{e(t["title"])}</a></li>' for t in _tp) + '</ul></nav>')
-    body = body_template('test.html', crumbs=crumbs('', [(None, label)]), h1=e(h1), intro=e(intro),
+    body = body_template('test.html', crumbs=crumbs('', field_crumb('insurance') + [(None, label)]), h1=e(h1), intro=e(intro),
         exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x), pass_map_attr=pass_map_attr(x),
         label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs), rail=study_rail('', x, lines) + fc_rail,
         fc_note=fc_note + compare_note(x['slug']))
-    FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)]), faq_schema(base_faqs)])
+    FILES[fname] = page(fname, title, desc, body, '', [crumb_schema(field_crumb('insurance') + [(fname, label)]), faq_schema(base_faqs)])
 
 for x in EXAMS:
     test_page(x['page'], x, x['lines'], x['name'], f"{sentence(x['name'])} insurance practice test",
@@ -1482,7 +1514,7 @@ for d in LIVE_SECURITIES:
     faqs = [(f['q'], f['a'], f.get('source', ''), f.get('url', '')) for f in d.get('faqs', [])]
     vd = datetime.date.fromisoformat(d['verified'])
     body = body_template('securities_test.html', name=e(d['name']), slug=d['slug'],
-        crumbs=crumbs('', [('exams.html', 'Exams'), (None, d['name'])]),
+        crumbs=crumbs('', field_crumb('securities') + [(None, d['name'])]),
         spec=e(json.dumps(spec, separators=(',', ':'))), count=len(d['qs']),
         minutes=d['minutes'], scored=d['questions'], unscored=d['unscored'],
         source_url=e(d['source_url']), outline_url=e(d['outline_url']),
@@ -1500,7 +1532,7 @@ for d in LIVE_SECURITIES:
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
         f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
         f"scores by {d.get('section_label', 'function')} and an explanation for every answer.",
-        body, 'exams.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name'])]), faq_schema(faqs)])
+        body, 'exams.html', [crumb_schema(field_crumb('securities') + [(d['page'], d['name'])]), faq_schema(faqs)])
 
 # NASAA paths guide (issue #770): "Series 66 or Series 63 + 65?". Built only once all three NASAA exams are live,
 # so nothing about it exists while they are hidden. Exam numbers come from exams.json.
@@ -1518,14 +1550,14 @@ if len(_nasaa_live) == 3:
     _fee = lambda d: int(d['fee'].lstrip('$').replace(',', ''))
     _vd = min(datetime.date.fromisoformat(d['verified']) for d in (_n63, _n65, _n66))
     _practice = ''.join(f'<a class="btn ghost" href="{d["page"]}">{e(d["name"])} practice test</a>' for d in (_n63, _n65, _n66))
-    body = content('nasaa_paths.html', crumbs=crumbs('', [('exams.html', 'Exams'), (None, 'Series 66 or Series 63 and 65?')]),
+    body = content('nasaa_paths.html', crumbs=crumbs('', field_crumb('securities') + [(None, 'Series 66 or Series 63 and 65?')]),
         table_rows=_rows, verified_label=f"{_vd.strftime('%B')} {_vd.day}, {_vd.year}",
         combined_questions=_n63['questions'] + _n65['questions'], combined_time=_mins(_n63['minutes'] + _n65['minutes']),
         combined_fee=f"${_fee(_n63) + _fee(_n65)}", q66=_n66['questions'], t66=_mins(_n66['minutes']), fee66=e(_n66['fee']),
         practice_links=_practice, s7_url=e(_s7['source_url']))
     FILES[NASAA_PATHS_PAGE] = page(NASAA_PATHS_PAGE, ttl('Series 66 or Series 63 and 65? How the Exam Paths Compare'),
         'Series 66, or the Series 63 and 65? Compare scored questions, time, fees, the Series 7 corequisite and what passing does and does not mean.',
-        body, 'exams.html', [crumb_schema([('exams.html', 'Exams'), (NASAA_PATHS_PAGE, 'Series 66 or Series 63 and 65?')])])
+        body, 'exams.html', [crumb_schema(field_crumb('securities') + [(NASAA_PATHS_PAGE, 'Series 66 or Series 63 and 65?')])])
 
 # Securities function pages (issue #437) reuse the topic-page layout with sources shown on every question.
 for d in LIVE_SECURITIES:
@@ -1546,7 +1578,7 @@ for d in LIVE_SECURITIES:
         qs = [q for q in d['qs'] if q['sec'] == k]
         label = f"{k}: {f['name']}"
         body = body_template('securities_function.html', p='../',
-            crumbs=crumbs('../', [('exams.html', 'Exams'), (d['page'], d['name']), (None, label)]),
+            crumbs=crumbs('../', field_crumb('securities') + [(d['page'], d['name']), (None, label)]),
             name=e(d['name']), section_prefix=' section' if d.get('section_label') == 'section' else '',
             section_label=e(d.get('section_label', 'function')), key=e(k), fname=e(f['name']), fname_lower=e(f['name'].lower()), blurb=e(f.get('blurb', '')), slug=d['slug'],
             spec=e(json.dumps(spec, separators=(',', ':'))), count=len(qs), scored=f['count'], total=d['questions'],
@@ -1557,7 +1589,7 @@ for d in LIVE_SECURITIES:
         if len(_desc) > DESC_MAX: _desc = f"{len(qs)} free {d['name']} practice questions on {_short.lower()}, with answers, explanations and official sources."
         FILES[fname] = page(fname, fit_title(f"{d['name']} {k} Practice Questions: {f['name']}", f"{d['name']} {k} Practice Questions: {_short}"),
             _desc,
-            body, 'topics.html', [crumb_schema([('exams.html', 'Exams'), (d['page'], d['name']), (fname, label)])])
+            body, 'topics.html', [crumb_schema(field_crumb('securities') + [(d['page'], d['name']), (fname, label)])])
 
 # ---------------------------------------------------------------- real estate section (#918)
 # Built only when REAL_ESTATE_LIVE is on, or for a local preview (PTL_PREVIEW_RE=1). Shared copy says
@@ -1619,12 +1651,14 @@ if RE_BUILD and RE_NAT:
         ('Who gives the real estate exam in my state?', 'Most states use Pearson VUE or PSI. California and New York run their own exams. Each state page names the vendor and links the official candidate handbook or licensing page.', '', ''),
         ('How many questions are on the national portion?', 'Both Pearson VUE and PSI score 80 national questions in most states, plus a few unscored pretest questions. A few broker-only states give a longer national portion, which their state pages follow.', '', ''),
     ]
-    body = body_template('re_hub.html', crumbs=crumbs('', [('exams.html', 'Exams'), (None, 'Real estate')]),
+    _re_f = next(f for f in FIELDS if f['slug'] == 'real-estate')
+    body = body_template('re_hub.html', crumbs=crumbs('', [(None, 'Real Estate')]),
+        icon=field_icon(_re_f['icon']), byline=_reg_byline(_re_f), state_line=field_state_line(_re_f),
         n_national=len(RE_NAT), n_states=len(RE_DONE), test=RE_TEST, study_buttons=_re_study_buttons(''),
         state_rows=_rows, outlines=_re_outline_lists(), faqs_html=faq_html(_hub_faqs))
     _re_add(RE_HUB, ttl('Free Real Estate License Practice Exams'),
         f'Free real estate license practice exams: {len(RE_NAT)} national questions plus state law for {len(RE_DONE)} states, with answers, explanations and sources.',
-        body, [('exams.html', 'Exams'), (RE_HUB, 'Real estate')], _hub_faqs)
+        body, [(RE_HUB, 'Real Estate')], _hub_faqs)
 
     # ---- national practice exam
     _specs = {v: realestate.national_spec(v) for v in ('Pearson VUE', 'PSI')}
@@ -1687,14 +1721,14 @@ if RE_BUILD and RE_NAT:
                'not an official result.</p><p>Independent study material. Pass the License is not affiliated with any state real estate commission, '
                'Pearson VUE or PSI.</p></section>'
                f'<section class="block narrow" id="faqs"><h2>National exam FAQs</h2>{faq_html(_nat_faqs)}</section>')
-    body = exam_shell('', [('exams.html', 'Exams'), (RE_HUB, 'Real estate'), (None, 'National practice exam')], _re_icon,
+    body = exam_shell('', [(RE_HUB, 'Real Estate'), (None, 'National practice exam')], _re_icon,
         'Real estate national practice exam',
         f'{len(RE_NAT)} exam-style questions for the national portion of the entry-level real estate license exam, each with an explanation '
         'and source. Take a full 80-question exam in your vendor\'s section mix, or a short set to warm up.',
         field_byline('real-estate'), 'real-estate', '', _re_nat_topics, _quiz, _blocks, pre_quiz=_picker)
     _re_add(RE_TEST, ttl('Free Real Estate National Practice Exam'),
         f'Free real estate national practice exam: {len(RE_NAT)} questions with explanations, full 80-question tests in the Pearson VUE or PSI section mix, and scores by section.',
-        body, [('exams.html', 'Exams'), (RE_HUB, 'Real estate'), (RE_TEST, 'National practice exam')], _nat_faqs)
+        body, [(RE_HUB, 'Real Estate'), (RE_TEST, 'National practice exam')], _nat_faqs)
 
     # ---- state pages
     for c in RE_DONE:
@@ -1772,7 +1806,7 @@ if RE_BUILD and RE_NAT:
                    f'<section class="block narrow" id="faqs"><h2>{e(nm)} {e(lic_l)} exam questions</h2>{faq_html(faqs)}'
                    '<p class="note">Independent study material. Pass the License is not affiliated with any state real estate commission, Pearson VUE or PSI.</p></section>')
         _topics = dict({} if single else _re_nat_topics, **{t: t for t in topics})
-        body = exam_shell('../', [('exams.html', 'Exams'), (RE_HUB, 'Real estate'), (None, nm)], _re_icon,
+        body = exam_shell('../', [(RE_HUB, 'Real Estate'), (None, nm)], _re_icon,
             f'{nm} {lic_l} practice exam', lede, field_byline('real-estate'), f'real-estate-{c.lower()}', _re_pass_pct(d.get('passing', '')),
             _topics, _quiz, _blocks, ad='state-mid')
         _desc = (f'Free {nm} real estate {lic_l} practice exam: {plural(len(qs), "state law question")}' + ('' if single else ' plus national questions') +
@@ -1780,7 +1814,7 @@ if RE_BUILD and RE_NAT:
         if len(_desc) > 160: _desc = _desc.replace(', with answers, explanations and official sources.', ', with explanations and official sources.')
         _re_add(path, fit_title(f'Free {nm} Real Estate {lic} Practice Exam', f'{nm} Real Estate {lic} Practice Exam', f'{nm} Real Estate Practice Exam'),
             _desc,
-            body, [('exams.html', 'Exams'), (RE_HUB, 'Real estate'), (path, nm)], faqs)
+            body, [(RE_HUB, 'Real Estate'), (path, nm)], faqs)
 
 # ---------------------------------------------------------------- topic pages
 def _fc_topic_link(x, t, p):
@@ -1952,7 +1986,7 @@ for s in STATES:
     onpage = [('practice', 'Practice')] + ([('licensing', 'Licensing facts')] if facts_block else []) + \
              [('state-law', 'State law questions'), ('keep-studying', 'Topics'), ('faqs', 'FAQs')]
     onpage_html = '<nav class="jump onpage" aria-label="On this page">' + ''.join(f'<a href="#{a}">{t}</a>' for a, t in onpage) + '</nav>'
-    body = body_template('state.html', crumbs=crumbs(p, [(f"states.html#{x['slug']}", 'States'), (None, nm)]), onpage=onpage_html,
+    body = body_template('state.html', crumbs=crumbs(p, field_crumb('insurance') + [(x['page'], x['name']), (None, nm)]), onpage=onpage_html,
         nm=e(nm), exam_name_lower=e(x['name'].lower()), general_count=plural(x['n'], 'general question'),
         state_count=plural(s['n'], e(nm) + ' state law question'), exam_slug=x['slug'],
         lines_attr=e(','.join(x['lines'])), code=s['code'], pace_attr=pace_attr(x), pass_attr=pass_attr,
@@ -1964,7 +1998,7 @@ for s in STATES:
     if len(desc) > DESC_MAX:  # issue #970: long state names (District of Columbia) say the name once
         desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {plural(x['n'] + s['n'], 'question')} including {plural(s['n'], 'state law question')} with explanations and sources."
     FILES[fname] = page(fname, title, desc, body, 'states.html',
-                        [crumb_schema([('states.html', 'States'), (fname, nm)]), faq_schema(faqs)])
+                        [crumb_schema(field_crumb('insurance') + [(x['page'], x['name']), (fname, nm)]), faq_schema(faqs)])
 
 general_links_short = (f'<a href="{MAIN["page"]}">practice test</a>' if len(EXAMS) == 1 else
     'practice test for your exam (' + ' or '.join(f'<a href="{x["page"]}">{e(x["name"])}</a>' for x in EXAMS) + ')')
@@ -2131,10 +2165,6 @@ def _reg_state_page(x, c): return f"states/{slugify(STATE_NAMES[c])}-{x['slug']}
 def _reg_minutes(m):
     h, r = divmod(m, 60)
     return ' '.join(x for x in (plural(h, 'hour') if h else '', plural(r, 'minute') if r else '') if x)
-def _reg_byline(f):
-    if not AUTHOR_LIVE: return ''
-    a = guide_format.author_for(GUIDE_AUTHOR, f['credential'])
-    return f'<p class="path-byline">Written by <b>{e(a["name"])}</b>' + (f' - {e(a["line"])}' if a['line'] else '') + '</p>'
 def _reg_rail(x, f, p):
     gl = [g for g in LISTED_GUIDES if guide_format.track_for(g) == f['slug']]
     out = ''
@@ -2194,7 +2224,7 @@ for _f in REGISTRY_FIELDS:
     for _x in _f['exams']:
         if not _x['qs']:
             continue  # nothing to practice yet
-        _crumb = [('exams.html', 'Exams'), (None, _x['name'])]
+        _crumb = field_crumb(_f['slug']) + [(None, _x['name'])]
         if _x['kind'] == 'national':
             _reg_page(_x, _f, _x['page'], f"{_x['name']} practice test",
                 f"Free {_x['name']} practice: {plural(len(_x['qs']), 'question')}, each with an explanation and its source.",
@@ -2219,10 +2249,76 @@ for _f in REGISTRY_FIELDS:
             _sblock = f'<section class="block narrow" id="state-law"><h2>{e(_nm)} state law questions</h2><p class="sub">Every {e(_nm)} question with its answer, explanation and source.</p>{_secs}</section>'
             _reg_page(_x, _f, _path, f"{_nm} {_x['name']} practice exam",
                 f"Free {_x['name']} practice for {_nm}: general questions plus {plural(len(_sq), _nm + ' law question')}, each with an explanation and its source.",
-                [('exams.html', 'Exams'), (_x['page'], _x['name']), (None, _nm)], f"{_x['slug']}-{c.lower()}",
+                field_crumb(_f['slug']) + [(_x['page'], _x['name']), (None, _nm)], f"{_x['slug']}-{c.lower()}",
                 f"q-{_x['slug']}.js,q-{_x['slug']}-{c.lower()}.js", f'General,{_nm} law', _reg_spec(_x, (c, _sq)), _sblock,
                 ttl(f"Free {_nm} {_x['name']} Practice Exam"), f"Free {_nm} {_x['name']} practice exam with state law questions, explanations and official sources.",
                 state=c)
+
+# ---------------------------------------------------------------- field pages (issue #1136)
+# /insurance, /securities and any registry field with a live exam. Real estate's own hub page is its field
+# page (built with the real estate section), so it only gets the guides list filled in here.
+def field_guides(f, p=''):
+    gl = [g for g in LISTED_GUIDES if guide_format.track_for(g) == f['slug']] if GUIDES_LIVE else []
+    if not gl: return ''
+    return (f'<section class="block field-guides" id="guides"><h2>{e(f["name"])} guides</h2>'
+            '<p class="sub">Plain-English help for this field, from picking an exam to getting licensed.</p><ul class="home-guides">' +
+            ''.join(f'<li><a href="{p}{g["page"]}">{e(g.get("short") or g["h1"])}</a></li>' for g in gl[:FIELD_GUIDES_MAX]) +
+            f'</ul><p class="note"><a href="{p}guides/index.html">See all guides</a></p></section>')
+FIELD_GUIDES_MAX = 8
+def field_picker(f):
+    """Quick-start picker (pick an exam, then a state) for a field whose exams all have state routes."""
+    ents = [x for x in f['live'] if x.get('state_step')]
+    if not ents or any(x['slug'] not in _routes for x in ents): return ''
+    routes = {x['slug']: _routes[x['slug']] for x in ents}
+    radios = (f'<fieldset class="xpick"><legend><span class="stepn" aria-hidden="true">1</span>Which exam?</legend><div class="opts">' +
+              ''.join(_pick_opt(x) for x in ents) + '</div></fieldset>') if len(ents) > 1 else f'<input type="hidden" name="exam" value="{ents[0]["slug"]}">'
+    return (f'<section class="block field-pick"><form class="state-pick" id="start" data-state-pick data-ask="1" data-routes="{e(json.dumps(routes, separators=(",", ":")))}" aria-labelledby="fp-h">'
+            f'<h2 id="fp-h">Go straight to your state</h2>{radios}'
+            f'<label for="hs" data-state-step>{"<span class=stepn aria-hidden=true>2</span>" if len(ents) > 1 else ""}Which state are you testing in?</label>'
+            f'<div class="row"><select id="hs" name="state" required data-state-step><option value="" disabled selected>Choose your state</option>{state_opts}'
+            f'{"" if ALL_LISTED else "<option value=other>My state is not listed</option>"}</select>'
+            '<button class="btn go" type="submit">Start practicing</button></div>'
+            '<p class="pick-note" data-pick-note aria-live="polite"></p></form></section>')
+def field_states(f):
+    ents = [x for x in f['live'] if x.get('state_step')]
+    if not ents: return ''
+    if f['legacy'] == 'insurance':
+        return (f'<section class="block home-states" id="states"><h2>Insurance exams by state</h2><p class="sub">{e(INS_STATE_SUB)}</p>'
+                f'{home_state_strip("")}{INS_ELSEWHERE}</section>')
+    rows = ''
+    for x in ents:
+        urls = _entry_state_urls(f, x)
+        rx = next((r for r in REGISTRY_EXAMS if r['slug'] == x['slug']), None)
+        if not urls or not rx: continue
+        links = ''.join(f'<a href="{urls[c].lstrip("/")}.html">{e(STATE_NAMES[c])}</a>' for c in sorted(urls, key=lambda c: STATE_NAMES[c]))
+        rows += f'<div class="hstate"><b>{e(x["name"])}</b><div class="hstate-links">{links}</div></div>'
+    return f'<section class="block home-states" id="states"><h2>{e(f["name"])} exams by state</h2><div class="hstates">{rows}</div></section>' if rows else ''
+INS_STATE_SUB = ("General questions plus that state's insurance laws, each linked to its source." +
+                 (' Securities exams are national, so they have no state version.' if _sec_names else ''))
+INS_ELSEWHERE = '' if ALL_LISTED else ("<p class=\"note\">Testing somewhere else? More states are on the way. The general practice tests cover what every "
+                                       "state's exam has in common.</p>")
+def field_lede(f):
+    names = _and([x['name'] for x in f['live']])
+    out = f"Free practice for the {names} {'exams' if len(f['live']) > 1 else 'exam'} with an explanation for every question."
+    if any(x.get('state_step') for x in f['live']): out += ' State law is included.'
+    elif f['slug'] == 'securities': out += ' These exams are national, so there is no state step.'
+    return out
+for _f in FIELDS:
+    if _f['slug'] == 'real-estate' and RE_HUB in FILES:
+        FILES[RE_HUB] = FILES[RE_HUB].replace('@@FIELD-GUIDES@@', field_guides(_f))
+        continue
+    if not _f['live'] or _f['slug'] not in FIELD_PAGES or _f['legacy'] == 'real-estate': continue
+    _pg = FIELD_PAGES[_f['slug']]
+    _names = _and([x['name'] for x in _f['live']])
+    _body = body_template('field.html', crumbs=crumbs('', [(None, _f['name'])]), icon=field_icon(_f['icon']),
+        h1=e(f"{_f['name']} license practice exams"), lede=e(field_lede(_f)), byline=_reg_byline(_f), state_line=field_state_line(_f),
+        exam_cards=exam_cards('', only=_f['slug'], heading=False), picker=field_picker(_f), states=field_states(_f), guides=field_guides(_f))
+    FILES[_pg] = page(_pg, ttl(f"Free {_f['name']} License Practice Exams"),
+        (lambda d: d if len(d) <= DESC_MAX else f"Free {_f['name']} license practice exams with explanations and sources.")(
+            f"Free {_f['name']} license practice exams: {_names}, with explanations and sources."),
+        _body, 'exams.html', [crumb_schema([(_pg, _f['name'])])])
+for _p in (RE_HUB,):
+    if _p in FILES and '@@FIELD-GUIDES@@' in FILES[_p]: raise SystemExit('field guides token left in ' + _p)
 
 def guide_pdf_pages(slug):
     """Page count of a built guide PDF (counts its /Type /Page objects)."""
