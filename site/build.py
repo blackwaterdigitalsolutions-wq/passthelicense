@@ -1481,22 +1481,40 @@ for d in LIVE_SECURITIES:
         spec['passing_count'] = d['passing_count']
     faqs = [(f['q'], f['a'], f.get('source', ''), f.get('url', '')) for f in d.get('faqs', [])]
     vd = datetime.date.fromisoformat(d['verified'])
-    body = body_template('securities_test.html', name=e(d['name']), slug=d['slug'],
-        crumbs=crumbs('', [('exams.html', 'Exams'), (None, d['name'])]),
-        spec=e(json.dumps(spec, separators=(',', ':'))), count=len(d['qs']),
-        minutes=d['minutes'], scored=d['questions'], unscored=d['unscored'],
-        source_url=e(d['source_url']), outline_url=e(d['outline_url']),
-        verified_iso=vd.isoformat(), verified_label=f"{vd.strftime('%B')} {vd.day}, {vd.year}",
-        facts=securities_facts(d), functions=securities_function_links(d), faqs_html=faq_html(faqs),
-        study_links=securities_study_links(d), rail=securities_rail(d),
-        section_label=e(d.get('section_label', 'function')),
-        section_description='outline sections' if d.get('section_label') == 'section' else 'job functions',
-        section_count=len(d['functions']),
-        score_note='A practice result is not an official exam result or a guarantee of passing.' if d.get('passing_count') else "Our raw percentage is not the same as FINRA's scaled score.",
-        enrollment_note='Check the official enrollment instructions before registering.' if d.get('section_label') == 'section' else 'Confirm with your firm before you register.',
-        path_guide=(f'<p class="note">Not sure whether to take the Series 66 or the Series 63 and Series 65? <a href="{NASAA_PATHS_PAGE}">Compare the paths</a>.</p>'
+    # Issue #1139: securities builds on the shared exam page (exam_shell, templates/exam.html): chart icon, the
+    # securities byline, Your progress and Your weak spots, then its own sections and side column, unchanged.
+    vd_iso, vd_label = vd.isoformat(), f"{vd.strftime('%B')} {vd.day}, {vd.year}"
+    _sl = d.get('section_label', 'function')
+    _sd = 'outline sections' if d.get('section_label') == 'section' else 'job functions'
+    _score_note = ('A practice result is not an official exam result or a guarantee of passing.' if d.get('passing_count')
+                   else "Our raw percentage is not the same as FINRA's scaled score.")
+    _enroll = ('Check the official enrollment instructions before registering.' if d.get('section_label') == 'section'
+               else 'Confirm with your firm before you register.')
+    _path_guide = ((f'<p class="note">Not sure whether to take the Series 66 or the Series 63 and Series 65? <a href="{NASAA_PATHS_PAGE}">Compare the paths</a>.</p>'
                     if d['prefix'] in ('S63', 'S65', 'S66') and {'S63', 'S65', 'S66'} <= {x['prefix'] for x in LIVE_SECURITIES} else '') +
                    compare_note(d['prefix']))
+    _nm = e(d['name'])
+    _quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{d["slug"]}" data-lines="{_nm}" data-securities="{e(json.dumps(spec, separators=(",", ":")))}" '
+             f'data-title="Build your {_nm} test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
+             '<noscript><p class="note">Turn on JavaScript to take the practice test.</p></noscript></div>')
+    _blocks = (f'<section class="block narrow" id="exam-facts"><h2>The {_nm} exam at a glance</h2><dl class="facts">{securities_facts(d)}</dl>'
+               f'<p class="note">Exam facts checked on <time datetime="{vd_iso}">{vd_label}</time> against the <a href="{e(d["source_url"])}" target="_blank" rel="noopener">official exam page</a> '
+               f'and <a href="{e(d["outline_url"])}" target="_blank" rel="noopener">content outline</a>. {_enroll}</p>{_path_guide}</section>'
+               f'<section class="block narrow" id="sections"><h2>What the exam covers</h2><p class="sub">The exam is split into {len(d["functions"])} {_sd}. '
+               'Our full practice exam takes as many questions from each one as the real exam does.</p>'
+               f'<div class="tlist fnlist">{securities_function_links(d)}</div>{securities_study_links(d)}</section>'
+               '<section class="block narrow prose" id="how-to-use"><h2>How to use this practice</h2><p>Start with short sets to learn the material. '
+               'Every question has an explanation and a link to the rule or official page it comes from. When you are scoring well, take the full '
+               f'{d["questions"]}-question exam with the {d["minutes"]}-minute timer. Your results break down by {e(_sl)} so you can see where to study next.</p>'
+               f'<p>The real exam also has {d["unscored"]} unscored questions mixed in. Our full set leaves those out. {_score_note}</p>'
+               '<p>Independent study material. Pass the License is not affiliated with FINRA.</p></section>'
+               f'<section class="block narrow" id="faqs"><h2>{_nm} FAQs</h2>{faq_html(faqs)}</section>')
+    _topics = {k: v['name'] for k, v in d['functions'].items()}
+    _pass = round(d['passing_score']) if isinstance(d.get('passing_score'), (int, float)) else ''
+    body = exam_shell('', [('exams.html', 'Exams'), (None, d['name'])],
+        field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'securities')), f"{d['name']} practice test",
+        f"{len(d['qs'])} independent practice questions with explanations and sources. Take a full exam weighted like the real one, or a short set to warm up.",
+        field_byline('securities'), d['slug'], _pass, _topics, _quiz, _blocks, rail=securities_rail(d))
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
         f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
         f"scores by {d.get('section_label', 'function')} and an explanation for every answer.",

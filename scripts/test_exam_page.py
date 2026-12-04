@@ -99,8 +99,17 @@ class ExamPage(unittest.TestCase):
         self.assertIn('"CDL-TX-001":["cdl-general",4,"TX"]', idx)
 
     def test_legacy_pages_unchanged(self):
-        for path in ('life-health-practice-test.html', 'real-estate.html', 'sie-practice-test.html'):
+        for path in ('life-health-practice-test.html', 'real-estate.html'):
             self.assertNotIn('data-progress', self.page(self.live, path))
+
+    def test_securities_on_the_shared_page(self):
+        # Issue #1139: every securities practice test builds through the shared exam page.
+        sie = self.page(self.live, 'sie-practice-test.html')
+        self.assertIn('data-progress data-exam="sie" data-pass="70"', sie)
+        self.assertIn('class="field-icon"', sie)
+        self.assertIn('data-study-rail', sie)
+        self.assertIn('Licensed in securities', sie)
+        self.assertNotIn('insurance', sie.split('path-byline', 1)[1].split('</p>', 1)[0])
 
     def test_real_estate_on_the_shared_page(self):
         # Issue #1138: real estate's national and state pages build through the shared exam page.
