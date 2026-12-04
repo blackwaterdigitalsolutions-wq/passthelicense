@@ -117,7 +117,8 @@ const LH=origin+'/glossary/life-health.html',SEC=origin+'/glossary/securities.ht
 
   // ---------- hub, phone width, dark mode ----------
   await page.goto(origin+'/glossary/index.html');
-  assert.deepEqual(await page.locator('.exam h2').allTextContents(),['Life and Health','Property and Casualty','Real Estate'],'the hub lists only live glossaries (real estate is live since #919)');
+  assert.deepEqual(await page.locator('.exam h3').allTextContents(),['Life and Health','Property and Casualty','Real Estate'],'the hub lists only live glossaries (real estate is live since #919)');
+  assert.deepEqual(await page.locator('.hub-field-h').allTextContents(),['Insurance','Real Estate'],'glossaries grouped by field, registry order (#1137)');
   await page.setViewportSize({width:360,height:740});
   await page.goto(LH);await page.waitForSelector('.gl-tools:not([hidden])');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'no sideways scroll at 360px');

@@ -274,6 +274,27 @@ if RE_BUILD:
 FIELDS_TEXT = 'insurance, securities and real estate' if RE_NAT else 'insurance and securities'  # hub copy (#918)
 def re_state_page(code): return f"real-estate/{slugify(STATE_NAMES[code])}.html"
 def re_hidden(fd): return bool(fd.get('re')) and not REAL_ESTATE_LIVE  # RE deck and glossary stay noindex in a preview
+
+
+def deck_field(x):
+    """Issue #1137: the field slug of a flashcard deck, glossary or cheat sheet ('real-estate', 'securities' or
+    'insurance'), so the hub pages can group by field in the registry's order."""
+    if x.get('re'):
+        return 'real-estate'
+    return 'securities' if x.get('securities') else 'insurance'
+
+
+def hub_by_field(items, field_of, render, grid='exams', tag='div'):
+    """Issue #1137: hub pages grouped by field (registry order, content/fields.json), then by exam within it.
+    Each field with items gets a heading with its icon; a field with nothing to show is left out."""
+    out = ''
+    for f in REGISTRY_FIELDS:
+        mine = [x for x in items if field_of(x) == f['slug']]
+        if mine:
+            out += (f'<section class="block hub-field" id="field-{f["slug"]}" aria-labelledby="hub-{f["slug"]}">'
+                    f'<h2 class="hub-field-h" id="hub-{f["slug"]}">{field_icon(f["icon"], 22)}{e(f["name"])}</h2>'
+                    f'<{tag} class="{grid}">' + ''.join(render(x) for x in mine) + f'</{tag}></section>')
+    return out
 GEN, STATEQ, HIDDEN, SKIPPED = [], [], [], []
 APPLICABILITY = json.load(open(os.path.join(DATA, 'state_applicability.json'), encoding='utf-8'))
 STATE_ROWS = {}
@@ -2335,6 +2356,9 @@ if FC_BUILT:
     _cards = ''.join(
         f'<a class="exam" href="{fd["slug"]}.html"><span class="pill">{"Available" if fd["live"] else "Preview"}</span><h2>{e(fd["name"])}</h2>'
         f'<p>{e(fd["desc"])} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>' for fd in (_live or FC_BUILT))
+    _cards = hub_by_field(_live or FC_BUILT, deck_field, lambda fd:
+        f'<a class="exam" href="{fd["slug"]}.html"><span class="pill">{"Available" if fd["live"] else "Preview"}</span><h3>{e(fd["name"])}</h3>'
+        f'<p>{e(fd["desc"])} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>')
     body = body_template('flashcards_hub.html', crumbs=crumbs('../', [(None, 'Flashcards')]), decks=_cards)
     FILES['flashcards/index.html'] = page('flashcards/index.html', ttl('Flashcards for Your Licensing Exam'),
         f'Free plain-English flashcards for {FIELDS_TEXT} licensing exams. Flip, mark what you know and drill what you do not.',
@@ -2396,16 +2420,16 @@ for _slug, t in CHEAT_TOPICS.items():
 # Cheat sheet hub: one page listing every printable sheet. Before this, each sheet was only linked from
 # its own exam page, so a visitor had to know it existed to find it.
 if CHEAT_SHEETS:
-    _rows = ''.join(
-        f'<li><a href="../{cs["page"]}">{e(cs["deck"]["name"])} cheat sheet</a> '
-        f'<span class="muted">{plural(sum(len(c) for _, c in cs["sections"]), "entry")}</span>' +
-        (''.join(f'<br><a class="cs-topic-link" href="../{t["page"]}">{e(t["title"])}</a> <span class="muted">with charts</span>' for t in cheat_topics(_x))) + '</li>'
-        for _x, cs in CHEAT_SHEETS.items())
+    _rows = hub_by_field(list(CHEAT_SHEETS.items()), lambda xc: deck_field(xc[1]['deck']), lambda xc:
+        f'<li><a href="../{xc[1]["page"]}">{e(xc[1]["deck"]["name"])} cheat sheet</a> '
+        f'<span class="muted">{plural(sum(len(c) for _, c in xc[1]["sections"]), "entry", "entries")}</span>' +
+        (''.join(f'<br><a class="cs-topic-link" href="../{t["page"]}">{e(t["title"])}</a> <span class="muted">with charts</span>' for t in cheat_topics(xc[0]))) + '</li>',
+        grid='fc-links', tag='ul')
     body = ('<div class="wrap"><div class="page-head">' + crumbs('../', [(None, 'Cheat sheets')]) +
             '<h1>Printable cheat sheets</h1><p class="lede">The must-know terms, numbers and rules for each exam on one '
             'printable page. Each entry comes from that exam\'s flashcards.</p></div>'
-            f'<section class="block"><ul class="fc-links">{_rows}</ul>'
-            '<p class="note">Want more than one page? <a href="../flashcards/index.html">Study the full flashcard decks</a> '
+            f'{_rows}'
+            '<section class="block"><p class="note">Want more than one page? <a href="../flashcards/index.html">Study the full flashcard decks</a> '
             'or <a href="../exams.html">take a practice test</a>.</p></section>'
             '<div class="ad-slot" data-ad="cheats-hub-below"></div></div>')  # issue #1117
     FILES['cheat-sheets/index.html'] = page('cheat-sheets/index.html', ttl('Printable Licensing Exam Cheat Sheets'),
@@ -2497,9 +2521,9 @@ for gl in GLOSSARIES:
     if not gl['live'] or gl.get('hidden'): HIDDEN_PAGES.add(gl['page'])
 if GLOSSARIES:
     _glive = [g for g in GLOSSARIES if g['live']]
-    _gcards = ''.join(
-        f'<a class="exam" href="{g["slug"]}.html"><span class="pill">{"Available" if g["live"] else "Preview"}</span><h2>{e(g["name"])}</h2>'
-        f'<p>{plural(len(g["items"]), "term")}, defined in plain English.</p><span class="go">Open the glossary</span></a>' for g in (_glive or GLOSSARIES))
+    _gcards = hub_by_field(_glive or GLOSSARIES, lambda g: 'securities' if g['securities'] else deck_field(g['deck'] or {}), lambda g:
+        f'<a class="exam" href="{g["slug"]}.html"><span class="pill">{"Available" if g["live"] else "Preview"}</span><h3>{e(g["name"])}</h3>'
+        f'<p>{plural(len(g["items"]), "term")}, defined in plain English.</p><span class="go">Open the glossary</span></a>')
     # Most-used terms (issue #1075): the terms each live glossary's practice questions use most, as one A-Z list,
     # so the hub has real text and links for readers and search engines. Counted from question, choice and
     # explanation text at build time; a new exam's glossary joins on its own once it is live.
