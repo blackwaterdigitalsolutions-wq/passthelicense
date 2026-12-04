@@ -18,7 +18,7 @@
   // Practice one topic: ?topic=CODE (only a code this exam declares).
   var focus='';try{var tp=new URLSearchParams(location.search).get('topic');if(tp&&tp.length<=160&&names.hasOwnProperty(tp))focus=tp;}catch(e){}
   if(focus&&quiz){
-    quiz.setAttribute('data-sec',focus);
+    quiz.setAttribute('data-sec',focus);quiz.setAttribute('data-focus',focus);  // quiz.js saves this run apart from the full test
     var note=el('p','note practice-focus');
     note.appendChild(document.createTextNode('Practicing one topic: '+names[focus]+'. '));
     var back=el('a',null,'Back to the full test');back.href=location.pathname+'#practice';note.appendChild(back);

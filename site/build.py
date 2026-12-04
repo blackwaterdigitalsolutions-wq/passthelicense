@@ -1046,16 +1046,18 @@ def field_byline(field_slug, p=''):
     return f'<p class="path-byline">Written by <b>{e(a["name"])}</b>' + (f' - {e(a["line"])}' if a['line'] else '') + '</p>'
 
 
-def exam_shell(p, crumb_items, icon, h1, lede, byline, exam_key, passing, topics, quiz, blocks, rail='', pre_quiz='', ad='test-below'):
+def exam_shell(p, crumb_items, icon, h1, lede, byline, exam_key, passing, topics, quiz, blocks, rail='', pre_quiz='', ad='test-below',
+               layout='test', empty_rail=False):
     """The shared exam page (templates/exam.html, issues #1132 and #1138): head with the field icon and byline, Your
     progress and Your weak spots (assets/progress.js), the quiz, an ad slot, then the page's own sections and an
     optional side column. Registry exams and the fields that have moved onto it all build through here."""
-    rail_skip = '<a class="rail-skip" href="#study-shortcuts">Skip to study shortcuts</a>' if rail else ''
+    # empty_rail keeps an empty side column that study-layout.js fills on the page (insurance state pages)
+    rail_skip = '<a class="rail-skip" href="#study-shortcuts">Skip to study shortcuts</a>' if rail or empty_rail else ''
     rail = (f'<aside class="study-rail" id="study-shortcuts" tabindex="-1" data-study-rail aria-label="Study shortcuts" hidden>'
-            f'<div class="study-rail-inner">{rail}</div></aside>') if rail else ''
+            f'<div class="study-rail-inner">{rail}</div></aside>') if rail or empty_rail else ''
     return body_template('exam.html', crumbs=crumbs(p, crumb_items), icon=icon, h1=e(h1), lede=e(lede), byline=byline,
         exam=e(exam_key), passing=e(passing), topics=e(json.dumps(topics, separators=(',', ':'))),
-        pre_quiz=pre_quiz, quiz=quiz, ad=ad, blocks=blocks, rail=rail, rail_skip=rail_skip)
+        pre_quiz=pre_quiz, quiz=quiz, ad=ad, blocks=blocks, rail=rail, rail_skip=rail_skip, layout=layout)
 
 # Homepage Top exams (issue #1134): ranked by outside numbers in content/top_exams.json, live exams only.
 TOP_EXAMS = field_registry.load_top(CONTENT, {
@@ -1439,6 +1441,14 @@ def securities_rail(d, p=''):
     return f'<nav aria-label="Exam sections"><h2>Study sections</h2><ul>{links}</ul></nav>' + plan
 
 
+INS_ICON = field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'insurance'))
+def ins_topics(lines):
+    """Weak spot names for an insurance page: its general topics. The insurance quiz can practice one general topic
+    (data-sec) but not one state law topic, so state topics are left out of weak spots rather than offer a Practice
+    link that cannot narrow the test."""
+    return {q['sec']: q['sec'] for q in GEN if q['line'] in lines and q.get('sec')}
+
+
 def test_page(fname, x, lines, label, h1, title, desc, intro):
     tops = [t for t in TOPICS if t['line'] in lines]
     link = lambda t: f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{plural(t["n"], "question")}</span></a>'
@@ -1462,10 +1472,17 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
                     (' or a topic sheet: ' + ', '.join(f'<a href="{t["page"]}">{e(t["title"])}</a>' for t in _tp) if _tp else '') + '</p>')
         fc_rail += (f'<nav aria-label="Cheat sheet"><h2>Cheat sheet</h2><ul><li><a href="{cs}">Print cheat sheet</a></li>' +
                     ''.join(f'<li><a href="{t["page"]}">{e(t["title"])}</a></li>' for t in _tp) + '</ul></nav>')
-    body = body_template('test.html', crumbs=crumbs('', field_crumb('insurance') + [(None, label)]), h1=e(h1), intro=e(intro),
-        exam_slug=x['slug'], lines_attr=e(','.join(lines)), states_attr=','.join(x['states']), pace_attr=pace_attr(x), pass_map_attr=pass_map_attr(x),
-        label_lower=e(label.lower()), states_block=states_block, tlinks=tlinks, faqs_html=faq_html(base_faqs), rail=study_rail('', x, lines) + fc_rail,
-        fc_note=fc_note + compare_note(x['slug']))
+    # Issue #1140: insurance builds on the shared exam page (exam_shell): shield icon, the insurance byline, Your
+    # progress and Your weak spots, then its own sections and side column, unchanged.
+    _quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{x["slug"]}" data-lines="{e(",".join(lines))}" data-states="{",".join(x["states"])}"'
+             f'{pace_attr(x)}{pass_map_attr(x)} data-title="Build your {e(label.lower())} test"><p class="quiz-loading" role="status">Loading practice test... '
+             'If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll '
+             'down to study the questions.</p></noscript></div>')
+    _blocks = (states_block + '<section class="block"><h2>Study one topic at a time</h2><p class="sub">Each topic page has every question with its '
+               f'answer, plus a quiz for just that section.</p>{tlinks}{fc_note}{compare_note(x["slug"])}</section>'
+               f'<section class="block narrow"><h2>About this practice test</h2>{faq_html(base_faqs)}</section>')
+    body = exam_shell('', field_crumb('insurance') + [(None, label)], INS_ICON, h1, intro, field_byline('insurance'), x['slug'], '',
+        ins_topics(lines), _quiz, _blocks, rail=study_rail('', x, lines) + fc_rail)
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema(field_crumb('insurance') + [(fname, label)]), faq_schema(base_faqs)])
 
 for x in EXAMS:
@@ -2025,13 +2042,23 @@ for s in STATES:
     onpage = [('practice', 'Practice')] + ([('licensing', 'Licensing facts')] if facts_block else []) + \
              [('state-law', 'State law questions'), ('keep-studying', 'Topics'), ('faqs', 'FAQs')]
     onpage_html = '<nav class="jump onpage" aria-label="On this page">' + ''.join(f'<a href="#{a}">{t}</a>' for a, t in onpage) + '</nav>'
-    body = body_template('state.html', crumbs=crumbs(p, field_crumb('insurance') + [(x['page'], x['name']), (None, nm)]), onpage=onpage_html,
-        nm=e(nm), exam_name_lower=e(x['name'].lower()), general_count=plural(x['n'], 'general question'),
-        state_count=plural(s['n'], e(nm) + ' state law question'), exam_slug=x['slug'],
-        lines_attr=e(','.join(x['lines'])), code=s['code'], pace_attr=pace_attr(x), pass_attr=pass_attr,
-        other_exams=other_exams(p, s), facts_block=facts_block, dateline=dateline, sections=sections,
-        keep_studying=''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{e(t["line"])}</span></a>' for t in TOPICS if t['line'] in x['lines']),
-        faqs_html=faq_html(faqs), state_cards=state_cards_block(s))
+    _quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{x["slug"]}" data-lines="{e(",".join(x["lines"]))}" data-state="{s["code"]}"'
+             f'{pace_attr(x)}{pass_attr} data-title="Build your {e(nm)} practice exam"><p class="quiz-loading" role="status">Loading practice test... '
+             'If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll '
+             'down to study the questions.</p></noscript></div>') + other_exams(p, s)
+    _keep = ''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{e(t["line"])}</span></a>' for t in TOPICS if t['line'] in x['lines'])
+    _blocks = (facts_block + f'<section class="block narrow" id="state-law"><h2>{e(nm)} state law questions</h2>'
+               f'<p class="sub">Every {e(nm)} question with its answer, explanation, and the law it comes from.</p>'
+               f'<div class="callout">State laws change. Always confirm details with the {e(nm)} insurance department and your exam\'s content outline.</div>'
+               f'{sections}</section>{state_cards_block(s)}'
+               f'<section class="block" id="keep-studying"><h2>Keep studying</h2><p class="sub">The general topics make up most of the exam.</p>'
+               f'<div class="tlist">{_keep}</div></section><div class="ad-slot" data-ad="state-below"></div>'
+               f'<section class="block narrow" id="faqs"><h2>{e(nm)} exam questions</h2>{faq_html(faqs)}</section>')
+    _ps = PASS.get((x["slug"], s["code"]))
+    body = exam_shell(p, field_crumb('insurance') + [(x['page'], x['name']), (None, nm)], INS_ICON, f"{nm} {x['name'].lower()} practice exam",
+        f"Free {x['name'].lower()} practice for the {nm} producer exam: {plural(x['n'], 'general question')} plus {plural(s['n'], nm + ' state law question')}, each with an explanation.",
+        field_byline('insurance') + dateline + onpage_html, x['slug'], _ps[0] if _ps else '', ins_topics(x['lines']),
+        _quiz, _blocks, ad='state-mid', layout='state', empty_rail=True)
     title = ttl(f"{nm} {x['name']} Practice Exam")
     desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {plural(x['n'] + s['n'], 'question')} including {plural(s['n'], nm + ' state law question')} with explanations and sources."
     if len(desc) > DESC_MAX:  # issue #970: long state names (District of Columbia) say the name once

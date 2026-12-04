@@ -99,8 +99,21 @@ class ExamPage(unittest.TestCase):
         self.assertIn('"CDL-TX-001":["cdl-general",4,"TX"]', idx)
 
     def test_legacy_pages_unchanged(self):
-        for path in ('life-health-practice-test.html', 'real-estate.html'):
-            self.assertNotIn('data-progress', self.page(self.live, path))
+        self.assertNotIn('data-progress', self.page(self.live, 'real-estate.html'))  # the field hub is not an exam page
+
+    def test_insurance_on_the_shared_page(self):
+        # Issue #1140: insurance practice tests and state pages build through the shared exam page.
+        lh = self.page(self.live, 'life-health-practice-test.html')
+        self.assertIn('data-progress data-exam="life-health"', lh)
+        self.assertIn('id="practice" data-quiz data-exam="life-health"', lh)
+        self.assertIn('Licensed in life, health, property and casualty insurance', lh)
+        st = next(p for p in sorted((self.live / 'states').glob('*-life-and-health-practice-exam.html')))
+        html = st.read_text()
+        self.assertIn('data-study-layout="state"', html)
+        self.assertIn('data-ad="state-mid"', html)
+        self.assertIn('data-ad="state-below"', html)
+        self.assertIn('id="study-shortcuts"', html)
+        self.assertIn('data-progress data-exam="life-health"', html)
 
     def test_securities_on_the_shared_page(self):
         # Issue #1139: every securities practice test builds through the shared exam page.

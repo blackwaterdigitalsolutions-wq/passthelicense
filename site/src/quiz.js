@@ -396,7 +396,8 @@
     // A test in progress is saved on this device as you go (issue #135), one slot per quiz on a page,
     // so Quit, a refresh, or a closed tab can pick up where it left off. A hidden but open
     // test keeps counting; a saved attempt resumes from its last saved elapsed time.
-    var RUNKEY='ptl-run:'+location.pathname+((mount.k=(mount.k||0)+1)>1?'#'+mount.k:'');
+    // A one-topic practice opened from Your weak spots (data-focus, issue #1138) saves apart from the page's full test.
+    var RUNKEY='ptl-run:'+location.pathname+(root.getAttribute('data-focus')?'?topic='+root.getAttribute('data-focus'):'')+((mount.k=(mount.k||0)+1)>1?'#'+mount.k:'');
 
     function selectedLines(){return opts.line==='all'?lines.slice():[opts.line];}
     function genPool(){return GEN.filter(function(q){return appliesTo(q,selectedLines(),family);});}
