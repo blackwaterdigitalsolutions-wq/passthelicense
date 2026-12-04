@@ -18,11 +18,11 @@ const state=p=>p.evaluate(()=>{const f=document.querySelector('[data-state-pick]
   const routes=await (async()=>{await page.goto(origin+'/');return page.evaluate(()=>JSON.parse(document.querySelector('[data-state-pick]').getAttribute('data-routes')));})();
   for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
     await page.setViewportSize(viewport);await page.goto(origin+'/');
-    // Issue #1066: the career path cards fill the first screen and the picker ("Already know your exam?")
-    // sits right after them; the header's Practice now link still jumps straight to it.
-    assert.ok(await page.locator('.hero-paths').evaluate(el=>el.compareDocumentPosition(document.querySelector('[data-state-pick]'))&Node.DOCUMENT_POSITION_FOLLOWING));
+    // Issue #1135: the picker ("Already know your exam?") sits after the top exams, field cards and career
+    // paths; the header's Practice now link still jumps straight to it.
+    assert.ok(await page.locator('.home-paths').evaluate(el=>el.compareDocumentPosition(document.querySelector('[data-state-pick]'))&Node.DOCUMENT_POSITION_FOLLOWING));
+    assert.ok(await page.locator('#top-exams').evaluate(el=>el.compareDocumentPosition(document.querySelector('[data-state-pick]'))&Node.DOCUMENT_POSITION_FOLLOWING));
     assert.equal(await page.locator('[data-state-pick]').getAttribute('id'),'start');
-    assert.ok(await page.locator('.hero-stats').evaluate(el=>el.compareDocumentPosition(document.querySelector('[data-state-pick]'))&Node.DOCUMENT_POSITION_PRECEDING));
   }
   await page.setViewportSize({width:390,height:844});
   const secs=Object.keys(routes).filter(k=>routes[k].nostate);

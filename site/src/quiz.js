@@ -71,12 +71,28 @@
         if(!best||d.at>best.at)best={path:path,route:route,at:d.at,done:d.qs.filter(function(q){return q[2]!==null;}).length,total:d.qs.length,st:d.st||(d.history&&d.history.st)};
       });
       if(!best)return;
-      var h=document.createElement('h2');h.textContent='Continue your last test';
+      // Welcome back bar (issue #1135): the test, how far along it is, the last score and the passing score.
+      var h=document.createElement('h2');h.textContent='Welcome back. Pick up where you left off.';
       var p=document.createElement('p'),state=best.route[2]||best.st;
-      p.textContent=best.route[1]+(state&&index.states[state]&&best.route[1].indexOf(index.states[state])<0?' / '+index.states[state]:'')+
-        ' - '+best.done+' of '+best.total+' answered. Saved on this device.';
-      var a=document.createElement('a');a.className='btn';a.href=safeHref(best.path);a.textContent='Continue test';
-      box.appendChild(h);box.appendChild(p);box.appendChild(a);box.hidden=false;
+      p.textContent=best.route[1]+(state&&index.states[state]&&best.route[1].indexOf(index.states[state])<0?' / '+index.states[state]:'')+'. Saved on this device.';
+      var info=document.createElement('div');info.className='welcome-info';info.appendChild(h);info.appendChild(p);
+      var row=document.createElement('div');row.className='welcome-row';
+      var bar=document.createElement('div');bar.className='prog-bar';bar.setAttribute('role','img');bar.setAttribute('aria-label',best.done+' of '+best.total+' questions done');
+      var fill=document.createElement('span');fill.style.width=Math.round(100*best.done/Math.max(best.total,1))+'%';bar.appendChild(fill);
+      var cnt=document.createElement('span');cnt.className='welcome-count';cnt.textContent=best.done+' of '+best.total+' done';
+      row.appendChild(bar);row.appendChild(cnt);info.appendChild(row);
+      box.appendChild(info);
+      var last=loadHist().filter(function(x){return x.exam===best.route[0]||x.exam.indexOf(best.route[0]+'-')===0;}).pop(),pass=index.pass&&index.pass[best.route[0]];
+      if(last||pass){
+        var stats=document.createElement('div');stats.className='prog-stats';
+        [['Last score',last&&last.pct],['Passing',pass]].forEach(function(t){if(!Number.isFinite(t[1]))return;
+          var d=document.createElement('div');d.className='prog-stat';var l=document.createElement('p');l.className='lbl';l.textContent=t[0];
+          var v=document.createElement('p');v.className='val';v.textContent=Math.round(t[1])+'%';d.appendChild(l);d.appendChild(v);stats.appendChild(d);});
+        if(stats.childNodes.length)box.appendChild(stats);
+      }
+      var a=document.createElement('a');a.className='btn';a.href=safeHref(best.path);a.textContent='Keep going';
+      box.appendChild(a);box.hidden=false;
+      var band=box.closest('.home-welcome');if(band)band.hidden=false;
     };
     document.head.appendChild(script);
   }
@@ -1187,6 +1203,21 @@
   // exam's state law) is not live yet, go to the exam's general test and say so under the form.
   // data-routes (from build.py): {examSlug:{name,test,states:{code:url}}}, or {name,test,nostate:1} for an
   // exam with no state step (securities, issue #612): the state question hides and Start opens its test.
+  // Homepage exam search (issue #1135): an exam name (or part of one) opens its page; anything else
+  // shows the full exam list. Without JavaScript the form goes to the exam list.
+  document.querySelectorAll('[data-exam-find]').forEach(function(f){
+    var input=f.querySelector('input'),note=f.querySelector('[data-find-note]');
+    var opts=[].slice.call(f.querySelectorAll('datalist option')).map(function(o){return {n:o.value,h:o.getAttribute('data-href')};});
+    function norm(t){return String(t||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim();}
+    f.addEventListener('submit',function(ev){
+      var q=norm(input.value);if(!q)return;
+      var hit=opts.filter(function(o){return norm(o.n)===q;})[0]||
+        opts.filter(function(o){var n=norm(o.n);return n.indexOf(q)>-1||q.split(' ').every(function(w){return n.indexOf(w)>-1;});});
+      if(Array.isArray(hit))hit=hit.length===1?hit[0]:null;
+      if(hit&&hit.h){ev.preventDefault();location.href=safeHref(hit.h);}
+      else if(note){note.textContent='Showing every exam that could match.';}
+    });
+  });
   document.querySelectorAll('[data-state-pick]').forEach(function(f){
     var routes={};try{routes=JSON.parse(f.getAttribute('data-routes')||'{}');}catch(_){}
     var sel=f.querySelector('select'),note=f.querySelector('[data-pick-note]');
