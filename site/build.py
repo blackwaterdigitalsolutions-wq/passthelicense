@@ -3037,6 +3037,13 @@ shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.j
 # copied verbatim (see the header comment in site/src/rollbar.js).
 shutil.copy(os.path.join(SRC, 'rollbar.js'), os.path.join(DIST, 'assets', 'rollbar.js'))
 shutil.copy(os.path.join(SRC, 'study-layout.js'), os.path.join(DIST, 'assets', 'study-layout.js'))
+# Question images (#1164): copy only the files a built question uses, from site/src/q-img/ to /assets/q-img/.
+_q_imgs = {q['img'] for _x in REGISTRY_EXAMS for q in _x['qs'] + [q for _qs in _x.get('states', {}).values() for q in _qs]
+           if q.get('img')}
+if _q_imgs:
+    os.makedirs(os.path.join(DIST, 'assets', 'q-img'), exist_ok=True)
+    for _img in sorted(_q_imgs):
+        shutil.copy(os.path.join(SRC, 'q-img', _img), os.path.join(DIST, 'assets', 'q-img', _img))
 if True:  # shared exam pages (#1132, #1138): progress and weak spots
     with open(os.path.join(SRC, 'progress.js'), encoding='utf-8') as _fh:
         _pg = _fh.read()

@@ -155,6 +155,19 @@ jobs:
             sleep 0.2
           done
           PTL_TEST_ORIGIN=http://127.0.0.1:8769 node scripts/test_re_browser.cjs
+      - name: Question images browser fixture
+        # Driver permit is hidden (live false); this builds a fixture with one sign image and checks
+        # it in the quiz and the review (#1164).
+        if: matrix.shard == 1
+        run: |
+          set -euo pipefail
+          python3 scripts/test_dp.py --browser-fixture /tmp/ptl-img-fixture
+          python3 -m http.server 8770 --bind 127.0.0.1 --directory /tmp/ptl-img-fixture/site/dist > /tmp/ptl-img-server.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8770/drivers-permit-practice-test.html > /dev/null; then break; fi
+            sleep 0.2
+          done
+          PTL_TEST_ORIGIN=http://127.0.0.1:8770 node scripts/test_question_images_browser.cjs
       - name: Flashcards, glossary and quiz term-link browser fixture
         if: matrix.shard == 1
         run: |
@@ -181,7 +194,8 @@ jobs:
               scripts/test_webkit_browser.cjs|scripts/test_securities_browser.cjs|scripts/test_nasaa_browser.cjs|\
               scripts/test_flashcards_browser.cjs|scripts/test_glossary_browser.cjs|scripts/test_termlinks_browser.cjs|\
               scripts/test_flashcards_wiring_browser.cjs|scripts/test_flashcards_print_browser.cjs|\
-              scripts/test_flashcards_states_browser.cjs|scripts/test_re_browser.cjs) continue ;;
+              scripts/test_flashcards_states_browser.cjs|scripts/test_re_browser.cjs|\
+              scripts/test_question_images_browser.cjs) continue ;;
             esac
             tests+=("$test")
           done
