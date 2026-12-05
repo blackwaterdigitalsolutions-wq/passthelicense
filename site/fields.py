@@ -67,6 +67,36 @@ def _rows(path):
             yield {k: (v or '').strip() for k, v in raw.items() if k}
 
 
+# Question images (#1164): plain lower-case file names in site/src/q-img/, served from /assets/q-img/.
+IMAGE_NAME = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|webp)')
+IMAGE_MAX_BYTES = 100 * 1024
+
+
+def image_dir(data_dir):
+    return os.path.join(os.path.dirname(os.path.abspath(data_dir)), 'src', 'q-img')
+
+
+def _image(row, path):
+    """(file, alt) for a question's optional image, or None. A bad name, missing alt text, a missing file or
+    an oversized file stops the build: a broken image would show as a hole in the middle of a question."""
+    img, alt = row.get('Image', ''), row.get('Image Alt', '')
+    if not img and not alt:
+        return None
+    qid = row.get('ID') or '(no ID)'
+    if not img or not alt:
+        _fail(f'{qid} in {os.path.basename(path)}: Image and Image Alt go together')
+    if not IMAGE_NAME.fullmatch(img):
+        _fail(f'{qid} in {os.path.basename(path)}: Image {img!r} must be a lower-case file name like stop-sign.svg')
+    if not alt.isascii():
+        _fail(f'{qid} in {os.path.basename(path)}: Image Alt must be plain ASCII')
+    f = os.path.join(image_dir(os.path.dirname(path)), img)
+    if not os.path.isfile(f):
+        _fail(f'{qid} in {os.path.basename(path)}: image file site/src/q-img/{img} is missing')
+    if os.path.getsize(f) > IMAGE_MAX_BYTES:
+        _fail(f'{qid} in {os.path.basename(path)}: site/src/q-img/{img} is over {IMAGE_MAX_BYTES // 1024} KB')
+    return img, alt
+
+
 def _question(row, path, line, sec):
     if (row.get('Answer') not in ('A', 'B', 'C', 'D') or not row.get('Question') or
             any(not row.get('Choice ' + c) for c in 'ABCD') or not row.get('Explanation') or
@@ -75,7 +105,12 @@ def _question(row, path, line, sec):
         _fail(f'invalid question {row.get("ID") or "(no ID)"} in {os.path.basename(path)}')
     return {'id': row['ID'], 'q': row['Question'], 'c': [row['Choice ' + c] for c in 'ABCD'],
             'a': 'ABCD'.index(row['Answer']), 'e': row['Explanation'], 'line': line, 'sec': sec,
-            'src': row['Source'], 'url': row['Source URL']}
+            'src': row['Source'], 'url': row['Source URL'], **_img_fields(row, path)}
+
+
+def _img_fields(row, path):
+    pic = _image(row, path)
+    return {'img': pic[0], 'alt': pic[1]} if pic else {}
 
 
 def load_general(data_dir, x):
