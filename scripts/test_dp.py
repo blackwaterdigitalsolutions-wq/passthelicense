@@ -238,7 +238,7 @@ class DriversPermit(unittest.TestCase):
 
 
     def test_build_stops_on_a_broken_image(self):
-        for change in ({'Image': 'stop-sign.svg', 'Image Alt': 'Red sign'},  # file not added
+        for change in ({'Image': 'zz-not-in-q-img.svg', 'Image Alt': 'Red sign'},  # file not added
                        {'Image': 'Stop.SVG', 'Image Alt': 'Red sign'}, {'Image': '', 'Image Alt': 'Red sign'}):
             target = Path('broken') / str(len(change['Image']) + len(change['Image Alt']))
             shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
