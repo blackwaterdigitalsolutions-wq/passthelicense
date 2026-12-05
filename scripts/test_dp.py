@@ -53,6 +53,33 @@ def write(path, items, headers, reviewed=True):
         w.writerows(items)
 
 
+# A plain octagon standing in for a real FHWA sign file in fixtures only.
+FIXTURE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="30,0 70,0 100,30 100,70 70,100 30,100 0,70 0,30" fill="#c1272d"/></svg>\n'
+
+
+def add_image(root, name='stop-sign.svg'):
+    d = Path(root) / 'site/src/q-img'
+    d.mkdir(parents=True, exist_ok=True)
+    (d / name).write_text(FIXTURE_SVG)
+
+
+def fixture_build(target, image=True):
+    """Copy the site to target, add driver permit fixture rows (FL, CA, NY; one national row with an image
+    when image is True) and build it. Returns the dist folder."""
+    target = Path(target)
+    shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+    rows = general_rows(4) + general_rows(4, 5, 'Warning and guide signs') + general_rows(2, 9, 'Signals and markings') + \
+        general_rows(2, 11, 'Safe driving')
+    if image:
+        rows[0].update({'Image': 'stop-sign.svg', 'Image Alt': 'Red eight-sided sign'})
+        add_image(target)
+    write(target / 'site/data/DP_General_Bank.csv', rows, banks.DP_GENERAL_HEADERS, reviewed=False)
+    write(target / 'site/data/DP_State_Questions.csv', state_rows('FL') + state_rows('CA') + state_rows('NY'),
+          banks.DP_STATE_HEADERS, reviewed=False)
+    subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+    return target / 'site/dist'
+
+
 def load(path):
     with open(path, encoding='utf-8') as fh:
         return json.load(fh)
@@ -115,6 +142,17 @@ class DriversPermit(unittest.TestCase):
         p = Path('incoming/DP_General_1.csv')
         rows = general_rows() + general_rows(1, 4, 'Warning and guide signs', 'stop-sign.svg')
         write(p, rows, banks.DP_GENERAL_HEADERS)
+        self.assertTrue(any('missing' in e for e in self.check(p)))  # the image file must come with the rows (#1164)
+        add_image('.')
+        self.assertEqual(self.check(p), [])
+        big = Path('site/src/q-img/big-sign.svg')
+        big.write_text('<svg>' + ' ' * (validator.IMAGE_MAX_BYTES + 1) + '</svg>')
+        rows[-1]['Image'] = 'big-sign.svg'
+        write(p, rows, banks.DP_GENERAL_HEADERS)
+        self.assertTrue(any('KB' in e for e in self.check(p)))
+        big.unlink()
+        rows[-1]['Image'] = 'stop-sign.svg'
+        write(p, rows, banks.DP_GENERAL_HEADERS)
         self.assertEqual(self.check(p), [])
         ok, info = merge_wave.merge_one(str(p))
         self.assertTrue(ok, info)
@@ -162,15 +200,13 @@ class DriversPermit(unittest.TestCase):
         self.assertIsNone(cards.id_pattern('RE', 'general').match('FC-DP-001'))
 
     def test_hidden_build_uses_state_facts(self):
-        target = Path('b')
-        shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
-        rows = general_rows(4) + general_rows(4, 5, 'Warning and guide signs') + general_rows(2, 9, 'Signals and markings') + \
-            general_rows(2, 11, 'Safe driving')
-        write(target / 'site/data/DP_General_Bank.csv', rows, banks.DP_GENERAL_HEADERS, reviewed=False)
-        write(target / 'site/data/DP_State_Questions.csv', state_rows('FL') + state_rows('CA') + state_rows('NY'),
-              banks.DP_STATE_HEADERS, reviewed=False)
-        subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
-        dist = target / 'site/dist'
+        dist = fixture_build('b')
+        # question images (#1164): only referenced files are copied, and the question carries file and alt text
+        self.assertEqual(sorted(p.name for p in (dist / 'assets/q-img').iterdir()), ['stop-sign.svg'])
+        qjs = (dist / 'assets/q-drivers-permit.js').read_text()
+        self.assertIn('"img":"stop-sign.svg"', qjs)
+        self.assertIn('"alt":"Red eight-sided sign"', qjs)
+        self.assertEqual(qjs.count('"img"'), 1)
         hub = dist / 'drivers-permit-practice-test.html'
         fl = dist / 'states/florida-drivers-permit-practice-exam.html'
         ca = dist / 'states/california-drivers-permit-practice-exam.html'
@@ -201,5 +237,23 @@ class DriversPermit(unittest.TestCase):
         self.assertEqual(spec(dist / 'states/new-york-drivers-permit-practice-exam.html')['passing_score'], 70)
 
 
+    def test_build_stops_on_a_broken_image(self):
+        for change in ({'Image': 'stop-sign.svg', 'Image Alt': 'Red sign'},  # file not added
+                       {'Image': 'Stop.SVG', 'Image Alt': 'Red sign'}, {'Image': '', 'Image Alt': 'Red sign'}):
+            target = Path('broken') / str(len(change['Image']) + len(change['Image Alt']))
+            shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+            rows = general_rows(1)
+            rows[0].update(change)
+            write(target / 'site/data/DP_General_Bank.csv', rows, banks.DP_GENERAL_HEADERS, reviewed=False)
+            done = subprocess.run([sys.executable, str(target / 'site/build.py')], capture_output=True, text=True)
+            self.assertNotEqual(done.returncode, 0, change)
+            self.assertRegex(done.stdout + done.stderr, r'DP-001 in DP_General_Bank.csv: (Image|image)', change)
+
+
 if __name__ == '__main__':
-    unittest.main()
+    # --browser-fixture DIR: build the hidden driver permit fixture (with a question image) for
+    # scripts/test_question_images_browser.cjs (#1164).
+    if len(sys.argv) == 3 and sys.argv[1] == '--browser-fixture':
+        print(fixture_build(sys.argv[2]))
+    else:
+        unittest.main()
