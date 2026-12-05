@@ -1,0 +1,94 @@
+title: Series 24 vs Series 9 and 10: Which Exam Do You Need? | Pass the License
+h1: Series 24 vs Series 9 and 10: Which Principal Exam Do You Need?
+mark: Which Principal Exam Do You Need?
+stage: Getting started
+order: 7
+updated: 2026-12-05
+summary: How the Series 24 (General Securities Principal) compares with the Series 9 and 10 (General Securities Sales Supervisor), and where the Series 4 and Series 53 fit.
+description: Series 24 or Series 9 and 10? Compare the FINRA principal exams on questions, time, passing score, fees and corequisites, and who each one is for.
+quick: The Series 24 qualifies you as a General Securities Principal and covers the broker-dealer's general securities business. The Series 9 and 10 are a pair of exams for a sales supervisor, such as a branch manager, and you must pass both. FINRA says the Series 24 does not cover municipal securities or options. All of these need the SIE and the Series 7 first, and a firm to sponsor you.
+cover: photo
+short: Series 24 vs 9 and 10
+related: which-securities-exam, sie-vs-series-6, how-to-get-securities-registered
+---
+Once you hold a Series 7, the next step up the ladder is a principal exam. FINRA offers a few, and the names look alike. This guide lays out how the Series 24 compares with the Series 9 and 10, and where the Series 4 and Series 53 fit, so you can ask your firm the right question.
+
+## The short version
+
+- **The Series 24** is the General Securities Principal exam. It is one exam, and it covers the rules for supervising a general securities broker-dealer.
+- **The Series 9 and 10** are the General Securities Sales Supervisor exams. They are two exams, and FINRA says you must pass both to hold that registration. FINRA says they qualify a branch manager to supervise sales activities only.
+- **Options and municipal securities:** FINRA states that the general securities principal qualification does not cover municipal securities or options. The Series 9 and 10 do reach into those areas for sales supervision.
+- **Before any of them:** FINRA lists the SIE plus the Series 7 as corequisites for the Series 9 and 10. For the Series 24, it lists the SIE plus the Series 7 or one of several other qualifying exams. In both cases you must be associated with and sponsored by a FINRA member firm.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>Series 24</th><th>Series 9</th><th>Series 10</th></tr>
+<tr><td>Items</td><td>150</td><td>55</td><td>145</td></tr>
+<tr><td>Time</td><td>3 hr 45 min</td><td>1 hr 30 min</td><td>4 hr</td></tr>
+<tr><td>Passing score</td><td>70%</td><td>70%</td><td>70%</td></tr>
+<tr><td>Fee</td><td>$235</td><td>$175</td><td>$235</td></tr>
+<tr><td>Corequisite</td><td>SIE + Series 7 (or another listed exam)</td><td>SIE + Series 7</td><td>SIE + Series 7</td></tr>
+</table>
+@@
+From FINRA's exam pages, checked December 2026. Fees and rules can change, so confirm on FINRA before you register.
+:::
+
+## What each exam covers
+
+FINRA's content outline splits the Series 24 into five job functions:
+
+- Registration and personnel management (9 items)
+- General broker-dealer activities (45 items)
+- Retail and institutional customer activities (32 items)
+- Trading and market making (32 items)
+- Investment banking and research (32 items)
+
+The Series 10 is the broader of the two sales supervisor exams. FINRA lists four areas:
+
+- Supervision of associated persons and personnel management (28 items)
+- Customer account opening and maintenance (49 items)
+- Sales practices and general trading (52 items)
+- Communications with the public (16 items)
+
+The Series 9 is the shorter one, and it is built around options:
+
+- Options account opening and maintenance (18 items)
+- Options sales practices and trading (19 items)
+- Options communications (5 items)
+- Associated persons and personnel management (13 items)
+
+## How they differ
+
+The Series 24 is about running the firm's general securities business: registration, operations, customers, trading, and investment banking. The Series 9 and 10 are about supervising the sales side. FINRA describes them as limited principal exams.
+
+That means the exams do not stack on each other. Passing the Series 24 does not give you the sales supervisor registration, and passing the Series 9 and 10 does not give you the General Securities Principal registration. FINRA ties each registration to its own exam or exams.
+
+## Where the Series 4 and Series 53 fit
+
+Two other principal exams cover the areas the Series 24 leaves out:
+
+- **Series 4 (Registered Options Principal).** FINRA lists the SIE plus the Series 7 as its corequisites.
+- **Series 53 (Municipal Securities Principal).** FINRA lists the SIE plus another qualifying exam as its corequisites. Check the FINRA co-requisite table for the current one.
+
+FINRA says the Series 4 and Series 53 qualify a principal to supervise the member's overall business in those products. So a principal at a firm that sells options or municipal bonds may need one of these in addition to the Series 24.
+
+## Who needs which
+
+- **You will manage the broker-dealer's general securities activities.** Ask about the Series 24.
+- **You will manage a branch and supervise the sales of registered reps.** Ask about the Series 9 and 10. Remember that you must pass both.
+- **Your firm does options or municipal business at the principal level.** Ask whether you also need the Series 4 or Series 53.
+- **You do not have a Series 7 yet.** Start there. Our [guide to which securities exam you need](/guides/which-securities-exam) shows how the entry exams fit together.
+- **You are not sure.** Your firm's compliance department knows which registrations your role needs. Ask them before you pay for an exam.
+
+> **Bottom line.** The Series 24 is one exam for a general securities principal. The Series 9 and 10 are two exams for a sales supervisor. Neither one covers everything, and your firm decides which your job needs.
+
+## Next steps
+
+- If you are still working toward the Series 7, read [which securities exam you need](/guides/which-securities-exam).
+- For how the entry exams compare, see [SIE vs Series 6](/guides/sie-vs-series-6).
+- To see how a FINRA registration works from start to finish, read [how to get securities registered](/guides/how-to-get-securities-registered).
+
+## Sources
+
+All exam facts are from FINRA: the [Series 24 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series24), the [Series 9 and 10 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series9-10) and the [co-requisites table](https://www.finra.org/registration-exams-ce/qualification-exams/co-requisites). Checked December 2026.
