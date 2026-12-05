@@ -427,6 +427,12 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 :root:not([data-theme="dark"]) .progress i{background:var(--navy)}
 .qsec{font-size:14px;color:var(--muted);margin-bottom:8px}
 .qtext{font-size:20px;font-weight:700;line-height:1.4;margin:0 0 18px}
+/* question images (#1164): fixed box so nothing shifts while the file loads; light backing keeps signs readable in dark mode */
+.qimg{margin:4px 0 14px;display:flex;justify-content:flex-start}
+.qimg[hidden]{display:none}
+.qimg img{display:block;width:160px;height:160px;object-fit:contain;background:#fff;border:1px solid var(--line,#d9dde3);border-radius:12px;padding:8px;box-sizing:border-box}
+.ritem .qimg img{width:120px;height:120px}
+@media (max-width:420px){.qimg img{width:128px;height:128px}}
 .choices{display:grid;gap:8px}
 .choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid transparent;background:transparent;color:var(--ink);font:inherit;font-size:17px;cursor:pointer;line-height:1.4}
 .choice:hover:not(:disabled):not([aria-disabled="true"]){background:var(--wash)}

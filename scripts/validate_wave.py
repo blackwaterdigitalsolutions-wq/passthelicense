@@ -47,6 +47,8 @@ RE_STATE_WAVE_HEADERS = banks.RE_STATE_HEADERS + ['Reviewed']
 DP_GENERAL_WAVE_HEADERS = banks.DP_GENERAL_HEADERS + ['Reviewed']
 DP_STATE_WAVE_HEADERS = banks.DP_STATE_HEADERS + ['Reviewed']
 IMAGE_NAME = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|webp)$')
+IMAGE_DIR = 'site/src/q-img'  # relative to the repo root, like the bank paths; served from /assets/q-img/ (#1164)
+IMAGE_MAX_BYTES = 100 * 1024  # same cap as site/fields.py
 # Kept for older callers: the Life and Health state wave header.
 EXPECTED_HEADERS = STATE_WAVE_HEADERS
 errors = []
@@ -179,6 +181,14 @@ def check_image(path, tag, q):
         err(path, f'{tag}: a row with an Image needs Image Alt text')
     if alt and not img:
         err(path, f'{tag}: Image Alt is set but Image is blank')
+    if img and IMAGE_NAME.match(img):
+        f = os.path.join(IMAGE_DIR, img)
+        if not os.path.isfile(f):
+            err(path, f'{tag}: image file {IMAGE_DIR}/{img} is missing (add it in the same PR)')
+        elif os.path.getsize(f) > IMAGE_MAX_BYTES:
+            err(path, f'{tag}: {IMAGE_DIR}/{img} is over {IMAGE_MAX_BYTES // 1024} KB')
+    if alt and not alt.isascii():
+        err(path, f'{tag}: Image Alt must be plain ASCII')
 
 
 # Highest ID number per (bank prefix, kind, key) seen in earlier files of this run.
