@@ -38,9 +38,11 @@ Incoming files always add an empty `Reviewed` column at the end (canonical banks
 - State rows: `Topic` is a plain topic from the state's own manual (e.g. `Right of way`, `Alcohol and
   drugs`); `State` matches the ID and the file name. Use the state's own numbers. Cite the current
   official driver manual section or vehicle code section on the state's own site.
-- `Image` / `Image Alt` (optional, #1164): `Image` is a lower-case file name in `site/static/q-img/`
-  (svg, png or webp). A row with an image must have alt text, and alt text needs an image. The alt text
-  describes the sign without giving away the answer.
+- `Image` / `Image Alt` (optional, #1164): `Image` is a lower-case file name in `site/src/q-img/`
+  (svg, png or webp, at most 100 KB), served from `/assets/q-img/`. A row with an image must have alt
+  text, and alt text needs an image. Add the file in the same PR and list it in
+  `site/src/q-img/SOURCES.md`. The alt text describes the sign without giving away the answer. The quiz
+  and the answer review show the image above the question; flashcards do not show images yet.
 - Source Type: `Statute`, `Regulation`, `Official guidance`, or `Secondary - <gap>` (hidden).
   Original questions, plain ASCII, one correct answer.
 
@@ -68,7 +70,10 @@ wave #1191), and Idaho under-17 applicants take the test at the license stage (w
     cd site && python3 build.py   (then delete site/dist)
 
 `scripts/test_dp.py` covers the registry, validator and merger, card names, the per-state facts file and
-a hidden fixture build (pages noindex, out of the sitemap and nav; Florida, California and New York specs).
+a hidden fixture build (pages noindex, out of the sitemap and nav; Florida, California and New York specs;
+question images copied and broken images stopping the build). `scripts/test_question_images_browser.cjs`
+checks the image in the quiz and review (browser-regressions fixture step, built by
+`python3 scripts/test_dp.py --browser-fixture DIR`).
 
 ## Hidden until launch
 
