@@ -28,6 +28,13 @@ An exam on the shared engine (a config entry plus question banks, no new templat
                       state_questions must add up to questions.
     source_url        official page the facts come from (https)
     live              false until the exam launches; a hidden exam is built noindex and unlinked
+    state_facts       optional, state-run only (driver permit, setup #1163): a content/*.json file with one entry
+                      per state ({"states": {code: {questions, passing, passing_pct, time_limit, agency,
+                      official_page, ...}}}). Each state then has its own exam: its page shows that state's
+                      facts, and a full practice exam uses the state's question count and passing score, with
+                      national_share percent of the questions from the general bank (the rest from the
+                      state's own bank). A state with no verified count falls back to the facts above.
+    national_share    with state_facts: whole percent of a state's full exam drawn from the general bank
 
 Everything is validated here so a bad entry stops the build with a plain message.
 """
@@ -133,6 +140,38 @@ def _functions(x):
     return out
 
 
+STATE_FACT_KEYS = ('questions', 'passing', 'passing_pct', 'time_limit', 'agency', 'official_page')
+
+
+def load_state_facts(content_dir, x):
+    """Per-state exam facts for an exam with state_facts (#1163). Returns {code: facts}; checks the file so a
+    bad edit stops the build with a plain message."""
+    name = x['state_facts']
+    if not re.fullmatch(r'[a-z0-9_]+_exams\.json', name):
+        _fail(f'exam {x["slug"]}: state_facts must be a content file named like permit_exams.json')
+    with open(os.path.join(content_dir, name), encoding='utf-8') as fh:
+        data = json.load(fh)
+    states = data.get('states', {})
+    if sorted(states) != sorted(STATES):
+        _fail(f'{name}: needs exactly one entry per state plus DC')
+    for code, d in states.items():
+        for k in STATE_FACT_KEYS:
+            if k not in d:
+                _fail(f'{name}: {code} is missing {k!r}')
+        q, pct = d['questions'], d['passing_pct']
+        if q is not None and (not isinstance(q, int) or isinstance(q, bool) or q < 1):
+            _fail(f'{name}: {code} questions must be a whole number or null')
+        if pct is not None and (not isinstance(pct, int) or isinstance(pct, bool) or not 1 <= pct <= 100):
+            _fail(f'{name}: {code} passing_pct must be a whole percent or null')
+        if d['official_page'] is not None and not str(d['official_page']).startswith('https://'):
+            _fail(f'{name}: {code} official_page must be an https link')
+        for k, v in d.items():
+            vals = v if isinstance(v, list) else [v]
+            if any(isinstance(t, str) and not t.isascii() for t in vals):
+                _fail(f'{name}: {code} {k} has non-ASCII characters')
+    return states
+
+
 def load(content_dir, data_dir, credential_keys):
     """Read and check content/fields.json. Returns (fields, exams); each exam carries its loaded
     questions ('qs') and, for state-run exams, 'states' {code: [questions]}."""
@@ -180,6 +219,15 @@ def load(content_dir, data_dir, credential_keys):
         if not str(x['source_url']).startswith('https://'):
             _fail(f'exam {x["slug"]}: source_url must be an https link')
         x = dict(x, live=bool(x.get('live')), page=x['slug'] + '-practice-test.html')
+        if x.get('state_facts'):
+            if x['kind'] != 'state-run':
+                _fail(f'exam {x["slug"]}: state_facts is for state-run exams only')
+            share = x.get('national_share')
+            if not isinstance(share, int) or isinstance(share, bool) or not 0 <= share <= 100:
+                _fail(f'exam {x["slug"]}: state_facts needs national_share, a whole percent from 0 to 100')
+            x['state_facts'] = load_state_facts(content_dir, x)
+        elif 'national_share' in x:
+            _fail(f'exam {x["slug"]}: national_share only applies with state_facts')
         x['functions'] = _functions(x)
         x['qs'] = load_general(data_dir, x)
         x['states'] = load_states(data_dir, x)

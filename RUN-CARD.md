@@ -34,6 +34,8 @@ instead of reading the bank CSVs.
 | P&C state wave N | `pc-wave-N-<ST-ST-ST>` | `PC_Wave_N_<ST-ST-ST>.csv` |
 | Real estate national batch N | `re-general-N` | `RE_General_N.csv` |
 | Real estate state wave N | `re-wave-N-<ST-ST>` | `RE_Wave_N_<ST-ST>.csv` (see `docs/workflow/real-estate.md`) |
+| Driver permit national batch N | `dp-general-N` | `DP_General_N.csv` |
+| Driver permit state wave N | `dp-wave-N-<st-st>` | `DP_Wave_N_<ST-ST>.csv` (see `docs/workflow/drivers-permit.md`) |
 | Flashcard batch / wave | `fc-lh-N`, `fc-pc-wave-N-<ST-ST>`, ... | `FC_LH_N.csv`, ... (see `docs/workflow/flashcards.md`) |
 
 State wave headers (exact, this order): `ID, State, Topic, Question,

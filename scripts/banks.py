@@ -11,6 +11,8 @@ Incoming file names (in incoming/) decide which exam a file belongs to:
   - P&C state wave:               PC_Wave_N_<ST-ST-ST>.csv
   - Real estate national batch:   RE_General_N.csv
   - Real estate state wave:       RE_Wave_N_<ST-ST>.csv
+  - Driver permit national batch: DP_General_N.csv
+  - Driver permit state wave:     DP_Wave_N_<ST-ST>.csv
 Flashcard files start with "FC_" and are handled by scripts/cards.py (decks
 are registered at the bottom of this file).
 A file whose name starts with "<PREFIX>_" for a prefix below belongs to that
@@ -40,6 +42,13 @@ NASAA_HEADERS = SECURITIES_HEADERS + ['Exams']
 RE_OUTLINE_HEADERS = ['Pearson Section', 'PSI Section']
 RE_GENERAL_HEADERS = SECURITIES_HEADERS + RE_OUTLINE_HEADERS
 RE_STATE_HEADERS = STATE_HEADERS + RE_OUTLINE_HEADERS
+# Driver permit (setup #1163, master #1161): sourced banks plus an optional sign image (#1164).
+# Image is a file name in site/static/q-img/ or blank; a row with an Image must have Image Alt.
+DP_IMAGE_HEADERS = ['Image', 'Image Alt']
+DP_GENERAL_HEADERS = SECURITIES_HEADERS + DP_IMAGE_HEADERS
+DP_STATE_HEADERS = STATE_HEADERS + DP_IMAGE_HEADERS
+# National Section values; the same codes are the exam's sections in site/content/fields.json.
+DP_SECTIONS = ('Regulatory signs', 'Warning and guide signs', 'Signals and markings', 'Safe driving')
 GENERAL_HEADERS = ['ID', 'Batch', 'Line', 'Section', 'Question', 'Choice A',
                    'Choice B', 'Choice C', 'Choice D', 'Answer', 'Explanation']
 
@@ -100,6 +109,19 @@ EXAMS['RE'] = {
     # National rows must carry both outline tags; state rows must leave them blank.
     'outline': {'Pearson Section': tuple(RE_PEARSON), 'PSI Section': tuple(RE_PSI)},
 }
+EXAMS['DP'] = {
+    'name': 'Drivers Permit', 'state_bank': 'DP_State_Questions.csv', 'general_bank': 'DP_General_Bank.csv',
+    # State IDs look like DP-CA-001; national IDs look like DP-001
+    'state_id': re.compile(r'^DP-([A-Z]{2})-(\d{3})$'),
+    'state_id_example': 'DP-CA-001',
+    'state_id_fmt': 'DP-{st}-{n:03d}',
+    'lines': {'Drivers Permit': 'DP'}, 'general_id': re.compile(r'^(DP)-(\d{3})$'),
+    'headers': DP_GENERAL_HEADERS, 'state_headers': DP_STATE_HEADERS,
+    # File names: incoming/DP_General_N.csv and incoming/DP_Wave_N_<ST-ST>.csv
+    'general_file': r'DP_General_[1-9]\d*\.csv', 'state_file': r'DP_Wave_[1-9]\d*_[A-Z]{2}(?:-[A-Z]{2})*\.csv',
+    'sections': DP_SECTIONS,
+    'images': True,  # optional Image / Image Alt columns (#1164)
+}
 GENERAL_ID = re.compile(r'^([A-Z])-(\d{3})$')
 
 
@@ -135,6 +157,7 @@ def all_banks():
 #   General deck batch N:  FC_LH_N.csv, FC_PC_N.csv, FC_SEC_N.csv
 #   State deck wave N:     FC_LH_Wave_N_<ST-ST>.csv, FC_PC_Wave_N_<ST-ST>.csv
 #   Real estate:           FC_RE_N.csv, FC_RE_Wave_N_<ST-ST>.csv (IDs FC-RE-001, FC-RE-TX-001)
+#   Driver permit:         FC_DP_N.csv, FC_DP_Wave_N_<ST-ST>.csv (IDs FC-DP-001, FC-DP-CA-001)
 # Every future exam ships with its flashcards at launch: a new insurance
 # exam adds a CARD_DECKS entry in its setup PR; a new securities exam adds
 # its tag to SEC_CARD_EXAMS (cards share one securities bank).
@@ -158,6 +181,9 @@ CARD_DECKS = {
     'RE': {'name': 'Real Estate', 'exam': 'RE', 'bank': 'RE_Cards.csv',
            'state_bank': 'RE_State_Cards.csv', 'id_prefix': 'FC',
            'lines': {'Real Estate': 'RE'}},
+    'DP': {'name': 'Drivers Permit', 'exam': 'DP', 'bank': 'DP_Cards.csv',
+           'state_bank': 'DP_State_Cards.csv', 'id_prefix': 'FC',
+           'lines': {'Drivers Permit': 'DP'}},
     # One shared securities term bank. Each row's Exams cell lists the exams
     # it applies to with that exam's outline section, e.g. "S6=F3; SIE=2".
     'SEC': {'name': 'Securities', 'exam': None, 'bank': 'SEC_Cards.csv',

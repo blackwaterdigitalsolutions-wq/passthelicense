@@ -33,6 +33,8 @@ class Picker(unittest.TestCase):
         self.assertEqual(self.slow('incoming/SIE_General_2.csv'), ['test_sie.py'])
         self.assertEqual(self.slow('incoming/S7_General_1.csv'), ['test_s7.py', 'test_s7_site.py'])
         self.assertEqual(self.slow('incoming/NASAA_General_4.csv'), ['test_nasaa.py'])
+        self.assertEqual(self.slow('incoming/DP_Wave_1_CA.csv', 'site/content/permit_exams.json'), ['test_dp.py'])
+        self.assertEqual(self.slow('incoming/FC_DP_1.csv'), ['test_cards.py', 'test_dp.py'])
 
     def test_cards(self):
         self.assertEqual(self.slow('incoming/FC_LH_1.csv'), ['test_cards.py'])

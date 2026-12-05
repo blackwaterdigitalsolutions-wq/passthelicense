@@ -24,7 +24,55 @@
       "credential": null,
       "note": "National portion plus your state",
       "legacy": "real-estate"
+    },
+    {
+      "slug": "transportation",
+      "name": "Transportation",
+      "icon": "truck",
+      "credential": null,
+      "note": "Driving tests run by your state"
     }
   ],
-  "exams": []
+  "exams": [
+    {
+      "slug": "drivers-permit",
+      "field": "transportation",
+      "name": "Driver's Permit",
+      "desc": "The written knowledge test for a learner's permit: road signs and markings plus your state's driving rules.",
+      "kind": "state-run",
+      "prefix": "DP",
+      "bank": "DP_General_Bank.csv",
+      "state_bank": "DP_State_Questions.csv",
+      "sections": {
+        "Regulatory signs": {
+          "name": "Regulatory signs",
+          "count": 3
+        },
+        "Warning and guide signs": {
+          "name": "Warning and guide signs",
+          "count": 3
+        },
+        "Signals and markings": {
+          "name": "Signals and markings",
+          "count": 2
+        },
+        "Safe driving": {
+          "name": "Safe driving",
+          "count": 2
+        }
+      },
+      "facts": {
+        "questions": 40,
+        "state_questions": 30,
+        "minutes": "Set by each state",
+        "passing_score": "Set by each state",
+        "vendor": "Your state's driver licensing agency"
+      },
+      "source_url": "https://mutcd.fhwa.dot.gov/kno_11th_Editionr1.htm",
+      "state_facts": "permit_exams.json",
+      "national_share": 25,
+      "live": false,
+      "_note": "Setup #1163, master #1161. Hidden until launch #1205. Each state's own count and passing score come from permit_exams.json (research #1162); facts above are the fallback practice set (40 questions, 25 percent signs and safety) for a state with no published count. National sections follow the MUTCD (source_url)."
+    }
+  ]
 }

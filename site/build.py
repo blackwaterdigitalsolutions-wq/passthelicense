@@ -303,6 +303,8 @@ def hub_by_field(items, field_of, render, grid='exams', tag='div'):
                     f'<h2 class="hub-field-h" id="hub-{f["slug"]}">{field_icon(f["icon"], 22)}{e(f["name"])}</h2>'
                     f'<{tag} class="{grid}">' + ''.join(render(x) for x in mine) + f'</{tag}></section>')
     return out
+# Banks owned by registry exams (content/fields.json); never read as insurance rows.
+_REGISTRY_BANKS = {x[k] for x in load_json('fields.json').get('exams', []) for k in ('bank', 'state_bank') if x.get(k)}
 GEN, STATEQ, HIDDEN, SKIPPED = [], [], [], []
 APPLICABILITY = json.load(open(os.path.join(DATA, 'state_applicability.json'), encoding='utf-8'))
 STATE_ROWS = {}
@@ -314,6 +316,8 @@ for path in sorted(glob.glob(os.path.join(DATA, '*.csv'))):
         continue  # flashcard banks (#450) are not questions; the flashcard build reads them
     if name.startswith('RE_'):
         continue  # real estate banks (#898) are never read as insurance rows; the section stays hidden until launch #919
+    if name in _REGISTRY_BANKS:
+        continue  # shared-engine exam banks (content/fields.json, e.g. driver permit #1163) are read by fields.py
     if name in SKIP_FILES:
         SKIPPED.append(name); continue
     rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
@@ -2248,7 +2252,33 @@ def _reg_rail(x, f, p):
     if x['kind'] == 'state-run':
         out += f'<p class="rail-plan"><a href="{p}{x["page"]}#states">All states for {e(x["name"])}</a></p>'
     return out
-def _reg_facts(x, state_name=''):
+def _reg_state_facts(x, c):
+    """This state's own exam facts (#1163), or None when the exam has no state_facts file or no state."""
+    return (x.get('state_facts') or {}).get(c) if c else None
+def _reg_split(x, total):
+    """(national, state) question counts for a state's full exam of `total` questions (#1163)."""
+    nat = int(total * x['national_share'] / 100 + 0.5)  # round half up
+    return nat, total - nat
+def _reg_scale(fns, n):
+    """Scale section counts to add up to n, largest remainder first (ties go to the earlier section)."""
+    total = sum(v['count'] for v in fns.values()) or 1
+    raw = {k: n * v['count'] / total for k, v in fns.items()}
+    out = {k: int(v) for k, v in raw.items()}
+    for k in sorted(raw, key=lambda k: (raw[k] - out[k], -list(raw).index(k)), reverse=True)[:n - sum(out.values())]:
+        out[k] += 1
+    return out
+def _reg_facts(x, state_name='', c=None):
+    sf = _reg_state_facts(x, c)
+    if x.get('state_facts') and not c:  # hub page of a per-state exam: every number is set by the state
+        rows = [('Questions', 'Set by each state'), ('Time', 'Set by each state'), ('Passing score', 'Set by each state'),
+                ('Test given by', str(x['facts']['vendor']))]
+        return ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
+    if sf:
+        rows = [('Questions', f"{sf['questions']}" if sf['questions'] else 'Not published by the state'),
+                ('Time', sf['time_limit'] or 'Not stated by the state'),
+                ('Passing score', sf['passing'] or 'Not published by the state'),
+                ('Test given by', sf['agency'] or str(x['facts']['vendor']))]
+        return ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
     fa = x['facts']
     rows = [('Questions', f"{fa['questions']} scored" + (f", including {fa['state_questions']} on {state_name or 'state'} law" if x['kind'] == 'state-run' else '')),
             ('Time', _reg_minutes(fa['minutes']) if isinstance(fa['minutes'], int) else str(fa['minutes'])),
@@ -2258,15 +2288,24 @@ def _reg_facts(x, state_name=''):
 def _reg_spec(x, state=None):
     fns = {k: dict(v) for k, v in x['functions'].items()}
     total = sum(v['count'] for v in fns.values())
+    sf = _reg_state_facts(x, state[0]) if state else None
+    if sf and sf['questions']:  # the state's own exam size (#1163): national share from the general sections
+        nat, st_n = _reg_split(x, sf['questions'])
+        for k, v in _reg_scale(fns, nat).items():
+            fns[k]['count'] = v
+        fns = {k: v for k, v in fns.items() if v['count']}
+        total = nat
     if state:
         c, qs = state
         topics = list(dict.fromkeys(q['sec'] for q in qs))
-        n = min(x['facts']['state_questions'], len(qs))
+        n = min(st_n if sf and sf['questions'] else x['facts']['state_questions'], len(qs))
         fns[f'{STATE_NAMES[c]} state portion'] = {'name': f'{STATE_NAMES[c]} state portion', 'count': n, 'keys': topics, 'line': f'{STATE_NAMES[c]} law'}
         total += n
     passing = x['facts']['passing_score'] if isinstance(x['facts']['passing_score'], (int, float)) else ''
+    if sf and sf['passing_pct']:
+        passing = sf['passing_pct']
     return {'name': x['name'], 'questions': total, 'minutes': x['facts']['minutes'] if isinstance(x['facts']['minutes'], int) else round(total * 1.5),
-            'passing_score': passing, 'functions': fns, 'source_url': x['source_url'], 'section_label': 'section',
+            'passing_score': passing, 'functions': fns, 'source_url': (sf or {}).get('official_page') or x['source_url'], 'section_label': 'section',
             'official_note': 'This practice result is not an official result or a guarantee of passing.'}
 def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, state_block, title, desc, state=None):
     p = '../' * path.count('/')
@@ -2277,11 +2316,13 @@ def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, s
             f'data-securities="{e(json.dumps(spec, separators=(",", ":")))}" data-title="Build your practice test">'
             '<p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
             '<noscript><p class="note">Turn on JavaScript to take the practice test.</p></noscript></div>')
-    fn = ''.join(f'<div class="fn">{e(v["name"])}<span>{v["count"]} on the exam, {plural(sum(q["sec"] == k for q in x["qs"]), "practice question")}</span></div>'
+    fn = ''.join(f'<div class="fn">{e(v["name"])}<span>' +
+                 ('' if x.get('state_facts') else f'{v["count"]} on the exam, ') +  # per-state exams (#1163): counts vary by state
+                 f'{plural(sum(q["sec"] == k for q in x["qs"]), "practice question")}</span></div>'
                  for k, v in x['functions'].items())
     name = e(x['name'] if not state else f'{STATE_NAMES[state]} {x["name"]}')
-    blocks = (f'<section class="block narrow" id="exam-facts"><h2>{name} at a glance</h2><dl class="facts glance">{_reg_facts(x, STATE_NAMES.get(state, ""))}</dl>'
-              f'<p class="note">Exam facts from the <a href="{e(x["source_url"])}" target="_blank" rel="noopener">official exam page</a>. '
+    blocks = (f'<section class="block narrow" id="exam-facts"><h2>{name} at a glance</h2><dl class="facts glance">{_reg_facts(x, STATE_NAMES.get(state, ""), state)}</dl>'
+              f'<p class="note">Exam facts from the <a href="{e(spec["source_url"])}" target="_blank" rel="noopener">official exam page</a>. '
               'Always confirm with the exam provider before you test.</p></section>'
               '<section class="block narrow" id="sections"><h2>What the exam covers</h2>'
               '<p class="sub">A full practice exam takes as many questions from each part as the real exam scores.</p>'

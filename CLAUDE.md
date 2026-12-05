@@ -51,6 +51,10 @@ Short version:
   batches `incoming/RE_General_N.csv` on `re-general-N`, state waves `incoming/RE_Wave_N_<ST-ST>.csv`
   on `re-wave-N-<ST-ST>`, cards `FC_RE_...`. National rows carry both a Pearson and a PSI outline
   section. Full rules in `docs/workflow/real-estate.md`.
+- Driver permit (master plan #1161): first exam on the shared engine (`site/content/fields.json`).
+  Banks `DP_General_Bank.csv` / `DP_State_Questions.csv`; national batches `incoming/DP_General_N.csv`
+  on `dp-general-N`, state waves `incoming/DP_Wave_N_<ST-ST>.csv` on `dp-wave-N-<st-st>`, cards
+  `FC_DP_...`. Per-state facts in `site/content/permit_exams.json`. Rules in `docs/workflow/drivers-permit.md`.
 - No cap on open wave or content pull requests (Trevor, 2026-11-30).
 - Checks skip draft PRs (saves Actions minutes). If you will keep pushing
   to a PR after opening it, open it as a draft and mark it ready when done.

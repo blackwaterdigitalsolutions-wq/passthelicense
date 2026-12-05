@@ -185,6 +185,8 @@ Series 6 sourced general banks and publishing gates: see
 `docs/workflow/sie.md` (setup #568; master #44), including reviewed existing-card tag updates.
 Real estate: `docs/workflow/real-estate.md` (setup #898; master #846). Files `RE_General_N.csv`,
 `RE_Wave_N_<ST-ST>.csv`, `FC_RE_N.csv`; branches `re-general-N`, `re-wave-N-<ST-ST>`, `fc-re-N`.
+Driver permit: `docs/workflow/drivers-permit.md` (setup #1163; master #1161). Files `DP_General_N.csv`,
+`DP_Wave_N_<ST-ST>.csv`, `FC_DP_N.csv`; branches `dp-general-N`, `dp-wave-N-<st-st>`, `fc-dp-N`.
 
 - Checks do not run on draft PRs, so in-progress pushes cost no Actions
   minutes. If you will keep pushing to a PR after opening it, open it as a
