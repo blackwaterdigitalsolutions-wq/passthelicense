@@ -501,6 +501,97 @@
      "count": 45
     }
    }
+  },
+  {
+   "slug": "series-24",
+   "name": "Series 24",
+   "prefix": "S24",
+   "flashcards_live": false,
+   "bank": "S24_Bank.csv",
+   "line": "Series 24",
+   "live": false,
+   "desc": "Independent practice for the general securities principal registration.",
+   "questions": 150,
+   "minutes": 225,
+   "passing_score": 70,
+   "unscored": 10,
+   "corequisite": "SIE plus a representative exam such as the Series 7",
+   "verified": "2026-12-04",
+   "source_url": "https://www.finra.org/registration-exams-ce/qualification-exams/series24",
+   "outline_url": "https://www.finra.org/sites/default/files/Series_24_Outline.pdf",
+   "fee": "$235",
+   "sponsorship": "Required. Association with and sponsorship by a FINRA member firm or other applicable SRO member firm.",
+   "registration_note": "Passing exams alone does not authorize securities business. The principal registration depends on your corequisite registrations, and firm association applies.",
+   "functions": {
+    "F1": {
+     "name": "Supervision of registration and personnel",
+     "short": "Registration and Personnel",
+     "count": 9,
+     "blurb": "Review broker-dealer and branch registration filings, hiring and background checks, Forms U4 and U5, heightened supervision and continuing education."
+    },
+    "F2": {
+     "name": "Supervision of general broker-dealer activities",
+     "short": "Broker-Dealer Activities",
+     "count": 45,
+     "blurb": "Study written supervisory procedures, inspections and testing, associated person conflicts and outside activities, compensation rules, product review, complaints and discipline, books and records, and financial responsibility."
+    },
+    "F3": {
+     "name": "Supervision of retail and institutional customer activities",
+     "short": "Customer Activities",
+     "count": 32,
+     "blurb": "Practice account approval, customer identification and anti-money laundering, privacy and identity theft rules, communications with the public, and supervising recommendations, markups and disclosures."
+    },
+    "F4": {
+     "name": "Supervision of trading and market making",
+     "short": "Trading and Market Making",
+     "count": 32,
+     "blurb": "Cover order handling, market making, Regulation SHO and NMS, best execution, prohibited trading, confirmations and settlement, and trade reporting."
+    },
+    "F5": {
+     "name": "Supervision of investment banking and research",
+     "short": "Investment Banking and Research",
+     "count": 32,
+     "blurb": "Review public and private offerings, underwriting terms, new issue rules, offering communications, and research report and analyst rules."
+    }
+   },
+   "faqs": [
+    {
+     "q": "Who can take the Series 24?",
+     "a": "Candidates must be associated with and sponsored by a FINRA member firm or another applicable SRO member firm. The exam assesses an entry-level principal.",
+     "source": "FINRA Series 24 exam page: Eligibility",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series24"
+    },
+    {
+     "q": "What do I need besides the Series 24?",
+     "a": "A corequisite exam. For the General Securities Principal registration that is the SIE plus the Series 7. Other principal registrations pair the Series 24 with exams such as the Series 57, 79, 82, 86/87 or 16.",
+     "source": "FINRA Series 24 exam page: Corequisites",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series24"
+    },
+    {
+     "q": "How many questions are on the Series 24 and how long do I get?",
+     "a": "There are 150 scored questions and 10 unidentified unscored pretest questions, for 160 total. You have 3 hours and 45 minutes. Our full practice set has 150 questions and omits the pretest items.",
+     "source": "FINRA Series 24 content outline, pages 4-5",
+     "url": "https://www.finra.org/sites/default/files/Series_24_Outline.pdf"
+    },
+    {
+     "q": "What score passes the Series 24?",
+     "a": "The passing score is 70. A raw practice percentage here is not an equivalent official score or a guarantee of passing.",
+     "source": "FINRA Series 24 content outline, page 5",
+     "url": "https://www.finra.org/sites/default/files/Series_24_Outline.pdf"
+    },
+    {
+     "q": "How is the full practice exam weighted?",
+     "a": "It draws 9 questions from F1, 45 from F2 and 32 each from F3, F4 and F5, following FINRA's outline. If any function has too few verified questions, a full weighted set is unavailable; use a shorter practice set instead.",
+     "source": "FINRA Series 24 content outline, page 4",
+     "url": "https://www.finra.org/sites/default/files/Series_24_Outline.pdf"
+    },
+    {
+     "q": "Does the Series 24 cover options or municipal securities?",
+     "a": "No. FINRA says the general securities principal qualification does not cover municipal securities or options. Those have their own principal exams.",
+     "source": "FINRA Series 24 exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series24"
+    }
+   ]
   }
  ],
  "securities_outlines": {
@@ -554,6 +645,16 @@
     "II": "Investment Vehicle Characteristics",
     "III": "Client/Customer Investment Recommendations and Strategies",
     "IV": "Laws, Regulations, and Guidelines Including Prohibition on Unethical Business Practice"
+   }
+  },
+  "S24": {
+   "name": "Series 24",
+   "sections": {
+    "F1": "Supervision of registration and personnel",
+    "F2": "Supervision of general broker-dealer activities",
+    "F3": "Supervision of retail and institutional customer activities",
+    "F4": "Supervision of trading and market making",
+    "F5": "Supervision of investment banking and research"
    }
   }
  }

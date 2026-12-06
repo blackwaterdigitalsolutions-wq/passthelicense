@@ -37,8 +37,9 @@ SLOW = {
     'LH': [], 'Wave': [], 'PC': [], 'S6': [],
     'SIE': ['test_sie.py'],
     'S7': ['test_s7.py', 'test_s7_site.py'],
+    'S24': ['test_s24.py'],
     'NASAA': ['test_nasaa.py'],
-    'SEC': ['test_sie.py', 'test_s7.py', 'test_nasaa.py'],
+    'SEC': ['test_sie.py', 'test_s7.py', 'test_nasaa.py', 'test_s24.py'],
     'RE': ['test_re.py'],
     'DP': ['test_dp.py'],
     'CARDS': ['test_cards.py'],
@@ -46,7 +47,7 @@ SLOW = {
     'NONE': [],
 }
 
-ALL_SLOW = ['test_sie.py', 'test_s7.py', 'test_s7_site.py', 'test_nasaa.py', 'test_re.py', 'test_dp.py', 'test_ad_slots.py',
+ALL_SLOW = ['test_sie.py', 'test_s7.py', 'test_s7_site.py', 'test_s24.py', 'test_nasaa.py', 'test_re.py', 'test_dp.py', 'test_ad_slots.py',
             'test_cards.py', 'test_cheat_topics.py', 'test_exam_page.py']
 
 # Data files and how to find their topic. Anything else is code and runs everything.

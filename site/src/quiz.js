@@ -19,7 +19,18 @@
   var STATE_SHARE=0.25; // share of a mixed exam that comes from state law (real exams run about 20-30%)
   var STATES=window.STATES||{};
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  // Question images (#1164): a sign or figure shown above the question. File names are checked at build time
+// (lower-case letters, digits and dashes); the pattern here keeps a bad value from ever reaching src.
+var IMG_OK=/^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|webp)$/;
+function imgSrc(q){return q&&q.img&&IMG_OK.test(q.img)?'/assets/q-img/'+q.img:'';}
+function imgHtml(q){var u=imgSrc(q);return u?'<figure class="qimg"><img src="'+u+'" alt="'+esc(q.alt||'')+'" width="160" height="160" loading="lazy" decoding="async"></figure>':'';}
+function showImg(fig,q){
+  if(!fig)return;var u=imgSrc(q),im=fig.querySelector('img');
+  fig.hidden=!u;
+  if(u){if(im.getAttribute('src')!==u)im.setAttribute('src',u);im.alt=q.alt||'';}
+  else{im.removeAttribute('src');im.alt='';}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function safeUrl(u){return /^https?:\/\//i.test(String(u||''))?u:'';}
   // Block protocol-relative URLs starting with // or /\ (which browsers normalize to //, leading to open redirect / bypass)
   function safeHref(u){var str=String(u||'').trim();return /^(\/(?![\\\/])|(?:\.\.\/)+|(?:\.\/)+|https?:\/\/|#)/i.test(str)?u:'#';}
@@ -104,7 +115,7 @@
   // History v2 (issue #237) stays on-device. Compare the same selected lines,
   // actual general/state counts, total size and timer limit, never just an exam family.
   var HKEY='ptl-history';
-  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty'],'series-6':['Series 6'],'sie':['SIE'],'series-7':['Series 7'],'series-63':['Series 63'],'series-65':['Series 65'],'series-66':['Series 66']};
+  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty'],'series-6':['Series 6'],'sie':['SIE'],'series-7':['Series 7'],'series-63':['Series 63'],'series-65':['Series 65'],'series-66':['Series 66'],'series-24':['Series 24']};
   function loadHist(){try{var a=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&typeof x.exam==='string'&&typeof x.d==='string'&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}).slice(-20):[];}catch(e){return [];}}
   function saveHist(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(-20)));}catch(e){}}
   function clearHist(exam){
@@ -455,7 +466,7 @@
           '<div class="cells" data-r="cells"></div><p class="warn" data-r="gridwarn" hidden></p>'+
           '<div class="actions"><button type="button" class="btn" data-act="submit">Submit exam</button><button type="button" class="btn ghost" data-act="backq">Back to question</button></div></div>'+
         '<div data-r="qpane">'+
-          '<div class="card"><div class="qsec" data-r="sec" id="'+qid+'-topic"></div><p class="qtext" data-r="text" id="'+qid+'" role="heading" aria-level="2" tabindex="-1" aria-describedby="'+qid+'-position '+qid+'-topic"></p><div class="choices" data-r="choices" role="radiogroup" aria-labelledby="'+qid+'" aria-describedby="'+qid+'-help"></div><div class="explain" data-r="explain" role="status" hidden></div></div>'+
+          '<div class="card"><div class="qsec" data-r="sec" id="'+qid+'-topic"></div><figure class="qimg" data-r="img" hidden><img alt="" width="160" height="160" decoding="async"></figure><p class="qtext" data-r="text" id="'+qid+'" role="heading" aria-level="2" tabindex="-1" aria-describedby="'+qid+'-position '+qid+'-topic"></p><div class="choices" data-r="choices" role="radiogroup" aria-labelledby="'+qid+'" aria-describedby="'+qid+'-help"></div><div class="explain" data-r="explain" role="status" hidden></div></div>'+
           '<div class="qtools" data-r="tools" hidden><button type="button" class="flagbtn" data-act="flag" aria-pressed="false">Flag for review</button><button type="button" class="linkbtn" data-act="grid">See all questions</button></div>'+
           '<div class="qnav"><button type="button" class="btn ghost" data-act="prev">Back</button><button type="button" class="btn" data-act="next">Next</button></div>'+
           '<div class="hintwrap"><button type="button" class="linkbtn hintbtn" data-act="kbd" data-r="kbdbtn" aria-expanded="false" aria-controls="'+qid+'-help">Keyboard shortcuts</button>'+
@@ -873,6 +884,7 @@
         r('count').textContent='Question '+(run.i+1)+' of '+n;
         r('sec').textContent=label(q);
         r('text').textContent=q.q;
+        showImg(r('img'),q);
         r('choices').innerHTML=it.choices.map(function(c,k){
           return '<button type="button" role="radio" class="choice" data-k="'+k+'"><span class="k">'+L[k]+'</span><span>'+esc(c)+'</span></button>';
         }).join('');
@@ -942,7 +954,7 @@
       r('review-summary').textContent='Showing '+items.length+' of '+qs.length+' questions'+(showAll?' in the order you took them.':' you missed or left unanswered.');
       r('review').innerHTML=items.map(function(x){
         var q=x.src,position=qs.indexOf(x)+1;
-        return '<li class="ritem" value="'+position+'"><h4 class="rq">Question '+position+': '+esc(q.q)+'</h4>'+
+        return '<li class="ritem" value="'+position+'"><h4 class="rq">Question '+position+': '+esc(q.q)+'</h4>'+imgHtml(q)+
           '<div class="ra'+(x.pick===x.answer?' correct':'')+'">Your answer: '+(x.pick===null?'No answer':L[x.pick]+'. '+esc(x.choices[x.pick]))+'</div>'+
           '<div class="rc">Correct answer: '+L[x.answer]+'. '+esc(x.choices[x.answer])+'</div>'+
           '<p class="re">'+esc(q.e)+'</p>'+
