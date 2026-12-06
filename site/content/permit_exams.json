@@ -287,12 +287,13 @@
    "manual_edition": null,
    "languages": "26 languages including English and ASL (list on exam page)",
    "online_test": "No at-home test; computer test at DMV customer service centers or participating high schools (Remote Testing in Schools); oral exam on request",
-   "retake_rules": "Under 18: wait 15 days after a failure; 18+: once per day; after 3 failures must complete the classroom portion of a Virginia-approved driver training school",
+   "retake_rules": "Under 18: wait 15 days after a failure; 18+: once per day; after 3 failures must complete the classroom portion of a Virginia-approved driver training school; road skills test: wait 2 days after a failure, once per business day; after 3 road test failures must complete in-vehicle driver education",
    "official_page": "https://www.dmv.virginia.gov/licenses-ids/exams/know-exam",
    "sources": [
     "https://www.dmv.virginia.gov/licenses-ids/exams/know-exam",
     "https://www.dmv.virginia.gov/licenses-ids/learners/apply",
-    "https://www.dmv.virginia.gov/sites/default/files/forms/dmv39.pdf"
+    "https://www.dmv.virginia.gov/sites/default/files/forms/dmv39.pdf",
+    "https://www.dmv.virginia.gov/licenses-ids/learners/restrictions"
    ],
    "gaps": "Manual edition: no printed date in dmv39.pdf (PDF metadata April 2026 only); confirm at https://www.dmv.virginia.gov/sites/default/files/forms/dmv39.pdf. Time limit not stated."
   },
@@ -316,9 +317,10 @@
    "sources": [
     "https://dol.wa.gov/driver-licenses-and-permits/driver-training-and-testing/do-i-need-take-test",
     "https://dol.wa.gov/driver-licenses-and-permits/get-your-first-license-or-permit/get-your-learner-permit",
-    "https://dol.wa.gov/media/pdf/4740/washington-state-driver-guide-plain-textpdf/download?inline="
+    "https://dol.wa.gov/media/pdf/4740/washington-state-driver-guide-plain-textpdf/download?inline=",
+    "https://apps.leg.wa.gov/rcw/default.aspx?cite=46.61.400"
    ],
-   "gaps": "Exact retake waiting period not stated (check WAC 308-104 or https://dol.wa.gov/driver-licenses-and-permits/driver-training-and-testing/do-i-need-take-test). Time limit not stated. Night-hours wording in guide was truncated in fetch ('10 hours of ...'); confirm 10 night hours in the Driver Guide."
+   "gaps": "Exact retake waiting period not stated (check WAC 308-104 or https://dol.wa.gov/driver-licenses-and-permits/driver-training-and-testing/do-i-need-take-test). Time limit not stated. 10 night hours confirmed in Driver Guide section 1.8 (Dec 2026)."
   },
   "AZ": {
    "name": "Arizona",
