@@ -129,19 +129,21 @@
    "passing": "80% of a minimum of 35 questions",
    "passing_pct": 80,
    "time_limit": null,
-   "min_permit_age": null,
-   "gdl_summary": null,
+   "min_permit_age": "15 (enrolled in, or within 30 days of starting, approved driver education); 17 years 3 months without driver education",
+   "gdl_summary": "Under 18: hold permit at least 9 months with no convictions; 50 hours supervised driving, 10 at night, with a licensed driver 21+ who has 1 year of experience; driver education 30 hours class plus 6 hours behind the wheel; ages 18-20 without driver education take a 6-hour adult course",
    "manual_title": "Illinois Rules of the Road",
    "manual_url": "https://www.ilsos.gov/content/dam/publications/pdf_publications/dsd_a112.pdf",
-   "manual_edition": "2026 (per document title in search results; not opened)",
+   "manual_edition": "2026 (DSD A 112.47, July 2026)",
    "languages": "English and any other languages deemed necessary by the Secretary of State",
    "online_test": null,
-   "retake_rules": "Rule only bars retakes for 30 days after cheating; general retake rule not stated",
+   "retake_rules": "Three attempts per exam within 1 year of paying the application fee; cheating fails the exam and bars retesting for 30 days",
    "official_page": "https://www.ilga.gov/commission/jcar/admincode/092/092010300000800R.html",
    "sources": [
-    "https://www.ilga.gov/commission/jcar/admincode/092/092010300000800R.html"
+    "https://www.ilga.gov/commission/jcar/admincode/092/092010300000800R.html",
+    "https://www.ilsos.gov/departments/drivers/teen-driver-safety/gdl.html",
+    "https://www.ilsos.gov/content/dam/publications/pdf_publications/dsd_a112.pdf"
    ],
-   "gaps": "ilsos.gov and ilga.gov statute pages blocked automated fetch. Verify: minimum permit age (625 ILCS 5/6-103, 6-107; https://www.ilsos.gov/departments/drivers/driver-education/instructpermit.html), GDL holding period and supervised hours (https://www.ilsos.gov/departments/drivers/teen-driver-safety/gdl.html), manual edition (open dsd_a112.pdf), actual question count used (rule says minimum 35), signs portion, languages offered, retake rules."
+   "gaps": "Question count still from the administrative rule (minimum 35); the manual pages read (Ch. 2-4) do not state the count used. ilga.gov statute pages were unreachable (625 ILCS 5/6-103, 6-107). Not verified: signs portion, languages offered, online test, time limit."
   },
   "OH": {
    "name": "Ohio",
@@ -155,7 +157,7 @@
    "gdl_summary": "Under 18: hold TIPIC at least 6 months; 50 hours driving, at least 10 at night, plus driver education; ages 18-20 log 50 supervised hours",
    "manual_title": "Digest of Ohio Motor Vehicle Laws (Ohio Driver Manual)",
    "manual_url": "https://www.bmv.ohio.gov/forms-general.aspx",
-   "manual_edition": null,
+   "manual_edition": "HSY 7607 (4/23)",
    "languages": "Arabic, Chinese, English, French, Haitian Creole, Japanese, Russian, Somali, Spanish; ASL video",
    "online_test": "Yes, BMV Online Services from 15 1/2; under 19 needs supervising adult present; max two online attempts in six months",
    "retake_rules": "Wait at least 24 hours after failing; no limit on in-person attempts",
@@ -163,9 +165,10 @@
    "sources": [
     "https://bmv.ohio.gov/dl-gdl.aspx",
     "https://otso.ohio.gov/programs/ohio-driver-training/for-drivers/resources/ohio-digest-of-motor-vehicle-laws",
-    "https://publicsafety.ohio.gov/who-we-are/resources/digest_of_motor_vehicle_laws"
+    "https://publicsafety.ohio.gov/who-we-are/resources/digest_of_motor_vehicle_laws",
+    "https://dam.assets.ohio.gov/image/upload/publicsafety.ohio.gov/hsy7607.pdf"
    ],
-   "gaps": "Manual edition/form date not shown on the OTSO or ODPS pages; check the PDF linked from https://www.bmv.ohio.gov/forms-general.aspx. Time limit not stated."
+   "gaps": "Time limit not stated. Digest PDF is dated April 2023; check for a newer edition."
   },
   "GA": {
    "name": "Georgia",
