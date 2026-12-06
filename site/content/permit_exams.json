@@ -260,16 +260,17 @@
    "manual_edition": "2026 (pages marked Revised 4/2026)",
    "languages": "Written: English, Arabic, Chinese (Mandarin), French, Spanish, Korean, Polish, Portuguese, Russian, Japanese, Hindi, Albanian, Turkish; ASL per manual; oral tests in English and Spanish; MVC-arranged interpreter for other languages",
    "online_test": "No online option found; taken at MVC",
-   "retake_rules": null,
+   "retake_rules": "Knowledge test: retest after 7 days; road test: retest after 14 days. Steps must be finished within 2 years of getting the permit.",
    "official_page": "https://www.nj.gov/mvc/license/knowledgetest.htm",
    "sources": [
     "https://www.nj.gov/mvc/license/sample_knowledge_test.htm",
     "https://www.nj.gov/mvc/license/knowledgetest.htm",
     "https://www.nj.gov/mvc/pdf/license/STKResourceGuide2025.pdf",
     "https://www.nj.gov/mvc/about/manuals.htm",
-    "https://www.nj.gov/mvc/pdf/license/drivermanual.pdf"
+    "https://www.nj.gov/mvc/pdf/license/drivermanual.pdf",
+    "https://www.nj.gov/mvc/license/firstlic.htm"
    ],
-   "gaps": "Retake wait/limits and time limit not found on MVC pages or manual; check https://www.nj.gov/mvc/license/knowledgetest.htm or call MVC. Online test: none found (confirm)."
+   "gaps": "Time limit not found on MVC pages; check https://www.nj.gov/mvc/license/knowledgetest.htm or call MVC. Online test: none found (confirm). Retake waits are from https://www.nj.gov/mvc/license/firstlic.htm."
   },
   "VA": {
    "name": "Virginia",
