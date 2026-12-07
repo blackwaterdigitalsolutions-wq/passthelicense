@@ -638,9 +638,11 @@
           ["Form U4", "Application to register or transfer", "Firm verifies within 30 calendar days after filing"],
           ["U4 amendment", "Keeps registration information current", "Routine changes: 30 days after discovery"],
           ["Fingerprints", "Supplied promptly with the U4", "Missing after 30 days: generally inactive"],
-          ["Form U5", "Ends registration, full or partial", "Amend it when disclosure details change"],
+          ["Form U5", "Ends registration, full or partial", "Within 30 days of the end date, copy to the person; amend when details change"],
+          ["Regulatory Element", "Yearly CE for each registration held", "By December 31 each year"],
+          ["CE inactive", "Regulatory Element not done: no registered duties", "Terminated after two consecutive years"],
           ["Firm contacts", "Kept in FINRA Gateway", "30 days after a change; review 17 business days after year end"]
-        ], "cards": ["FC-SEC-429", "FC-SEC-428", "FC-SEC-432", "FC-SEC-448", "FC-SEC-430", "FC-SEC-434", "FC-SEC-435", "FC-SEC-433", "FC-SEC-705"]},
+        ], "cards": ["FC-SEC-429", "FC-SEC-428", "FC-SEC-432", "FC-SEC-448", "FC-SEC-430", "FC-SEC-434", "FC-SEC-435", "FC-SEC-433", "FC-SEC-705", "FC-SEC-801", "FC-SEC-804", "FC-SEC-439", "FC-SEC-805"]},
       {"type": "bars", "title": "How long records are kept", "label_width": 120, "caption": "Minimums. Six- and three-year SEC records stay easily accessible for the first two years; an inspection report is kept longer when the location's cycle is longer.",
         "items": [
           ["No other period set", 6, "Six years", "nav"],
@@ -655,8 +657,10 @@
           ["Carrying or clearing firm", "24 hours after falling below 150% of the minimum dollar requirement"],
           ["FOCUS report", "17 business days after each calendar quarter"],
           ["Office inspections", "OSJs yearly; other branches at least every three years"],
-          ["Compliance meeting, CEO certification", "Yearly"]
-        ], "cards": ["FC-SEC-710", "FC-SEC-711", "FC-SEC-714", "FC-SEC-699", "FC-SEC-700", "FC-SEC-704"]},
+          ["Compliance meeting, CEO certification", "Yearly"],
+          ["Rule 4530 event report", "30 calendar days after the firm knew or should have known"],
+          ["Quarterly complaint statistics", "15th day of the month after each calendar quarter"]
+        ], "cards": ["FC-SEC-710", "FC-SEC-711", "FC-SEC-714", "FC-SEC-699", "FC-SEC-700", "FC-SEC-704", "FC-SEC-802", "FC-SEC-803"]},
       {"type": "steps", "title": "The SAR clock", "points": [["Facts first detected", 0], ["30 days: file", 0.5], ["60 days total: latest", 1]], "shade": [1, 2], "shade_label": "Only if no suspect is identified", "caption": "A broker-dealer files a SAR within 30 calendar days of first detecting the facts. With no suspect identified it may take up to 30 more days, but never more than 60 in total.", "cards": ["FC-SEC-729", "FC-SEC-728"]},
       {"type": "table", "title": "Customer notices", "head": ["Item", "When"],
         "rows": [
