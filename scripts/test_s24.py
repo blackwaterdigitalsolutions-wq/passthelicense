@@ -58,9 +58,9 @@ class Series24(unittest.TestCase):
         self.assertIn('S24', banks.SEC_CARD_EXAMS)
         outlines = json.loads((ROOT / 'site/content/exams.json').read_text())['securities_outlines']
         self.assertEqual(set(outlines['S24']['sections']), set(d['functions']))
-        # Setup ships hidden; launch #1220 turns both flags on together.
-        self.assertFalse(d['live'])
-        self.assertFalse(d['flashcards_live'])
+        # Setup shipped hidden; launch #1220 turned both flags on together.
+        self.assertTrue(d['live'])
+        self.assertTrue(d['flashcards_live'])
 
     def test_pipeline_and_sources(self):
         self.assertEqual(self.validate(self.sample()), [])

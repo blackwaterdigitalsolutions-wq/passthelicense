@@ -506,10 +506,10 @@
    "slug": "series-24",
    "name": "Series 24",
    "prefix": "S24",
-   "flashcards_live": false,
+   "flashcards_live": true,
    "bank": "S24_Bank.csv",
    "line": "Series 24",
-   "live": false,
+   "live": true,
    "desc": "Independent practice for the general securities principal registration.",
    "questions": 150,
    "minutes": 225,
@@ -549,7 +549,7 @@
     },
     "F5": {
      "name": "Supervision of investment banking and research",
-     "short": "Investment Banking and Research",
+     "short": "Banking and Research",
      "count": 32,
      "blurb": "Review public and private offerings, underwriting terms, new issue rules, offering communications, and research report and analyst rules."
     }
