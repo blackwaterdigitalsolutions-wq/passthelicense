@@ -228,7 +228,7 @@ GEN_INDEX_EXAMS = {d['slug'] for d in _exams_json['exam_defs']}
 SECURITIES_DEFS = _exams_json.get('securities_defs', [])
 SECURITIES = [dict(d, qs=securities.load_bank(DATA, d), page=d['slug'] + '-practice-test.html') for d in SECURITIES_DEFS]
 # Exams whose practice, cards and glossary entries publish together: nothing shows until both flags are on.
-COUPLED_LAUNCH = {'S7', 'S24'}  # Series 7 (#654) and Series 24 (#1220)
+COUPLED_LAUNCH = {'S7', 'S24', 'S57'}  # Series 7 (#654), Series 24 (#1220) and Series 57 (#1346)
 LIVE_SECURITIES = [d for d in SECURITIES if d.get('live') and d['qs']
                    and (not (d['prefix'] in COUPLED_LAUNCH or d.get('shared_bank')) or d.get('flashcards_live'))]
 # Function study pages (issue #437): one per function once the exam is live and the function has at least
@@ -248,7 +248,7 @@ for _d in EXAM_DEFS:
 for _d in SECURITIES:
     _cs = flashcards.load_securities(DATA, 'SEC_Cards.csv', _d['prefix'], _d['functions'])
     _names = {k: f"{k}: {f['name']}" for k, f in _d['functions'].items()}
-    # SIE, Series 7 and Series 24 publish practice, cards and glossary together.
+    # SIE, Series 7, Series 24 and Series 57 publish practice, cards and glossary together.
     _card_live = bool(_d.get('flashcards_live') and (not (_d['prefix'] in COUPLED_LAUNCH | {'SIE'} or _d.get('shared_bank')) or _d in LIVE_SECURITIES))
     if (_d['prefix'] in COUPLED_LAUNCH or _d.get('shared_bank')) and not _card_live:
         continue  # Before launch these exams publish neither preview routes nor card assets.
@@ -2849,7 +2849,7 @@ if CHEAT_SHEETS:
 # and unlinked until the exam's `flashcards_live` flag is on (the launch switch, issue #473). The securities page
 # shows only live exams' cards once any securities exam is live.
 OUTLINES = _exams_json.get('securities_outlines', {})
-SEC_ORDER = list(OUTLINES) or ['SIE', 'S6', 'S7', 'S63', 'S65', 'S66', 'S24']
+SEC_ORDER = list(OUTLINES) or ['SIE', 'S6', 'S7', 'S63', 'S65', 'S66', 'S24', 'S57']
 def _sec_name(tag): return (OUTLINES.get(tag) or {}).get('name') or tag
 def _sec_label(tag, sec):
     nm = ((OUTLINES.get(tag) or {}).get('sections') or {}).get(sec)

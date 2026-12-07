@@ -592,6 +592,79 @@
      "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series24"
     }
    ]
+  },
+  {
+   "slug": "series-57",
+   "name": "Series 57",
+   "prefix": "S57",
+   "flashcards_live": false,
+   "bank": "S57_Bank.csv",
+   "line": "Series 57",
+   "live": false,
+   "desc": "Independent practice for the securities trader representative registration.",
+   "questions": 50,
+   "minutes": 105,
+   "passing_score": 70,
+   "unscored": 5,
+   "corequisite": "SIE",
+   "verified": "2026-12-07",
+   "source_url": "https://www.finra.org/registration-exams-ce/qualification-exams/series57",
+   "outline_url": "https://www.finra.org/sites/default/files/Series_57_Outline.pdf",
+   "fee": "$105",
+   "sponsorship": "Required. Association with and sponsorship by a FINRA member firm or other applicable SRO member firm.",
+   "registration_note": "Passing exams alone does not authorize securities business. The Securities Trader registration needs both the SIE and the Series 57, and firm association applies.",
+   "functions": {
+    "F1": {
+     "name": "Trading activities",
+     "short": "Trading Activities",
+     "count": 41,
+     "blurb": "Practice market maker status, order types, market access controls, clearly erroneous trades, display and trading systems, prohibited trading, quotes and halts, offerings and Regulation M, penny stocks, options, short sales, best execution and Regulation NMS."
+    },
+    "F2": {
+     "name": "Books and records, trade reporting, clearance and settlement",
+     "short": "Reporting and Settlement",
+     "count": 9,
+     "blurb": "Cover trade reporting facilities and timing, order and transaction records, large trader and CAT reporting, confirmations, settlement cycles and close-outs."
+    }
+   },
+   "faqs": [
+    {
+     "q": "Who can take the Series 57?",
+     "a": "Candidates must be associated with and sponsored by a FINRA member firm or another applicable SRO member firm. The exam covers the critical functions of an entry-level securities trader.",
+     "source": "FINRA Series 57 exam page: Eligibility",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series57"
+    },
+    {
+     "q": "What do I need besides the Series 57?",
+     "a": "The SIE. It is the corequisite, and you must pass both the SIE and the Series 57 to get the Securities Trader registration.",
+     "source": "FINRA Series 57 exam page: Eligibility",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series57"
+    },
+    {
+     "q": "How many questions are on the Series 57 and how long do I get?",
+     "a": "There are 50 scored questions and 5 unidentified unscored pretest questions, for 55 total. You have 1 hour and 45 minutes. Our full practice set has 50 questions and omits the pretest items.",
+     "source": "FINRA Series 57 content outline, page 2",
+     "url": "https://www.finra.org/sites/default/files/Series_57_Outline.pdf"
+    },
+    {
+     "q": "What score passes the Series 57?",
+     "a": "The passing score is 70. A raw practice percentage here is not an equivalent official score or a guarantee of passing.",
+     "source": "FINRA Series 57 exam page: At a glance",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series57"
+    },
+    {
+     "q": "How is the full practice exam weighted?",
+     "a": "It draws 41 questions from F1 and 9 from F2, following FINRA's outline. If a function has too few verified questions, a full weighted set is unavailable; use a shorter practice set instead.",
+     "source": "FINRA Series 57 content outline, page 2",
+     "url": "https://www.finra.org/sites/default/files/Series_57_Outline.pdf"
+    },
+    {
+     "q": "What does the Series 57 cover?",
+     "a": "FINRA lists NASDAQ equity trading, OTC equity trading and proprietary trading. The outline also covers options trading, short sales, trade reporting and settlement.",
+     "source": "FINRA Series 57 exam page and content outline",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series57"
+    }
+   ]
   }
  ],
  "securities_outlines": {
@@ -655,6 +728,13 @@
     "F3": "Supervision of retail and institutional customer activities",
     "F4": "Supervision of trading and market making",
     "F5": "Supervision of investment banking and research"
+   }
+  },
+  "S57": {
+   "name": "Series 57",
+   "sections": {
+    "F1": "Trading activities",
+    "F2": "Books and records, trade reporting, clearance and settlement"
    }
   }
  }

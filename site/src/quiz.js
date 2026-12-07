@@ -115,7 +115,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
   // History v2 (issue #237) stays on-device. Compare the same selected lines,
   // actual general/state counts, total size and timer limit, never just an exam family.
   var HKEY='ptl-history';
-  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty'],'series-6':['Series 6'],'sie':['SIE'],'series-7':['Series 7'],'series-63':['Series 63'],'series-65':['Series 65'],'series-66':['Series 66'],'series-24':['Series 24']};
+  var HISTORY_LINES={'life-health':['Life','Health'],'property-casualty':['Property','Casualty'],'series-6':['Series 6'],'sie':['SIE'],'series-7':['Series 7'],'series-63':['Series 63'],'series-65':['Series 65'],'series-66':['Series 66'],'series-24':['Series 24'],'series-57':['Series 57']};
   function loadHist(){try{var a=JSON.parse(localStorage.getItem(HKEY)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&typeof x.exam==='string'&&typeof x.d==='string'&&Number.isFinite(x.pct)&&x.pct>=0&&x.pct<=100;}).slice(-20):[];}catch(e){return [];}}
   function saveHist(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(-20)));}catch(e){}}
   function clearHist(exam){
