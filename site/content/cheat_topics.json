@@ -627,5 +627,72 @@
         ["FC-RE-113", "16.5 feet; four rods make a chain."]
       ]]
     ]
+  },
+  "series-24-deadlines": {
+    "exam": "series-24",
+    "title": "Deadlines and filings",
+    "blurb": "The clocks a principal supervises: registration filings, record retention, capital and inspection timing, customer notices, and trading and reporting deadlines.",
+    "figures": [
+      {"type": "table", "title": "Registration filings", "span": 2, "head": ["Filing", "What it does", "Timing"],
+        "rows": [
+          ["Form U4", "Application to register or transfer", "Firm verifies within 30 calendar days after filing"],
+          ["U4 amendment", "Keeps registration information current", "Routine changes: 30 days after discovery"],
+          ["Fingerprints", "Supplied promptly with the U4", "Missing after 30 days: generally inactive"],
+          ["Form U5", "Ends registration, full or partial", "Amend it when disclosure details change"],
+          ["Firm contacts", "Kept in FINRA Gateway", "30 days after a change; review 17 business days after year end"]
+        ], "cards": ["FC-SEC-429", "FC-SEC-428", "FC-SEC-432", "FC-SEC-448", "FC-SEC-430", "FC-SEC-434", "FC-SEC-435", "FC-SEC-433", "FC-SEC-705"]},
+      {"type": "bars", "title": "How long records are kept", "label_width": 120, "caption": "Minimums. Six- and three-year SEC records stay easily accessible for the first two years; an inspection report is kept longer when the location's cycle is longer.",
+        "items": [
+          ["No other period set", 6, "Six years", "nav"],
+          ["Blotters, ledgers", 6, "Six years", "nav"],
+          ["Written complaints", 4, "Four years", "nav"],
+          ["Tickets, confirmations", 3, "Three years", "gain"],
+          ["Inspection reports", 3, "Three years or the cycle", "gain"]
+        ], "cards": ["FC-SEC-402", "FC-SEC-715", "FC-SEC-199", "FC-SEC-716", "FC-SEC-724"]},
+      {"type": "table", "title": "Capital, reports and reviews", "span": 2, "head": ["Item", "Deadline"],
+        "rows": [
+          ["Early warning", "24 hours after net capital falls below 120% of the minimum"],
+          ["Carrying or clearing firm", "24 hours after falling below 150% of the minimum dollar requirement"],
+          ["FOCUS report", "17 business days after each calendar quarter"],
+          ["Office inspections", "OSJs yearly; other branches at least every three years"],
+          ["Compliance meeting, CEO certification", "Yearly"]
+        ], "cards": ["FC-SEC-710", "FC-SEC-711", "FC-SEC-714", "FC-SEC-699", "FC-SEC-700", "FC-SEC-704"]},
+      {"type": "steps", "title": "The SAR clock", "points": [["Facts first detected", 0], ["30 days: file", 0.5], ["60 days total: latest", 1]], "shade": [1, 2], "shade_label": "Only if no suspect is identified", "caption": "A broker-dealer files a SAR within 30 calendar days of first detecting the facts. With no suspect identified it may take up to 30 more days, but never more than 60 in total.", "cards": ["FC-SEC-729", "FC-SEC-728"]},
+      {"type": "table", "title": "Customer notices", "head": ["Item", "When"],
+        "rows": [
+          ["New member retail pieces", "First year: filed 10 business days before use"],
+          ["Breach notice", "Within 30 days"]
+        ], "cards": ["FC-SEC-737", "FC-SEC-734"]},
+      {"type": "table", "title": "Trading clocks", "span": 2, "head": ["Item", "When"],
+        "rows": [
+          ["OTC equity trade report", "No later than 10 seconds after execution"],
+          ["CAT reporting", "By 8:00 a.m. ET the next trading day"],
+          ["Order routing report", "Quarterly, posted within one month after quarter end"],
+          ["Buy-in notice", "By 12:00 noon ET, two business days before the buy-in"]
+        ], "cards": ["FC-SEC-753", "FC-SEC-755", "FC-SEC-749", "FC-SEC-761"]}
+    ],
+    "sections": [
+      ["Registration and CE", [
+        ["FC-SEC-437", "Registration-specific CE on significant rule changes."],
+        ["FC-SEC-438", "The firm's own training on professional responsibility and roles."],
+        ["FC-SEC-441", "Documented Firm Element program built from the annual assessment."],
+        ["FC-SEC-439", "Regulatory Element unmet: no duties that require registration."],
+        ["FC-SEC-434", "Ends all SRO and jurisdiction registrations."],
+        ["FC-SEC-435", "Ends only selected SRO or jurisdiction registrations."],
+        ["FC-SEC-433", "Updates a terminated person's disclosure, termination or address details."]
+      ]],
+      ["Complaints and records", [
+        ["FC-SEC-198", "Written grievance about securities or customer-funds activity."],
+        ["FC-SEC-250", "Report specified complaints and quarterly statistics to FINRA."],
+        ["FC-SEC-480", "Kept in a format and medium meeting SEA Rule 17a-4."]
+      ]],
+      ["Offerings", [
+        ["FC-SEC-049", "Generally filed within 15 calendar days after the first sale."],
+        ["FC-SEC-365", "Generally the 20th day after filing; an amendment restarts it."],
+        ["FC-SEC-361", "Register now, sell later; automatic shelf sales within three years."],
+        ["FC-SEC-357", "Needed when three-month sales exceed 5,000 shares or $50,000."],
+        ["FC-SEC-661", "Current report of material events between periodic reports."]
+      ]]
+    ]
   }
 }

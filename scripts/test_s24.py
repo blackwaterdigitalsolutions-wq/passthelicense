@@ -154,6 +154,31 @@ class Series24(unittest.TestCase):
             for slug in ['sie', 'series-6', 'series-7']:
                 self.assertTrue((dist / (slug + '-practice-test.html')).exists())
 
+    def test_cheat_sheets_follow_launch(self):
+        """Issue #1218: the main sheet and the deadlines sheet build from real cards, but only once both flags are on."""
+        target = Path('fixture')
+        shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+        config = target / 'site/content/exams.json'
+        data = json.loads(config.read_text())
+        d = definition(data)
+        if not (target / 'site/data/S24_Bank.csv').read_text().strip().count('\n'):
+            write_csv(target / 'site/data/S24_Bank.csv', self.sample())
+        topic = json.loads((ROOT / 'site/content/cheat_topics.json').read_text())['series-24-deadlines']
+        dist = target / 'site/dist'
+        for shown in (False, True):
+            d['live'] = d['flashcards_live'] = shown
+            config.write_text(json.dumps(data))
+            res = subprocess.run([sys.executable, str(target / 'site/build.py')], capture_output=True, text=True)
+            self.assertEqual(res.returncode, 0, res.stderr[-2000:])
+            self.assertIn('live exams missing a sheet: []', res.stdout)
+            for page in ['series-24', 'series-24-deadlines']:
+                self.assertEqual((dist / f'cheat-sheets/{page}.html').exists(), shown, page)
+                self.assertEqual(f'cheat-sheets/{page}' in (dist / 'cheat-sheets/index.html').read_text(), shown, page)
+        html = (dist / 'cheat-sheets/series-24-deadlines.html').read_text()
+        self.assertEqual(html.count('<figure class="cs-fig'), len(topic['figures']))
+        self.assertIn('cheat-sheets/series-24-deadlines', (dist / 'cheat-sheets/series-24.html').read_text())
+        self.assertIn('cheat-sheets/series-24', (dist / 'series-24-practice-test.html').read_text())
+
 
 if __name__ == '__main__':
     unittest.main()
