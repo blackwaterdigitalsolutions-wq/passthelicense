@@ -182,7 +182,7 @@ jobs:
           PTL_TEST_ORIGIN=http://127.0.0.1:8767 scripts/run_browser_tests.sh \
             scripts/test_flashcards_browser.cjs scripts/test_glossary_browser.cjs scripts/test_termlinks_browser.cjs \
             scripts/test_flashcards_wiring_browser.cjs scripts/test_flashcards_print_browser.cjs \
-            scripts/test_flashcards_states_browser.cjs
+            scripts/test_flashcards_states_browser.cjs scripts/test_flashcards_images_browser.cjs
       - name: Run browser regressions
         run: |
           set -euo pipefail
@@ -194,7 +194,7 @@ jobs:
               scripts/test_webkit_browser.cjs|scripts/test_securities_browser.cjs|scripts/test_nasaa_browser.cjs|\
               scripts/test_flashcards_browser.cjs|scripts/test_glossary_browser.cjs|scripts/test_termlinks_browser.cjs|\
               scripts/test_flashcards_wiring_browser.cjs|scripts/test_flashcards_print_browser.cjs|\
-              scripts/test_flashcards_states_browser.cjs|scripts/test_re_browser.cjs|\
+              scripts/test_flashcards_states_browser.cjs|scripts/test_flashcards_images_browser.cjs|scripts/test_re_browser.cjs|\
               scripts/test_question_images_browser.cjs) continue ;;
             esac
             tests+=("$test")

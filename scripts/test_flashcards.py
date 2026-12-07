@@ -93,7 +93,11 @@ def browser_fixture(target):
     (target / 'site/content/cheat_sheets.json').write_text('{}\n')
     for rel in ('scripts', 'question-bank'):  # build.py reads nothing from these, but keep paths intact
         pass
-    write_csv(target / 'site/data/LH_Cards.csv', LH, lh_cards())
+    lh = lh_cards()  # one Health card carries a sign image (#1226) for test_flashcards_images_browser.cjs
+    for r in lh:
+        r.update({'Image': '', 'Image Alt': ''})
+    lh[10].update({'Image': 'stop-sign.svg', 'Image Alt': 'Red eight-sided sign with the word STOP'})
+    write_csv(target / 'site/data/LH_Cards.csv', LH + banks.DP_IMAGE_HEADERS, lh)
     write_csv(target / 'site/data/SEC_Cards.csv', SEC, s6_cards())
     write_csv(target / 'site/data/PC_Cards.csv', LH, pc_cards())
     write_csv(target / 'site/data/LH_State_Cards.csv', STATE, lh_state_cards())
@@ -197,6 +201,40 @@ class Loader(unittest.TestCase):
         for d in cfg['securities_defs']:
             flashcards.load_securities(str(ROOT / 'site/data'), 'SEC_Cards.csv', d['prefix'], d['functions'])
             self.assertIn('flashcards_live', d)
+
+
+class CardImages(unittest.TestCase):
+    """#1226: an optional sign image rides on a card's term side; the build copies the file."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = self.tmp.name
+        self.hdr = LH + banks.DP_IMAGE_HEADERS
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def rows(self, img='stop-sign.svg', alt='Red eight-sided sign'):
+        out = lh_cards()[:2]
+        for r in out:
+            r.update({'Image': '', 'Image Alt': ''})
+        out[0].update({'Image': img, 'Image Alt': alt})
+        return out
+
+    def test_payload_carries_image(self):
+        write_csv(f'{self.dir}/X_Cards.csv', self.hdr, self.rows())
+        cards = flashcards.load_general(self.dir, 'X_Cards.csv', ['Life'])
+        self.assertEqual((cards[0]['img'], cards[0]['alt']), ('stop-sign.svg', 'Red eight-sided sign'))
+        self.assertNotIn('img', cards[1])
+        self.assertEqual(flashcards.images(cards), {'stop-sign.svg'})
+        js = flashcards.payload('x', cards, flashcards.topics(cards, ['Life']))
+        self.assertIn('"m":"stop-sign.svg","ma":"Red eight-sided sign"', js)
+        self.assertEqual(js.count('"m":'), 1)
+
+    def test_bad_images_stop_the_build(self):
+        for img, alt in [('stop-sign.svg', ''), ('', 'Red sign'), ('Stop.SVG', 'Red sign'), ('zz-not-in-q-img.svg', 'Red sign')]:
+            write_csv(f'{self.dir}/X_Cards.csv', self.hdr, self.rows(img, alt))
+            with self.assertRaises(ValueError, msg=(img, alt)):
+                flashcards.load_general(self.dir, 'X_Cards.csv', ['Life'])
 
 
 class Glossary(unittest.TestCase):

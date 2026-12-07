@@ -91,10 +91,46 @@ def parse_name(path):
     return None
 
 
-def headers_for(deck, kind):
+def headers_for(deck, kind, images=None):
+    """Bank headers for a deck. Image decks (#1226) end with Image, Image Alt; pass images=False for the
+    shorter header a card file without images may use."""
     if kind == 'state':
-        return banks.CARD_STATE_HEADERS
-    return banks.CARD_SEC_HEADERS if deck == 'SEC' else banks.CARD_GENERAL_HEADERS
+        base = banks.CARD_STATE_HEADERS
+    else:
+        base = banks.CARD_SEC_HEADERS if deck == 'SEC' else banks.CARD_GENERAL_HEADERS
+    if images is None:
+        images = deck_has_images(deck)
+    return base + banks.DP_IMAGE_HEADERS if images else base
+
+
+def deck_has_images(deck):
+    return bool(banks.CARD_DECKS.get(deck, {}).get('images'))
+
+
+# Card images (#1226) follow the question image rules (#1164): a lower-case file in site/src/q-img/,
+# alt text required, 100 KB cap.
+IMAGE_DIR = 'site/src/q-img'
+IMAGE_NAME = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|webp)$')
+IMAGE_MAX_BYTES = 100 * 1024
+
+
+def check_image(path, tag, q):
+    img, alt = q.get('Image', '').strip(), q.get('Image Alt', '').strip()
+    if not img and not alt:
+        return
+    if not img:
+        err(path, f'{tag}: Image Alt is set but Image is blank')
+        return
+    if not IMAGE_NAME.match(img):
+        err(path, f'{tag}: Image must be a lower-case file name like stop-sign.svg (svg, png or webp)')
+        return
+    if not alt:
+        err(path, f'{tag}: a card with an Image needs Image Alt text')
+    f = os.path.join(IMAGE_DIR, img)
+    if not os.path.isfile(f):
+        err(path, f'{tag}: image file {IMAGE_DIR}/{img} is missing (add it in the same PR)')
+    elif os.path.getsize(f) > IMAGE_MAX_BYTES:
+        err(path, f'{tag}: {IMAGE_DIR}/{img} is over {IMAGE_MAX_BYTES // 1024} KB')
 
 
 def id_pattern(deck, kind):
@@ -230,8 +266,9 @@ def validate(path, used_ids=None):
     deck, kind, number, file_states = parsed
     expected = headers_for(deck, kind)
     header, rows = read_csv(path)
-    if header != expected:
-        err(path, 'headers must be exactly: ' + ', '.join(expected))
+    if header != expected and not (deck_has_images(deck) and header == headers_for(deck, kind, images=False)):
+        err(path, 'headers must be exactly: ' + ', '.join(expected) +
+            (' (or the same without Image, Image Alt)' if deck_has_images(deck) else ''))
         return
     if not rows:
         err(path, 'no card rows found')
@@ -364,6 +401,8 @@ def validate(path, used_ids=None):
             known_terms.add(norm(term))
 
         check_source(path, tag, q, required=(kind == 'state' or deck == 'SEC'))
+        if 'Image' in header:
+            check_image(path, tag, q)
 
     # Related must point at terms in this deck (bank or this file). Unknown
     # terms are warnings: the target may land in a later batch, and the site
@@ -427,13 +466,14 @@ def duplicate_scan():
 def append_rows(bank_path, header, rows):
     old_header, existing = read_csv(bank_path)
     out_header = old_header or header
-    idx = [header.index(c) for c in out_header]
+    # A card file may leave off optional bank columns (Image, Image Alt, #1226); those cells stay blank.
+    idx = [header.index(c) if c in header else None for c in out_header]
     os.makedirs(os.path.dirname(bank_path), exist_ok=True)
     with open(bank_path, 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(out_header)
         w.writerows(existing)
-        w.writerows([[r[i] if i < len(r) else '' for i in idx] for r in rows])
+        w.writerows([[r[i] if i is not None and i < len(r) else '' for i in idx] for r in rows])
 
 
 def merge_one(path):

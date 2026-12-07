@@ -3040,6 +3040,8 @@ shutil.copy(os.path.join(SRC, 'study-layout.js'), os.path.join(DIST, 'assets', '
 # Question images (#1164): copy only the files a built question uses, from site/src/q-img/ to /assets/q-img/.
 _q_imgs = {q['img'] for _x in REGISTRY_EXAMS for q in _x['qs'] + [q for _qs in _x.get('states', {}).values() for q in _qs]
            if q.get('img')}
+for _fd in FC_BUILT:  # card images (#1226): the same folder, only files a built card uses
+    _q_imgs |= flashcards.images(_fd['cards'] + [c for _sd in _fd['states'].values() for c in _sd['cards']])
 if _q_imgs:
     os.makedirs(os.path.join(DIST, 'assets', 'q-img'), exist_ok=True)
     for _img in sorted(_q_imgs):

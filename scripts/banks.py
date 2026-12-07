@@ -188,7 +188,10 @@ CARD_DECKS = {
            'lines': {'Real Estate': 'RE'}},
     'DP': {'name': 'Drivers Permit', 'exam': 'DP', 'bank': 'DP_Cards.csv',
            'state_bank': 'DP_State_Cards.csv', 'id_prefix': 'FC',
-           'lines': {'Drivers Permit': 'DP'}},
+           'lines': {'Drivers Permit': 'DP'},
+           # Optional sign image on the card front (#1226): the bank headers end with Image, Image Alt.
+           # Card files may leave both columns off (no images in that file).
+           'images': True},
     # One shared securities term bank. Each row's Exams cell lists the exams
     # it applies to with that exam's outline section, e.g. "S6=F3; SIE=2".
     'SEC': {'name': 'Securities', 'exam': None, 'bank': 'SEC_Cards.csv',
