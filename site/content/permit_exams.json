@@ -154,21 +154,21 @@
    "passing_pct": 75,
    "time_limit": null,
    "min_permit_age": "15 1/2",
-   "gdl_summary": "Under 18: hold TIPIC at least 6 months; 50 hours driving, at least 10 at night, plus driver education; ages 18-20 log 50 supervised hours",
+   "gdl_summary": "Under 21: driver education (24 hours class or online plus 8 hours driving) and 50 logged hours, at least 10 at night; under 18 also hold the TIPIC at least 6 months",
    "manual_title": "Digest of Ohio Motor Vehicle Laws (Ohio Driver Manual)",
    "manual_url": "https://www.bmv.ohio.gov/forms-general.aspx",
-   "manual_edition": "HSY 7607 (4/23)",
+   "manual_edition": "HSY 7607 (10/25)",
    "languages": "Arabic, Chinese, English, French, Haitian Creole, Japanese, Russian, Somali, Spanish; ASL video",
    "online_test": "Yes, BMV Online Services from 15 1/2; under 19 needs supervising adult present; max two online attempts in six months",
-   "retake_rules": "Wait at least 24 hours after failing; no limit on in-person attempts",
+   "retake_rules": "Wait one day after failing; unlimited in-person attempts, one per day",
    "official_page": "https://bmv.ohio.gov/dl-gdl.aspx",
    "sources": [
     "https://bmv.ohio.gov/dl-gdl.aspx",
     "https://otso.ohio.gov/programs/ohio-driver-training/for-drivers/resources/ohio-digest-of-motor-vehicle-laws",
     "https://publicsafety.ohio.gov/who-we-are/resources/digest_of_motor_vehicle_laws",
-    "https://dam.assets.ohio.gov/image/upload/publicsafety.ohio.gov/hsy7607.pdf"
+    "https://publicsafety.ohio.gov/wps/portal/gov/odps/who-we-are/resources/digest-of-motor-vehicle-laws/section-1-how-to-get-your-driver-license"
    ],
-   "gaps": "Time limit not stated. Digest PDF is dated April 2023; check for a newer edition."
+   "gaps": "Time limit not stated."
   },
   "GA": {
    "name": "Georgia",
