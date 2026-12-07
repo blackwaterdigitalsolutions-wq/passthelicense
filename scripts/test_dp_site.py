@@ -52,6 +52,9 @@ def build(target, live=False, sheet_ids=('FC-DP-001', 'FC-DP-002', 'FC-DP-003', 
     data = json.loads(sheets.read_text())
     data['drivers-permit'] = [['Signs', list(sheet_ids)]]
     sheets.write_text(json.dumps(data, indent=1))
+    topics = target / 'site/content/cheat_topics.json'  # the real permit topic sheets cite real cards, not these fixtures
+    data = {k: v for k, v in json.loads(topics.read_text()).items() if k.startswith('_') or v['exam'] != 'drivers-permit'}
+    topics.write_text(json.dumps(data, indent=1))
     reg = target / 'site/content/fields.json'
     data = json.loads(reg.read_text())
     next(x for x in data['exams'] if x['slug'] == 'drivers-permit')['live'] = live
