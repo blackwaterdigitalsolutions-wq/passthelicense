@@ -50,6 +50,8 @@ Short version:
 - Series 24 (master plan #1206): `incoming/S24_Batch_N.csv` on `s24-batch-N`, Section F1-F5, IDs
   `S24-001`; cards tag `S24=F<n>` in the shared securities deck. Hidden until launch #1220. Full rules in
   `docs/workflow/series24.md`.
+- Series 57 (master plan #1335): `incoming/S57_Batch_N.csv` on `s57-batch-N`, Section F1-F2, IDs `S57-001`;
+  cards tag `S57=F<n>` in the shared securities deck. Hidden until launch #1346. Rules in `docs/workflow/series57.md`.
 - Real estate (master plan #846): banks `RE_General_Bank.csv` / `RE_State_Questions.csv`; national
   batches `incoming/RE_General_N.csv` on `re-general-N`, state waves `incoming/RE_Wave_N_<ST-ST>.csv`
   on `re-wave-N-<ST-ST>`, cards `FC_RE_...`. National rows carry both a Pearson and a PSI outline
