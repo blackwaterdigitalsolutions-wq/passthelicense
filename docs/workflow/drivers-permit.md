@@ -74,10 +74,16 @@ wave #1191), and Idaho under-17 applicants take the test at the license stage (w
 a hidden fixture build (pages noindex, out of the sitemap and nav; Florida, California and New York specs;
 question images copied and broken images stopping the build). `scripts/test_question_images_browser.cjs`
 checks the image in the quiz and review (browser-regressions fixture step, built by
-`python3 scripts/test_dp.py --browser-fixture DIR`).
+`python3 scripts/test_dp.py --browser-fixture DIR`). `scripts/test_dp_site.py` covers the site section (#1204):
+the Transportation field page, crumbs, the remembered-state links, state cards, deck, glossary and cheat sheet,
+all hidden before launch and all published by the one `live` flag.
 
 ## Hidden until launch
 
 While `live` is false, an exam with questions is built noindex, out of the sitemap and unlinked (shared
-engine rule, #1131); with empty banks nothing is built. Launch #1205 flips `live` in one PR after the gate
-there. Preserve `ads.txt`, the AdSense loader and hidden empty ad placeholders. Never commit `site/dist/`.
+engine rule, #1131); with empty banks nothing is built. The site section (#1204) previews the same way:
+`transportation.html` (Transportation -> Driver's permit -> state), `flashcards/drivers-permit.html` (state decks
+from `DP_State_Cards.csv`), `glossary/drivers-permit.html` and the cheat sheets in `cheat_sheets.json` /
+`cheat_topics.json` are built noindex and left out of the hubs, nav and sitemap. A preview cheat sheet that lists
+a card still waiting in `incoming/` is skipped with a build note; once live, that stops the build. Launch #1205
+flips `live` in one PR after the gate there; that one flag publishes the field page, exam, deck, glossary and sheets. Preserve `ads.txt`, the AdSense loader and hidden empty ad placeholders. Never commit `site/dist/`.
