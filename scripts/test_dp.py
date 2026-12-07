@@ -290,6 +290,40 @@ class DriversPermit(unittest.TestCase):
             self.assertNotEqual(done.returncode, 0, change)
             self.assertRegex(done.stdout + done.stderr, r'DP-001 in DP_General_Bank.csv: (Image|image)', change)
 
+    def test_cheat_sheets_use_deck_cards(self):
+        # #1203: the build skips the permit sheets until the exam and its deck are live (#1204, #1205), so check
+        # them here with the build's own rules: every ID is a permit card (merged, or in a pending FC_DP_ file),
+        # no ID twice, short wording plain ASCII and shorter than the card, figure numbers backed by their cards.
+        import cheat_visuals  # site/, on sys.path above
+        deck = {}
+        for path in [ROOT / 'question-bank/DP_Cards.csv', *sorted((ROOT / 'incoming').glob('FC_DP_*.csv'))]:
+            with open(path, newline='', encoding='utf-8') as f:
+                deck.update({r['ID']: r for r in csv.DictReader(f)})
+        main = json.loads((ROOT / 'site/content/cheat_sheets.json').read_text()).get('drivers-permit')
+        topics = {k: t for k, t in json.loads((ROOT / 'site/content/cheat_topics.json').read_text()).items()
+                  if not k.startswith('_') and t['exam'] == 'drivers-permit'}
+        self.assertIsNotNone(main, 'driver permit main cheat sheet (#1203)')
+        for name, secs in [('drivers-permit', main)] + [(k, t['sections']) for k, t in topics.items()]:
+            seen = set()
+            for _h, ids in secs:
+                for ent in ids:
+                    i, short = (ent, '') if isinstance(ent, str) else ent
+                    self.assertTrue(i in deck, f'{name}: {i} is not a permit card')
+                    self.assertNotIn(i, seen, f'{name}: {i} listed twice')
+                    seen.add(i)
+                    if short:
+                        self.assertTrue(short.isascii(), f'{name}: {i}')
+                        self.assertLess(len(short), len(deck[i]['Definition']), f'{name}: {i} short wording')
+        for k, t in topics.items():
+            self.assertTrue(k.startswith('drivers-permit-'), k)
+            for fig in t['figures']:
+                self.assertIn(fig['type'], cheat_visuals.RENDER, k)
+                self.assertTrue(fig.get('cards'), f'{k}: {fig["title"]}')
+                for i in fig['cards']:
+                    self.assertTrue(i in deck, f'{k}: {i} is not a permit card')
+                corpus = ' '.join(deck[i]['Term'] + ' ' + deck[i]['Definition'] for i in fig['cards'])
+                self.assertEqual(cheat_visuals.unsourced_numbers(fig, corpus), [], f'{k}: {fig["title"]}')
+
 
 if __name__ == '__main__':
     # --browser-fixture DIR: build the hidden driver permit fixture (with a question image) for
