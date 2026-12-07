@@ -69,6 +69,11 @@ reviewed tag-update path. New cards go in `incoming/FC_SEC_N.csv`.
 cards and glossary tags publish only when both flags are on and the bank has
 rows. `scripts/test_s24.py` checks every flag combination.
 
+Cheat sheets (#1218): `series-24` in `site/content/cheat_sheets.json` and
+`series-24-deadlines` in `site/content/cheat_topics.json`. They build only
+once both flags are on; `test_s24.py` builds them live, and the browser print
+check skips them until the pages exist.
+
 ## Plan
 
 | Item | Issue | File / branch | Covers |

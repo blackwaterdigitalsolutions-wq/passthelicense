@@ -15,7 +15,10 @@ const SHEETS = {
   'series-63': ['series-63-practice-test.html'],
   'series-65': ['series-65-practice-test.html'],
   'series-66': ['series-66-practice-test.html'],
+  'series-24': ['series-24-practice-test.html'],
 };
+// Built only after launch; skipped while the sheet is not published (Series 24: #1220).
+const LAUNCH_GATED = new Set(['series-24']);
 
 const pdfPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) || []).length;
 
@@ -39,7 +42,8 @@ const pdfPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g)
   for (const [slug, examPages] of all) {
     const topic = !(slug in SHEETS);
     const url = `${origin}/cheat-sheets/${slug}.html`;
-    await page.goto(url);
+    const res = await page.goto(url);
+    if (LAUNCH_GATED.has(slug) && res.status() === 404) { console.log(`${slug}: not launched, skipped`); continue; }
     await page.waitForLoadState('load');
     const items = await page.locator('.cs-item').count();
     assert(items >= (topic ? 12 : 20), `${slug}: has its entries (${items})`);

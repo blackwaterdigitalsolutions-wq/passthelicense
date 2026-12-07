@@ -619,5 +619,74 @@
       ["FC-RE-253", "PMI ends at a scheduled 78% of original value if current."],
       ["FC-RE-247", "Private lender, VA guarantee; may put nothing down, no PMI."]
     ]]
+  ],
+  "series-24": [
+    ["Registration and continuing education", [
+      ["FC-SEC-422", "Register in the category that matches the functions performed."],
+      ["FC-SEC-425", "No registration for solely clerical or ministerial duties."],
+      ["FC-SEC-424", "Kept for an eligible person whose duties do not require it."],
+      ["FC-SEC-427", "Check character, reputation, qualifications and experience before applying."],
+      ["FC-SEC-428", "Firm verifies it within 30 calendar days after filing."],
+      ["FC-SEC-432", "Routine changes generally due 30 days after discovery."],
+      ["FC-SEC-430", "Ends an individual's registration and reports termination details."],
+      ["FC-SEC-443", "Legal bar to association from certain criminal, regulatory or other events."],
+      ["FC-SEC-444", "Request to sponsor a disqualified person, with proposed supervision."],
+      ["FC-SEC-439", "Regulatory Element unmet: no duties that require registration."],
+      ["FC-SEC-440", "Annual review of the member's training priorities."]
+    ]],
+    ["Supervision and firm operations", [
+      ["FC-SEC-697", "Office for key functions: execution, custody, final account approval, branch supervision."],
+      ["FC-SEC-699", "OSJs and supervising branches yearly; other branches at least every three years."],
+      ["FC-SEC-701", "No supervising yourself or reporting to someone you supervise."],
+      ["FC-SEC-702", "A principal tests supervisory procedures; reports to senior management yearly."],
+      ["FC-SEC-704", "CEO certifies compliance processes yearly, after meeting the CCO."],
+      ["FC-SEC-700", "Each rep and principal meets yearly on compliance."],
+      ["FC-SEC-392", "Prior written notice to the member, in the firm's form."],
+      ["FC-SEC-390", "Deal away from the firm: prior written notice of the deal, role and pay."],
+      ["FC-SEC-452", "Ordinarily $300 a year per recipient, with exceptions."],
+      ["FC-SEC-394", "Promising to protect a customer from losses; prohibited."],
+      ["FC-SEC-710", "Within 24 hours of net capital falling below 120% of the minimum."],
+      ["FC-SEC-402", "At least six years when no other period is set."]
+    ]],
+    ["Customers and communications", [
+      ["FC-SEC-001", "25 or fewer retail investors in any 30 calendar days."],
+      ["FC-SEC-002", "More than 25 retail investors in any 30 calendar days."],
+      ["FC-SEC-006", "Generally needed before a retail communication is used or filed."],
+      ["FC-SEC-737", "First year: file public-media retail pieces 10 business days before use."],
+      ["FC-SEC-151", "Retail recommendations put the customer's interests first."],
+      ["FC-SEC-070", "Needs written customer authorization and firm acceptance."],
+      ["FC-SEC-080", "65 or older, or an impaired adult 18 or older."],
+      ["FC-SEC-082", "Pause on disbursements or trades for suspected exploitation, under Rule 2165."],
+      ["FC-SEC-728", "Suspicious transactions of $5,000 or more."],
+      ["FC-SEC-729", "30 days after detection; up to 60 if no suspect is identified."],
+      ["FC-SEC-730", "Currency transactions over $10,000."],
+      ["FC-SEC-727", "Owners of 25% or more, plus one control person."]
+    ]],
+    ["Trading and market making", [
+      ["FC-SEC-228", "Reasonable diligence to get the most favorable price available."],
+      ["FC-SEC-750", "Quarterly or more often, by security and order type."],
+      ["FC-SEC-739", "Before a short sale: borrow or reasonably expect to, and document it."],
+      ["FC-SEC-745", "After a 10% drop: no shorts at or below the best bid that day and next."],
+      ["FC-SEC-743", "Short-sale fails: close out by the open, settlement day after settlement date."],
+      ["FC-SEC-753", "Report within 10 seconds during normal market hours."],
+      ["FC-SEC-755", "Report order events by 8:00 a.m. ET the next trading day."],
+      ["FC-SEC-751", "No trading ahead of a held customer order at a price that would fill it."],
+      ["FC-SEC-759", "Must trade at the stated price; failing to is backing away."],
+      ["FC-SEC-760", "Filed and processed before quoting a non-exchange-listed security."],
+      ["FC-SEC-762", "Pre-set credit and capital limits, reviewed yearly, CEO-certified."]
+    ]],
+    ["Underwriting and offerings", [
+      ["FC-SEC-363", "Underwriters take and pay for all the securities if any are taken."],
+      ["FC-SEC-364", "Underwriter sells what it can; no duty to buy the rest."],
+      ["FC-SEC-365", "Generally the 20th day after filing; an amendment restarts it."],
+      ["FC-SEC-366", "Effectiveness is not SEC approval; saying so is unlawful."],
+      ["FC-SEC-036", "No general solicitation; accredited plus a few sophisticated nonaccredited."],
+      ["FC-SEC-037", "General solicitation if every buyer is accredited and verified."],
+      ["FC-SEC-049", "Generally filed within 15 calendar days after the first sale."],
+      ["FC-SEC-356", "Six months (reporting issuer) or one year (non-reporting)."],
+      ["FC-SEC-358", "Three months: greater of 1% of shares or four-week average weekly volume."],
+      ["FC-SEC-360", "Unregistered resales only to qualified institutional buyers."],
+      ["FC-SEC-397", "Broker-dealer officers, directors, employees and some managers; no new issues."]
+    ]]
   ]
 }
