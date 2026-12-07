@@ -25,7 +25,7 @@ async function colors(loc){
 }
 
 const CASES=[
-  {page:'/index.html',sel:'.state-pick button.btn.go',name:'Start practicing',kind:'go'},
+  {page:'/insurance.html',sel:'.state-pick button.btn.go',name:'Start practicing',kind:'go'},
   {page:'/index.html',sel:'footer button.btn.go',name:'footer Subscribe',kind:'go'},
   {page:'/404.html',sel:'.actions a.btn:not(.ghost):not(.go)',name:'404 primary',kind:'primary'},
   {page:'/404.html',sel:'.actions a.btn.ghost',name:'404 secondary',kind:'ghost'},
