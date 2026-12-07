@@ -8,6 +8,8 @@ A field:
     icon              one of ICONS (drawn by the site, no image files)
     credential        author.json credential key for this field's bylines, or null for name only (#1130)
     note              one short line for the field card, e.g. "All 50 states plus DC"
+    title             optional heading for the field page, e.g. "Transportation practice tests" for a field whose
+                      tests are not license exams (#1204). Default: "<name> license practice exams".
     legacy            for the three fields that still run on their own code until they move onto the shared
                       exam page (#1138-#1140): "insurance", "securities" or "real-estate". Leave it out
                       for a new field: its exams come from "exams" below.
@@ -35,6 +37,10 @@ An exam on the shared engine (a config entry plus question banks, no new templat
                       national_share percent of the questions from the general bank (the rest from the
                       state's own bank). A state with no verified count falls back to the facts above.
     national_share    with state_facts: whole percent of a state's full exam drawn from the general bank
+
+Flashcards (#1204): an exam's deck is <prefix>_Cards.csv in site/data/ (one Line for every card, Topic one of the
+exam's section names) plus <prefix>_State_Cards.csv for state decks. The deck, its glossary and its cheat sheets
+go live with the exam's `live` flag; before that they are built as hidden previews, like the exam pages.
 
 Everything is validated here so a bad entry stops the build with a plain message.
 """
@@ -224,6 +230,8 @@ def load(content_dir, data_dir, credential_keys):
             _fail(f'field {f["slug"]}: icon must be one of {ICONS}')
         if f.get('credential') is not None and f['credential'] not in credential_keys:
             _fail(f'field {f["slug"]}: credential must be one of {sorted(credential_keys)} or null')
+        if 'title' in f and not (isinstance(f['title'], str) and f['title'].strip() and f['title'].isascii()):
+            _fail(f'field {f["slug"]}: title must be a plain ASCII heading')
         if f.get('legacy') is not None and f['legacy'] not in LEGACY:
             _fail(f'field {f["slug"]}: legacy must be one of {LEGACY}')
         fields.append(dict(f, credential=f.get('credential'), legacy=f.get('legacy')))
