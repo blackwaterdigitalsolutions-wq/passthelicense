@@ -23,6 +23,7 @@ https://mutcd.fhwa.dot.gov/knowledge/faqs/faq_general.htm). Caveats from researc
 
 | File | Sign code | Source file |
 |---|---|---|
+| all-way-plaque.svg | R1-3P | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R01-03P All-Way (plaque) 30x12.svg |
 | be-prepared-to-stop.svg | W3-4 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W03-04 Be Prepared to Stop 30x30.svg |
 | bicycle-warning.svg | W11-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W11-01 Bicycle 30x30.svg |
 | center-lane-left-turn-only.svg | R3-9b | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R03-09b Two-Way Left Turn Only (post-mounted) 24x36.svg |
@@ -45,6 +46,7 @@ https://mutcd.fhwa.dot.gov/knowledge/faqs/faq_general.htm). Caveats from researc
 | interstate-shield.svg | M1-1 | 2024_SHS_Release_5-Guide_Signs_Vector_Graphics.zip: M01-01 Interstate Route (1, 2 digits) 24x24.svg |
 | keep-off-median.svg | R11-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: R11-01 Keep Off Median 24x30.svg |
 | keep-right-except-to-pass.svg | R4-16 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R04-16 Keep Right Except to Pass 24x30.svg |
+| keep-right.svg | R4-7 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: R04-07 Keep Right 24x30.svg |
 | lane-ends.svg | W4-2R | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W04-02R Lane Ends 30x30.svg |
 | left-or-straight-lane.svg | R3-6L | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R03-06L Optional Movement Lane Control - Thru and Turn 30x36.svg |
 | left-turn-only-lane.svg | R3-5L | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R03-05L Mandatory Movement Lane Control - Turn Only 30x36.svg |
@@ -82,6 +84,7 @@ https://mutcd.fhwa.dot.gov/knowledge/faqs/faq_general.htm). Caveats from researc
 | speed-limit-sign.svg | R2-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R02-01 Speed Limit 24x30.svg |
 | speed-limit-truck-plaque.svg | R2-1 + R2-2P | Composite: 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R02-01 Speed Limit 24x30.svg above R02-02P Truck Speed Limit (Plaque) 24x24.svg |
 | stop-ahead.svg | W3-1 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W03-01 Stop Ahead 30x30.svg |
+| stop-here-on-red.svg | R10-6 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R10-06 Stop Here on Red 24x36.svg |
 | stop-sign-all-way-plaque.svg | R1-1 + R1-3P | Composite: 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R01-01 Stop 30x30.svg above R01-03P All-Way (plaque) 30x12.svg |
 | stop-sign.svg | R1-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R01-01 Stop 30x30.svg |
 | t-intersection.svg | W2-4 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W02-04 Intersection Warning - T-Intersection 30x30.svg |
