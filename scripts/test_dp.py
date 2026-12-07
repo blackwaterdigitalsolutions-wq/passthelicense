@@ -199,6 +199,47 @@ class DriversPermit(unittest.TestCase):
         self.assertEqual(cards.id_pattern('DP', 'state').match('FC-DP-CA-001').groups(), ('CA', '001'))
         self.assertIsNone(cards.id_pattern('RE', 'general').match('FC-DP-001'))
 
+    def test_card_images(self):
+        """#1226: DP card banks end with Image, Image Alt; card files may carry them or leave both columns off."""
+        qb = Path('question-bank'); qb.mkdir()
+        write(qb / 'DP_General_Bank.csv', general_rows(), banks.DP_GENERAL_HEADERS, reviewed=False)
+        for p in banks.card_bank_paths('DP', 'general'):
+            write(p, [], cards.headers_for('DP', 'general'), reviewed=False)
+        self.assertEqual(cards.headers_for('DP', 'general')[-2:], ['Image', 'Image Alt'])
+        self.assertEqual(cards.headers_for('LH', 'general'), banks.CARD_GENERAL_HEADERS)  # other decks unchanged
+        full = cards.headers_for('DP', 'general')
+        short = cards.headers_for('DP', 'general', images=False)
+
+        def card(n, img='', alt=''):
+            return dict(zip(full, [f'FC-DP-{n:03d}', 'Drivers Permit', 'Regulatory signs', f'Fixture sign term {n}',
+                                   'A temporary definition for the test.', '', '', '', '', '', img, alt]))
+
+        def check(rows, header=full):
+            path = Path('incoming/FC_DP_1.csv')
+            write(path, [{k: r[k] for k in header} for r in rows], header, reviewed=False)
+            cards.reset_validation(); cards.validate(str(path))
+            return cards.errors
+
+        rows = [card(1, 'stop-sign.svg', 'Red eight-sided sign'), card(2)]
+        self.assertTrue(any('missing' in e for e in check(rows)))  # the file comes with the cards
+        add_image('.')
+        self.assertEqual(check(rows), [])
+        self.assertEqual(check([card(1)], short), [])  # a file without the image columns is fine
+        for img, alt, text in [('stop-sign.svg', '', 'needs Image Alt'), ('', 'Red sign', 'Image is blank'),
+                               ('Stop Sign.SVG', 'Red sign', 'lower-case')]:
+            self.assertTrue(any(text in e for e in check([card(1, img, alt)])), (img, alt))
+        check(rows)
+        ok, info = cards.merge_one('incoming/FC_DP_1.csv')
+        self.assertTrue(ok, info)
+        a, b = (Path(x) for x in banks.card_bank_paths('DP', 'general'))
+        self.assertEqual(a.read_bytes(), b.read_bytes())
+        self.assertEqual([r['Image'] for r in cards.read_dicts(a)], ['stop-sign.svg', ''])
+        write('incoming/FC_DP_2.csv', [{k: card(3)[k] for k in short}], short, reviewed=False)
+        ok, info = cards.merge_one('incoming/FC_DP_2.csv')  # a short file still fills the bank's image columns
+        self.assertTrue(ok, info)
+        self.assertEqual([r['Image Alt'] for r in cards.read_dicts(a)], ['Red eight-sided sign', '', ''])
+        self.assertEqual(cards.read_csv(a)[0], full)
+
     def test_hidden_build_uses_state_facts(self):
         dist = fixture_build('b')
         # question images (#1164): only referenced files are copied, and the question carries file and alt text

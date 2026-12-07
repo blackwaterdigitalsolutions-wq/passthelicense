@@ -981,6 +981,10 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .fc-lab{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .fc-text{font-family:var(--head);font-weight:800;font-size:clamp(28px,7.4vw,42px);line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere}
 .fc-isdef .fc-text{font-family:var(--body);font-weight:500;font-size:clamp(19px,4.8vw,25px);line-height:1.45;letter-spacing:0}
+.fc-img{display:flex;justify-content:center}  /* sign picture on the term side (#1226); a light plate keeps it readable in dark mode */
+.fc-img[hidden]{display:none}
+.fc-img img{display:block;width:120px;height:120px;object-fit:contain;background:#fff;border:1px solid var(--line,#d9dde3);border-radius:12px;padding:8px;box-sizing:border-box}
+@media (max-width:420px){.fc-img img{width:96px;height:96px}}
 .fc-aka{font-size:15px;color:var(--muted)}
 .fc-aka:empty{display:none}
 .fc-stamp{position:absolute;top:16px;padding:3px 12px;border:3px solid;border-radius:8px;font-weight:800;font-size:18px;opacity:0;pointer-events:none;background:var(--paper)}
@@ -1170,6 +1174,7 @@ div.exam.dim:hover{background:transparent}
   .pc-deck{color:#525b78!important;font-weight:400}
   .pc-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--pc-gap);min-height:0}
   .pc-term{font-family:var(--head);font-size:var(--pc-term);line-height:1.12;font-weight:800;letter-spacing:-.01em;color:#1d2b6b!important;overflow-wrap:anywhere}
+  .pc-img{display:block;height:calc(var(--pc-term) * 2.6);width:auto;max-width:70%;object-fit:contain}
   .pc-term::after{content:"";display:block;width:2.2em;height:3pt;margin:.28em auto 0;background-color:#ffe14d!important;border-radius:2pt}
   .pc-q{font-size:var(--pc-small);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1d2b6b!important}
   .pc-def{font-size:var(--pc-def);line-height:1.38;color:#141b3d!important}

@@ -42,7 +42,8 @@ Incoming files always add an empty `Reviewed` column at the end (canonical banks
   (svg, png or webp, at most 100 KB), served from `/assets/q-img/`. A row with an image must have alt
   text, and alt text needs an image. Add the file in the same PR and list it in
   `site/src/q-img/SOURCES.md`. The alt text describes the sign without giving away the answer. The quiz
-  and the answer review show the image above the question; flashcards do not show images yet.
+  and the answer review show the image above the question; flashcard banks take the same two columns and show the
+  image on the card (#1226, rules in docs/workflow/flashcards.md).
 - Source Type: `Statute`, `Regulation`, `Official guidance`, or `Secondary - <gap>` (hidden).
   Original questions, plain ASCII, one correct answer.
 

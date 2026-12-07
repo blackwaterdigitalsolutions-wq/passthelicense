@@ -59,6 +59,9 @@ There is no cap on open card PRs (Trevor, 2026-11-30). There is no Reviewed colu
   Source URL, Source Type`
 - State: `ID, State, Topic, Term, Definition, Also Known As, Source,
   Source URL, Source Type`
+- Driver permit (#1226): the general or state header above plus `Image, Image Alt`
+  at the end. The DP banks always carry both columns; a card file without images may
+  leave both off.
 
 ## Column rules (enforced by validate_wave.py)
 
@@ -94,6 +97,14 @@ There is no cap on open card PRs (Trevor, 2026-11-30). There is no Reviewed colu
   labels are errors, so unverified content cannot masquerade as verified.
 - Pending card batches are processed in numeric batch/wave order (2 before 10).
   Term/alias collisions across pending batches are errors, just like bank collisions.
+- **Image / Image Alt (driver permit only, #1226):** same rules as question images
+  (#1164): a lower-case file name in `site/src/q-img/` (svg, png or webp, at most
+  100 KB), alt text required with an image and an image required with alt text, and
+  the file added in the same PR and listed in `site/src/q-img/SOURCES.md`. The study
+  tool shows the picture on the term side at a fixed size (120 px, 96 px on phones,
+  on a white plate in dark mode), and printed cards put it on the front only. The
+  build copies only the files a card uses. Browser test:
+  `scripts/test_flashcards_images_browser.cjs`.
 - Plain ASCII everywhere.
 
 ## Content guidance
