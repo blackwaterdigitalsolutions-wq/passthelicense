@@ -694,5 +694,40 @@
         ["FC-SEC-661", "Current report of material events between periodic reports."]
       ]]
     ]
+  },
+  "drivers-permit-signs": {
+    "exam": "drivers-permit",
+    "title": "Road signs by shape and color",
+    "blurb": "Shape and color tell you a sign's job before you can read it. These come from the national MUTCD standards.",
+    "figures": [
+      {"type": "table", "title": "Shapes", "span": 2, "head": ["Shape", "Color", "Means"], "rows": [["Octagon", "Red", "Stop"], ["Triangle, point down", "Red and white", "Yield"], ["Diamond", "Yellow", "Warning"], ["Pentagon", "Fluorescent yellow-green", "School area or zone"], ["Circle", "Yellow", "Railroad crossing ahead"], ["Pennant", "-", "No-passing zone starts"], ["X (crossbuck)", "White", "Railroad crossing; yield to trains"]], "caption": "The STOP octagon and the round railroad sign are each used for no other sign.", "cards": ["FC-DP-001", "FC-DP-002", "FC-DP-034", "FC-DP-057", "FC-DP-055", "FC-DP-054", "FC-DP-056"]},
+      {"type": "boxes", "title": "What the colors mean", "span": 2, "groups": [["Rules", [["Red", "stop, yield, do not enter, prohibited"]]], ["Warnings", [["Yellow", "general hazards"], ["Fluorescent yellow-green", "school areas"], ["Orange", "work zones"]]], ["Guidance", [["Green", "routes, destinations, distances"], ["Blue", "motorist services and rest areas"]]]], "cards": ["FC-DP-001", "FC-DP-002", "FC-DP-021", "FC-DP-010", "FC-DP-034", "FC-DP-057", "FC-DP-058", "FC-DP-063", "FC-DP-062", "FC-DP-080"]},
+      {"type": "table", "title": "Route shields", "head": ["Route", "Shield"], "rows": [["Interstate", "Red, white and blue"], ["U.S. route", "Black and white"]], "cards": ["FC-DP-060", "FC-DP-061"]}
+    ],
+    "sections": [
+      ["Shapes with one meaning", [
+        ["FC-DP-001", "Octagon: stop. Only STOP signs use it."],
+        ["FC-DP-002", "Triangle pointing down: yield."],
+        ["FC-DP-055", "Round: railroad crossing ahead."],
+        ["FC-DP-057", "Pentagon: school area or zone."],
+        ["FC-DP-054", "Pennant on the left: no-passing zone begins."],
+        ["FC-DP-056", "X shape at the tracks: yield to trains."]
+      ]],
+      ["Colors", [
+        ["FC-DP-034", "Yellow diamond: hazard ahead."],
+        ["FC-DP-058", "Orange: work zone."],
+        ["FC-DP-063", "Green: directions and distances."],
+        ["FC-DP-062", "Blue: services."],
+        ["FC-DP-080", "Blue: parking and restrooms both available."],
+        ["FC-DP-026", "Green on white: parking allowed within the limits shown."],
+        ["FC-DP-024", "Red on white: no parking."]
+      ]],
+      ["Route markers", [
+        ["FC-DP-060", "Red, white and blue shield."],
+        ["FC-DP-061", "Black and white shield."],
+        ["FC-DP-064", "JCT plaque: another numbered route meets yours ahead."],
+        ["FC-DP-079", "Mile marker; miles start at zero at the south or west state line."]
+      ]]
+    ]
   }
 }

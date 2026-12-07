@@ -688,5 +688,75 @@
       ["FC-SEC-360", "Unregistered resales only to qualified institutional buyers."],
       ["FC-SEC-397", "Broker-dealer officers, directors, employees and some managers; no new issues."]
     ]]
+  ],
+  "drivers-permit": [
+    ["Sign shapes and colors", [
+      ["FC-DP-001", "Red octagon: come to a full stop. No other sign uses the octagon."],
+      ["FC-DP-002", "Red and white triangle pointing down: slow, and stop only if needed to let others go."],
+      ["FC-DP-005", "States a traffic law or rule; rectangular unless another shape is named."],
+      ["FC-DP-034", "Yellow diamond, black legend: a hazard you might not notice in time."],
+      ["FC-DP-057", "Five-sided, black on fluorescent yellow-green: school area or zone."],
+      ["FC-DP-058", "Black on orange: temporary traffic control zone."],
+      ["FC-DP-055", "Round yellow sign, the only circular one: railroad crossing ahead."],
+      ["FC-DP-056", "White X at a railroad crossing: treat it like a YIELD sign for trains."],
+      ["FC-DP-054", "Sideways pennant on the left: a no-passing zone starts here."],
+      ["FC-DP-063", "White on green: routes, destinations and distances."],
+      ["FC-DP-062", "White on blue: gas, food, lodging, hospital and other services."]
+    ]],
+    ["Signs to know", [
+      "FC-DP-021",
+      ["FC-DP-022", "If it faces you, you are going against traffic on a one-way road or ramp."],
+      "FC-DP-027",
+      "FC-DP-014",
+      ["FC-DP-039", "Recommended speed for the hazard on the warning sign above it."]
+    ]],
+    ["Signals", [
+      ["FC-DP-081", "Go, but yield to pedestrians and vehicles in the intersection; left turns yield to oncoming traffic."],
+      ["FC-DP-082", "Only the arrow's movement, still yielding to pedestrians and vehicles in the intersection."],
+      ["FC-DP-083", "Green is ending and red comes next."],
+      ["FC-DP-084", "Stop and stay stopped; right turn after stopping unless a sign or red arrow bans it."],
+      ["FC-DP-088", "Treat it like a STOP sign."],
+      ["FC-DP-087", "Turn allowed, but yield to oncoming traffic and pedestrians."],
+      ["FC-DP-091", "Do not start crossing; if already crossing, keep going."],
+      ["FC-DP-095", "That lane is closed in your direction."]
+    ]],
+    ["Pavement markings", [
+      ["FC-DP-098", "Yellow separates opposite directions and marks the left edge of divided and one-way roads."],
+      ["FC-DP-099", "White separates same-direction traffic and marks the right edge."],
+      ["FC-DP-101", "Permissive: lane changes or passing allowed when safe."],
+      ["FC-DP-105", "Pass only from the side next to the broken line."],
+      ["FC-DP-106", "No passing across them from either direction."],
+      ["FC-DP-108", "Center lane for left turns from either direction."],
+      ["FC-DP-110", "Solid white line across the lane: stop behind it."],
+      ["FC-DP-111", "White triangles pointing at you: yield here."],
+      ["FC-DP-117", "Red reflectors facing you: wrong way on a one-way road or ramp."]
+    ]],
+    ["Right-of-way, turns and lanes", [
+      ["FC-DP-137", "Yield to traffic already circling; travel counterclockwise."],
+      ["FC-DP-141", "Turn only on a green arrow."],
+      ["FC-DP-142", "Turn on green or a flashing arrow after yielding to oncoming traffic and pedestrians."],
+      ["FC-DP-122", "Exists at intersections whether marked or not, plus any marked crossing."],
+      ["FC-DP-245", "Never pass it; someone may be crossing."],
+      ["FC-DP-165", "If someone wants to pass, move over and let them by."]
+    ]],
+    ["Speed, space and weather", [
+      ["FC-DP-162", "The limit can still be too fast in bad weather, at dawn, dusk, night or in construction zones."],
+      ["FC-DP-161", "Less control, longer stops, worse crashes."],
+      ["FC-DP-170", "On slick roads, leave more room to stop."],
+      ["FC-DP-171", "With ABS: firm, continuous pressure."],
+      ["FC-DP-234", "Can't see the driver's face in the mirror? The driver can't see you."],
+      ["FC-DP-237", "Up to two football fields to stop."],
+      ["FC-DP-179", "Replace tires worn to 2/32 inch."]
+    ]],
+    ["Impairment, distraction and emergencies", [
+      ["FC-DP-209", ".08 in every state, DC and Puerto Rico, except .05 in Utah."],
+      ["FC-DP-217", "Not noticing impairment is often a sign of it."],
+      ["FC-DP-220", "Illegal everywhere, legal drug or not."],
+      ["FC-DP-231", "5 seconds eyes off the road: a football field at 55 mph."],
+      ["FC-DP-225", "Drifting over lines or hitting a rumble strip."],
+      ["FC-DP-249", "Bus stopped for children: illegal to pass in every state."],
+      ["FC-DP-255", "Move into a lane not next to it."],
+      ["FC-DP-254", "Call the number on the ENS sign, give the crossing ID, move 15 feet away."]
+    ]]
   ]
 }

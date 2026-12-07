@@ -102,6 +102,7 @@ class Build(unittest.TestCase):
         pages = []
         for slug, t in data.items():
             if slug.startswith('_') or t['exam'] in ('real-estate', 'series-24'): continue  # hidden until launch: real estate #919 (test_re.py), Series 24 #1220 (test_s24.py)
+            if t['exam'] == 'drivers-permit': continue  # hidden until launch #1205; checked in test_dp.py (#1203)
             pages.append((slug, t))
             pages += [(x + slug[len(t['exam']):], dict(t, exam=x)) for x in t.get('also', [])]
         self.assertGreaterEqual(len(pages), 15)
