@@ -268,6 +268,9 @@ for _x in REGISTRY_EXAMS:
     if len(_lines) > 1: raise SystemExit(f'{_bank}: every card needs the same Line, found {_lines}')
     _cs = [dict(c, line=_x['name']) for c in flashcards.load_general(DATA, _bank, _lines)]  # the deck page heads it with the exam name
     _order = {v['name']: v['name'] for v in _x['functions'].values()}  # topics follow the exam's sections
+    if _x.get('bank_section'):  # a shared deck (CDL #1348): each test keeps only the cards for its own test
+        _sibs = {y['functions'][y['bank_section']]['name'] for y in REGISTRY_EXAMS if y['prefix'] == _x['prefix']}
+        _cs = [c for c in _cs if c['topic'] in _order or c['topic'] not in _sibs]
     for c in _cs:
         if c['topic'] not in _order: raise SystemExit(f"{_bank}: card {c['id']} topic {c['topic']!r} must be one of the exam's sections {list(_order)}")
     FC_DECKS.append({'slug': _x['slug'], 'name': _x['name'], 'desc': _x['desc'], 'live': bool(_x['live']),

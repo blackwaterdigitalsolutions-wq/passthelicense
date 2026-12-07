@@ -15,6 +15,7 @@ For each .xlsx/.csv in incoming/ (sorted):
        Real estate state wave (RE_Wave_N_<ST>) -> RE_State_Questions.csv
        Driver permit national (DP_General_N) -> DP_General_Bank.csv
        Driver permit state wave (DP_Wave_N_<ST>) -> DP_State_Questions.csv
+       CDL batch (CDL_General_N) -> CDL_General_Bank.csv
   3. Move the file to question-bank/waves-archive/.
 
 Flashcard files (FC_...) merge into the card banks the same way, via
