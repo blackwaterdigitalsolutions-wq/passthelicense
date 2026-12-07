@@ -17,9 +17,10 @@ const SHEETS = {
   'series-66': ['series-66-practice-test.html'],
   'series-24': ['series-24-practice-test.html'],
   'drivers-permit': ['drivers-permit-practice-test.html'],
+  'series-57': ['series-57-practice-test.html'],
 };
-// Built only after launch; skipped while the sheet is not published (Series 24 launched in #1220).
-const LAUNCH_GATED = new Set([]);
+// Built only after launch; skipped while the sheet is not published (Series 57: #1346).
+const LAUNCH_GATED = new Set(['series-57']);
 
 const pdfPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) || []).length;
 

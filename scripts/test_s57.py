@@ -155,6 +155,39 @@ class Series57(unittest.TestCase):
                 self.assertTrue((dist / (slug + '-practice-test.html')).exists())
 
 
+    def test_cheat_sheets_follow_launch(self):
+        """Issue #1344: the main sheet and the clocks sheet build from real cards, but only once both flags are on."""
+        target = Path('fixture')
+        shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+        # Cards still waiting in incoming/ (merged by the watcher) join the deck the way merge_wave.py would add them.
+        bank = target / 'site/data/SEC_Cards.csv'
+        have = {r['ID'] for r in csv.DictReader(bank.read_text().splitlines())}
+        with bank.open('a', newline='') as fh:
+            w = csv.writer(fh)
+            for f in sorted((ROOT / 'incoming').glob('FC_SEC_*.csv')):
+                for r in csv.DictReader(f.read_text().splitlines()):
+                    if r['ID'] not in have: w.writerow([r[k] for k in banks.CARD_SEC_HEADERS])
+        config = target / 'site/content/exams.json'
+        data = json.loads(config.read_text())
+        d = definition(data)
+        if not (target / 'site/data/S57_Bank.csv').read_text().strip().count('\n'):
+            write_csv(target / 'site/data/S57_Bank.csv', self.sample())
+        topic = json.loads((ROOT / 'site/content/cheat_topics.json').read_text())['series-57-clocks']
+        dist = target / 'site/dist'
+        for shown in (False, True):
+            d['live'] = d['flashcards_live'] = shown
+            config.write_text(json.dumps(data))
+            res = subprocess.run([sys.executable, str(target / 'site/build.py')], capture_output=True, text=True)
+            self.assertEqual(res.returncode, 0, res.stderr[-2000:])
+            self.assertIn('live exams missing a sheet: []', res.stdout)
+            for page in ['series-57', 'series-57-clocks']:
+                self.assertEqual((dist / f'cheat-sheets/{page}.html').exists(), shown, page)
+                self.assertEqual(f'cheat-sheets/{page}' in (dist / 'cheat-sheets/index.html').read_text(), shown, page)
+        html = (dist / 'cheat-sheets/series-57-clocks.html').read_text()
+        self.assertEqual(html.count('<figure class="cs-fig'), len(topic['figures']))
+        self.assertIn('cheat-sheets/series-57-clocks', (dist / 'cheat-sheets/series-57.html').read_text())
+        self.assertIn('cheat-sheets/series-57', (dist / 'series-57-practice-test.html').read_text())
+
 
 if __name__ == '__main__':
     unittest.main()
