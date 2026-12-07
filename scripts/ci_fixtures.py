@@ -47,7 +47,7 @@ SLOW = {
     'NONE': [],
 }
 
-ALL_SLOW = ['test_sie.py', 'test_s7.py', 'test_s7_site.py', 'test_s24.py', 'test_nasaa.py', 'test_re.py', 'test_dp.py', 'test_ad_slots.py',
+ALL_SLOW = ['test_sie.py', 'test_s7.py', 'test_s7_site.py', 'test_s24.py', 'test_nasaa.py', 'test_re.py', 'test_dp.py', 'test_dp_site.py', 'test_ad_slots.py',
             'test_cards.py', 'test_cheat_topics.py', 'test_exam_page.py']
 
 # Data files and how to find their topic. Anything else is code and runs everything.

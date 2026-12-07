@@ -255,6 +255,24 @@ for _d in SECURITIES:
     FC_DECKS.append({'slug': _d['slug'], 'name': _d['name'], 'desc': _d['desc'], 'live': _card_live,
                      'cards': _cs, 'topics': flashcards.topics(_cs, names=_names), 'practice': _d['slug'], 'securities': True, 'states': {}})
 
+# Shared-engine exams (content/fields.json, #1131). Read here, before the flashcard decks, because their decks,
+# glossaries and cheat sheets (#1204) hang off the registry entry.
+_REG_CRED_KEYS = set(load_json('guides/author.json')['credentials'])
+REGISTRY_FIELDS, REGISTRY_EXAMS = field_registry.load(CONTENT, DATA, _REG_CRED_KEYS)
+# Registry decks (#1204): <prefix>_Cards.csv and <prefix>_State_Cards.csv, if the bank has cards. A deck goes
+# live with its exam (one `live` flag), so before launch it is a preview: built noindex, unlinked, out of the hubs.
+for _x in REGISTRY_EXAMS:
+    _bank = _x['prefix'] + '_Cards.csv'
+    if not os.path.exists(os.path.join(DATA, _bank)): continue
+    _lines = sorted({(r.get('Line') or '').strip() for r in csv.DictReader(open(os.path.join(DATA, _bank), encoding='utf-8-sig'))} - {''})
+    if len(_lines) > 1: raise SystemExit(f'{_bank}: every card needs the same Line, found {_lines}')
+    _cs = [dict(c, line=_x['name']) for c in flashcards.load_general(DATA, _bank, _lines)]  # the deck page heads it with the exam name
+    _order = {v['name']: v['name'] for v in _x['functions'].values()}  # topics follow the exam's sections
+    for c in _cs:
+        if c['topic'] not in _order: raise SystemExit(f"{_bank}: card {c['id']} topic {c['topic']!r} must be one of the exam's sections {list(_order)}")
+    FC_DECKS.append({'slug': _x['slug'], 'name': _x['name'], 'desc': _x['desc'], 'live': bool(_x['live']),
+                     'cards': _cs, 'topics': flashcards.topics(_cs, names=_order), 'practice': _x['slug'], 'securities': False,
+                     'registry': True, 'field': _x['field'], 'states': flashcards.load_state(DATA, _x['prefix'] + '_State_Cards.csv')})
 FC_LIVE = [d for d in FC_DECKS if d['live'] and d['cards']]  # decks that are linked from nav, footer and hubs (issue #472)
 
 def securities_pages(d):
@@ -291,6 +309,8 @@ def deck_field(x):
     'insurance'), so the hub pages can group by field in the registry's order."""
     if x.get('re'):
         return 'real-estate'
+    if x.get('field'):
+        return x['field']  # registry decks (#1204)
     return 'securities' if x.get('securities') else 'insurance'
 
 
@@ -690,7 +710,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/flashcards.js"></script>\n'
     if 'data-quiz' in body:  # flashcard terms in explanations and a flashcards line on the results (issue #468), live exams only
         _m = re.search(r'data-deck="([^"]+)"', body) or re.search(r'data-exam="([^"]+)"', body)  # data-deck: real estate state pages (#918)
-        _fd = next((d for d in FC_DECKS if _m and d['slug'] == _m.group(1) and d['cards'] and d['live']), None)
+        _fd = next((d for d in FC_DECKS if _m and d['slug'] == _m.group(1) and d['cards'] and (d['live'] or (noindex and d.get('registry')))), None)  # preview #1204
         if _fd:
             _cfg = {'deck': _fd['slug'], 'src': f"/assets/q-fc-{_fd['slug']}.js", 'study': f"/flashcards/{_fd['slug']}"}
             qjs += f'<script>window.PTL_TERMS_CFG={json.dumps(_cfg)};</script>\n<script defer src="{p}assets/termlinks.js"></script>\n'
@@ -850,6 +870,10 @@ def _fc_page(slug): return next((f"flashcards/{fd['slug']}.html" for fd in FC_LI
 # bank. An ID that is not a visible card in that exam's live deck stops the build. Exams not live yet get no sheet.
 _LIVE_EXAM_PAGES = {x['slug']: x['page'] for x in EXAMS} | {d['slug']: d['page'] for d in LIVE_SECURITIES}
 if RE_BUILD and RE_NAT: _LIVE_EXAM_PAGES['real-estate'] = RE_TEST  # #1019: real estate launches with its sheet (preview pages stay noindex)
+_LIVE_EXAM_PAGES.update({x['slug']: x['page'] for x in REGISTRY_EXAMS if x['live'] and x['qs']})  # shared-engine exams (#1204)
+# A registry exam not live yet still gets its sheets as a preview (#1204): noindex, unlinked, out of the hub.
+_PREVIEW_EXAM_PAGES = {x['slug']: x['page'] for x in REGISTRY_EXAMS if not x['live'] and x['qs']}
+def _cs_hidden(fd): return re_hidden(fd) or (bool(fd.get('registry')) and not fd['live'])
 CHEAT_SHEETS = {}
 def _cheat_sections(_slug, _fd, _secs):
     _by, _seen, _out = {c['id']: c for c in _fd['cards']}, set(), []
@@ -870,6 +894,16 @@ def _cheat_sections(_slug, _fd, _secs):
 for _slug, _secs in load_json('cheat_sheets.json').items():
     if _slug.startswith('_'): continue
     _fd = next((fd for fd in FC_LIVE if fd['slug'] == _slug), None)
+    if not _fd and _slug in _PREVIEW_EXAM_PAGES:
+        _fd = next((fd for fd in FC_DECKS if fd.get('registry') and fd['slug'] == _slug and fd['cards']), None)
+        try:
+            _cheat_sections(_slug, _fd, _secs) if _fd else None
+        except ValueError as _err:  # a preview sheet can list cards still waiting in incoming/; it is skipped, not fatal
+            print(f'Cheat sheet preview {_slug} skipped: {_err}'); _fd = None
+        if _fd:
+            CHEAT_SHEETS[_slug] = {'deck': _fd, 'sections': _cheat_sections(_slug, _fd, _secs), 'page': f'cheat-sheets/{_slug}.html',
+                                   'exam_page': _PREVIEW_EXAM_PAGES[_slug]}
+        continue
     if not _fd or _slug not in _LIVE_EXAM_PAGES: continue
     CHEAT_SHEETS[_slug] = {'deck': _fd, 'sections': _cheat_sections(_slug, _fd, _secs), 'page': f'cheat-sheets/{_slug}.html', 'exam_page': _LIVE_EXAM_PAGES[_slug]}
 # Topic cheat sheets (issues #1009, #1014): one printable page on one subject, with charts and tables drawn by
@@ -879,7 +913,8 @@ for _slug, _secs in load_json('cheat_sheets.json').items():
 CHEAT_TOPICS = {}
 def _qtext(q): return ' '.join([q['q']] + list(q['c']) + [q.get('e', '')])
 _EXAM_QS = {x['slug']: {q['id']: _qtext(q) for q in GEN if q['line'] in x['lines']} for x in EXAMS} | \
-           {d['slug']: {q['id']: _qtext(q) for q in d['qs']} for d in LIVE_SECURITIES} | {'real-estate': {q['id']: _qtext(q) for q in RE_NAT}}
+           {d['slug']: {q['id']: _qtext(q) for q in d['qs']} for d in LIVE_SECURITIES} | {'real-estate': {q['id']: _qtext(q) for q in RE_NAT}} | \
+           {x['slug']: {q['id']: _qtext(q) for q in x['qs']} for x in REGISTRY_EXAMS}  # shared-engine exams (#1204): general questions
 _EXAM_QIDS = {k: set(v) for k, v in _EXAM_QS.items()}
 _topics_src = []
 for _slug, _t in load_json('cheat_topics.json').items():
@@ -1004,14 +1039,20 @@ def _sec_entry(d):
 # Fields come from the registry (content/fields.json, issue #1131) in its order. Insurance, securities and
 # real estate still build their exam cards from their own code (legacy) until they move onto the shared exam
 # page (#1138-#1140); a new field lists the live exams it declares in the registry.
-_REG_CRED_KEYS = set(load_json('guides/author.json')['credentials'])
-REGISTRY_FIELDS, REGISTRY_EXAMS = field_registry.load(CONTENT, DATA, _REG_CRED_KEYS)
 def _reg_entry(x):  # exam card for a live registry exam (#1132)
     n = len(x['qs']) + sum(len(v) for v in x['states'].values())
     return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': n,
             'sub': (f"{plural(len(x['qs']), 'question')} plus state law for {plural(len(x['states']), 'state')}" if x['kind'] == 'state-run'
                     else f"{plural(n, 'question')}, no state step"),
-            'pick': plural(n, 'question'), 'state_step': x['kind'] == 'state-run', 'links': []}
+            'pick': plural(n, 'question'), 'state_step': x['kind'] == 'state-run', 'links': _reg_links(x)}
+def _reg_links(x):
+    """Exam card links for a registry exam (#1204): its states, flashcards and cheat sheet. A deck and sheet go
+    live with their exam, so a preview card links only preview pages."""
+    out = [(x['page'] + '#states', 'By state')] if x['kind'] == 'state-run' and x['states'] else []
+    fd = next((d for d in FC_DECKS if d.get('registry') and d['slug'] == x['slug'] and d['cards']), None)
+    if fd: out.append((f"flashcards/{fd['slug']}.html", 'Flashcards'))
+    if cheat_page(x['slug']): out.append((cheat_page(x['slug']), 'Cheat sheet'))
+    return out
 # real estate (#918): one exam card that opens the section hub
 _RE_LIVE_ENTRIES = [] if not (RE_BUILD and RE_NAT) else [{
         'slug': 'real-estate', 'name': 'Real Estate', 'page': RE_HUB, 'n': len(RE_NAT) + sum(len(v) for v in RE_ST.values()),
@@ -1033,8 +1074,18 @@ for _f in REGISTRY_FIELDS:
     _soon = ([(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] if _f['legacy'] == 'insurance' else []) + \
             [t for t in COMING_SOON if SOON_FIELD.get(t[0]) == _f['name']]
     if _live or _soon:
-        FIELDS.append({'name': _f['name'], 'slug': _f['slug'], 'live': _live, 'soon': _soon,
+        FIELDS.append({'name': _f['name'], 'slug': _f['slug'], 'live': _live, 'soon': _soon, 'title': _f.get('title'),
                        'icon': _f['icon'], 'credential': _f['credential'], 'note': _f['note'], 'legacy': _f['legacy']})
+# Preview field pages (#1204): a registry field whose exams are all still hidden gets its field page built
+# noindex and unlinked, so the drill-down (field -> exam -> state) can be reviewed before launch. It is left out
+# of FIELDS, so no hub, nav, home page or sitemap lists it; launch (the exam's `live` flag) moves it into FIELDS.
+PREVIEW_FIELDS = []
+for _f in REGISTRY_FIELDS:
+    if _f['legacy'] or any(f['slug'] == _f['slug'] and f['live'] for f in FIELDS): continue
+    _pv = [_reg_entry(x) for x in _f['exams'] if not x['live'] and x['qs']]
+    if _pv:
+        PREVIEW_FIELDS.append({'name': _f['name'], 'slug': _f['slug'], 'live': _pv, 'soon': [], 'preview': True, 'title': _f.get('title'),
+                               'icon': _f['icon'], 'credential': _f['credential'], 'note': _f['note'], 'legacy': None})
 # Field icons (issues #1132, #1135), drawn inline so they need no image files.
 ICON_SVG = {
     'shield': '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
@@ -1083,10 +1134,13 @@ LIVE_ENTRIES = [x for f in FIELDS for x in f['live']]
 # Field pages (issue #1136): one page per field that has a live exam, at /insurance, /securities and so on.
 # Real estate keeps its existing URL (real-estate.html), which becomes its field page.
 FIELD_PAGES = {f['slug']: (RE_HUB if f['slug'] == 'real-estate' else f['slug'] + '.html') for f in FIELDS if f['live']}
+PREVIEW_FIELD_PAGES = {f['slug']: f['slug'] + '.html' for f in PREVIEW_FIELDS}  # hidden until launch (#1204)
 def field_crumb(slug):
-    """Breadcrumb step for a field: its field page, or the all-exams page when the field has none."""
-    f = next((f for f in FIELDS if f['slug'] == slug), None)
-    return [(FIELD_PAGES[slug], f['name'])] if f and slug in FIELD_PAGES else [('exams.html', 'Exams')]
+    """Breadcrumb step for a field: its field page, or the all-exams page when the field has none. Only a
+    hidden exam's pages sit under a preview field page, so a live page never links a preview."""
+    f = next((f for f in FIELDS + PREVIEW_FIELDS if f['slug'] == slug), None)
+    pg = FIELD_PAGES.get(slug) or PREVIEW_FIELD_PAGES.get(slug)
+    return [(pg, f['name'])] if f and pg else [('exams.html', 'Exams')]
 
 def _reg_byline(f):
     if not AUTHOR_LIVE: return ''
@@ -1109,16 +1163,16 @@ def field_state_line(f):
         f'{e(x["name"]) if multi else "your state&#39;s practice exam"}</a>' for x in ents)
     return (f'<p class="field-state" data-field-state hidden>Your state: <b data-state-show></b>. Open {links}. '
             '<button type="button" class="linklike" data-state-open>Change state</button></p>'
-            '<p class="field-state" data-field-nostate>State law is part of this exam. '
+            f'<p class="field-state" data-field-nostate>State law is part of this {"test" if "test" in (f.get("title") or "") else "exam"}. '
             '<button type="button" class="linklike" data-state-open>Pick your state</button> to open its practice tests first.</p>')
 
-def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, home=False, only=None, heading=True):
+def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, home=False, only=None, heading=True, fields=None):
     """Exam cards, one group per field. Each live card links its practice test, then its topics,
     state pages and flashcards where they exist. Coming-soon exams sit in their field as dashed cards,
     or as one short line under the field with compact_soon (home page, to keep it short on phones).
     home=True marks the groups so phones show each live exam as a compact row: name, then its links (issue #701)."""
     out = ''
-    for f in FIELDS:
+    for f in (FIELDS if fields is None else fields):  # fields: a preview field page's own entry (#1204)
         if only and f['slug'] != only: continue
         cards = ''
         for x in f['live']:
@@ -1971,11 +2025,12 @@ FC_BY_SLUG = {d['slug']: d for d in FC_DECKS}
 
 KEY_TERMS_SHOWN = 5  # issue #700
 
-def state_cards_block(s):
+def state_cards_block(s, subject='insurance law', preview=False):
     """Issue #471: 'Key <State> terms' with the state's merged flashcards, and a button into the study tool.
-    Nothing until that exam's deck is live and the state has cards."""
+    Nothing until that exam's deck is live and the state has cards. preview: a hidden registry exam's hidden
+    state page may show its hidden deck (#1204)."""
     fd = FC_BY_SLUG.get(s['exam']['slug'])
-    sd = fd['states'].get(s['code']) if fd and fd['live'] else None
+    sd = fd['states'].get(s['code']) if fd and (fd['live'] or (preview and fd.get('registry'))) else None
     if not sd or not sd['cards']: return ''
     nm = s['name']
     def term_rows(cards):
@@ -1991,7 +2046,7 @@ def state_cards_block(s):
     first, rest = ordered[:KEY_TERMS_SHOWN], ordered[KEY_TERMS_SHOWN:]
     more = (f'<details class="fc-more"><summary>Show all {len(ordered)} terms</summary>{term_rows(rest)}</details>' if rest else '')
     return (f'<section class="block narrow" id="state-cards"><h2>Key {e(nm)} terms</h2>'
-            f'<p class="sub">{plural(len(sd["cards"]), "plain-English card")} on {e(nm)} insurance law, from the {e(nm)} flashcard deck.</p>{term_rows(first)}{more}'
+            f'<p class="sub">{plural(len(sd["cards"]), "plain-English card")} on {e(nm)} {e(subject)}, from the {e(nm)} flashcard deck.</p>{term_rows(first)}{more}'
             f'<p><a class="btn go" href="../flashcards/{fd["slug"]}.html#state={s["code"]}">Study the {e(nm)} deck</a></p></section>')
 
 for s in STATES:
@@ -2314,7 +2369,8 @@ def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, s
     topics = {k: v['name'] for k, v in x['functions'].items()}
     if state:
         topics.update({t: t for t in spec['functions'][f'{STATE_NAMES[state]} state portion']['keys']})
-    quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{e(exam_key)}" data-lines="{e(lines)}" data-files="{files}" '
+    _deck = ' data-deck="' + e(x['slug']) + '"' if state and any(d.get('registry') and d['slug'] == x['slug'] and d['cards'] for d in FC_DECKS) else ''  # term links (#1204)
+    quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{e(exam_key)}"{_deck} data-lines="{e(lines)}" data-files="{files}" '
             f'data-securities="{e(json.dumps(spec, separators=(",", ":")))}" data-title="Build your practice test">'
             '<p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
             '<noscript><p class="note">Turn on JavaScript to take the practice test.</p></noscript></div>')
@@ -2350,8 +2406,13 @@ for _f in REGISTRY_FIELDS:
             continue
         _states = sorted(_x['states'], key=lambda c: STATE_NAMES[c])
         _grid = ''.join(f'<a href="{{p}}{_reg_state_page(_x, c)}">{e(STATE_NAMES[c])}<span>{plural(len(_x["states"][c]), "state question")}</span></a>' for c in _states)
+        _surls = {c: '/' + _reg_state_page(_x, c)[:-5] for c in _states}
+        # #1204: once the visitor has a state (state.js, this device only), the hub offers that state's test first.
+        _mine = (f'<p class="field-state" data-field-state hidden>Your state: <b data-state-show></b>. '
+                 f'<a href="#states" data-state-href=\'{json.dumps(_surls, separators=(",", ":"))}\'>Open your state&#39;s practice test</a>. '
+                 '<button type="button" class="linklike" data-state-open>Change state</button></p>')
         _sblock = (f'<section class="block" id="states"><h2>Pick your state</h2><p class="sub">Each state page adds that state\'s law to the general questions.</p>'
-                   f'<div class="tlist">{_grid}</div></section>')
+                   f'{_mine}<div class="tlist">{_grid}</div></section>')
         _reg_page(_x, _f, _x['page'], f"{_x['name']} practice test",
             f"Free {_x['name']} practice: {plural(len(_x['qs']), 'general question')} here, plus state law on each state page.",
             _crumb, _x['slug'], f"q-{_x['slug']}.js", 'General', _reg_spec(_x), _sblock.replace('{p}', ''),
@@ -2364,6 +2425,8 @@ for _f in REGISTRY_FIELDS:
                 _secs += (f'<details class="sect"{" open" if not _secs else ""}><summary><h3>{e(_tp)}</h3><span>{plural(len(_tq), "question")}</span></summary>'
                           f'<div class="study">{study_list(_tq, show_source=True)}</div></details>')
             _sblock = f'<section class="block narrow" id="state-law"><h2>{e(_nm)} state law questions</h2><p class="sub">Every {e(_nm)} question with its answer, explanation and source.</p>{_secs}</section>'
+            _sblock += state_cards_block({'exam': {'slug': _x['slug']}, 'name': _nm, 'code': c}, subject='driving rules' if _f['slug'] == 'transportation' else 'state law',
+                                         preview=not _x['live'])  # #1204
             _reg_page(_x, _f, _path, f"{_nm} {_x['name']} practice exam",
                 f"Free {_x['name']} practice for {_nm}: general questions plus {plural(len(_sq), _nm + ' law question')}, each with an explanation and its source.",
                 field_crumb(_f['slug']) + [(_x['page'], _x['name']), (None, _nm)], f"{_x['slug']}-{c.lower()}",
@@ -2386,8 +2449,8 @@ FIELD_GUIDES_MAX = 8
 def field_picker(f):
     """Quick-start picker (pick an exam, then a state) for a field whose exams all have state routes."""
     ents = [x for x in f['live'] if x.get('state_step')]
-    if not ents or any(x['slug'] not in _routes for x in ents): return ''
-    routes = {x['slug']: _routes[x['slug']] for x in ents}
+    routes = {x['slug']: _routes.get(x['slug']) or _reg_route(x['slug']) for x in ents}
+    if not ents or not all(routes.values()): return ''
     radios = (f'<fieldset class="xpick"><legend><span class="stepn" aria-hidden="true">1</span>Which exam?</legend><div class="opts">' +
               ''.join(_pick_opt(x) for x in ents) + '</div></fieldset>') if len(ents) > 1 else f'<input type="hidden" name="exam" value="{ents[0]["slug"]}">'
     return (f'<section class="block field-pick"><form class="state-pick" id="start" data-state-pick data-ask="1" data-routes="{e(json.dumps(routes, separators=(",", ":")))}" aria-labelledby="fp-h">'
@@ -2397,6 +2460,11 @@ def field_picker(f):
             f'{"" if ALL_LISTED else "<option value=other>My state is not listed</option>"}</select>'
             '<button class="btn go" type="submit">Start practicing</button></div>'
             '<p class="pick-note" data-pick-note aria-live="polite"></p></form></section>')
+def _reg_route(slug):
+    """Picker route for a registry exam not in _routes (a preview field page, #1204), or None."""
+    rx = next((r for r in REGISTRY_EXAMS if r['slug'] == slug and r['qs']), None)
+    if not rx: return None
+    return {'name': rx['name'], 'test': _clean(rx['page']), 'states': {c: _clean(_reg_state_page(rx, c)) for c in rx['states']}}
 def field_states(f):
     ents = [x for x in f['live'] if x.get('state_step')]
     if not ents: return ''
@@ -2417,24 +2485,29 @@ INS_ELSEWHERE = '' if ALL_LISTED else ("<p class=\"note\">Testing somewhere else
                                        "state's exam has in common.</p>")
 def field_lede(f):
     names = _and([x['name'] for x in f['live']])
-    out = f"Free practice for the {names} {'exams' if len(f['live']) > 1 else 'exam'} with an explanation for every question."
+    noun = 'test' if 'test' in (f.get('title') or '') else 'exam'  # a permit test is not a license exam (#1204)
+    out = f"Free practice for the {names} {noun + 's' if len(f['live']) > 1 else noun} with an explanation for every question."
     if any(x.get('state_step') for x in f['live']): out += ' State law is included.'
     elif f['slug'] == 'securities': out += ' These exams are national, so there is no state step.'
     return out
-for _f in FIELDS:
+for _f in FIELDS + PREVIEW_FIELDS:
     if _f['slug'] == 'real-estate' and RE_HUB in FILES:
         FILES[RE_HUB] = FILES[RE_HUB].replace('@@FIELD-GUIDES@@', field_guides(_f))
         continue
-    if not _f['live'] or _f['slug'] not in FIELD_PAGES or _f['legacy'] == 'real-estate': continue
-    _pg = FIELD_PAGES[_f['slug']]
+    _pv = bool(_f.get('preview'))  # hidden until its first exam launches (#1204)
+    if not _f['live'] or _f['slug'] not in (PREVIEW_FIELD_PAGES if _pv else FIELD_PAGES) or _f['legacy'] == 'real-estate': continue
+    _pg = (PREVIEW_FIELD_PAGES if _pv else FIELD_PAGES)[_f['slug']]
     _names = _and([x['name'] for x in _f['live']])
+    _h1 = _f.get('title') or f"{_f['name']} license practice exams"  # fields.json `title` (#1204): a permit is not a license exam
     _body = body_template('field.html', crumbs=crumbs('', [(None, _f['name'])]), icon=field_icon(_f['icon']),
-        h1=e(f"{_f['name']} license practice exams"), lede=e(field_lede(_f)), byline=_reg_byline(_f), state_line=field_state_line(_f),
-        exam_cards=exam_cards('', only=_f['slug'], heading=False), picker=field_picker(_f), states=field_states(_f), guides=field_guides(_f))
-    FILES[_pg] = page(_pg, ttl(f"Free {_f['name']} License Practice Exams"),
-        (lambda d: d if len(d) <= DESC_MAX else f"Free {_f['name']} license practice exams with explanations and sources.")(
-            f"Free {_f['name']} license practice exams: {_names}, with explanations and sources."),
-        _body, 'exams.html', [crumb_schema([(_pg, _f['name'])])])
+        h1=e(_h1), lede=e(field_lede(_f)), byline=_reg_byline(_f), state_line=field_state_line(_f),
+        exam_cards=exam_cards('', only=_f['slug'], heading=False, fields=[_f]), picker=field_picker(_f), states=field_states(_f), guides=field_guides(_f))
+    _noun = _h1[len(_f['name']) + 1:] if _h1.startswith(_f['name'] + ' ') else 'license practice exams'
+    FILES[_pg] = page(_pg, ttl(f"Free {_f['name']} {_noun.title()}"),
+        (lambda d: d if len(d) <= DESC_MAX else f"Free {_f['name']} {_noun} with explanations and sources.")(
+            f"Free {_f['name']} {_noun}: {_names}, with explanations and sources."),
+        _body, 'exams.html', [crumb_schema([(_pg, _f['name'])])], noindex=_pv)
+    if _pv: HIDDEN_PAGES.add(_pg)
 for _p in (RE_HUB,):
     if _p in FILES and '@@FIELD-GUIDES@@' in FILES[_p]: raise SystemExit('field guides token left in ' + _p)
 
@@ -2624,6 +2697,8 @@ def _fc_practice(fd):
     for d in LIVE_SECURITIES:
         if d['slug'] == fd['practice']: return d['page']
     if fd.get('re') and RE_NAT: return RE_TEST
+    rx = next((x for x in REGISTRY_EXAMS if fd.get('registry') and x['slug'] == fd['practice'] and x['qs']), None)
+    if rx and (rx['live'] or not fd['live']): return rx['page']  # a preview deck links its preview test (#1204)
     return ''
 
 def _fc_deck_list(fd):
@@ -2672,6 +2747,13 @@ if FC_BUILT:
 # ---------------------------------------------------------------- cheat sheet pages (issue #850)
 # No ad slots on these pages. The print stylesheet fits each one on a single Letter page; on screen it reads as
 # one column on a phone. Source links show on screen only, the printed footer points back to this page.
+def _cs_regulator(fd):
+    """The printed sheet's 'not affiliated with' tail for a deck's field."""
+    if fd['securities']: return ' or regulator such as FINRA, the SEC or NASAA'
+    if fd.get('re'): return ', any state real estate commission'
+    if fd.get('field') == 'transportation': return ' or any state driver licensing agency'  # driver permit (#1204)
+    if fd.get('registry'): return ' or any licensing agency'
+    return ', any state insurance department or any insurer'
 def _cs_secs_html(sections):
     return ''.join(
         f'<section class="cs-sec"><h2>{e(h)}</h2><dl>' + ''.join(
@@ -2694,10 +2776,10 @@ for _slug, cs in CHEAT_SHEETS.items():
     body = body_template('cheat_sheet.html', name=e(fd['name']), count=n, sections=_secs, print_cols=_pc, path=pth[:-5],
         crumbs=crumbs('../', [(cs['exam_page'], fd['name']), (None, 'Cheat sheet')]),
         deck=f"../{fd['page']}", practice_link=f' <a href="../{cs["exam_page"]}">Take the practice test</a>',
-        regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state real estate commission' if fd.get('re') else ', any state insurance department or any insurer')
+        regulator=_cs_regulator(fd))
     _more = _cs_more(_slug, pth)
     if _more: body = body.replace('\n</div>\n<script>', '\n  ' + _more + '\n</div>\n<script>', 1)
-    _hide = re_hidden(fd)  # real estate preview (#1019)
+    _hide = _cs_hidden(fd)  # real estate preview (#1019), registry exam preview (#1204)
     FILES[pth] = page(pth, ttl(f"{fd['name']} Cheat Sheet (Printable)"),
         f"Free printable {fd['name']} cheat sheet: {n} must-know terms, numbers and rules on one page, taken from our {fd['name']} flashcards.",
         body, '', [crumb_schema([(cs['exam_page'], fd['name']), (pth, 'Cheat sheet')])], noindex=_hide)
@@ -2712,9 +2794,9 @@ for _slug, t in CHEAT_TOPICS.items():
         figures=''.join(t['figs']), sections=_cs_secs_html(t['sections']), print_cols=_pc, path=pth[:-5],
         crumbs=crumbs('../', [(t['exam_page'], fd['name']), (main['page'], 'Cheat sheet'), (None, t['title'])]),
         main=f"../{main['page']}", deck=f"../{fd['page']}", practice_link=f' <a href="../{t["exam_page"]}">Take the practice test</a>',
-        regulator=' or regulator such as FINRA, the SEC or NASAA' if fd['securities'] else ', any state real estate commission' if fd.get('re') else ', any state insurance department or any insurer',
+        regulator=_cs_regulator(fd),
         more=_cs_more(t['exam'], pth))
-    _hide = re_hidden(fd)
+    _hide = _cs_hidden(fd)
     FILES[pth] = page(pth, fit_title(f"{fd['name']} {t['title']} Cheat Sheet (Printable)",
                                      f"{fd['name']} {t['title']} Cheat Sheet", f"{fd['name']} {t['title']}"),
         f"Free printable {fd['name']} {t['title'].lower()} cheat sheet: {n} must-know terms plus {len(t['figs'])} charts and worked examples on one page.",
@@ -2724,7 +2806,8 @@ for _slug, t in CHEAT_TOPICS.items():
 # Cheat sheet hub: one page listing every printable sheet. Before this, each sheet was only linked from
 # its own exam page, so a visitor had to know it existed to find it.
 if CHEAT_SHEETS:
-    _rows = hub_by_field(list(CHEAT_SHEETS.items()), lambda xc: deck_field(xc[1]['deck']), lambda xc:
+    _cs_listed = [xc for xc in CHEAT_SHEETS.items() if not _cs_hidden(xc[1]['deck']) or re_hidden(xc[1]['deck'])]  # registry previews stay unlinked (#1204)
+    _rows = hub_by_field(_cs_listed, lambda xc: deck_field(xc[1]['deck']), lambda xc:
         f'<li><a href="../{xc[1]["page"]}">{e(xc[1]["deck"]["name"])} cheat sheet</a> '
         f'<span class="muted">{plural(sum(len(c) for _, c in xc[1]["sections"]), "entry", "entries")}</span>' +
         (''.join(f'<br><a class="cs-topic-link" href="../{t["page"]}">{e(t["title"])}</a> <span class="muted">with charts</span>' for t in cheat_topics(xc[0]))) + '</li>',
@@ -2765,10 +2848,12 @@ for _fd in FC_DECKS:
             next(g for g in _lines if g['label'] == _t['line'])['topics'].append(
                 {'name': _t['name'], 'ids': [c['id'] for c in _fd['cards'] if c['tkey'] == _t['key']]})
         _re = bool(_fd.get('re'))  # real estate (#918): its own title and scope, noindex in a preview
-        GLOSSARIES.append({'slug': _fd['slug'], 'name': _fd['name'], 'title': 'Real Estate Exam Glossary' if _re else f"{_fd['name']} Insurance Glossary",
+        _reg = bool(_fd.get('registry'))  # shared-engine exams (#1204): named for the exam, live with it
+        GLOSSARIES.append({'slug': _fd['slug'], 'name': _fd['name'],
+                           'title': 'Real Estate Exam Glossary' if _re else f"{_fd['name']} Test Glossary" if _reg else f"{_fd['name']} Insurance Glossary",
                            'live': _fd['live'], 'hidden': re_hidden(_fd),
                            'items': _items, 'groups': _lines, 'exams': [], 'securities': False, 'deck': _fd,
-                           'scope': 'real estate license exam' if _re else f"{_fd['name']} insurance exam"})
+                           'scope': 'real estate license exam' if _re else f"{_fd['name']} test" if _reg else f"{_fd['name']} insurance exam"})
 _sec_all = flashcards.load_securities_all(DATA, 'SEC_Cards.csv')
 if _sec_all:
     _live_tags = {d['prefix'] for d in SECURITIES if any(fd['slug'] == d['slug'] for fd in FC_LIVE)}
@@ -2836,6 +2921,9 @@ if GLOSSARIES:
             tags = {x['t'] for x in g['exams']}
             return [' '.join(str(v) for k, v in q.items() if k in ('q', 'c', 'e'))
                     for d in SECURITIES if d['prefix'] in tags for q in d['qs']]
+        rx = next((x for x in REGISTRY_EXAMS if g['deck'] and g['deck'].get('registry') and x['slug'] == g['slug']), None)
+        if rx:  # registry exams (#1204): their loaded general and state questions
+            return [' '.join([q['q']] + list(q['c']) + [q.get('e', '')]) for q in rx['qs'] + [q for v in rx['states'].values() for q in v]]
         pre = next((d['prefix'] for d in EXAM_DEFS if d['slug'] == g['slug']), None)
         out = []
         for f in (f'{pre}_General_Bank.csv', f'{pre}_State_Questions.csv') if pre else ():
