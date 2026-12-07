@@ -37,6 +37,19 @@ An exam on the shared engine (a config entry plus question banks, no new templat
                       national_share percent of the questions from the general bank (the rest from the
                       state's own bank). A state with no verified count falls back to the facts above.
     national_share    with state_facts: whole percent of a state's full exam drawn from the general bank
+    bank_section      optional, national only (CDL, setup #1348): one Section code of a bank shared by several
+                      exams. The exam draws only that Section's rows, and its sections must be exactly that one
+                      code. Exams that share a prefix must all share one bank, each with its own bank_section;
+                      a row whose Section belongs to no exam in the group stops the build.
+
+A family (optional top-level "families" list, CDL setup #1348) groups national exams that one state licenses
+together, such as the eight CDL knowledge tests:
+    slug, field, name family name, e.g. "Commercial Driver's License (CDL)"
+    exams             the member exam slugs, all in this field; an exam belongs to at most one family
+    state_facts       content/*_exams.json with one entry per state plus DC; each entry needs agency,
+                      official_page (https) and sources (https links). Other keys are free text or null.
+    live              false until launch; pages built from a family come in the site section (#1364)
+Each field carries its families as f['families'], each with 'state_facts' loaded as {code: facts}.
 
 Flashcards (#1204): an exam's deck is <prefix>_Cards.csv in site/data/ (one Line for every card, Topic one of the
 exam's section names) plus <prefix>_State_Cards.csv for state decks. The deck, its glossary and its cheat sheets
@@ -119,8 +132,10 @@ def _img_fields(row, path):
     return {'img': pic[0], 'alt': pic[1]} if pic else {}
 
 
-def load_general(data_dir, x):
-    """General bank for one exam. Secondary-sourced rows stay hidden, the same rule as every other bank."""
+def load_general(data_dir, x, shared=None):
+    """General bank for one exam. Secondary-sourced rows stay hidden, the same rule as every other bank.
+    shared: for an exam with bank_section, every bank_section in its prefix group (rows of a sibling's
+    section are skipped, any other Section stops the build)."""
     path = os.path.join(data_dir, x['bank'])
     if not os.path.exists(path):
         return []
@@ -131,6 +146,8 @@ def load_general(data_dir, x):
         if not re.fullmatch(re.escape(x['prefix']) + r'-\d{3}', row.get('ID', '')):
             _fail(f'{x["slug"]}: ID {row.get("ID")!r} in {x["bank"]} must look like {x["prefix"]}-001')
         sec = row.get('Section', '') if x.get('sections') else 'GEN'
+        if shared and sec in shared and sec not in x['functions']:
+            continue  # a sibling exam's test in the shared bank (#1348)
         if sec not in x['functions']:
             _fail(f'{x["slug"]}: {row["ID"]} has Section {sec!r}, not one of {sorted(x["functions"])}')
         out.append(_question(row, path, 'General', sec))
@@ -179,6 +196,32 @@ def _functions(x):
     if sum(v['count'] for v in out.values()) + state_n != facts['questions']:
         _fail(f'exam {x["slug"]}: section counts plus the state portion must add up to facts.questions')
     return out
+
+
+def load_family_facts(content_dir, fam):
+    """Per-state facts for an exam family (CDL #1348): {code: facts}. Checks one entry per state plus DC,
+    agency, an https official_page and https sources, and plain ASCII, so a bad edit stops the build."""
+    name = fam['state_facts']
+    if not re.fullmatch(r'[a-z0-9_]+_exams\.json', name):
+        _fail(f'family {fam["slug"]}: state_facts must be a content file named like cdl_exams.json')
+    with open(os.path.join(content_dir, name), encoding='utf-8') as fh:
+        data = json.load(fh)
+    states = data.get('states', {})
+    if sorted(states) != sorted(STATES):
+        _fail(f'{name}: needs exactly one entry per state plus DC')
+    for code, d in states.items():
+        if not d.get('agency'):
+            _fail(f'{name}: {code} needs an agency')
+        if not str(d.get('official_page') or '').startswith('https://'):
+            _fail(f'{name}: {code} official_page must be an https link')
+        src = d.get('sources')
+        if not isinstance(src, list) or not src or any(not str(u).startswith('https://') for u in src):
+            _fail(f'{name}: {code} sources must be a list of https links')
+        for k, v in d.items():
+            vals = v if isinstance(v, list) else [v]
+            if any(isinstance(t, str) and not t.isascii() for t in vals):
+                _fail(f'{name}: {code} {k} has non-ASCII characters')
+    return states
 
 
 STATE_FACT_KEYS = ('questions', 'passing', 'passing_pct', 'time_limit', 'agency', 'official_page')
@@ -236,6 +279,9 @@ def load(content_dir, data_dir, credential_keys):
             _fail(f'field {f["slug"]}: legacy must be one of {LEGACY}')
         fields.append(dict(f, credential=f.get('credential'), legacy=f.get('legacy')))
     by_field = {f['slug']: f for f in fields}
+    groups = {}  # prefix -> [bank_section, ...] for exams that share a bank (#1348)
+    for x in reg.get('exams', []):
+        groups.setdefault(x.get('prefix'), []).append(x.get('bank_section'))
     exams, xseen = [], set()
     for x in reg.get('exams', []):
         for k in ('slug', 'field', 'name', 'desc', 'kind', 'prefix', 'bank', 'facts', 'source_url'):
@@ -272,16 +318,49 @@ def load(content_dir, data_dir, credential_keys):
         elif 'national_share' in x:
             _fail(f'exam {x["slug"]}: national_share only applies with state_facts')
         x['functions'] = _functions(x)
-        x['qs'] = load_general(data_dir, x)
+        shared = None
+        if 'bank_section' in x:
+            if x['kind'] != 'national':
+                _fail(f'exam {x["slug"]}: bank_section is for national exams only')
+            if list(x.get('sections') or {}) != [x['bank_section']]:
+                _fail(f'exam {x["slug"]}: with bank_section, sections must be exactly {{"{x["bank_section"]}": ...}}')
+            shared = set(groups[x['prefix']])
+        x['qs'] = load_general(data_dir, x, shared)
         x['states'] = load_states(data_dir, x)
         if x['live'] and not x['qs']:
             _fail(f'exam {x["slug"]}: live but its bank {x["bank"]} has no questions')
         exams.append(x)
-    prefixes = [x['prefix'] for x in exams]
-    if len(set(prefixes)) != len(prefixes):
-        _fail('two exams share a prefix')
+    for pre in {x['prefix'] for x in exams}:
+        grp = [x for x in exams if x['prefix'] == pre]
+        if len(grp) == 1:
+            continue
+        secs = [x.get('bank_section') for x in grp]
+        if None in secs or len(set(secs)) != len(secs) or len({x['bank'] for x in grp}) != 1:
+            _fail(f'two exams share a prefix ({pre}): only exams with their own bank_section in one shared bank may')
+    by_slug = {x['slug']: x for x in exams}
+    families, fseen, member = [], set(), {}
+    for fam in reg.get('families', []):
+        for k in ('slug', 'field', 'name', 'exams', 'state_facts'):
+            if not fam.get(k):
+                _fail(f'a family is missing {k!r}: {fam.get("slug") or fam}')
+        if not SLUG.match(fam['slug']) or fam['slug'] in fseen or fam['slug'] in by_slug:
+            _fail(f'family slug {fam["slug"]!r} must be unique (exams included), lower case and hyphenated')
+        fseen.add(fam['slug'])
+        if fam['field'] not in by_field or by_field[fam['field']]['legacy']:
+            _fail(f'family {fam["slug"]}: field {fam["field"]!r} must be a registry field')
+        for slug in fam['exams']:
+            if slug not in by_slug or by_slug[slug]['field'] != fam['field']:
+                _fail(f'family {fam["slug"]}: {slug!r} is not an exam in field {fam["field"]}')
+            if slug in member:
+                _fail(f'family {fam["slug"]}: {slug} is already in family {member[slug]}')
+            member[slug] = fam['slug']
+        fam = dict(fam, live=bool(fam.get('live')), state_facts=load_family_facts(content_dir, fam))
+        families.append(fam)
+    for x in exams:
+        x['family'] = member.get(x['slug'])
     for f in fields:
         f['exams'] = [x for x in exams if x['field'] == f['slug']]
+        f['families'] = [fam for fam in families if fam['field'] == f['slug']]
     return fields, exams
 
 

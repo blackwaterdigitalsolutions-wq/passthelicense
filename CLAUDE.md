@@ -60,6 +60,9 @@ Short version:
   Banks `DP_General_Bank.csv` / `DP_State_Questions.csv`; national batches `incoming/DP_General_N.csv`
   on `dp-general-N`, state waves `incoming/DP_Wave_N_<ST-ST>.csv` on `dp-wave-N-<st-st>`, cards
   `FC_DP_...`. Per-state facts in `site/content/permit_exams.json`. Rules in `docs/workflow/drivers-permit.md`.
+- CDL (master plan #1334): eight knowledge tests on the shared engine, one bank `CDL_General_Bank.csv` with Section =
+  the test; batches `incoming/CDL_General_N.csv` on `cdl-general-N`, cards `FC_CDL_N.csv` on `fc-cdl-N`. No state
+  questions; state rules in `site/content/cdl_exams.json`. Rules in `docs/workflow/cdl.md`.
 - No cap on open wave or content pull requests (Trevor, 2026-11-30).
 - Checks skip draft PRs (saves Actions minutes). If you will keep pushing
   to a PR after opening it, open it as a draft and mark it ready when done.

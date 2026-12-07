@@ -36,6 +36,7 @@ def build(target, live):
          'kind': 'state-run', 'prefix': 'CDL', 'bank': 'CDL_Bank.csv', 'state_bank': 'CDL_State.csv', 'live': live,
          'facts': {'questions': 3, 'state_questions': 1, 'minutes': 60, 'passing_score': 80, 'vendor': 'State DMV'}, 'source_url': URL},
     ]
+    reg['families'] = []  # the real CDL family (#1348) names exams this fixture replaces
     (target / 'site/content/fields.json').write_text(json.dumps(reg, indent=2))
     (target / 'site/data/P107_Bank.csv').write_text(HEAD + row('P107-001', 'F1') + row('P107-002', 'F1') + row('P107-003', 'F2'))
     (target / 'site/data/CDL_Bank.csv').write_text(HEAD + row('CDL-001', '') + row('CDL-002', ''))

@@ -1,0 +1,231 @@
+"""CDL pipeline regressions (setup #1348, master #1334). Fixtures stay in temporary directories.
+
+Covers the bank registry, the validator and merger for CDL_General_N files, card names, the eight hidden
+test entries drawing their own Section from one shared bank (questions and cards), the family state facts
+file (cdl_exams.json) and a hidden fixture build."""
+import csv
+import html
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import banks
+import cards
+import merge_wave
+import validate_wave as validator
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'site'))
+import fields  # noqa: E402
+
+URL = 'https://www.ecfr.gov/current/title-49/section-383.111'
+CRED = {'insurance', 'securities'}
+SLUGS = {'General Knowledge': 'cdl-general-knowledge', 'Air Brakes': 'cdl-air-brakes', 'Combination': 'cdl-combination',
+         'Doubles/Triples': 'cdl-doubles-triples', 'Tank': 'cdl-tank', 'HazMat': 'cdl-hazmat',
+         'Passenger': 'cdl-passenger', 'School Bus': 'cdl-school-bus'}
+COUNTS = {'General Knowledge': 50, 'Air Brakes': 25, 'HazMat': 30}  # the rest are 20
+
+
+def rows(n=3, start=1, section='General Knowledge'):
+    out = []
+    for i in range(start, start + n):
+        out.append(dict(zip(banks.CDL_GENERAL_HEADERS, [
+            f'CDL-{i:03d}', '1', 'CDL', section, f'Fixture CDL question {i}?',
+            'One', 'Two', 'Six', 'Ten', 'C', 'Temporary fixture explanation.',
+            '49 CFR 383.111', URL, 'Regulation', '', ''])))
+    return out
+
+
+def card_rows(topics):
+    hdr = banks.CARD_GENERAL_HEADERS + banks.DP_IMAGE_HEADERS
+    return [dict(zip(hdr, [f'FC-CDL-{i:03d}', 'CDL', t, f'Fixture term {i}', f'Fixture definition {i}.', '', '',
+                           '49 CFR 383.111', URL, 'Regulation', '', ''])) for i, t in enumerate(topics, 1)]
+
+
+def write(path, items, headers, reviewed=True):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=headers + (['Reviewed'] if reviewed else []))
+        w.writeheader()
+        w.writerows(items)
+
+
+def load(path):
+    with open(path, encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def fixture_build(target):
+    """Copy the site to target, add two questions and one card per CDL test, and build it. Returns dist."""
+    target = Path(target)
+    shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+    qs = []
+    for i, sec in enumerate(SLUGS):
+        qs += rows(2, 2 * i + 1, sec)
+    write(target / 'site/data/CDL_General_Bank.csv', qs, banks.CDL_GENERAL_HEADERS, reviewed=False)
+    write(target / 'site/data/CDL_Cards.csv', card_rows(list(SLUGS)), banks.CARD_GENERAL_HEADERS + banks.DP_IMAGE_HEADERS,
+          reviewed=False)
+    subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+    return target / 'site/dist'
+
+
+class CDL(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old = os.getcwd()
+        os.chdir(self.tmp.name)
+
+    def tearDown(self):
+        os.chdir(self.old)
+        self.tmp.cleanup()
+
+    def check(self, path):
+        validator.errors = []
+        validator.validate(str(path))
+        return validator.errors
+
+    def test_registry(self):
+        cfg = banks.EXAMS['CDL']
+        self.assertEqual(banks.exam_for_file('incoming/CDL_General_1.csv'), 'CDL')
+        self.assertIsNone(cfg['state_bank'])
+        for name in (cfg['general_bank'], 'CDL_Cards.csv'):
+            for folder in ('question-bank', 'site/data'):
+                self.assertTrue((ROOT / folder / name).exists(), name)
+            self.assertEqual((ROOT / 'question-bank' / name).read_bytes(), (ROOT / 'site/data' / name).read_bytes())
+        reg = load(ROOT / 'site/content/fields.json')
+        xs = [x for x in reg['exams'] if x['prefix'] == 'CDL']
+        self.assertEqual([x['bank_section'] for x in xs], list(banks.CDL_SECTIONS))  # validator and site agree
+        for x in xs:
+            self.assertFalse(x['live'])  # hidden until launch #1365 / #1377
+            self.assertEqual(x['slug'], SLUGS[x['bank_section']])
+            self.assertEqual(x['facts']['questions'], COUNTS.get(x['bank_section'], 20))
+            self.assertEqual(x['facts']['passing_score'], 80)  # 49 CFR 383.135
+            self.assertEqual(x['bank'], cfg['general_bank'])
+        fam = next(f for f in reg['families'] if f['slug'] == 'cdl')
+        self.assertEqual(fam['exams'], list(SLUGS.values()))
+        self.assertFalse(fam['live'])
+
+    def test_family_facts(self):
+        fl, xs = fields.load(str(ROOT / 'site/content'), str(ROOT / 'site/data'), CRED)
+        fam = next(f for f in fl if f['slug'] == 'transportation')['families'][0]
+        self.assertEqual(len(fam['state_facts']), 51)
+        self.assertTrue(all(x['family'] == 'cdl' for x in xs if x['prefix'] == 'CDL'))
+        self.assertIsNone(next(x for x in xs if x['slug'] == 'drivers-permit')['family'])
+        data = load(ROOT / 'site/content/cdl_exams.json')
+        for bad in ({'agency': ''}, {'official_page': 'http://x'}, {'sources': []}, {'sources': ['http://x']},
+                    {'state_notes': 'caf\u00e9'}):
+            broken = json.loads(json.dumps(data))
+            broken['states']['TX'].update(bad)
+            Path('content').mkdir(exist_ok=True)
+            Path('content/cdl_exams.json').write_text(json.dumps(broken))
+            with self.assertRaises(fields.RegistryError, msg=bad):
+                fields.load_family_facts('content', {'slug': 'cdl', 'state_facts': 'cdl_exams.json'})
+        del data['states']['WY']
+        Path('content/cdl_exams.json').write_text(json.dumps(data))
+        with self.assertRaises(fields.RegistryError):
+            fields.load_family_facts('content', {'slug': 'cdl', 'state_facts': 'cdl_exams.json'})
+
+    def registry_variant(self, change, data_rows=None):
+        """Load a copy of the real registry after change(reg) mutates it; returns (fields, exams)."""
+        shutil.copytree(ROOT / 'site/content', 'content', dirs_exist_ok=True)
+        shutil.copytree(ROOT / 'site/data', 'data', dirs_exist_ok=True)
+        shutil.copytree(ROOT / 'site/src/q-img', 'src/q-img', dirs_exist_ok=True)  # question images are checked too
+        reg = load('content/fields.json')
+        change(reg)
+        Path('content/fields.json').write_text(json.dumps(reg))
+        if data_rows is not None:
+            write('data/CDL_General_Bank.csv', data_rows, banks.CDL_GENERAL_HEADERS, reviewed=False)
+        return fields.load('content', 'data', CRED)
+
+    def test_section_filtering(self):
+        data = rows(3) + rows(2, 4, 'Air Brakes') + rows(1, 6, 'School Bus')
+        data.append(dict(rows(1, 7, 'HazMat')[0], **{'Source Type': 'Secondary - fixture'}))  # hidden
+        _, xs = self.registry_variant(lambda r: None, data)
+        got = {x['slug']: [q['id'] for q in x['qs']] for x in xs if x['prefix'] == 'CDL'}
+        self.assertEqual(got['cdl-general-knowledge'], ['CDL-001', 'CDL-002', 'CDL-003'])
+        self.assertEqual(got['cdl-air-brakes'], ['CDL-004', 'CDL-005'])
+        self.assertEqual(got['cdl-school-bus'], ['CDL-006'])
+        self.assertEqual(got['cdl-hazmat'], [])
+
+    def test_registry_rejects(self):
+        def exam(reg, slug):
+            return next(x for x in reg['exams'] if x['slug'] == slug)
+        cases = [
+            ('Section', lambda r: None, rows(1, 1, 'Hazmat')),  # not one of the eight tests
+            ('national exams only', lambda r: exam(r, 'cdl-tank').update(kind='state-run', state_bank='X.csv',
+                                                                facts=dict(exam(r, 'cdl-tank')['facts'], questions=25, state_questions=5)), None),
+            ('sections', lambda r: exam(r, 'cdl-tank').update(sections={'Tank': {'name': 'Tank', 'count': 10},
+                                                                       'HazMat': {'name': 'HazMat', 'count': 10}}), None),
+            ('share a prefix', lambda r: exam(r, 'cdl-tank').update(bank_section='HazMat',
+                                                                    sections={'HazMat': {'name': 'HazMat', 'count': 20}}), None),
+            ('share a prefix', lambda r: exam(r, 'cdl-tank').pop('bank_section'), None),
+            ('share a prefix', lambda r: exam(r, 'cdl-tank').update(bank='Other.csv'), None),
+            ('not an exam', lambda r: r['families'][0]['exams'].append('nope'), None),
+            ('already in family', lambda r: r['families'].append(dict(r['families'][0], slug='cdl-2')), None),
+            ('unique', lambda r: r['families'].append(dict(r['families'][0], slug='cdl-tank', exams=['cdl-tank'])), None),
+            ('missing', lambda r: r['families'][0].pop('state_facts'), None),
+        ]
+        for needle, change, data in cases:
+            with self.subTest(needle=needle):
+                with self.assertRaises(fields.RegistryError) as ctx:
+                    self.registry_variant(change, data)
+                self.assertIn(needle, str(ctx.exception))
+
+    def test_batch_validate_and_merge(self):
+        p = Path('incoming/CDL_General_1.csv')
+        write(p, rows(2) + rows(1, 3, 'Air Brakes'), banks.CDL_GENERAL_HEADERS)
+        self.assertEqual(self.check(p), [])
+        ok, info = merge_wave.merge_one(str(p))
+        self.assertTrue(ok, info)
+        a, b = (Path(x) for x in banks.bank_paths('CDL', 'general'))
+        self.assertEqual(a.read_bytes(), b.read_bytes())
+        self.assertEqual(validator.load_bank('CDL', 'general')[1], {'CDL': 3})
+        for col, val in [('Section', 'Hazmat'), ('Line', 'Drivers Permit'), ('ID', 'CDL-1'), ('Batch', '2'),
+                         ('Source URL', 'http://x'), ('Source Type', 'Guess'), ('Image Alt', 'alt with no image')]:
+            bad = rows(1, 4)
+            bad[0][col] = val
+            write(Path('incoming/CDL_General_2.csv'), bad, banks.CDL_GENERAL_HEADERS)
+            if col == 'Batch':
+                bad[0]['Batch'] = '9'
+                write(Path('incoming/CDL_General_2.csv'), bad, banks.CDL_GENERAL_HEADERS)
+            self.assertTrue(self.check('incoming/CDL_General_2.csv'), (col, val))
+        write(Path('incoming/CDL_Batch_1.csv'), rows(1, 4), banks.CDL_GENERAL_HEADERS)
+        self.assertTrue(self.check('incoming/CDL_Batch_1.csv'))  # name must be CDL_General_N.csv
+
+    def test_cards_names(self):
+        self.assertEqual(cards.parse_name('incoming/FC_CDL_1.csv')[:3], ('CDL', 'general', 1))
+        self.assertIsNone(cards.parse_name('incoming/FC_CDL_Wave_1_CA.csv'))  # no state deck
+        self.assertEqual(cards.id_pattern('CDL', 'general').match('FC-CDL-001').groups(), ('CDL', '001'))
+        self.assertIsNone(cards.id_pattern('DP', 'general').match('FC-CDL-001'))
+
+    def test_hidden_build(self):
+        dist = fixture_build('b')
+        sitemap = (dist / 'sitemap.xml').read_text()
+        for i, (sec, slug) in enumerate(SLUGS.items()):
+            page = dist / f'{slug}-practice-test.html'
+            self.assertTrue(page.exists(), page)
+            text = page.read_text()
+            self.assertIn('noindex', text)  # hidden until launch
+            self.assertNotIn(slug, sitemap)
+            qjs = (dist / f'assets/q-{slug}.js').read_text()
+            ids = sorted(set(re.findall(r'CDL-\d{3}', qjs)))
+            self.assertEqual(ids, [f'CDL-{2 * i + 1:03d}', f'CDL-{2 * i + 2:03d}'], slug)  # its own test only
+            spec = json.loads(html.unescape(re.search(r'data-securities="([^"]+)"', text).group(1)))
+            self.assertEqual(spec['passing_score'], 80)
+            self.assertEqual(list(spec['functions']), [sec])
+            self.assertEqual(spec['functions'][sec]['count'], COUNTS.get(sec, 20))
+        for page in ('index.html', 'exams.html'):
+            self.assertNotIn('cdl-', (dist / page).read_text())
+        for i, slug in enumerate(SLUGS.values()):  # each hidden preview deck (#1204) holds only its own test's card
+            terms = sorted(set(re.findall(r'Fixture term \d+', (dist / f'assets/q-fc-{slug}.js').read_text())))
+            self.assertEqual(terms, [f'Fixture term {i + 1}'], slug)
+
+if __name__ == '__main__':
+    unittest.main()

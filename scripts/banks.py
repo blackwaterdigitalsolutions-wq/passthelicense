@@ -13,6 +13,7 @@ Incoming file names (in incoming/) decide which exam a file belongs to:
   - Real estate state wave:       RE_Wave_N_<ST-ST>.csv
   - Driver permit national batch: DP_General_N.csv
   - Driver permit state wave:     DP_Wave_N_<ST-ST>.csv
+  - CDL batch:                    CDL_General_N.csv (no state bank)
 Flashcard files start with "FC_" and are handled by scripts/cards.py (decks
 are registered at the bottom of this file).
 A file whose name starts with "<PREFIX>_" for a prefix below belongs to that
@@ -49,6 +50,11 @@ DP_GENERAL_HEADERS = SECURITIES_HEADERS + DP_IMAGE_HEADERS
 DP_STATE_HEADERS = STATE_HEADERS + DP_IMAGE_HEADERS
 # National Section values; the same codes are the exam's sections in site/content/fields.json.
 DP_SECTIONS = ('Regulatory signs', 'Warning and guide signs', 'Signals and markings', 'Safe driving')
+# CDL (setup #1348, master #1334): one shared bank for the eight knowledge tests; Section is the test.
+# Same optional image columns as the driver permit. No state question bank (state rules are facts only).
+CDL_GENERAL_HEADERS = SECURITIES_HEADERS + DP_IMAGE_HEADERS
+CDL_SECTIONS = ('General Knowledge', 'Air Brakes', 'Combination', 'Doubles/Triples', 'Tank', 'HazMat',
+                'Passenger', 'School Bus')
 GENERAL_HEADERS = ['ID', 'Batch', 'Line', 'Section', 'Question', 'Choice A',
                    'Choice B', 'Choice C', 'Choice D', 'Answer', 'Explanation']
 
@@ -132,6 +138,14 @@ EXAMS['DP'] = {
     'sections': DP_SECTIONS,
     'images': True,  # optional Image / Image Alt columns (#1164)
 }
+EXAMS['CDL'] = {
+    'name': 'CDL', 'state_bank': None, 'general_bank': 'CDL_General_Bank.csv',
+    'lines': {'CDL': 'CDL'}, 'general_id': re.compile(r'^(CDL)-(\d{3})$'),
+    'headers': CDL_GENERAL_HEADERS,
+    'general_file': r'CDL_General_[1-9]\d*\.csv',  # incoming/CDL_General_N.csv on branch cdl-general-N
+    'sections': CDL_SECTIONS,
+    'images': True,
+}
 GENERAL_ID = re.compile(r'^([A-Z])-(\d{3})$')
 
 
@@ -168,6 +182,7 @@ def all_banks():
 #   State deck wave N:     FC_LH_Wave_N_<ST-ST>.csv, FC_PC_Wave_N_<ST-ST>.csv
 #   Real estate:           FC_RE_N.csv, FC_RE_Wave_N_<ST-ST>.csv (IDs FC-RE-001, FC-RE-TX-001)
 #   Driver permit:         FC_DP_N.csv, FC_DP_Wave_N_<ST-ST>.csv (IDs FC-DP-001, FC-DP-CA-001)
+#   CDL:                   FC_CDL_N.csv (IDs FC-CDL-001; Topic = one of the eight tests; no state deck)
 # Every future exam ships with its flashcards at launch: a new insurance
 # exam adds a CARD_DECKS entry in its setup PR; a new securities exam adds
 # its tag to SEC_CARD_EXAMS (cards share one securities bank).
@@ -197,6 +212,10 @@ CARD_DECKS = {
            # Optional sign image on the card front (#1226): the bank headers end with Image, Image Alt.
            # Card files may leave both columns off (no images in that file).
            'images': True},
+    'CDL': {'name': 'CDL', 'exam': 'CDL', 'bank': 'CDL_Cards.csv',
+            'state_bank': None, 'id_prefix': 'FC',
+            'lines': {'CDL': 'CDL'},
+            'images': True},  # optional Image / Image Alt, as for the driver permit
     # One shared securities term bank. Each row's Exams cell lists the exams
     # it applies to with that exam's outline section, e.g. "S6=F3; SIE=2".
     'SEC': {'name': 'Securities', 'exam': None, 'bank': 'SEC_Cards.csv',

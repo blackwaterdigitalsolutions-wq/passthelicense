@@ -74,6 +74,226 @@
       "national_share": 25,
       "live": true,
       "_note": "Setup #1163, master #1161. Live since launch #1205 (2026-12-07). Each state's own count and passing score come from permit_exams.json (research #1162); facts above are the fallback practice set (40 questions, 25 percent signs and safety) for a state with no published count. National sections follow the MUTCD (source_url)."
+    },
+    {
+      "slug": "cdl-general-knowledge",
+      "field": "transportation",
+      "name": "CDL General Knowledge",
+      "desc": "The core CDL knowledge test every applicant takes: inspection, basic control, shifting, seeing, speed and space, hazards, cargo and the rules for commercial drivers.",
+      "kind": "national",
+      "prefix": "CDL",
+      "bank": "CDL_General_Bank.csv",
+      "bank_section": "General Knowledge",
+      "sections": {
+        "General Knowledge": {
+          "name": "General Knowledge",
+          "count": 50
+        }
+      },
+      "facts": {
+        "questions": 50,
+        "minutes": "Set by each state",
+        "passing_score": 80,
+        "vendor": "Your state's CDL licensing agency"
+      },
+      "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
+      "live": false,
+      "_note": "Setup #1348, master #1334. Hidden until launch #1365. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section General Knowledge."
+    },
+    {
+      "slug": "cdl-air-brakes",
+      "field": "transportation",
+      "name": "CDL Air Brakes",
+      "desc": "The knowledge test that removes the air brake restriction: how air brake systems work, inspection and safe use.",
+      "kind": "national",
+      "prefix": "CDL",
+      "bank": "CDL_General_Bank.csv",
+      "bank_section": "Air Brakes",
+      "sections": {
+        "Air Brakes": {
+          "name": "Air Brakes",
+          "count": 25
+        }
+      },
+      "facts": {
+        "questions": 25,
+        "minutes": "Set by each state",
+        "passing_score": 80,
+        "vendor": "Your state's CDL licensing agency"
+      },
+      "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
+      "live": false,
+      "_note": "Setup #1348, master #1334. Hidden until launch #1365. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section Air Brakes."
+    },
+    {
+      "slug": "cdl-combination",
+      "field": "transportation",
+      "name": "CDL Combination",
+      "desc": "The Class A knowledge test for tractor-trailers and other combinations: coupling, uncoupling, inspection and handling.",
+      "kind": "national",
+      "prefix": "CDL",
+      "bank": "CDL_General_Bank.csv",
+      "bank_section": "Combination",
+      "sections": {
+        "Combination": {
+          "name": "Combination",
+          "count": 20
+        }
+      },
+      "facts": {
+        "questions": 20,
+        "minutes": "Set by each state",
+        "passing_score": 80,
+        "vendor": "Your state's CDL licensing agency"
+      },
+      "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
+      "live": false,
+      "_note": "Setup #1348, master #1334. Hidden until launch #1365. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section Combination."
+    },
+    {
+      "slug": "cdl-doubles-triples",
+      "field": "transportation",
+      "name": "CDL Doubles/Triples",
+      "desc": "The T endorsement knowledge test for pulling double and triple trailers.",
+      "kind": "national",
+      "prefix": "CDL",
+      "bank": "CDL_General_Bank.csv",
+      "bank_section": "Doubles/Triples",
+      "sections": {
+        "Doubles/Triples": {
+          "name": "Doubles/Triples",
+          "count": 20
+        }
+      },
+      "facts": {
+        "questions": 20,
+        "minutes": "Set by each state",
+        "passing_score": 80,
+        "vendor": "Your state's CDL licensing agency"
+      },
+      "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
+      "live": false,
+      "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section Doubles/Triples."
+    },
+    {
+      "slug": "cdl-tank",
+      "field": "transportation",
+      "name": "CDL Tank",
+      "desc": "The N endorsement knowledge test for tank vehicles: liquid surge, baffles, outage and safe handling.",
+      "kind": "national",
+      "prefix": "CDL",
+      "bank": "CDL_General_Bank.csv",
+      "bank_section": "Tank",
+      "sections": {
+        "Tank": {
+          "name": "Tank",
+          "count": 20
+        }
+      },
+      "facts": {
+        "questions": 20,
+        "minutes": "Set by each state",
+        "passing_score": 80,
+        "vendor": "Your state's CDL licensing agency"
+      },
+      "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
+      "live": false,
+      "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section Tank."
+    },
+    {
+      "slug": "cdl-hazmat",
+      "field": "transportation",
+      "name": "CDL HazMat",
+      "desc": "The H endorsement knowledge test for hazardous materials: shipping papers, placards, loading and emergencies.",
+      "kind": "national",
+      "prefix": "CDL",
+      "bank": "CDL_General_Bank.csv",
+      "bank_section": "HazMat",
+      "sections": {
+        "HazMat": {
+          "name": "HazMat",
+          "count": 30
+        }
+      },
+      "facts": {
+        "questions": 30,
+        "minutes": "Set by each state",
+        "passing_score": 80,
+        "vendor": "Your state's CDL licensing agency"
+      },
+      "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
+      "live": false,
+      "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section HazMat."
+    },
+    {
+      "slug": "cdl-passenger",
+      "field": "transportation",
+      "name": "CDL Passenger",
+      "desc": "The P endorsement knowledge test for buses and other vehicles that carry 16 or more people.",
+      "kind": "national",
+      "prefix": "CDL",
+      "bank": "CDL_General_Bank.csv",
+      "bank_section": "Passenger",
+      "sections": {
+        "Passenger": {
+          "name": "Passenger",
+          "count": 20
+        }
+      },
+      "facts": {
+        "questions": 20,
+        "minutes": "Set by each state",
+        "passing_score": 80,
+        "vendor": "Your state's CDL licensing agency"
+      },
+      "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
+      "live": false,
+      "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section Passenger."
+    },
+    {
+      "slug": "cdl-school-bus",
+      "field": "transportation",
+      "name": "CDL School Bus",
+      "desc": "The S endorsement knowledge test for school buses: danger zones, loading and unloading, railroad crossings and emergencies.",
+      "kind": "national",
+      "prefix": "CDL",
+      "bank": "CDL_General_Bank.csv",
+      "bank_section": "School Bus",
+      "sections": {
+        "School Bus": {
+          "name": "School Bus",
+          "count": 20
+        }
+      },
+      "facts": {
+        "questions": 20,
+        "minutes": "Set by each state",
+        "passing_score": 80,
+        "vendor": "Your state's CDL licensing agency"
+      },
+      "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
+      "live": false,
+      "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section School Bus."
+    }
+  ],
+  "families": [
+    {
+      "slug": "cdl",
+      "field": "transportation",
+      "name": "Commercial Driver's License (CDL)",
+      "exams": [
+        "cdl-general-knowledge",
+        "cdl-air-brakes",
+        "cdl-combination",
+        "cdl-doubles-triples",
+        "cdl-tank",
+        "cdl-hazmat",
+        "cdl-passenger",
+        "cdl-school-bus"
+      ],
+      "state_facts": "cdl_exams.json",
+      "live": false,
+      "_note": "Setup #1348, master #1334. Groups the eight CDL knowledge tests; each state licenses them together under its own CLP rules (cdl_exams.json, research #1347). Pages built from the family come with the site section #1364."
     }
   ]
 }

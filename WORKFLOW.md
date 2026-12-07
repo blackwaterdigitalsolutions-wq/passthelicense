@@ -187,6 +187,8 @@ Real estate: `docs/workflow/real-estate.md` (setup #898; master #846). Files `RE
 `RE_Wave_N_<ST-ST>.csv`, `FC_RE_N.csv`; branches `re-general-N`, `re-wave-N-<ST-ST>`, `fc-re-N`.
 Driver permit: `docs/workflow/drivers-permit.md` (setup #1163; master #1161). Files `DP_General_N.csv`,
 `DP_Wave_N_<ST-ST>.csv`, `FC_DP_N.csv`; branches `dp-general-N`, `dp-wave-N-<st-st>`, `fc-dp-N`.
+CDL: `docs/workflow/cdl.md` (setup #1348; master #1334). Files `CDL_General_N.csv`, `FC_CDL_N.csv`;
+branches `cdl-general-N`, `fc-cdl-N`. No state question bank.
 
 - Checks do not run on draft PRs, so in-progress pushes cost no Actions
   minutes. If you will keep pushing to a PR after opening it, open it as a
