@@ -23,3 +23,74 @@ https://mutcd.fhwa.dot.gov/knowledge/faqs/faq_general.htm). Caveats from researc
 
 | File | Sign code | Source file |
 |---|---|---|
+| be-prepared-to-stop.svg | W3-4 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W03-04 Be Prepared to Stop 30x30.svg |
+| bicycle-warning.svg | W11-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W11-01 Bicycle 30x30.svg |
+| center-lane-left-turn-only.svg | R3-9b | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R03-09b Two-Way Left Turn Only (post-mounted) 24x36.svg |
+| cross-road.svg | W2-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W02-01 Intersection Warning - Crossroad 30x30.svg |
+| curve-advisory-speed.svg | W1-2R + W13-1P | Composite: curve-warning.svg above advisory-speed-plaque.svg |
+| curve-warning.svg | W1-2R | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W01-02R Horizontal Alignment - Curve 30x30 2024.svg |
+| deer-crossing.svg | W11-3 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W11-03 Large Animal - Deer 30x30.svg |
+| detour-ahead.svg | W20-2 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W20-02 Detour (with distance) Ahead 30x30.svg |
+| divided-highway-begins.svg | W6-1 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W06-01 Divided Highway 30x30.svg |
+| divided-highway-ends.svg | W6-2 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W06-02 Divided Highway Ends 30x30.svg |
+| do-not-enter.svg | R5-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R05-01 Do Not Enter 30x30.svg |
+| do-not-pass.svg | R4-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R04-01 Do Not Pass 24x30.svg |
+| double-arrow.svg | W12-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W12-01 Double Arrow 24x24.svg |
+| emergency-stopping-only.svg | R8-7 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R08-07 Emergency Stopping Only 30x24.svg |
+| ev-charging-sign.svg | D9-11B | 2024_SHS_Release_6-Signs_Vector_Graphics.zip: D09-11b Electric Vehicle Charging 18x18.svg |
+| flagger-ahead.svg | W20-7 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W20-07 Flagger 30x30.svg |
+| gas-sign.svg | D9-7 | 2024_SHS_Release_6-Signs_Vector_Graphics.zip: D09-07 Gas 24x24.svg |
+| hill.svg | W7-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W07-01 Hill 30x30.svg |
+| hospital-sign.svg | D9-2 | 2024_SHS_Release_6-Signs_Vector_Graphics.zip: D09-02 Hospital 24x24.svg |
+| interstate-shield.svg | M1-1 | 2024_SHS_Release_5-Guide_Signs_Vector_Graphics.zip: M01-01 Interstate Route (1, 2 digits) 24x24.svg |
+| keep-off-median.svg | R11-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: R11-01 Keep Off Median 24x30.svg |
+| keep-right-except-to-pass.svg | R4-16 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R04-16 Keep Right Except to Pass 24x30.svg |
+| lane-ends.svg | W4-2R | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W04-02R Lane Ends 30x30.svg |
+| left-or-straight-lane.svg | R3-6L | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R03-06L Optional Movement Lane Control - Thru and Turn 30x36.svg |
+| left-turn-only-lane.svg | R3-5L | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R03-05L Mandatory Movement Lane Control - Turn Only 30x36.svg |
+| lights-on-with-wipers.svg | R16-5 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: R16-05 Lights On When Using Wipers 24x30.svg |
+| low-clearance.svg | W12-2 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W12-02 Low Clearance Advance 30x30.svg |
+| max-min-speed-limit.svg | R2-4a | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R02-04a Combined Maximum and Minimum Speed Limits 24x48.svg |
+| merge.svg | W4-1R | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W04-01R Merge 30x30.svg |
+| narrow-bridge.svg | W5-2 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W05-02 Narrow Bridge 30x30.svg |
+| no-left-turn.svg | R3-2 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R03-02 Movement Prohibition - No Left Turn 24x24.svg |
+| no-parking.svg | R7-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R07-01 No Parking Any Time 12x18.svg |
+| no-passing-zone.svg | W14-3 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W14-03 No Passing Zone 40x40x30.svg |
+| no-right-turn.svg | R3-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R03-01 Movement Prohibition - No Right Turn 24x24.svg |
+| no-straight-through.svg | R3-27 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R03-27 Movement Prohibition - No Straight Through 24x24.svg |
+| no-turn-on-red.svg | R10-11 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R10-11 No Turn on Red 24x30.svg |
+| no-u-turn.svg | R3-4 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R03-04 Movement Prohibition (No U-Turn) 24x24.svg |
+| one-lane-bridge.svg | W5-3 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W05-03 One Lane Bridge 30x30.svg |
+| one-way.svg | R6-1R | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: R06-01R One Way 36x12.svg |
+| pass-with-care.svg | R4-2 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R04-02 Pass With Care 24x30.svg |
+| pedestrian-crossing.svg | W11-2 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W11-02 Pedestrian 30x30.svg |
+| railroad-advance.svg | W10-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W10-01 Grade Crossing Advance Warning 30x30.svg |
+| railroad-crossbuck.svg | R15-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: R15-01 Grade Crossing (Crossbuck) 24x4.5.svg |
+| reduced-speed-limit-ahead.svg | W3-5 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W03-05 Reduced Speed Limit Ahead 30x30.svg |
+| reverse-curve.svg | W1-4R | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W01-04R Horizontal Alignment - Reverse Curve 30x30 2024.svg |
+| road-closed-local-traffic-only.svg | R11-3 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: R11-03 Road Closed - Local Traffic Only 60x30.svg |
+| road-closed.svg | R11-2 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: R11-02 Road Closed 48x30.svg |
+| road-narrows.svg | W5-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W05-01 Road Narrows 30x30.svg |
+| road-work-ahead.svg | W20-1 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W20-01 Road Work (with distance) Ahead 30x30.svg |
+| school-sign.svg | S1-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: S01-01 School 30x30.svg |
+| school-speed-limit.svg | S5-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: S05-01 School Speed Limit XX When Flashing 24x48.svg |
+| side-road.svg | W2-2R | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W02-02R Intersection Warning - Side Road 30x30.svg |
+| signal-ahead.svg | W3-3 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W03-03 Signal Ahead 30x30.svg |
+| slippery-when-wet.svg | W8-5 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W08-05 Slippery When Wet 30x30.svg |
+| slower-traffic-keep-right.svg | R4-3 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R04-03 Slower Traffic Keep Right 24x30.svg |
+| speed-limit-night-plaque.svg | R2-1 + R2-3P | Composite: 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R02-01 Speed Limit 24x30.svg above R02-03P Night Speed Limit (Plaque) 24x24.svg |
+| speed-limit-sign.svg | R2-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R02-01 Speed Limit 24x30.svg |
+| speed-limit-truck-plaque.svg | R2-1 + R2-2P | Composite: 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R02-01 Speed Limit 24x30.svg above R02-02P Truck Speed Limit (Plaque) 24x24.svg |
+| stop-ahead.svg | W3-1 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W03-01 Stop Ahead 30x30.svg |
+| stop-sign-all-way-plaque.svg | R1-1 + R1-3P | Composite: 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R01-01 Stop 30x30.svg above R01-03P All-Way (plaque) 30x12.svg |
+| stop-sign.svg | R1-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R01-01 Stop 30x30.svg |
+| t-intersection.svg | W2-4 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W02-04 Intersection Warning - T-Intersection 30x30.svg |
+| turn-warning.svg | W1-1R | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W01-01R Horizontal Alignment - Turn 30x30 2024.svg |
+| two-hour-parking.svg | R7-108 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R07-108 Parking Allowed (Time Limit, Part-Time) 12x18.svg |
+| two-way-traffic.svg | W6-3 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W06-03 Two-Way Traffic 30x30.svg |
+| us-route-shield.svg | M1-4 | 2024_SHS_Release_5-Guide_Signs_Vector_Graphics.zip: M01-04 U.S. Route (1, 2 digits) - Independent Assembly Use 24x24.svg |
+| winding-road.svg | W1-5R | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W01-05R Horizontal Alignment - Winding Road 30x30.svg |
+| workers-ahead.svg | W21-1 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_2-of-2.zip: W21-01 Workers 30x30.svg |
+| wrong-way.svg | R5-1a | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R05-01a Wrong Way 30x18.svg |
+| yield-ahead.svg | W3-2 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W03-02 Yield Ahead 30x30.svg |
+| yield-sign.svg | R1-2 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R01-02 Yield 18x18x18.svg |
