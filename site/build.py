@@ -688,6 +688,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     securities_links = ''.join(f'<a href="{p}{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES)
     col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS) + securities_links
     if RE_BUILD and RE_NAT: col_tests += f'<a href="{p}{RE_HUB}">Real estate</a>'  # #918
+    col_tests += ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' for x in REGISTRY_EXAMS if x['live'] and x['qs'])  # shared engine (#1205)
     # footer links to each exam's state section instead of listing all 51 states (issue #111)
     col_states = ''.join(f'<a href="{p}states.html#{x["slug"]}">{e(x["name"])} by state</a>' for x in EXAMS)
     col_states += f'<a href="{p}states.html">All states</a>'
@@ -1457,8 +1458,10 @@ body = body_template('home.html',
 _all_names = [x['name'] for x in LIVE_ENTRIES]
 FILES['index.html'] = page('index.html', ttl('Free Licensing Exam Practice Tests'),
     # Issue #970: written by hand to fit in search results; the exam names are on the page itself.
-    f'Free {_fields_phrase} license practice tests: {_n_questions:,} questions with explanations, '
-    'state law, timed exams, flashcards and cheat sheets.',
+    (lambda d: d if len(d) <= DESC_MAX else f'Free license and permit practice tests: {_n_questions:,} questions with explanations, '
+               'state law, timed exams, flashcards and cheat sheets.')(  # four fields no longer fit (#1205)
+        f'Free {_fields_phrase} license practice tests: {_n_questions:,} questions with explanations, '
+        'state law, timed exams, flashcards and cheat sheets.'),
     body, 'index.html', [
         {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Pass the License', 'url': SITE + '/'},
         {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Pass the License', 'url': SITE + '/',
@@ -2160,8 +2163,10 @@ body = body_template('exams.html', crumbs=crumbs('', [(None, 'All exams')]), exa
     flashcards_block=('<section class="block"><h2>Study with flashcards</h2><p class="sub">Short term-and-definition cards for each exam. '
                       'Flip, mark what you know and drill the rest.</p>' + _fcs + '</section>') if _fcs else '')
 FILES['exams.html'] = page('exams.html', ttl('All Licensing Exam Practice Tests'),
-    f'All {len(LIVE_ENTRIES)} free {_fields_phrase} license practice tests in one place, each with full-length exams, '
-    'topic quizzes, flashcards and explanations.',
+    (lambda d: d if len(d) <= DESC_MAX else f'All {len(LIVE_ENTRIES)} free license and permit practice tests in one place, each with '
+               'full-length exams, topic quizzes, flashcards and explanations.')(  # four fields no longer fit (#1205)
+        f'All {len(LIVE_ENTRIES)} free {_fields_phrase} license practice tests in one place, each with full-length exams, '
+        'topic quizzes, flashcards and explanations.'),
     body, 'exams.html', [crumb_schema([('exams.html', 'All exams')])])
 
 # ---------------------------------------------------------------- about / contact
@@ -2309,6 +2314,21 @@ def _reg_rail(x, f, p):
     if x['kind'] == 'state-run':
         out += f'<p class="rail-plan"><a href="{p}{x["page"]}#states">All states for {e(x["name"])}</a></p>'
     return out
+def _reg_study(x, p):
+    """(note, rail) linking a registry exam's flashcards and cheat sheets (#1205), like the insurance exam pages.
+    A hidden exam links only its own hidden deck and sheet."""
+    fd = next((d for d in FC_DECKS if d.get('registry') and d['slug'] == x['slug'] and d['cards']), None)
+    fc, cs, tp = (f"{p}flashcards/{fd['slug']}.html" if fd else ''), cheat_page(x['slug']), cheat_topics(x['slug']) if cheat_page(x['slug']) else []
+    note = rail = ''
+    if fc:
+        note += f'<p class="note">Prefer short cards? <a href="{fc}">Study {e(x["name"])} flashcards</a>.</p>'
+        rail += f'<nav aria-label="Flashcards"><h2>Flashcards</h2><ul><li><a href="{fc}">{e(x["name"])} flashcards</a></li></ul></nav>'
+    if cs:
+        note += (f'<p class="note cs-link">Want the key facts on paper? <a href="{p}{cs}">Print cheat sheet</a>' +
+                 (' or a topic sheet: ' + ', '.join(f'<a href="{p}{t["page"]}">{e(t["title"])}</a>' for t in tp) if tp else '') + '</p>')
+        rail += (f'<nav aria-label="Cheat sheet"><h2>Cheat sheet</h2><ul><li><a href="{p}{cs}">Print cheat sheet</a></li>' +
+                 ''.join(f'<li><a href="{p}{t["page"]}">{e(t["title"])}</a></li>' for t in tp) + '</ul></nav>')
+    return note, rail
 def _reg_state_facts(x, c):
     """This state's own exam facts (#1163), or None when the exam has no state_facts file or no state."""
     return (x.get('state_facts') or {}).get(c) if c else None
@@ -2381,13 +2401,13 @@ def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, s
     name = e(x['name'] if not state else f'{STATE_NAMES[state]} {x["name"]}')
     blocks = (f'<section class="block narrow" id="exam-facts"><h2>{name} at a glance</h2><dl class="facts glance">{_reg_facts(x, STATE_NAMES.get(state, ""), state)}</dl>'
               f'<p class="note">Exam facts from the <a href="{e(spec["source_url"])}" target="_blank" rel="noopener">official exam page</a>. '
-              'Always confirm with the exam provider before you test.</p></section>'
+              'Always confirm with the exam provider before you test.</p>' + _reg_study(x, p)[0] + '</section>'
               '<section class="block narrow" id="sections"><h2>What the exam covers</h2>'
               '<p class="sub">A full practice exam takes as many questions from each part as the real exam scores.</p>'
               f'<div class="tlist fnlist">{fn}</div></section>' + state_block)
     body = exam_shell(p, crumb_items, field_icon(f['icon']), h1, lede,
         _reg_byline(f) + (f'<p class="note">Not testing in {e(STATE_NAMES[state])}? <a href="{p}{x["page"]}#states">Change state</a></p>' if state else ''),
-        exam_key, spec['passing_score'], topics, quiz, blocks, rail=_reg_rail(x, f, p))
+        exam_key, spec['passing_score'], topics, quiz, blocks, rail=_reg_study(x, p)[1] + _reg_rail(x, f, p))
     hide = not x['live']
     FILES[path] = page(path, title, desc, body, 'exams.html', [crumb_schema(crumb_items[:-1] + [(path, crumb_items[-1][1])])], noindex=hide)
     REG_PAGES.add(path)

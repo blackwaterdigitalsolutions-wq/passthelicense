@@ -16,6 +16,7 @@ const SHEETS = {
   'series-65': ['series-65-practice-test.html'],
   'series-66': ['series-66-practice-test.html'],
   'series-24': ['series-24-practice-test.html'],
+  'drivers-permit': ['drivers-permit-practice-test.html'],
 };
 // Built only after launch; skipped while the sheet is not published (Series 24: #1220).
 const LAUNCH_GATED = new Set(['series-24']);
