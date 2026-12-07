@@ -1,7 +1,8 @@
 """Driver permit site section (#1204, master #1161): the Transportation field page, the exam and state pages'
 drill-down, and the flashcard, glossary and cheat sheet hookup. Before launch every page is a hidden preview
 (noindex, out of the sitemap, unlinked from live pages); the exam's `live` flag in fields.json launches it all.
-Fixture builds stay in temporary directories."""
+The fixtures set `live` themselves, so the preview checks keep working after launch (#1205). Fixture builds stay in
+temporary directories."""
 import csv
 import json
 from pathlib import Path
@@ -52,6 +53,9 @@ def build(target, live=False, sheet_ids=('FC-DP-001', 'FC-DP-002', 'FC-DP-003', 
     data = json.loads(sheets.read_text())
     data['drivers-permit'] = [['Signs', list(sheet_ids)]]
     sheets.write_text(json.dumps(data, indent=1))
+    topics = target / 'site/content/cheat_topics.json'  # the real permit topic sheets cite real cards, not these fixtures
+    data = {k: v for k, v in json.loads(topics.read_text()).items() if k.startswith('_') or v['exam'] != 'drivers-permit'}
+    topics.write_text(json.dumps(data, indent=1))
     reg = target / 'site/content/fields.json'
     data = json.loads(reg.read_text())
     next(x for x in data['exams'] if x['slug'] == 'drivers-permit')['live'] = live
@@ -174,6 +178,7 @@ class Launch(unittest.TestCase):
             self.assertNotIn('content="noindex"', read(self.dist, pg), pg)
             self.assertIn(pg[:-5], sitemap, pg)
         self.assertIn('transportation', read(self.dist, 'exams.html'))
+        self.assertIn('<a href="/drivers-permit-practice-test">Driver&#x27;s Permit</a>', read(self.dist, 'about.html'))  # footer
         self.assertIn('drivers-permit', read(self.dist, 'flashcards/index.html'))
         self.assertIn('drivers-permit', read(self.dist, 'glossary/index.html'))
         self.assertIn('drivers-permit', read(self.dist, 'cheat-sheets/index.html'))

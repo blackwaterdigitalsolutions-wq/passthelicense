@@ -72,8 +72,8 @@
       "source_url": "https://mutcd.fhwa.dot.gov/kno_11th_Editionr1.htm",
       "state_facts": "permit_exams.json",
       "national_share": 25,
-      "live": false,
-      "_note": "Setup #1163, master #1161. Hidden until launch #1205. Each state's own count and passing score come from permit_exams.json (research #1162); facts above are the fallback practice set (40 questions, 25 percent signs and safety) for a state with no published count. National sections follow the MUTCD (source_url)."
+      "live": true,
+      "_note": "Setup #1163, master #1161. Live since launch #1205 (2026-12-07). Each state's own count and passing score come from permit_exams.json (research #1162); facts above are the fallback practice set (40 questions, 25 percent signs and safety) for a state with no published count. National sections follow the MUTCD (source_url)."
     }
   ]
 }

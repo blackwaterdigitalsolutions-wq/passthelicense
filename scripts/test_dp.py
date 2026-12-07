@@ -113,7 +113,7 @@ class DriversPermit(unittest.TestCase):
                 self.assertTrue((ROOT / folder / name).exists(), name)
             self.assertEqual((ROOT / 'question-bank' / name).read_bytes(), (ROOT / 'site/data' / name).read_bytes())
         x = registry_exam()
-        self.assertFalse(x['live'])  # hidden until launch #1205
+        self.assertTrue(x['live'])  # launched #1205
         self.assertEqual((x['prefix'], x['bank'], x['state_bank']), ('DP', cfg['general_bank'], cfg['state_bank']))
         self.assertEqual(tuple(x['sections']), banks.DP_SECTIONS)  # validator and site agree on the national sections
         field = next(f for f in load(ROOT / 'site/content/fields.json')['fields'] if f['slug'] == x['field'])
@@ -240,7 +240,7 @@ class DriversPermit(unittest.TestCase):
         self.assertEqual([r['Image Alt'] for r in cards.read_dicts(a)], ['Red eight-sided sign', '', ''])
         self.assertEqual(cards.read_csv(a)[0], full)
 
-    def test_hidden_build_uses_state_facts(self):
+    def test_build_uses_state_facts(self):
         dist = fixture_build('b')
         # question images (#1164): only referenced files are copied, and the question carries file and alt text
         self.assertEqual(sorted(p.name for p in (dist / 'assets/q-img').iterdir()), ['stop-sign.svg'])
@@ -253,11 +253,11 @@ class DriversPermit(unittest.TestCase):
         ca = dist / 'states/california-drivers-permit-practice-exam.html'
         for page in (hub, fl, ca):
             self.assertTrue(page.exists(), page)
-            self.assertIn('noindex', page.read_text())  # hidden until launch #1205
+            self.assertNotIn('noindex', page.read_text())  # live since launch #1205
         sitemap = (dist / 'sitemap.xml').read_text()
-        self.assertNotIn('drivers-permit', sitemap)
-        for page in ('index.html', 'exams.html'):
-            self.assertNotIn('drivers-permit', (dist / page).read_text())
+        for page in ('drivers-permit-practice-test', 'states/florida-drivers-permit-practice-exam', 'transportation'):
+            self.assertIn(f'https://passthelicense.com/{page}<', sitemap)
+        self.assertIn('drivers-permit-practice-test', (dist / 'exams.html').read_text())
         self.assertIn('Set by each state', hub.read_text())
 
         def spec(page):
