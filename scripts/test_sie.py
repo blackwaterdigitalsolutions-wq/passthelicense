@@ -130,7 +130,9 @@ class SIE(unittest.TestCase):
         self.assertFalse((dist/'assets/q-sie.js').exists())
         self.assertNotIn('sie-practice-test',(dist/'sitemap.xml').read_text())
         self.assertNotIn('"sie"',(dist/'assets/q-resume-index.js').read_text())
-        self.assertNotIn('SIE',(dist/'glossary/securities.html').read_text())
+        gl=(dist/'glossary/securities.html').read_text()  # no SIE tag or filter; a live card's text may still name the SIE (#1220)
+        self.assertNotIn('<span>SIE</span>',gl)
+        self.assertIsNone(re.search(r'data-exams="[^"]*\bSIE\b',gl))
         preview=dist/'flashcards/sie.html'
         self.assertIn('noindex',preview.read_text())
         self.assertNotIn('/flashcards/sie<',(dist/'sitemap.xml').read_text())

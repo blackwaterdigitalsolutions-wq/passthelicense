@@ -1634,6 +1634,10 @@ for d in LIVE_SECURITIES:
     _path_guide = ((f'<p class="note">Not sure whether to take the Series 66 or the Series 63 and Series 65? <a href="{NASAA_PATHS_PAGE}">Compare the paths</a>.</p>'
                     if d['prefix'] in ('S63', 'S65', 'S66') and {'S63', 'S65', 'S66'} <= {x['prefix'] for x in LIVE_SECURITIES} else '') +
                    compare_note(d['prefix']))
+    _s24 = next((x for x in LIVE_SECURITIES if x['prefix'] == 'S24'), None)
+    if d['prefix'] == 'S7' and _s24:  # #1220: the next step for reps moving into supervision
+        _path_guide += (f'<p class="note">Moving into supervision? The <a href="{_s24["page"]}">Series 24</a> general securities principal exam '
+                        'pairs with the SIE and Series 7 for the General Securities Principal registration.</p>')
     _nm = e(d['name'])
     _quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{d["slug"]}" data-lines="{_nm}" data-securities="{e(json.dumps(spec, separators=(",", ":")))}" '
              f'data-title="Build your {_nm} test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
