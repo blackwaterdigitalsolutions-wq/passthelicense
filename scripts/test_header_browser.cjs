@@ -53,6 +53,23 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   await page.goto(origin+'/exams.html');
   assert.equal(await nav.locator('a.cta').isVisible(),true);
   assert.equal(await nav.locator('a.cta').getAttribute('href'),'/sie-practice-test');
+  // Issue #1430: opening another test page keeps the saved exam; starting a test there takes it over,
+  // and the flashcard and cheat sheet pages then point back at that test.
+  const last=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-last-exam')||'null'));
+  await page.goto(origin+'/series-57-practice-test.html');await page.locator('[data-act=start]').waitFor();
+  assert.equal((await last()).path,'/sie-practice-test','opening a test page does not replace the saved exam');
+  await page.locator('[data-act=start]').click();
+  assert.equal((await last()).path,'/series-57-practice-test.html','starting a test saves it');
+  await page.goto(origin+'/drivers-permit-practice-test.html');
+  assert.equal((await last()).path,'/series-57-practice-test.html','browsing another test page keeps the practiced exam');
+  for(const route of ['/flashcards/series-57.html','/cheat-sheets/series-57.html']){
+    await page.goto(origin+route);
+    assert.equal(await nav.locator('a.cta').getAttribute('href'),'/series-57-practice-test.html',route);
+    assert.equal(await nav.locator('a.cta').getAttribute('title'),'Series 57 practice test',route);
+  }
+  await page.evaluate(()=>localStorage.removeItem('ptl-last-exam'));
+  await page.goto(origin+'/drivers-permit-practice-test.html');
+  assert.equal((await last()).path,'/drivers-permit-practice-test.html','a first test page still fills an empty slot');
   await page.evaluate(()=>localStorage.removeItem('ptl-last-exam'));
   // Mobile/narrow-tablet menu, nested Escape, breakpoint changes and no overflow.
   for(const width of [320,390,768,1080,1081,1280]){
