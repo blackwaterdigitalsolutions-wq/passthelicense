@@ -13,14 +13,13 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
     await page.goto(origin+path);return page;
   };
-  // Item 4: the light-mode h2 highlighter is inline so a wrapped heading highlights every line.
+  // Item 4, updated by #1413: section headings are plain (no highlighter stripe) and wrap as ordinary blocks.
   let page=await open(390,844,'/index.html');
   const h2=await page.evaluate(()=>{const section=document.createElement('section');section.className='block';section.style.width='12em';
     const h=document.createElement('h2');h.textContent='A deliberately long section heading that wraps on a phone';section.append(h);document.body.append(section);
-    return {lines:h.getClientRects().length,display:getComputedStyle(h).display,
-      brk:getComputedStyle(h).boxDecorationBreak||getComputedStyle(h).webkitBoxDecorationBreak};});
-  assert.ok(h2.lines>1,'the test section heading wraps on a phone');
-  assert.equal(h2.display,'inline');assert.equal(h2.brk,'clone');
+    const s=getComputedStyle(h);return {height:h.getBoundingClientRect().height,lineHeight:parseFloat(s.lineHeight)||parseFloat(s.fontSize)*1.2,display:s.display,bg:s.backgroundImage};});
+  assert.ok(h2.height>h2.lineHeight*1.5,'the test section heading wraps on a phone');
+  assert.equal(h2.display,'block');assert.equal(h2.bg,'none','no highlighter stripe');
   // Item 14: the footer credit is readable text, not an 8px logo.
   assert.equal(await page.locator('footer.site .fine img').count(),0);
   assert.match(await page.locator('footer.site .fine').last().textContent(),/A Blackwater Digital Solutions site\./);
