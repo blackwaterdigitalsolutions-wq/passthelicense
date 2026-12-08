@@ -1,4 +1,4 @@
-// Issue #708: dark inner pages have lifted card surfaces, 1px borders, yellow h2 underlines and AA text on them.
+// Issue #708: dark inner pages have lifted card surfaces, 1px borders, plain h2s (#1413) and AA text on them.
 // Build and serve site/dist on localhost:8765, then run with Playwright installed.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -31,14 +31,14 @@ const ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return (x+0.05)
   assert.equal(info.factsShadow,'none');
   assert.equal(info.cardBg,'rgb(19, 26, 63)','quiz card uses the lifted surface');
   assert.equal(info.cardBorder,'1px');
-  assert.match(info.h2,/linear-gradient/,'section headings carry the yellow underline in dark mode');
+  assert.equal(info.h2,'none','section headings are plain in dark mode (#1413)');
   assert.match(info.head,/rgba\(255, 225, 77/,'page head has a soft yellow rule');
   const surface=rgb(info.factsBg);
   for(const k of ['ink','link']) assert.ok(ratio(rgb(info[k]),surface)>=4.5,k+' on the card surface meets AA');
   assert.ok(ratio([166,174,203],surface)>=4.5,'muted text on the card surface meets AA');
   // light mode is unchanged
   await page.evaluate(()=>document.documentElement.setAttribute('data-theme','light'));
-  assert.equal(await page.locator('.facts').evaluate(el=>getComputedStyle(el).borderTopWidth),'2px','light cards keep their 2px outline');
+  assert.deepEqual(await page.locator('.facts').evaluate(el=>{const s=getComputedStyle(el);return [s.borderTopWidth,s.boxShadow];}),['1px','none'],'light cards use the flat 1px card style (#1413)');
   assert.deepEqual(errors,[]);
   await browser.close();console.log('Dark mode depth checks passed.');
 })().catch(e=>{console.error(e);process.exit(1);});

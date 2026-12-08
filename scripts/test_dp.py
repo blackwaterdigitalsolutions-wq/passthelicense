@@ -243,7 +243,14 @@ class DriversPermit(unittest.TestCase):
     def test_build_uses_state_facts(self):
         dist = fixture_build('b')
         # question images (#1164): only referenced files are copied, and the question carries file and alt text
-        self.assertEqual(sorted(p.name for p in (dist / 'assets/q-img').iterdir()), ['stop-sign.svg'])
+        # Other exams' image questions (CDL placards, gauges) ship in the same folder, so compare against every
+        # image any question bank references rather than a fixed list.
+        referenced = set()
+        for f in (dist / 'assets').glob('q-*.js'):
+            referenced |= set(re.findall(r'"img":"([^"]+)"', f.read_text()))
+        copied = sorted(p.name for p in (dist / 'assets/q-img').iterdir())
+        self.assertIn('stop-sign.svg', copied)
+        self.assertEqual(copied, sorted(referenced))
         qjs = (dist / 'assets/q-drivers-permit.js').read_text()
         self.assertIn('"img":"stop-sign.svg"', qjs)
         self.assertIn('"alt":"Red eight-sided sign"', qjs)
