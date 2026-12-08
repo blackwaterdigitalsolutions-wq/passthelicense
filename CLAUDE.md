@@ -64,11 +64,19 @@ Short version:
   the test; batches `incoming/CDL_General_N.csv` on `cdl-general-N`, cards `FC_CDL_N.csv` on `fc-cdl-N`. No state
   questions; state rules in `site/content/cdl_exams.json`. Rules in `docs/workflow/cdl.md`.
 - No cap on open wave or content pull requests (Trevor, 2026-11-30).
-- Checks skip draft PRs (saves Actions minutes). If you will keep pushing
+- Content branches (Trevor, 2026-12-08): cut every wave, batch or card
+  branch fresh from `origin/main` and never merge another branch into it
+  (not the previous wave, not an unmerged code PR). A stacked branch keeps
+  files main already published and fails on duplicate IDs once the earlier
+  PR merges. It adds only its `incoming/` file(s); a code change it needs
+  goes in its own PR, merged first. `scripts/check_pr_scope.py` fails the PR
+  in seconds otherwise. The repo is public, so Actions minutes are no longer
+  a constraint.
+- Checks skip draft PRs (keeps them off work in progress). If you will keep pushing
   to a PR after opening it, open it as a draft and mark it ready when done.
   For review fixes, convert it to draft, push all the fixes, then mark it
   ready again.
-- Actions minutes (Trevor, 2026-12-02): data PRs only run the fixtures for
+- Faster checks (Trevor, 2026-12-02): data PRs only run the fixtures for
   their exam (`scripts/ci_fixtures.py`). A new exam gets its own file prefix
   and, for per-state facts, `site/content/<topic>_exams.json`; add the prefix
   to `SLOW` in that script when its fixture exists. Details in `WORKFLOW.md`.
@@ -76,7 +84,8 @@ Short version:
   status, `python3 scripts/wave_context.py <ST> [--exam PC]` for a state's
   wave context. Read those instead of paging the API or the bank CSVs.
 - Before opening a pull request, run locally:
-  `python3 scripts/validate_wave.py` and `python3 scripts/check_duplicates.py`
+  `python3 scripts/validate_wave.py`, `python3 scripts/check_duplicates.py`
+  and, once committed, `python3 scripts/ci_fixtures.py --changed-from origin/main`
 - Plain ASCII only. Every state-law fact needs an official Source URL. If it
   can't be verified, set Source Type to `Secondary - <description>`.
 - Missing or unclear facts (Trevor, 2026-10-17): try to fill them yourself

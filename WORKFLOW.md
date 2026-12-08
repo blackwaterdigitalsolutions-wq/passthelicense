@@ -150,8 +150,22 @@ pre-check from issue #288). `python3 scripts/status.py --guard` still
 prints how many content pull requests are open, but always exits 0.
 
 1. The author agent (Claude or Codex) creates a branch
-   `wave-N-<states>` (e.g. `wave-9-OR-OK-CT`) and
-   adds one file: `incoming/Wave_N_<states>.csv`.
+   `wave-N-<states>` (e.g. `wave-9-OR-OK-CT`) fresh from `origin/main` and
+   adds one file: `incoming/Wave_N_<states>.csv`. Rules for every content
+   branch (waves, general batches, card files; Trevor, 2026-12-08):
+   - Never merge another branch into it: not the previous wave, not an
+     unmerged code PR. A stacked branch carries that branch's code in its
+     diff, and once the earlier PR merges it still holds files main already
+     published, so the validator fails on duplicate IDs (Dec 7-8). If a
+     batch needs a code change (a new ID format, say), that change is its
+     own PR, merged first.
+   - `scripts/check_pr_scope.py` runs first in both workflows and fails a
+     content branch that changes anything besides `incoming/` files, bank
+     CSVs (`question-bank/`, `site/data/*.csv`) or question images
+     (`site/src/q-img/`).
+   - Run `python3 scripts/validate_wave.py`, `python3 scripts/check_duplicates.py`
+     and, after committing, `python3 scripts/ci_fixtures.py --changed-from origin/main`
+     before pushing.
    Required columns (exact headers, this order):
    `ID, State, Topic, Question, Choice A, Choice B, Choice C, Choice D, Answer, Explanation, Source, Source URL, Source Type, Reviewed`
    Leave `Reviewed` empty.
@@ -201,9 +215,14 @@ branches `cdl-general-N`, `fc-cdl-N`. No state question bank.
   re-validates before publishing). Validation, test build, duplicate scan,
   link check, fixtures. The fixtures step uses `scripts/ci_fixtures.py`: a
   data-only PR runs the fast fixtures plus only the slow fixture for the exam
-  whose data changed; code changes and nightly runs get the full set.
+  whose data changed; code changes and nightly runs get the full set. When a
+  PR also starts `browser-regressions.yml`, this workflow skips its fixtures
+  (`--unless-browser`) because the browser workflow runs the full set. Slow fixtures
+  run one per CPU core (`--jobs "$(nproc)"`; #1431: two at a time cut the
+  full set from about 14 to 7 minutes).
 - `browser-regressions.yml`: runs on pull requests that touch site code, the
-  API, or test scripts (Chromium, plus the unit fixtures), and once nightly
+  API, browser test scripts or the five scripts that build browser fixtures
+  (Chromium, plus the full unit fixture set), and once nightly
   on `main` with WebKit. Data never triggers it: question and card CSVs,
   state licensing facts, guide text, and per-state exam fact files.
 - Adding a new exam or topic (for example NMLS): name its data files with

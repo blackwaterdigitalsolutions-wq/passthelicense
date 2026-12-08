@@ -64,13 +64,20 @@ headers and ID letters are in `docs/workflow/pc.md`.
 
 ## 4. Before the PR
 
-`python3 scripts/validate_wave.py` and `python3 scripts/check_duplicates.py`.
-Commit only the item's file. End commits with the Co-Authored-By line. PR
+Branch fresh from main: `git fetch origin main && git checkout -B <branch> origin/main`.
+Never merge another branch (an earlier wave or a code PR) into it; the PR
+check fails any wave or batch branch that changes more than its content
+files (`scripts/check_pr_scope.py`). A code fix a batch needs goes in its own
+PR first.
+Run `python3 scripts/validate_wave.py`, `python3 scripts/check_duplicates.py`
+and, after committing, `python3 scripts/ci_fixtures.py --changed-from origin/main`.
+Fix what they flag before pushing.
+Commit only the item's file(s). End commits with the Co-Authored-By line. PR
 title like the issue, body with counts, topics, Secondary rows, gaps and
 `Fixes #N`. Every GitHub comment ends with the Claude Code footer. Never merge
 a PR and never close an issue. Check the PR's check runs after about a minute.
 If review asks for fixes, convert the PR to draft, push all the fixes, then
-mark it ready (checks skip drafts to save Actions minutes).
+mark it ready (checks skip drafts).
 
 ## 5. Sourcing quick reference (tools fail in known ways)
 

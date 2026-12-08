@@ -49,7 +49,15 @@ briefs.
 - Put `Fixes #N` in the PR body (the merged PR closes the issue) and
   never close issues yourself.
 - No cap on open wave or content pull requests (Trevor, 2026-11-30).
-- Checks skip draft PRs (saves Actions minutes). If you will keep pushing
+- Content branches (Trevor, 2026-12-08): cut every wave, batch or card
+  branch fresh from `origin/main` and never merge another branch into it
+  (not the previous wave, not an unmerged code PR). A stacked branch keeps
+  files main already published and fails on duplicate IDs once the earlier
+  PR merges. It adds only its `incoming/` file(s); a code change it needs
+  goes in its own PR, merged first. `scripts/check_pr_scope.py` fails the PR
+  in seconds otherwise. The repo is public, so Actions minutes are no longer
+  a constraint.
+- Checks skip draft PRs (keeps them off work in progress). If you will keep pushing
   to a PR after opening it, open it as a draft and mark it ready when done.
   For review fixes, convert it to draft, push all the fixes, then mark it
   ready again.
@@ -92,8 +100,10 @@ briefs.
 - Source Type is `Statute` or `Regulation` for verified rows; never
   leave it blank.
 - Explanations are real teaching sentences, never citation-only.
-- Before opening the PR, run `python3 scripts/validate_wave.py` and
-  `python3 scripts/check_duplicates.py` and fix what they flag.
+- Before opening the PR, run `python3 scripts/validate_wave.py`,
+  `python3 scripts/check_duplicates.py` and, once committed,
+  `python3 scripts/ci_fixtures.py --changed-from origin/main`, and fix what
+  they flag.
 
 ## Review
 

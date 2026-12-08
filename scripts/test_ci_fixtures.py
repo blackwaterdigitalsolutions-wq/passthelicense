@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ci_fixtures import ALL_SLOW, FAST, plan  # noqa: E402
+from ci_fixtures import ALL_SLOW, FAST, browser_paths, browser_runs, plan  # noqa: E402
 
 FULL = FAST + ALL_SLOW
 
@@ -46,6 +46,39 @@ class Picker(unittest.TestCase):
 
     def test_cheat_sheets(self):
         self.assertEqual(self.slow('site/content/cheat_topics.json'), ['test_cheat_topics.py'])
+
+
+    def test_browser_dedup(self):  # validate-waves skips its fixtures when the browser workflow runs them
+        pats = browser_paths()
+        self.assertIn('site/**', pats)
+        self.assertIn('!site/data/*.csv', pats)
+        for files in (['site/build.py'], ['site/src/quiz.js', 'incoming/CDL_General_1.csv'],
+                      ['scripts/test_hubs_browser.cjs'], ['scripts/test_dp.py'], ['site/content/exams.json'],
+                      ['site/content/cheat_topics.json']):
+            self.assertTrue(browser_runs(files, pats), files)
+        for files in (['incoming/CDL_General_1.csv'], ['site/data/LH_Cards.csv'], ['scripts/banks.py'],
+                      ['scripts/test_cdl.py'], ['site/content/guides/how-to-get-licensed-in-iowa.txt'],
+                      ['site/content/real_estate_exams.json'], ['site/print/x.html'], ['site/data/state_facts.json']):
+            self.assertFalse(browser_runs(files, pats), files)
+
+    def test_glob_rules(self):
+        pats = ['site/**', 'scripts/test_*', '!site/data/*.csv']
+        self.assertTrue(browser_runs(['site/data/sub/x.csv'], pats))   # * stays inside one folder
+        self.assertFalse(browser_runs(['site/data/x.csv'], pats))
+        self.assertFalse(browser_runs(['scripts/sub/test_x.py'], pats))
+        self.assertFalse(browser_runs([], pats))
+
+    def test_shards(self):  # browser-regressions.yml splits the full set over its two machines
+        import ci_fixtures as c
+        tests = c.FAST + c.ALL_SLOW
+        one, two = c.shard(tests, 1, 2), c.shard(tests, 2, 2)
+        self.assertEqual(sorted(one + two), sorted(tests))   # every fixture runs once
+        self.assertFalse(set(one) & set(two))
+        self.assertTrue(set(c.FAST) <= set(one))
+        secs = [sum(c.WEIGHTS.get(t, 45) for t in s if t not in c.FAST) for s in (one, two)]
+        self.assertLess(abs(secs[0] - secs[1]), max(c.WEIGHTS.values()))   # within one fixture of even
+        self.assertEqual(c.shard(['test_dp.py'], 2, 2), [])   # a short plan can leave a shard empty
+        self.assertEqual(c.shard(tests, 1, 1), c.FAST + sorted(c.ALL_SLOW, key=lambda t: (-c.WEIGHTS.get(t, 45), t)))
 
 
 if __name__ == '__main__':
