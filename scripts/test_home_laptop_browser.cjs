@@ -22,5 +22,15 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
  const sample=await box('.home-try .sample-wrap'),guides=await box('.home-guides-col');
  assert.ok(Math.abs(sample.top-guides.top)<4&&guides.left>sample.left,'sample and guides side by side');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- await browser.close();console.log('Laptop first screen, directory row and side-by-side sections passed.');
+ // the four quick picks fit on one line beside the side card
+ assert.equal(await page.locator('.quick-picks .chip').evaluateAll(els=>new Set(els.map(el=>Math.round(el.getBoundingClientRect().top))).size),1,'quick picks on one line');
+ // a returning visitor (a saved test in progress) gets the welcome back card in place of the intro card
+ await page.goto(origin+'/sie-practice-test.html');
+ await page.getByRole('button',{name:/^Start a \d+-question/}).click();
+ await page.locator('.choice').first().click();
+ await page.goto(origin+'/');await page.locator('.home-welcome:not([hidden])').waitFor();
+ assert.equal(await page.locator('[data-home-intro]').isHidden(),true,'intro card hidden for a returning visitor');
+ const welcome=await box('.home-welcome');
+ assert.ok(welcome.left>find.left+300,'welcome back card beside the search: '+JSON.stringify(welcome));
+ await browser.close();console.log('Laptop first screen, directory row, side-by-side sections and welcome back card passed.');
 })().catch(e=>{console.error(e);process.exit(1);});

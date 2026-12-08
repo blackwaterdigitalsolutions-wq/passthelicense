@@ -1654,6 +1654,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .home-welcome .prog-stats{margin:16px 0}
 .home-welcome .prog-stat{flex:1}
 .home-welcome .btn{width:100%;margin-top:8px}
+@media (min-width:861px){.home-hero .quick-picks{gap:8px}.home-hero .quick-picks .chip{padding:0 13px;font-size:14px}}
 @media (max-width:860px){.home-hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}.home-intro{display:none}}
 @media (max-width:520px){.home-hero{padding:28px 0 32px}.home-hero .eyebrow{display:none}.home-hero .lede{font-size:17px;margin:10px 0 18px}}
 .home-v3 h2{font-size:clamp(26px,3.6vw,34px);margin:0}
