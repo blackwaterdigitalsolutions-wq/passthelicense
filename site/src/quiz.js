@@ -610,7 +610,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       r('availability').textContent=msg;
       var start=$('[data-act="start"]');
       start.disabled=!pending&&!n;
-      start.textContent='Start '+(n?'a '+n+'-question ':'')+
+      start.textContent='Start '+(n?(/^(8|11$|18$)/.test(String(n))?'an ':'a ')+n+'-question ':'')+
         (fixedState?((STATES[fixedState]||fixedState)+' '):'')+
         (opts.mode==='exam'?'exam-mode test':'practice test');
       var c=$('.seg[data-key="content"] [data-val="state"] small');if(c)c.textContent=s.length+' eligible questions';
