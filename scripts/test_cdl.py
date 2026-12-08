@@ -199,6 +199,26 @@ class CDL(unittest.TestCase):
         write(Path('incoming/CDL_Batch_1.csv'), rows(1, 4), banks.CDL_GENERAL_HEADERS)
         self.assertTrue(self.check('incoming/CDL_Batch_1.csv'))  # name must be CDL_General_N.csv
 
+    def test_four_digit_ids(self):  # #1421: the eight tests outgrew CDL-999
+        rx = banks.EXAMS['CDL']['general_id']
+        for good in ('CDL-001', 'CDL-999', 'CDL-1000', 'CDL-9999'):
+            self.assertTrue(rx.match(good), good)
+        for bad in ('CDL-01', 'CDL-0999', 'CDL-10000', 'CDL-1A00'):
+            self.assertIsNone(rx.match(bad), bad)
+        self.assertIsNone(banks.EXAMS['DP']['general_id'].match('DP-1000'))  # other banks keep three digits
+        data = [dict(r, ID=f'CDL-{n}') for r, n in zip(rows(3), (998, 999, 1000))]
+        _, xs = self.registry_variant(lambda r: None, data)
+        self.assertEqual([q['id'] for q in next(x for x in xs if x['slug'] == 'cdl-general-knowledge')['qs']],
+                         ['CDL-998', 'CDL-999', 'CDL-1000'])
+        bank = [dict(r, ID=f'CDL-{n:03d}') for n, r in enumerate(rows(999), 1)]
+        write(Path(banks.bank_paths('CDL', 'general')[0]), bank, banks.CDL_GENERAL_HEADERS, reviewed=False)
+        write(Path(banks.bank_paths('CDL', 'general')[1]), bank, banks.CDL_GENERAL_HEADERS, reviewed=False)
+        p = Path('incoming/CDL_General_2.csv')
+        write(p, [dict(r, ID=f'CDL-{n}', Batch='2') for r, n in zip(rows(2), (1000, 1001))], banks.CDL_GENERAL_HEADERS)
+        self.assertEqual(self.check(p), [])
+        write(p, [dict(r, ID='CDL-1002', Batch='2') for r in rows(1)], banks.CDL_GENERAL_HEADERS)
+        self.assertTrue(any('CDL-1000' in m for m in self.check(p)))  # the sequence still holds past 999
+
     def test_cards_names(self):
         self.assertEqual(cards.parse_name('incoming/FC_CDL_1.csv')[:3], ('CDL', 'general', 1))
         self.assertIsNone(cards.parse_name('incoming/FC_CDL_Wave_1_CA.csv'))  # no state deck

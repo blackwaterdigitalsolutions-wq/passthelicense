@@ -168,18 +168,11 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
     assert.equal(await page.locator('[data-sample]').nth(1).isVisible(),true);
     await page.locator('[data-sample]:not([hidden]) .choice').first().waitFor();
   }
-  const routes=JSON.parse(await page.locator('[data-state-pick]').getAttribute('data-routes'));
-  const nostate=Object.keys(routes).find(k=>routes[k].nostate);
-  if(nostate){
-    await page.locator('input[name=exam][value="'+nostate+'"]').check({force:true});
-    assert.equal(await page.locator('#hs').isVisible(),false);
-    assert.equal(await page.locator('#hs').isDisabled(),true);
-    assert.match(await page.locator('[data-pick-note]').innerText(),/no state to pick/);
-    const withState=Object.keys(routes).find(k=>!routes[k].nostate);
-    await page.locator('input[name=exam][value="'+withState+'"]').check({force:true});
-    assert.equal(await page.locator('#hs').isVisible(),true);
-    assert.equal(await page.locator('#hs').evaluate(el=>el.required),true);
-  }
+  // Issue #1393: the homepage has no exam + state picker any more; the insurance field page still does.
+  await page.goto(origin+'/insurance.html');
+  await page.locator('input[name=exam][value="life-health"]').check({force:true});
+  assert.equal(await page.locator('[data-state-pick] select').isVisible(),true);
+  assert.equal(await page.locator('[data-state-pick] select').evaluate(el=>el.required),true);
   // Issue #702: desktop exam mode keeps the keyboard help behind a "Keyboard shortcuts" toggle.
   {
     await page.setViewportSize({width:1280,height:900});
