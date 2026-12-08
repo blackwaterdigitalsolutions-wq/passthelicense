@@ -40,6 +40,94 @@ ADSENSE_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/page
 # adsbygoogle.js include; ads.txt is unchanged.
 ADSENSE_UNIT = '7357786153'
 _AD_SLOT_RE = re.compile(r'<div class="ad-slot" data-ad="([a-z0-9-]+)"></div>')
+# Hybrid ads (#1437, Trevor 2026-12-08): Auto ads keep only the overlay formats, so manual slots take over the
+# in-page positions. place_ad_slots() adds them to every page that carries ads: under the page head on pages
+# with no practice tool, between top-level sections once enough text has gone by, and above the footer. It
+# never puts a slot above a practice tool or inside an <article> (the printed cheat sheet, the guide body,
+# which places its own), and never two slots back to back.
+AD_FREE = {'contact.html', 'privacy.html', 'terms.html', 'disclaimer.html', 'progress.html', 'resources.html',
+           '404.html', 'offline.html'}
+AD_TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'data-sample', 'data-plan-form')
+AD_GAP = 3000     # visible characters between slots: about one 280px unit per 1.5 phone screens keeps mobile ad
+                  # density well under the Better Ads 30% line (Chrome filters every ad on sites over it)
+AD_END_GAP = 700  # text after the last slot that earns one more above the footer
+AD_MIN_GAP = 800  # a new slot closer than this to the one before it is dropped
+_AD_NEW = re.compile(r'(?:page-(?:top|mid-\d+|end)|guide-top|guide-mid-\d+)$')
+_AD_ANY = re.compile(r'<div class="ad-slot" data-ad="[a-z0-9-]+"></div>')
+
+def _txt_len(html):
+    return len(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html)).strip())
+
+def _block_end(html, start, tag='div'):
+    """Index just past the element opened at start (matching nested tags of the same name)."""
+    depth, i = 0, start
+    pat = re.compile(rf'<(/?){tag}\b[^>]*>')
+    for m in pat.finditer(html, start):
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return m.end()
+    return len(html)
+
+def place_ad_slots(body, path):
+    if path in AD_FREE or path.startswith('assets/'):
+        return body
+    has_tool = any(t in body for t in AD_TOOLS)
+    slot = lambda name: f'<div class="ad-slot" data-ad="{name}"></div>'
+    # 1. Under the page head, on pages with no practice tool and no slot of their own close below.
+    m = re.search(r'<div class="page-head[^"]*"', body)
+    end = _block_end(body, m.start()) if m else None
+    if not m:  # no page head (the guides hub): before the first section, when only a short intro sits above it
+        f = re.search(r'<section\b', body)
+        end = f.start() if f and _txt_len(body[:f.start()]) < 600 else None
+    if end is not None and not has_tool:
+        nxt = _AD_ANY.search(body, end)
+        if not nxt or _txt_len(body[end:nxt.start()]) >= AD_GAP // 2:
+            body = body[:end] + slot('page-top') + body[end:]
+    # 2. Between top-level sections, once AD_GAP of text has gone by since the last slot. On a page with a tool,
+    # only after the page's first slot (which sits below the tool).
+    arts = [(a.start(), _block_end(body, a.start(), 'article')) for a in re.finditer(r'<article\b', body)]
+    first = _AD_ANY.search(body)
+    if has_tool and not first:
+        cands = []
+    else:
+        lo = first.end() if (has_tool and first) else 0
+        # between sibling sections, sibling FAQ dropdowns, or sibling sample questions (div.sq: a topic page holds
+        # all of its questions in one section)
+        cands = [c.start() for c in re.finditer(r'<(section|details|div(?= class="sq"))\b', body)
+                 if c.start() > lo and body[:c.start()].rstrip().endswith(f'</{c.group(1)}>')
+                 and not any(a <= c.start() < b for a, b in arts)]
+    n, i = 0, 0
+    slots = [s.end() for s in _AD_ANY.finditer(body)]
+    while i < len(cands):
+        c = cands[i]
+        prev = max([s for s in slots if s <= c] + [0])
+        after = min([s for s in slots if s > c] + [len(body)])
+        if _txt_len(body[prev:c]) >= AD_GAP and _txt_len(body[c:after]) >= AD_GAP // 2:
+            n += 1
+            ins = slot(f'page-mid-{n}')
+            body = body[:c] + ins + body[c:]
+            slots = [s + len(ins) if s > c else s for s in slots] + [c + len(ins)]
+            cands = [x + len(ins) if x > c else x for x in cands]
+        i += 1
+    # 3. Above the footer.
+    tail = body[max([s.end() for s in _AD_ANY.finditer(body)] + [0]):]
+    if (not has_tool or _AD_ANY.search(body)) and _txt_len(tail) >= AD_END_GAP:
+        body += f'<div class="wrap">{slot("page-end")}</div>'
+    # 4. Never two slots close together: drop a new slot that sits too near the one before it.
+    found = list(re.finditer(r'<div class="ad-slot" data-ad="([a-z0-9-]+)"></div>', body))
+    keep, drop = [], set()
+    for m in found:
+        if keep and _txt_len(body[keep[-1].end():m.start()]) < AD_MIN_GAP:
+            if _AD_NEW.match(m.group(1)):
+                drop.add(m.start()); continue
+            if _AD_NEW.match(keep[-1].group(1)):
+                drop.add(keep.pop().start())
+        keep.append(m)
+    for m in reversed(found):
+        if m.start() in drop:
+            body = body[:m.start()] + body[m.end():]
+    return body
+
 def fill_ad_slots(html):
     return _AD_SLOT_RE.sub(lambda m: (
         f'<div class="ad-slot" data-ad="{m.group(1)}"><ins class="adsbygoogle" style="display:block" '
@@ -728,7 +816,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script>window.PTL_AD={json.dumps({"client": ADSENSE_CLIENT, "slot": ADSENSE_UNIT})};</script>\n'
     if 'data-quiz' in body and guide_page(GUIDE_FAILED):  # quiet results-screen link (issue #211)
         qjs += f'<script>window.PTL_GUIDE_FAILED="/guides/{GUIDE_FAILED}";</script>\n'
-    body = fill_ad_slots(body)
+    body = fill_ad_slots(place_ad_slots(body, path))
     pst = page_state(path)  # issue #1133: a state's page remembers that state for the visitor
     return template('page.html', title=e(title), desc=e(desc), body_attr=f' data-page-state="{pst}"' if pst else '',
                     robots_or_canonical='<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">',
@@ -2758,9 +2846,12 @@ for g in GUIDES:
     p = '../'
     link = _guide_link(p)
     toc, n_h2 = [], [0]
-    def _slot():  # one hidden ad placeholder before the third section
+    def _slot():  # #1437: under the intro (before the first section), then before every third section
         n_h2[0] += 1
-        return '<div class="ad-slot" data-ad="guide-mid"></div>' if n_h2[0] == 3 else ''
+        n = n_h2[0]
+        if n == 1: return '<div class="ad-slot" data-ad="guide-top"></div>'
+        if n % 3 == 0: return '<div class="ad-slot" data-ad="guide-mid' + ('' if n == 3 else f'-{n // 3}') + '"></div>'
+        return ''
     article = guide_format.article(g, link, toc=toc, show_placeholders=True, h2_hook=_slot)
     if n_h2[0] < 3: article += '\n<div class="ad-slot" data-ad="guide-mid"></div>'
     toc_html = ('<aside class="rail plain toc" aria-label="On this page"><p class="rh">On this page</p><ol>' +
