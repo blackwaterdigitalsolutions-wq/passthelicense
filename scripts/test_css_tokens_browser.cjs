@@ -14,7 +14,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.addInitScript(t=>{try{localStorage.setItem('ptl-theme',t);}catch(e){}},theme);
     await page.goto(origin+'/index.html');
     assert.equal(await page.evaluate(()=>document.documentElement.getAttribute('data-theme')),theme);
-    // Issue #1135: the continue box is now the yellow welcome back band, the same in both themes.
+    // Issue #1135: the continue box is the yellow welcome back card (#1393: a card in the hero), the same in both themes.
     const bg=await page.locator('.home-welcome').evaluate(el=>getComputedStyle(el).backgroundColor);
     assert.equal(bg,'rgb(255, 248, 209)',theme+': welcome back band keeps its yellow');
     await page.goto(origin+'/progress.html');
