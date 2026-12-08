@@ -1928,7 +1928,7 @@ if RE_BUILD and RE_NAT:
         sections = ''
         for tp in topics:
             tq = [q for q in qs if q['sec'] == tp]
-            sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
+            sections += (f'<details class="sect"><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
                          f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
         facts = [('Entry-level license', lic), ('Exam', _re_exam_line(d))]
         if not single:
@@ -2119,7 +2119,7 @@ for s in STATES:
     sections = ''
     for tp in topics:
         tq = [q for q in s['qs'] if q['sec'] == tp]
-        sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
+        sections += (f'<details class="sect"><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
                      f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
     fk = dict(state=nm, exam_name_lower=x['name'].lower(), state_areas=x['state_areas'], topics=', '.join(topics),
               general_count=plural(x['n'], 'general question'))
@@ -2501,7 +2501,7 @@ for _f in REGISTRY_FIELDS:
             _secs = ''
             for _tp in dict.fromkeys(q['sec'] for q in _sq):
                 _tq = [q for q in _sq if q['sec'] == _tp]
-                _secs += (f'<details class="sect"{" open" if not _secs else ""}><summary><h3>{e(_tp)}</h3><span>{plural(len(_tq), "question")}</span></summary>'
+                _secs += (f'<details class="sect"><summary><h3>{e(_tp)}</h3><span>{plural(len(_tq), "question")}</span></summary>'
                           f'<div class="study">{study_list(_tq, show_source=True)}</div></details>')
             _sblock = f'<section class="block narrow" id="state-law"><h2>{e(_nm)} state law questions</h2><p class="sub">Every {e(_nm)} question with its answer, explanation and source.</p>{_secs}</section>'
             _sblock += state_cards_block({'exam': {'slug': _x['slug']}, 'name': _nm, 'code': c}, subject='driving rules' if _f['slug'] == 'transportation' else 'state law',

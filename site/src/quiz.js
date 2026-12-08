@@ -534,7 +534,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     studyToggle.type='button';studyToggle.className='linkbtn';studyToggle.hidden=true;
     studyToggle.setAttribute('data-study-toggle','');
     studyToggle.setAttribute('aria-controls',study.map(function(s){return s.el.id;}).join(' '));
-    if(study.length)root.insertAdjacentElement('afterend',studyToggle);
+    // Issue #1416: the study toggle sits in the same left-aligned row as Keyboard shortcuts, under Back and Next.
+    if(study.length){var hintRow=root.querySelector('.hintwrap');
+      if(hintRow)hintRow.insertBefore(studyToggle,hintRow.querySelector('[data-r=hint]'));else root.insertAdjacentElement('afterend',studyToggle);}
     function setStudyVisible(visible){
       study.forEach(function(s){s.el.hidden=s.hidden||!visible;});
       studyToggle.setAttribute('aria-expanded',visible?'true':'false');

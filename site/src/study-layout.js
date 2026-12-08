@@ -35,6 +35,16 @@
     window.addEventListener('afterprint',function(){printPreview=false;sync();});
     [wide,print].forEach(function(media){if(media.addEventListener)media.addEventListener('change',sync);else media.addListener(sync);});
     sync();
+    // Issue #1416: start the rail below the page's title band, not halfway into it.
+    var head=layout.querySelector('.study-main > .page-head');
+    function placeRail(){
+      if(!head)return;
+      var top=head.getBoundingClientRect().bottom-layout.getBoundingClientRect().top;
+      layout.style.setProperty('--rail-top',Math.max(0,Math.round(top)+24)+'px');
+    }
+    placeRail();
+    if(head&&window.ResizeObserver)new ResizeObserver(placeRail).observe(head);
+    else window.addEventListener('resize',placeRail);
   });
   // Block protocol-relative URLs (//, /\) and dangerous schemes (javascript:, data:)
   function safeHref(u){var str=String(u||'').trim();return /^(\/(?![\\\/])|(?:\.\.\/)+|(?:\.\/)+|https?:\/\/|#)/i.test(str)?u:'';}
