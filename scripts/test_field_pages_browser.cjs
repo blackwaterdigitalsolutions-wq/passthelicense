@@ -15,7 +15,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
  assert.equal(await crumbs(page),'Home / Insurance');
  assert.match(await page.locator('h1').innerText(),/Insurance/);
  assert.match(await page.locator('.path-byline').innerText(),/insurance/i);
- assert.ok(await page.locator('#exams .exam').count()>=2,'insurance exam cards');
+ assert.ok(await page.locator('#exams .xrow').count()>=2,'insurance exam rows');  // one row per exam (#1415)
  assert.ok(await page.locator('form[data-state-pick]').count()===1,'quick-start picker on the insurance page');
  assert.ok(await page.locator('#states .hstate').count()>=2,'insurance exams by state');
  await page.goto(origin+'/securities.html');
