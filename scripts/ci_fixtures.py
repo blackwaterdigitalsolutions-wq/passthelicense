@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the validate-waves fixture tests, skipping the slow ones a data-only PR cannot affect.
 
-Cuts Actions minutes (Trevor, 2026-12-02). The slow fixtures (test_s7_site, test_nasaa, test_re,
+Keeps data PR checks fast (Trevor, 2026-12-02). The slow fixtures (test_s7_site, test_nasaa, test_re,
 test_dp, test_s7, test_cards, test_sie, test_cheat_topics: about 4.5 of the 5 fixture minutes) mostly check
 site code against temporary sample banks. A PR that only adds question, card or fact data for one
 exam only needs that exam's slow fixture; the fast fixtures always run.

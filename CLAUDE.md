@@ -64,21 +64,19 @@ Short version:
   the test; batches `incoming/CDL_General_N.csv` on `cdl-general-N`, cards `FC_CDL_N.csv` on `fc-cdl-N`. No state
   questions; state rules in `site/content/cdl_exams.json`. Rules in `docs/workflow/cdl.md`.
 - No cap on open wave or content pull requests (Trevor, 2026-11-30).
-- Content branches (Trevor, 2026-12-08, Actions minutes): cut every wave,
-  batch or card branch fresh from `origin/main` and never merge another
-  branch into it (not the previous wave, not an unmerged code PR). It adds
-  only its `incoming/` file(s); a code change it needs goes in its own PR,
-  merged first. A check (`scripts/check_pr_scope.py`) fails the PR in
-  seconds otherwise. Push once: run the local checks before the first push.
-  Busy days: put up to 4 consecutive files of the same exam in one PR on a
-  `<prefix>-N-M` branch (for example `cdl-general-17-20` with
-  `CDL_General_17.csv` ... `CDL_General_20.csv`), with every issue's
-  `Fixes #N` in the body.
-- Checks skip draft PRs (saves Actions minutes). If you will keep pushing
+- Content branches (Trevor, 2026-12-08): cut every wave, batch or card
+  branch fresh from `origin/main` and never merge another branch into it
+  (not the previous wave, not an unmerged code PR). A stacked branch keeps
+  files main already published and fails on duplicate IDs once the earlier
+  PR merges. It adds only its `incoming/` file(s); a code change it needs
+  goes in its own PR, merged first. `scripts/check_pr_scope.py` fails the PR
+  in seconds otherwise. The repo is public, so Actions minutes are no longer
+  a constraint.
+- Checks skip draft PRs (keeps them off work in progress). If you will keep pushing
   to a PR after opening it, open it as a draft and mark it ready when done.
   For review fixes, convert it to draft, push all the fixes, then mark it
   ready again.
-- Actions minutes (Trevor, 2026-12-02): data PRs only run the fixtures for
+- Faster checks (Trevor, 2026-12-02): data PRs only run the fixtures for
   their exam (`scripts/ci_fixtures.py`). A new exam gets its own file prefix
   and, for per-state facts, `site/content/<topic>_exams.json`; add the prefix
   to `SLOW` in that script when its fixture exists. Details in `WORKFLOW.md`.

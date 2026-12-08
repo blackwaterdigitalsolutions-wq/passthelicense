@@ -45,7 +45,6 @@ Incoming files always add an empty `Reviewed` column at the end (canonical banks
 |---|---|---|
 | Question batch N | `CDL_General_N.csv` | `cdl-general-N` |
 | Card batch N | `FC_CDL_N.csv` | `fc-cdl-N` |
-| Question batches N to M (busy days, up to 4) | `CDL_General_N.csv` ... `CDL_General_M.csv` | `cdl-general-N-M` |
 
 Cut each branch fresh from `origin/main` and never merge an earlier batch branch into it (see the content
 branch rules in `WORKFLOW.md`; `scripts/check_pr_scope.py` fails a batch PR that changes anything else).
