@@ -31,6 +31,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Local bu
     await page.goto(origin+hub);
     assert.ok(await page.locator('main a.exam').count()>=2,hub+' lists decks');
     assert.equal(await page.locator('main .pill',{hasText:/^Available$/}).count(),0,hub+' has no Available badge');
+    assert.doesNotMatch(await page.locator('main').innerText(),/Independent practice for/,hub+' drops the shared lead-in');
   }
   // Study topics: the jump links cover every exam section on the page
   await page.goto(origin+'/topics.html');

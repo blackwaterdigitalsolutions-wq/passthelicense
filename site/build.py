@@ -2823,10 +2823,10 @@ if FC_BUILT:
     _live = [fd for fd in FC_BUILT if fd['live']]
     _cards = ''.join(
         f'<a class="exam" href="{fd["slug"]}.html">{"" if fd["live"] else '<span class="pill">Preview</span>'}<h2>{e(fd["name"])}</h2>'
-        f'<p>{e(fd["desc"])} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>' for fd in (_live or FC_BUILT))
+        f'<p>{e(_short_desc(fd["desc"]))} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>' for fd in (_live or FC_BUILT))
     _cards = hub_by_field(_live or FC_BUILT, deck_field, lambda fd:
         f'<a class="exam" href="{fd["slug"]}.html">{"" if fd["live"] else '<span class="pill">Preview</span>'}<h3>{e(fd["name"])}</h3>'
-        f'<p>{e(fd["desc"])} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>')
+        f'<p>{e(_short_desc(fd["desc"]))} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>')
     body = body_template('flashcards_hub.html', crumbs=crumbs('../', [(None, 'Flashcards')]), decks=_cards)
     FILES['flashcards/index.html'] = page('flashcards/index.html', ttl('Flashcards for Your Licensing Exam'),
         f'Free plain-English flashcards for {FIELDS_TEXT} licensing exams. Flip, mark what you know and drill what you do not.',
