@@ -19,8 +19,8 @@ const SHEETS = {
   'drivers-permit': ['drivers-permit-practice-test.html'],
   'series-57': ['series-57-practice-test.html'],
 };
-// Built only after launch; skipped while the sheet is not published (Series 57: #1346).
-const LAUNCH_GATED = new Set(['series-57']);
+// Built only after launch; skipped while the sheet is not published (Series 57 launched in #1346).
+const LAUNCH_GATED = new Set([]);
 
 const pdfPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) || []).length;
 

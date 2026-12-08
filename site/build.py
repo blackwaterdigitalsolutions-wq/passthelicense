@@ -154,7 +154,8 @@ def guide_page(slug):
 # prefixes or insurance exam slugs.
 COMPARE_GUIDES = [('sie-vs-series-6', 'SIE vs Series 6', {'SIE', 'S6'}),
                   ('series-65-vs-series-66', 'Series 65 vs Series 66', {'S65', 'S66'}),
-                  ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty', {'life-health', 'property-casualty'})]
+                  ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty', {'life-health', 'property-casualty'}),
+                  ('series-57-vs-series-7', 'Series 57 vs Series 7', {'S57', 'S7'})]  # #1345, linked at launch #1346
 
 # Issue #1153: the 2027 tax quick reference in the study rails of the exams that test tax rules most.
 TAX_GUIDE, TAX_GUIDE_KEYS = '2027-tax-reference-guide', {'series-7', 'series-66', 'life-health'}
@@ -1721,6 +1722,13 @@ for d in LIVE_SECURITIES:
     if d['prefix'] == 'S7' and _s24:  # #1220: the next step for reps moving into supervision
         _path_guide += (f'<p class="note">Moving into supervision? The <a href="{_s24["page"]}">Series 24</a> general securities principal exam '
                         'pairs with the SIE and Series 7 for the General Securities Principal registration.</p>')
+    _s57 = next((x for x in LIVE_SECURITIES if x['prefix'] == 'S57'), None)
+    if d['prefix'] == 'S57' and _s24:  # #1346: the principal path for traders
+        _path_guide += (f'<p class="note">Moving into supervision? The <a href="{_s24["page"]}">Series 24</a> exam '
+                        'pairs with the SIE and Series 57 for the Securities Trader Principal registration.</p>')
+    if d['prefix'] == 'S24' and _s57:  # #1346: the trader path to the Series 24
+        _path_guide += (f'<p class="note">Supervising traders? The Securities Trader Principal registration pairs the Series 24 '
+                        f'with the SIE and the <a href="{_s57["page"]}">Series 57</a>.</p>')
     _nm = e(d['name'])
     _quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{d["slug"]}" data-lines="{_nm}" data-securities="{e(json.dumps(spec, separators=(",", ":")))}" '
              f'data-title="Build your {_nm} test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
