@@ -293,7 +293,9 @@
       ],
       "state_facts": "cdl_exams.json",
       "live": false,
-      "_note": "Setup #1348, master #1334. Groups the eight CDL knowledge tests; each state licenses them together under its own CLP rules (cdl_exams.json, research #1347). Pages built from the family come with the site section #1364."
+      "_note": "Setup #1348, master #1334. Groups the eight CDL knowledge tests; each state licenses them together under its own CLP rules (cdl_exams.json, research #1347). Pages built from the family come with the site section #1364.",
+      "short": "CDL",
+      "desc": "Practice for all eight CDL knowledge tests, plus your state's commercial learner's permit rules."
     }
   ]
 }

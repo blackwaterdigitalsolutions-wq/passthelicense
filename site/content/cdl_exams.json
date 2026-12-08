@@ -1198,5 +1198,98 @@
    ],
    "gaps": "CLP fee, test lengths, languages; manual link is a 2015 edition (check for a newer one)"
   }
+ },
+ "hub": {
+  "intro": "Every CDL applicant takes the General Knowledge test. The other knowledge tests depend on the vehicle you will drive and the endorsements you want.",
+  "license_rows": [
+   {
+    "license": "Class A",
+    "vehicle": "Combination vehicles, such as a tractor-trailer",
+    "tests": [
+     "cdl-general-knowledge",
+     "cdl-combination",
+     "cdl-air-brakes"
+    ],
+    "note": "Air Brakes only if the vehicle has air brakes. Without it, your CDL carries the L restriction (no air brakes)."
+   },
+   {
+    "license": "Class B",
+    "vehicle": "Heavy straight vehicles, such as a dump truck or city bus",
+    "tests": [
+     "cdl-general-knowledge",
+     "cdl-air-brakes"
+    ],
+    "note": "Air Brakes only if the vehicle has air brakes."
+   },
+   {
+    "license": "Class C",
+    "vehicle": "Smaller vehicles that carry 16 or more people or placarded hazmat",
+    "tests": [
+     "cdl-general-knowledge"
+    ],
+    "note": "Add the Passenger or HazMat test, whichever the vehicle needs."
+   }
+  ],
+  "endorsement_rows": [
+   {
+    "code": "T",
+    "name": "Double and triple trailers",
+    "tests": [
+     "cdl-doubles-triples"
+    ],
+    "note": "Knowledge test only."
+   },
+   {
+    "code": "N",
+    "name": "Tank vehicle",
+    "tests": [
+     "cdl-tank"
+    ],
+    "note": "Knowledge test only."
+   },
+   {
+    "code": "H",
+    "name": "Hazardous materials",
+    "tests": [
+     "cdl-hazmat"
+    ],
+    "note": "Knowledge test plus a TSA security threat assessment."
+   },
+   {
+    "code": "X",
+    "name": "Tank and hazardous materials together",
+    "tests": [
+     "cdl-tank",
+     "cdl-hazmat"
+    ],
+    "note": "Both knowledge tests."
+   },
+   {
+    "code": "P",
+    "name": "Passenger",
+    "tests": [
+     "cdl-passenger"
+    ],
+    "note": "Knowledge test and a skills test in a passenger vehicle."
+   },
+   {
+    "code": "S",
+    "name": "School bus",
+    "tests": [
+     "cdl-school-bus",
+     "cdl-passenger"
+    ],
+    "note": "Knowledge and skills tests; you must also qualify for the P endorsement."
+   }
+  ],
+  "sources": [
+   "https://www.ecfr.gov/current/title-49/section-383.91",
+   "https://www.ecfr.gov/current/title-49/section-383.93",
+   "https://www.ecfr.gov/current/title-49/section-383.95",
+   "https://www.ecfr.gov/current/title-49/section-383.123",
+   "https://www.ecfr.gov/current/title-49/section-383.141",
+   "https://in.gov/bmv/files/cdl-manual.pdf"
+  ],
+  "source_note": "Groups, endorsements and restrictions from 49 CFR 383.91, 383.93 and 383.95; school bus and HazMat extras from 383.123 and 383.141; which knowledge tests from the state-hosted CDL manual, section 1.1.1 (page 1-6)."
  }
 }
