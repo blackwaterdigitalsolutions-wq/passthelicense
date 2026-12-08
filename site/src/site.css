@@ -106,7 +106,7 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 :root[data-theme="dark"] .btn.go{background:var(--hl);border-color:#141b3d;color:#141b3d}
 :root[data-theme="dark"] .btn.go:hover{background:var(--hl-2);border-color:#141b3d;color:#141b3d}
 /* issue #401: dark cards sit on a lifted surface with a thin border, not a heavy white outline */
-:root[data-theme="dark"] .hero{background:radial-gradient(circle at 92% 8%,rgba(255,225,77,.16) 0,rgba(255,225,77,0) 42%),linear-gradient(165deg,#233392 0%,#18235a 62%);border-bottom:2px solid var(--line-strong)}
+:root[data-theme="dark"] .hero{background:linear-gradient(165deg,#233392 0%,#18235a 62%);border-bottom:2px solid var(--line-strong)}
 :root[data-theme="dark"] footer.site{background:#080d26;border-top:2px solid var(--line-strong)}
 :root[data-theme="dark"] a.exam,:root[data-theme="dark"] .exam{border:1px solid var(--line-strong);background:var(--wash)}
 :root[data-theme="dark"] .exam.dim{border-style:dashed;background:transparent}
@@ -117,7 +117,6 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 :root[data-theme="dark"] .card,:root[data-theme="dark"] .facts,:root[data-theme="dark"] .rail.box{background:var(--surface);border:1px solid var(--line-strong);box-shadow:none}
 :root[data-theme="dark"] a.exam,:root[data-theme="dark"] .exam:not(.dim){background:var(--surface)}
 :root[data-theme="dark"] details.sect,:root[data-theme="dark"] .states,:root[data-theme="dark"] .tlist{border-top-width:1px;border-top-color:var(--line-strong)}
-:root[data-theme="dark"] section.block > h2{background:linear-gradient(transparent 66%,rgba(255,225,77,.38) 66%);display:inline-block;padding:0 4px;margin-left:-4px}
 :root[data-theme="dark"] .page-head{--head-line:rgba(255,225,77,.45)} /* soft yellow rule under the band: full width, so no visible box edge */
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 
@@ -171,9 +170,9 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 .hero-quick .state-pick h2{font-size:24px}
 .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
 @media (max-width:760px){.paths{grid-template-columns:minmax(0,1fr);gap:14px}}
-.path-card{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--navy);text-decoration:none;transition:transform .12s,box-shadow .12s}
-.path-card:hover,.path-card:focus-visible{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--navy)}
-:root[data-theme="dark"] .path-card{border-color:var(--line-strong);box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.path-card{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);border-radius:16px;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.path-card:hover,.path-card:focus-visible{border-color:var(--ink);background:var(--wash)}
+:root[data-theme="dark"] .path-card:hover,:root[data-theme="dark"] .path-card:focus-visible{border-color:var(--ink)}
 .path-top{display:flex;align-items:center;gap:12px}
 .path-ico{flex:none;width:44px;height:44px;border-radius:10px;background:var(--hl);display:flex;align-items:center;justify-content:center}
 .path-ico svg{fill:none;stroke:#141b3d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -206,7 +205,7 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 .path-main{flex:999 1 560px;min-width:0}
 .path-side{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:20px}
 .path-steps{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
-.path-step{display:flex;gap:16px;padding:20px;border:2px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--navy);background:var(--paper)}
+.path-step{display:flex;gap:16px;padding:20px;border:1px solid var(--line-strong);border-radius:16px;background:var(--paper)}
 :root[data-theme="dark"] .path-step{border-color:var(--line-strong);box-shadow:none}
 .path-num{flex:none;width:42px;height:42px;border-radius:999px;background:var(--hl);border:2px solid #141b3d;color:#141b3d;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:800;font-size:19px}
 .path-step-body{min-width:0;display:flex;flex-direction:column;gap:10px}
@@ -240,14 +239,11 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
 :root:not([data-theme="dark"]) .hero .home-resume{border:2px solid var(--ink);border-left:4px solid var(--hl-2)}
 /* a little more life in light mode: tinted bands, lifted cards, highlighter underline on section titles */
 :root:not([data-theme="dark"]) .band{background:linear-gradient(180deg,#eef1fb 0%,#f6f8fd 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-:root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .exam,:root:not([data-theme="dark"]) .spop a{box-shadow:4px 4px 0 rgba(29,43,107,.14)}
-:root:not([data-theme="dark"]) a.exam:hover,:root:not([data-theme="dark"]) .spop a:hover{background:#fffbe0;box-shadow:4px 4px 0 var(--hl-2)}
-:root:not([data-theme="dark"]) section.block > h2{background:linear-gradient(transparent 62%,rgba(255,225,77,.7) 62%);display:inline;padding:0 4px;margin-left:-4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:root:not([data-theme="dark"]) a.exam:hover,:root:not([data-theme="dark"]) .spop a:hover{background:#fffbe0;border-color:var(--ink)}
 /* audit #694 item 4: inline so each wrapped line gets its own highlight; inline drops the h2 bottom margin, so the next block carries it */
 :where(:root:not([data-theme="dark"]) section.block > h2) + *{margin-top:10px}
 section.block > h2 + .sub{margin-top:8px}
 :root:not([data-theme="dark"]) header.top{box-shadow:0 3px 0 var(--hl)}
-:root:not([data-theme="dark"]) .facts{box-shadow:4px 4px 0 rgba(29,43,107,.14)}
 
 /* page heads + sections */
 /* Issue #707: the head of every inner page is a full-bleed band like the home hero. The tint and rule are box-shadows
@@ -269,7 +265,7 @@ section.block > h2{margin-bottom:8px}
 section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .band{background:var(--wash);padding:8px 0;margin:56px 0}
 .band section.block{margin:44px 0}
-.card{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:22px}
+.card{background:var(--paper);border:1px solid var(--line-strong);border-radius:16px;padding:22px}
 .prose{font-size:17px}
 .prose h2{font-size:24px;margin:30px 0 8px}
 .prose p,.prose ul{margin:0 0 12px}
@@ -297,7 +293,7 @@ section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .hstate-links .hstate-all{font-weight:800}
 @media (max-width:700px){.hstate{grid-template-columns:1fr}}
 @media (max-width:700px){.spop{grid-template-columns:repeat(2,1fr)}}
-.spop a{display:flex;flex-direction:column;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none}
+.spop a{display:flex;flex-direction:column;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none}
 .spop a:hover{background:var(--wash)}
 .spop b{font-family:var(--head);font-weight:800;font-size:17px}
 .spop span{color:var(--muted);font-size:14px}
@@ -308,7 +304,7 @@ section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 
 /* exams */
 .exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
-.exam{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);text-decoration:none;color:var(--ink)}
+.exam{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:16px;border:1px solid var(--line-strong);background:var(--paper);text-decoration:none;color:var(--ink)}
 a.exam:hover{background:var(--wash)}
 .exam h2{font-size:22px;margin:0}
 .exam p{margin:0;color:var(--muted);font-size:15px}
@@ -341,7 +337,7 @@ details.faq[open] summary::after{content:"\2212"}
 details.faq summary::-webkit-details-marker{display:none}
 details.faq p{margin:8px 0 0;color:var(--muted)}
 details.faq .cite{display:block}
-.facts{margin:0;background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.facts{margin:0;background:var(--paper);border:1px solid var(--line-strong);border-radius:16px;overflow:hidden}
 .facts > div{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:4px 20px;padding:14px 18px;border-top:1px solid var(--line)}
 .facts > div:first-child{border-top:0}
 .facts dt{font-weight:700;font-size:15px}
@@ -782,7 +778,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 :root[data-theme="dark"] .rail .rh{color:var(--hl)}
 .rail.quick{background:var(--hl-soft);color:var(--hl-soft-ink);border-top:5px solid var(--hl);border-radius:0 0 12px 12px;padding:14px 16px 8px}
 .rail.quick .rh{color:inherit}
-.rail.box{border:2px solid var(--ink);border-radius:12px;padding:14px 16px 8px;box-shadow:3px 3px 0 var(--ink);background:var(--paper)}
+.rail.box{border:1px solid var(--line-strong);border-radius:16px;padding:14px 16px 8px;background:var(--paper)}
 .rail.navy{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px 8px}
 .rail.navy .rh{color:var(--hl)}
 .rail.navy a{color:#c9d2ff}
