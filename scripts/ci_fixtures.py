@@ -18,6 +18,7 @@ Usage:
   python3 scripts/ci_fixtures.py --plan FILE...          # print the plan only (used by tests)
   python3 scripts/ci_fixtures.py --changed-from HEAD^1 --unless-browser   # validate-waves on PRs
   add --jobs N to run the slow fixtures N at a time (CI passes the core count) (each already works in its own temp dir)
+  add --shard K/N to run one machine's share (browser-regressions.yml splits them across its two shards)
 
 --unless-browser (Trevor, 2026-12-08): when the PR also triggers browser-regressions.yml, that
 workflow runs this same plan, so validate-waves skips it instead of running it twice. In early
@@ -173,6 +174,25 @@ def _one(t):
     return t, out.returncode, out.stdout, time.time() - start
 
 
+# Rough seconds per slow fixture on a CI runner (Dec 2026 logs), for --shard. Unknown ones count as 45.
+WEIGHTS = {'test_s7_site.py': 137, 'test_nasaa.py': 99, 'test_re.py': 61, 'test_sie.py': 59, 'test_dp_site.py': 44,
+           'test_s24.py': 44, 'test_s7.py': 44, 'test_s57.py': 43, 'test_cdl.py': 33, 'test_ad_slots.py': 16, 'test_dp.py': 16,
+           'test_cards.py': 31, 'test_exam_page.py': 29, 'test_cheat_topics.py': 17}
+
+
+def shard(tests, k, n):
+    """Tests for shard k of n (1-based). Fast fixtures go to shard 1; slow ones are dealt longest first to the
+    least-loaded shard, so the machines finish close together."""
+    slow = sorted((t for t in tests if t not in FAST), key=lambda t: (-WEIGHTS.get(t, 45), t))
+    load, mine = [0] * n, []
+    for t in slow:
+        i = load.index(min(load))
+        load[i] += WEIGHTS.get(t, 45)
+        if i == k - 1:
+            mine.append(t)
+    return ([t for t in tests if t in FAST] if k == 1 else []) + mine
+
+
 def run(tests, reason, jobs=1):
     print(f'ci_fixtures: {reason}')
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
@@ -206,6 +226,7 @@ def main():
     ap.add_argument('--plan', nargs='*')
     ap.add_argument('--unless-browser', action='store_true')
     ap.add_argument('--jobs', type=int, default=1)
+    ap.add_argument('--shard', help='K/N: run only shard K of N (fast fixtures on shard 1)')
     a = ap.parse_args()
     if a.plan is not None:
         tests, reason = plan(a.plan)
@@ -217,7 +238,11 @@ def main():
         print('ci_fixtures: this PR also runs browser-regressions.yml, which runs these fixtures; '
               'skipping them here')
         return
-    run(*plan(changed), jobs=a.jobs)
+    tests, reason = plan(changed)
+    if a.shard:
+        k, n = (int(x) for x in a.shard.split('/'))
+        tests, reason = shard(tests, k, n), f'{reason} (shard {k}/{n})'
+    run(tests, reason, jobs=a.jobs)
 
 
 if __name__ == '__main__':

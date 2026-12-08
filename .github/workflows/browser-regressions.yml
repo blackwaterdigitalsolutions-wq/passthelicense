@@ -39,9 +39,9 @@ env:
 
 jobs:
   browser:
-    # Two machines at once (issue #876). Shard 1: API, applicability and link checks, the three
-    # fixture steps, and every 4th main-loop script. Shard 2: the rest of the main loop. Both
-    # take about the same time; each runs its scripts 2 at a time.
+    # Two machines at once (issue #876). Shard 1: API, applicability and link checks, the fast unit
+    # fixtures, the browser fixture steps, and every 4th main-loop script. Shard 2: the rest of the
+    # main loop. The slow unit fixtures are split between both by run time (ci_fixtures.py --shard).
     name: browser (${{ matrix.shard }}/2)
     strategy:
       fail-fast: false
@@ -111,15 +111,14 @@ jobs:
       - name: Build site
         run: python3 site/build.py
       - name: Selection, history and result fixtures
-        # Moved here from validate-waves (issue: cut Actions minutes), which no longer runs on
-        # site-code-only PRs. Run in a copy so nothing touches the site/dist the browser tests use.
-        if: matrix.shard == 1
+        # Split across both shards (fast ones on shard 1, slow ones balanced by run time) so the two
+        # machines finish together. Run in a copy so nothing touches the site/dist the browser tests use.
         run: |
           set -euo pipefail
           rm -rf /tmp/unitbuild && cp -r . /tmp/unitbuild && cd /tmp/unitbuild
           # The full set on every run (public repo: minutes are free, Trevor 2026-12-08), slow fixtures one
           # per CPU core. validate-waves skips its copy when this workflow runs.
-          python3 scripts/ci_fixtures.py --all --jobs "$(nproc)"
+          python3 scripts/ci_fixtures.py --all --jobs "$(nproc)" --shard "${{ matrix.shard }}/2"
       - name: Check internal links, assets, and page text
         if: matrix.shard == 1
         run: |
