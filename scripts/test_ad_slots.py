@@ -20,7 +20,7 @@ EXPECT = {
     'paths/insurance-agent.html': ['path-below'],
     'cheat-sheets/index.html': ['cheats-hub-below'],
     'cheat-sheets/life-health.html': ['page-top', 'sheet-below'],
-    'topics.html': ['page-top', 'page-mid-1', 'topics-below'],
+    'topics.html': ['page-mid-1', 'topics-below'],
     'states.html': ['page-top', 'states-below'],
     'flashcards/index.html': ['cards-hub-below'],
     'flashcards/life-health.html': ['cards-below', 'page-end'],
@@ -35,7 +35,7 @@ EXPECT = {
     'life-health-practice-test.html': ['test-below', 'page-end'],
 }
 NO_ADS = ['contact.html', 'privacy.html', 'terms.html', 'disclaimer.html', 'progress.html', 'resources.html', '404.html', 'offline.html']
-TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'data-sample', 'data-plan-form')
+TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'data-sample', 'data-plan-form', 'data-state-pick', '<form')
 NEW = re.compile(r'(?:page-(?:top|mid-\d+|end)|guide-top|guide-mid-\d+)$')
 
 
@@ -123,8 +123,13 @@ class AdSlots(unittest.TestCase):
             body = self._main(html)
             n = len(re.findall(r'<div class="ad-slot"', body))
             self.assertGreaterEqual(n, 1, rel)
-            if self._txt(re.sub(r'<article class="cs".*?</article>', '', body, flags=re.S)) >= 6000:  # the printed sheet takes no slots
-                self.assertGreaterEqual(n, 3, f'{rel}: long pages carry more slots')
+            # About one slot per 3,000 characters of text that can take them: below the first tool or form, and
+            # outside the printed sheet, tables, and the glossary's term lists (A-Z and the hidden By topic copy).
+            nosides = re.sub(r'<aside\b.*?</aside>', lambda m: ' ' * len(m.group(0)), body, flags=re.S)
+            tools = [nosides.index(t) for t in TOOLS if t in nosides]
+            start = body.rfind('<', 0, min(tools) + 1) if tools else 0   # from the tool's opening tag, not mid-attribute
+            open_text = self._txt(re.sub(r'<article class="cs".*?</article>|<table\b.*?</table>|<dl\b.*?</dl>|<ul class="gl-tl".*?</ul>', '', body[start:], flags=re.S))  # none inside a table or list
+            self.assertGreaterEqual(n, open_text // 4000, f"{rel}: long pages carry more slots")  # slots only fall between blocks
 
     def test_new_slots_never_above_a_tool_or_too_close(self):
         for page in self.dist.rglob('*.html'):
@@ -133,7 +138,8 @@ class AdSlots(unittest.TestCase):
                 continue
             body = self._main(html)
             found = list(re.finditer(r'<div class="ad-slot" data-ad="([a-z0-9-]+)">', body))
-            tools = [body.index(t) for t in TOOLS if t in body]
+            nosides = re.sub(r'<aside\b.*?</aside>', lambda m: ' ' * len(m.group(0)), body, flags=re.S)  # sidebar forms don't count
+            tools = [nosides.index(t) for t in TOOLS if t in nosides]  # first tool or form on the page
             for m in found:
                 if NEW.match(m.group(1)) and tools:
                     self.assertGreater(m.start(), min(tools), f'{page}: {m.group(1)} above the practice tool')
@@ -145,6 +151,27 @@ class AdSlots(unittest.TestCase):
         css = (ROOT / 'site/src/site.css').read_text()
         self.assertIn('.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none}', css)
         self.assertIn('.ad-slot,.ad-slot ins,.ad-slot iframe{color-scheme:light;background:transparent}', css)
+
+    def test_new_pages_get_the_same_treatment(self):
+        """A page type added later runs through the same pass: exec place_ad_slots() from build.py on made-up pages."""
+        src = (ROOT / 'site/build.py').read_text()
+        ns = {'re': re}
+        exec(src[src.index('AD_FREE = {'):src.index('def fill_ad_slots(')], ns)
+        para = '<p>' + 'Study text that a visitor reads on a long page. ' * 12 + '</p>'
+        long_page = ('<div class="wrap"><div class="page-head"><h1>New hub</h1></div>' +
+                     ''.join(f'<section class="block"><h2>Part {i}</h2>{para * 3}</section>' for i in range(12)) + '</div>')
+        out = ns['place_ad_slots'](long_page, 'new-hub.html')
+        names = re.findall(r'data-ad="([a-z0-9-]+)"', out)
+        self.assertEqual(names[0], 'page-top')
+        self.assertIn('page-mid-1', names)
+        self.assertEqual(names[-1], 'page-end')
+        self.assertGreaterEqual(len(names), 5)
+        # a new tool nobody listed: any <form> keeps every new slot below it
+        tool_page = long_page.replace('</div><section', '</div><form class="calc"><input name="x"><button>Go</button></form><section', 1)
+        out = ns['place_ad_slots'](tool_page, 'new-calculator.html')
+        self.assertNotIn('page-top', out)
+        self.assertGreater(out.index('data-ad='), out.index('</form>'))
+        self.assertEqual(ns['place_ad_slots'](long_page, 'privacy.html'), long_page)   # AD_FREE pages stay clean
 
 
 if __name__ == '__main__':

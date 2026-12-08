@@ -47,7 +47,8 @@ _AD_SLOT_RE = re.compile(r'<div class="ad-slot" data-ad="([a-z0-9-]+)"></div>')
 # which places its own), and never two slots back to back.
 AD_FREE = {'contact.html', 'privacy.html', 'terms.html', 'disclaimer.html', 'progress.html', 'resources.html',
            '404.html', 'offline.html'}
-AD_TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'data-sample', 'data-plan-form')
+AD_TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'data-sample', 'data-plan-form',
+            'data-state-pick')  # any <form> also counts as a tool (_tool_end), so new tools are covered without a listing
 AD_GAP = 3000     # visible characters between slots: about one 280px unit per 1.5 phone screens keeps mobile ad
                   # density well under the Better Ads 30% line (Chrome filters every ad on sites over it)
 AD_END_GAP = 700  # text after the last slot that earns one more above the footer
@@ -68,10 +69,32 @@ def _block_end(html, start, tag='div'):
             return m.end()
     return len(html)
 
+def _tool_end(body):
+    """Where new slots may start below the page's tools (0 if none). Any <form> counts as a tool, so one added later
+    (a calculator, a state picker) keeps ads below it without being listed in AD_TOOLS; sidebar forms don't count.
+    A tool that wraps its content (the glossary search wraps the term list) opens up after the page's own
+    hand-placed slot below it."""
+    end, first = 0, None
+    asides = [(a.start(), _block_end(body, a.start(), 'aside')) for a in re.finditer(r'<aside\b', body)]
+    for m in re.finditer(r'<form\b|\s(?:' + '|'.join(AD_TOOLS) + r')[\s=>]', body):
+        if any(a <= m.start() < b for a, b in asides):
+            continue  # a sidebar form (the study rail's state picker) sits beside the content, not above it
+        start = body.rfind('<', 0, m.start() + 1)
+        tag = re.match(r'<([a-z0-9]+)', body[start:])
+        if tag:
+            end = max(end, _block_end(body, start, tag.group(1)))
+            first = start if first is None else min(first, start)
+    if first is not None:
+        hand = next((h for h in _AD_ANY.finditer(body, first) if not _AD_NEW.match(re.search(r'data-ad="([a-z0-9-]+)"', h.group(0)).group(1))), None)
+        if hand and hand.end() < end:
+            end = hand.end()
+    return end
+
 def place_ad_slots(body, path):
     if path in AD_FREE or path.startswith('assets/'):
         return body
-    has_tool = any(t in body for t in AD_TOOLS)
+    tool_end = _tool_end(body)
+    has_tool = tool_end > 0
     slot = lambda name: f'<div class="ad-slot" data-ad="{name}"></div>'
     # 1. Under the page head, on pages with no practice tool and no slot of their own close below.
     m = re.search(r'<div class="page-head[^"]*"', body)
@@ -83,19 +106,15 @@ def place_ad_slots(body, path):
         nxt = _AD_ANY.search(body, end)
         if not nxt or _txt_len(body[end:nxt.start()]) >= AD_GAP // 2:
             body = body[:end] + slot('page-top') + body[end:]
-    # 2. Between top-level sections, once AD_GAP of text has gone by since the last slot. On a page with a tool,
-    # only after the page's first slot (which sits below the tool).
+    # 2. Between top-level sections, once AD_GAP of text has gone by since the last slot; on a page with a tool,
+    # only below the last tool or form.
     arts = [(a.start(), _block_end(body, a.start(), 'article')) for a in re.finditer(r'<article\b', body)]
-    first = _AD_ANY.search(body)
-    if has_tool and not first:
-        cands = []
-    else:
-        lo = first.end() if (has_tool and first) else 0
-        # between sibling sections, sibling FAQ dropdowns, or sibling sample questions (div.sq: a topic page holds
-        # all of its questions in one section)
-        cands = [c.start() for c in re.finditer(r'<(section|details|div(?= class="sq"))\b', body)
-                 if c.start() > lo and body[:c.start()].rstrip().endswith(f'</{c.group(1)}>')
-                 and not any(a <= c.start() < b for a, b in arts)]
+    tool_end = _tool_end(body)  # again: step 1 may have shifted it
+    # between sibling sections, sibling FAQ dropdowns, or sibling sample questions (div.sq: a topic page holds
+    # all of its questions in one section)
+    cands = [c.start() for c in re.finditer(r'<(section|details|div(?= class="sq"))\b', body)
+             if c.start() > tool_end and body[:c.start()].rstrip().endswith(f'</{c.group(1)}>')
+             and not any(a <= c.start() < b for a, b in arts)]
     n, i = 0, 0
     slots = [s.end() for s in _AD_ANY.finditer(body)]
     while i < len(cands):
@@ -109,9 +128,9 @@ def place_ad_slots(body, path):
             slots = [s + len(ins) if s > c else s for s in slots] + [c + len(ins)]
             cands = [x + len(ins) if x > c else x for x in cands]
         i += 1
-    # 3. Above the footer.
+    # 3. Above the footer (always below any tool).
     tail = body[max([s.end() for s in _AD_ANY.finditer(body)] + [0]):]
-    if (not has_tool or _AD_ANY.search(body)) and _txt_len(tail) >= AD_END_GAP:
+    if _txt_len(tail) >= AD_END_GAP:
         body += f'<div class="wrap">{slot("page-end")}</div>'
     # 4. Never two slots close together: drop a new slot that sits too near the one before it.
     found = list(re.finditer(r'<div class="ad-slot" data-ad="([a-z0-9-]+)"></div>', body))

@@ -270,17 +270,25 @@ Applies to question waves, state facts batches, and any other sourced content.
   loader and analytics are untouched. Browser test: `scripts/test_pwa_browser.cjs`.
 - Never commit `site/dist/` — it's generated at deploy time.
 - `ads.txt` and the AdSense snippet are load-bearing. Don't remove them.
-- Ad slots (live since issue #1117, Trevor 2026-12-03): every content page type has one `.ad-slot`
-  (long pages two: home, state pages, 900+ word guides, glossaries); contact, legal, progress and
-  recommended-courses pages have none. `page()` in `site/build.py` fills every empty
-  `<div class="ad-slot" data-ad="...">` at build time with the one responsive unit
-  (`ADSENSE_UNIT` 7357786153, "Pass the License - Responsive") and its push script; the quiz
-  `results` slot is filled by `quiz.js` when the results screen opens. So a new slot only needs the
-  empty div. Slots never sit above a practice tool or inside a printed sheet, print CSS hides them,
-  and an unfilled unit collapses. The `adsbygoogle.js` loader stays once in the page head; never add
-  anchor, vignette or interstitial units in code; don't touch `ads.txt`.
-  `scripts/test_ad_slots.py` checks every page type. When a change alters page layout, keep the
-  slots in sensible places (not crowding new content, not doubled up on one screen).
+- Ad slots (issue #1117; hybrid since #1437, Trevor 2026-12-08). Auto ads keep only the overlay
+  formats (anchor, vignette); manual slots cover every in-page position, with no per-page cap.
+  New pages get this automatically: `page()` in `site/build.py` runs `place_ad_slots()` on every page
+  it builds, which adds a slot under the page head (pages with no tool), between sections, FAQ dropdowns
+  or sample questions every `AD_GAP` (3,000) characters of text, and above the footer. Guides add their
+  own: under the intro, before every third section, and `guide-end`. Rules for a new page or tool:
+  - Build it through `page()`. A page that should carry no ads goes in `AD_FREE` (contact, legal,
+    progress, recommended courses, 404, offline).
+  - A new interactive tool is safe if it is a `<form>` or carries one of the `AD_TOOLS` attributes; no
+    new slot goes above it. Otherwise add its attribute to `AD_TOOLS`.
+  - Hand-placed slots still work: an empty `<div class="ad-slot" data-ad="...">` anywhere; the
+    automatic pass spaces itself around them and never puts two slots within 800 characters.
+  `page()` fills every empty slot with the one responsive unit (`ADSENSE_UNIT` 7357786153) and its
+  push script; the quiz `results` slot is filled by `quiz.js`. Slots never sit above a practice tool or
+  inside an `<article>` (the printed sheet), print CSS hides them, an unfilled unit collapses, and in
+  dark mode the slot uses a light color scheme so an empty frame stays clear (#1436). The
+  `adsbygoogle.js` loader stays once in the page head; never add anchor, vignette or interstitial
+  units in code; don't touch `ads.txt`. `scripts/test_ad_slots.py` checks every built page, so a new
+  page with no slots or a slot above a tool fails the build checks.
 - Standing agent notes for Claude live in `NOTES-FROM-MUSE.md` (repo root).
   Read it at the start of every work session; reply there per the
   instructions in that file.
