@@ -7,7 +7,7 @@ updated: 2026-12-07
 summary: How the Series 57 (Securities Trader) compares with the Series 7 (General Securities Representative), and where the Series 24 fits for a trader moving into a principal role.
 description: Series 57 or Series 7? Compare the FINRA exams on questions, time, passing score, fees and corequisites, and see which one a trading role needs.
 quick: The Series 57 qualifies you as a Securities Trader: FINRA lists NASDAQ and OTC equity trading and proprietary trading. The Series 7 qualifies you to solicit, buy and sell all securities products for customers. Both need the SIE as a corequisite and a sponsoring firm. A trader who later supervises other traders can pair the Series 57 with the Series 24 for the Securities Trader Principal registration.
-cover: photo
+cover: compare
 short: Series 57 vs Series 7
 related: which-securities-exam, series-24-vs-series-9-and-10, how-to-get-securities-registered
 ---

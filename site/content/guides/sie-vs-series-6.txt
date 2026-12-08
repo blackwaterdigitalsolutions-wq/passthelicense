@@ -7,7 +7,7 @@ updated: 2026-11-27
 summary: What the SIE and the Series 6 cover, how they compare on length, passing score and rules, and which one you need first.
 description: SIE or Series 6? How the FINRA exams compare on questions, time, passing score and fees, who can take each one, and which you need for the work you want.
 quick: The SIE is the entry exam. Anyone 18 or older can take it, with no firm needed. The Series 6 lets you sell a short list of products, like mutual funds and variable annuities, and you must be sponsored by a firm to take it. FINRA treats the SIE as a corequisite, so you need to pass both to get the Series 6 registration.
-cover: photo
+cover: compare
 short: SIE vs Series 6
 related: which-insurance-license-first, series-65-vs-series-66
 ---

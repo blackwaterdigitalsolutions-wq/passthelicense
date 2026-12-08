@@ -7,7 +7,7 @@ updated: 2026-12-03
 summary: Match the job you want to the securities exams it takes: the SIE, Series 6, Series 7, Series 63, Series 65 and Series 66, and the order to take them.
 description: Which securities exam do you need? Match your job to the SIE, Series 6, 7, 63, 65 or 66, see which need a firm sponsor, and the order most people take them.
 quick: Almost everyone starts with the SIE. Then it depends on the job. Selling mutual funds and annuities through a firm is the Series 6. Selling stocks, bonds and everything else is the Series 7. Most states also want a state law exam, the Series 63, or the Series 66 if you will also give advice. Advice only is the Series 65.
-cover: photo
+cover: compare
 short: Which securities exam
 next: how-to-get-securities-registered
 related: sie-vs-series-6, series-65-vs-series-66, which-insurance-license-first
