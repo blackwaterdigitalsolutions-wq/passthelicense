@@ -441,8 +441,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         h+=seg('content','Questions from',[['mix','General + '+sn+' law'],['state',sn+' law only',sc+' questions'],['general','General only',GEN.length+' questions']]);
       }
       if(presentLines.length>1){
-        var ll=[['all',presentLines.join(' and '),lineCount('all')+' general questions']];
-        presentLines.forEach(function(l){ll.push([l,l+' only',lineCount(l)+' general questions']);});
+        // Registry state pages (#1386): lines are "General" and "<State> law" — the combined
+        // count is a mixed total, not general questions, and a law line's count is law questions.
+        var isLaw=function(l){return / law$/.test(l);};
+        var hasLaw=presentLines.some(isLaw);
+        var ll=[['all',presentLines.join(' and '),lineCount('all')+(hasLaw?' questions':' general questions')]];
+        presentLines.forEach(function(l){ll.push([l,l+' only',lineCount(l)+(isLaw(l)?' law questions':' general questions')]);});
         h+='<div data-wrap="line">'+seg('line','Exam',ll)+'</div>';
       }
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
@@ -612,7 +616,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       r('availability').textContent=msg;
       var start=$('[data-act="start"]');
       start.disabled=!pending&&!n;
-      start.textContent='Start '+(n?'a '+n+'-question ':'')+
+      start.textContent='Start '+(n?(/^(8|11$|18$)/.test(String(n))?'an ':'a ')+n+'-question ':'')+
         (fixedState?((STATES[fixedState]||fixedState)+' '):'')+
         (opts.mode==='exam'?'exam-mode test':'practice test');
       var c=$('.seg[data-key="content"] [data-val="state"] small');if(c)c.textContent=s.length+' eligible questions';
@@ -1170,7 +1174,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
   document.querySelectorAll('[data-quiz]').forEach(mount);
   showHomeContinue();
   // remember the last full practice test page (exam or state, not a topic quiz) so the header's
-  // "Practice now" button can take a returning visitor straight back to it (theme.js reads this)
+  // "Back to practice" header button can take a returning visitor straight back to it (theme.js reads this, #1414)
   (function(){var z=document.querySelector('[data-quiz]:not([data-sec]):not([data-topic])'),h=document.querySelector('h1');
     if(!z||!h)return;try{localStorage.setItem('ptl-last-exam',JSON.stringify({path:location.pathname,name:h.textContent.trim().slice(0,80)}));}catch(e){}})();
 

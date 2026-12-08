@@ -33,7 +33,7 @@ stops the build. `banks.CDL_SECTIONS` must match the eight `bank_section` values
 
 | Bank | File | IDs | Headers |
 |---|---|---|---|
-| Questions | `CDL_General_Bank.csv` | `CDL-001` ... one sequence for all eight tests | `ID, Batch, Line, Section, Question, Choice A-D, Answer, Explanation, Source, Source URL, Source Type, Image, Image Alt` |
+| Questions | `CDL_General_Bank.csv` | `CDL-001` ... `CDL-999`, then `CDL-1000` ... (four digits, no leading zero); one sequence for all eight tests | `ID, Batch, Line, Section, Question, Choice A-D, Answer, Explanation, Source, Source URL, Source Type, Image, Image Alt` |
 | Cards | `CDL_Cards.csv` | `FC-CDL-001` | standard general card headers plus `Image, Image Alt`; Line `CDL`; Topic = one of the eight tests |
 
 There is no state question bank and no state card deck: state rules are facts, not questions.
@@ -73,8 +73,19 @@ Card Topics must already be used as a Section in the question bank, so cards for
 `site/content/cdl_exams.json` (research #1347): one entry per state plus DC with the CLP rules (age, validity,
 fee, holding period), test lengths and languages where the state publishes them, the state manual and official
 page, sources, and gaps. A `federal` block holds the rules that apply everywhere. `site/fields.py` checks the
-file on every build (51 entries, agency, https official page and sources, plain ASCII). Pages built from it (the
-CDL hub and the state CDL pages) come with the site section #1364. Fill a null only from an official page.
+file on every build (51 entries, agency, https official page and sources, plain ASCII). Fill a null only from an
+official page.
+
+## Site section (#1364)
+
+- Hub `cdl-practice-tests.html`: links to every CDL test that has questions, the "Which tests do you need?" chart
+  (the `hub` block of `cdl_exams.json`: license rows, endorsement rows, sources), the state grid and the federal block.
+  Chart rows may only name the family's own exams (`site/fields.py` checks).
+- State pages `states/<state>-cdl-requirements.html`: the state's non-null facts, manual link, official page,
+  sources, links to the tests and the federal block. Nulls are left off, never shown as guesses.
+- The eight test pages show `Transportation / CDL / <test>` in the breadcrumb.
+- Hidden (noindex, out of the sitemap, not linked) until the family's `live` flag is set. Once live, the field page,
+  exams page and footer show one CDL card or link to the hub instead of eight separate tests.
 
 ## Checks
 

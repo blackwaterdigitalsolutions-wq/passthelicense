@@ -44,7 +44,7 @@ An exam on the shared engine (a config entry plus question banks, no new templat
 
 A family (optional top-level "families" list, CDL setup #1348) groups national exams that one state licenses
 together, such as the eight CDL knowledge tests:
-    slug, field, name family name, e.g. "Commercial Driver's License (CDL)"
+    slug, field, name family name, e.g. "Commercial Driver's License (CDL)"; short (optional) for crumbs, e.g. "CDL"
     exams             the member exam slugs, all in this field; an exam belongs to at most one family
     state_facts       content/*_exams.json with one entry per state plus DC; each entry needs agency,
                       official_page (https) and sources (https links). Other keys are free text or null.
@@ -143,7 +143,7 @@ def load_general(data_dir, x, shared=None):
     for row in _rows(path):
         if row.get('Source Type', '').startswith('Secondary'):
             continue
-        if not re.fullmatch(re.escape(x['prefix']) + r'-\d{3}', row.get('ID', '')):
+        if not re.fullmatch(re.escape(x['prefix']) + r'-(\d{3}|[1-9]\d{3})', row.get('ID', '')):  # 4 digits from 1000 on (CDL)
             _fail(f'{x["slug"]}: ID {row.get("ID")!r} in {x["bank"]} must look like {x["prefix"]}-001')
         sec = row.get('Section', '') if x.get('sections') else 'GEN'
         if shared and sec in shared and sec not in x['functions']:
@@ -222,6 +222,24 @@ def load_family_facts(content_dir, fam):
             if any(isinstance(t, str) and not t.isascii() for t in vals):
                 _fail(f'{name}: {code} {k} has non-ASCII characters')
     return states
+
+
+def load_family_guide(content_dir, fam):
+    """The family hub's study chart and federal baseline (site section #1364), from the same *_exams.json:
+    'hub' {intro, license_rows, endorsement_rows, sources} and 'federal' {..., sources}. Every test a chart row
+    names must be one of the family's exams. Returns {'hub': ..., 'federal': ...} (empty dicts when absent)."""
+    with open(os.path.join(content_dir, fam['state_facts']), encoding='utf-8') as fh:
+        data = json.load(fh)
+    hub, fed = data.get('hub') or {}, data.get('federal') or {}
+    for row in hub.get('license_rows', []) + hub.get('endorsement_rows', []):
+        if not row.get('tests') or any(t not in fam['exams'] for t in row['tests']):
+            _fail(f'family {fam["slug"]}: a hub chart row names a test outside the family: {row}')
+    for src in (hub.get('sources', []), fed.get('sources', [])):
+        if any(not str(u).startswith('https://') for u in src):
+            _fail(f'family {fam["slug"]}: hub and federal sources must be https links')
+    if not json.dumps([hub, fed]).isascii():
+        _fail(f'family {fam["slug"]}: hub and federal text must be plain ASCII')
+    return {'hub': hub, 'federal': fed}
 
 
 STATE_FACT_KEYS = ('questions', 'passing', 'passing_pct', 'time_limit', 'agency', 'official_page')
@@ -356,7 +374,8 @@ def load(content_dir, data_dir, credential_keys):
             if slug in member:
                 _fail(f'family {fam["slug"]}: {slug} is already in family {member[slug]}')
             member[slug] = fam['slug']
-        fam = dict(fam, live=bool(fam.get('live')), state_facts=load_family_facts(content_dir, fam))
+        fam = dict(fam, live=bool(fam.get('live')), state_facts=load_family_facts(content_dir, fam),
+                   **load_family_guide(content_dir, fam))
         families.append(fam)
     for x in exams:
         x['family'] = member.get(x['slug'])

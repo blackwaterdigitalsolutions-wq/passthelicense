@@ -154,7 +154,8 @@ def guide_page(slug):
 # prefixes or insurance exam slugs.
 COMPARE_GUIDES = [('sie-vs-series-6', 'SIE vs Series 6', {'SIE', 'S6'}),
                   ('series-65-vs-series-66', 'Series 65 vs Series 66', {'S65', 'S66'}),
-                  ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty', {'life-health', 'property-casualty'})]
+                  ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty', {'life-health', 'property-casualty'}),
+                  ('series-57-vs-series-7', 'Series 57 vs Series 7', {'S57', 'S7'})]  # #1345, linked at launch #1346
 
 # Issue #1153: the 2027 tax quick reference in the study rails of the exams that test tax rules most.
 TAX_GUIDE, TAX_GUIDE_KEYS = '2027-tax-reference-guide', {'series-7', 'series-66', 'life-health'}
@@ -677,21 +678,26 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     canon = SITE + '/' + ('' if path == 'index.html' else path[:-10] if path.endswith('/index.html') else path[:-5])
     def nav_link(h, t):
         return f'<a href="{p}{h}"' + (' aria-current="page"' if h == active or h == path else '') + f'>{t}</a>'
-    _sn = study_nav()
-    study_current = active in dict(_sn) or path == RETAKE_PAGE or path.startswith(('guides/', 'flashcards/', 'glossary/', 'cheat-sheets/'))
-    nav = (nav_link(PATHS_INDEX, 'Paths') if PATHS else '') + nav_link('exams.html', 'Exams')
+    # Issue #1414: Exams, Career paths, Study tools, Guides (plus the state button); States lives in the footer.
+    _sn = [(h, t) for h, t in study_nav() if h != 'guides/index.html']
+    guides_current = path.startswith('guides/') and path != LICENSED_PAGE
+    study_current = (active in dict(_sn) or path == RETAKE_PAGE or path == LICENSED_PAGE
+                     or path.startswith(('flashcards/', 'glossary/', 'cheat-sheets/')))
+    nav = nav_link('exams.html', 'Exams') + (nav_link(PATHS_INDEX, 'Career paths') if PATHS else '')
     nav += ('<details class="nav-group study-nav"><summary' + (' class="section-current"' if study_current else '') +
-            '>Study</summary><div class="nav-panel">' + ''.join(nav_link(h, t) for h, t in _sn) + '</div></details>')
-    nav += nav_link('states.html', 'States')
-    # with more than one exam live, "Practice now" opens the homepage exam picker
-    # (issue #231: "#start" alone resolved to a fragment on the current page for
-    # root-level pages; "index.html#start" lets clean_links rewrite it to /#start)
-    nav += f'<a class="cta" href="{p}{MAIN["page"] if len(EXAMS) == 1 else "index.html#start"}">Practice now</a>'
+            '>Study tools</summary><div class="nav-panel">' + ''.join(nav_link(h, t) for h, t in _sn) + '</div></details>')
+    if GUIDES_LIVE:
+        nav += f'<a href="{p}guides/index.html"' + (' aria-current="page"' if path == 'guides/index.html' else
+                                                     ' class="section-current"' if guides_current else '') + '>Guides</a>'
+    # "Back to practice" shows only for a returning visitor with a test to go back to (theme.js fills it in, #1414);
+    # new visitors start from the homepage exam directory or Exams.
+    nav += f'<a class="cta" href="{p}index.html#start" hidden>Back to practice</a>'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
     securities_links = ''.join(f'<a href="{p}{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES)
     col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS) + securities_links
     if RE_BUILD and RE_NAT: col_tests += f'<a href="{p}{RE_HUB}">Real estate</a>'  # #918
-    col_tests += ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' for x in REGISTRY_EXAMS if x['live'] and x['qs'])  # shared engine (#1205)
+    col_tests += ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' for x in REGISTRY_EXAMS if x['live'] and x['qs'] and not x.get('family'))  # shared engine (#1205)
+    col_tests += ''.join(f'<a href="{p}{_fam_hub(fam)}">{e(fam.get("short") or fam["name"])}</a>' for fam in REGISTRY_FAMILIES if fam['live'])  # one link per family (#1364)
     # footer links to each exam's state section instead of listing all 51 states (issue #111)
     col_states = ''.join(f'<a href="{p}states.html#{x["slug"]}">{e(x["name"])} by state</a>' for x in EXAMS)
     col_states += f'<a href="{p}states.html">All states</a>'
@@ -1057,6 +1063,19 @@ def _reg_links(x):
     if fd: out.append((f"flashcards/{fd['slug']}.html", 'Flashcards'))
     if cheat_page(x['slug']): out.append((cheat_page(x['slug']), 'Cheat sheet'))
     return out
+# Exam families (CDL site section #1364): a hub page for the family and one requirements page per state.
+REGISTRY_FAMILIES = [fam for _f in REGISTRY_FIELDS for fam in _f.get('families', [])]
+def _fam_hub(fam): return f"{fam['slug']}-practice-tests.html"
+def _fam_state_page(fam, c): return f"states/{slugify(STATE_NAMES[c])}-{fam['slug']}-requirements.html"
+def _fam_of(x): return next((fam for fam in REGISTRY_FAMILIES if fam['slug'] == x.get('family')), None)
+def _fam_members(fam): return [x for x in REGISTRY_EXAMS if x['slug'] in fam['exams']]
+def _fam_entry(fam):
+    """One exam card for a live family (#1364): it stands in for the family's own exams on field, exams and home pages."""
+    xs = [x for x in _fam_members(fam) if x['qs']]
+    n = sum(len(x['qs']) for x in xs)
+    return {'slug': fam['slug'], 'name': fam.get('short') or fam['name'], 'desc': fam.get('desc', ''), 'page': _fam_hub(fam), 'n': n,
+            'sub': f"{plural(n, 'question')} across {plural(len(xs), 'knowledge test')}, plus state rules",
+            'pick': plural(n, 'question'), 'state_step': False, 'links': [(_fam_hub(fam) + '#states', 'By state')]}
 # real estate (#918): one exam card that opens the section hub
 _RE_LIVE_ENTRIES = [] if not (RE_BUILD and RE_NAT) else [{
         'slug': 'real-estate', 'name': 'Real Estate', 'page': RE_HUB, 'n': len(RE_NAT) + sum(len(v) for v in RE_ST.values()),
@@ -1074,7 +1093,8 @@ _LEGACY_LIVE = {'insurance': [_ins_entry(x) for x in EXAMS], 'securities': [_sec
                 'real-estate': _RE_LIVE_ENTRIES}
 FIELDS = []
 for _f in REGISTRY_FIELDS:
-    _live = _LEGACY_LIVE[_f['legacy']] if _f['legacy'] else [_reg_entry(x) for x in _f['exams'] if x['live']]
+    _live = _LEGACY_LIVE[_f['legacy']] if _f['legacy'] else ([_reg_entry(x) for x in _f['exams'] if x['live'] and not x.get('family')] +
+                                                             [_fam_entry(fam) for fam in _f.get('families', []) if fam['live']])
     _soon = ([(d['name'], d['desc']) for d in EXAM_DEFS if d['slug'] not in [x['slug'] for x in EXAMS]] if _f['legacy'] == 'insurance' else []) + \
             [t for t in COMING_SOON if SOON_FIELD.get(t[0]) == _f['name']]
     if _live or _soon:
@@ -1178,24 +1198,33 @@ def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, h
     out = ''
     for f in (FIELDS if fields is None else fields):  # fields: a preview field page's own entry (#1204)
         if only and f['slug'] != only: continue
+        # Issue #1415: one flat list per field, a row per exam (name, a short line, the count, study links, Practice test)
+        # instead of a card each that repeated "Independent practice for..." and the same links.
         cards = ''
         for x in f['live']:
             links = ''.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['links'])
             parts = (f'<p class="exam-parts">Just one part: ' + ' '.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['parts']) + '</p>'
                      if x.get('parts') else '')
-            cards += (f'<div class="exam"><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
-                      f'<p>{e(x["desc"])}</p><p class="exam-meta">{e(x["sub"])}.</p>{parts}'
-                      f'<div class="exam-links"><a class="btn small" href="{p}{x["page"]}">Practice test</a>{links}</div></div>')
+            cards += (f'<div class="xrow"><div class="xrow-main"><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
+                      f'<p class="xrow-desc">{e(_short_desc(x["desc"]))}</p><p class="exam-meta">{e(x["sub"])}.</p>{parts}</div>'
+                      f'<div class="exam-links">{links}</div>'
+                      f'<a class="btn small" href="{p}{x["page"]}">Practice test</a></div>')
         if include_soon and compact_soon and f['soon']:
             soon = f'<p class="xsoon"><span class="pill soon">Coming soon</span> {e(', '.join(n for n, _ in f["soon"]))}</p>'
         else: soon = ''
         if include_soon and not compact_soon:
             for name, d in f['soon']:
-                cards += f'<div class="exam dim"><span class="pill soon">Coming soon</span><{h}>{e(name)}</{h}><p>{e(d)}</p></div>'
+                cards += (f'<div class="xrow dim"><div class="xrow-main"><{h}>{e(name)}</{h}><p class="xrow-desc">{e(_short_desc(d))}</p></div>'
+                          f'<span class="pill soon">Coming soon</span></div>')
         if cards or soon:
             out += (f'<div class="xfield" id="{f["slug"]}-exams">' + (f'<{field_h} class="xfield-h">{e(f["name"])}</{field_h}>' if heading else '') +
-                    (f'<div class="exams{" exams-home" if home else ""}">{cards}</div>' if cards else '') + soon + '</div>')
+                    (f'<div class="xlist">{cards}</div>' if cards else '') + soon + '</div>')
     return out
+
+def _short_desc(d):
+    """Drop the "Independent practice for the" lead-in the exam descriptions share (#1415)."""
+    d = re.sub(r'^(Independent practice for|Practice for)( the)? ', '', d.strip())
+    return d[:1].upper() + d[1:]
 
 def study_list(qs, show_source=False):
     out = ''
@@ -1693,6 +1722,13 @@ for d in LIVE_SECURITIES:
     if d['prefix'] == 'S7' and _s24:  # #1220: the next step for reps moving into supervision
         _path_guide += (f'<p class="note">Moving into supervision? The <a href="{_s24["page"]}">Series 24</a> general securities principal exam '
                         'pairs with the SIE and Series 7 for the General Securities Principal registration.</p>')
+    _s57 = next((x for x in LIVE_SECURITIES if x['prefix'] == 'S57'), None)
+    if d['prefix'] == 'S57' and _s24:  # #1346: the principal path for traders
+        _path_guide += (f'<p class="note">Moving into supervision? The <a href="{_s24["page"]}">Series 24</a> exam '
+                        'pairs with the SIE and Series 57 for the Securities Trader Principal registration.</p>')
+    if d['prefix'] == 'S24' and _s57:  # #1346: the trader path to the Series 24
+        _path_guide += (f'<p class="note">Supervising traders? The Securities Trader Principal registration pairs the Series 24 '
+                        f'with the SIE and the <a href="{_s57["page"]}">Series 57</a>.</p>')
     _nm = e(d['name'])
     _quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{d["slug"]}" data-lines="{_nm}" data-securities="{e(json.dumps(spec, separators=(",", ":")))}" '
              f'data-title="Build your {_nm} test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
@@ -1928,7 +1964,7 @@ if RE_BUILD and RE_NAT:
         sections = ''
         for tp in topics:
             tq = [q for q in qs if q['sec'] == tp]
-            sections += (f'<details class="sect"><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
+            sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
                          f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
         facts = [('Entry-level license', lic), ('Exam', _re_exam_line(d))]
         if not single:
@@ -2033,7 +2069,7 @@ def topic_filter(exams):
     scope = ('<label class="tf-scope"><span>Exam</span><select data-tf-exam><option value="">All exams</option>' +
              ''.join(f'<option value="{x["slug"]}">{e(x["name"])}</option>' for x in exams) + '</select></label>') if len(exams) > 1 else ''
     return ('<form class="tfilter" data-topic-filter role="search" aria-label="Find a study topic" hidden>'
-            '<label class="tf-q"><span>Find a topic</span><input type="search" data-tf-q autocomplete="off" placeholder="For example: annuities, flood, HIPAA"></label>'
+            '<label class="tf-q"><span>Find a topic</span><input type="search" data-tf-q autocomplete="off" placeholder="For example: annuities, options, flood"></label>'
             f'{scope}<button type="reset" class="btn ghost" data-tf-reset>Clear</button>'
             '<p class="tf-status" data-tf-status role="status" aria-live="polite"></p></form>')
 
@@ -2060,8 +2096,9 @@ def securities_topics(p):
                 f'<div class="tgroup" id="{d["slug"]}-functions"><h3>{'Outline sections' if d.get('section_label') == 'section' else 'Job functions'}</h3><div class="tlist">{links}</div></div></section>')
     return out
 
+_TOPIC_EXAMS = EXAMS + [d for d in LIVE_SECURITIES if d['function_pages']]  # every exam with a section on the page (#1415)
 body = body_template('topics.html', crumbs=crumbs('', [(None, 'Study topics')]),
-    scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(EXAMS), topic_filter=topic_filter(EXAMS + [d for d in LIVE_SECURITIES if d['function_pages']]),
+    scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(_TOPIC_EXAMS), topic_filter=topic_filter(_TOPIC_EXAMS),
     exam_sections=''.join(exam_section('', x) for x in EXAMS) + securities_topics(''))
 FILES['topics.html'] = page('topics.html', 'Licensing Exam Study Topics | Pass the License',
     'Study every topic on the insurance and securities licensing exams, with free practice questions, answers, and explanations.',
@@ -2119,7 +2156,7 @@ for s in STATES:
     sections = ''
     for tp in topics:
         tq = [q for q in s['qs'] if q['sec'] == tp]
-        sections += (f'<details class="sect"><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
+        sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
                      f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
     fk = dict(state=nm, exam_name_lower=x['name'].lower(), state_areas=x['state_areas'], topics=', '.join(topics),
               general_count=plural(x['n'], 'general question'))
@@ -2476,7 +2513,8 @@ for _f in REGISTRY_FIELDS:
     for _x in _f['exams']:
         if not _x['qs']:
             continue  # nothing to practice yet
-        _crumb = field_crumb(_f['slug']) + [(None, _x['name'])]
+        _fam = _fam_of(_x)  # a family's exams sit under its hub page (#1364)
+        _crumb = field_crumb(_f['slug']) + ([(_fam_hub(_fam), _fam.get('short') or _fam['name'])] if _fam else []) + [(None, _x['name'])]
         if _x['kind'] == 'national':
             _reg_page(_x, _f, _x['page'], f"{_x['name']} practice test",
                 f"Free {_x['name']} practice: {plural(len(_x['qs']), 'question')}, each with an explanation and its source.",
@@ -2501,7 +2539,7 @@ for _f in REGISTRY_FIELDS:
             _secs = ''
             for _tp in dict.fromkeys(q['sec'] for q in _sq):
                 _tq = [q for q in _sq if q['sec'] == _tp]
-                _secs += (f'<details class="sect"><summary><h3>{e(_tp)}</h3><span>{plural(len(_tq), "question")}</span></summary>'
+                _secs += (f'<details class="sect"{" open" if not _secs else ""}><summary><h3>{e(_tp)}</h3><span>{plural(len(_tq), "question")}</span></summary>'
                           f'<div class="study">{study_list(_tq, show_source=True)}</div></details>')
             _sblock = f'<section class="block narrow" id="state-law"><h2>{e(_nm)} state law questions</h2><p class="sub">Every {e(_nm)} question with its answer, explanation and source.</p>{_secs}</section>'
             _sblock += state_cards_block({'exam': {'slug': _x['slug']}, 'name': _nm, 'code': c}, subject='driving rules' if _f['slug'] == 'transportation' else 'state law',
@@ -2512,6 +2550,92 @@ for _f in REGISTRY_FIELDS:
                 f"q-{_x['slug']}.js,q-{_x['slug']}-{c.lower()}.js", f'General,{_nm} law', _reg_spec(_x, (c, _sq)), _sblock,
                 ttl(f"Free {_nm} {_x['name']} Practice Exam"), f"Free {_nm} {_x['name']} practice exam with state law questions, explanations and official sources.",
                 state=c)
+
+# ---------------------------------------------------------------- exam family pages (CDL site section #1364)
+# The hub (which tests you need, links to each test, pick your state) and one page per state with that state's
+# own permit and testing rules from the family's *_exams.json. Hidden (noindex, out of the sitemap) until the
+# family's `live` flag is set at launch.
+def _src_label(u):
+    m = re.search(r'ecfr\.gov/.*section-([\d.]+)', u) or re.search(r'ecfr\.gov/.*part-(\d+)$', u)
+    if m: return f'49 CFR {"" if "section-" in u else "Part "}{m.group(1)}'
+    return u.split('//')[1].split('/')[0].removeprefix('www.')
+def _fam_test_link(x, p):
+    return f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' if x['qs'] else e(x['name'])
+def _fam_chart(fam, p):
+    hub, by = fam['hub'], {x['slug']: x for x in _fam_members(fam)}
+    if not hub: return ''
+    tl = lambda r: ', '.join(_fam_test_link(by[t], p) for t in r['tests'])
+    lic = ''.join(f'<tr><th scope="row">{e(r["license"])}</th><td data-label="What you drive">{e(r.get("vehicle", ""))}</td>'
+                  f'<td data-label="Knowledge tests">{tl(r)}</td><td data-label="Notes">{e(r.get("note", ""))}</td></tr>' for r in hub.get('license_rows', []))
+    end = ''.join(f'<tr><th scope="row">{e(r["code"])}<br><span class="rnote">{e(r["name"])}</span></th><td data-label="Knowledge tests">{tl(r)}</td>'
+                  f'<td data-label="Notes">{e(r.get("note", ""))}</td></tr>' for r in hub.get('endorsement_rows', []))
+    head = '<thead><tr><th scope="col">{}</th>{}<th scope="col">Knowledge tests</th><th scope="col">Notes</th></tr></thead>'
+    src = ', '.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(_src_label(u))}</a>' for u in hub.get('sources', []))
+    return (f'<section class="block narrow" id="which-tests"><h2>Which tests do you need?</h2><p class="sub">{e(hub.get("intro", ""))}</p>'
+            f'<h3>By license class</h3><table class="rtable">{head.format("License", '<th scope="col">What you drive</th>')}<tbody>{lic}</tbody></table>'
+            f'<h3>By endorsement</h3><table class="rtable">{head.format("Endorsement", '')}<tbody>{end}</tbody></table>'
+            f'<p class="note">{e(hub.get("source_note", ""))}</p><p class="note">Sources: {src}</p></section>')
+def _fam_federal(fam):
+    fed = fam['federal']
+    if not fed: return ''
+    rows = ''.join(f'<li>{e(fed[k])}</li>' for k in ('clp', 'ages', 'tests', 'passing', 'eldt', 'medical') if fed.get(k))
+    src = ', '.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(_src_label(u))}</a>' for u in fed.get('sources', []))
+    return (f'<section class="block narrow" id="federal"><h2>Federal rules in every state</h2>'
+            f'<p class="sub">States can add to these, but not go below them.</p><ul>{rows}</ul><p class="note">Sources: {src}</p></section>')
+FAM_STATE_ROWS = [('agency', 'Licensing agency'), ('clp_min_age', 'Minimum age for a learner permit'), ('clp_valid', 'Learner permit valid for'),
+                  ('clp_renewal', 'Permit renewal'), ('clp_fee', 'Fees'), ('intrastate_min_age', 'Minimum age, in-state driving'),
+                  ('interstate_min_age', 'Minimum age, interstate driving'), ('holding_period', 'Wait before the skills test'),
+                  ('knowledge_tests', 'Knowledge tests'), ('passing', 'Passing score'), ('languages', 'Test languages'),
+                  ('retake_rules', 'Retakes'), ('state_notes', 'Also good to know')]
+def _fam_state_facts(sf):
+    return ''.join(f'<div><dt>{e(lbl)}</dt><dd>{e(str(sf[k]))}</dd></div>' for k, lbl in FAM_STATE_ROWS if sf.get(k) not in (None, ''))
+for _fam in REGISTRY_FAMILIES:
+    _f = next(f for f in REGISTRY_FIELDS if f['slug'] == _fam['field'])
+    _xs = _fam_members(_fam)
+    if not any(x['qs'] for x in _xs):
+        continue  # nothing to practice yet
+    _short, _hub, _hide = _fam.get('short') or _fam['name'], _fam_hub(_fam), not _fam['live']
+    _codes = sorted(_fam['state_facts'], key=lambda c: STATE_NAMES[c])
+    _tests = ''.join(f'<a href="{x["page"]}">{e(x["name"])}<span>{plural(len(x["qs"]), "practice question")}</span></a>' for x in _xs if x['qs'])
+    _grid = ''.join(f'<a href="{_fam_state_page(_fam, c)}">{e(STATE_NAMES[c])}</a>' for c in _codes)
+    _surls = {c: '/' + _fam_state_page(_fam, c)[:-5] for c in _codes}
+    _mine = (f'<p class="field-state" data-field-state hidden>Your state: <b data-state-show></b>. '
+             f'<a href="#states" data-state-href=\'{json.dumps(_surls, separators=(",", ":"))}\'>See your state&#39;s {e(_short)} rules</a>. '
+             '<button type="button" class="linklike" data-state-open>Change state</button></p>')
+    _blocks = (f'<section class="block" id="tests"><h2>{e(_short)} practice tests</h2><p class="sub">Each test is scored like the real one: 80 percent to pass.</p>'
+               f'<div class="tlist">{_tests}</div></section>' + _fam_chart(_fam, '') +
+               f'<section class="block" id="states"><h2>{e(_short)} rules by state</h2><p class="sub">Learner permit age, fees, waiting period and test details for each state, from official sources.</p>'
+               f'{_mine}<div class="tlist">{_grid}</div></section>' + _fam_federal(_fam))
+    _body = (f'<div class="wrap"><div class="page-head exam-head">{crumbs("", field_crumb(_f["slug"]) + [(None, _short)])}'
+             f'<div class="exam-title">{field_icon(_f["icon"])}<h1>{e(_short)} practice tests</h1></div><p class="lede">{e(_fam.get("desc", ""))}</p>{_reg_byline(_f)}</div>'
+             f'{_blocks}</div>')
+    FILES[_hub] = page(_hub, ttl(f'Free {_short} Practice Tests'), f'Free {_short} practice tests for all {len(_xs)} knowledge tests, which tests you need, and {_short} rules for every state.',
+                       _body, 'exams.html', [crumb_schema(field_crumb(_f['slug']) + [(_hub, _short)])], noindex=_hide)
+    if _hide: HIDDEN_PAGES.add(_hub)
+    for c in _codes:
+        _sf, _nm, _path = _fam['state_facts'][c], STATE_NAMES[c], _fam_state_page(_fam, c)
+        _p = '../'
+        _links = ''.join(f'<a href="{_p}{x["page"]}">{e(x["name"])}<span>{plural(len(x["qs"]), "practice question")}</span></a>' for x in _xs if x['qs'])
+        _man = (f'<p><a href="{e(_sf["manual_url"])}" target="_blank" rel="noopener">{e(_sf.get("manual_title") or _nm + " CDL manual")}</a> (official PDF)</p>'
+                if _sf.get('manual_url') else '')
+        _src = ', '.join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(_src_label(u))}</a>' for u in _sf['sources'])
+        _sb = (f'<section class="block narrow" id="state-rules"><h2>{e(_nm)} {e(_short)} rules at a glance</h2><dl class="facts glance">{_fam_state_facts(_sf)}</dl>'
+               f'<p class="note">From the <a href="{e(_sf["official_page"])}" target="_blank" rel="noopener">{e(_sf["agency"])}</a>. '
+               'Anything the state does not publish is left off; the federal rules below still apply. Always confirm with the state before you test.</p>'
+               f'{_man}<p class="note">Sources: {_src}</p></section>'
+               f'<section class="block" id="tests"><h2>Practice for the {e(_short)} knowledge tests</h2>'
+               f'<p class="sub">The knowledge tests cover the same national material in every state.</p><div class="tlist">{_links}</div>'
+               f'<p class="note"><a href="{_p}{_hub}#which-tests">Which tests do you need?</a> Not testing in {e(_nm)}? <a href="{_p}{_hub}#states">Change state</a></p></section>'
+               + _fam_federal(_fam))
+        _ci = field_crumb(_f['slug']) + [(_hub, _short), (None, _nm)]
+        _body = (f'<div class="wrap"><div class="page-head exam-head">{crumbs(_p, _ci)}'
+                 f'<div class="exam-title">{field_icon(_f["icon"])}<h1>{e(_nm)} {e(_short)} requirements</h1></div>'
+                 f'<p class="lede">How to get a {e(_short)} learner permit in {e(_nm)}, what the knowledge tests involve, and free practice for each one.</p>'
+                 f'{_reg_byline(_f)}</div>{_sb}</div>')
+        FILES[_path] = page(_path, ttl(f'{_nm} {_short} Requirements and Practice Tests'),
+                            f'{_nm} {_short} learner permit rules, knowledge tests and fees from official sources, plus free {_short} practice tests.',
+                            _body, 'exams.html', [crumb_schema(_ci[:-1] + [(_path, _nm)])], noindex=_hide)
+        if _hide: HIDDEN_PAGES.add(_path)
 
 # ---------------------------------------------------------------- field pages (issue #1136)
 # /insurance, /securities and any registry field with a live exam. Real estate's own hub page is its field
@@ -2812,11 +2936,11 @@ for fd in FC_BUILT:
 if FC_BUILT:
     _live = [fd for fd in FC_BUILT if fd['live']]
     _cards = ''.join(
-        f'<a class="exam" href="{fd["slug"]}.html"><span class="pill">{"Available" if fd["live"] else "Preview"}</span><h2>{e(fd["name"])}</h2>'
-        f'<p>{e(fd["desc"])} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>' for fd in (_live or FC_BUILT))
+        f'<a class="exam" href="{fd["slug"]}.html">{"" if fd["live"] else '<span class="pill">Preview</span>'}<h2>{e(fd["name"])}</h2>'
+        f'<p>{e(_short_desc(fd["desc"]))} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>' for fd in (_live or FC_BUILT))
     _cards = hub_by_field(_live or FC_BUILT, deck_field, lambda fd:
-        f'<a class="exam" href="{fd["slug"]}.html"><span class="pill">{"Available" if fd["live"] else "Preview"}</span><h3>{e(fd["name"])}</h3>'
-        f'<p>{e(fd["desc"])} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>')
+        f'<a class="exam" href="{fd["slug"]}.html">{"" if fd["live"] else '<span class="pill">Preview</span>'}<h3>{e(fd["name"])}</h3>'
+        f'<p>{e(_short_desc(fd["desc"]))} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>')
     body = body_template('flashcards_hub.html', crumbs=crumbs('../', [(None, 'Flashcards')]), decks=_cards)
     FILES['flashcards/index.html'] = page('flashcards/index.html', ttl('Flashcards for Your Licensing Exam'),
         f'Free plain-English flashcards for {FIELDS_TEXT} licensing exams. Flip, mark what you know and drill what you do not.',
@@ -2990,7 +3114,7 @@ for gl in GLOSSARIES:
 if GLOSSARIES:
     _glive = [g for g in GLOSSARIES if g['live']]
     _gcards = hub_by_field(_glive or GLOSSARIES, lambda g: 'securities' if g['securities'] else deck_field(g['deck'] or {}), lambda g:
-        f'<a class="exam" href="{g["slug"]}.html"><span class="pill">{"Available" if g["live"] else "Preview"}</span><h3>{e(g["name"])}</h3>'
+        f'<a class="exam" href="{g["slug"]}.html">{"" if g["live"] else '<span class="pill">Preview</span>'}<h3>{e(g["name"])}</h3>'
         f'<p>{plural(len(g["items"]), "term")}, defined in plain English.</p><span class="go">Open the glossary</span></a>')
     # Most-used terms (issue #1075): the terms each live glossary's practice questions use most, as one A-Z list,
     # so the hub has real text and links for readers and search engines. Counted from question, choice and

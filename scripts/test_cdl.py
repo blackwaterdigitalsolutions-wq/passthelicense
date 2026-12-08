@@ -62,10 +62,18 @@ def load(path):
         return json.load(fh)
 
 
-def fixture_build(target):
-    """Copy the site to target, add two questions and one card per CDL test, and build it. Returns dist."""
+def fixture_build(target, live=False):
+    """Copy the site to target, add two questions and one card per CDL test, and build it. Returns dist.
+    live: set the CDL family and its eight tests live, as launch will (#1364)."""
     target = Path(target)
     shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+    if live:
+        reg = load(target / 'site/content/fields.json')
+        for x in reg['exams']:
+            if x['prefix'] == 'CDL':
+                x['live'] = True
+        reg['families'][0]['live'] = True
+        (target / 'site/content/fields.json').write_text(json.dumps(reg, indent=2))
     qs = []
     for i, sec in enumerate(SLUGS):
         qs += rows(2, 2 * i + 1, sec)
@@ -171,6 +179,7 @@ class CDL(unittest.TestCase):
             ('already in family', lambda r: r['families'].append(dict(r['families'][0], slug='cdl-2')), None),
             ('unique', lambda r: r['families'].append(dict(r['families'][0], slug='cdl-tank', exams=['cdl-tank'])), None),
             ('missing', lambda r: r['families'][0].pop('state_facts'), None),
+            ('outside the family', lambda r: r['families'][0].update(exams=[e for e in r['families'][0]['exams'] if e != 'cdl-tank']), None),
         ]
         for needle, change, data in cases:
             with self.subTest(needle=needle):
@@ -199,6 +208,26 @@ class CDL(unittest.TestCase):
         write(Path('incoming/CDL_Batch_1.csv'), rows(1, 4), banks.CDL_GENERAL_HEADERS)
         self.assertTrue(self.check('incoming/CDL_Batch_1.csv'))  # name must be CDL_General_N.csv
 
+    def test_four_digit_ids(self):  # #1421: the eight tests outgrew CDL-999
+        rx = banks.EXAMS['CDL']['general_id']
+        for good in ('CDL-001', 'CDL-999', 'CDL-1000', 'CDL-9999'):
+            self.assertTrue(rx.match(good), good)
+        for bad in ('CDL-01', 'CDL-0999', 'CDL-10000', 'CDL-1A00'):
+            self.assertIsNone(rx.match(bad), bad)
+        self.assertIsNone(banks.EXAMS['DP']['general_id'].match('DP-1000'))  # other banks keep three digits
+        data = [dict(r, ID=f'CDL-{n}') for r, n in zip(rows(3), (998, 999, 1000))]
+        _, xs = self.registry_variant(lambda r: None, data)
+        self.assertEqual([q['id'] for q in next(x for x in xs if x['slug'] == 'cdl-general-knowledge')['qs']],
+                         ['CDL-998', 'CDL-999', 'CDL-1000'])
+        bank = [dict(r, ID=f'CDL-{n:03d}') for n, r in enumerate(rows(999), 1)]
+        write(Path(banks.bank_paths('CDL', 'general')[0]), bank, banks.CDL_GENERAL_HEADERS, reviewed=False)
+        write(Path(banks.bank_paths('CDL', 'general')[1]), bank, banks.CDL_GENERAL_HEADERS, reviewed=False)
+        p = Path('incoming/CDL_General_2.csv')
+        write(p, [dict(r, ID=f'CDL-{n}', Batch='2') for r, n in zip(rows(2), (1000, 1001))], banks.CDL_GENERAL_HEADERS)
+        self.assertEqual(self.check(p), [])
+        write(p, [dict(r, ID='CDL-1002', Batch='2') for r in rows(1)], banks.CDL_GENERAL_HEADERS)
+        self.assertTrue(any('CDL-1000' in m for m in self.check(p)))  # the sequence still holds past 999
+
     def test_cards_names(self):
         self.assertEqual(cards.parse_name('incoming/FC_CDL_1.csv')[:3], ('CDL', 'general', 1))
         self.assertIsNone(cards.parse_name('incoming/FC_CDL_Wave_1_CA.csv'))  # no state deck
@@ -226,6 +255,35 @@ class CDL(unittest.TestCase):
         for i, slug in enumerate(SLUGS.values()):  # each hidden preview deck (#1204) holds only its own test's card
             terms = sorted(set(re.findall(r'Fixture term \d+', (dist / f'assets/q-fc-{slug}.js').read_text())))
             self.assertEqual(terms, [f'Fixture term {i + 1}'], slug)
+        # site section (#1364): hub and 51 state pages, hidden like the tests
+        hub = (dist / 'cdl-practice-tests.html').read_text()
+        self.assertIn('noindex', hub)
+        for slug in SLUGS.values():
+            self.assertIn(f'href="/{slug}-practice-test"', hub)
+        self.assertIn('id="which-tests"', hub)
+        self.assertIn('id="federal"', hub)
+        states = sorted((dist / 'states').glob('*-cdl-requirements.html'))
+        self.assertEqual(len(states), 51)
+        self.assertNotIn('cdl-requirements', sitemap)
+        self.assertNotIn('cdl-practice-tests', sitemap)
+        tx = (dist / 'states/texas-cdl-requirements.html').read_text()
+        self.assertIn('noindex', tx)
+        self.assertIn('Texas Department of Public Safety', tx)
+        self.assertIn('href="/cdl-general-knowledge-practice-test"', tx)
+        self.assertIn('href="/cdl-practice-tests#states"', tx)
+        gk = (dist / 'cdl-general-knowledge-practice-test.html').read_text()
+        self.assertIn('href="/cdl-practice-tests">CDL</a>', gk)  # tests sit under the hub in the breadcrumb
+        self.assertNotIn('cdl-practice-tests', (dist / 'transportation.html').read_text())
+
+    def test_live_family(self):
+        dist = fixture_build('b', live=True)
+        sitemap = (dist / 'sitemap.xml').read_text()
+        self.assertIn('cdl-practice-tests', sitemap)
+        self.assertIn('texas-cdl-requirements', sitemap)
+        self.assertNotIn('noindex', (dist / 'cdl-practice-tests.html').read_text())
+        field = (dist / 'transportation.html').read_text()
+        self.assertIn('href="/cdl-practice-tests"', field)  # one family card on the field page
+        self.assertNotIn('href="/cdl-tank-practice-test"', field)  # not eight separate test cards
 
 if __name__ == '__main__':
     unittest.main()

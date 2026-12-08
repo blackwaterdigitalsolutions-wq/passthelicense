@@ -13,23 +13,23 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
     await page.goto(origin+path);return page;
   };
-  // Item 4: the light-mode h2 highlighter is inline so a wrapped heading highlights every line.
+  // Item 4, updated by #1413: section headings are plain (no highlighter stripe) and wrap as ordinary blocks.
   let page=await open(390,844,'/index.html');
   const h2=await page.evaluate(()=>{const section=document.createElement('section');section.className='block';section.style.width='12em';
     const h=document.createElement('h2');h.textContent='A deliberately long section heading that wraps on a phone';section.append(h);document.body.append(section);
-    return {lines:h.getClientRects().length,display:getComputedStyle(h).display,
-      brk:getComputedStyle(h).boxDecorationBreak||getComputedStyle(h).webkitBoxDecorationBreak};});
-  assert.ok(h2.lines>1,'the test section heading wraps on a phone');
-  assert.equal(h2.display,'inline');assert.equal(h2.brk,'clone');
+    const s=getComputedStyle(h);return {height:h.getBoundingClientRect().height,lineHeight:parseFloat(s.lineHeight)||parseFloat(s.fontSize)*1.2,display:s.display,bg:s.backgroundImage};});
+  assert.ok(h2.height>h2.lineHeight*1.5,'the test section heading wraps on a phone');
+  assert.equal(h2.display,'block');assert.equal(h2.bg,'none','no highlighter stripe');
   // Item 14: the footer credit is readable text, not an 8px logo.
   assert.equal(await page.locator('footer.site .fine img').count(),0);
   assert.match(await page.locator('footer.site .fine').last().textContent(),/A Blackwater Digital Solutions site\./);
   await page.close();
-  // Item 6: exam cards fill the row on desktop (no empty grid track). The homepage moved to top exam and
-  // field cards (issue #1135), so this checks the exam list page.
+  // Item 6: exams fill the width on desktop (no empty grid track). Since #1415 the exam list page has one
+  // row per exam, so every row spans its field's list.
   page=await open(1280,900,'/exams.html');
-  const grid=await page.evaluate(()=>{const g=document.querySelector('.exams');return {cols:getComputedStyle(g).gridTemplateColumns.split(' ').filter(v=>parseFloat(v)>0).length,cards:g.children.length};});
-  assert.ok(grid.cols<=grid.cards,`exam grid has ${grid.cols} columns for ${grid.cards} cards`);
+  const rows=await page.evaluate(()=>[...document.querySelectorAll('.xlist')].map(l=>{const w=l.clientWidth;
+    return [...l.querySelectorAll(':scope > .xrow')].every(r=>Math.abs(r.getBoundingClientRect().width-w)<=2);}));
+  assert.ok(rows.length>=2&&rows.every(Boolean),'every exam row spans its list');
   await page.close();
   // Item 9: captioned option buttons stack as one-line rows on phones; the count row stays on one line.
   page=await open(390,844,'/states/ohio-life-and-health-practice-exam.html');

@@ -1,6 +1,7 @@
 // Issue #1416: exam, state and test-taking pages. The desktop study rail starts below the title band, the rail
 // steps aside while a test runs (the question gets the page), Keyboard shortcuts and Show study material share one
-// left-aligned row, state law topic groups start closed, and the phone title band stays short.
+// left-aligned row, state law topic groups show the first topic open and the rest closed, and the phone title band
+// stays short.
 // Build and serve site/dist on localhost:8765, then run with Playwright installed.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -30,13 +31,13 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Local bu
   await page.locator('[data-study-toggle]').click();
   assert.equal(await page.locator('[data-study-toggle]').getAttribute('aria-expanded'),'true');
   await page.locator('[data-study-toggle]').click();
-  // state law topic groups start closed
+  // state law topic groups: the first topic open, the rest closed (#1416)
   await page.goto(origin+'/states/texas-life-and-health-practice-exam.html');
   const groups=page.locator('#state-law details.sect');
   assert.ok(await groups.count()>=2);
-  assert.equal(await page.locator('#state-law details.sect[open]').count(),0,'every topic group starts closed');
-  await groups.first().locator(':scope > summary').click();
-  assert.equal(await groups.first().evaluate(el=>el.open),true,'a group opens on click');
+  assert.deepEqual(await groups.evaluateAll(els=>els.map(el=>el.open)),[true,...Array(await groups.count()-1).fill(false)],'first topic open, the rest closed');
+  await groups.nth(1).locator(':scope > summary').click();
+  assert.equal(await groups.nth(1).evaluate(el=>el.open),true,'another topic opens on click');
   // phone: short title band, no sideways scroll
   await page.setViewportSize({width:390,height:844});
   for(const path of ['/sie-practice-test.html','/states/texas-life-and-health-practice-exam.html']){
@@ -46,5 +47,5 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Local bu
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+': no sideways scroll');
   }
   assert.deepEqual(errors,[]);
-  await browser.close();console.log('Rail placement, test screen, closed state law groups and phone title band passed.');
+  await browser.close();console.log('Rail placement, test screen, state law topics (first open) and phone title band passed.');
 })().catch(e=>{console.error(e);process.exit(1);});

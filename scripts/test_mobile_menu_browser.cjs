@@ -25,7 +25,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   await page.keyboard.press('Escape');await check(false,'after Escape');
   assert.equal(await page.evaluate(()=>document.activeElement.className),'menu-btn');
   // A tap outside the header closes it; a tap inside the menu does not
-  await btn.click();await nav.locator('.appearance-nav > summary').click();await nav.locator('#theme-choice').selectOption('system');await check(true,'tap inside menu');
+  await btn.click();await nav.locator('.study-nav > summary').click();await check(true,'tap inside menu');  // Study tools (#1414)
   const box=await nav.boundingBox();
   // x=6 is the page margin, outside the homepage path cards (#1066), so the tap lands on no link
   await page.mouse.click(6,Math.min(790,box.y+box.height+20));await check(false,'tap outside');
