@@ -33,7 +33,7 @@ stops the build. `banks.CDL_SECTIONS` must match the eight `bank_section` values
 
 | Bank | File | IDs | Headers |
 |---|---|---|---|
-| Questions | `CDL_General_Bank.csv` | `CDL-001` ... one sequence for all eight tests | `ID, Batch, Line, Section, Question, Choice A-D, Answer, Explanation, Source, Source URL, Source Type, Image, Image Alt` |
+| Questions | `CDL_General_Bank.csv` | `CDL-001` ... `CDL-999`, then `CDL-1000` ... (four digits, no leading zero); one sequence for all eight tests | `ID, Batch, Line, Section, Question, Choice A-D, Answer, Explanation, Source, Source URL, Source Type, Image, Image Alt` |
 | Cards | `CDL_Cards.csv` | `FC-CDL-001` | standard general card headers plus `Image, Image Alt`; Line `CDL`; Topic = one of the eight tests |
 
 There is no state question bank and no state card deck: state rules are facts, not questions.

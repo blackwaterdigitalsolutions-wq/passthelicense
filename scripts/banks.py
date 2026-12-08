@@ -140,7 +140,7 @@ EXAMS['DP'] = {
 }
 EXAMS['CDL'] = {
     'name': 'CDL', 'state_bank': None, 'general_bank': 'CDL_General_Bank.csv',
-    'lines': {'CDL': 'CDL'}, 'general_id': re.compile(r'^(CDL)-(\d{3})$'),
+    'lines': {'CDL': 'CDL'}, 'general_id': re.compile(r'^(CDL)-(\d{3}|[1-9]\d{3})$'),  # CDL-001..CDL-9999 (#1421: eight tests outgrew 999)
     'headers': CDL_GENERAL_HEADERS,
     'general_file': r'CDL_General_[1-9]\d*\.csv',  # incoming/CDL_General_N.csv on branch cdl-general-N
     'sections': CDL_SECTIONS,
