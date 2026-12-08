@@ -693,18 +693,12 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     # new visitors start from the homepage exam directory or Exams.
     nav += f'<a class="cta" href="{p}index.html#start" hidden>Back to practice</a>'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
-    securities_links = ''.join(f'<a href="{p}{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES)
-    col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS) + securities_links
-    if RE_BUILD and RE_NAT: col_tests += f'<a href="{p}{RE_HUB}">Real estate</a>'  # #918
-    col_tests += ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' for x in REGISTRY_EXAMS if x['live'] and x['qs'] and not x.get('family'))  # shared engine (#1205)
-    col_tests += ''.join(f'<a href="{p}{_fam_hub(fam)}">{e(fam.get("short") or fam["name"])}</a>' for fam in REGISTRY_FAMILIES if fam['live'])  # one link per family (#1364)
-    # footer links to each exam's state section instead of listing all 51 states (issue #111)
-    col_states = ''.join(f'<a href="{p}states.html#{x["slug"]}">{e(x["name"])} by state</a>' for x in EXAMS)
-    col_states += f'<a href="{p}states.html">All states</a>'
-    states_h = 'State exams'
-    col_topics = ''.join(f'<a href="{p}topics.html#{x["slug"]}">{e(x["name"])} topics</a>' for x in EXAMS)
-    col_topics += ''.join(f'<a href="{p}topics.html#{d["slug"]}">{e(d["name"])} topics</a>' for d in LIVE_SECURITIES)  # securities too, not just insurance
-    col_topics += f'<a href="{p}topics.html">All topics</a>'
+    # Issue #1418: a shorter footer. Exams link to each field's page (which lists its exams) instead of every exam,
+    # state and topic page; Study matches the header's Study tools menu plus Guides.
+    col_exams = ''.join(f'<a href="{p}{FIELD_PAGES[f["slug"]]}">{e(f["name"])}</a>' for f in FIELDS if f['slug'] in FIELD_PAGES)
+    col_exams += f'<a href="{p}exams.html">All exams</a><a href="{p}states.html">Exams by state</a>'
+    col_study = ''.join(f'<a href="{p}{h}">{e(t)}</a>' for h, t in study_nav())
+    if RESOURCES_LIVE: col_study += f'<a href="{p}resources.html">Recommended courses</a>'
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
     if 'data-progress' in body:  # Your progress / weak spots (#1132, #1138): before quiz.js so ?topic= reaches the quiz
         qjs += f'<script defer src="{p}assets/progress.js"></script>\n'
@@ -733,13 +727,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     return template('page.html', title=e(title), desc=e(desc), body_attr=f' data-page-state="{pst}"' if pst else '',
                     robots_or_canonical='<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">',
                     canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
-                    CONSENT_HEAD=CONSENT_HEAD, GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_tests=col_tests, states_h=states_h,
-                    col_states=col_states, col_topics=col_topics, year=TODAY.year,
-                    col_guides=(f'<a href="{p}guides/index.html">Guides</a><a href="{p}{LICENSED_PAGE}">Get licensed</a>'
-                                f'<a href="{p}{RETAKE_PAGE}">Retake rules</a>' if GUIDES_LIVE else '') +
-                    (f'<a href="{p}flashcards/index.html">Flashcards</a>' + (f'<a href="{p}cheat-sheets/index.html">Cheat sheets</a>' if CHEAT_SHEETS else '') +
-                     f'<a href="{p}glossary/index.html">Glossary</a>' if FC_LIVE else '') +
-                    (f'<a href="{p}resources.html">Recommended courses</a>' if RESOURCES_LIVE else ''),
+                    CONSENT_HEAD=CONSENT_HEAD, GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_exams=col_exams, col_study=col_study,
+                    year=TODAY.year,
                     bw_credit_footer='Blackwater Digital Solutions', qjs=qjs,
                     EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
 
