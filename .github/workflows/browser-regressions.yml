@@ -45,7 +45,9 @@ jobs:
         shard: [1, 2]
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 35 (was 20): a shard takes 14-19 minutes and was being cut off as main grew. The repo is public
+    # since 2026-12-08, so standard runner minutes are free (Trevor).
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
