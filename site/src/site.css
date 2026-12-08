@@ -269,6 +269,9 @@ section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .muted{color:var(--muted)}
 .ad-slot{display:block;margin:24px 0;overflow:hidden;clear:both}
 .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none}
+/* #1436: the ad frame is a light document. In dark mode a frame whose color scheme differs from the page gets an
+   opaque white backdrop, the white box seen before (or instead of) the unfilled signal. Matching it keeps it clear. */
+.ad-slot,.ad-slot ins,.ad-slot iframe{color-scheme:light;background:transparent}
 .note{color:var(--muted);font-size:15px;margin-top:14px}
 
 /* states: rows that start with a filled bubble holding the state code */

@@ -146,9 +146,11 @@ const inDays = n => { const d = new Date(); return ymd(new Date(d.getFullYear(),
   assert.ok(await page.locator('footer a[href="/study-plan"]').count() >= 1);
   assert.ok(await page.locator('nav.main a[href="/study-plan"]').count() >= 1);
 
-  // Issue #1117: one ad slot below the generator, holding the responsive unit; ads.txt untouched.
+  // Issues #1117, #1437: ad slots below the generator (none above it), holding the responsive unit; ads.txt untouched.
   await go('/study-plan.html');
-  assert.equal(await page.locator('.ad-slot').count(), 1);
+  assert.ok(await page.locator('.ad-slot').count() >= 1);
+  assert.ok(await page.evaluate(() => [...document.querySelectorAll('.ad-slot')].every(s =>
+    document.querySelector('[data-plan-form]').compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING)), 'no slot above the planner');
   assert.equal(await page.locator('.ad-slot[data-ad="plan-below"] ins.adsbygoogle[data-ad-slot="7357786153"]').count(), 1);
   assert.deepEqual(errors, []);
   await browser.close();
