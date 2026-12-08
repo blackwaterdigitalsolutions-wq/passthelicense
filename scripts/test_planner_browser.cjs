@@ -28,7 +28,7 @@ const inDays = n => { const d = new Date(); return ymd(new Date(d.getFullYear(),
   for (const x of data.exams) {
     assert.ok(exists(x.url), x.url);
     if (x.fc) assert.ok(exists(x.fc), x.fc);
-    assert.ok(x.topics.length >= 3, x.slug + ' has topics');
+    assert.ok(x.topics.length >= 2, x.slug + ' has topics');  // Series 57 has two functions (#1346)
     const seen = new Set();
     for (const t of x.topics) {
       assert.ok(exists(t.url), t.url);
