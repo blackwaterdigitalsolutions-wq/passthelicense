@@ -7,7 +7,7 @@ updated: 2026-12-03
 summary: The whole path from the SIE to your first day as a registered rep: the firm, the qualification exam, the state exam, Form U4, fingerprints and keeping it active.
 description: How to get securities registered: the SIE, a sponsoring firm, the Series 6 or 7, the Series 63, 65 or 66, Form U4, fingerprints and yearly CE.
 quick: Pass the SIE on your own, get hired by a FINRA member firm that will sponsor you, pass the qualification exam your job needs (usually the Series 6 or 7), add the state exam your role needs (the Series 63, 65 or 66), and let your firm file your Form U4 and fingerprints. Then keep it active with yearly continuing education.
-cover: photo
+cover: steps
 short: How securities registration works
 next: securities-exam-week-before
 related: which-securities-exam, sie-vs-series-6, series-65-vs-series-66
