@@ -143,7 +143,7 @@ def load_general(data_dir, x, shared=None):
     for row in _rows(path):
         if row.get('Source Type', '').startswith('Secondary'):
             continue
-        if not re.fullmatch(re.escape(x['prefix']) + r'-\d{3}', row.get('ID', '')):
+        if not re.fullmatch(re.escape(x['prefix']) + r'-(\d{3}|[1-9]\d{3})', row.get('ID', '')):  # 4 digits from 1000 on (CDL)
             _fail(f'{x["slug"]}: ID {row.get("ID")!r} in {x["bank"]} must look like {x["prefix"]}-001')
         sec = row.get('Section', '') if x.get('sections') else 'GEN'
         if shared and sec in shared and sec not in x['functions']:
