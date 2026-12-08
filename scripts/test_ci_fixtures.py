@@ -54,7 +54,9 @@ class Picker(unittest.TestCase):
         self.assertIn('!site/data/*.csv', pats)
         for files in (['site/build.py'], ['site/src/quiz.js', 'incoming/CDL_General_1.csv'],
                       ['scripts/test_hubs_browser.cjs'], ['scripts/test_dp.py'], ['site/content/exams.json'],
-                      ['site/content/cheat_topics.json']):
+                      ['site/content/cheat_topics.json'],
+                      ['scripts/test_timer_lifecycle.cjs'], ['scripts/test_quiz_controls.cjs'],
+                      ['scripts/test_report_response.cjs']):  # #1439: helpers the browser tests require
             self.assertTrue(browser_runs(files, pats), files)
         for files in (['incoming/CDL_General_1.csv'], ['site/data/LH_Cards.csv'], ['scripts/banks.py'],
                       ['scripts/test_cdl.py'], ['site/content/guides/how-to-get-licensed-in-iowa.txt'],
