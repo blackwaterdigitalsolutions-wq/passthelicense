@@ -24,11 +24,12 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   assert.equal(await page.locator('footer.site .fine img').count(),0);
   assert.match(await page.locator('footer.site .fine').last().textContent(),/A Blackwater Digital Solutions site\./);
   await page.close();
-  // Item 6: exam cards fill the row on desktop (no empty grid track). The homepage moved to top exam and
-  // field cards (issue #1135), so this checks the exam list page.
+  // Item 6: exams fill the width on desktop (no empty grid track). Since #1415 the exam list page has one
+  // row per exam, so every row spans its field's list.
   page=await open(1280,900,'/exams.html');
-  const grid=await page.evaluate(()=>{const g=document.querySelector('.exams');return {cols:getComputedStyle(g).gridTemplateColumns.split(' ').filter(v=>parseFloat(v)>0).length,cards:g.children.length};});
-  assert.ok(grid.cols<=grid.cards,`exam grid has ${grid.cols} columns for ${grid.cards} cards`);
+  const rows=await page.evaluate(()=>[...document.querySelectorAll('.xlist')].map(l=>{const w=l.clientWidth;
+    return [...l.querySelectorAll(':scope > .xrow')].every(r=>Math.abs(r.getBoundingClientRect().width-w)<=2);}));
+  assert.ok(rows.length>=2&&rows.every(Boolean),'every exam row spans its list');
   await page.close();
   // Item 9: captioned option buttons stack as one-line rows on phones; the count row stays on one line.
   page=await open(390,844,'/states/ohio-life-and-health-practice-exam.html');
