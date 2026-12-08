@@ -36,7 +36,7 @@ const tab=p=>p.evaluate(()=>(document.querySelector('[data-sample-tab][aria-pres
   // hub pages and the paths index
   for(const c of cards){
     await page.goto(origin+c.href+'.html');  // the local server has no clean URLs
-    assert.equal(await page.locator('nav.main a[aria-current="page"]').innerText(),'Paths');
+    assert.equal(await page.locator('nav.main a[aria-current="page"]').innerText(),'Career paths');  // #1414
     const n=await page.locator('.path-step').count();assert.ok(n>=2,c.href+' steps');
     assert.ok(await page.locator('.path-step .path-test .btn').count()>=1,c.href+' practice links');
     assert.ok(await page.locator('.path-side-box',{hasText:'Other paths'}).locator('a').count()===3,c.href+' other paths');

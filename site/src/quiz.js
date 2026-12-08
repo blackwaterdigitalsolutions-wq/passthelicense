@@ -1168,7 +1168,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
   document.querySelectorAll('[data-quiz]').forEach(mount);
   showHomeContinue();
   // remember the last full practice test page (exam or state, not a topic quiz) so the header's
-  // "Practice now" button can take a returning visitor straight back to it (theme.js reads this)
+  // "Back to practice" header button can take a returning visitor straight back to it (theme.js reads this, #1414)
   (function(){var z=document.querySelector('[data-quiz]:not([data-sec]):not([data-topic])'),h=document.querySelector('h1');
     if(!z||!h)return;try{localStorage.setItem('ptl-last-exam',JSON.stringify({path:location.pathname,name:h.textContent.trim().slice(0,80)}));}catch(e){}})();
 

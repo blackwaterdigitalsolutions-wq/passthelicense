@@ -55,6 +55,10 @@ nav.main a:hover,nav.main summary:hover{background:var(--wash)}
 nav.main a[aria-current="page"],nav.main summary.section-current{text-decoration:underline;text-decoration-color:var(--hl-2);text-decoration-thickness:4px;text-underline-offset:7px}
 nav.main a.cta{background:var(--hl);color:#141b3d;margin-left:8px;border:2px solid #141b3d}
 nav.main a.cta:hover{background:var(--hl-2)}
+nav.main a.cta[hidden]{display:none}
+.flegal .theme-control{justify-content:flex-start;margin-left:auto;color:inherit;font-weight:400;font-size:15px}
+.flegal .theme-control select{min-height:44px;border-color:currentColor;background:transparent;color:inherit}
+.flegal .theme-control option{color:#141b3d;background:#fff}
 .theme-control{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap}
 .theme-control select{min-width:88px;padding:7px 8px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
 .nav-group{position:relative}
@@ -64,10 +68,6 @@ nav.main summary::-webkit-details-marker{display:none}
 .study-nav[open] > summary::after{transform:rotate(225deg);margin-top:4px}
 .nav-panel{position:absolute;top:100%;left:0;min-width:196px;padding:8px;background:var(--paper);border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
 nav.main .nav-panel a{display:block;padding:10px 12px}
-.appearance-nav{margin-left:8px}
-nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px}
-.appearance-nav .nav-panel{left:auto;right:0;min-width:204px;padding:12px}
-.appearance-label{display:none}
 .theme-logo .for-dark{display:none}
 :root[data-theme="dark"] .theme-logo .for-light{display:none}
 :root[data-theme="dark"] .theme-logo .for-dark{display:inline}
@@ -81,10 +81,6 @@ nav.main .appearance-nav > summary{justify-content:center;width:44px;padding:8px
   .nav-ready nav.main.open{display:flex;max-height:calc(100dvh - 62px);overflow-y:auto}
   nav.main a,nav.main summary{padding:12px 6px;font-size:17px}
   .nav-panel{position:static;min-width:0;margin:0 0 8px;padding:0 8px;border:0;border-left:2px solid var(--line);border-radius:0;box-shadow:none}
-  .appearance-nav{margin:4px 0 0}
-  nav.main .appearance-nav > summary{justify-content:flex-start;width:auto}
-  .appearance-nav .nav-panel{min-width:0;padding:8px}
-  .appearance-label{display:inline}
   nav.main a.cta{margin:8px 0 0;text-align:center}
   .theme-control{padding:0 4px}
 }
