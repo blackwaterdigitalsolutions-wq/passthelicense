@@ -49,7 +49,7 @@ jobs:
         shard: [1, 2]
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25   # was 20; fixtures hit it (#1431)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -118,11 +118,11 @@ jobs:
           set -euo pipefail
           rm -rf /tmp/unitbuild && cp -r . /tmp/unitbuild && cd /tmp/unitbuild
           # PRs run the plan for what they change (code: the full set); nightly runs everything.
-          # Slow fixtures two at a time. validate-waves skips its copy when this workflow runs.
+          # Slow fixtures one per CPU core (2 on private-repo runners, 4 on public). validate-waves skips its copy when this workflow runs.
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            python3 scripts/ci_fixtures.py --changed-from HEAD^1 --jobs 2
+            python3 scripts/ci_fixtures.py --changed-from HEAD^1 --jobs "$(nproc)"
           else
-            python3 scripts/ci_fixtures.py --all --jobs 2
+            python3 scripts/ci_fixtures.py --all --jobs "$(nproc)"
           fi
       - name: Check internal links, assets, and page text
         if: matrix.shard == 1

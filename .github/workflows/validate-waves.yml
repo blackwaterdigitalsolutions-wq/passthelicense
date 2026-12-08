@@ -62,7 +62,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             # Skipped when the PR also runs browser-regressions.yml, which runs the same plan.
-            python3 scripts/ci_fixtures.py --changed-from HEAD^1 --unless-browser --jobs 2
+            python3 scripts/ci_fixtures.py --changed-from HEAD^1 --unless-browser --jobs "$(nproc)"
           else
-            python3 scripts/ci_fixtures.py --all --jobs 2
+            python3 scripts/ci_fixtures.py --all --jobs "$(nproc)"
           fi

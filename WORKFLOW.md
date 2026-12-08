@@ -223,7 +223,8 @@ branches `cdl-general-N`, `fc-cdl-N`. No state question bank.
   PR also starts `browser-regressions.yml`, this workflow skips its fixtures
   (`--unless-browser`) because the browser workflow runs the same plan; they
   used to run twice (about 1,200 minutes in early December). Slow fixtures
-  run two at a time (`--jobs 2`).
+  run one per CPU core (`--jobs "$(nproc)"`; #1431: two at a time cut the
+  full set from about 14 to 7 minutes).
 - `browser-regressions.yml`: runs on pull requests that touch site code, the
   API, browser test scripts or the five scripts that build browser fixtures
   (Chromium, plus the unit fixtures picked for the PR's changes), and once nightly

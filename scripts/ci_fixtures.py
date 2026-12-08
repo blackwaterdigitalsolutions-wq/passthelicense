@@ -17,7 +17,7 @@ Usage:
   python3 scripts/ci_fixtures.py --all
   python3 scripts/ci_fixtures.py --plan FILE...          # print the plan only (used by tests)
   python3 scripts/ci_fixtures.py --changed-from HEAD^1 --unless-browser   # validate-waves on PRs
-  add --jobs 2 to run the slow fixtures two at a time (each already works in its own temp dir)
+  add --jobs N to run the slow fixtures N at a time (CI passes the core count) (each already works in its own temp dir)
 
 --unless-browser (Trevor, 2026-12-08): when the PR also triggers browser-regressions.yml, that
 workflow runs this same plan, so validate-waves skips it instead of running it twice. In early
