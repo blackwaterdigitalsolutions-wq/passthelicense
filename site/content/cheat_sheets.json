@@ -758,5 +758,67 @@
       ["FC-DP-255", "Move into a lane not next to it."],
       ["FC-DP-254", "Call the number on the ENS sign, give the crossing ID, move 15 feet away."]
     ]]
+  ],
+  "series-57": [
+    ["Market making and access", [
+      ["FC-SEC-806", "Dealer quoting to buy and sell for itself on a regular or continuous basis."],
+      ["FC-SEC-808", "Extra capital: $2,500 per security, $1,000 if $5 or less, 30-day average."],
+      ["FC-SEC-807", "$1,000,000 net capital; facilitates blocks of $200,000 or more."],
+      ["FC-SEC-369", "Issuer payments for quoting or making a market are barred."],
+      ["FC-SEC-810", "Code used to quote and report; extras need FINRA approval."],
+      ["FC-SEC-813", "Keeps continuous two-sided ADF quotes in its registered securities."],
+      ["FC-SEC-815", "Quotes pulled 5 minutes ends registration; 20 business days to return."],
+      ["FC-SEC-762", "Pre-set credit and capital limits, reviewed yearly, CEO certifies."],
+      ["FC-SEC-821", "Reject orders over price or size limits, or duplicative orders."],
+      ["FC-SEC-820", "Customer orders sent through the firm's MPID still need the controls."]
+    ]],
+    ["Orders and quotes", [
+      ["FC-SEC-232", "Becomes a market order at the trigger; fill price not guaranteed."],
+      ["FC-SEC-233", "Becomes a limit order at the stop price; may not fill."],
+      ["FC-SEC-816", "Fill the whole order now or cancel it."],
+      ["FC-SEC-817", "Fill what you can now; cancel the rest."],
+      ["FC-SEC-819", "Displayed size refills from hidden reserve below a round lot."],
+      ["FC-SEC-759", "Be ready to trade at the stated price; failing is backing away."],
+      ["FC-SEC-837", "Only real bids and offers; nothing fictitious or manipulative."],
+      ["FC-SEC-826", "Bid equal to the shown offer; reasonably avoid it."]
+    ]],
+    ["Prohibited trading", [
+      ["FC-SEC-384", "No trading on non-public knowledge of an imminent block."],
+      ["FC-SEC-830", "No inventory moves on advance knowledge of research."],
+      ["FC-SEC-833", "No splitting orders mainly to earn rebates or credits."],
+      ["FC-SEC-836", "Same-size, same-time buy and sell orders to fake activity."],
+      ["FC-SEC-860", "Buying at rising prices to fake activity or move the price."],
+      ["FC-SEC-756", "No coordinating prices or intimidating other firms."]
+    ]],
+    ["Offerings and penny stocks", [
+      ["FC-SEC-792", "No bids or buys one or five business days before pricing."],
+      ["FC-SEC-846", "Bid no higher than the highest independent bid."],
+      ["FC-SEC-794", "No higher than the offering price or principal market bid."],
+      ["FC-SEC-848", "Manager reclaims the concession on flipped shares."],
+      ["FC-SEC-850", "No OTC trading until the listing exchange's opening trade."],
+      ["FC-SEC-854", "Non-exchange stock under $5 with no exclusion."],
+      ["FC-SEC-855", "Schedule 15G, signed receipt, two business days before trading."],
+      ["FC-SEC-760", "Filed and processed before quoting a non-listed security."]
+    ]],
+    ["Short sales and Reg NMS", [
+      ["FC-SEC-739", "Borrow, arrange or reasonably believe you can, and document it."],
+      ["FC-SEC-745", "After a 10% drop, no shorts at or below the bid, today and tomorrow."],
+      ["FC-SEC-746", "Every sell order marked long, short or short exempt."],
+      ["FC-SEC-228", "Reasonable diligence for the most favorable price."],
+      ["FC-SEC-751", "Fill the held customer order before trading for yourself at its price."],
+      ["FC-SEC-873", "A trade worse than a protected bid or offer."],
+      ["FC-SEC-875", "Marked limit order sent with orders clearing better quotes."],
+      ["FC-SEC-876", "$0.01 or $0.005 at $1.00 or more; $0.0001 under $1.00."]
+    ]],
+    ["Reporting and settlement", [
+      ["FC-SEC-753", "OTC trades reported within 10 seconds during market hours."],
+      ["FC-SEC-877", "Executing party reports; with a customer, the member does."],
+      ["FC-SEC-755", "Order events due by 8:00 a.m. ET next trading day."],
+      ["FC-SEC-880", "2 million shares or $20 million in a day; monthly test too."],
+      ["FC-SEC-749", "Quarterly, within one month after quarter end."],
+      ["FC-SEC-203", "Settles the next business day after the trade."],
+      ["FC-SEC-743", "Short sale fails closed by the open after settlement day."],
+      ["FC-SEC-885", "Buyer may close out from the third business day after due."]
+    ]]
   ]
 }
