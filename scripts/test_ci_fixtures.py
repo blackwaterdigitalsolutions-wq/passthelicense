@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ci_fixtures import ALL_SLOW, FAST, plan  # noqa: E402
+from ci_fixtures import ALL_SLOW, FAST, browser_paths, browser_runs, plan  # noqa: E402
 
 FULL = FAST + ALL_SLOW
 
@@ -46,6 +46,27 @@ class Picker(unittest.TestCase):
 
     def test_cheat_sheets(self):
         self.assertEqual(self.slow('site/content/cheat_topics.json'), ['test_cheat_topics.py'])
+
+
+    def test_browser_dedup(self):  # validate-waves skips its fixtures when the browser workflow runs them
+        pats = browser_paths()
+        self.assertIn('site/**', pats)
+        self.assertIn('!site/data/*.csv', pats)
+        for files in (['site/build.py'], ['site/src/quiz.js', 'incoming/CDL_General_1.csv'],
+                      ['scripts/test_hubs_browser.cjs'], ['scripts/test_dp.py'], ['site/content/exams.json'],
+                      ['site/content/cheat_topics.json']):
+            self.assertTrue(browser_runs(files, pats), files)
+        for files in (['incoming/CDL_General_1.csv'], ['site/data/LH_Cards.csv'], ['scripts/banks.py'],
+                      ['scripts/test_cdl.py'], ['site/content/guides/how-to-get-licensed-in-iowa.txt'],
+                      ['site/content/real_estate_exams.json'], ['site/print/x.html'], ['site/data/state_facts.json']):
+            self.assertFalse(browser_runs(files, pats), files)
+
+    def test_glob_rules(self):
+        pats = ['site/**', 'scripts/test_*', '!site/data/*.csv']
+        self.assertTrue(browser_runs(['site/data/sub/x.csv'], pats))   # * stays inside one folder
+        self.assertFalse(browser_runs(['site/data/x.csv'], pats))
+        self.assertFalse(browser_runs(['scripts/sub/test_x.py'], pats))
+        self.assertFalse(browser_runs([], pats))
 
 
 if __name__ == '__main__':

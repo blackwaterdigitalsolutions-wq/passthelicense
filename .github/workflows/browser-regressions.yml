@@ -7,7 +7,11 @@ on:
     # workflow still builds the site, runs the data fixtures and checks internal links on those
     # PRs.
     types: [opened, synchronize, reopened, ready_for_review]
-    paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*', 'scripts/run_browser_tests.sh', '.github/workflows/browser-regressions.yml',
+    # Test scripts: only the browser ones and the five that build browser fixtures. Other test
+    # scripts (unit fixtures) run in validate-waves (Trevor, 2026-12-08).
+    paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*_browser.cjs', 'scripts/test_quiz_accessibility.cjs',
+            'scripts/test_focus_contrast.cjs', 'scripts/test_securities.py', 'scripts/test_nasaa.py', 'scripts/test_re.py',
+            'scripts/test_dp.py', 'scripts/test_flashcards.py', 'scripts/run_browser_tests.sh', '.github/workflows/browser-regressions.yml',
             '!site/content/guides/**', '!site/src/guides/**', '!site/print/**',
             '!site/data/*.csv', '!site/data/state_facts*.json', '!site/data/state_license_guides.json',
             '!site/content/*_exams.json']
@@ -48,6 +52,14 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # On a PR this is the merge commit, so `git diff HEAD^1` lists what the PR changes.
+          fetch-depth: 2
+      - name: Content PR scope check
+        # A wave or batch branch that carries code (built on another unmerged branch) stops here
+        # in seconds instead of running the full suite. Rules in scripts/check_pr_scope.py.
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/check_pr_scope.py --branch "${{ github.head_ref }}" --changed-from HEAD^1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -105,7 +117,13 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf /tmp/unitbuild && cp -r . /tmp/unitbuild && cd /tmp/unitbuild
-          python3 scripts/ci_fixtures.py --all
+          # PRs run the plan for what they change (code: the full set); nightly runs everything.
+          # Slow fixtures two at a time. validate-waves skips its copy when this workflow runs.
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/ci_fixtures.py --changed-from HEAD^1 --jobs 2
+          else
+            python3 scripts/ci_fixtures.py --all --jobs 2
+          fi
       - name: Check internal links, assets, and page text
         if: matrix.shard == 1
         run: |

@@ -16,19 +16,27 @@ Usage:
   python3 scripts/ci_fixtures.py --changed-from HEAD^1   # PR merge commit vs its base
   python3 scripts/ci_fixtures.py --all
   python3 scripts/ci_fixtures.py --plan FILE...          # print the plan only (used by tests)
+  python3 scripts/ci_fixtures.py --changed-from HEAD^1 --unless-browser   # validate-waves on PRs
+  add --jobs 2 to run the slow fixtures two at a time (each already works in its own temp dir)
+
+--unless-browser (Trevor, 2026-12-08): when the PR also triggers browser-regressions.yml, that
+workflow runs this same plan, so validate-waves skips it instead of running it twice. In early
+December about 1,200 minutes went to the same full fixture set running in both workflows.
 """
 import argparse
 import fnmatch
 import os
+import re
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 FAST = [
     'test_securities.py', 'test_flashcards.py', 'test_seo_lengths.py', 'test_securities.cjs',
     'test_applicability.py', 'test_official_pass.py', 'test_stale_facts.py',
     'test_applicability.cjs', 'test_history.cjs', 'test_results_copy.cjs', 'test_planner.cjs',
-    'test_subscribe_sync.mjs', 'test_api_handlers.mjs', 'test_api_schema.py', 'test_ci_fixtures.py', 'test_fields.py',
+    'test_subscribe_sync.mjs', 'test_api_handlers.mjs', 'test_api_schema.py', 'test_ci_fixtures.py', 'test_fields.py', 'test_check_pr_scope.py',
 ]
 
 # Exam or topic prefix -> slow fixtures that read that data. An empty list means the fast
@@ -102,6 +110,54 @@ def plan(changed):
     return FAST + slow, f'data-only PR: slow fixtures {", ".join(slow) or "none"}'
 
 
+BROWSER_WORKFLOW = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.github', 'workflows',
+                                'browser-regressions.yml')
+
+
+def _glob_rx(pattern):
+    """GitHub paths-filter glob: ** crosses folders, * and ? stay inside one."""
+    out, i = '', 0
+    while i < len(pattern):
+        if pattern.startswith('**', i):
+            out += '.*'
+            i += 2
+        elif pattern[i] == '*':
+            out += '[^/]*'
+            i += 1
+        elif pattern[i] == '?':
+            out += '[^/]'
+            i += 1
+        else:
+            out += re.escape(pattern[i])
+            i += 1
+    return re.compile(out + r'\Z')
+
+
+def browser_paths(text=None):
+    """The pull_request paths list of browser-regressions.yml, in order."""
+    if text is None:
+        with open(BROWSER_WORKFLOW) as fh:
+            text = fh.read()
+    m = re.search(r'pull_request:.*?\n\s*paths:\s*\[(.*?)\]', text, re.S)
+    if not m:
+        return []
+    return re.findall(r"'([^']+)'", m.group(1))
+
+
+def browser_runs(changed, patterns=None):
+    """True if GitHub would start browser-regressions.yml for this change list."""
+    patterns = browser_paths() if patterns is None else patterns
+    for path in changed:
+        hit = False
+        for pat in patterns:
+            neg = pat.startswith('!')
+            if _glob_rx(pat[1:] if neg else pat).match(path):
+                hit = not neg
+        if hit:
+            return True
+    return False
+
+
 def changed_since(ref):
     out = subprocess.run(['git', 'diff', '--name-only', ref, 'HEAD'], capture_output=True, text=True)
     if out.returncode:
@@ -110,18 +166,29 @@ def changed_since(ref):
     return [l for l in out.stdout.splitlines() if l.strip()]
 
 
-def run(tests, reason):
+def _one(t):
+    cmd = ['node' if t.endswith(('.cjs', '.mjs')) else sys.executable, f'scripts/{t}']
+    start = time.time()
+    out = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    return t, out.returncode, out.stdout, time.time() - start
+
+
+def run(tests, reason, jobs=1):
     print(f'ci_fixtures: {reason}')
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     failed = []
     lines = []
-    for t in tests:
-        cmd = ['node' if t.endswith(('.cjs', '.mjs')) else sys.executable, f'scripts/{t}']
-        start = time.time()
+    # Fast fixtures one at a time; the slow ones (each in its own temp dir) `jobs` at a time.
+    fast = [t for t in tests if t in FAST]
+    slow = [t for t in tests if t not in FAST]
+    results = [_one(t) for t in fast]
+    with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
+        results += list(pool.map(_one, slow))
+    for t, rc, output, secs in results:
         print(f'::group::{t}', flush=True)
-        rc = subprocess.run(cmd).returncode
+        print(output, end='', flush=True)
         print('::endgroup::', flush=True)
-        lines.append(f'- {t}: {"ok" if rc == 0 else "FAILED"} ({time.time() - start:.0f}s)')
+        lines.append(f'- {t}: {"ok" if rc == 0 else "FAILED"} ({secs:.0f}s)')
         if rc:
             failed.append(t)
     if summary:
@@ -137,6 +204,8 @@ def main():
     ap.add_argument('--changed-from')
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--plan', nargs='*')
+    ap.add_argument('--unless-browser', action='store_true')
+    ap.add_argument('--jobs', type=int, default=1)
     a = ap.parse_args()
     if a.plan is not None:
         tests, reason = plan(a.plan)
@@ -144,7 +213,11 @@ def main():
         print('\n'.join(tests))
         return
     changed = [] if a.all or not a.changed_from else changed_since(a.changed_from)
-    run(*plan(changed))
+    if a.unless_browser and changed and browser_runs(changed):
+        print('ci_fixtures: this PR also runs browser-regressions.yml, which runs these fixtures; '
+              'skipping them here')
+        return
+    run(*plan(changed), jobs=a.jobs)
 
 
 if __name__ == '__main__':

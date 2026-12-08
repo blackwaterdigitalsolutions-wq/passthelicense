@@ -12,7 +12,9 @@ on:
     # workflow, which runs the same fixtures. Draft PRs are skipped until marked ready.
     types: [opened, synchronize, reopened, ready_for_review]
     paths: ['incoming/**', 'question-bank/**', 'site/data/**', 'site/content/**', 'site/src/guides/**', 'site/print/**',
-            'scripts/**', '!scripts/test_*', '.github/workflows/validate-waves.yml']
+            'scripts/**', '.github/workflows/validate-waves.yml']
+    # Test scripts are included again (2026-12-08): the browser workflow now starts only for
+    # browser test scripts, and the fixtures step below skips itself when that workflow runs.
 
 concurrency:
   group: validate-waves-${{ github.ref }}
@@ -28,6 +30,10 @@ jobs:
           # On a PR this is the merge commit, so HEAD^1 is the base branch tip and
           # `git diff HEAD^1` lists exactly what the PR changes (for ci_fixtures.py).
           fetch-depth: 2
+      - name: Content PR scope check
+        # Wave and batch branches may only add content files. Rules in scripts/check_pr_scope.py.
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/check_pr_scope.py --branch "${{ github.head_ref }}" --changed-from HEAD^1
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -55,7 +61,8 @@ jobs:
         # and the exam map are in scripts/ci_fixtures.py.
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            python3 scripts/ci_fixtures.py --changed-from HEAD^1
+            # Skipped when the PR also runs browser-regressions.yml, which runs the same plan.
+            python3 scripts/ci_fixtures.py --changed-from HEAD^1 --unless-browser --jobs 2
           else
-            python3 scripts/ci_fixtures.py --all
+            python3 scripts/ci_fixtures.py --all --jobs 2
           fi
