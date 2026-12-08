@@ -44,30 +44,32 @@
 </main>
 <footer class="site">
   <div class="wrap">
-    <a class="fbrand" href="{p}index.html"><img src="{p}assets/logo-footer.svg" alt="Pass the License, by Blackwater Digital Solutions" width="344" height="60"></a>
-    <div class="fcols">
-      <details class="fcol" open><summary class="fh">Practice tests</summary><div class="fcol-links">{col_tests}<a href="{p}exams.html">All exams</a></div></details>
-      <details class="fcol" open><summary class="fh">{states_h}</summary><div class="fcol-links">{col_states}</div></details>
-      <details class="fcol" open><summary class="fh">Study</summary><div class="fcol-links">{col_topics}{col_guides}</div></details>
-      <details class="fcol" open><summary class="fh">Site</summary><div class="fcol-links">
-        <a href="{p}about.html">About</a>
-        <a href="{p}contact.html">Contact</a>
-        <a href="{p}study-plan.html">Study plan</a>
-        <a href="{p}progress.html">Move my progress</a>
-        <a href="{p}disclaimer.html">Disclaimer</a></div></details>
+    <div class="fgrid">
+      <div class="fintro">
+        <a class="fbrand" href="{p}index.html"><img src="{p}assets/logo-footer.svg" alt="Pass the License, by Blackwater Digital Solutions" width="344" height="60"></a>
+        <div class="newsletter">
+          <p class="fh">Get updates by email</p>
+          <p>One short email when we add new exams or states. No spam, ever.</p>
+          <form data-newsletter>
+            <input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="btn go">Subscribe</button>
+          </form>
+          <p class="nl-status" data-nl-status role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+      <div class="fcols">
+        <details class="fcol" open><summary class="fh">Exams</summary><div class="fcol-links">{col_exams}</div></details>
+        <details class="fcol" open><summary class="fh">Study</summary><div class="fcol-links">{col_study}</div></details>
+        <details class="fcol" open><summary class="fh">Site</summary><div class="fcol-links">
+          <a href="{p}about.html">About</a>
+          <a href="{p}contact.html">Contact</a>
+          <a href="{p}progress.html">Move my progress</a>
+          <a href="{p}disclaimer.html">Disclaimer</a></div></details>
+      </div>
     </div>
     <p class="flegal"><a href="{p}privacy.html">Privacy policy</a><a href="{p}terms.html">Terms of use</a><button type="button" class="linklike" data-privacy-choices hidden>Privacy and cookie settings</button><label class="theme-control" for="theme-choice"><span>Theme</span> <select id="theme-choice" autocomplete="off"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></p>
     <p class="fine">Pass the License is an independent study aid. It is not affiliated with or endorsed by Pearson VUE, PSI, Prometric, FINRA, NASAA, any state insurance department, securities regulator or real estate commission, or any insurer. Practice questions are original and are not taken from any real exam. <a href="{p}disclaimer.html">Read the full disclaimer</a>.</p>
-    <div class="newsletter">
-      <p class="fh">Get updates by email</p>
-      <p>One short email when we add new exams or states. No spam, ever.</p>
-      <form data-newsletter>
-        <input type="email" name="email" required maxlength="120" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="btn go">Subscribe</button>
-      </form>
-      <p class="nl-status" data-nl-status role="status" aria-live="polite" hidden></p>
-    </div>
     <p class="fine pwa-install" data-pwa-install hidden></p>
     <p class="fine">&copy; <span data-year>{year}</span> Pass the License. A {bw_credit_footer} site.</p>
   </div>

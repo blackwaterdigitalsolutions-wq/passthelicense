@@ -178,7 +178,9 @@ class Launch(unittest.TestCase):
             self.assertNotIn('content="noindex"', read(self.dist, pg), pg)
             self.assertIn(pg[:-5], sitemap, pg)
         self.assertIn('transportation', read(self.dist, 'exams.html'))
-        self.assertIn('<a href="/drivers-permit-practice-test">Driver&#x27;s Permit</a>', read(self.dist, 'about.html'))  # footer
+        # footer links the Transportation field page (#1418), which links the permit test
+        self.assertIn('<a href="/transportation">Transportation</a>', read(self.dist, 'about.html'))
+        self.assertIn('href="/drivers-permit-practice-test"', read(self.dist, 'transportation.html'))
         self.assertIn('drivers-permit', read(self.dist, 'flashcards/index.html'))
         self.assertIn('drivers-permit', read(self.dist, 'glossary/index.html'))
         self.assertIn('drivers-permit', read(self.dist, 'cheat-sheets/index.html'))

@@ -524,7 +524,11 @@ label.l.fb-label{display:block;font-size:15px;font-weight:700;margin:12px 0 6px}
 /* footer */
 footer.site{background:var(--navy);color:var(--on-navy-muted);margin-top:72px;padding:40px 0 48px;font-size:15px}
 footer.site a{color:var(--on-navy-muted)}
-.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px;margin-bottom:26px}
+/* Footer (#1418): logo and signup on the left, Exams / Study / Site on the right */
+.fgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.85fr);gap:24px 48px;margin-bottom:22px}
+.fintro .newsletter{margin:0;max-width:none}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr}}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .fcols .fh{margin:0 0 10px;font-family:var(--head);font-size:17px;color:#fff;list-style:none}
 .fcols .fh::-webkit-details-marker{display:none}
 /* Footer link groups are <details>, open in the HTML. On wide screens they act as plain headings; at 600px
@@ -540,11 +544,7 @@ footer.site a{color:var(--on-navy-muted)}
 }
 .fcols a{display:block;text-decoration:none;padding:3px 0}
 .fcols a:hover{color:#fff;text-decoration:underline}
-.fcols .fstates-cell{grid-column:span 2}
-.fcols .fstates{columns:2;column-gap:22px}
-.fcols .fstates a{break-inside:avoid}
-@media (max-width:700px){.fcols .fstates-cell{grid-column:auto}}
-footer.site .fbrand{display:inline-block;margin:0 0 28px;line-height:0}
+footer.site .fbrand{display:inline-block;margin:0 0 20px;line-height:0}
 footer.site .fbrand img{display:block;height:60px;width:auto;max-width:100%}
 footer.site .fine{font-size:14px;margin:0 0 8px;max-width:75ch}
 footer.site .fine a{color:#fff}
