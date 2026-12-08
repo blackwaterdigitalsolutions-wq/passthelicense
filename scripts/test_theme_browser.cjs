@@ -71,7 +71,8 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
   assert.equal((await state()).theme,'light');
 
   // Issue #389: in light mode the checked license card is highlighter yellow, the other stays paper.
-  await page.goto(origin+'/index.html');
+  // (#1393: the picker moved off the homepage; the insurance field page keeps it.)
+  await page.goto(origin+'/insurance.html');
   const cards=page.locator('.xpick').first().locator('input');
   assert.ok(await cards.count()>=2);
   await cards.nth(1).check({force:true});
