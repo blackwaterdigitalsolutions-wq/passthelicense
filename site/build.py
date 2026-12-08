@@ -1178,24 +1178,33 @@ def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, h
     out = ''
     for f in (FIELDS if fields is None else fields):  # fields: a preview field page's own entry (#1204)
         if only and f['slug'] != only: continue
+        # Issue #1415: one flat list per field, a row per exam (name, a short line, the count, study links, Practice test)
+        # instead of a card each that repeated "Independent practice for..." and the same links.
         cards = ''
         for x in f['live']:
             links = ''.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['links'])
             parts = (f'<p class="exam-parts">Just one part: ' + ' '.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['parts']) + '</p>'
                      if x.get('parts') else '')
-            cards += (f'<div class="exam"><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
-                      f'<p>{e(x["desc"])}</p><p class="exam-meta">{e(x["sub"])}.</p>{parts}'
-                      f'<div class="exam-links"><a class="btn small" href="{p}{x["page"]}">Practice test</a>{links}</div></div>')
+            cards += (f'<div class="xrow"><div class="xrow-main"><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
+                      f'<p class="xrow-desc">{e(_short_desc(x["desc"]))}</p><p class="exam-meta">{e(x["sub"])}.</p>{parts}</div>'
+                      f'<div class="exam-links">{links}</div>'
+                      f'<a class="btn small" href="{p}{x["page"]}">Practice test</a></div>')
         if include_soon and compact_soon and f['soon']:
             soon = f'<p class="xsoon"><span class="pill soon">Coming soon</span> {e(', '.join(n for n, _ in f["soon"]))}</p>'
         else: soon = ''
         if include_soon and not compact_soon:
             for name, d in f['soon']:
-                cards += f'<div class="exam dim"><span class="pill soon">Coming soon</span><{h}>{e(name)}</{h}><p>{e(d)}</p></div>'
+                cards += (f'<div class="xrow dim"><div class="xrow-main"><{h}>{e(name)}</{h}><p class="xrow-desc">{e(_short_desc(d))}</p></div>'
+                          f'<span class="pill soon">Coming soon</span></div>')
         if cards or soon:
             out += (f'<div class="xfield" id="{f["slug"]}-exams">' + (f'<{field_h} class="xfield-h">{e(f["name"])}</{field_h}>' if heading else '') +
-                    (f'<div class="exams{" exams-home" if home else ""}">{cards}</div>' if cards else '') + soon + '</div>')
+                    (f'<div class="xlist">{cards}</div>' if cards else '') + soon + '</div>')
     return out
+
+def _short_desc(d):
+    """Drop the "Independent practice for the" lead-in the exam descriptions share (#1415)."""
+    d = re.sub(r'^(Independent practice for|Practice for)( the)? ', '', d.strip())
+    return d[:1].upper() + d[1:]
 
 def study_list(qs, show_source=False):
     out = ''
@@ -2033,7 +2042,7 @@ def topic_filter(exams):
     scope = ('<label class="tf-scope"><span>Exam</span><select data-tf-exam><option value="">All exams</option>' +
              ''.join(f'<option value="{x["slug"]}">{e(x["name"])}</option>' for x in exams) + '</select></label>') if len(exams) > 1 else ''
     return ('<form class="tfilter" data-topic-filter role="search" aria-label="Find a study topic" hidden>'
-            '<label class="tf-q"><span>Find a topic</span><input type="search" data-tf-q autocomplete="off" placeholder="For example: annuities, flood, HIPAA"></label>'
+            '<label class="tf-q"><span>Find a topic</span><input type="search" data-tf-q autocomplete="off" placeholder="For example: annuities, options, flood"></label>'
             f'{scope}<button type="reset" class="btn ghost" data-tf-reset>Clear</button>'
             '<p class="tf-status" data-tf-status role="status" aria-live="polite"></p></form>')
 
@@ -2060,8 +2069,9 @@ def securities_topics(p):
                 f'<div class="tgroup" id="{d["slug"]}-functions"><h3>{'Outline sections' if d.get('section_label') == 'section' else 'Job functions'}</h3><div class="tlist">{links}</div></div></section>')
     return out
 
+_TOPIC_EXAMS = EXAMS + [d for d in LIVE_SECURITIES if d['function_pages']]  # every exam with a section on the page (#1415)
 body = body_template('topics.html', crumbs=crumbs('', [(None, 'Study topics')]),
-    scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(EXAMS), topic_filter=topic_filter(EXAMS + [d for d in LIVE_SECURITIES if d['function_pages']]),
+    scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(_TOPIC_EXAMS), topic_filter=topic_filter(_TOPIC_EXAMS),
     exam_sections=''.join(exam_section('', x) for x in EXAMS) + securities_topics(''))
 FILES['topics.html'] = page('topics.html', 'Licensing Exam Study Topics | Pass the License',
     'Study every topic on the insurance and securities licensing exams, with free practice questions, answers, and explanations.',
@@ -2812,10 +2822,10 @@ for fd in FC_BUILT:
 if FC_BUILT:
     _live = [fd for fd in FC_BUILT if fd['live']]
     _cards = ''.join(
-        f'<a class="exam" href="{fd["slug"]}.html"><span class="pill">{"Available" if fd["live"] else "Preview"}</span><h2>{e(fd["name"])}</h2>'
+        f'<a class="exam" href="{fd["slug"]}.html">{"" if fd["live"] else '<span class="pill">Preview</span>'}<h2>{e(fd["name"])}</h2>'
         f'<p>{e(fd["desc"])} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>' for fd in (_live or FC_BUILT))
     _cards = hub_by_field(_live or FC_BUILT, deck_field, lambda fd:
-        f'<a class="exam" href="{fd["slug"]}.html"><span class="pill">{"Available" if fd["live"] else "Preview"}</span><h3>{e(fd["name"])}</h3>'
+        f'<a class="exam" href="{fd["slug"]}.html">{"" if fd["live"] else '<span class="pill">Preview</span>'}<h3>{e(fd["name"])}</h3>'
         f'<p>{e(fd["desc"])} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>')
     body = body_template('flashcards_hub.html', crumbs=crumbs('../', [(None, 'Flashcards')]), decks=_cards)
     FILES['flashcards/index.html'] = page('flashcards/index.html', ttl('Flashcards for Your Licensing Exam'),
@@ -2990,7 +3000,7 @@ for gl in GLOSSARIES:
 if GLOSSARIES:
     _glive = [g for g in GLOSSARIES if g['live']]
     _gcards = hub_by_field(_glive or GLOSSARIES, lambda g: 'securities' if g['securities'] else deck_field(g['deck'] or {}), lambda g:
-        f'<a class="exam" href="{g["slug"]}.html"><span class="pill">{"Available" if g["live"] else "Preview"}</span><h3>{e(g["name"])}</h3>'
+        f'<a class="exam" href="{g["slug"]}.html">{"" if g["live"] else '<span class="pill">Preview</span>'}<h3>{e(g["name"])}</h3>'
         f'<p>{plural(len(g["items"]), "term")}, defined in plain English.</p><span class="go">Open the glossary</span></a>')
     # Most-used terms (issue #1075): the terms each live glossary's practice questions use most, as one A-Z list,
     # so the hub has real text and links for readers and search engines. Counted from question, choice and
