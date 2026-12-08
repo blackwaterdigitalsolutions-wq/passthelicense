@@ -1436,27 +1436,79 @@ def _field_card(f):
             f'<span class="field-exams">{e(names)}</span><span class="field-note">{e(f["note"])}</span>'
             f'<span class="field-go">See {e(f["name"])} exams</span></a>')
 _field_cards = ''.join(_field_card(f) for f in FIELDS if f['live'])
+# Homepage version 3 (issue #1393, Trevor approved the design 2026-12-07): one exam directory (a card per
+# field, a row per exam) replaces Top exams, Browse by field, the exam + state picker and the insurance
+# state table. Rows of state exams carry data-state-href, so state.js opens the remembered state's page.
+_TOP_RANK = {x['slug']: i for i, x in enumerate(TOP_EXAMS)}
+DIR_ROWS_MAX = 3  # a field with more live exams shows its top three, then one "N more" row
+_ROW_GO = '<span class="dir-go" aria-hidden="true">&#8594;</span>'
+def _dir_row(f, x):
+    count = re.sub(r' \+ state law$', '', x['pick'])
+    law = (' + <span data-state-show hidden></span><span data-field-nostate>state</span> law' if x.get('state_step') else '')
+    urls = _routes.get(x['slug'], {}).get('states') or {}
+    rx = next((r for r in REGISTRY_EXAMS if r['slug'] == x['slug'] and r['kind'] == 'state-run'), None)
+    if not urls and rx:  # same page names as _reg_state_page further down
+        urls = {c: f"/states/{slugify(STATE_NAMES[c])}-{rx['slug']}-practice-exam" for c in rx['states']}
+    sh = f" data-state-href='{e(json.dumps(urls, separators=(',', ':')))}'" if urls else ''
+    return (f'<a class="dir-row" href="{e(x["page"])}"{sh}><span><span class="dir-name">{e(x["name"])}</span>'
+            f'<span class="dir-meta">{count}{law}</span></span>{_ROW_GO}</a>')
+def _dir_card(f):
+    xs = sorted(f['live'], key=lambda x: _TOP_RANK.get(x['slug'], 99))
+    shown, rest = (xs, []) if len(xs) <= DIR_ROWS_MAX + 1 else (xs[:DIR_ROWS_MAX], xs[DIR_ROWS_MAX:])
+    more = (f'<a class="dir-row" href="{e(FIELD_PAGES.get(f["slug"], "exams.html"))}"><span>'
+            f'<span class="dir-name">{plural(len(rest), "more exam")}</span>'
+            f'<span class="dir-meta">{e(", ".join(x["name"] for x in rest))}</span></span>{_ROW_GO}</a>') if rest else ''
+    head = (f'<a class="dir-head" href="{e(FIELD_PAGES.get(f["slug"], "exams.html"))}">{field_icon(f["icon"], 20)}'
+            f'<h3>{e(f["name"])}</h3></a>')
+    return f'<div class="dir-card">{head}' + ''.join(_dir_row(f, x) for x in shown) + more + '</div>'
+_dir_cards = ''.join(_dir_card(f) for f in FIELDS if f['live'])
+_dir_state_note = ('<p class="dir-note"><span data-field-state hidden>Testing somewhere else? '
+                   '<button type="button" class="linklike" data-state-open>Change your state</button> or </span>'
+                   '<span data-field-nostate>Testing in a state? <button type="button" class="linklike" data-state-open>Pick your state</button> or </span>'
+                   '<a href="states.html">browse exams by state</a>.</p>') if any(x.get('state_step') for x in LIVE_ENTRIES) else ''
+def _path_line(pd):
+    words = {'>': 'then', '=': ':', '+': 'plus'}
+    return ' '.join(words.get(c, c) for row in pd.get('chips', [])[:1] for c in row).replace(' :', ':')
+_path_tiles = ''.join(
+    f'<a class="hpath" href="{pd["page"]}"><span class="hpath-h">{e(pd["title"])}</span>'
+    f'<span class="hpath-seq">{e(_path_line(pd))}</span><span class="hpath-go">See the path &#8594;</span></a>' for pd in PATHS)
+_paths_soon = (('<p class="dir-note">' + ' '.join(f'{e(sp["title"])}: path coming later.' for sp in PATHS_SOON) + '</p>') if PATHS_SOON else '')
+_TOOL_SVG = {
+    'cards': '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',
+    'sheet': '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
+    'plan': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    'book': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
+    'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}
+_tools = ([('flashcards/index.html', 'cards', 'Flashcards', 'Key terms for every exam')] if FC_LIVE else []) + \
+         ([('cheat-sheets/index.html', 'sheet', 'Cheat sheets', 'One printable page each')] if CHEAT_SHEETS else []) + \
+         [('study-plan.html', 'plan', 'Study plan', 'Day by day to your test date')] + \
+         ([('glossary/index.html', 'book', 'Glossary', 'Look up any term')] if FC_LIVE else []) + \
+         ([(RETAKE_PAGE, 'clock', 'Retake rules', 'Wait times if you need a second try')] if GUIDES_LIVE else [])
+_tool_tiles = ''.join(
+    f'<a class="tool-tile" href="{h}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{_TOOL_SVG[i]}</svg>'
+    f'<span class="tool-name">{e(t)}</span><span class="tool-desc">{e(d)}</span></a>' for h, i, t, d in _tools)
+def home_guides_list():
+    rows = [(g, h, t) for g, items in HOME_GUIDES for h, t in
+            [(h, t) for sl, t in items for h in [_home_guide_href(sl)] if h][:2]]
+    if not rows: return ''
+    return ('<div class="home-guides-col"><h2>Guides</h2><p class="sub">Plain-English help from picking an exam to getting licensed.</p>'
+            '<ul class="hguides">' + ''.join(f'<li><a href="{h}"><span class="hguide-f">{e(g)}</span><span class="hguide-t">{e(t)}</span></a></li>'
+                                             for g, h, t in rows) +
+            '</ul><p class="hsec-foot"><a class="hsec-more" href="guides/index.html">See all guides</a></p></div>')
+HOME_FAQS_SHOWN = 6
+_faq_top, _faq_rest = home_faqs[:HOME_FAQS_SHOWN], home_faqs[HOME_FAQS_SHOWN:]
 body = body_template('home.html',
     routes_attr=e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':'))),
     hero_eyebrow=e(f'Free practice for {_fields_phrase} licenses'),
-    path_cards=path_cards(''),
-    free_strip=_free_strip, exam_options=_exam_options, quick_picks=_quick_picks, top_cards=_top_cards, field_cards=_field_cards,
-    exam_pick=exam_pick, state_opts=state_opts,
-    other_option='' if ALL_LISTED else '<option value="other">My state is not listed</option>',
-    sample_tabs=sample_tabs, samples_html=samples_html,
-    step2='<span class="stepn" aria-hidden="true">2</span>' if len(LIVE_ENTRIES) > 1 else '',
-    state_law_all=home_state_strip(''),
-    testing_elsewhere_note='' if ALL_LISTED else '<p class="note">Testing somewhere else? More states are on the way. The general practice tests cover what every state' + "'" + 's exam has in common.</p>',
-    state_sub=('General questions plus that state' + "'" + 's insurance laws, each linked to its source.' +
-               (' Securities exams are national, so they have no state version.' if _sec_names else '')),
-    topics_scope='the ' + MAIN['name'].lower() + ' exam' if len(LIVE_ENTRIES) == 1 else 'each exam',
-    home_topic_links=home_topic_links, home_faqs_html=faq_html(home_faqs),
-    home_flashcards=(f'<p class="note">Prefer short cards? <a href="flashcards/index.html">Study with flashcards</a>, ' +
-                     ('print a <a href="cheat-sheets/index.html">one-page cheat sheet</a> ' if CHEAT_SHEETS else '') +
-                     f'or look a word up in the '
-                     f'<a href="glossary/index.html">glossary</a>.</p>' if FC_LIVE else ''),
-    home_guides=home_guides_block(),
-    home_author=('<section class="block home-author">' + author_box('', 64, 'Who built this',
+    hero_stats=hero_stats, free_strip=_free_strip, exam_options=_exam_options, quick_picks=_quick_picks,
+    dir_cards=_dir_cards, dir_state_note=_dir_state_note, path_tiles=_path_tiles, paths_soon=_paths_soon,
+    tool_tiles=_tool_tiles, sample_tabs=sample_tabs, samples_html=samples_html,
+    home_guides=home_guides_list(),
+    home_faqs_top=faq_html(_faq_top),
+    home_faqs_more=(f'<details class="faq-more"><summary>More questions ({len(_faq_rest)})</summary>'
+                    f'<div class="faq-grid">{faq_html(_faq_rest)}</div></details>') if _faq_rest else '',
+    home_author=('<section class="hsec home-author">' + author_box('', 64, 'Who built this',
         'I built Pass the License because good, free practice questions were hard to find when I was studying.', 'about.html#author') + '</section>') if AUTHOR_LIVE else '')
 _all_names = [x['name'] for x in LIVE_ENTRIES]
 FILES['index.html'] = page('index.html', ttl('Free Licensing Exam Practice Tests'),

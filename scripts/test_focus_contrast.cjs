@@ -64,12 +64,9 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     if(width===320){await focus('.menu-btn');await page.keyboard.press('Enter');}
     await focus('nav.main a');
     if(width===320){await focus('.menu-btn');await page.keyboard.press('Enter');}
-    // #1071: nothing is picked by default, so pick Life and Health first (its state step stays visible on ArrowRight)
-    await page.evaluate(()=>{const r=document.querySelector('.xpick input[value="life-health"]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));});
-    await focus('.xpick input:checked','.xpick input:checked + span');await shot('picker');
-    await page.keyboard.press('ArrowRight');
-    await focus('.state-pick select');
-    await focus('.state-pick .btn.go');
+    // #1393: the exam directory replaced the homepage picker (the picker is on the field pages).
+    await focus('.dir-row');await shot('directory');
+    await focus('.tool-tile');
     await focus('[data-sample]:not([hidden]) .choice');
     const wrong=await page.evaluate(()=>((()=>{const b=document.querySelector('[data-sample]:not([hidden])');return window.SAMPLE_QUESTIONS[b.getAttribute('data-sample')].a;})()+1)%4);
     await focus('[data-sample]:not([hidden]) [data-k="'+wrong+'"]');await page.keyboard.press('Enter');

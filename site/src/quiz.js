@@ -105,7 +105,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       box.appendChild(a);
       var all=document.createElement('a');all.className='btn ghost';all.href='progress.html';all.textContent='See all my progress';all.setAttribute('data-all-progress','');
       box.appendChild(all);box.hidden=false;
-      var band=box.closest('.home-welcome');if(band)band.hidden=false;
+      var band=box.closest('.home-welcome');if(band){band.hidden=false;var intro=document.querySelector('[data-home-intro]');if(intro)intro.hidden=true;}
     };
     document.head.appendChild(script);
   }
@@ -1198,7 +1198,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     tabs.forEach(function(b,i){b.addEventListener('click',function(){show(i);});});
     // Issue #1071: open on the field of the visitor's last-used exam, else rotate by day so no field always leads.
     var start=Math.floor(Date.now()/864e5)%tabs.length;
-    try{var last=JSON.parse(localStorage.getItem('ptl-last-exam')||'null'),pick=document.querySelector('[data-state-pick]'),
+    try{var last=JSON.parse(localStorage.getItem('ptl-last-exam')||'null'),pick=document.querySelector('[data-routes]'),
       routes=JSON.parse((pick&&pick.getAttribute('data-routes'))||'{}'),path=last&&typeof last.path==='string'?last.path.replace(/\.html$/,'').replace(/\/$/,''):'';
       Object.keys(routes).some(function(k){var x=routes[k];if(x.test===path||Object.keys(x.states||{}).some(function(c){return x.states[c]===path;})){
         tabs.forEach(function(t,i){if(t.getAttribute('data-field')===x.field)start=i;});return true;}return false;});}catch(_){}
