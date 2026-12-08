@@ -734,6 +734,13 @@ details.secondary>:last-child{margin-bottom:18px}
 .guide .kicker{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--hl)}
 .guide .mast h1{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;font-size:clamp(28px,4.4vw,40px);line-height:1.12;max-width:22ch;color:#fff}
 .guide .mast h1 .mk{color:var(--hl)}
+/* Issue #1417: a lighter guide masthead in light mode (a pale band with a navy title, the dotted corner kept);
+   dark mode keeps the navy box. */
+:root:not([data-theme="dark"]) .guide .mast{background:#f2f4fd;color:var(--ink);border:1px solid var(--line-strong)}
+:root:not([data-theme="dark"]) .guide .mast::after{background-image:radial-gradient(circle,transparent 5.2px,rgba(29,43,107,.16) 5.6px,rgba(29,43,107,.16) 6.6px,transparent 7px)}
+:root:not([data-theme="dark"]) .guide .kicker{color:var(--navy-2)}
+:root:not([data-theme="dark"]) .guide .mast h1{color:var(--ink)}
+:root:not([data-theme="dark"]) .guide .mast h1 .mk{color:var(--navy-2)}
 .timeline{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:16px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.18)}
 .timeline .lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
 .timeline ol{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0}
@@ -755,7 +762,7 @@ details.secondary>:last-child{margin-bottom:18px}
 .guide-text ul,.guide-text ol{padding-left:22px;margin:0 0 14px}
 .guide-text li{margin:0 0 6px}
 .guide-text .lede{font-size:19px}
-.guide-text .lede::first-letter{float:left;font-family:var(--serif);font-weight:700;font-size:64px;line-height:.82;color:var(--navy-2);margin:7px 10px 0 0}
+.guide-text .lede::first-letter{float:left;font-family:var(--serif);font-weight:700;font-size:52px;line-height:.86;color:var(--navy-2);margin:6px 8px 0 0}  /* smaller first letter (#1417) */
 :root[data-theme="dark"] .guide-text .lede::first-letter{color:var(--hl)}
 .guide-text .note{background:var(--wash);border-left:5px solid var(--navy);border-radius:0 12px 12px 0;padding:12px 16px;margin:18px 0}
 .guide-text .note p{margin:0}

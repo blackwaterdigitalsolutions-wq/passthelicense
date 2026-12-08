@@ -7,7 +7,7 @@ updated: 2026-12-05
 summary: How the Series 24 (General Securities Principal) compares with the Series 9 and 10 (General Securities Sales Supervisor), and where the Series 4 and Series 53 fit.
 description: Series 24 or Series 9 and 10? Compare the FINRA principal exams on questions, time, passing score, fees and corequisites, and who each one is for.
 quick: The Series 24 qualifies you as a General Securities Principal and covers the broker-dealer's general securities business. The Series 9 and 10 are a pair of exams for a sales supervisor, such as a branch manager, and you must pass both. FINRA says the Series 24 does not cover municipal securities or options. All of these need the SIE and the Series 7 first, and a firm to sponsor you.
-cover: photo
+cover: compare
 short: Series 24 vs 9 and 10
 related: which-securities-exam, sie-vs-series-6, how-to-get-securities-registered
 ---

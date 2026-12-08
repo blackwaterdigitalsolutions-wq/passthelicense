@@ -132,6 +132,34 @@ def _book():
             f'<path d="M214 146l0-34 11 8 11-8v34z" fill="{YELLOW}" stroke="{INK}" stroke-width="2.4" stroke-linejoin="round"/>')
 
 
+@_kind
+def _compare():
+    """Which exam do you need: two exam cards side by side, arrows between them, the chosen one ticked (#1417)."""
+    def card(x, chosen):
+        lines = ''.join(f'<rect x="{x + 16}" y="{y}" width="{w}" height="7" rx="3.5" fill="{PALE}"/>'
+                        for y, w in [(78, 54), (94, 44), (110, 50), (126, 36)])
+        head = f'<path d="M{x} 46a10 10 0 0 1 10-10h66a10 10 0 0 1 10 10v16h-86z" fill="{YELLOW if chosen else MID}"/>'
+        return (f'<rect x="{x}" y="36" width="86" height="112" rx="10" fill="{PAPER}"/>{head}'
+                f'<rect x="{x + 16}" y="47" width="36" height="7" rx="3.5" fill="{INK}" opacity=".8"/>{lines}')
+    arrows = (f'<path d="M150 80h20m-6-6 6 6-6 6" fill="none" stroke="{YELLOW}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+              f'<path d="M170 104h-20m6-6-6 6 6 6" fill="none" stroke="{YELLOW}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
+    tick = (f'<circle cx="246" cy="146" r="17" fill="{YELLOW}" stroke="{INK}" stroke-width="2.5"/>'
+            f'<path d="M238 146l5.5 6 10.5-12" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
+    return card(58, False) + card(176, True) + arrows + tick
+
+
+@_kind
+def _steps():
+    """Step by step: a checklist with the first steps ticked (#1417)."""
+    rows = ''
+    for i, y in enumerate((52, 84, 116, 148)):
+        done = i < 2
+        box = (f'<rect x="{104}" y="{y - 11}" width="22" height="22" rx="6" fill="{YELLOW if done else PAPER}" stroke="{INK if done else MID}" stroke-width="2.4"/>')
+        mark = (f'<path d="M109 {y}l4 4.5 8-9" fill="none" stroke="{INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' if done else '')
+        rows += box + mark + f'<rect x="138" y="{y - 4}" width="{(78, 62, 70, 52)[i]}" height="8" rx="4" fill="{PALE}"/>'
+    return f'<rect x="84" y="22" width="152" height="148" rx="12" fill="{PAPER}"/>{rows}'
+
+
 STEP_KIND = {1: 'calendar', 2: 'examday', 3: 'report', 4: 'retry'}
 STAGE_KIND = {'Getting started': 'book', 'Studying': 'book', 'Exam week': 'calendar', 'After the exam': 'retry'}
 
@@ -167,7 +195,7 @@ def kind_for(g):
 
 
 def thumb(kind, fit='slice'):
-    """Inline SVG for a kind: calendar, examday, report, retry, rules, practice, book or photo.
+    """Inline SVG for a kind: calendar, examday, report, retry, rules, practice, book, compare, steps or photo.
     fit='slice' fills the box (cards on the index); fit='meet' shows the whole picture
     in a small or narrow box (next and related cards)."""
     return _frame(KINDS[kind](), fit)

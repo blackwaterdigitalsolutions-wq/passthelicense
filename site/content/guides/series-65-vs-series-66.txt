@@ -7,7 +7,7 @@ updated: 2026-11-27
 summary: How the Series 65 and Series 66 compare on length, passing score, fees and content, and which one fits the work you do.
 description: Series 65 or Series 66? How the NASAA exams compare on questions, time, passing score and fees, what each covers, and why the 66 comes with the Series 7.
 quick: The Series 65 is the standalone exam for investment adviser representatives. The Series 66 covers both investment adviser and broker-dealer state law in one shorter exam, but the Series 7 is a corequisite and the Series 7 needs a firm to sponsor you. If you only give advice, the Series 65 is usually the simpler path. If you will also sell securities through a firm, the Series 66 may fit better.
-cover: photo
+cover: compare
 short: Series 65 vs Series 66
 related: sie-vs-series-6
 ---
