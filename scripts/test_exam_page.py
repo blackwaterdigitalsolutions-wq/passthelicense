@@ -27,6 +27,10 @@ def build(target, live):
     reg['fields'].append({'slug': 'aviation', 'name': 'Aviation', 'icon': 'plane', 'credential': None, 'note': 'National exams'})
     if not any(f['slug'] == 'transportation' for f in reg['fields']):  # real since the driver permit setup (#1163)
         reg['fields'].append({'slug': 'transportation', 'name': 'Transportation', 'icon': 'truck', 'credential': None, 'note': 'Every state'})
+    for x in reg['exams']:  # real registry banks would be read as legacy insurance rows once their exams are replaced
+        for bank in (x['bank'], x.get('state_bank')):
+            if bank:
+                (target / 'site/data' / bank).unlink(missing_ok=True)
     reg['exams'] = [
         {'slug': 'part-107', 'field': 'aviation', 'name': 'FAA Part 107', 'desc': 'Remote pilot certificate.', 'kind': 'national',
          'prefix': 'P107', 'bank': 'P107_Bank.csv', 'live': live,

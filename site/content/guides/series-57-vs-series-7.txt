@@ -1,0 +1,74 @@
+title: Series 57 vs Series 7: Which Exam Does a Trader Need? | Pass the License
+h1: Series 57 vs Series 7: Which Exam Does a Trader Need?
+mark: Which Exam Does a Trader Need?
+stage: Getting started
+order: 8
+updated: 2026-12-07
+summary: How the Series 57 (Securities Trader) compares with the Series 7 (General Securities Representative), and where the Series 24 fits for a trader moving into a principal role.
+description: Series 57 or Series 7? Compare the FINRA exams on questions, time, passing score, fees and corequisites, and see which one a trading role needs.
+quick: The Series 57 qualifies you as a Securities Trader: FINRA lists NASDAQ and OTC equity trading and proprietary trading. The Series 7 qualifies you to solicit, buy and sell all securities products for customers. Both need the SIE as a corequisite and a sponsoring firm. A trader who later supervises other traders can pair the Series 57 with the Series 24 for the Securities Trader Principal registration.
+cover: photo
+short: Series 57 vs Series 7
+related: which-securities-exam, series-24-vs-series-9-and-10, how-to-get-securities-registered
+---
+If you are headed for a trading desk, you will hear about two FINRA exams: the Series 57 and the Series 7. They lead to different registrations and test different things. This guide lays out how they compare, so you can ask your firm the right question.
+
+## The short version
+
+- **The Series 57** is the Securities Trader exam. FINRA says it covers the critical functions of an entry-level securities trader, and lists NASDAQ equity trading, OTC equity trading and proprietary trading as the activities it permits.
+- **The Series 7** is the General Securities Representative exam. FINRA says a candidate who passes it is qualified for the solicitation, purchase and sale of all securities products.
+- **Both need the SIE.** FINRA lists the SIE as the corequisite for each. You must pass the SIE and the Series 57 for the Securities Trader registration, or the SIE and the Series 7 for the General Securities Representative registration.
+- **Both need a firm.** You must be associated with and sponsored by a FINRA member firm or another applicable SRO member firm to sit for either exam.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>Series 57</th><th>Series 7</th></tr>
+<tr><td>Items</td><td>50 scored, plus 5 unscored</td><td>125</td></tr>
+<tr><td>Time</td><td>1 hr 45 min</td><td>3 hr 45 min</td></tr>
+<tr><td>Passing score</td><td>70</td><td>72</td></tr>
+<tr><td>Fee</td><td>$105</td><td>$395</td></tr>
+<tr><td>Corequisite</td><td>SIE</td><td>SIE</td></tr>
+</table>
+@@
+From FINRA's exam pages and the Series 57 content outline, checked December 2026. Fees and rules can change, so confirm on FINRA before you register.
+:::
+
+## What each exam covers
+
+FINRA's content outline splits the Series 57 into two functions:
+
+- Trading activities (41 items): market making, order types, market access, clearly erroneous trades, trading systems, prohibited trading, quotes and halts, new offerings, penny stocks, options, short sales, best execution and Regulation NMS.
+- Books and records, trade reporting, and clearance and settlement (9 items): trade reporting, large trader and audit trail reporting, records, confirmations and settlement.
+
+The Series 7 is about working with customers. It covers finding business, opening accounts, recommending products and handling customer orders across stocks, bonds, funds, options and more.
+
+## How they differ
+
+The Series 57 is built around the trading desk: how orders are entered, executed, quoted, reported and settled, and what a trader may not do. The Series 7 is built around the customer relationship: suitability, accounts and the full range of products a representative sells.
+
+The exams do not substitute for each other. FINRA ties the Securities Trader registration to the Series 57, and the General Securities Representative registration to the Series 7. Some people hold both because their job touches both the desk and customers.
+
+## Where the Series 24 fits
+
+If you move up to supervising traders, look at the Series 24. FINRA's Series 24 page lists the SIE plus the Series 57 as one of its corequisite paths. That combination leads to the Securities Trader Principal registration. The SIE plus the Series 7 path leads to the General Securities Principal registration instead. Our [Series 24 vs Series 9 and 10 guide](/guides/series-24-vs-series-9-and-10) explains the principal exams.
+
+## Who needs which
+
+- **You will trade equities for the firm's own account or make markets.** Ask about the Series 57.
+- **You will work with retail or institutional customers and recommend securities.** Ask about the Series 7.
+- **You will do both.** Ask whether your firm wants you to hold both registrations.
+- **You will supervise traders.** Ask about the Series 24 with the Series 57.
+- **You are not sure.** Your firm's compliance department knows which registrations your role needs. Ask them before you pay for an exam.
+
+> **Bottom line.** The Series 57 is the trader's exam and the Series 7 is the customer-facing representative's exam. Both start with the SIE, both need a sponsoring firm, and your role decides which you need.
+
+## Next steps
+
+- Try a free [Series 57 practice test](/series-57-practice-test) or [Series 7 practice test](/series-7-practice-test).
+- If you have not taken the SIE yet, read [which securities exam you need](/guides/which-securities-exam).
+- To see how a FINRA registration works from start to finish, read [how to get securities registered](/guides/how-to-get-securities-registered).
+
+## Sources
+
+All exam facts are from FINRA: the [Series 57 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series57), the [Series 57 content outline](https://www.finra.org/sites/default/files/Series_57_Outline.pdf), the [Series 7 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series7) and the [Series 24 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series24). Checked December 2026.

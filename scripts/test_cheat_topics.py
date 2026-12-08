@@ -101,7 +101,7 @@ class Build(unittest.TestCase):
         hub = (self.dist / 'cheat-sheets/index.html').read_text()
         pages = []
         for slug, t in data.items():
-            if slug.startswith('_') or t['exam'] == 'real-estate': continue  # real estate is checked in test_re.py (#919)
+            if slug.startswith('_') or t['exam'] in ('real-estate', 'series-57'): continue  # hidden until launch: real estate #919 (test_re.py), Series 57 #1346 (test_s57.py)
             pages.append((slug, t))
             pages += [(x + slug[len(t['exam']):], dict(t, exam=x)) for x in t.get('also', [])]
         self.assertGreaterEqual(len(pages), 15)

@@ -282,6 +282,15 @@ def load(content_dir, data_dir, credential_keys):
     groups = {}  # prefix -> [bank_section, ...] for exams that share a bank (#1348)
     for x in reg.get('exams', []):
         groups.setdefault(x.get('prefix'), []).append(x.get('bank_section'))
+    # Check the shared-bank setup before any rows load: with a sibling's bank_section missing or doubled,
+    # its rows would otherwise stop the build as a bad Section in another exam and hide the real mistake.
+    for pre in groups:
+        grp = [x for x in reg.get('exams', []) if x.get('prefix') == pre]
+        if not pre or len(grp) == 1:
+            continue  # a missing prefix is reported per exam below
+        secs = groups[pre]
+        if None in secs or len(set(secs)) != len(secs) or len({x.get('bank') for x in grp}) != 1:
+            _fail(f'two exams share a prefix ({pre}): only exams with their own bank_section in one shared bank may')
     exams, xseen = [], set()
     for x in reg.get('exams', []):
         for k in ('slug', 'field', 'name', 'desc', 'kind', 'prefix', 'bank', 'facts', 'source_url'):
@@ -330,13 +339,6 @@ def load(content_dir, data_dir, credential_keys):
         if x['live'] and not x['qs']:
             _fail(f'exam {x["slug"]}: live but its bank {x["bank"]} has no questions')
         exams.append(x)
-    for pre in {x['prefix'] for x in exams}:
-        grp = [x for x in exams if x['prefix'] == pre]
-        if len(grp) == 1:
-            continue
-        secs = [x.get('bank_section') for x in grp]
-        if None in secs or len(set(secs)) != len(secs) or len({x['bank'] for x in grp}) != 1:
-            _fail(f'two exams share a prefix ({pre}): only exams with their own bank_section in one shared bank may')
     by_slug = {x['slug']: x for x in exams}
     families, fseen, member = [], set(), {}
     for fam in reg.get('families', []):

@@ -733,5 +733,66 @@
         ["FC-DP-079", "Mile marker; miles start at zero at the south or west state line."]
       ]]
     ]
+  },
+  "series-57-clocks": {
+    "exam": "series-57",
+    "title": "Trading clocks and limits",
+    "blurb": "The deadlines and numbers a trader works against: trade reporting and audit trail times, settlement and close-outs, halts and price tests, and limits on capital, ticks and options.",
+    "figures": [
+      {"type": "table", "title": "Reporting deadlines", "span": 2, "head": ["Event", "Deadline"],
+        "rows": [
+          ["OTC equity trade, normal market hours", "No later than 10 seconds after execution"],
+          ["Trade from 8:00 p.m. to midnight, or on a weekend", "By 8:15 a.m. ET next business day, as/of"],
+          ["CAT order events", "By 8:00 a.m. ET on the next trading day"],
+          ["CAT business clocks", "Within 50 milliseconds of NIST time"],
+          ["Order routing report", "Quarterly, within one month after quarter end"]
+        ], "cards": ["FC-SEC-753", "FC-SEC-879", "FC-SEC-755", "FC-SEC-882", "FC-SEC-749"]},
+      {"type": "table", "title": "Settlement and close-outs", "span": 2, "head": ["Situation", "Deadline"],
+        "rows": [
+          ["Standard settlement", "Next business day after the trade (T+1)"],
+          ["Short sale fail to deliver", "By the open on the settlement day after settlement date"],
+          ["Long sale or market maker fail", "By the open on the third settlement day after settlement date"],
+          ["Rule 144 restricted stock fail", "By the open on the 35th calendar day after the trade"],
+          ["Buy-in", "No sooner than the third business day after delivery was due"],
+          ["Buy-in notice", "By 12:00 noon ET, two business days before the buy-in"]
+        ], "cards": ["FC-SEC-203", "FC-SEC-743", "FC-SEC-744", "FC-SEC-887", "FC-SEC-886", "FC-SEC-885", "FC-SEC-761"]},
+      {"type": "table", "title": "Halts and price tests", "span": 2, "head": ["Trigger", "What happens"],
+        "rows": [
+          ["S&P 500 down 7% or 13% before 3:25 p.m.", "Market-wide halt for 15 minutes"],
+          ["S&P 500 down 20%", "Trading stops for the day"],
+          ["Stock at its LULD band for 15 seconds", "Five-minute trading pause"],
+          ["Stock down 10% from the prior close", "No shorts at or below the national best bid, that day and the next"],
+          ["Erroneous trades in 20 or more securities within five minutes", "Trades 30% or more from the reference price are broken"]
+        ], "cards": ["FC-SEC-841", "FC-SEC-842", "FC-SEC-745", "FC-SEC-824"]},
+      {"type": "table", "title": "Limits and sizes", "span": 2, "head": ["Item", "Number"],
+        "rows": [
+          ["Market maker net capital", "$2,500 per security ($1,000 if $5 or less), up to $1,000,000"],
+          ["Qualified block positioner", "$1,000,000 net capital; blocks of $200,000 or more"],
+          ["NMS tick size", "$0.01, or $0.005 if the spread averaged $0.015 or less; $0.0001 under $1.00"],
+          ["Access fee cap, $1.00 or more", "$0.001 per share"],
+          ["Option position limit tiers", "25,000 to 250,000 contracts"],
+          ["Expiring option exercise decision", "5:30 p.m. ET; contrary advice until 7:30 p.m. ET"]
+        ], "cards": ["FC-SEC-808", "FC-SEC-807", "FC-SEC-876", "FC-SEC-844", "FC-SEC-861", "FC-SEC-865"]}
+    ],
+    "sections": [
+      ["Order types", [
+        ["FC-SEC-230", "Prompt execution at the best price; no price guarantee."],
+        ["FC-SEC-231", "Buy at the limit or lower, sell at the limit or higher."],
+        ["FC-SEC-816", "All now or nothing."],
+        ["FC-SEC-818", "Must fill at the closing price; the rest is canceled."]
+      ]],
+      ["Who reports", [
+        ["FC-SEC-877", "Executing party reports; with a customer, the member does."],
+        ["FC-SEC-878", "Both could execute, as on a phone trade: the sell side reports."],
+        ["FC-SEC-880", "Trades past the daily or monthly level make you a large trader."],
+        ["FC-SEC-881", "Filed with the SEC; gives an ID to share with your brokers."]
+      ]],
+      ["Options limits", [
+        ["FC-SEC-862", "Long calls count with short puts; short calls with long puts."],
+        ["FC-SEC-863", "No exercising past the position limit in five business days."],
+        ["FC-SEC-864", "Report accounts with 200 or more contracts by the next business day."],
+        ["FC-SEC-866", "Assignments go out first in-first out or at random."]
+      ]]
+    ]
   }
 }
