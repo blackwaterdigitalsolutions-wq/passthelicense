@@ -441,8 +441,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         h+=seg('content','Questions from',[['mix','General + '+sn+' law'],['state',sn+' law only',sc+' questions'],['general','General only',GEN.length+' questions']]);
       }
       if(presentLines.length>1){
-        var ll=[['all',presentLines.join(' and '),lineCount('all')+' general questions']];
-        presentLines.forEach(function(l){ll.push([l,l+' only',lineCount(l)+' general questions']);});
+        // Registry state pages (#1386): lines are "General" and "<State> law" — the combined
+        // count is a mixed total, not general questions, and a law line's count is law questions.
+        var isLaw=function(l){return / law$/.test(l);};
+        var hasLaw=presentLines.some(isLaw);
+        var ll=[['all',presentLines.join(' and '),lineCount('all')+(hasLaw?' questions':' general questions')]];
+        presentLines.forEach(function(l){ll.push([l,l+' only',lineCount(l)+(isLaw(l)?' law questions':' general questions')]);});
         h+='<div data-wrap="line">'+seg('line','Exam',ll)+'</div>';
       }
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
