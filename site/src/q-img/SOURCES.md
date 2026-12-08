@@ -97,3 +97,31 @@ https://mutcd.fhwa.dot.gov/knowledge/faqs/faq_general.htm). Caveats from researc
 | wrong-way.svg | R5-1a | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R05-01a Wrong Way 30x18.svg |
 | yield-ahead.svg | W3-2 | 2024_SHS_Release_4-Regulatory_Warning_TTC_School_Signs_Vector_Graphics.zip: W03-02 Yield Ahead 30x30.svg |
 | yield-sign.svg | R1-2 | 2024_SHS_Release_3-Regulatory_Warning_TTC_School_Signs_Vector_Graphics_1-of-2.zip: R01-02 Yield 18x18x18.svg |
+
+## CDL drawings (#1349)
+Our own simplified drawings for the CDL tests, made in code (no AAMVA manual figures traced or copied).
+Text uses the reader's own sans-serif system font, not a licensed highway font.
+
+| File | Drawn from |
+|---|---|
+| placard-explosives-1-1.svg | 49 CFR 172.522 (EXPLOSIVES 1.1, hazard word left off) |
+| placard-flammable-gas.svg | 49 CFR 172.532 (FLAMMABLE GAS, Division 2.1) |
+| placard-non-flammable-gas.svg | 49 CFR 172.528 (NON-FLAMMABLE GAS, Division 2.2) |
+| placard-poison-gas.svg | 49 CFR 172.540 (POISON GAS, Division 2.3) |
+| placard-flammable.svg | 49 CFR 172.542 (FLAMMABLE, Class 3) |
+| placard-flammable-solid.svg | 49 CFR 172.546 (FLAMMABLE SOLID, Division 4.1) |
+| placard-dangerous-when-wet.svg | 49 CFR 172.548 (DANGEROUS WHEN WET, Division 4.3) |
+| placard-oxidizer.svg | 49 CFR 172.550 (OXIDIZER, Division 5.1) |
+| placard-poison.svg | 49 CFR 172.554 (POISON, Division 6.1) |
+| placard-radioactive.svg | 49 CFR 172.556 (RADIOACTIVE, Class 7; the word is required) |
+| placard-corrosive.svg | 49 CFR 172.558 (CORROSIVE, Class 8) |
+| placard-class-9.svg | 49 CFR 172.560 (CLASS 9) |
+| placard-dangerous.svg | 49 CFR 172.521 (DANGEROUS; the word is required) |
+| cdl-vehicle-tractor-trailer.svg | Generic combination vehicle side view (49 CFR 383.91 Group A) |
+| cdl-vehicle-straight-truck.svg | Generic straight truck side view (49 CFR 383.91 Group B) |
+| cdl-vehicle-passenger-van.svg | Generic passenger van side view (49 CFR 383.91 Group C) |
+| air-pressure-gauge.svg | Generic 0-150 psi supply pressure gauge (CDL Manual 5.1.9) |
+| air-pressure-low-warning.svg | Same gauge reading low with a lit red warning lamp (CDL Manual 5.1.11) |
+
+Placards leave off the hazard word except where it is required (RADIOACTIVE, DANGEROUS), so questions
+can ask what the colors, symbol and class number mean. Hazard words are optional on the others (49 CFR 172.519).
