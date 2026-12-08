@@ -48,7 +48,7 @@ function ratio(a,b){const x=[luminance(a),luminance(b)].sort((a,b)=>b-a);return 
     const css=document.querySelector('link[href*="/site.css"]');
     return !!(script.compareDocumentPosition(css)&Node.DOCUMENT_POSITION_FOLLOWING);
   }),true,'theme script runs before stylesheet and first paint');
-  const openAppearance=async()=>{if(!await page.locator('.appearance-nav').evaluate(el=>el.open))await page.locator('.appearance-nav > summary').click();};
+  const openAppearance=async()=>{await page.locator('footer #theme-choice').scrollIntoViewIfNeeded();};  // the theme picker lives in the footer (#1414)
   // A native select can be changed from the keyboard and saves the choice.
   await page.locator('.menu-btn').focus();await page.keyboard.press('Enter');
   await openAppearance();await page.locator('#theme-choice').focus();

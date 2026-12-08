@@ -677,16 +677,20 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     canon = SITE + '/' + ('' if path == 'index.html' else path[:-10] if path.endswith('/index.html') else path[:-5])
     def nav_link(h, t):
         return f'<a href="{p}{h}"' + (' aria-current="page"' if h == active or h == path else '') + f'>{t}</a>'
-    _sn = study_nav()
-    study_current = active in dict(_sn) or path == RETAKE_PAGE or path.startswith(('guides/', 'flashcards/', 'glossary/', 'cheat-sheets/'))
-    nav = (nav_link(PATHS_INDEX, 'Paths') if PATHS else '') + nav_link('exams.html', 'Exams')
+    # Issue #1414: Exams, Career paths, Study tools, Guides (plus the state button); States lives in the footer.
+    _sn = [(h, t) for h, t in study_nav() if h != 'guides/index.html']
+    guides_current = path.startswith('guides/') and path != LICENSED_PAGE
+    study_current = (active in dict(_sn) or path == RETAKE_PAGE or path == LICENSED_PAGE
+                     or path.startswith(('flashcards/', 'glossary/', 'cheat-sheets/')))
+    nav = nav_link('exams.html', 'Exams') + (nav_link(PATHS_INDEX, 'Career paths') if PATHS else '')
     nav += ('<details class="nav-group study-nav"><summary' + (' class="section-current"' if study_current else '') +
-            '>Study</summary><div class="nav-panel">' + ''.join(nav_link(h, t) for h, t in _sn) + '</div></details>')
-    nav += nav_link('states.html', 'States')
-    # with more than one exam live, "Practice now" opens the homepage exam picker
-    # (issue #231: "#start" alone resolved to a fragment on the current page for
-    # root-level pages; "index.html#start" lets clean_links rewrite it to /#start)
-    nav += f'<a class="cta" href="{p}{MAIN["page"] if len(EXAMS) == 1 else "index.html#start"}">Practice now</a>'
+            '>Study tools</summary><div class="nav-panel">' + ''.join(nav_link(h, t) for h, t in _sn) + '</div></details>')
+    if GUIDES_LIVE:
+        nav += f'<a href="{p}guides/index.html"' + (' aria-current="page"' if path == 'guides/index.html' else
+                                                     ' class="section-current"' if guides_current else '') + '>Guides</a>'
+    # "Back to practice" shows only for a returning visitor with a test to go back to (theme.js fills it in, #1414);
+    # new visitors start from the homepage exam directory or Exams.
+    nav += f'<a class="cta" href="{p}index.html#start" hidden>Back to practice</a>'
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=True)}</script>' for s in (schema or []))
     securities_links = ''.join(f'<a href="{p}{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES)
     col_tests = ''.join(f'<a href="{p}{x["page"]}">{e(x["name"])}</a>' + ''.join(f'<a href="{p}{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()) for x in EXAMS) + securities_links
