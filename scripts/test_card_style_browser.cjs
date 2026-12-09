@@ -8,7 +8,8 @@ const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname),'Local build only.');
 const pages=['/index.html','/exams.html','/sie-practice-test.html','/life-health-practice-test.html',
   '/states/texas-life-and-health-practice-exam.html','/flashcards/index.html','/flashcards/life-health.html',
-  '/guides/index.html','/topics.html','/paths/index.html','/paths/insurance-agent.html','/glossary/index.html','/cheat-sheets/index.html'];
+  '/guides/index.html','/topics.html','/paths/index.html','/paths/insurance-agent.html','/glossary/index.html','/cheat-sheets/index.html',
+  '/insurance.html','/transportation.html'];  // field pages with the state picker
 const exempt='.btn, .fc-btn, .fc-pick-body, .xpick span, header.top, header.top *, .ptl-pop, .guide-text *';
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox','--disable-gpu','--no-zygote','--single-process']});
