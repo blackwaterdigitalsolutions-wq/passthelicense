@@ -4,7 +4,7 @@
       <p class="eyebrow">{hero_eyebrow}</p>
       <h1>Free practice tests for your licensing exam</h1>
       <p class="lede">Exam-style questions with a plain-English explanation for every answer. No sign-up.</p>
-      <form class="exam-find" role="search" action="exams.html" data-exam-find aria-label="Find your exam">
+      <form class="exam-find" role="search" action="exams.html" data-exam-find data-search="{search_attr}" aria-label="Find your exam">
         <label for="find-exam" class="sr-only">Find your exam</label>
         <input id="find-exam" name="q" type="search" list="exam-list" autocomplete="off" placeholder="Find your exam, like Series 7 or Life and Health">
         <datalist id="exam-list">{exam_options}</datalist>
@@ -23,7 +23,6 @@
   </div>
 </section>
 <div class="wrap home-v3">
-  <div class="ad-slot" data-ad="home-top"></div>
   <section class="hsec home-dir" id="start" data-routes="{routes_attr}" aria-labelledby="dir-h">
     <div class="hsec-head">
       <div><h2 id="dir-h">Find your exam</h2><p class="sub">Pick a field, then your exam. State exams open the state you chose.</p></div>
@@ -32,6 +31,7 @@
     <div class="dir-grid">{dir_cards}</div>
     {dir_state_note}
   </section>
+  <div class="ad-slot" data-ad="home-top"></div>
   <section class="hsec home-paths" id="paths" aria-labelledby="paths-h">
     <div class="hsec-head">
       <div><h2 id="paths-h">Not sure which exam you need?</h2><p class="sub">Start from the job you want. We show which exams to take, in order.</p></div>

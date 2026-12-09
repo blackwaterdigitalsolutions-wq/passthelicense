@@ -1,0 +1,18 @@
+{
+  "_note": "Home page exam search: other words people type for each exam (key = exam slug) or field page (key = field slug). Lower case, plain ASCII. A key that is not live is skipped.",
+  "life-health": ["life and health insurance", "l&h", "lh", "accident and health", "a&h", "life accident and health", "insurance producer", "producer exam"],
+  "property-casualty": ["p&c", "p and c", "pc", "property casualty", "property and casualty insurance", "home and auto insurance"],
+  "sie": ["securities industry essentials", "finra sie"],
+  "series-6": ["s6", "series six", "investment company representative", "mutual funds license"],
+  "series-7": ["s7", "series seven", "general securities representative", "stockbroker", "stock broker"],
+  "series-63": ["s63", "uniform securities agent"],
+  "series-65": ["s65", "investment adviser", "investment advisor", "ria"],
+  "series-66": ["s66", "uniform combined state law"],
+  "series-24": ["s24", "general securities principal"],
+  "series-57": ["s57", "securities trader"],
+  "real-estate": ["realtor", "real estate agent", "real estate salesperson", "real estate sales agent", "salesperson"],
+  "drivers-permit": ["dmv", "drivers permit", "driver permit", "learners permit", "learner permit", "permit", "drivers license", "driver license", "drivers ed", "driving test", "written driving test", "road signs"],
+  "insurance": ["insurance", "insurance license", "insurance agent"],
+  "securities": ["securities", "finra", "securities license", "stock license"],
+  "transportation": ["transportation", "driving"]
+}
