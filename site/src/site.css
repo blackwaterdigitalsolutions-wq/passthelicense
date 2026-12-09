@@ -120,11 +120,11 @@ nav.main .nav-panel a{display:block;padding:10px 12px}
 .hero{background:var(--navy);color:var(--on-navy);padding:52px 0 58px}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
 @media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}.sample-wrap{margin-top:0}}
-@media (max-width:420px){.hero{padding:30px 0 40px}.hero .lede{font-size:17px;margin:12px 0 20px}.state-pick h2{font-size:21px;margin-bottom:12px}.state-pick{padding:18px 14px 16px}.state-pick .btn.go{flex-basis:100%}}
+@media (max-width:420px){.hero{padding:30px 0 40px}.hero .lede{font-size:17px;margin:12px 0 20px}.state-pick h2{font-size:21px;margin-bottom:12px}.state-pick{padding:18px 14px 16px;box-shadow:4px 4px 0 rgba(0,0,0,.28)}.state-pick .btn.go{flex-basis:100%}}
 .hero h1{font-size:clamp(34px,5.2vw,54px);max-width:14ch}
 .hero .lede{color:var(--on-navy-muted);font-size:19px;margin:16px 0 24px;max-width:40ch}
 /* issue #243: the picker is the primary action, so it sits in its own panel; the sample is secondary */
-.state-pick{background:var(--navy-2);border:1px solid var(--line-strong);border-radius:16px;padding:22px 22px 20px}  /* flat card (#1391 follow-up) */
+.state-pick{background:var(--navy-2);border:2px solid var(--hl);border-radius:16px;padding:22px 22px 20px;box-shadow:6px 6px 0 rgba(0,0,0,.28)}
 .state-pick h2{font-size:24px;margin:0 0 16px;color:#fff}
 .stepn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--hl);color:#141b3d;font-size:14px;line-height:1;flex:none}
 .state-pick > label{display:flex;align-items:center;font-weight:700;margin-bottom:8px}
@@ -224,7 +224,7 @@ nav.main .nav-panel a{display:block;padding:10px 12px}
 :root:not([data-theme="dark"]) .hero{background:radial-gradient(circle at 92% 8%,rgba(255,225,77,.55) 0,rgba(255,225,77,0) 42%),linear-gradient(165deg,#f4f6ff 0%,#e3e9fb 100%);color:var(--ink);border-bottom:2px solid var(--ink)}
 :root:not([data-theme="dark"]) .hero .lede,:root:not([data-theme="dark"]) .hero .small,:root:not([data-theme="dark"]) .sample-h{color:var(--muted)}
 :root:not([data-theme="dark"]) .hero .small a{color:var(--link)}
-:root:not([data-theme="dark"]) .state-pick{background:var(--paper)}
+:root:not([data-theme="dark"]) .state-pick{background:#fff;border-color:var(--ink);box-shadow:6px 6px 0 var(--navy)}
 :root:not([data-theme="dark"]) .state-pick h2,:root:not([data-theme="dark"]) .pick-note{color:var(--ink)}
 :root:not([data-theme="dark"]) .state-pick select{border-color:var(--ink);background:var(--paper)}
 :root:not([data-theme="dark"]) .xpick .opts input:not(:checked) + span{border-color:var(--line-strong);color:var(--ink);background:var(--paper)}
@@ -1449,7 +1449,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
    print uses the sheet's navy and yellow (hex with !important, like the rest of the printed sheet). */
 .cs-figs{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 26px}
 @media (min-width:700px){.cs-figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.cs-figs{grid-template-columns:repeat(3,minmax(0,1fr))}.cs-fig.fig-span2{grid-column:span 2}}
+@media (min-width:1000px){.cs-figs{grid-template-columns:repeat(3,minmax(0,1fr))}.cs-fig.fig-span2{grid-column:span 2}.cs-fig.fig-span3{grid-column:1 / -1}}
 .cs-fig{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);min-width:0}
 .cs-fig h3{font-size:17px;margin:0 0 8px}
 .cs-fig figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
@@ -1478,6 +1478,11 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .fig-table tbody th{color:var(--navy-2);white-space:nowrap}
 :root[data-theme="dark"] .fig-table tbody th{color:var(--hl)}
 .fig-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+/* card pictures in a topic sheet figure, such as hazmat placards (#1376); a white plate keeps them readable in dark mode */
+.fig-imgs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.fig-imgs li{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:12px;line-height:1.25}
+.fig-imgs img{display:block;width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line,#d9dde3);border-radius:8px;padding:4px;box-sizing:border-box;margin-bottom:3px}
+@media print{.fig-imgs{grid-template-columns:repeat(13,1fr);gap:4px}.fig-imgs li{font-size:7.5pt}.fig-imgs img{width:44px;height:44px;padding:2px;margin-bottom:1px}}
 .fig-grp{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .fig-gh{margin:0 0 4px;font-family:var(--head);font-weight:800;font-size:15px}
 .fig-grp ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.4}
@@ -1496,6 +1501,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
   .cs-more{display:none!important}
   .cs .cs-figs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px;margin:0 0 7px}
   .cs .cs-fig.fig-span2{grid-column:span 2}
+  .cs .cs-fig.fig-span3{grid-column:1 / -1}
   .cs .cs-fig{padding:4px 6px 5px;border:.6pt solid #d9deea!important;border-radius:4px;background:#fff!important;break-inside:avoid}
   .cs .cs-fig h3{font-family:var(--head);font-weight:800;font-size:8.6pt;margin:0 0 3px;padding:1px 6px 1px 6px;border-left:3pt solid #ffe14d!important;background-color:#1d2b6b!important;color:#fff!important;border-radius:2px}
   .cs .cs-fig figcaption{font-size:6.6pt;line-height:1.3;margin-top:2px;color:#525b78!important}

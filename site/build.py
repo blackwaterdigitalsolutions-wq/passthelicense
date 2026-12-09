@@ -1048,6 +1048,10 @@ for _slug, _t in _topics_src:
         if _v['type'] not in cheat_visuals.COMPUTED:  # typed numbers must come from the cited cards or questions
             _bad = cheat_visuals.unsourced_numbers(_v, ' '.join(_corpus))
             if _bad: raise ValueError(f'Topic cheat sheet {_slug}: figure {_v["title"]!r} states {_bad}, which its cited cards and questions do not')
+        if _v['type'] == 'card_images':  # #1376: each cited card's own picture and term; a card without one stops the build
+            _bare = [_i for _i in _v['cards'] if not _by[_i].get('img')]
+            if _bare: raise ValueError(f'Topic cheat sheet {_slug}: figure {_v["title"]!r} cites cards with no image: {_bare}')
+            _v = dict(_v, items=[[_by[_i]['img'], _by[_i]['alt'], _by[_i]['term']] for _i in _v['cards']])
         _figs.append(cheat_visuals.figure(_v, _src))
     CHEAT_TOPICS[_slug] = dict(_t, deck=_fd, sections=_cheat_sections(_slug, _fd, _t['sections']), figs=_figs,
                                page=f'cheat-sheets/{_slug}.html', exam_page=CHEAT_SHEETS[_t['exam']]['exam_page'])
