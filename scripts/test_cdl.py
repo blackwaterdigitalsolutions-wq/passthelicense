@@ -64,16 +64,16 @@ def load(path):
 
 def fixture_build(target, live=False):
     """Copy the site to target, add two questions and one card per CDL test, and build it. Returns dist.
-    live: set the CDL family and its eight tests live, as launch will (#1364)."""
+    live: set the CDL family and all eight tests live; otherwise all of it hidden, whatever the real registry
+    says (core tests went live in #1365), so the fixture tests the hidden preview."""
     target = Path(target)
     shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
-    if live:
-        reg = load(target / 'site/content/fields.json')
-        for x in reg['exams']:
-            if x['prefix'] == 'CDL':
-                x['live'] = True
-        reg['families'][0]['live'] = True
-        (target / 'site/content/fields.json').write_text(json.dumps(reg, indent=2))
+    reg = load(target / 'site/content/fields.json')
+    for x in reg['exams']:
+        if x['prefix'] == 'CDL':
+            x['live'] = live
+    reg['families'][0]['live'] = live
+    (target / 'site/content/fields.json').write_text(json.dumps(reg, indent=2))
     qs = []
     for i, sec in enumerate(SLUGS):
         qs += rows(2, 2 * i + 1, sec)
@@ -115,15 +115,16 @@ class CDL(unittest.TestCase):
         reg = load(ROOT / 'site/content/fields.json')
         xs = [x for x in reg['exams'] if x['prefix'] == 'CDL']
         self.assertEqual([x['bank_section'] for x in xs], list(banks.CDL_SECTIONS))  # validator and site agree
-        for x in xs:
-            self.assertFalse(x['live'])  # hidden until launch #1365 / #1377
+        core = {'cdl-general-knowledge', 'cdl-air-brakes', 'cdl-combination'}
+        for x in xs:  # core tests live since launch 1 (#1365); endorsements hidden until #1377
+            self.assertEqual(x['live'], x['slug'] in core, x['slug'])
             self.assertEqual(x['slug'], SLUGS[x['bank_section']])
             self.assertEqual(x['facts']['questions'], COUNTS.get(x['bank_section'], 20))
             self.assertEqual(x['facts']['passing_score'], 80)  # 49 CFR 383.135
             self.assertEqual(x['bank'], cfg['general_bank'])
         fam = next(f for f in reg['families'] if f['slug'] == 'cdl')
         self.assertEqual(fam['exams'], list(SLUGS.values()))
-        self.assertFalse(fam['live'])
+        self.assertTrue(fam['live'])  # live since launch 1 (#1365)
 
     def test_family_facts(self):
         fl, xs = fields.load(str(ROOT / 'site/content'), str(ROOT / 'site/data'), CRED)
@@ -151,6 +152,11 @@ class CDL(unittest.TestCase):
         shutil.copytree(ROOT / 'site/data', 'data', dirs_exist_ok=True)
         shutil.copytree(ROOT / 'site/src/q-img', 'src/q-img', dirs_exist_ok=True)  # question images are checked too
         reg = load('content/fields.json')
+        for x in reg['exams']:  # fixture banks hold a few rows per test: start hidden, as before launch (#1365)
+            if x['prefix'] == 'CDL':
+                x['live'] = False
+        for fam in reg.get('families', []):
+            fam['live'] = False
         change(reg)
         Path('content/fields.json').write_text(json.dumps(reg))
         if data_rows is not None:
@@ -238,6 +244,13 @@ class CDL(unittest.TestCase):
         self.assertIsNone(cards.parse_name('incoming/FC_CDL_Wave_1_CA.csv'))  # no state deck
         self.assertEqual(cards.id_pattern('CDL', 'general').match('FC-CDL-001').groups(), ('CDL', '001'))
         self.assertIsNone(cards.id_pattern('DP', 'general').match('FC-CDL-001'))
+
+    def test_launch_1_registry(self):
+        """Launch 1 (#1365): the family and the three core tests are live; the endorsement tests wait for #1377."""
+        reg = load(ROOT / 'site/content/fields.json')
+        live = {x['slug']: x['live'] for x in reg['exams'] if x['prefix'] == 'CDL'}
+        self.assertEqual({s for s, v in live.items() if v}, {'cdl-general-knowledge', 'cdl-air-brakes', 'cdl-combination'})
+        self.assertTrue(next(f for f in reg['families'] if f['slug'] == 'cdl')['live'])
 
     def test_hidden_build(self):
         dist = fixture_build('b')

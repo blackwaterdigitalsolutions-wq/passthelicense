@@ -59,6 +59,11 @@ def build(target, live=False, sheet_ids=('FC-DP-001', 'FC-DP-002', 'FC-DP-003', 
     reg = target / 'site/content/fields.json'
     data = json.loads(reg.read_text())
     next(x for x in data['exams'] if x['slug'] == 'drivers-permit')['live'] = live
+    for x in data['exams']:  # the CDL tests share the Transportation field; keep them out of this fixture (#1365)
+        if x['prefix'] == 'CDL':
+            x['live'] = False
+    for fam in data.get('families', []):
+        fam['live'] = False
     reg.write_text(json.dumps(data, indent=1))
     out = subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, capture_output=True, text=True)
     return target / 'site/dist', out.stdout

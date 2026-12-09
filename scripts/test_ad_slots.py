@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # slots come from place_ad_slots() and the guide builder, spaced by text length.
 EXPECT = {
     'index.html': ['home-top', 'home-lower', 'page-end'],
-    'exams.html': ['page-top', 'exams-mid'],
+    'exams.html': ['page-top', 'exams-mid', 'page-end'],  # page-end once the CDL row made the page long enough (#1365)
     'about.html': ['page-top', 'about-below'],
     'study-plan.html': ['plan-below', 'page-end'],
     'guides/index.html': ['page-top', 'guides-hub-mid', 'page-end'],
@@ -22,7 +22,7 @@ EXPECT = {
     'cheat-sheets/life-health.html': ['page-top', 'sheet-below'],
     'topics.html': ['page-mid-1', 'topics-below'],
     'states.html': ['page-top', 'states-below'],
-    'flashcards/index.html': ['cards-hub-below'],
+    'flashcards/index.html': ['page-top', 'cards-hub-below'],  # page-top once the CDL decks made the hub long enough (#1365)
     'flashcards/life-health.html': ['cards-below', 'page-end'],
     'glossary/index.html': ['glossary-hub-mid', 'page-end'],
     'glossary/life-health.html': ['glossary-mid', 'page-mid-1', 'page-mid-2', 'page-mid-3', 'page-mid-4', 'page-mid-5', 'page-mid-6', 'glossary-end'],
