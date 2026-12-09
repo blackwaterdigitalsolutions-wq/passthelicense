@@ -31,6 +31,9 @@ def build(target, live):
         for bank in (x['bank'], x.get('state_bank')):
             if bank:
                 (target / 'site/data' / bank).unlink(missing_ok=True)
+        # and their card decks (CDL_Cards.csv since #1444): real card Topics are not this fixture's sections
+        for deck in (target / 'site/data').glob(f"{x['prefix']}_*Cards.csv"):
+            deck.unlink()
     reg['exams'] = [
         {'slug': 'part-107', 'field': 'aviation', 'name': 'FAA Part 107', 'desc': 'Remote pilot certificate.', 'kind': 'national',
          'prefix': 'P107', 'bank': 'P107_Bank.csv', 'live': live,
