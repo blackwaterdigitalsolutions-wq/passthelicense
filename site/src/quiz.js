@@ -328,6 +328,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
   }
   /* securities:end */
 
+  // writes ptl-last-exam for this page (see the note where mount() runs); force=false keeps an existing value
+  function rememberExam(force){
+    var h=document.querySelector('h1');if(!h)return;
+    try{if(!force&&localStorage.getItem('ptl-last-exam'))return;
+      localStorage.setItem('ptl-last-exam',JSON.stringify({path:location.pathname,name:h.textContent.trim().slice(0,80)}));}catch(e){}
+  }
   function mount(root){
     var ALL=window.QUESTIONS||[];
     var lines=(root.getAttribute('data-lines')||'').split(',').filter(Boolean);
@@ -836,6 +842,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       r('hint').textContent='Choose one answer. Tab enters or leaves the answers; arrow keys move and select. A-D or 1-4 answer only while the question or an answer has focus'+(exam?'; F flags for review':'')+'. Enter on the question moves next; Enter or Space on a control activates it.';
       r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
       if(exam){tick();if(run.done)return;timer=setInterval(tick,1000);}
+      if(!fixedSec&&!root.hasAttribute('data-topic'))rememberExam(true); // a full test, not a topic drill (#1430)
       saveRun(); view('quiz'); render(true); quizToTop(); // again once the question is drawn (#933)
     }
     function tick(){
@@ -1174,9 +1181,10 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
   document.querySelectorAll('[data-quiz]').forEach(mount);
   showHomeContinue();
   // remember the last full practice test page (exam or state, not a topic quiz) so the header's
-  // "Back to practice" header button can take a returning visitor straight back to it (theme.js reads this, #1414)
-  (function(){var z=document.querySelector('[data-quiz]:not([data-sec]):not([data-topic])'),h=document.querySelector('h1');
-    if(!z||!h)return;try{localStorage.setItem('ptl-last-exam',JSON.stringify({path:location.pathname,name:h.textContent.trim().slice(0,80)}));}catch(e){}})();
+  // "Back to practice" header button can take a returning visitor straight back to it (theme.js reads this, #1414).
+  // Opening a test page only fills an empty slot; starting or resuming a test there takes it over (begin, #1430),
+  // so browsing another exam's page afterwards does not move "Back to practice" off the exam actually practiced.
+  if(document.querySelector('[data-quiz]:not([data-sec]):not([data-topic])'))rememberExam(false);
 
   // home page: one live sample question per field in the hero (issue #612), with a toggle between them
   document.querySelectorAll('[data-sample]').forEach(function(box){
