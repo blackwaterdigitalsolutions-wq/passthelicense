@@ -90,6 +90,16 @@ official page.
 - Hidden (noindex, out of the sitemap, not linked) until the family's `live` flag is set. Once live, the field page,
   exams page and footer show one CDL card or link to the hub instead of eight separate tests.
 
+## Cheat sheets (#1363, #1376)
+
+One main sheet per test in `site/content/cheat_sheets.json`, keyed by the test slug (`cdl-general-knowledge`), plus
+topic sheets in `site/content/cheat_topics.json` whose slug starts with the test slug
+(`cdl-general-knowledge-which-cdl`). Every entry and figure cites cards whose Topic is that test. While the family is
+hidden, a sheet builds as a preview (noindex, unlinked) once all its cards are in the deck; until then the build skips
+it. `scripts/test_cdl.py` checks the sheets against the deck either way: a cited ID not merged yet must come after the
+last merged card. The fixture builds drop the real CDL sheets. At launch, add the slugs to `SHEETS` in
+`scripts/test_cheat_sheets_browser.cjs` and drop the CDL skip in `scripts/test_cheat_topics.py`.
+
 ## Checks
 
     python3 scripts/validate_wave.py
