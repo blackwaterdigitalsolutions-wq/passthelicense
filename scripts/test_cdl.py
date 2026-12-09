@@ -80,6 +80,11 @@ def fixture_build(target, live=False):
     write(target / 'site/data/CDL_General_Bank.csv', qs, banks.CDL_GENERAL_HEADERS, reviewed=False)
     write(target / 'site/data/CDL_Cards.csv', card_rows(list(SLUGS)), banks.CARD_GENERAL_HEADERS + banks.DP_IMAGE_HEADERS,
           reviewed=False)
+    for name in ('cheat_sheets.json', 'cheat_topics.json'):  # the real CDL sheets cite real cards, not these fixtures
+        path = target / 'site/content' / name
+        data = load(path)
+        data = {k: v for k, v in data.items() if not (k.startswith('cdl-') or (isinstance(v, dict) and str(v.get('exam', '')).startswith('cdl-')))}
+        path.write_text(json.dumps(data, indent=1))
     subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
     return target / 'site/dist'
 
@@ -284,6 +289,56 @@ class CDL(unittest.TestCase):
         field = (dist / 'transportation.html').read_text()
         self.assertIn('href="/cdl-practice-tests"', field)  # one family card on the field page
         self.assertNotIn('href="/cdl-tank-practice-test"', field)  # not eight separate test cards
+
+    def test_cheat_sheets_use_deck_cards(self):
+        # #1363, #1376: the build only shows a CDL sheet as a preview once every card it cites is in the deck, and
+        # skips it quietly otherwise, so check the sheets here with the build's rules. Every ID is a card of that
+        # test (merged, or in a pending FC_CDL_ file); an ID in neither must come after the last merged card (its
+        # batch is still an open PR). No ID twice, short wording plain ASCII and shorter than the card, and figure
+        # numbers backed by their cards.
+        import cheat_visuals  # site/, on sys.path above
+        deck = {}
+        for path in [ROOT / 'question-bank/CDL_Cards.csv', *sorted((ROOT / 'incoming').glob('FC_CDL_*.csv'))]:
+            with open(path, newline='', encoding='utf-8') as f:
+                deck.update({r['ID']: r for r in csv.DictReader(f)})
+        top = max(int(i.split('-')[-1]) for i in deck)
+        section = {x['slug']: x['bank_section'] for x in load(ROOT / 'site/content/fields.json')['exams'] if x['prefix'] == 'CDL'}
+        main = {k: v for k, v in load(ROOT / 'site/content/cheat_sheets.json').items() if k.startswith('cdl-')}
+        topics = {k: t for k, t in load(ROOT / 'site/content/cheat_topics.json').items()
+                  if not k.startswith('_') and t['exam'].startswith('cdl-')}
+        for k in main:
+            self.assertIn(k, section, f'{k}: a main sheet is keyed by a CDL test slug')
+        pending = set()
+
+        def card(name, exam, i):
+            if i not in deck:
+                self.assertGreater(int(i.split('-')[-1]), top, f'{name}: {i} is not a CDL card')
+                pending.add(i)
+                return None
+            self.assertEqual(deck[i]['Topic'], section[exam], f'{name}: {i} belongs to the {deck[i]["Topic"]} deck')
+            return deck[i]
+        for name, exam, secs in [(k, k, v) for k, v in main.items()] + [(k, t['exam'], t['sections']) for k, t in topics.items()]:
+            seen = set()
+            for _h, ids in secs:
+                for i, short in ids:
+                    self.assertNotIn(i, seen, f'{name}: {i} listed twice')
+                    seen.add(i)
+                    c = card(name, exam, i)
+                    self.assertTrue(short.isascii(), f'{name}: {i}')
+                    if c:
+                        self.assertLess(len(short), len(c['Definition']), f'{name}: {i} short wording')
+        for k, t in topics.items():
+            self.assertTrue(k.startswith(t['exam'] + '-'), k)
+            self.assertIn(t['exam'], main, f'{k}: its test needs a main sheet')
+            for fig in t['figures']:
+                self.assertIn(fig['type'], cheat_visuals.RENDER, k)
+                self.assertTrue(fig.get('cards'), f'{k}: {fig["title"]}')
+                cards = [card(k, t['exam'], i) for i in fig['cards']]
+                if all(cards):
+                    corpus = ' '.join(c['Term'] + ' ' + c['Definition'] for c in cards)
+                    self.assertEqual(cheat_visuals.unsourced_numbers(fig, corpus), [], f'{k}: {fig["title"]}')
+        if pending:
+            print(f'CDL cheat sheets: {len(pending)} cited cards still in open card PRs')
 
 if __name__ == '__main__':
     unittest.main()

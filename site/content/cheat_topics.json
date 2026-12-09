@@ -794,5 +794,103 @@
         ["FC-SEC-866", "Assignments go out first in-first out or at random."]
       ]]
     ]
+  },
+  "cdl-general-knowledge-which-cdl": {
+    "exam": "cdl-general-knowledge",
+    "title": "Which CDL do I need",
+    "blurb": "License groups by weight and use, the endorsement codes and the tests each takes, and the restriction codes that limit a license.",
+    "figures": [
+      {"type": "table", "title": "License groups", "span": 2, "head": ["Group", "What it covers"], "caption": "A Group A license also covers B and C, and B covers C.",
+        "rows": [
+          ["Group A", "Combination rated 26,001 lb or more, towing a unit rated over 10,000 lb"],
+          ["Group B", "Single vehicle rated 26,001 lb or more, towing 10,000 lb or less"],
+          ["Group C", "Lighter vehicle built for 16 or more people with the driver, or hauling placarded hazmat"]
+        ], "cards": ["FC-CDL-004", "FC-CDL-005", "FC-CDL-006", "FC-CDL-007"]},
+      {"type": "table", "title": "Endorsements", "span": 2, "head": ["Code", "For", "Tests"],
+        "rows": [
+          ["T", "Double or triple trailers", "Knowledge"],
+          ["P", "Passenger vehicles for 16 or more", "Knowledge and skills"],
+          ["N", "Tank vehicles", "Knowledge"],
+          ["H", "Placarded hazmat", "Knowledge and TSA threat assessment"],
+          ["X", "Tank and hazmat together", "Both N and H"],
+          ["S", "School bus (needs P too)", "Knowledge and skills"]
+        ], "cards": ["FC-CDL-009", "FC-CDL-010", "FC-CDL-011", "FC-CDL-012", "FC-CDL-013", "FC-CDL-014"]},
+      {"type": "table", "title": "Restrictions", "span": 2, "head": ["Code", "Means"],
+        "rows": [
+          ["L", "No CMV with air brakes"],
+          ["Z", "No CMV with full air brakes"],
+          ["E", "No manual transmission"],
+          ["O", "No tractor-trailer"],
+          ["M", "Class A holder: buses only in Groups B and C"],
+          ["N", "Class B holder: no bus bigger than Group C"],
+          ["K", "Intrastate only"],
+          ["V", "Medical variance on record"]
+        ], "cards": ["FC-CDL-017", "FC-CDL-018", "FC-CDL-019", "FC-CDL-021", "FC-CDL-022", "FC-CDL-023", "FC-CDL-024", "FC-CDL-025"]}
+    ],
+    "sections": [
+      ["Before the license", [
+        ["FC-CDL-026", "Practice with a qualified CDL holder beside you."],
+        ["FC-CDL-027", "At least 18."],
+        ["FC-CDL-028", "Up to one year from first issue."],
+        ["FC-CDL-029", "No skills test for the first 14 days."],
+        ["FC-CDL-031", "Only P, S and N; never hazmat or doubles."],
+        ["FC-CDL-032", "Registered-provider training before a first A or B, P, S or H test."],
+        ["FC-CDL-035", "Pass with at least 80 percent."],
+        ["FC-CDL-036", "Inspection, basic control and an on-road drive."]
+      ]],
+      ["Who may drive where", [
+        ["FC-CDL-037", "One license, from your home state."],
+        ["FC-CDL-041", "21 to cross state lines."],
+        ["FC-CDL-042", "Good for up to 24 months."],
+        ["FC-CDL-044", "20/40 in each eye and both; 70 degrees side vision."]
+      ]]
+    ]
+  },
+  "cdl-air-brakes-numbers": {
+    "exam": "cdl-air-brakes",
+    "title": "Air brake numbers and checks",
+    "blurb": "The pressures, limits and daily test results to know for the air brakes test, from the governor settings to the leakage limits.",
+    "figures": [
+      {"type": "table", "title": "Pressures", "span": 2, "head": ["Item", "Pressure"],
+        "rows": [
+          ["Governor cut-out", "About 125 psi"],
+          ["Governor cut-in", "About 100 psi"],
+          ["Safety relief valve opens", "Usually 150 psi"],
+          ["Low air warning comes on", "Before 55 psi"],
+          ["Spring brakes come fully on", "20 to 45 psi"]
+        ], "cards": ["FC-CDL-213", "FC-CDL-218", "FC-CDL-235", "FC-CDL-239"]},
+      {"type": "table", "title": "Daily checks", "span": 2, "head": ["Check", "Pass"],
+        "rows": [
+          ["Air build-up, dual system", "85 to 100 psi within about 45 seconds"],
+          ["Static leakage, brakes released", "Under 2 psi a minute single, 3 combination"],
+          ["Applied leakage, pedal held a minute", "No more than 3 psi single, 4 combination"],
+          ["Spring brake pop-out", "Usually 20 to 45 psi"]
+        ], "cards": ["FC-CDL-245", "FC-CDL-246", "FC-CDL-247", "FC-CDL-248"]},
+      {"type": "table", "title": "Wear and timing limits", "span": 2, "head": ["Item", "Limit"],
+        "rows": [
+          ["Slack adjuster, pulled by hand", "No more than about one inch"],
+          ["Drum brake lining", "At least 1/4 inch"],
+          ["Disc brake pad", "At least 1/8 inch"],
+          ["Drum or disc crack", "No longer than half the friction area's width"],
+          ["Brake lag", "At least half a second, about 32 feet at 55 mph"],
+          ["Stopping distance at 55 mph", "Over 450 feet"]
+        ], "cards": ["FC-CDL-228", "FC-CDL-232", "FC-CDL-231", "FC-CDL-249", "FC-CDL-250"]}
+    ],
+    "sections": [
+      ["What to do", [
+        ["FC-CDL-214", "Cut-out at fast idle, cut-in as you fan."],
+        ["FC-CDL-216", "Drain water and oil daily."],
+        ["FC-CDL-217", "Fill daily in cold weather."],
+        ["FC-CDL-222", "Pumping the pedal wastes air."],
+        ["FC-CDL-229", "Required since 1994; still check it."],
+        ["FC-CDL-234", "More air for the same speed means fade."],
+        ["FC-CDL-240", "Yellow diamond knob: pull to park."],
+        ["FC-CDL-241", "Applies spring brakes gradually."],
+        ["FC-CDL-251", "Park at once while the pedal still works."],
+        ["FC-CDL-252", "Very hot or wet and freezing: chock instead."],
+        ["FC-CDL-244", "Primary usually works the rear brakes."],
+        ["FC-CDL-243", "Two systems, one set of controls."]
+      ]]
+    ]
   }
 }

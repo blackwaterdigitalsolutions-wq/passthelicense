@@ -820,5 +820,159 @@
       ["FC-SEC-743", "Short sale fails closed by the open after settlement day."],
       ["FC-SEC-885", "Buyer may close out from the third business day after due."]
     ]]
+  ],
+  "cdl-general-knowledge": [
+    ["Who needs a CDL", [
+      ["FC-CDL-001", "26,001 lb or more, 16 or more people with the driver, or placarded hazmat."],
+      ["FC-CDL-004", "Combination of 26,001 lb or more towing a unit over 10,000 lb."],
+      ["FC-CDL-005", "Single vehicle of 26,001 lb or more, towing 10,000 lb or less."],
+      ["FC-CDL-006", "Lighter vehicle for 16 or more people, or placarded hazmat."],
+      ["FC-CDL-007", "A covers B and C; B covers C, with the needed endorsements."],
+      ["FC-CDL-026", "Practice with a qualified CDL holder beside you; needed before the skills test."],
+      ["FC-CDL-028", "Good for up to one year from first issue."],
+      ["FC-CDL-029", "No skills test for the first 14 days."],
+      ["FC-CDL-031", "Only P, S and N on a CLP; never hazmat or doubles."]
+    ]],
+    ["Losing the CDL", [
+      ["FC-CDL-047", "DUI, test refusal, leaving a crash: 1 year off, 3 with hazmat."],
+      ["FC-CDL-048", "Second major offense; some may be reinstated after 10 years."],
+      ["FC-CDL-049", "Speeding 15+ over, reckless, tailgating, texting: two in 3 years is 60 days."],
+      ["FC-CDL-052", "Breaking one: 180 days to 1 year off for a first violation."],
+      ["FC-CDL-057", "No safety-sensitive duty at 0.04 or more."],
+      ["FC-CDL-181", "No alcohol within 4 hours before duty."],
+      ["FC-CDL-183", "Breaking on-duty alcohol rules: out of service 24 hours."]
+    ]],
+    ["Hours of service", [
+      ["FC-CDL-060", "Up to 11 hours driving after 10 hours off in a row."],
+      ["FC-CDL-061", "No driving after the 14th hour on duty; breaks do not extend it."],
+      ["FC-CDL-062", "30 minutes off before driving more than 8 hours in total."],
+      ["FC-CDL-063", "60 hours in 7 days, or 70 in 8."],
+      ["FC-CDL-064", "34 hours off in a row restarts the week."]
+    ]],
+    ["Inspection", [
+      ["FC-CDL-143", "Brakes, steering, lights, tires, horn, wipers, mirrors, couplings."],
+      ["FC-CDL-144", "Front tires 4/32 inch in every major groove; others 2/32."],
+      ["FC-CDL-149", "Over 10 degrees, about 2 inches on a 20-inch wheel."],
+      ["FC-CDL-150", "A fourth or more of the leaves missing: out of service."],
+      ["FC-CDL-153", "One 5 B:C or two 4 B:C; 10 B:C with placarded hazmat."],
+      ["FC-CDL-155", "Three triangles, 6 fusees or 3 liquid-burning flares."],
+      ["FC-CDL-167", "Pump three times, press and hold five seconds; movement may mean a leak."]
+    ]],
+    ["Seeing and space", [
+      ["FC-CDL-079", "About a block in town, a quarter mile on the highway."],
+      ["FC-CDL-085", "Two-lane road: within 10 feet, and about 100 feet ahead and behind."],
+      ["FC-CDL-086", "Divided road: all behind, at about 10, 100 and 200 feet."],
+      ["FC-CDL-101", "1 second per 10 feet of length under 40 mph; add 1 above 40."],
+      ["FC-CDL-105", "Rear wheels cut inside the front wheels in a turn."],
+      ["FC-CDL-113", "Dim within 500 feet of oncoming or followed traffic."]
+    ]],
+    ["Speed and stopping", [
+      ["FC-CDL-087", "Perception + reaction + braking; about 419 feet at 55 mph."],
+      ["FC-CDL-091", "Double the speed, 4 times the braking distance and impact."],
+      ["FC-CDL-093", "Wet: slow by a third. Packed snow: by half or more."],
+      ["FC-CDL-094", "Can start near 30 mph, sooner with worn or soft tires."],
+      ["FC-CDL-124", "Overheated brakes lose power; you press harder for less."],
+      ["FC-CDL-125", "Brake to 5 mph under safe speed, release, repeat."]
+    ]],
+    ["Emergencies", [
+      ["FC-CDL-127", "No braking while you turn; be ready to counter-steer."],
+      ["FC-CDL-129", "Off the brakes until about 20 mph, then brake gently."],
+      ["FC-CDL-130", "Hardest braking without lockup; small steering moves."],
+      ["FC-CDL-131", "Brakes on fully, release at lockup, reapply when rolling."],
+      ["FC-CDL-132", "Hold the wheel, stay off the brakes, then brake gently."],
+      ["FC-CDL-134", "Release brakes or power, then counter-steer."],
+      ["FC-CDL-137", "Keep the doors shut; air feeds the fire."]
+    ]],
+    ["Cargo", [
+      ["FC-CDL-192", "Check within 50 miles, then every 3 hours or 150 miles."],
+      ["FC-CDL-199", "Heavy cargo low, light on top."],
+      ["FC-CDL-201", "Tiedowns together rated at least half the article's weight."]
+    ]]
+  ],
+  "cdl-air-brakes": [
+    ["The system", [
+      ["FC-CDL-209", "Service, parking and emergency brakes in one."],
+      ["FC-CDL-213", "Cuts out near 125 psi, back in near 100 psi."],
+      ["FC-CDL-215", "Hold enough air for several stops if the compressor quits."],
+      ["FC-CDL-216", "Drain water and oil daily."],
+      ["FC-CDL-217", "Adds alcohol to fight ice; fill daily in cold weather."],
+      ["FC-CDL-218", "Vents extra pressure, usually at 150 psi."],
+      ["FC-CDL-219", "One-way valve keeps air in a service tank."],
+      ["FC-CDL-221", "Brake pedal: push harder for more air."],
+      ["FC-CDL-222", "Pumping the pedal for nothing wastes air."]
+    ]],
+    ["Foundation brakes", [
+      ["FC-CDL-224", "Air pushes the push rod, which moves the slack adjuster."],
+      ["FC-CDL-225", "S-shaped cam forces the shoes against the drum."],
+      ["FC-CDL-228", "Should not move more than about an inch by hand."],
+      ["FC-CDL-229", "Required since 1994; still check it."],
+      ["FC-CDL-230", "Top roadside defect; others overheat to make up for it."],
+      ["FC-CDL-231", "Cracks no longer than half the friction area's width."],
+      ["FC-CDL-232", "Drum linings 1/4 inch, disc pads 1/8 inch."]
+    ]],
+    ["Gauges and warnings", [
+      ["FC-CDL-233", "Pressure in the tanks."],
+      ["FC-CDL-234", "Air sent to the brakes; rising for the same speed means fade."],
+      ["FC-CDL-235", "Red light comes on before tanks drop below 55 psi."],
+      ["FC-CDL-236", "Arm drops into view below 55 psi."],
+      ["FC-CDL-237", "Brake lights come on with air pressure."]
+    ]],
+    ["Spring and parking brakes", [
+      ["FC-CDL-239", "Springs held back by air; fully on at 20 to 45 psi."],
+      ["FC-CDL-240", "Yellow diamond knob: pull to park, push to release."],
+      ["FC-CDL-241", "Dash handle applies spring brakes gradually."],
+      ["FC-CDL-242", "Tractors from March 1, 1997; other air-braked CMVs from 1998."],
+      ["FC-CDL-252", "Very hot or very wet in freezing weather: chock, do not set."]
+    ]],
+    ["Dual air systems", [
+      ["FC-CDL-243", "Two systems with their own tanks, one set of controls."],
+      ["FC-CDL-244", "Primary usually works the rear brakes."]
+    ]],
+    ["Daily checks", [
+      ["FC-CDL-214", "Watch for cut-out at fast idle, then cut-in as you fan."],
+      ["FC-CDL-245", "85 to 100 psi within about 45 seconds."],
+      ["FC-CDL-246", "Under 2 psi a minute single, 3 combination."],
+      ["FC-CDL-247", "No more than 3 psi a minute single, 4 combination."],
+      ["FC-CDL-248", "Knob should pop out, usually at 20 to 45 psi."]
+    ]],
+    ["Driving", [
+      ["FC-CDL-249", "Air needs at least half a second; about 32 feet at 55 mph."],
+      ["FC-CDL-250", "Over 450 feet at 55 mph once lag is added."],
+      ["FC-CDL-251", "Stop and park at once while the pedal still works."]
+    ]]
+  ],
+  "cdl-combination": [
+    ["Driving a combination", [
+      ["FC-CDL-253", "Crack-the-whip: the last trailer tips most easily."],
+      ["FC-CDL-254", "Full rig 10 times likelier to roll; cargo low, slow turns."],
+      ["FC-CDL-255", "Bobtail may stop slower than a loaded rig."],
+      ["FC-CDL-256", "Trailer wheels lock and swing; release the brakes."],
+      ["FC-CDL-257", "Turn wide at the end of the turn, not by swinging left first."],
+      ["FC-CDL-258", "Steer opposite to where the trailer should go."]
+    ]],
+    ["Combination air brakes", [
+      ["FC-CDL-259", "Tests trailer brakes only; never to drive or park."],
+      ["FC-CDL-260", "Keeps tractor air if the trailer breaks away; closes at 20 to 45 psi."],
+      ["FC-CDL-261", "Red eight-sided knob: in sends air, out sets trailer brakes."],
+      ["FC-CDL-262", "Often blue; signals the trailer brakes."],
+      ["FC-CDL-263", "Often red; fills tanks and controls emergency brakes."],
+      ["FC-CDL-264", "Lets trailer brakes apply faster."],
+      ["FC-CDL-265", "Clean seals, press together at 90 degrees, turn to lock."],
+      ["FC-CDL-266", "Spring brakes will not release; old trailers may have none."],
+      ["FC-CDL-267", "Hold unused glad hands; keep out dirt and water."],
+      ["FC-CDL-268", "Open on every trailer except the rear of the last."],
+      ["FC-CDL-269", "Dollies and pre-1975 trailers: chock when parked."],
+      ["FC-CDL-270", "Brakes apply on their own and hold 15 minutes."]
+    ]],
+    ["Coupling", [
+      ["FC-CDL-271", "Greased, tilted down at the rear, jaws open."],
+      ["FC-CDL-272", "Jaws close on the shank, not the head."],
+      ["FC-CDL-273", "Locked, and not so far forward the frame hits the landing gear."],
+      ["FC-CDL-274", "Trailer low enough to rise slightly as you back under."],
+      ["FC-CDL-275", "Landing gear up slightly, pull gently in low gear."],
+      ["FC-CDL-276", "Gap means trouble; the kingpin may sit on closed jaws."],
+      ["FC-CDL-277", "Raise all the way before driving."],
+      ["FC-CDL-278", "Unlatched hook can let the trailer separate."]
+    ]]
   ]
 }
