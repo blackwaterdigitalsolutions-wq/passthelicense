@@ -334,6 +334,9 @@ class CDL(unittest.TestCase):
                 self.assertIn(fig['type'], cheat_visuals.RENDER, k)
                 self.assertTrue(fig.get('cards'), f'{k}: {fig["title"]}')
                 cards = [card(k, t['exam'], i) for i in fig['cards']]
+                if fig['type'] == 'card_images':  # #1376: the figure shows each card's own picture
+                    for i, c in zip(fig['cards'], cards):
+                        self.assertTrue(c is None or c['Image'], f'{k}: {i} has no image')
                 if all(cards):
                     corpus = ' '.join(c['Term'] + ' ' + c['Definition'] for c in cards)
                     self.assertEqual(cheat_visuals.unsourced_numbers(fig, corpus), [], f'{k}: {fig["title"]}')

@@ -276,9 +276,17 @@ def table_html(v):
             f'<tbody>{rows}</tbody></table></div>', v.get('caption', ''), [])
 
 
+def card_images_html(v):
+    """Pictures from the cards a figure cites, such as hazmat placards (#1376), each labeled with its card's term.
+    build.py fills v['items'] ([file, alt, term]) from the cited cards, so nothing here is typed by hand."""
+    tiles = ''.join(f'<li><img src="/assets/q-img/{_e(f)}" alt="{_e(a)}" width="64" height="64" loading="lazy">'
+                    f'<span>{_e(t)}</span></li>' for f, a, t in v['items'])
+    return f'<ul class="fig-imgs">{tiles}</ul>', v.get('caption', ''), []
+
+
 RENDER = {'payoff': payoff_svg, 'price_yield': price_yield_svg, 'current_yield': current_yield_svg,
           'coinsurance': coinsurance_svg, 'share_of': share_of_svg, 'moneyness': moneyness_svg,
-          'steps': steps_svg, 'scale': scale_svg, 'boxes': boxes_html, 'table': table_html}
+          'steps': steps_svg, 'scale': scale_svg, 'boxes': boxes_html, 'table': table_html, 'card_images': card_images_html}
 
 
 def split_limits_svg(v):
