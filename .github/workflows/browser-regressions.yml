@@ -8,10 +8,13 @@ on:
     # PRs.
     types: [opened, synchronize, reopened, ready_for_review]
     # Test scripts: only the browser ones and the five that build browser fixtures. Other test
-    # scripts (unit fixtures) run in validate-waves (Trevor, 2026-12-08).
+    # scripts (unit fixtures) run in validate-waves (Trevor, 2026-12-08). Plus the three helper
+    # modules the browser tests require (test_timer_lifecycle, test_quiz_controls,
+    # test_report_response): they carry no _browser suffix, so test_*_browser.cjs misses them (#1439).
     paths: ['site/**', 'functions/**', 'db/**', 'scripts/test_*_browser.cjs', 'scripts/test_quiz_accessibility.cjs',
             'scripts/test_focus_contrast.cjs', 'scripts/test_securities.py', 'scripts/test_nasaa.py', 'scripts/test_re.py',
             'scripts/test_dp.py', 'scripts/test_flashcards.py', 'scripts/run_browser_tests.sh', '.github/workflows/browser-regressions.yml',
+            'scripts/test_timer_lifecycle.cjs', 'scripts/test_quiz_controls.cjs', 'scripts/test_report_response.cjs',
             '!site/content/guides/**', '!site/src/guides/**', '!site/print/**',
             '!site/data/*.csv', '!site/data/state_facts*.json', '!site/data/state_license_guides.json',
             '!site/content/*_exams.json']
