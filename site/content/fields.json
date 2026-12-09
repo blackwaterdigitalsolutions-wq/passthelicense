@@ -97,7 +97,7 @@
         "vendor": "Your state's CDL licensing agency"
       },
       "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
-      "live": false,
+      "live": true,
       "_note": "Setup #1348, master #1334. Hidden until launch #1365. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section General Knowledge."
     },
     {
@@ -122,7 +122,7 @@
         "vendor": "Your state's CDL licensing agency"
       },
       "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
-      "live": false,
+      "live": true,
       "_note": "Setup #1348, master #1334. Hidden until launch #1365. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section Air Brakes."
     },
     {
@@ -147,7 +147,7 @@
         "vendor": "Your state's CDL licensing agency"
       },
       "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
-      "live": false,
+      "live": true,
       "_note": "Setup #1348, master #1334. Hidden until launch #1365. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section Combination."
     },
     {
@@ -292,10 +292,10 @@
         "cdl-school-bus"
       ],
       "state_facts": "cdl_exams.json",
-      "live": false,
+      "live": true,
       "_note": "Setup #1348, master #1334. Groups the eight CDL knowledge tests; each state licenses them together under its own CLP rules (cdl_exams.json, research #1347). Pages built from the family come with the site section #1364.",
       "short": "CDL",
-      "desc": "Practice for all eight CDL knowledge tests, plus your state's commercial learner's permit rules."
+      "desc": "Practice for the CDL knowledge tests, plus your state's commercial learner's permit rules."
     }
   ]
 }
