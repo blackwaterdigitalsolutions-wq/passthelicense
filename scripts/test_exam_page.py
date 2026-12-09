@@ -31,6 +31,10 @@ def build(target, live):
         for bank in (x['bank'], x.get('state_bank')):
             if bank:
                 (target / 'site/data' / bank).unlink(missing_ok=True)
+        # and their real card decks: the fixture's own CDL exam reuses the CDL prefix, so CDL_Cards.csv (topics from
+        # the real eight tests) would be checked against the fixture's sections and fail the build
+        for deck in (x['prefix'] + '_Cards.csv', x['prefix'] + '_State_Cards.csv'):
+            (target / 'site/data' / deck).unlink(missing_ok=True)
     reg['exams'] = [
         {'slug': 'part-107', 'field': 'aviation', 'name': 'FAA Part 107', 'desc': 'Remote pilot certificate.', 'kind': 'national',
          'prefix': 'P107', 'bank': 'P107_Bank.csv', 'live': live,
