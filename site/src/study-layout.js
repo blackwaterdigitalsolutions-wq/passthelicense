@@ -39,8 +39,11 @@
     var head=layout.querySelector('.study-main > .page-head');
     function placeRail(){
       if(!head)return;
-      var top=head.getBoundingClientRect().bottom-layout.getBoundingClientRect().top;
-      layout.style.setProperty('--rail-top',Math.max(0,Math.round(top)+24)+'px');
+      // Line the rail up with the first block under the title band (the setup card), not 24px below it (audit 2026-12-10).
+      var after=head.nextElementSibling;while(after&&!after.offsetHeight)after=after.nextElementSibling;
+      var base=layout.getBoundingClientRect().top;
+      var top=after?after.getBoundingClientRect().top-base:head.getBoundingClientRect().bottom-base+24;
+      layout.style.setProperty('--rail-top',Math.max(0,Math.round(top))+'px');
     }
     placeRail();
     if(head&&window.ResizeObserver)new ResizeObserver(placeRail).observe(head);

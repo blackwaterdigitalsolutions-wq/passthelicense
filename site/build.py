@@ -410,7 +410,11 @@ if RE_BUILD:
                      'live': True, 'cards': _cs, 'topics': flashcards.topics(_cs, ['Real Estate']), 'practice': 'real-estate',
                      'securities': False, 're': True, 'states': flashcards.load_state(DATA, 'RE_State_Cards.csv')})
     FC_LIVE = [d for d in FC_DECKS if d['live'] and d['cards']]
-FIELDS_TEXT = 'insurance, securities and real estate' if RE_NAT else 'insurance and securities'  # hub copy (#918)
+_FIELD_WORDS = ['insurance', 'securities'] + (['real estate'] if RE_NAT else []) + [
+    f['name'].lower() for f in REGISTRY_FIELDS if any(x.get('live') and x.get('field') == f['slug'] for x in REGISTRY_EXAMS)]
+_FIELD_WORDS = list(dict.fromkeys(_FIELD_WORDS))
+# hub copy (#918); fields with a live registry exam join it (audit 2026-12-10: Transportation was left out)
+FIELDS_TEXT = ', '.join(_FIELD_WORDS[:-1]) + ' and ' + _FIELD_WORDS[-1]
 def re_state_page(code): return f"real-estate/{slugify(STATE_NAMES[code])}.html"
 def re_hidden(fd): return bool(fd.get('re')) and not REAL_ESTATE_LIVE  # RE deck and glossary stay noindex in a preview
 
@@ -3217,7 +3221,7 @@ for gl in GLOSSARIES:
         crumbs=crumbs('../', [('glossary/index.html', 'Glossary'), (None, gl['name'])]),
         study_line='Use "Study this card" under any term to practice it as a flashcard.' if any(_study(t) for t in gl['items'][:1]) else '',
         exams_json=e(json.dumps(gl['exams'], separators=(',', ':'))),
-        jump=glossary.jump_html(gl['items']), letters=glossary.letters_html(gl['items'], _study, names, ad), tools=glossary.tools_html(gl['exams']),
+        jump=glossary.jump_html(gl['items']), letters=glossary.letters_html(gl['items'], _study, names, ad), tools=glossary.tools_html(gl['exams'], gl['items']),
         topics=glossary.topics_html(gl['groups'], anchors),
         topics_intro=('Grouped by each exam\'s content outline. Pick a term to jump to its definition.' if gl['securities']
                       else 'Grouped the way the exam content is organized. Pick a term to jump to its definition.'),

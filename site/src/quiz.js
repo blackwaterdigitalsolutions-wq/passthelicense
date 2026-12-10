@@ -947,6 +947,16 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         var inset=(header?header.getBoundingClientRect().height:0)+16;
         window.scrollTo({top:Math.max(0,window.scrollY+ex.getBoundingClientRect().top-inset),
           behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      } else if(run.mode==='practice'&&!document.activeElement.matches(':focus-visible')){
+        // Wider screens (audit 2026-12-10): on a 1280x800 laptop Next landed just below the fold after every
+        // answer. Scroll only as far as needed to show it, never past the top of the explanation.
+        var nb=$('[data-act="next"]'),exw=r('explain'),hd=document.querySelector('header.top');
+        if(nb&&exw){
+          var need=nb.getBoundingClientRect().bottom-window.innerHeight+16;
+          var room=exw.getBoundingClientRect().top-((hd?hd.getBoundingClientRect().height:0)+16);
+          var by=Math.min(need,room);
+          if(by>0)window.scrollBy({top:by,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+        }
       }
     }
     function next(){

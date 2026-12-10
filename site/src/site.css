@@ -79,6 +79,8 @@ nav.main .nav-panel a{display:block;padding:10px 12px}
   .nav-ready .menu-btn{display:block}
   .nav-ready nav.main{display:none;position:absolute;left:0;right:0;top:100%;width:auto;background:var(--paper);border-bottom:2px solid var(--ink)}
   .nav-ready nav.main.open{display:flex;max-height:calc(100dvh - 62px);overflow-y:auto}
+  /* dim the page behind the open menu; a tap on it closes the menu (audit 2026-12-10) */
+  body:has(header.top.nav-ready nav.main.open)::after{content:"";position:fixed;inset:0;z-index:4;background:rgba(12,17,45,.5)}
   nav.main a,nav.main summary{padding:12px 6px;font-size:17px}
   .nav-panel{position:static;min-width:0;margin:0 0 8px;padding:0 8px;border:0;border-left:2px solid var(--line);border-radius:0;box-shadow:none}
   nav.main a.cta{margin:8px 0 0;text-align:center}
@@ -1269,7 +1271,11 @@ div.exam.dim:hover{background:transparent}
 
 /* Keep the default test one action away; optional controls follow in a disclosure. */
 .setup-customize{margin-top:16px}
-.setup-customize > summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}
+.setup-customize > summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0;list-style:none;display:flex;align-items:center;gap:6px}
+.setup-customize > summary::-webkit-details-marker{display:none}
+/* same +/- as sections and FAQs (audit 2026-12-10) */
+.setup-customize > summary::before{content:"+";display:inline-block;width:1em;font-family:var(--head);font-size:22px;font-weight:800;line-height:1}
+.setup-customize[open] > summary::before{content:"\2212"}
 .setup-customize[open] > summary{margin-bottom:10px}
 .setup-customize .fine:empty{display:none}
 .setup .setup-summary{margin:12px 0 16px}

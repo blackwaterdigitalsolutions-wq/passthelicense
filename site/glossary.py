@@ -87,11 +87,25 @@ def letters_html(items, study_url, exam_names=None, ad_html=''):
     return out
 
 
-def tools_html(exams):
+# Search box example: the first of these the glossary has (audit 2026-12-10: securities said "premium").
+_EXAMPLES = ('beneficiary', 'escrow', 'easement', 'deductible', 'margin', 'mutual fund', 'right of way', 'blind spot', 'air brake',
+             'jackknife', 'converter dolly', 'placard', 'cargo tank', 'kingpin', 'emergency exit', 'danger zone', 'premium')
+
+def example_term(items):
+    """A familiar term from this glossary: the first of _EXAMPLES that starts one of its terms, else a mid-length term."""
+    names = sorted(t['term'] for t in items)
+    for w in _EXAMPLES:
+        hit = next((n for n in names if n.lower() == w or n.lower().startswith(w + ' ')), None)
+        if hit:
+            return w
+    mid = [n for n in names if 6 <= len(n) <= 14 and n.isascii() and not n.isupper()]
+    return (mid or names or ['a term'])[0].lower()
+
+def tools_html(exams, items=()):
     """Search box, exam filter and A-Z / By topic tabs (issue #968). Built here, not by glossary.js, so the page
     does not jump when the script runs; the template shows it only when JavaScript is on."""
     out = ('<div class="gl-search"><label for="gl-q">Search terms and definitions</label>'
-           '<input id="gl-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search, like premium"></div>')
+           f'<input id="gl-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search, like {e(example_term(items))}"></div>')
     if len(exams) > 1:
         out += ('<fieldset class="gl-exams"><legend>Show terms for</legend><label class="gl-chip"><input type="radio" name="gl-exam" value="" checked>'
                 '<span>All exams</span></label>' +
