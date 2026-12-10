@@ -220,6 +220,12 @@ class MLO(unittest.TestCase):
             if x['slug'] in ('nmls-safe-mlo', 'nmls'):
                 x['live'] = True
         (target / 'site/content/fields.json').write_text(json.dumps(reg))
+        # A live exam's cheat sheet must resolve every card (the launch gate); this half checks paths only, so the
+        # NMLS sheets are taken out of the copy rather than waiting on every card batch.
+        for name in ('cheat_sheets.json', 'cheat_topics.json'):
+            cs = json.loads((target / 'site/content' / name).read_text())
+            cs = {k: v for k, v in cs.items() if not k.startswith('nmls-safe-mlo')}
+            (target / 'site/content' / name).write_text(json.dumps(cs))
         dist = build()
         path = (dist / 'paths/mortgage-loan-originator.html').read_text()
         self.assertIn('href="/nmls-safe-mlo-practice-test"', path)
