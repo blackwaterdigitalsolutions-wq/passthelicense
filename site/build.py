@@ -1168,6 +1168,11 @@ REGISTRY_FAMILIES = [fam for _f in REGISTRY_FIELDS for fam in _f.get('families',
 def _fam_hub(fam): return f"{fam['slug']}-practice-tests.html"
 def _fam_state_page(fam, c): return f"states/{slugify(STATE_NAMES[c])}-{fam['slug']}-requirements.html"
 def _fam_of(x): return next((fam for fam in REGISTRY_FAMILIES if fam['slug'] == x.get('family')), None)
+def _reg_meta(x):
+    """Meta description for a registry exam page. A short exam name (CDL Tank, CDL HazMat) leaves the plain sentence
+    under the 70-character minimum (#970), so it then carries the question count too (#1377)."""
+    d = f"Free {x['name']} practice test with explanations and official sources."
+    return d if len(d) >= 70 else f"Free {x['name']} practice test: {plural(len(x['qs']), 'question')} with explanations and official sources."
 def _fam_members(fam): return [x for x in REGISTRY_EXAMS if x['slug'] in fam['exams']]
 def _fam_ready(fam, x):
     """A member test that family pages may link (CDL launch 1, #1365): it has questions and, once the family is live,
@@ -2643,7 +2648,7 @@ for _f in REGISTRY_FIELDS:
             _reg_page(_x, _f, _x['page'], f"{_x['name']} practice test",
                 f"Free {_x['name']} practice: {plural(len(_x['qs']), 'question')}, each with an explanation and its source.",
                 _crumb, _x['slug'], f"q-{_x['slug']}.js", 'General', _reg_spec(_x), '',
-                ttl(f"Free {_x['name']} Practice Test"), f"Free {_x['name']} practice test with explanations and official sources.")
+                ttl(f"Free {_x['name']} Practice Test"), _reg_meta(_x))
             continue
         _states = sorted(_x['states'], key=lambda c: STATE_NAMES[c])
         _grid = ''.join(f'<a href="{{p}}{_reg_state_page(_x, c)}">{e(STATE_NAMES[c])}<span>{plural(len(_x["states"][c]), "state question")}</span></a>' for c in _states)
