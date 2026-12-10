@@ -974,5 +974,177 @@
       ["FC-CDL-277", "Raise all the way before driving."],
       ["FC-CDL-278", "Unlatched hook can let the trailer separate."]
     ]]
+  ],
+  "cdl-hazmat": [
+    ["The H endorsement", [
+      ["FC-CDL-279", "Placarded materials, plus any select agent or toxin."],
+      ["FC-CDL-280", "TSA must clear you; a valid TWIC also works."],
+      ["FC-CDL-281", "Renewed at least every 5 years."],
+      ["FC-CDL-282", "Training every 3 years; records kept 90 days after you leave."]
+    ]],
+    ["Classes", [
+      ["FC-CDL-284", "Nine groups by main danger; some split into divisions."],
+      ["FC-CDL-286", "Divisions 1.1 to 1.6; 1.1 is a mass explosion."],
+      ["FC-CDL-289", "Poison to breathe; placard any amount."],
+      ["FC-CDL-290", "Burns easily, such as gasoline."],
+      ["FC-CDL-291", "No class number; fuel oil."],
+      ["FC-CDL-293", "Sodium; placard any amount."],
+      ["FC-CDL-296", "Yellow III labels: placard any amount."],
+      ["FC-CDL-298", "Placard not required in the U.S."]
+    ]],
+    ["Shipping papers", [
+      ["FC-CDL-283", "Shipper certifies class, description, packaging, marks, labels."],
+      ["FC-CDL-300", "Bill of lading or manifest; no paper, no haul."],
+      ["FC-CDL-301", "Within reach belted in; on the seat or door pouch when away."],
+      ["FC-CDL-302", "X marks hazmat lines; RQ may replace the X."],
+      ["FC-CDL-303", "ID number, shipping name, class, packing group."],
+      ["FC-CDL-304", "I great, II medium, III minor danger."],
+      ["FC-CDL-306", "UN or NA plus four digits."],
+      ["FC-CDL-307", "A release at this amount must be reported."],
+      ["FC-CDL-309", "Reaches a knowledgeable person around the clock."],
+      ["FC-CDL-310", "Indexed by shipping name and ID number."]
+    ]],
+    ["Placards", [
+      ["FC-CDL-312", "Diamond, at least 250 mm (9.84 inches) a side."],
+      ["FC-CDL-313", "Both sides and both ends."],
+      ["FC-CDL-314", "Any amount: 1.1 to 1.3, poison gas, wet, Yellow III."],
+      ["FC-CDL-315", "Non-bulk at 1,001 pounds; bulk at any amount."],
+      ["FC-CDL-316", "For two or more Table 2 categories, not if 2,205 pounds of one."],
+      ["FC-CDL-317", "Over 119 gallons; placard any amount, even residue."],
+      ["FC-CDL-318", "Black ID digits 100 mm tall."]
+    ]],
+    ["Loading", [
+      ["FC-CDL-319", "Poison packages never in the cab or sleeper."],
+      ["FC-CDL-320", "Radioactive total per vehicle: 50 or less."],
+      ["FC-CDL-321", "X means never in the same vehicle."],
+      ["FC-CDL-322", "Within 25 feet with a clear view."],
+      ["FC-CDL-323", "Bond before opening, until the last hole closes."]
+    ]],
+    ["Parking and driving", [
+      ["FC-CDL-324", "Government-approved spot for unattended 1.1 to 1.3."],
+      ["FC-CDL-325", "Awake on the vehicle, or within 100 feet in view."],
+      ["FC-CDL-326", "Not within 5 feet of the road or 300 feet of a bridge or home."],
+      ["FC-CDL-327", "Never park within 300 feet of an open fire."],
+      ["FC-CDL-328", "No smoking within 25 feet."],
+      ["FC-CDL-329", "Engine off, someone at the nozzle."],
+      ["FC-CDL-330", "Every tire at each trip start and each stop."],
+      ["FC-CDL-331", "Carrier writes one for 1.1 to 1.3 explosives."],
+      ["FC-CDL-332", "No flares near flammable tanks or 1.1 to 1.3."],
+      ["FC-CDL-333", "Stop 15 to 50 feet from the rail."]
+    ]],
+    ["Emergencies", [
+      ["FC-CDL-334", "Phone it in: death, injury, over $50,000, evacuation over an hour."],
+      ["FC-CDL-335", "Filed within 30 days."],
+      ["FC-CDL-336", "24-hour line with technical facts for responders."]
+    ]]
+  ],
+  "cdl-tank": [
+    ["The endorsement", [
+      ["FC-CDL-337", "CLP: empty tanks only, purged if they held hazmat."]
+    ]],
+    ["How tankers handle", [
+      ["FC-CDL-338", "Top-heavy; rolls over easily."],
+      ["FC-CDL-339", "Liquid moving in a partly full tank shoves the truck."],
+      ["FC-CDL-340", "Solid walls make smaller compartments; balance the load."],
+      ["FC-CDL-341", "Slows front-to-back surge, not side-to-side."],
+      ["FC-CDL-342", "No baffles, often milk; surge worst starting and stopping."],
+      ["FC-CDL-343", "Space for liquid to expand as it warms."],
+      ["FC-CDL-344", "At least 1 percent empty, 5 for inhalation poisons."]
+    ]],
+    ["Driving and checks", [
+      ["FC-CDL-345", "Slow well below the posted curve speed."],
+      ["FC-CDL-346", "Brake early and steady; do not let off too soon."],
+      ["FC-CDL-347", "Check for leaks first; hauling in a leaking tank is a crime."],
+      ["FC-CDL-348", "Valves set right, gaskets good, all closed before moving."]
+    ]]
+  ],
+  "cdl-doubles-triples": [
+    ["Driving", [
+      ["FC-CDL-392", "Steer gently, slower than with one trailer."],
+      ["FC-CDL-403", "A towed unit may stray no more than 3 inches."],
+      ["FC-CDL-404", "Two or more trailers on the Interstate over 80,000 pounds."],
+      ["FC-CDL-405", "Class A with T, plus 6 months of Group A driving."]
+    ]],
+    ["The converter dolly", [
+      ["FC-CDL-393", "One or two axles and a fifth wheel; makes a full trailer."],
+      ["FC-CDL-394", "Built since March 1, 1998: ABS, lamp on the left."],
+      ["FC-CDL-396", "Open to release dolly brakes, close before driving."],
+      ["FC-CDL-399", "Never unlock the pintle hook with the dolly under a trailer."],
+      ["FC-CDL-402", "Two chains or a bridle, strong enough, not on the pintle hook."]
+    ]],
+    ["Coupling", [
+      ["FC-CDL-395", "Heavier semitrailer right behind the tractor."],
+      ["FC-CDL-397", "Rear trailer slightly lower than the fifth wheel center."],
+      ["FC-CDL-400", "Second and third first, then the tractor to the first."]
+    ]],
+    ["Air", [
+      ["FC-CDL-398", "Open behind the first trailer, closed behind the last."],
+      ["FC-CDL-401", "Air must reach the rear of the last trailer on both lines."]
+    ]]
+  ],
+  "cdl-passenger": [
+    ["Before the trip", [
+      ["FC-CDL-349", "Read it; sign only if listed defects were fixed or not needed."],
+      ["FC-CDL-350", "Extinguisher, spare fuses, three triangles."],
+      ["FC-CDL-351", "Exits closed, sign visible, red light on at night."],
+      ["FC-CDL-352", "Partly open for air at times, not as a habit."],
+      ["FC-CDL-353", "Seats fastened; aisle seats fold up by themselves."]
+    ]],
+    ["Riders and cargo", [
+      ["FC-CDL-354", "Driver moves freely, exits clear, nothing can fall."],
+      ["FC-CDL-355", "ORM-D ammunition, hospital supplies and drugs."],
+      ["FC-CDL-356", "Never poison gas, liquid Class 6, tear gas."],
+      ["FC-CDL-357", "100 pounds per class, 500 pounds in all."],
+      ["FC-CDL-358", "2-inch line; no one ahead of the driver's seat back."],
+      ["FC-CDL-359", "Location, reason, departure time, bus number."],
+      ["FC-CDL-360", "Put off only where it is safe."]
+    ]],
+    ["On the road", [
+      ["FC-CDL-361", "Posted speed may be too fast; leaning out means slow down."],
+      ["FC-CDL-362", "Stop 15 to 50 feet from the rail; open the door to listen."],
+      ["FC-CDL-363", "Stop 50 feet before an unattended draw."],
+      ["FC-CDL-365", "Never with riders aboard in a closed building."],
+      ["FC-CDL-366", "Only if getting off is unsafe, and only to a safe spot."],
+      ["FC-CDL-367", "Holds brakes and throttle while the rear door is open."]
+    ]],
+    ["After the trip", [
+      ["FC-CDL-364", "Written report for each bus, defects or none."]
+    ]]
+  ],
+  "cdl-school-bus": [
+    ["Mirrors and danger zones", [
+      ["FC-CDL-368", "Up to 30 feet in front and 10 feet to each side."],
+      ["FC-CDL-369", "Show 200 feet behind and the rear tires."],
+      ["FC-CDL-370", "50 to 150 feet, up to 400."],
+      ["FC-CDL-371", "Wide view; things look smaller and farther away."],
+      ["FC-CDL-372", "Show the area in front of the bumper."],
+      ["FC-CDL-373", "Top of the rear window at the top of the mirror."]
+    ]],
+    ["Loading and unloading", [
+      ["FC-CDL-374", "On at least 200 feet, or 5 to 10 seconds, before a stop."],
+      ["FC-CDL-375", "On once traffic is a safe distance away, brake set."],
+      ["FC-CDL-376", "Bumper at least 10 feet from waiting students."],
+      ["FC-CDL-377", "Count on and off before pulling away."],
+      ["FC-CDL-378", "10 feet out, then 10 feet ahead of the right bumper."],
+      ["FC-CDL-379", "Do not back up."],
+      ["FC-CDL-380", "Walk the bus for sleepers and lost items."],
+      ["FC-CDL-381", "Clothing can catch in the rail or door."],
+      ["FC-CDL-382", "Only at school or the student's own stop."]
+    ]],
+    ["Emergencies", [
+      ["FC-CDL-383", "Fire, stalled on tracks, shifting, crash, or a spill."],
+      ["FC-CDL-384", "100 feet off the road; 300 upwind for hazmat."],
+      ["FC-CDL-388", "Off at once, at an angle toward the train."]
+    ]],
+    ["Railroad crossings", [
+      ["FC-CDL-385", "Lights at 200 feet, stop 15 to 50, low gear, no shifting."],
+      ["FC-CDL-386", "Stop only before the first track."],
+      ["FC-CDL-387", "Keep going, even through the gate."],
+      ["FC-CDL-389", "Room for the bus's length plus 15 feet."]
+    ]],
+    ["Other", [
+      ["FC-CDL-390", "Only if no other way; never with students outside."],
+      ["FC-CDL-391", "Rear swings out up to 3 feet."]
+    ]]
   ]
 }

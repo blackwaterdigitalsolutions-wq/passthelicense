@@ -1048,6 +1048,10 @@ for _slug, _t in _topics_src:
         if _v['type'] not in cheat_visuals.COMPUTED:  # typed numbers must come from the cited cards or questions
             _bad = cheat_visuals.unsourced_numbers(_v, ' '.join(_corpus))
             if _bad: raise ValueError(f'Topic cheat sheet {_slug}: figure {_v["title"]!r} states {_bad}, which its cited cards and questions do not')
+        if _v['type'] == 'card_images':  # #1376: each cited card's own picture and term; a card without one stops the build
+            _bare = [_i for _i in _v['cards'] if not _by[_i].get('img')]
+            if _bare: raise ValueError(f'Topic cheat sheet {_slug}: figure {_v["title"]!r} cites cards with no image: {_bare}')
+            _v = dict(_v, items=[[_by[_i]['img'], _by[_i]['alt'], _by[_i]['term']] for _i in _v['cards']])
         _figs.append(cheat_visuals.figure(_v, _src))
     CHEAT_TOPICS[_slug] = dict(_t, deck=_fd, sections=_cheat_sections(_slug, _fd, _t['sections']), figs=_figs,
                                page=f'cheat-sheets/{_slug}.html', exam_page=CHEAT_SHEETS[_t['exam']]['exam_page'])
@@ -1276,6 +1280,7 @@ def _reg_byline(f):
     a = guide_format.author_for(GUIDE_AUTHOR, f['credential'])
     return f'<p class="path-byline">Written by <b>{e(a["name"])}</b>' + (f' - {e(a["line"])}' if a['line'] else '') + '</p>'
 
+def _reg_state_page(x, c): return f"states/{slugify(STATE_NAMES[c])}-{x['slug']}-practice-exam.html"
 def _entry_state_urls(f, x):
     """{state code: clean URL} for a live exam entry of a state-run field, or {} when it has no state pages."""
     if x['slug'] in _routes and _routes[x['slug']].get('states'): return _routes[x['slug']]['states']
@@ -1557,6 +1562,21 @@ _free_strip = ''.join(f'<li>{_CHECK}{t}</li>' for t in ('Free', 'No sign-up', 'A
 _field_of = {x['slug']: _f for _f in FIELDS for x in _f['live']}
 _all_live = [x for _f in FIELDS for x in _f['live']]
 _exam_options = ''.join(f'<option value="{e(x["name"])}" data-href="./{e(x["page"])}"></option>' for x in _all_live)
+# Home exam search (audit 2026-12-09): each live exam with its other names (content/search_aliases.json), its
+# single-part tests ("life insurance" opens Life only) and the field pages ("securities", "insurance"), plus the
+# state names, so "texas real estate" opens that state's page. quiz.js matches against this list; anything it
+# cannot place goes to exams.html?q=, which filters the list and says when nothing matched.
+_SEARCH_ALIASES = {k: v for k, v in load_json('search_aliases.json').items() if not k.startswith('_')}
+_search = [{'h': _clean(x['page']), 'e': 1, 'k': [x['name']] + _SEARCH_ALIASES.get(x['slug'], []),
+            'st': _entry_state_urls(_field_of[x['slug']], x)} for x in _all_live]
+for _x in _all_live:
+    for _u, _t in _x.get('parts') or []:
+        _b = _t[:-5].lower() if _t.endswith(' only') else _t.lower()
+        _search.append({'h': _clean(_u), 'k': [f'{_b} insurance', f'{_b} only', f'{_b} insurance only']})
+for _f in FIELDS:
+    if _f['slug'] in FIELD_PAGES and _f['slug'] in _SEARCH_ALIASES:
+        _search.append({'h': _clean(FIELD_PAGES[_f['slug']]), 'k': [_f['name']] + _SEARCH_ALIASES[_f['slug']]})
+search_attr = e(json.dumps({'x': _search, 'st': STATE_NAMES}, ensure_ascii=True, separators=(',', ':')))
 _quick_picks = ''.join(f'<a class="chip" href="{e(x["page"])}">{e(x["name"])}</a>' for x in TOP_EXAMS[:4])
 _top_cards = ''.join(
     f'<a class="top-card" href="{e(x["page"])}"><span class="top-field">{e(_field_of[x["slug"]]["name"])}</span>'
@@ -1635,7 +1655,7 @@ _faq_top, _faq_rest = home_faqs[:HOME_FAQS_SHOWN], home_faqs[HOME_FAQS_SHOWN:]
 body = body_template('home.html',
     routes_attr=e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':'))),
     hero_eyebrow=e(f'Free practice for {_fields_phrase} licenses'),
-    hero_stats=hero_stats, free_strip=_free_strip, exam_options=_exam_options, quick_picks=_quick_picks,
+    hero_stats=hero_stats, free_strip=_free_strip, exam_options=_exam_options, search_attr=search_attr, quick_picks=_quick_picks,
     dir_cards=_dir_cards, dir_state_note=_dir_state_note, path_tiles=_path_tiles, paths_soon=_paths_soon,
     tool_tiles=_tool_tiles, sample_tabs=sample_tabs, samples_html=samples_html,
     home_guides=home_guides_list(),
@@ -2502,7 +2522,6 @@ for g in GUIDES:
 # "Your weak spots" (assets/progress.js, this device only), the quiz, the exam at a glance, what it covers, and
 # a side column with this field's guides.
 REG_PAGES = set()
-def _reg_state_page(x, c): return f"states/{slugify(STATE_NAMES[c])}-{x['slug']}-practice-exam.html"
 def _reg_minutes(m):
     h, r = divmod(m, 60)
     return ' '.join(x for x in (plural(h, 'hour') if h else '', plural(r, 'minute') if r else '') if x)

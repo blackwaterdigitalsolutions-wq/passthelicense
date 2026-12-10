@@ -1232,21 +1232,64 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
   // exam's state law) is not live yet, go to the exam's general test and say so under the form.
   // data-routes (from build.py): {examSlug:{name,test,states:{code:url}}}, or {name,test,nostate:1} for an
   // exam with no state step (securities, issue #612): the state question hides and Start opens its test.
-  // Homepage exam search (issue #1135): an exam name (or part of one) opens its page; anything else
-  // shows the full exam list. Without JavaScript the form goes to the exam list.
+  // Homepage exam search (issue #1135; matching widened in the 2026-12-09 audit): the query is matched against each
+  // exam's name and other names, the single-part tests and the field pages (data-search, from build.py). A state
+  // name in the query ("texas real estate") opens that state's page when the exam has one. Anything it cannot
+  // place to one page submits as usual to exams.html?q=, which filters the list (below).
+  var SEARCH_STOP=/\b(free|practice|tests?|exams?|quiz(zes)?|questions?|prep|licen[cs](e|es|ing)|online|study|for|the|my|a|an)\b/g;
+  function searchNorm(t){return String(t||'').toLowerCase().replace(/['’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();}
+  function searchKey(t){var n=searchNorm(t),k=n.replace(SEARCH_STOP,' ').replace(/\s+/g,' ').trim();return k||n;}
+  function hasWords(hay,q){var w=hay.split(' ');return q.split(' ').every(function(x){return w.indexOf(x)>-1;});}
   document.querySelectorAll('[data-exam-find]').forEach(function(f){
-    var input=f.querySelector('input'),note=f.querySelector('[data-find-note]');
-    var opts=[].slice.call(f.querySelectorAll('datalist option')).map(function(o){return {n:o.value,h:o.getAttribute('data-href')};});
-    function norm(t){return String(t||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim();}
+    var input=f.querySelector('input'),data={x:[],st:{}};
+    try{data=JSON.parse(f.getAttribute('data-search')||'{}');}catch(_){}
+    var entries=(data.x||[]).map(function(x){return {h:x.h,e:!!x.e,st:x.st||{},k:(x.k||[]).map(searchKey)};});
+    var states=Object.keys(data.st||{}).map(function(c){return {c:c,n:searchNorm(data.st[c])};})
+      .sort(function(a,b){return b.n.length-a.n.length;});  // "west virginia" before "virginia"
+    function one(list){var hs=[];list.forEach(function(x){if(hs.indexOf(x.h)<0)hs.push(x.h);});return hs.length===1?list[0]:null;}
+    function match(q){
+      if(!q)return null;var c=q.replace(/ /g,'');
+      var exact=entries.filter(function(x){return x.k.some(function(k){return k===q||k.replace(/ /g,'')===c;});});
+      if(exact.length)return exact[0];
+      var byName=one(entries.filter(function(x){return x.e&&(x.k[0].indexOf(q)>-1||hasWords(x.k[0],q));}));
+      if(byName)return byName;
+      return one(entries.filter(function(x){return x.k.some(function(k){return k.indexOf(q)>-1||hasWords(k,q);});}));
+    }
+    function place(raw){
+      var q=searchKey(raw),code=null,rest=q;
+      states.some(function(s){var re=new RegExp('(^| )'+s.n+'( |$)');if(re.test(q)){code=s.c;rest=q.replace(re,' ').replace(/\s+/g,' ').trim();return true;}return false;});
+      if(code&&rest){var hit=match(rest);if(hit&&hit.st[code])return hit.st[code];}
+      var h=match(q);return h?h.h:null;
+    }
     f.addEventListener('submit',function(ev){
-      var q=norm(input.value);if(!q)return;
-      var hit=opts.filter(function(o){return norm(o.n)===q;})[0]||
-        opts.filter(function(o){var n=norm(o.n);return n.indexOf(q)>-1||q.split(' ').every(function(w){return n.indexOf(w)>-1;});});
-      if(Array.isArray(hit))hit=hit.length===1?hit[0]:null;
-      if(hit&&hit.h){ev.preventDefault();location.href=safeHref(hit.h);}
-      else if(note){note.textContent='Showing every exam that could match.';}
+      var href=place(input.value);
+      if(href){ev.preventDefault();location.href=safeHref(href);}
     });
   });
+  // All exams page: ?q= from the home search filters the list, or says nothing matched and shows every exam.
+  (function(){
+    var q='';try{q=new URLSearchParams(location.search).get('q')||'';}catch(_){}
+    var rows=[].slice.call(document.querySelectorAll('.xfield .xrow:not(.dim)'));
+    q=q.slice(0,80);if(!q.trim()||!rows.length)return;
+    var key=searchKey(q),first=document.querySelector('.xfield');if(!key||!first)return;
+    var words=key.split(' ');
+    function has(t){t=searchNorm(t);return words.every(function(w){return t.indexOf(w)>-1;});}
+    var hits=rows.filter(function(r){var h=r.querySelector('h2,h3,h4');return h&&hasWords(searchNorm(h.textContent),key);});  // exam names first
+    if(!hits.length)hits=rows.filter(function(r){return has(r.textContent);});
+    var note=document.createElement('div');note.className='search-note';note.setAttribute('role','status');
+    var p=document.createElement('p');note.appendChild(p);
+    function showAll(){document.querySelectorAll('.xfield,.xfield .xrow').forEach(function(el){el.hidden=false;});}
+    if(hits.length&&hits.length<rows.length){
+      rows.forEach(function(r){r.hidden=hits.indexOf(r)<0;});
+      document.querySelectorAll('.xfield').forEach(function(fl){fl.hidden=!fl.querySelector('.xrow:not(.dim):not([hidden])');});
+      p.textContent=(hits.length===1?'1 exam matches':hits.length+' exams match')+' "'+q+'".';
+      var b=document.createElement('button');b.type='button';b.className='linkbtn';b.textContent='Show every exam';
+      b.addEventListener('click',function(){showAll();note.remove();});p.appendChild(document.createTextNode(' '));p.appendChild(b);
+    } else if(!hits.length){
+      p.textContent='No exam matches "'+q+'" yet, so here is every exam we have. Want yours added? Tell us at the bottom of this page.';
+    } else return;
+    var head=document.querySelector('.page-head');if(head)head.appendChild(note);else first.parentNode.insertBefore(note,first);
+  })();
   document.querySelectorAll('[data-state-pick]').forEach(function(f){
     var routes={};try{routes=JSON.parse(f.getAttribute('data-routes')||'{}');}catch(_){}
     var sel=f.querySelector('select'),note=f.querySelector('[data-pick-note]');

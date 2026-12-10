@@ -27,7 +27,8 @@ charts. Key = page slug, which starts with the exam slug
 - Figures are drawn at build time by `site/cheat_visuals.py`: `payoff`
   (option positions), `price_yield`, `current_yield`, `coinsurance`,
   `share_of`, `moneyness`, `steps` (timeline), `scale` (two bands), `boxes`
-  (grouped coverages), `table`. Payoff, yield and coinsurance numbers are
+  (grouped coverages), `table`, `card_images` (each cited card's own picture and term, such as hazmat placards;
+  every cited card must have an image, #1376). Payoff, yield and coinsurance numbers are
   computed, not typed.
 - Every figure lists `cards` it illustrates; a worked example also lists the
   published `questions` it follows. The build stops on any ID that is not a

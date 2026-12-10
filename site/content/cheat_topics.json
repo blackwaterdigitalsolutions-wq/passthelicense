@@ -892,5 +892,50 @@
         ["FC-CDL-243", "Two systems, one set of controls."]
       ]]
     ]
+  },
+  "cdl-hazmat-placards": {
+    "exam": "cdl-hazmat",
+    "title": "Placards and classes",
+    "blurb": "The placard for each hazard class and division, when a load needs placards, and where they go on the vehicle.",
+    "figures": [
+      {"type": "card_images", "title": "Placards", "span": 3, "cards": ["FC-CDL-286", "FC-CDL-287", "FC-CDL-288", "FC-CDL-289", "FC-CDL-290", "FC-CDL-292", "FC-CDL-293", "FC-CDL-294", "FC-CDL-295", "FC-CDL-296", "FC-CDL-297", "FC-CDL-298", "FC-CDL-316"]},
+      {"type": "table", "title": "When to placard", "span": 3, "head": ["Load", "Placards"],
+        "rows": [
+          ["Placard Table 1 material", "Any amount"],
+          ["Placard Table 2, non-bulk", "Once the total reaches 1,001 pounds"],
+          ["Bulk packaging (over 119 gallons)", "Any amount, even residue"],
+          ["Two or more Table 2 categories", "DANGEROUS may replace them, unless 2,205 pounds of one was loaded at one place"]
+        ], "cards": ["FC-CDL-314", "FC-CDL-315", "FC-CDL-317", "FC-CDL-316"]},
+      {"type": "table", "title": "Where they go", "span": 3, "head": ["Item", "Rule"],
+        "rows": [
+          ["Placard size", "Diamond at least 250 mm (9.84 inches) on each side"],
+          ["Placard positions", "Both sides and both ends, readable from the direction each faces"],
+          ["Other markings", "At least 3 inches away from the placard"],
+          ["Bulk ID number", "Black digits 100 mm (about 3.9 inches) tall on an orange panel"]
+        ], "cards": ["FC-CDL-312", "FC-CDL-313", "FC-CDL-318"]}
+    ],
+    "sections": [
+      ["Classes", [
+        ["FC-CDL-284", "Nine groups by main danger."],
+        ["FC-CDL-285", "Class number plus a digit, such as 2.1."],
+        ["FC-CDL-286", "1.1 to 1.6; 1.1 is a mass explosion."],
+        ["FC-CDL-287", "Burns; propane."],
+        ["FC-CDL-288", "Neither burns nor poisons; helium."],
+        ["FC-CDL-289", "Poison to breathe; fluorine."],
+        ["FC-CDL-290", "Gasoline."],
+        ["FC-CDL-292", "Catches fire easily."],
+        ["FC-CDL-293", "Dangerous when wet; sodium."],
+        ["FC-CDL-294", "Feeds fire with oxygen."],
+        ["FC-CDL-295", "Poison; 6.2 is infectious."],
+        ["FC-CDL-296", "Uranium."],
+        ["FC-CDL-297", "Eats skin or metal; battery fluid."],
+        ["FC-CDL-298", "Everything else; PCBs."]
+      ]],
+      ["Shipping papers", [
+        ["FC-CDL-300", "Bill of lading or manifest; no paper, no haul."],
+        ["FC-CDL-303", "ID number, shipping name, class, packing group."],
+        ["FC-CDL-306", "UN or NA plus four digits."]
+      ]]
+    ]
   }
 }
