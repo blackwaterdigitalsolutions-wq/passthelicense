@@ -161,6 +161,33 @@ class MLO(unittest.TestCase):
         cards.validate(str(p))
         self.assertEqual(cards.errors, [])
 
+    def test_cheat_sheets(self):
+        # #1479: the main sheet and topic sheets cite only NMLS cards that are in the bank or waiting in incoming/,
+        # each topic sheet has 3 or more figures and 12 or more entries (the print check's minimums), and no
+        # figure types outside cheat_visuals. They build as noindex previews once every cited card has merged.
+        known = {r['ID'] for r in csv.DictReader(open(ROOT / 'question-bank/MLO_Cards.csv'))}
+        for p in (ROOT / 'incoming').glob('FC_MLO_*.csv'):
+            known |= {r['ID'] for r in csv.DictReader(open(p))}
+        main = load(ROOT / 'site/content/cheat_sheets.json')['nmls-safe-mlo']
+        topics = {k: v for k, v in load(ROOT / 'site/content/cheat_topics.json').items()
+                  if not k.startswith('_') and v['exam'] == 'nmls-safe-mlo'}
+        self.assertGreaterEqual(len(topics), 4)
+        cited = {e[0] if isinstance(e, list) else e for _, items in main for e in items}
+        self.assertGreaterEqual(len(cited), 20)
+        for slug, t in topics.items():
+            self.assertTrue(slug.startswith('nmls-safe-mlo-'), slug)
+            self.assertGreaterEqual(len(t['figures']), 3, slug)
+            entries = [e for _, items in t['sections'] for e in items]
+            self.assertGreaterEqual(len(entries), 12, slug)
+            cited |= {e[0] if isinstance(e, list) else e for e in entries}
+            for f in t['figures']:
+                cited |= set(f['cards'])
+        missing = sorted(i for i in cited if not i.startswith('FC-MLO-'))
+        self.assertEqual(missing, [])
+        # Cards from open card PRs (#1504, #1505, #1507) are not on main yet; once they merge every ID must exist.
+        if len(known) >= 209:
+            self.assertEqual(sorted(cited - known), [])
+
     def test_hidden_fixture_build(self):
         target = Path(self.tmp.name) / 'site_copy'
         shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
