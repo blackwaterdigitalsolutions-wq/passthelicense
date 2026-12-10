@@ -227,7 +227,7 @@ def load_family_facts(content_dir, fam):
 def load_family_guide(content_dir, fam):
     """The family hub's study chart and federal baseline (site section #1364), from the same *_exams.json:
     'hub' {intro, license_rows, endorsement_rows, sources} and 'federal' {..., sources}. Every test a chart row
-    names must be one of the family's exams. Returns {'hub': ..., 'federal': ...} (empty dicts when absent)."""
+    names must be one of the family's exams. Returns {'hub': ..., 'federal': ..., 'page': ...} (empty dicts when absent)."""
     with open(os.path.join(content_dir, fam['state_facts']), encoding='utf-8') as fh:
         data = json.load(fh)
     hub, fed = data.get('hub') or {}, data.get('federal') or {}
@@ -239,7 +239,14 @@ def load_family_guide(content_dir, fam):
             _fail(f'family {fam["slug"]}: hub and federal sources must be https links')
     if not json.dumps([hub, fed]).isascii():
         _fail(f'family {fam["slug"]}: hub and federal text must be plain ASCII')
-    return {'hub': hub, 'federal': fed}
+    # Optional page wording and at-a-glance rows (#1480); build.py falls back to the CDL wording for any key left out.
+    page = data.get('page') or {}
+    for r in page.get('state_rows', []):
+        if not isinstance(r, dict) or not r.get('key') or not r.get('label'):
+            _fail(f'family {fam["slug"]}: each page.state_rows entry needs a key and a label')
+    if not json.dumps(page).isascii():
+        _fail(f'family {fam["slug"]}: page text must be plain ASCII')
+    return {'hub': hub, 'federal': fed, 'page': page}
 
 
 STATE_FACT_KEYS = ('questions', 'passing', 'passing_pct', 'time_limit', 'agency', 'official_page')

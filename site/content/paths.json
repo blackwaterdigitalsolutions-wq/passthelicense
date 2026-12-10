@@ -94,9 +94,32 @@
         {"title": "Work under a broker",
          "body": "A new salesperson works under a licensed broker. Your state's real estate commission explains how to activate your license."}
       ]
+    },
+    {
+      "slug": "mortgage-loan-originator",
+      "title": "Become a loan officer",
+      "icon": "key",
+      "card": "Originate home loans as a licensed mortgage loan originator at a mortgage company or lender.",
+      "chips": [["Pre-license education", ">", "SAFE MLO test", ">", "State license"]],
+      "card_note": "One national test, then your state license",
+      "link": "See the loan officer path",
+      "h1": "Become a mortgage loan originator",
+      "lede": "Loan officers at mortgage companies and other non-bank lenders need a state MLO license. Finish the education, pass the one national SAFE MLO test, then apply with your state through NMLS.",
+      "steps": [
+        {"title": "Finish pre-license education",
+         "body": "Take at least 20 hours of NMLS-approved courses: federal law, ethics, nontraditional lending and electives. Some states add hours on their own law.",
+         "guides": ["@family:nmls"]},
+        {"title": "Pass the SAFE MLO test",
+         "body": "One national test with a section on uniform state content. Pass it once with 75 percent or better and it counts in every state.",
+         "exams": ["nmls-safe-mlo"]},
+        {"title": "Apply for your state license",
+         "body": "Apply through NMLS: fingerprints for a background check, a credit report, and sponsorship by the company you will work for. Each state sets its own fees and extra rules.",
+         "guides": ["@family:nmls"]}
+      ],
+      "cross": ["Loan officers at banks and credit unions register through NMLS instead and do not take the test. Thinking about real estate sales?", "real-estate-agent"]
     }
   ],
   "soon": [
-    {"title": "Mortgage loan originator (NMLS)", "issue": 847}
+    {"title": "Mortgage loan originator (NMLS)", "issue": 847, "path": "mortgage-loan-originator"}
   ]
 }
