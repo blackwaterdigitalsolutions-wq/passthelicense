@@ -42,14 +42,16 @@ env:
 
 jobs:
   browser:
-    # Two machines at once (issue #876). Shard 1: API, applicability and link checks, the fast unit
-    # fixtures, the browser fixture steps, and every 4th main-loop script. Shard 2: the rest of the
-    # main loop. The slow unit fixtures are split between both by run time (ci_fixtures.py --shard).
-    name: browser (${{ matrix.shard }}/2)
+    # Four machines at once (issue #876; two until Dec 2026). The public repo's standard runners are
+    # free, so the limit is wall time, not minutes. Each machine runs a quarter of the slow unit
+    # fixtures (split by run time, ci_fixtures.py --shard), a quarter of the main loop, and one share
+    # of the one-off checks: shard 1 API, applicability, the fast fixtures and the question-images
+    # fixture; shard 2 links and Series 6; shard 3 NASAA and flashcards; shard 4 real estate.
+    name: browser (${{ matrix.shard }}/4)
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 25   # was 20; fixtures hit it (#1431)
@@ -114,16 +116,16 @@ jobs:
       - name: Build site
         run: python3 site/build.py
       - name: Selection, history and result fixtures
-        # Split across both shards (fast ones on shard 1, slow ones balanced by run time) so the two
+        # Split across the four shards (fast ones on shard 1, slow ones balanced by run time) so the
         # machines finish together. Run in a copy so nothing touches the site/dist the browser tests use.
         run: |
           set -euo pipefail
           rm -rf /tmp/unitbuild && cp -r . /tmp/unitbuild && cd /tmp/unitbuild
           # The full set on every run (public repo: minutes are free, Trevor 2026-12-08), slow fixtures one
           # per CPU core. validate-waves skips its copy when this workflow runs.
-          python3 scripts/ci_fixtures.py --all --jobs "$(nproc)" --shard "${{ matrix.shard }}/2"
+          python3 scripts/ci_fixtures.py --all --jobs "$(nproc)" --shard "${{ matrix.shard }}/4"
       - name: Check internal links, assets, and page text
-        if: matrix.shard == 1
+        if: matrix.shard == 2
         run: |
           python3 scripts/test_check_links.py
           python3 scripts/check_links.py site/dist
@@ -137,7 +139,7 @@ jobs:
           cat /tmp/ptl-browser-server.log
           exit 1
       - name: Series 6 browser fixture
-        if: matrix.shard == 1
+        if: matrix.shard == 2
         run: |
           set -euo pipefail
           python3 scripts/test_securities.py --browser-fixture /tmp/ptl-s6-fixture
@@ -148,7 +150,7 @@ jobs:
           done
           PTL_TEST_ORIGIN=http://127.0.0.1:8766 node scripts/test_securities_browser.cjs
       - name: NASAA hidden-setup browser fixture
-        if: matrix.shard == 1
+        if: matrix.shard == 3
         run: |
           set -euo pipefail
           python3 scripts/test_nasaa.py --browser-fixture /tmp/ptl-nasaa-fixture
@@ -161,7 +163,7 @@ jobs:
       - name: Real estate preview browser fixture
         # The section is hidden (REAL_ESTATE_LIVE False), so the normal build has no real estate pages.
         # This builds a copy with the PTL_PREVIEW_RE switch on and checks it (#918).
-        if: matrix.shard == 1
+        if: matrix.shard == 4
         run: |
           set -euo pipefail
           python3 scripts/test_re.py --browser-fixture /tmp/ptl-re-fixture
@@ -185,7 +187,7 @@ jobs:
           done
           PTL_TEST_ORIGIN=http://127.0.0.1:8770 node scripts/test_question_images_browser.cjs
       - name: Flashcards, glossary and quiz term-link browser fixture
-        if: matrix.shard == 1
+        if: matrix.shard == 3
         run: |
           set -euo pipefail
           python3 scripts/test_flashcards.py --browser-fixture /tmp/ptl-fc-fixture
@@ -215,12 +217,12 @@ jobs:
             esac
             tests+=("$test")
           done
-          # Split the main loop: shard 1 takes every 4th script (it also ran the fixtures).
+          # Split the main loop: every 4th script to each shard.
           mine=()
           for i in "${!tests[@]}"; do
-            if [ $(( i % 4 == 0 ? 1 : 2 )) -eq "${{ matrix.shard }}" ]; then mine+=("${tests[$i]}"); fi
+            if [ $(( i % 4 + 1 )) -eq "${{ matrix.shard }}" ]; then mine+=("${tests[$i]}"); fi
           done
-          echo "Shard ${{ matrix.shard }}/2: ${#mine[@]} of ${#tests[@]} main-loop scripts"
+          echo "Shard ${{ matrix.shard }}/4: ${#mine[@]} of ${#tests[@]} main-loop scripts"
           scripts/run_browser_tests.sh "${mine[@]}"
 
   webkit:

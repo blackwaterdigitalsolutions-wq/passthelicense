@@ -70,18 +70,19 @@ class Picker(unittest.TestCase):
         self.assertFalse(browser_runs(['scripts/sub/test_x.py'], pats))
         self.assertFalse(browser_runs([], pats))
 
-    def test_shards(self):  # browser-regressions.yml splits the full set over its two machines
+    def test_shards(self):  # browser-regressions.yml splits the full set over its four machines
         import ci_fixtures as c
         tests = c.FAST + c.ALL_SLOW
-        one, two = c.shard(tests, 1, 2), c.shard(tests, 2, 2)
-        self.assertEqual(sorted(one + two), sorted(tests))   # every fixture runs once
-        self.assertFalse(set(one) & set(two))
-        self.assertTrue(set(c.FAST) <= set(one))
-        secs = [sum(c.WEIGHTS.get(t, 45) for t in s if t not in c.FAST) for s in (one, two)]
-        self.assertLess(abs(secs[0] - secs[1]), max(c.WEIGHTS.values()))   # within one fixture of even
+        w = lambda t: c.WEIGHTS.get(t, c.DEFAULT_WEIGHT)
+        for n in (2, 4):
+            parts = [c.shard(tests, k, n) for k in range(1, n + 1)]
+            self.assertEqual(sorted(sum(parts, [])), sorted(tests))   # every fixture runs once
+            self.assertEqual(len(sum(parts, [])), len(set(sum(parts, []))))
+            self.assertTrue(set(c.FAST) <= set(parts[0]))
+            secs = [sum(w(t) for t in p if t not in c.FAST) for p in parts]
+            self.assertLess(max(secs) - min(secs), max(c.WEIGHTS.values()))   # within one fixture of even
         self.assertEqual(c.shard(['test_dp.py'], 2, 2), [])   # a short plan can leave a shard empty
-        self.assertEqual(c.shard(tests, 1, 1), c.FAST + sorted(c.ALL_SLOW, key=lambda t: (-c.WEIGHTS.get(t, 45), t)))
-
+        self.assertEqual(c.shard(tests, 1, 1), c.FAST + sorted(c.ALL_SLOW, key=lambda t: (-w(t), t)))
 
 if __name__ == '__main__':
     unittest.main()
