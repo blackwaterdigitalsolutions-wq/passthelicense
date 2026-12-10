@@ -225,6 +225,10 @@ branches `cdl-general-N`, `fc-cdl-N`. No state question bank.
   (Chromium, plus the full unit fixture set), and once nightly
   on `main` with WebKit. Data never triggers it: question and card CSVs,
   state licensing facts, guide text, and per-state exam fact files.
+  It runs on four machines at once (`browser (1/4)` to `browser (4/4)`;
+  two until Dec 10, 2026). Each takes a quarter of the slow fixtures, split
+  by the run times in `WEIGHTS` in `scripts/ci_fixtures.py` (refresh them
+  from a run's step summary when a fixture is added or gets much slower).
 - Adding a new exam or topic (for example NMLS): name its data files with
   its own prefix (`NMLS_General_1.csv`, `FC_NMLS_1.csv`) and its per-state
   exam facts `site/content/<topic>_exams.json`. Until the prefix is added to
