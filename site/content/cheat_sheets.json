@@ -1146,5 +1146,72 @@
       ["FC-CDL-390", "Only if no other way; never with students outside."],
       ["FC-CDL-391", "Rear swings out up to 3 feet."]
     ]]
+  ],
+  "nmls-safe-mlo": [
+    ["Licensing (SAFE Act)", [
+      ["FC-MLO-072", "Takes an application and offers or negotiates terms for pay."],
+      ["FC-MLO-074", "Bank or credit union MLO: registers in NMLS, no state license."],
+      ["FC-MLO-076", "20 hours: 3 federal law, 3 ethics, 2 nontraditional."],
+      ["FC-MLO-077", "8 hours a year: 3 federal law, 2 ethics, 2 nontraditional."],
+      ["FC-MLO-078", "75 percent or better."],
+      ["FC-MLO-079", "30 days; 180 days after three fails in a row."],
+      ["FC-MLO-080", "Retake after 5 years without a license."],
+      ["FC-MLO-081", "Felony in last 7 years, or ever if fraud, dishonesty or money laundering."],
+      ["FC-MLO-086", "Up to 120 days while a new state application is pending."],
+      ["FC-MLO-073", "NMLS number; required on applications and ads."]
+    ]],
+    ["RESPA and escrow", [
+      ["FC-MLO-005", "No fee or thing of value for referrals."],
+      ["FC-MLO-007", "Allowed with written disclosure, no required use."],
+      ["FC-MLO-009", "Up to one-sixth of the year's payments."],
+      ["FC-MLO-012", "$50 or more refunded within 30 days."],
+      ["FC-MLO-013", "15 days before (old servicer), 15 days after (new)."],
+      ["FC-MLO-015", "No first filing until over 120 days late."],
+      ["FC-MLO-016", "Within 3 business days of application."]
+    ]],
+    ["TRID", [
+      ["FC-MLO-052", "Name, income, SSN, address, value, loan amount."],
+      ["FC-MLO-050", "Within 3 business days of application."],
+      ["FC-MLO-053", "No closing until 7 business days after the LE."],
+      ["FC-MLO-051", "Received 3 business days before consummation."],
+      ["FC-MLO-055", "APR off, product change, or new prepayment penalty."],
+      ["FC-MLO-146", "Lender fees and transfer taxes cannot rise."],
+      ["FC-MLO-147", "Recording fees and list providers: 10 percent total."],
+      ["FC-MLO-148", "Refund the excess within 60 days."]
+    ]],
+    ["TILA and pricing", [
+      ["FC-MLO-038", "Yearly cost of credit as a rate, for comparing loans."],
+      ["FC-MLO-039", "Refinance with a new lender: cancel until midnight of day 3."],
+      ["FC-MLO-042", "APR 1.5 over APOR (2.5 jumbo, 3.5 junior lien)."],
+      ["FC-MLO-044", "Good-faith finding from verified information."],
+      ["FC-MLO-102", "No neg am, no interest-only, term 30 years or less."],
+      ["FC-MLO-046", "No pay based on terms; no pay from both sides."],
+      ["FC-MLO-068", "PMI: ask to drop at 80 percent, ends at 78 percent."]
+    ]],
+    ["ECOA, HMDA and privacy", [
+      ["FC-MLO-024", "Within 30 days of a complete application."],
+      ["FC-MLO-025", "Promptly, or 3 business days before closing."],
+      ["FC-MLO-020", "Age 62 or older."],
+      ["FC-MLO-026", "Race, ethnicity, sex; may decline."],
+      ["FC-MLO-063", "Calls OK 18 months after a purchase, 3 after an inquiry."],
+      ["FC-MLO-064", "FinCEN; $5,000 or more."],
+      ["FC-MLO-193", "Never tell anyone involved."]
+    ]],
+    ["Loans and qualifying", [
+      ["FC-MLO-095", "HUD-insured; as little as 3.5 percent down."],
+      ["FC-MLO-097", "VA-guaranteed; often no down payment."],
+      ["FC-MLO-151", "Over 50 percent of monthly income: document the source."],
+      ["FC-MLO-150", "Within 10 business days before the note date."],
+      ["FC-MLO-153", "All monthly debts / gross monthly income."],
+      ["FC-MLO-132", "Loan / lower of price or appraised value."],
+      ["FC-MLO-130", "1 percent of the loan amount to lower the rate."]
+    ]],
+    ["Ethics and fraud", [
+      ["FC-MLO-173", "Avoiding an area because of who lives there."],
+      ["FC-MLO-175", "Pushing a loan for LO pay or a protected trait."],
+      ["FC-MLO-194", "Pressure to hit a value."],
+      ["FC-MLO-190", "Investment home claimed as a main residence."],
+      ["FC-MLO-185", "Advertise one product, push another."]
+    ]]
   ]
 }
