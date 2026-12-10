@@ -2753,6 +2753,8 @@ for _fam in REGISTRY_FAMILIES:
     for c in _codes:
         _sf, _nm, _path = _fam['state_facts'][c], STATE_NAMES[c], _fam_state_page(_fam, c)
         _p = '../'
+        # Only families with a "which tests" chart (CDL) have the #which-tests anchor on the hub.
+        _which = f'<a href="{_p}{_hub}#which-tests">Which tests do you need?</a> ' if _fam['hub'] else ''
         _links = ''.join(f'<a href="{_p}{x["page"]}">{e(x["name"])}<span>{plural(len(x["qs"]), "practice question")}</span></a>' for x in _ready)
         _man = (f'<p><a href="{e(_sf["manual_url"])}" target="_blank" rel="noopener">{e(_sf.get("manual_title") or _nm + " CDL manual")}</a> (official PDF)</p>'
                 if _sf.get('manual_url') else '')
@@ -2763,7 +2765,7 @@ for _fam in REGISTRY_FAMILIES:
                f'{_man}<p class="note">Sources: {_src}</p></section>'
                f'<section class="block" id="tests"><h2>Practice for the {e(_short)} knowledge tests</h2>'
                f'<p class="sub">The knowledge tests cover the same national material in every state.</p><div class="tlist">{_links}</div>{_fam_soon(_fam)}'
-               f'<p class="note"><a href="{_p}{_hub}#which-tests">Which tests do you need?</a> Not testing in {e(_nm)}? <a href="{_p}{_hub}#states">Change state</a></p></section>'
+               f'<p class="note">{_which}Not testing in {e(_nm)}? <a href="{_p}{_hub}#states">Change state</a></p></section>'
                + _fam_federal(_fam))
         _ci = field_crumb(_f['slug']) + [(_hub, _short), (None, _nm)]
         _body = (f'<div class="wrap"><div class="page-head exam-head">{crumbs(_p, _ci)}'
