@@ -312,7 +312,7 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
                     err(path, f'{tag}: {col} must be one of {", ".join(allowed)}')
                 elif kind == 'state' and val:
                     err(path, f'{tag}: {col} must be blank on state rows')
-            topics = exam.get('topics_by_section', {}).get(q['Section'].strip())
+            topics = exam.get('topics_by_section', {}).get(q['Section'].strip()) if kind == 'general' else None
             if topics is not None and q['Topic'].strip() not in topics:
                 err(path, f'{tag}: Topic must be one of {", ".join(topics)} for Section {q["Section"].strip()}')
             if exam.get('images'):
