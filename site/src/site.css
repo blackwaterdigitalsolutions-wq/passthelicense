@@ -44,7 +44,9 @@ h3{font-size:20px;font-weight:700}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 
 /* header */
-header.top{background:var(--paper);border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:5}
+header.top{background:var(--paper);border-bottom:2px solid var(--ink);position:sticky;top:var(--ad-top,0px);z-index:5}
+/* #1488: ad-clear.js measures any anchor ad; the header sits below a top one and the page ends above a bottom one. */
+body{padding-bottom:var(--ad-bottom,0px)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .logo .mark{display:block;flex:none}

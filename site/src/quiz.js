@@ -522,11 +522,20 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     function focusQuestion(){focus(r('text'));}
     // Lines the quiz up under the sticky header so the question and all four answers are on screen
     // (issue #933: the page intro used to keep the first question half off a phone screen).
+    // #1488: height an anchor ad covers at the top or bottom of the screen (set by ad-clear.js), else 0.
+    function adEdge(side){
+      return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-'+side))||0;
+    }
     function quizToTop(){
-      var h=document.querySelector('header.top'),inset=(h?h.getBoundingClientRect().height:0)+8;
+      // #1488: also clear a top anchor ad, if one shows (ad-clear.js sets --ad-top)
+      var h=document.querySelector('header.top'),inset=adEdge('top')+(h?h.getBoundingClientRect().height:0)+8;
       var top=root.getBoundingClientRect().top;
       if(Math.abs(top-inset)>4)window.scrollTo({top:Math.max(0,window.scrollY+top-inset),behavior:'instant'});
     }
+    // #1488: an anchor ad that shows (or changes size) mid-test moves the question back into view.
+    document.addEventListener('ptl-ad-clearance',function(){
+      if(document.body.classList.contains('quiz-active'))quizToTop();
+    });
     var customize=r('customize');
     try{customize.open=localStorage.getItem('ptl-setup-more')==='1';}catch(e){}
     customize.addEventListener('toggle',function(){
@@ -944,7 +953,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       if(run.mode==='practice'&&window.matchMedia('(max-width:600px)').matches&&
           !document.activeElement.matches(':focus-visible')){
         var ex=r('explain'),header=document.querySelector('header.top');
-        var inset=(header?header.getBoundingClientRect().height:0)+16;
+        var inset=adEdge('top')+(header?header.getBoundingClientRect().height:0)+16;
         window.scrollTo({top:Math.max(0,window.scrollY+ex.getBoundingClientRect().top-inset),
           behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
       } else if(run.mode==='practice'&&!document.activeElement.matches(':focus-visible')){
@@ -952,8 +961,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         // answer. Scroll only as far as needed to show it, never past the top of the explanation.
         var nb=$('[data-act="next"]'),exw=r('explain'),hd=document.querySelector('header.top');
         if(nb&&exw){
-          var need=nb.getBoundingClientRect().bottom-window.innerHeight+16;
-          var room=exw.getBoundingClientRect().top-((hd?hd.getBoundingClientRect().height:0)+16);
+          var need=nb.getBoundingClientRect().bottom-(window.innerHeight-adEdge('bottom'))+16;
+          var room=exw.getBoundingClientRect().top-(adEdge('top')+(hd?hd.getBoundingClientRect().height:0)+16);
           var by=Math.min(need,room);
           if(by>0)window.scrollBy({top:by,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
         }

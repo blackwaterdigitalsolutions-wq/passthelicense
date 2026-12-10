@@ -3539,6 +3539,8 @@ with open(os.path.join(SRC, 'consent.js'), encoding='utf-8') as _fh:
     with open(os.path.join(DIST, 'assets', 'consent.js'), 'w', encoding='utf-8') as _out: _out.write(jsmin.minify(_fh.read()))
 with open(os.path.join(SRC, 'pwa.js'), encoding='utf-8') as _fh:
     with open(os.path.join(DIST, 'assets', 'pwa.js'), 'w', encoding='utf-8') as _out: _out.write(jsmin.minify(_fh.read()))
+with open(os.path.join(SRC, 'ad-clear.js'), encoding='utf-8') as _fh:  # issue #1488: room for anchor ads
+    with open(os.path.join(DIST, 'assets', 'ad-clear.js'), 'w', encoding='utf-8') as _out: _out.write(jsmin.minify(_fh.read()))
 if os.path.exists(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot'])):
     shutil.copy(os.path.join(SRC, 'img', GUIDE_AUTHOR['headshot']), os.path.join(DIST, 'assets', GUIDE_AUTHOR['headshot']))
 for g in GUIDES:  # guide PDFs (issue #206); no ads in PDFs

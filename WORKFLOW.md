@@ -310,7 +310,9 @@ Applies to question waves, state facts batches, and any other sourced content.
   inside an `<article>` (the printed sheet), print CSS hides them, an unfilled unit collapses, and in
   dark mode the slot uses a light color scheme so an empty frame stays clear (#1436). The
   `adsbygoogle.js` loader stays once in the page head; never add anchor, vignette or interstitial
-  units in code; don't touch `ads.txt`. `scripts/test_ad_slots.py` checks every built page, so a new
+  units in code; don't touch `ads.txt`. Anchor ads (#1488): `assets/ad-clear.js` measures any anchor and sets
+  `--ad-top` / `--ad-bottom`; the sticky header sits below a top anchor, the page ends above a bottom one, and
+  `quiz.js` scrolls the question below both. It never moves or hides an ad. Test: `test_ad_clearance_browser.cjs`. `scripts/test_ad_slots.py` checks every built page, so a new
   page with no slots or a slot above a tool fails the build checks.
 - Standing agent notes for Claude live in `NOTES-FROM-MUSE.md` (repo root).
   Read it at the start of every work session; reply there per the
