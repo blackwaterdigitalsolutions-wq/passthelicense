@@ -173,6 +173,28 @@ class AdSlots(unittest.TestCase):
         self.assertGreater(out.index('data-ad='), out.index('</form>'))
         self.assertEqual(ns['place_ad_slots'](long_page, 'privacy.html'), long_page)   # AD_FREE pages stay clean
 
+    def test_preview_builds_leave_out_the_loader(self):
+        """Issue #1512: Cloudflare Pages previews (CF_PAGES_BRANCH other than main) get no adsbygoogle.js, so
+        AdSense never counts preview visits; production builds keep exactly one loader per page."""
+        import os
+        self.assertEqual((self.dist / 'index.html').read_text().count('pagead/js/adsbygoogle.js'), 1)
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            shutil.copytree(self.tmp / 'site', tmp / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+            for d in ('question-bank', 'scripts'):
+                if (self.tmp / d).exists():
+                    shutil.copytree(self.tmp / d, tmp / d, ignore=shutil.ignore_patterns('__pycache__'))
+            r = subprocess.run([sys.executable, str(tmp / 'site/build.py')], capture_output=True, text=True,
+                               cwd=tmp / 'site', env={**os.environ, 'CF_PAGES_BRANCH': 'some-pr-branch'})
+            self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+            for page in ('index.html', 'life-health-practice-test.html', 'glossary/life-health.html'):
+                self.assertNotIn('adsbygoogle.js', (tmp / 'site/dist' / page).read_text(), page)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        headers = (self.dist / '_headers').read_text()
+        self.assertIn('font-src \'self\' https://fonts.gstatic.com', headers, 'consent message fonts')
+        self.assertIn('https://fonts.googleapis.com', headers)
+
 
 if __name__ == '__main__':
     unittest.main()
