@@ -937,5 +937,147 @@
         ["FC-CDL-306", "UN or NA plus four digits."]
       ]]
     ]
+  },
+  "nmls-safe-mlo-trid-timeline": {
+    "exam": "nmls-safe-mlo",
+    "title": "TRID timeline and tolerances",
+    "blurb": "When the Loan Estimate and Closing Disclosure are due, what restarts the clock, and how much each kind of charge may change.",
+    "figures": [
+      {"type": "steps", "title": "From application to closing", "span": 2, "points": [["Application (six items)", 0], ["LE within 3 business days", 0.3], ["CD 3 business days before", 0.75], ["Consummation", 1]], "shade": [1, 3], "shade_label": "At least 7 business days after the LE", "caption": "Closing can happen no sooner than 7 business days after the Loan Estimate and 3 business days after the borrower receives the Closing Disclosure.", "cards": ["FC-MLO-052", "FC-MLO-050", "FC-MLO-053", "FC-MLO-051"]},
+      {"type": "table", "title": "Tolerance buckets", "span": 2, "head": ["Bucket", "What is in it", "How much it may rise"], "caption": "A charge over its limit is cured by refunding the excess within 60 days after consummation.", "rows": [
+          ["Zero tolerance", "Lender fees, transfer taxes", "Not at all"],
+          ["10 percent", "Recording fees, providers from the lender's list", "10 percent in total"]
+        ], "cards": ["FC-MLO-146", "FC-MLO-147", "FC-MLO-148", "FC-MLO-145"]},
+      {"type": "boxes", "title": "What restarts the 3-day wait", "groups": [["Closing Disclosure re-wait", [["APR", "becomes inaccurate"], ["Loan product", "changes"], ["Prepayment penalty", "is added"]]]], "cards": ["FC-MLO-055"]}
+    ],
+    "sections": [
+      ["Key rules", [
+        ["FC-MLO-054", "New facts or a borrower request allow a revised LE."],
+        ["FC-MLO-125", "Revised LE within 3 business days after a lock."],
+        ["FC-MLO-144", "No fees before it except a credit report fee."],
+        ["FC-MLO-056", "Purchase loans: within 3 business days."],
+        ["FC-MLO-057", "Every day except Sundays and federal holidays."],
+        ["FC-MLO-016", "Within 3 business days of application."],
+        ["FC-MLO-048", "Given with an ARM application."],
+        ["FC-MLO-131", "Section A of the Loan Estimate."],
+        ["FC-MLO-129", "Lender money toward costs, usually for a higher rate."],
+        ["FC-MLO-168", "Runs the closing; may deliver the CD."],
+        ["FC-MLO-169", "When the borrower is bound, usually at signing."],
+        ["FC-MLO-039", "Refinance with a new lender: until midnight of day 3."],
+        ["FC-MLO-170", "No funds until rescission ends."]
+      ]]
+    ]
+  },
+  "nmls-safe-mlo-federal-laws": {
+    "exam": "nmls-safe-mlo",
+    "title": "Federal mortgage laws at a glance",
+    "blurb": "Each federal law on the test, the regulation that carries it out, and the one thing to remember about it.",
+    "figures": [
+      {"type": "table", "title": "Laws and regulations", "span": 2, "head": ["Law", "Regulation", "Main idea"], "rows": [
+          ["RESPA", "Reg X", "Settlement costs, escrow, no kickbacks"],
+          ["ECOA", "Reg B", "No discrimination; adverse action notices"],
+          ["TILA", "Reg Z", "APR and cost disclosure, rescission, ATR"],
+          ["HMDA", "Reg C", "Report application and loan data"],
+          ["GLBA", "Reg P", "Privacy notices and data protection"],
+          ["MAP Rule", "Reg N", "No misleading mortgage ads"]
+        ], "cards": ["FC-MLO-001", "FC-MLO-002", "FC-MLO-017", "FC-MLO-018", "FC-MLO-035", "FC-MLO-036", "FC-MLO-027", "FC-MLO-028", "FC-MLO-058", "FC-MLO-060", "FC-MLO-066"]},
+      {"type": "boxes", "title": "Who enforces what", "groups": [["Federal agencies", [["CFPB", "writes and enforces Regulations B, X and Z"], ["FinCEN", "receives suspicious activity reports"]]], ["States", [["NMLS", "where states license MLOs"]]]], "cards": ["FC-MLO-069", "FC-MLO-064", "FC-MLO-071"]},
+      {"type": "table", "title": "Numbers to know", "span": 2, "head": ["Rule", "Number"], "rows": [
+          ["Adverse action notice", "Within 30 days of a complete application"],
+          ["Escrow surplus refund", "$50 or more, within 30 days"],
+          ["Escrow cushion", "Up to one-sixth of a year of payments"],
+          ["First foreclosure filing", "Over 120 days late"],
+          ["Suspicious activity report", "$5,000 or more"],
+          ["Elderly applicant", "Age 62 or older"]
+        ], "cards": ["FC-MLO-024", "FC-MLO-012", "FC-MLO-009", "FC-MLO-015", "FC-MLO-064", "FC-MLO-020"]}
+    ],
+    "sections": [
+      ["Other laws on the test", [
+        ["FC-MLO-030", "Who may pull credit; right to dispute."],
+        ["FC-MLO-034", "Written identity theft program."],
+        ["FC-MLO-062", "No telemarketing calls without an exception."],
+        ["FC-MLO-065", "Policies, officer, training, testing."],
+        ["FC-MLO-067", "E-signatures valid after consent."],
+        ["FC-MLO-068", "PMI: drop at 80 percent, ends at 78 percent."],
+        ["FC-MLO-172", "No discrimination in housing or lending."],
+        ["FC-MLO-182", "Unfair, deceptive or abusive practices."],
+        ["FC-MLO-031", "A lawful reason to pull credit."],
+        ["FC-MLO-032", "Give the score and key factors."],
+        ["FC-MLO-033", "Worse terms because of the credit report."],
+        ["FC-MLO-029", "Yearly HMDA data file."],
+        ["FC-MLO-005", "No fee or thing of value for referrals."]
+      ]]
+    ]
+  },
+  "nmls-safe-mlo-math": {
+    "exam": "nmls-safe-mlo",
+    "title": "Mortgage math",
+    "blurb": "The formulas behind the calculation questions, each with a worked example.",
+    "figures": [
+      {"type": "table", "title": "Formulas", "span": 2, "head": ["Find", "Formula", "Example"], "rows": [
+          ["Monthly interest", "Balance x rate / 12", "$200,000 x 6 percent / 12 = $1,000"],
+          ["Maximum loan", "Value x max LTV", "$300,000 x 95 percent = $285,000"],
+          ["Down payment", "Price - loan", "$250,000 - $237,500 = $12,500"],
+          ["Cost of points", "Points x loan / 100", "1.5 points on $300,000 = $4,500"],
+          ["DTI", "Monthly debts / gross monthly income", "$2,400 / $6,000 = 40 percent"],
+          ["Monthly income", "Hourly x hours x 52 / 12", "$25 x 40 x 52 / 12 = $4,333.33"]
+        ], "cards": ["FC-MLO-199", "FC-MLO-201", "FC-MLO-202", "FC-MLO-203", "FC-MLO-204", "FC-MLO-206"]},
+      {"type": "table", "title": "ARM adjustment", "head": ["Step", "Example"], "rows": [
+          ["Index + margin", "4.25 + 2.75 = 7.00"],
+          ["Apply the cap", "4.00 start + 2-point cap = 6.00"],
+          ["New rate", "The lower: 6.00"]
+        ], "cards": ["FC-MLO-207"]},
+      {"type": "boxes", "title": "The two ratios", "groups": [["Housing expense ratio", [["Top", "monthly housing payment (PITI)"], ["Bottom", "gross monthly income"]]], ["Debt-to-income ratio", [["Top", "all monthly debts, including the new PITI"], ["Bottom", "gross monthly income"]]]], "cards": ["FC-MLO-154", "FC-MLO-153", "FC-MLO-155"]}
+    ],
+    "sections": [
+      ["Also know", [
+        ["FC-MLO-200", "Annual interest / 365 (or 360), times the days."],
+        ["FC-MLO-209", "Closing on the 21st of a 30-day month: 10 days."],
+        ["FC-MLO-205", "Income x ratio, minus other debts."],
+        ["FC-MLO-208", "Value x the IPC limit."],
+        ["FC-MLO-135", "2-1: 2 points lower in year 1, 1 point in year 2."],
+        ["FC-MLO-133", "All loans / value."],
+        ["FC-MLO-134", "Counts the full HELOC line."],
+        ["FC-MLO-130", "1 percent of the loan amount."],
+        ["FC-MLO-108", "Index plus margin."],
+        ["FC-MLO-156", "Months of housing payment left after closing."],
+        ["FC-MLO-152", "Seller-paid costs, capped by LTV."],
+        ["FC-MLO-136", "Closing date to month end."]
+      ]]
+    ]
+  },
+  "nmls-safe-mlo-licensing": {
+    "exam": "nmls-safe-mlo",
+    "title": "SAFE Act licensing numbers",
+    "blurb": "Education, testing and fitness rules every state applies to mortgage loan originators.",
+    "figures": [
+      {"type": "table", "title": "Education", "span": 2, "head": ["Requirement", "Hours", "Must include"], "rows": [
+          ["Pre-licensing", "20", "3 federal law, 3 ethics, 2 nontraditional"],
+          ["Continuing, each year", "8", "3 federal law, 2 ethics, 2 nontraditional"]
+        ], "cards": ["FC-MLO-076", "FC-MLO-077"]},
+      {"type": "table", "title": "The test", "head": ["Rule", "Number"], "rows": [
+          ["Passing score", "75 percent"],
+          ["Wait to retake", "30 days"],
+          ["Wait after three fails in a row", "180 days"],
+          ["Retake if unlicensed for", "5 years"]
+        ], "cards": ["FC-MLO-078", "FC-MLO-079", "FC-MLO-080"]},
+      {"type": "boxes", "title": "Who cannot be licensed", "groups": [["Bars", [["Felony", "in the last 7 years, or ever if fraud, dishonesty, breach of trust or money laundering"], ["Revocation", "any past MLO license revocation"]]]], "cards": ["FC-MLO-081", "FC-MLO-082"]}
+    ],
+    "sections": [
+      ["Also know", [
+        ["FC-MLO-075", "No license unless they also originate."],
+        ["FC-MLO-085", "Employer sponsors the license in NMLS."],
+        ["FC-MLO-086", "Up to 120 days while applying."],
+        ["FC-MLO-084", "FBI check through NMLS."],
+        ["FC-MLO-083", "Character and fitness; credit report reviewed."],
+        ["FC-MLO-088", "Anything but a 30-year fixed."],
+        ["FC-MLO-070", "2008 law: license or register every MLO."],
+        ["FC-MLO-072", "Takes applications and offers or negotiates terms."],
+        ["FC-MLO-074", "Bank or credit union MLO; NMLS registration."],
+        ["FC-MLO-073", "NMLS number on applications and ads."],
+        ["FC-MLO-087", "Yearly; still meet standards and finish CE."],
+        ["FC-MLO-071", "Where states license MLOs."]
+      ]]
+    ]
   }
 }
