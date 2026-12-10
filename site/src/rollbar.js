@@ -5,12 +5,18 @@
 // public post_client_item token, meant for browser code. Session replay is
 // off (standard bundle). Loaded synchronously in <head>, before any other
 // script, so uncaught errors are captured from the start.
+// Issue #1509: report only from the live site and its Cloudflare previews. Local and CI test runs load
+// this file too; their errors (including experiments that never shipped) were filed as production errors.
+var _ptlHost = location.hostname;
+var _ptlEnv = /(^|\.)passthelicense\.com$/.test(_ptlHost) ? "production"
+    : /\.pages\.dev$/.test(_ptlHost) ? "preview" : "";
 var _rollbarConfig = {
     accessToken: "bc158bf7acc84ce78bcb08306d7de4aa",
+    enabled: !!_ptlEnv,
     captureUncaught: true,
     captureUnhandledRejections: true,
     payload: {
-        environment: "production",
+        environment: _ptlEnv || "local",
         client: {
             javascript: {
                 code_version: "1.0.0"
