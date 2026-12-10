@@ -26,7 +26,7 @@
 
   /* ---------- tools ---------- */
   var html='<div class="gl-search"><label for="gl-q">Search terms and definitions</label>'+
-    '<input id="gl-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search, like premium"></div>';
+    '<input id="gl-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search terms"></div>';
   if(EXAMS.length>1){
     html+='<fieldset class="gl-exams"><legend>Show terms for</legend><label class="gl-chip"><input type="radio" name="gl-exam" value="" checked><span>All exams</span></label>';
     EXAMS.forEach(function(x){html+='<label class="gl-chip"><input type="radio" name="gl-exam" value="'+esc(x.t)+'"><span>'+esc(x.n)+'</span></label>';});
