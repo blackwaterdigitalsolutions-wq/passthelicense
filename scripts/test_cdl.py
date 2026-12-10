@@ -115,9 +115,8 @@ class CDL(unittest.TestCase):
         reg = load(ROOT / 'site/content/fields.json')
         xs = [x for x in reg['exams'] if x['prefix'] == 'CDL']
         self.assertEqual([x['bank_section'] for x in xs], list(banks.CDL_SECTIONS))  # validator and site agree
-        core = {'cdl-general-knowledge', 'cdl-air-brakes', 'cdl-combination'}
-        for x in xs:  # core tests live since launch 1 (#1365); endorsements hidden until #1377
-            self.assertEqual(x['live'], x['slug'] in core, x['slug'])
+        for x in xs:  # core tests live since launch 1 (#1365), endorsements since launch 2 (#1377)
+            self.assertTrue(x['live'], x['slug'])
             self.assertEqual(x['slug'], SLUGS[x['bank_section']])
             self.assertEqual(x['facts']['questions'], COUNTS.get(x['bank_section'], 20))
             self.assertEqual(x['facts']['passing_score'], 80)  # 49 CFR 383.135
@@ -245,11 +244,11 @@ class CDL(unittest.TestCase):
         self.assertEqual(cards.id_pattern('CDL', 'general').match('FC-CDL-001').groups(), ('CDL', '001'))
         self.assertIsNone(cards.id_pattern('DP', 'general').match('FC-CDL-001'))
 
-    def test_launch_1_registry(self):
-        """Launch 1 (#1365): the family and the three core tests are live; the endorsement tests wait for #1377."""
+    def test_launch_registry(self):
+        """Launch 1 (#1365) and launch 2 (#1377): the family and all eight tests are live."""
         reg = load(ROOT / 'site/content/fields.json')
         live = {x['slug']: x['live'] for x in reg['exams'] if x['prefix'] == 'CDL'}
-        self.assertEqual({s for s, v in live.items() if v}, {'cdl-general-knowledge', 'cdl-air-brakes', 'cdl-combination'})
+        self.assertEqual({s for s, v in live.items() if v}, set(SLUGS.values()))
         self.assertTrue(next(f for f in reg['families'] if f['slug'] == 'cdl')['live'])
 
     def test_hidden_build(self):

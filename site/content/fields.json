@@ -172,7 +172,7 @@
         "vendor": "Your state's CDL licensing agency"
       },
       "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
-      "live": false,
+      "live": true,
       "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section Doubles/Triples."
     },
     {
@@ -197,7 +197,7 @@
         "vendor": "Your state's CDL licensing agency"
       },
       "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
-      "live": false,
+      "live": true,
       "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section Tank."
     },
     {
@@ -222,7 +222,7 @@
         "vendor": "Your state's CDL licensing agency"
       },
       "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
-      "live": false,
+      "live": true,
       "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section HazMat."
     },
     {
@@ -247,7 +247,7 @@
         "vendor": "Your state's CDL licensing agency"
       },
       "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
-      "live": false,
+      "live": true,
       "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section Passenger."
     },
     {
@@ -272,7 +272,7 @@
         "vendor": "Your state's CDL licensing agency"
       },
       "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
-      "live": false,
+      "live": true,
       "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section School Bus."
     }
   ],
