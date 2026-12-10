@@ -47,6 +47,37 @@ const pin=([edge,h])=>{const i=document.createElement('ins');i.className='adsbyg
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
  const end=await page.evaluate(()=>document.querySelector('footer.site').getBoundingClientRect().bottom);
  assert.ok(end<=900-100+1,'footer ends above the bottom anchor: '+end);
+ // #1508: going Back lands each answered question clear of a bottom anchor, not at the old scroll position.
+ // Forward through Q1-Q6, then Back through Q5-Q3 after scrolling to the page end each time.
+ await page.evaluate(()=>{try{localStorage.clear();sessionStorage.clear();}catch(e){}});
+ await page.goto(origin+'/cdl-school-bus-practice-test.html');
+ await page.evaluate(pin,['bottom',130]);
+ await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ad-bottom').trim()==='130px');
+ await page.click('[data-act="start"]');await page.waitForTimeout(200);
+ const geo=()=>page.evaluate(()=>{const vh=innerHeight,ad=130,q=document.querySelector('[data-v="quiz"]');
+  const hb=document.querySelector('header.top').getBoundingClientRect().bottom;
+  const ch=[...q.querySelectorAll('button.choice')].map(b=>b.getBoundingClientRect());
+  const nav=q.querySelector('.qnav').getBoundingClientRect(),ex=q.querySelector('[data-r="explain"]');
+  const exTop=ex&&!ex.hidden&&ex.getBoundingClientRect().height?ex.getBoundingClientRect().top:null;
+  return {count:q.querySelector('[data-r="count"]').textContent,top:q.querySelector('[data-r="text"]').getBoundingClientRect().top,hb,
+   choicesClear:ch.every(r=>r.top>=hb&&r.bottom<=vh-ad),navClear:nav.top>=hb&&nav.bottom<=vh-ad,
+   exAtTop:exTop!==null&&exTop<=hb+17,limit:vh-ad};});
+ const check=(g,tag)=>{
+  assert.ok(g.top>=g.hb,tag+' question text clear of header: '+JSON.stringify(g));
+  assert.ok(g.choicesClear,tag+' every answer clear of the bottom anchor: '+JSON.stringify(g));
+  assert.ok(g.navClear||g.exAtTop,tag+' Back/Next clear of the anchor (or scrolled as far as the explanation allows): '+JSON.stringify(g));};
+ for(let i=1;i<=6;i++){
+  await page.click('[data-v="quiz"] button.choice[data-k="'+(i%4)+'"]');await page.waitForTimeout(700);
+  {const g=await geo();assert.ok(g.navClear||g.exAtTop,'forward Q'+i+' answered: Next clear of the anchor: '+JSON.stringify(g));}
+  if(i<6){await page.click('[data-act="next"]');await page.waitForTimeout(150);check(await geo(),'forward Q'+(i+1));}
+ }
+ for(const want of [5,4,3]){
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await page.waitForTimeout(100);
+  await page.click('[data-act="prev"]');
+  const g=await geo();   // first paint after Back, no waiting for a smooth scroll
+  assert.ok(g.count.includes(String(want)),'on Q'+want+': '+g.count);
+  check(g,'Back to Q'+want);
+ }
  // a full-screen vignette is ignored
  await page.evaluate(()=>document.querySelectorAll('ins.adsbygoogle').forEach(e=>e.remove()));
  await page.evaluate(()=>{const i=document.createElement('ins');i.className='adsbygoogle';i.style.cssText='display:block;position:fixed;inset:0;';document.body.appendChild(i);});

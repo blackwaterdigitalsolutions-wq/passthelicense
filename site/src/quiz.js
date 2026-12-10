@@ -532,9 +532,24 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       var top=root.getBoundingClientRect().top;
       if(Math.abs(top-inset)>4)window.scrollTo({top:Math.max(0,window.scrollY+top-inset),behavior:'instant'});
     }
+    // #1508: scroll down only as far as needed to show the Back/Next row above a bottom anchor ad (or the
+    // fold), never past the top of the explanation (answered) or of the question (unanswered).
+    function revealNav(behavior){
+      var nb=$('.qnav'),exw=r('explain'),hd=document.querySelector('header.top');
+      if(!nb)return;
+      var stop=(exw&&!exw.hidden&&exw.getBoundingClientRect().height>0)?exw:root;
+      var need=nb.getBoundingClientRect().bottom-(window.innerHeight-adEdge('bottom'))+16;
+      var room=stop.getBoundingClientRect().top-(adEdge('top')+(hd?hd.getBoundingClientRect().height:0)+16);
+      var by=Math.min(need,room);
+      if(by>0)window.scrollBy({top:by,behavior:behavior});
+    }
+    // #1508: every landing on a question (Next, Back, the exam grid) starts from the question's top, clear
+    // of both anchor ads, with the Back/Next row in view where it fits. Back used to keep the old scroll
+    // position, so a bottom anchor covered lower answers or the buttons until the visitor scrolled.
+    function landQuestion(){quizToTop();revealNav('instant');}
     // #1488: an anchor ad that shows (or changes size) mid-test moves the question back into view.
     document.addEventListener('ptl-ad-clearance',function(){
-      if(document.body.classList.contains('quiz-active'))quizToTop();
+      if(document.body.classList.contains('quiz-active')&&run&&!run.grid)landQuestion();
     });
     var customize=r('customize');
     try{customize.open=localStorage.getItem('ptl-setup-more')==='1';}catch(e){}
@@ -764,7 +779,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         if(pool.length){clearRun();start(shuffle(pool),'practice','drill',run.scope,run.scopeNote);}
       }
       else if(act==='next') next();
-      else if(act==='prev'){if(run.i>0){run.i--;saveRun();render(true);}}
+      else if(act==='prev'){if(run.i>0){run.i--;saveRun();render(true);landQuestion();}}
       else if(act==='kbd'){var kh=r('hint'),ko=kh.hidden;kh.hidden=!ko;r('kbdbtn').setAttribute('aria-expanded',ko?'true':'false');}
       else if(act==='quit'){if(run.qs.some(function(x){return x.pick!==null;}))showLeave(true);else{clearRun();clearInterval(timer);view('setup');}}
       else if(act==='leave-save'){if(saveRun()){clearInterval(timer);view('setup');}else focus($('[data-act="leave-cancel"]'));}
@@ -884,7 +899,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     // exam mode's question grid: jump anywhere, see what's unanswered or flagged, then submit
     function showGrid(on){
       run.grid=on; r('leave').hidden=true; r('qpane').hidden=on; r('gridpane').hidden=!on;
-      if(on) renderGrid(); else render(true);
+      if(on) renderGrid(); else {render(true);landQuestion();} // #1508: grid jumps land like Back/Next
       if(root.getBoundingClientRect().top<0) root.scrollIntoView({block:'start'});
       if(on){var c=$('.cell.cur')||$('[data-act="submit"]');if(c)c.focus();}
     }
@@ -959,19 +974,13 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       } else if(run.mode==='practice'&&!document.activeElement.matches(':focus-visible')){
         // Wider screens (audit 2026-12-10): on a 1280x800 laptop Next landed just below the fold after every
         // answer. Scroll only as far as needed to show it, never past the top of the explanation.
-        var nb=$('[data-act="next"]'),exw=r('explain'),hd=document.querySelector('header.top');
-        if(nb&&exw){
-          var need=nb.getBoundingClientRect().bottom-(window.innerHeight-adEdge('bottom'))+16;
-          var room=exw.getBoundingClientRect().top-(adEdge('top')+(hd?hd.getBoundingClientRect().height:0)+16);
-          var by=Math.min(need,room);
-          if(by>0)window.scrollBy({top:by,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-        }
+        revealNav(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth');
       }
     }
     function next(){
       if(!run||run.grid||!r('leave').hidden) return;
       var it=run.qs[run.i];if(it.pick===null&&run.mode!=='exam')return;
-      if(run.i<run.qs.length-1){run.i++;saveRun();render(true);quizToTop();}
+      if(run.i<run.qs.length-1){run.i++;saveRun();render(true);landQuestion();}
       else if(run.mode==='exam') showGrid(true);
       else finish(false);
     }
