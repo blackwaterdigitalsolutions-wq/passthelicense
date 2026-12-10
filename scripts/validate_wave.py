@@ -46,6 +46,7 @@ RE_GENERAL_WAVE_HEADERS = banks.RE_GENERAL_HEADERS + ['Reviewed']
 RE_STATE_WAVE_HEADERS = banks.RE_STATE_HEADERS + ['Reviewed']
 DP_GENERAL_WAVE_HEADERS = banks.DP_GENERAL_HEADERS + ['Reviewed']
 DP_STATE_WAVE_HEADERS = banks.DP_STATE_HEADERS + ['Reviewed']
+MLO_GENERAL_WAVE_HEADERS = banks.MLO_GENERAL_HEADERS + ['Reviewed']  # NMLS (#1461): Section plus outline Topic
 IMAGE_NAME = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|webp)$')
 IMAGE_DIR = 'site/src/q-img'  # relative to the repo root, like the bank paths; served from /assets/q-img/ (#1164)
 IMAGE_MAX_BYTES = 100 * 1024  # same cap as site/fields.py
@@ -126,7 +127,7 @@ def kind_of(header):
     if header in (STATE_WAVE_HEADERS, RE_STATE_WAVE_HEADERS, DP_STATE_WAVE_HEADERS):
         return 'state'
     if header in (GENERAL_WAVE_HEADERS, SECURITIES_WAVE_HEADERS, NASAA_WAVE_HEADERS, RE_GENERAL_WAVE_HEADERS,
-                  DP_GENERAL_WAVE_HEADERS):
+                  DP_GENERAL_WAVE_HEADERS, MLO_GENERAL_WAVE_HEADERS):
         return 'general'
     return None
 
@@ -311,6 +312,9 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
                     err(path, f'{tag}: {col} must be one of {", ".join(allowed)}')
                 elif kind == 'state' and val:
                     err(path, f'{tag}: {col} must be blank on state rows')
+            topics = exam.get('topics_by_section', {}).get(q['Section'].strip())
+            if topics is not None and q['Topic'].strip() not in topics:
+                err(path, f'{tag}: Topic must be one of {", ".join(topics)} for Section {q["Section"].strip()}')
             if exam.get('images'):
                 check_image(path, tag, q)
             for col in ('Source', 'Source URL', 'Source Type'):

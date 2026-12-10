@@ -1,0 +1,926 @@
+{
+ "_about": "Per-jurisdiction mortgage loan originator (MLO) licensing facts for the NMLS SAFE MLO test (research #1460, master plan #1458). Education hours come from the NMLS State-Specific Education Requirements table; agencies from the CSBS non-depository regulator directory. Null means not verified. Not used by any public page until NMLS launch #1481.",
+ "exam": "nmls",
+ "federal": {
+  "test": "SAFE MLO National Test with Uniform State Content: 120 items (115 scored, 5 unscored), 190 minutes; one test for every state",
+  "passing": "75 percent or better, one overall score",
+  "retakes": "30 days after a failed attempt; 180 days after three failed attempts in a row",
+  "enrollment": "180 days from payment to schedule and sit the test",
+  "expiration": "A passed result expires only after 5 years without a valid state license or federal registration",
+  "education": "20 hours of NMLS-approved PE: 3 federal law, 3 ethics, 2 nontraditional lending, 12 electives; 8 hours of CE a year (3 federal, 2 ethics, 2 nontraditional, 1 elective)",
+  "sources": [
+   "https://mortgage.nationwidelicensingsystem.org/knowledge/Products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_faq/mlo_testing_hbk_testOutline.html",
+   "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_faq/mlo_testing_hbk_FAQ.html",
+   "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_retake.html",
+   "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_testoverview.html",
+   "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_expiration.html",
+   "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_faq/mlo_testing_hbk_FAQ_educ_PE.html",
+   "https://www.ecfr.gov/current/title-12/chapter-X/part-1008"
+  ]
+ },
+ "states": {
+  "AK": {
+   "name": "Alaska",
+   "agency": "Alaska Division of Banking and Securities",
+   "official_page": "https://www.commerce.alaska.gov/web/dbs/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "AL": {
+   "name": "Alabama",
+   "agency": "State Banking Department of Alabama",
+   "official_page": "https://banking.alabama.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "AR": {
+   "name": "Arkansas",
+   "agency": "Arkansas Securities Department",
+   "official_page": "https://securities.arkansas.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "AZ": {
+   "name": "Arizona",
+   "agency": "Arizona Department of Insurance and Financial Institutions",
+   "official_page": "https://difi.az.gov/",
+   "state_pe_hours": 4,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mloTestingHbkStatespecificAz.html",
+   "education_notes": "The 4 Arizona hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mloTestingHbkStatespecificAz.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "CA": {
+   "name": "California",
+   "agency": "California Department of Financial Protection and Innovation",
+   "official_page": "https://dfpi.ca.gov/",
+   "state_pe_hours": 2,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_CA_dfpi.html",
+   "education_notes": "The 2 California hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": "Real estate licensees who originate loans get an MLO license endorsement from the California Department of Real Estate (https://www.dre.ca.gov/) instead; NMLS lists no state-specific hours for DRE.",
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_CA_dfpi.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "CO": {
+   "name": "Colorado",
+   "agency": "Colorado Division of Real Estate",
+   "official_page": "https://dre.colorado.gov/",
+   "state_pe_hours": 2,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_CO.html",
+   "education_notes": "The 2 Colorado hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_CO.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "CT": {
+   "name": "Connecticut",
+   "agency": "Connecticut Department of Banking",
+   "official_page": "https://portal.ct.gov/dob",
+   "state_pe_hours": 1,
+   "total_pe_hours": 21,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_CT.html",
+   "education_notes": "21 PE hours in all: the 20 SAFE hours plus Connecticut hours.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_CT.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "DC": {
+   "name": "District of Columbia",
+   "agency": "DC Department of Insurance, Securities and Banking",
+   "official_page": "https://disb.dc.gov/",
+   "state_pe_hours": 3,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_DC.html",
+   "education_notes": "The 3 District of Columbia hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_DC.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "DE": {
+   "name": "Delaware",
+   "agency": "Delaware Office of the State Bank Commissioner",
+   "official_page": "https://banking.delaware.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "FL": {
+   "name": "Florida",
+   "agency": "Florida Office of Financial Regulation",
+   "official_page": "https://flofr.gov/",
+   "state_pe_hours": 2,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_FL.html",
+   "education_notes": "The 2 Florida hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_FL.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "GA": {
+   "name": "Georgia",
+   "agency": "Georgia Department of Banking and Finance",
+   "official_page": "https://dbf.georgia.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_GA.html",
+   "education_notes": null,
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_GA.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "HI": {
+   "name": "Hawaii",
+   "agency": "Hawaii Division of Financial Institutions",
+   "official_page": "https://cca.hawaii.gov/dfi/",
+   "state_pe_hours": 3,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_HI.html",
+   "education_notes": "The 3 Hawaii hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_HI.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "IA": {
+   "name": "Iowa",
+   "agency": "Iowa Division of Banking",
+   "official_page": "https://idob.iowa.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "ID": {
+   "name": "Idaho",
+   "agency": "Idaho Department of Finance",
+   "official_page": "https://www.finance.idaho.gov/",
+   "state_pe_hours": 2,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_ID.html",
+   "education_notes": "The 2 Idaho hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_ID.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "IL": {
+   "name": "Illinois",
+   "agency": "Illinois Department of Financial and Professional Regulation",
+   "official_page": "https://idfpr.illinois.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "IN": {
+   "name": "Indiana",
+   "agency": "Indiana Department of Financial Institutions",
+   "official_page": "https://www.in.gov/dfi/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": "Some Indiana MLOs are licensed by the Indiana Secretary of State Securities Division (https://www.in.gov/sos/securities/) instead, which requires 2 Indiana hours in PE.",
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "KS": {
+   "name": "Kansas",
+   "agency": "Kansas Office of the State Bank Commissioner",
+   "official_page": "https://osbckansas.org/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "KY": {
+   "name": "Kentucky",
+   "agency": "Kentucky Department of Financial Institutions",
+   "official_page": "https://kfi.ky.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_KY.html",
+   "education_notes": "NMLS flags extra rules for this agency; see the education page.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_KY.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "LA": {
+   "name": "Louisiana",
+   "agency": "Louisiana Office of Financial Institutions",
+   "official_page": "https://ofi.la.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "agency": "Massachusetts Division of Banks",
+   "official_page": "https://www.mass.gov/orgs/division-of-banks",
+   "state_pe_hours": 3,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MA.html",
+   "education_notes": "The 3 Massachusetts hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MA.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "MD": {
+   "name": "Maryland",
+   "agency": "Maryland Office of Financial Regulation",
+   "official_page": "https://labor.maryland.gov/finance/",
+   "state_pe_hours": 5,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MD.html",
+   "education_notes": "The 5 Maryland hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MD.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "ME": {
+   "name": "Maine",
+   "agency": "Maine Bureau of Consumer Credit Protection",
+   "official_page": "https://www.maine.gov/pfr/consumercredit/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "MI": {
+   "name": "Michigan",
+   "agency": "Michigan Department of Insurance and Financial Services",
+   "official_page": "https://www.michigan.gov/difs",
+   "state_pe_hours": 2,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MI.html",
+   "education_notes": "The 2 Michigan hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MI.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "MN": {
+   "name": "Minnesota",
+   "agency": "Minnesota Department of Commerce",
+   "official_page": "https://mn.gov/commerce/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MN.html",
+   "education_notes": "NMLS flags extra rules for this agency; see the education page.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MN.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "MO": {
+   "name": "Missouri",
+   "agency": "Missouri Division of Finance",
+   "official_page": "https://finance.mo.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MO.html",
+   "education_notes": null,
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MO.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "MS": {
+   "name": "Mississippi",
+   "agency": "Mississippi Department of Banking and Consumer Finance",
+   "official_page": "https://dbcf.ms.gov/",
+   "state_pe_hours": 4,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MS.html",
+   "education_notes": "The 4 Mississippi hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MS.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "MT": {
+   "name": "Montana",
+   "agency": "Montana Division of Banking and Financial Institutions",
+   "official_page": "https://banking.mt.gov/",
+   "state_pe_hours": 2,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MT.html",
+   "education_notes": "The 2 Montana hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_MT.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "NC": {
+   "name": "North Carolina",
+   "agency": "North Carolina Commissioner of Banks",
+   "official_page": "https://www.nccob.nc.gov/",
+   "state_pe_hours": 4,
+   "total_pe_hours": 24,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NC.html",
+   "education_notes": "24 PE hours in all: the 20 SAFE hours plus North Carolina hours. NMLS flags extra rules for this agency; see the education page.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NC.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "ND": {
+   "name": "North Dakota",
+   "agency": "North Dakota Department of Financial Institutions",
+   "official_page": "https://www.nd.gov/dfi/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "NE": {
+   "name": "Nebraska",
+   "agency": "Nebraska Department of Banking and Finance",
+   "official_page": "https://ndbf.nebraska.gov/",
+   "state_pe_hours": 2,
+   "total_pe_hours": 22,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NE.html",
+   "education_notes": "22 PE hours in all: the 20 SAFE hours plus Nebraska hours.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NE.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "agency": "New Hampshire Banking Department",
+   "official_page": "https://www.nh.gov/banking/",
+   "state_pe_hours": 2,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NH.html",
+   "education_notes": "The 2 New Hampshire hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NH.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "agency": "New Jersey Department of Banking and Insurance",
+   "official_page": "https://www.nj.gov/dobi/",
+   "state_pe_hours": 4,
+   "total_pe_hours": 20,
+   "state_ce_hours": 2,
+   "total_ce_hours": 12,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NJ.html",
+   "education_notes": "The 4 New Jersey hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NJ.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "NM": {
+   "name": "New Mexico",
+   "agency": "New Mexico Financial Institutions Division",
+   "official_page": "https://www.rld.nm.gov/financial-institutions/",
+   "state_pe_hours": 3,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NM.html",
+   "education_notes": "The 3 New Mexico hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NM.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "NV": {
+   "name": "Nevada",
+   "agency": "Nevada Division of Mortgage Lending",
+   "official_page": "https://mld.nv.gov/",
+   "state_pe_hours": 4,
+   "total_pe_hours": 30,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NV.html",
+   "education_notes": "30 PE hours in all: the 20 SAFE hours plus Nevada hours. NMLS flags extra rules for this agency; see the education page.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NV.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "NY": {
+   "name": "New York",
+   "agency": "New York State Department of Financial Services",
+   "official_page": "https://www.dfs.ny.gov/",
+   "state_pe_hours": 3,
+   "total_pe_hours": 20,
+   "state_ce_hours": 3,
+   "total_ce_hours": 11,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NY.html",
+   "education_notes": "The 3 New York hours count inside the 20 SAFE hours (they take the place of elective hours). NMLS flags extra rules for this agency; see the education page.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_NY.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "OH": {
+   "name": "Ohio",
+   "agency": "Ohio Division of Financial Institutions",
+   "official_page": "https://com.ohio.gov/divisions-and-programs/financial-institutions",
+   "state_pe_hours": 4,
+   "total_pe_hours": 24,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_OH.html",
+   "education_notes": "24 PE hours in all: the 20 SAFE hours plus Ohio hours. NMLS flags extra rules for this agency; see the education page.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_OH.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "agency": "Oklahoma Department of Consumer Credit",
+   "official_page": "https://oklahoma.gov/okdocc.html",
+   "state_pe_hours": 1,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_OK.html",
+   "education_notes": "The 1 Oklahoma hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_OK.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "OR": {
+   "name": "Oregon",
+   "agency": "Oregon Division of Financial Regulation",
+   "official_page": "https://dfr.oregon.gov/",
+   "state_pe_hours": 4,
+   "total_pe_hours": 20,
+   "state_ce_hours": 2,
+   "total_ce_hours": 10,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_OR.html",
+   "education_notes": "The 4 Oregon hours count inside the 20 SAFE hours (they take the place of elective hours). NMLS flags extra rules for this agency; see the education page.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_OR.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "agency": "Pennsylvania Department of Banking and Securities",
+   "official_page": "https://www.dobs.pa.gov/",
+   "state_pe_hours": 3,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_PA.html",
+   "education_notes": "The 3 Pennsylvania hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_PA.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "agency": "Rhode Island Department of Business Regulation",
+   "official_page": "https://dbr.ri.gov/",
+   "state_pe_hours": 3,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_RI.html",
+   "education_notes": "The 3 Rhode Island hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_RI.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "SC": {
+   "name": "South Carolina",
+   "agency": "South Carolina Board of Financial Institutions, Consumer Finance Division",
+   "official_page": "https://consumerfinance.sc.gov/",
+   "state_pe_hours": 3,
+   "total_pe_hours": 20,
+   "state_ce_hours": 1,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_SC_BFI.html",
+   "education_notes": "The 3 South Carolina hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": "Mortgage brokers' MLOs are licensed by the South Carolina Department of Consumer Affairs (https://consumer.sc.gov/), which also requires 3 South Carolina hours in PE.",
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_SC_BFI.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "SD": {
+   "name": "South Dakota",
+   "agency": "South Dakota Division of Banking",
+   "official_page": "https://dlr.sd.gov/banking/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "TN": {
+   "name": "Tennessee",
+   "agency": "Tennessee Department of Financial Institutions",
+   "official_page": "https://www.tn.gov/tdfi.html",
+   "state_pe_hours": 2,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_TN.html",
+   "education_notes": "The 2 Tennessee hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_TN.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "TX": {
+   "name": "Texas",
+   "agency": "Texas Department of Savings and Mortgage Lending",
+   "official_page": "https://www.sml.texas.gov/",
+   "state_pe_hours": 3,
+   "total_pe_hours": 23,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_TX_SML.html",
+   "education_notes": "23 PE hours in all: the 20 SAFE hours plus Texas hours.",
+   "other_agencies": "Some MLOs (for example at OCCC-licensed lenders) are licensed by the Texas Office of Consumer Credit Commissioner (https://occc.texas.gov/) instead; NMLS lists no state-specific hours for OCCC.",
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_TX_SML.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "UT": {
+   "name": "Utah",
+   "agency": "Utah Division of Real Estate",
+   "official_page": "https://realestate.utah.gov/",
+   "state_pe_hours": 5,
+   "total_pe_hours": 25,
+   "state_ce_hours": 1,
+   "total_ce_hours": 9,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSepcific_UT-DRE.html",
+   "education_notes": "25 PE hours in all: the 20 SAFE hours plus Utah hours.",
+   "other_agencies": "MLOs at Utah DFI-regulated lenders are licensed by the Utah Department of Financial Institutions (https://dfi.utah.gov/); NMLS lists no state-specific hours for DFI.",
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSepcific_UT-DRE.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "VA": {
+   "name": "Virginia",
+   "agency": "Virginia Bureau of Financial Institutions",
+   "official_page": "https://www.scc.virginia.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "VT": {
+   "name": "Vermont",
+   "agency": "Vermont Department of Financial Regulation",
+   "official_page": "https://dfr.vermont.gov/",
+   "state_pe_hours": 2,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_VT.html",
+   "education_notes": "The 2 Vermont hours count inside the 20 SAFE hours (they take the place of elective hours).",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_VT.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "WA": {
+   "name": "Washington",
+   "agency": "Washington Department of Financial Institutions",
+   "official_page": "https://dfi.wa.gov/",
+   "state_pe_hours": 4,
+   "total_pe_hours": 22,
+   "state_ce_hours": 1,
+   "total_ce_hours": 9,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_WA.html",
+   "education_notes": "22 PE hours in all: the 20 SAFE hours plus Washington hours.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_WA.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "agency": "Wisconsin Department of Financial Institutions",
+   "official_page": "https://dfi.wi.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "WV": {
+   "name": "West Virginia",
+   "agency": "West Virginia Division of Financial Institutions",
+   "official_page": "https://dfi.wv.gov/",
+   "state_pe_hours": 4,
+   "total_pe_hours": 24,
+   "state_ce_hours": 2,
+   "total_ce_hours": 9,
+   "education_page": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_WV.html",
+   "education_notes": "24 PE hours in all: the 20 SAFE hours plus West Virginia hours.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific_WV.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  },
+  "WY": {
+   "name": "Wyoming",
+   "agency": "Wyoming Division of Banking",
+   "official_page": "https://wyomingbankingdivision.wyo.gov/",
+   "state_pe_hours": 0,
+   "total_pe_hours": 20,
+   "state_ce_hours": 0,
+   "total_ce_hours": 8,
+   "education_page": null,
+   "education_notes": "No state-specific hours on the NMLS table: the 20-hour SAFE course and 8 hours of CE a year.",
+   "other_agencies": null,
+   "sources": [
+    "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/state_specificReqs/mlo_testing_hbk_stateSpecific-1.html",
+    "https://www.csbs.org/csbs-mortgage-contacts-directory"
+   ],
+   "gaps": "agency site checked against the CSBS directory only (renamed agencies updated to their current domain)"
+  }
+ }
+}

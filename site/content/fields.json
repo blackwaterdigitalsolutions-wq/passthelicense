@@ -32,6 +32,13 @@
       "credential": null,
       "note": "Driving tests run by your state",
       "title": "Transportation practice tests"
+    },
+    {
+      "slug": "mortgage",
+      "name": "Mortgage",
+      "icon": "calculator",
+      "credential": null,
+      "note": "One national test; your state licenses you"
     }
   ],
   "exams": [
@@ -274,6 +281,46 @@
       "source_url": "https://www.ecfr.gov/current/title-49/section-383.135",
       "live": false,
       "_note": "Setup #1348, master #1334. Hidden until launch #1377. Standard AAMVA test length as published by states (e.g. https://portal.ct.gov/dmv/commercial-and-industry-services/get-commercial-learners-permit); 80 percent pass mark from 49 CFR 383.135. One shared bank, CDL_General_Bank.csv; this test draws only Section School Bus."
+    },
+    {
+      "slug": "nmls-safe-mlo",
+      "field": "mortgage",
+      "name": "NMLS SAFE MLO Test",
+      "desc": "The national mortgage loan originator test every state requires: federal mortgage laws, the SAFE Act, loan products, origination and ethics.",
+      "kind": "national",
+      "prefix": "MLO",
+      "bank": "MLO_General_Bank.csv",
+      "sections": {
+        "Federal Mortgage Related Laws": {
+          "name": "Federal Mortgage Related Laws",
+          "count": 28
+        },
+        "Uniform State Content": {
+          "name": "Uniform State Content",
+          "count": 13
+        },
+        "General Mortgage Knowledge": {
+          "name": "General Mortgage Knowledge",
+          "count": 23
+        },
+        "Mortgage Loan Origination Activities": {
+          "name": "Mortgage Loan Origination Activities",
+          "count": 31
+        },
+        "Ethics": {
+          "name": "Ethics",
+          "count": 20
+        }
+      },
+      "facts": {
+        "questions": 115,
+        "minutes": 190,
+        "passing_score": 75,
+        "vendor": "NMLS (test delivered by Prometric)"
+      },
+      "source_url": "https://mortgage.nationwidelicensingsystem.org/knowledge/Products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_faq/mlo_testing_hbk_testOutline.html",
+      "live": false,
+      "_note": "Setup #1461, master #1458. Hidden until launch #1481. 115 scored questions split by the NMLS outline weights (24/11/20/27/18 percent: 28, 13, 23, 31, 20); 190 minutes and 75 percent from the NMLS handbook. Outline may be revised after the 2026 CSBS job analysis (watch #1459)."
     }
   ],
   "families": [
@@ -296,6 +343,19 @@
       "_note": "Setup #1348, master #1334. Groups the eight CDL knowledge tests; each state licenses them together under its own CLP rules (cdl_exams.json, research #1347). Pages built from the family come with the site section #1364.",
       "short": "CDL",
       "desc": "Practice for the CDL knowledge tests, plus your state's commercial learner's permit rules."
+    },
+    {
+      "slug": "nmls",
+      "field": "mortgage",
+      "name": "Mortgage Loan Originator (NMLS)",
+      "short": "NMLS",
+      "exams": [
+        "nmls-safe-mlo"
+      ],
+      "state_facts": "mlo_exams.json",
+      "live": false,
+      "_note": "Setup #1461, master #1458. One national test; each state's MLO licensing facts (agency, state PE and CE hours) come from mlo_exams.json (research #1460). Pages built from the family come with the site section #1480.",
+      "desc": "Practice for the one national SAFE MLO test, plus your state's MLO licensing and education rules."
     }
   ]
 }

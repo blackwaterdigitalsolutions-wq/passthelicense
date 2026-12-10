@@ -14,6 +14,7 @@ Incoming file names (in incoming/) decide which exam a file belongs to:
   - Driver permit national batch: DP_General_N.csv
   - Driver permit state wave:     DP_Wave_N_<ST-ST>.csv
   - CDL batch:                    CDL_General_N.csv (no state bank)
+  - NMLS SAFE MLO batch:          MLO_Batch_N.csv (no state bank)
 Flashcard files start with "FC_" and are handled by scripts/cards.py (decks
 are registered at the bottom of this file).
 A file whose name starts with "<PREFIX>_" for a prefix below belongs to that
@@ -55,6 +56,19 @@ DP_SECTIONS = ('Regulatory signs', 'Warning and guide signs', 'Signals and marki
 CDL_GENERAL_HEADERS = SECURITIES_HEADERS + DP_IMAGE_HEADERS
 CDL_SECTIONS = ('General Knowledge', 'Air Brakes', 'Combination', 'Doubles/Triples', 'Tank', 'HazMat',
                 'Passenger', 'School Bus')
+# NMLS SAFE MLO (setup #1461, master #1458): one national bank. Section is one of the five NMLS outline
+# areas; Topic is the outline subtopic, so a revised outline (watch #1459) can be remapped row by row.
+MLO_SECTIONS = ('Federal Mortgage Related Laws', 'Uniform State Content', 'General Mortgage Knowledge',
+                'Mortgage Loan Origination Activities', 'Ethics')
+MLO_TOPICS = {
+    'Federal Mortgage Related Laws': ('RESPA', 'ECOA', 'TILA', 'TRID', 'Other federal laws', 'Regulatory authority'),
+    'Uniform State Content': ('SAFE Act and regulators', 'Licensing', 'Compliance'),
+    'General Mortgage Knowledge': ('Loan programs', 'Loan products', 'Terms'),
+    'Mortgage Loan Origination Activities': ('Application and disclosures', 'Qualification and underwriting',
+                                             'Closing', 'Calculations'),
+    'Ethics': ('Ethical issues', 'Ethical behavior'),
+}
+MLO_GENERAL_HEADERS = SECURITIES_HEADERS + ['Topic']
 GENERAL_HEADERS = ['ID', 'Batch', 'Line', 'Section', 'Question', 'Choice A',
                    'Choice B', 'Choice C', 'Choice D', 'Answer', 'Explanation']
 
@@ -146,6 +160,14 @@ EXAMS['CDL'] = {
     'sections': CDL_SECTIONS,
     'images': True,
 }
+EXAMS['MLO'] = {
+    'name': 'NMLS SAFE MLO', 'state_bank': None, 'general_bank': 'MLO_General_Bank.csv',
+    'lines': {'NMLS': 'MLO'}, 'general_id': re.compile(r'^(MLO)-(\d{3})$'),
+    'headers': MLO_GENERAL_HEADERS,  # incoming/MLO_Batch_N.csv on branch mlo-batch-N
+    'sections': MLO_SECTIONS,
+    'outline': {'Topic': tuple(t for ts in MLO_TOPICS.values() for t in ts)},
+    'topics_by_section': MLO_TOPICS,  # validate_wave: each row's Topic must belong to its Section
+}
 GENERAL_ID = re.compile(r'^([A-Z])-(\d{3})$')
 
 
@@ -183,6 +205,7 @@ def all_banks():
 #   Real estate:           FC_RE_N.csv, FC_RE_Wave_N_<ST-ST>.csv (IDs FC-RE-001, FC-RE-TX-001)
 #   Driver permit:         FC_DP_N.csv, FC_DP_Wave_N_<ST-ST>.csv (IDs FC-DP-001, FC-DP-CA-001)
 #   CDL:                   FC_CDL_N.csv (IDs FC-CDL-001; Topic = one of the eight tests; no state deck)
+#   NMLS SAFE MLO:         FC_MLO_N.csv (IDs FC-MLO-001; Topic = one of the five outline areas; no state deck)
 # Every future exam ships with its flashcards at launch: a new insurance
 # exam adds a CARD_DECKS entry in its setup PR; a new securities exam adds
 # its tag to SEC_CARD_EXAMS (cards share one securities bank).
@@ -216,6 +239,9 @@ CARD_DECKS = {
             'state_bank': None, 'id_prefix': 'FC',
             'lines': {'CDL': 'CDL'},
             'images': True},  # optional Image / Image Alt, as for the driver permit
+    'MLO': {'name': 'NMLS SAFE MLO', 'exam': 'MLO', 'bank': 'MLO_Cards.csv',
+            'state_bank': None, 'id_prefix': 'FC',
+            'lines': {'NMLS': 'MLO'}},
     # One shared securities term bank. Each row's Exams cell lists the exams
     # it applies to with that exam's outline section, e.g. "S6=F3; SIE=2".
     'SEC': {'name': 'Securities', 'exam': None, 'bank': 'SEC_Cards.csv',
