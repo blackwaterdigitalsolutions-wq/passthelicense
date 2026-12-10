@@ -18,7 +18,7 @@ EXPECT = {
     'guides/index.html': ['page-top', 'guides-hub-mid', 'page-end'],
     'paths/index.html': ['paths-below'],
     'paths/insurance-agent.html': ['path-below'],
-    'cheat-sheets/index.html': ['cheats-hub-below'],
+    'cheat-sheets/index.html': ['page-top', 'cheats-hub-below'],  # page-top once the CDL endorsement sheets made the hub long enough (#1377)
     'cheat-sheets/life-health.html': ['page-top', 'sheet-below'],
     'topics.html': ['page-mid-1', 'topics-below'],
     'states.html': ['page-top', 'states-below'],
