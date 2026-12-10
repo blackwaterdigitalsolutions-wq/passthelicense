@@ -53,12 +53,13 @@ SLOW = {
     'RE': ['test_re.py'],
     'DP': ['test_dp.py'],
     'CDL': ['test_cdl.py'],
+    'MLO': ['test_mlo.py'],
     'CARDS': ['test_cards.py'],
     'CHEAT': ['test_cheat_topics.py'],
     'NONE': [],
 }
 
-ALL_SLOW = ['test_sie.py', 'test_s7.py', 'test_s7_site.py', 'test_s24.py', 'test_s57.py', 'test_nasaa.py', 'test_re.py', 'test_dp.py', 'test_dp_site.py', 'test_cdl.py', 'test_ad_slots.py',
+ALL_SLOW = ['test_sie.py', 'test_s7.py', 'test_s7_site.py', 'test_s24.py', 'test_s57.py', 'test_nasaa.py', 'test_re.py', 'test_dp.py', 'test_dp_site.py', 'test_cdl.py', 'test_mlo.py', 'test_ad_slots.py',
             'test_cards.py', 'test_cheat_topics.py', 'test_exam_page.py']
 
 # Data files and how to find their topic. Anything else is code and runs everything.
@@ -67,7 +68,7 @@ NO_SLOW_DATA = ['site/data/state_facts*.json', 'site/data/state_license_guides.j
                 'site/content/guides/*', 'site/src/guides/*', 'site/print/*']
 CHEAT_DATA = ['site/content/cheat_sheets.json', 'site/content/cheat_topics.json']
 EXAM_JSON = 'site/content/*_exams.json'   # per-state exam facts, e.g. real_estate_exams.json
-EXAM_JSON_TOPIC = {'real_estate': 'RE', 'permit': 'DP', 'cdl': 'CDL'}   # file stem before _exams.json -> SLOW prefix
+EXAM_JSON_TOPIC = {'real_estate': 'RE', 'permit': 'DP', 'cdl': 'CDL', 'mlo': 'MLO'}   # file stem before _exams.json -> SLOW prefix
 
 
 def topics_for(path):

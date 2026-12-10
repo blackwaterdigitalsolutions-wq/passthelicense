@@ -61,9 +61,10 @@ try:
     real_author = json.load(open(os.path.join(ROOT, 'site', 'content', 'guides', 'author.json')))
     fl, ex = fields.load(os.path.join(ROOT, 'site', 'content'), os.path.join(ROOT, 'site', 'data'),
                          set(real_author['credentials']))
-    check('real registry order', [f['slug'] for f in fl] == ['insurance', 'securities', 'real-estate', 'transportation'])
-    check('real registry legacy fields', all(f['legacy'] for f in fl if f['slug'] != 'transportation'))
+    check('real registry order', [f['slug'] for f in fl] == ['insurance', 'securities', 'real-estate', 'transportation', 'mortgage'])
+    check('real registry legacy fields', all(f['legacy'] for f in fl if f['slug'] not in ('transportation', 'mortgage')))
     check('transportation is a registry field (driver permit #1163)', next(f for f in fl if f['slug'] == 'transportation')['legacy'] is None)
+    check('mortgage shows name only (NMLS #1461)', next(f for f in fl if f['slug'] == 'mortgage')['credential'] is None)
     check('real estate shows name only', next(f for f in fl if f['slug'] == 'real-estate')['credential'] is None)
 
     # 2. A national exam is a config entry plus a bank; Secondary rows stay hidden.
