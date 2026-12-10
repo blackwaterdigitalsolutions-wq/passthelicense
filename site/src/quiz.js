@@ -533,11 +533,11 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       if(Math.abs(top-inset)>4)window.scrollTo({top:Math.max(0,window.scrollY+top-inset),behavior:'instant'});
     }
     // #1508: scroll down only as far as needed to show the Back/Next row above a bottom anchor ad (or the
-    // fold), never past the top of the explanation (answered) or of the question (unanswered).
-    function revealNav(behavior){
+    // fold), never past stopAt (default: the explanation when answered, else the quiz top).
+    function revealNav(behavior,stopAt){
       var nb=$('.qnav'),exw=r('explain'),hd=document.querySelector('header.top');
-      if(!nb)return;
-      var stop=(exw&&!exw.hidden&&exw.getBoundingClientRect().height>0)?exw:root;
+      if(!nb||getComputedStyle(nb).position==='sticky')return; // phones: the bar sticks above the anchor already
+      var stop=stopAt||((exw&&!exw.hidden&&exw.getBoundingClientRect().height>0)?exw:root);
       var need=nb.getBoundingClientRect().bottom-(window.innerHeight-adEdge('bottom'))+16;
       var room=stop.getBoundingClientRect().top-(adEdge('top')+(hd?hd.getBoundingClientRect().height:0)+16);
       var by=Math.min(need,room);
@@ -546,7 +546,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     // #1508: every landing on a question (Next, Back, the exam grid) starts from the question's top, clear
     // of both anchor ads, with the Back/Next row in view where it fits. Back used to keep the old scroll
     // position, so a bottom anchor covered lower answers or the buttons until the visitor scrolled.
-    function landQuestion(){quizToTop();revealNav('instant');}
+    // A landing never scrolls the question text itself under the header.
+    function landQuestion(){quizToTop();revealNav('instant',r('text'));}
     // #1488: an anchor ad that shows (or changes size) mid-test moves the question back into view.
     document.addEventListener('ptl-ad-clearance',function(){
       if(document.body.classList.contains('quiz-active')&&run&&!run.grid)landQuestion();

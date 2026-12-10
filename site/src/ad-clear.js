@@ -26,6 +26,7 @@
     last = key;
     root.style.setProperty('--ad-top', t + 'px');
     root.style.setProperty('--ad-bottom', b + 'px');
+    root.classList.toggle('ad-anchor-bottom', b > 0);   // #1508: the test's Back/Next bar sticks above it
     try { document.dispatchEvent(new CustomEvent('ptl-ad-clearance', { detail: { top: t, bottom: b } })); } catch (err) {}
   }
   function queue() { if (!raf) raf = window.requestAnimationFrame(measure); }
