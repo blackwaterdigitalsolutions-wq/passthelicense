@@ -34,6 +34,15 @@ CONTACT = 'hello@passthelicense.com'
 ADSENSE_CLIENT = 'ca-pub-8375256374217128'
 ADSENSE_SCRIPT = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
                   f'?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>')
+# Issue #1512: Cloudflare Pages builds a preview site for every branch and pull request
+# (<branch>.passthelicense.pages.dev) with this same script, and those previews loaded AdSense too. AdSense counted
+# their visits as page views (zero impressions: not an approved site) and, since the EEA/UK consent message is set
+# up for passthelicense.com only, as ad requests with no TC string ("Consent requirement: No CMP"). Pages sets
+# CF_PAGES_BRANCH during its builds; only the production branch gets the loader. Local and CI builds (no
+# CF_PAGES_BRANCH) keep it, so the ad tests still cover it. Ad slots stay in previews; nothing fills them.
+ADS_LIVE = os.environ.get('CF_PAGES_BRANCH', 'main') == 'main'
+if not ADS_LIVE:
+    ADSENSE_SCRIPT = '<!-- AdSense loader is left out of preview builds (issue #1512) -->'
 # Manual display units (issue #1117, Trevor 2026-12-03): one responsive unit, "Pass the License - Responsive",
 # in every .ad-slot. page() fills each empty slot at build time; the quiz results slot is filled by quiz.js
 # when the results screen opens (a unit pushed while hidden has no width). The loader above stays the only
@@ -3695,9 +3704,10 @@ CSP_DIRECTIVES = [
                    "https://tpc.googlesyndication.com https://adservice.google.com https://www.google.com "
                    "https://*.adtrafficquality.google https://www.googletagmanager.com "
                    "https://static.cloudflareinsights.com https://*.posthog.com https://cdn.rollbar.com https://fundingchoicesmessages.google.com"),
-    ("style-src", "'self' 'unsafe-inline'"),
+    # Issue #1512: the consent message loads its fonts and icons from Google Fonts.
+    ("style-src", "'self' 'unsafe-inline' https://fonts.googleapis.com"),
     ("img-src", "'self' data: https:"),
-    ("font-src", "'self'"),
+    ("font-src", "'self' https://fonts.gstatic.com"),
     ("connect-src", "'self' https://api.buttondown.com https://www.google-analytics.com "
                     "https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com "
                     "https://stats.g.doubleclick.net https://*.g.doubleclick.net https://www.googletagmanager.com "
