@@ -188,6 +188,52 @@ class MLO(unittest.TestCase):
         if len(known) >= 209:
             self.assertEqual(sorted(cited - known), [])
 
+    def test_site_section(self):
+        # #1480: state and hub pages use the NMLS wording and rows from mlo_exams.json "page", not the CDL defaults;
+        # the loan officer path and its homepage card appear only once NMLS is live, and replace the "coming later" line.
+        target = Path(self.tmp.name) / 'site_copy'
+        shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+
+        def build():
+            shutil.rmtree(target / 'site/dist', ignore_errors=True)
+            subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+            return target / 'site/dist'
+
+        dist = build()
+        wv = (dist / 'states/west-virginia-nmls-requirements.html').read_text()
+        for text in ('24 hours of NMLS-approved courses', '4 hours on West Virginia law', '9 hours every year',
+                     'Practice for the national SAFE MLO test', '12 CFR Part 1008', 'NMLS education requirements for West Virginia'):
+            self.assertIn(text, wv)
+        al = (dist / 'states/alabama-nmls-requirements.html').read_text()
+        self.assertNotIn('State-specific PE', al)  # 0 hours are left off
+        hub = (dist / 'nmls-practice-tests.html').read_text()
+        self.assertIn('75 percent to pass', hub)
+        for page in (wv, al, hub):
+            for cdl in ('learner permit', 'knowledge tests', '80 percent', '49 CFR'):
+                self.assertNotIn(cdl, page)
+            self.assertIn('noindex', page)
+        self.assertFalse((dist / 'paths/mortgage-loan-originator.html').exists())
+        self.assertIn('path coming later', (dist / 'index.html').read_text())
+
+        reg = json.loads((target / 'site/content/fields.json').read_text())
+        for x in reg['exams'] + reg['families']:
+            if x['slug'] in ('nmls-safe-mlo', 'nmls'):
+                x['live'] = True
+        (target / 'site/content/fields.json').write_text(json.dumps(reg))
+        # A live exam's cheat sheet must resolve every card (the launch gate); this half checks paths only, so the
+        # NMLS sheets are taken out of the copy rather than waiting on every card batch.
+        for name in ('cheat_sheets.json', 'cheat_topics.json'):
+            cs = json.loads((target / 'site/content' / name).read_text())
+            cs = {k: v for k, v in cs.items() if not k.startswith('nmls-safe-mlo')}
+            (target / 'site/content' / name).write_text(json.dumps(cs))
+        dist = build()
+        path = (dist / 'paths/mortgage-loan-originator.html').read_text()
+        self.assertIn('href="/nmls-safe-mlo-practice-test"', path)
+        self.assertIn('href="/nmls-practice-tests#states"', path)
+        home = (dist / 'index.html').read_text()
+        self.assertIn('/paths/mortgage-loan-originator"', home)
+        self.assertNotIn('Mortgage loan originator (NMLS)</b> - path coming later', home)
+
     def test_hidden_fixture_build(self):
         target = Path(self.tmp.name) / 'site_copy'
         shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))

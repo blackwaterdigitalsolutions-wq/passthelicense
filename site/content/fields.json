@@ -285,7 +285,7 @@
     {
       "slug": "nmls-safe-mlo",
       "field": "mortgage",
-      "name": "NMLS SAFE MLO Test",
+      "name": "NMLS SAFE MLO",
       "desc": "The national mortgage loan originator test every state requires: federal mortgage laws, the SAFE Act, loan products, origination and ethics.",
       "kind": "national",
       "prefix": "MLO",

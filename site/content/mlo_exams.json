@@ -1,6 +1,65 @@
 {
  "_about": "Per-jurisdiction mortgage loan originator (MLO) licensing facts for the NMLS SAFE MLO test (research #1460, master plan #1458). Education hours come from the NMLS State-Specific Education Requirements table; agencies from the CSBS non-depository regulator directory. Null means not verified. Not used by any public page until NMLS launch #1481.",
  "exam": "nmls",
+ "page": {
+  "pass_note": "Scored like the real test: 115 questions, 75 percent to pass.",
+  "states_sub": "The licensing agency and pre-licensing and continuing education hours for each state, from NMLS and state sources.",
+  "state_tests_h2": "Practice for the national SAFE MLO test",
+  "state_tests_sub": "Every state uses the same national test with Uniform State Content, so this practice counts wherever you apply.",
+  "state_lede": "How to get a mortgage loan originator (MLO) license in {state}: the licensing agency, education hours, and free practice for the national SAFE MLO test.",
+  "state_meta": "{state} mortgage loan originator license requirements: licensing agency, pre-licensing and CE hours, and free {short} practice tests.",
+  "hub_meta": "Free {short} SAFE MLO practice test, plus mortgage loan originator licensing and education hours for every state.",
+  "federal_rows": [
+   "test",
+   "passing",
+   "retakes",
+   "enrollment",
+   "expiration",
+   "education"
+  ],
+  "state_rows": [
+   {
+    "key": "agency",
+    "label": "Licensing agency"
+   },
+   {
+    "key": "other_agencies",
+    "label": "Second agency"
+   },
+   {
+    "key": "total_pe_hours",
+    "label": "Pre-licensing education",
+    "format": "{} hours of NMLS-approved courses"
+   },
+   {
+    "key": "state_pe_hours",
+    "label": "State-specific PE",
+    "format": "{} hours on {state} law",
+    "skip_zero": true
+   },
+   {
+    "key": "total_ce_hours",
+    "label": "Continuing education",
+    "format": "{} hours every year"
+   },
+   {
+    "key": "state_ce_hours",
+    "label": "State-specific CE",
+    "format": "{} hours a year on {state} law",
+    "skip_zero": true
+   },
+   {
+    "key": "education_notes",
+    "label": "Good to know"
+   }
+  ],
+  "doc_link": {
+   "url": "education_page",
+   "default_title": "NMLS education requirements for {state}",
+   "note": "(NMLS)"
+  },
+  "entry_sub": "{n}, plus MLO licensing rules for every state"
+ },
  "federal": {
   "test": "SAFE MLO National Test with Uniform State Content: 120 items (115 scored, 5 unscored), 190 minutes; one test for every state",
   "passing": "75 percent or better, one overall score",
