@@ -1213,5 +1213,80 @@
       ["FC-MLO-190", "Investment home claimed as a main residence."],
       ["FC-MLO-185", "Advertise one product, push another."]
     ]]
+  ],
+  "ptcb-ptce": [
+    ["Medications: handling and storage", [
+      ["FC-PTCB-177", "Small dose or level changes matter: warfarin, digoxin, lithium, levothyroxine."],
+      ["FC-PTCB-178", "Two drugs of one class or effect; flag for the pharmacist."],
+      ["FC-PTCB-169", "Slow release, fewer doses; swallowed whole."],
+      ["FC-PTCB-170", "Dissolves in the intestine, not the stomach; not crushed."],
+      ["FC-PTCB-172", "Dissolves under the tongue."],
+      ["FC-PTCB-176", "Water added to powder; starts a short stability clock."],
+      ["FC-PTCB-179", "2 to 8 C (36 to 46 F); never frozen."],
+      ["FC-PTCB-180", "20 to 25 C (68 to 77 F)."],
+      ["FC-PTCB-181", "Kept at room temperature once opened; Lantus lasts 28 days."],
+      ["FC-PTCB-127", "Mixed suspension good for 14 days."],
+      ["FC-PTCB-128", "Mixed suspension refrigerated, good for 10 days."],
+      ["FC-PTCB-036", "Under the tongue for angina; original glass bottle."]
+    ]],
+    ["Controlled substances", [
+      ["FC-PTCB-184", "High abuse, medical use: oxycodone, fentanyl, stimulants. No refills."],
+      ["FC-PTCB-185", "Buprenorphine, testosterone, Tylenol with codeine."],
+      ["FC-PTCB-186", "Alprazolam, zolpidem, tramadol."],
+      ["FC-PTCB-187", "Pregabalin, low-codeine cough syrups."],
+      ["FC-PTCB-188", "Up to 5 refills, within 6 months of writing."],
+      ["FC-PTCB-189", "Oral C-II for the emergency; written Rx within 7 days."],
+      ["FC-PTCB-190", "Rest within 72 hours or it is void."],
+      ["FC-PTCB-191", "One transfer only, unless a shared real-time database."],
+      ["FC-PTCB-196", "Orders Schedule I and II drugs."],
+      ["FC-PTCB-198", "Theft or significant loss, within 45 days."],
+      ["FC-PTCB-199", "Records destruction."],
+      ["FC-PTCB-200", "Every 2 years; exact count for Schedule II."],
+      ["FC-PTCB-201", "Kept at least 2 years."]
+    ]],
+    ["Other federal rules", [
+      ["FC-PTCB-204", "No more than 3.6 grams a day per buyer."],
+      ["FC-PTCB-205", "Name, address, signature, time; kept 2 years."],
+      ["FC-PTCB-206", "FDA safety program; may limit prescribing or dispensing."],
+      ["FC-PTCB-207", "Isotretinoin REMS to prevent pregnancy."],
+      ["FC-PTCB-208", "FDA patient handout given with each fill."],
+      ["FC-PTCB-209", "Could cause serious harm or death."],
+      ["FC-PTCB-210", "Temporary or reversible harm."],
+      ["FC-PTCB-211", "Not likely to cause harm, such as a label error."],
+      ["FC-PTCB-214", "NDC, serial number, lot and expiration."],
+      ["FC-PTCB-216", "Possibly counterfeit, stolen or unfit: quarantine it."],
+      ["FC-PTCB-219", "No flushing hazardous waste drugs."],
+      ["FC-PTCB-222", "Required for most oral prescription drugs (PPPA)."],
+      ["FC-PTCB-223", "AB-rated generic can replace the brand."]
+    ]],
+    ["Patient safety", [
+      ["FC-PTCB-227", "Insulin, heparin, warfarin, opioids."],
+      ["FC-PTCB-228", "Names that look or sound alike: hydroxyzine, hydralazine."],
+      ["FC-PTCB-229", "hydrOXYzine vs hydrALAZINE."],
+      ["FC-PTCB-230", "U, IU, Q.D., Q.O.D., trailing zero, no leading zero, MS, MSO4, MgSO4."],
+      ["FC-PTCB-231", "Write 0.5 mg, never .5 mg."],
+      ["FC-PTCB-232", "Never 5.0 mg; read as 50 mg."],
+      ["FC-PTCB-235", "Two items, such as name and date of birth."],
+      ["FC-PTCB-238", "Caught before the patient; still reported."],
+      ["FC-PTCB-239", "FDA reporting for adverse events and errors."],
+      ["FC-PTCB-240", "Reporting problems after a vaccine."],
+      ["FC-PTCB-241", "Looks for system causes, not blame."],
+      ["FC-PTCB-243", "Soap and water for at least 20 seconds, or alcohol rub."]
+    ]],
+    ["Order entry", [
+      "FC-PTCB-246",
+      "FC-PTCB-247",
+      "FC-PTCB-248",
+      ["FC-PTCB-253", "Every 4 hours (q6h every 6, q8h every 8)."],
+      ["FC-PTCB-258", "5 mL."],
+      ["FC-PTCB-259", "15 mL (3 tsp)."],
+      ["FC-PTCB-260", "30 mL (29.57 exactly)."],
+      ["FC-PTCB-261", "1 kg = 2.2 lb."],
+      ["FC-PTCB-263", "Quantity / amount per day."],
+      ["FC-PTCB-264", "10 digits: labeler, product, package."],
+      ["FC-PTCB-268", "Discard date after dispensing, mixing or opening."],
+      ["FC-PTCB-269", "U-100: 0.3, 0.5, 1 mL hold 30, 50, 100 units."],
+      ["FC-PTCB-271", "Higher gauge, thinner needle."]
+    ]]
   ]
 }

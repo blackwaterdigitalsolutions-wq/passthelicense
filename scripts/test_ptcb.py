@@ -235,6 +235,32 @@ class PTCB(unittest.TestCase):
         for alias in ('pharmacy technician', 'ptce', 'cpht'):
             self.assertIn(alias, home)  # home search aliases
 
+    def test_cheat_sheets(self):
+        # #1533: the main sheet and four topic sheets cite only PTCB cards in the bank or waiting in incoming/, each
+        # topic sheet has 3 or more figures and 12 or more entries (the print check's minimums), and worked examples
+        # cite PTCB questions. They build as noindex previews until launch #1535.
+        known = {r['ID'] for r in csv.DictReader(open(ROOT / 'question-bank/PTCB_Cards.csv'))}
+        for p in (ROOT / 'incoming').glob('FC_PTCB_*.csv'):
+            known |= {r['ID'] for r in csv.DictReader(open(p))}
+        qids = {r['ID'] for r in csv.DictReader(open(ROOT / 'question-bank/PTCB_General_Bank.csv'))}
+        main = load(ROOT / 'site/content/cheat_sheets.json')['ptcb-ptce']
+        topics = {k: v for k, v in load(ROOT / 'site/content/cheat_topics.json').items()
+                  if not k.startswith('_') and v['exam'] == 'ptcb-ptce'}
+        self.assertGreaterEqual(len(topics), 4)
+        cited = {e[0] if isinstance(e, list) else e for _, items in main for e in items}
+        self.assertGreaterEqual(len(cited), 20)
+        for slug, t in topics.items():
+            self.assertTrue(slug.startswith('ptcb-ptce-'), slug)
+            self.assertGreaterEqual(len(t['figures']), 3, slug)
+            entries = [e for _, items in t['sections'] for e in items]
+            self.assertGreaterEqual(len(entries), 12, slug)
+            cited |= {e[0] if isinstance(e, list) else e for e in entries}
+            for f in t['figures']:
+                cited |= set(f['cards'])
+                self.assertEqual(sorted(set(f.get('questions', [])) - qids), [], slug)
+        self.assertEqual(sorted(i for i in cited if not i.startswith('FC-PTCB-')), [])
+        self.assertEqual(sorted(cited - known), [])  # every cited card exists (cards merged in #1556)
+
     def test_hidden_fixture_build(self):
         target = Path(self.tmp.name) / 'site_copy'
         shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
