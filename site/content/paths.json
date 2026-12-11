@@ -117,6 +117,26 @@
          "guides": ["@family:nmls"]}
       ],
       "cross": ["Loan officers at banks and credit unions register through NMLS instead and do not take the test. Thinking about real estate sales?", "real-estate-agent"]
+    },
+    {
+      "slug": "pharmacy-technician",
+      "title": "Become a pharmacy tech",
+      "icon": "pill",
+      "card": "Earn PTCB's national Certified Pharmacy Technician (CPhT) credential by passing the PTCE.",
+      "chips": [["Training or 500 hours", ">", "PTCE", ">", "CPhT"]],
+      "card_note": "One national certification exam",
+      "link": "See the pharmacy tech path",
+      "h1": "Become a certified pharmacy technician",
+      "lede": "The CPhT is PTCB's national pharmacy technician certification. Qualify through training or work experience, pass the PTCE, then keep it current.",
+      "steps": [
+        {"title": "Get eligible",
+         "body": "Finish a PTCB-recognized education or training program (or be within 60 days of finishing), or complete at least 500 hours of work as a pharmacy technician."},
+        {"title": "Pass the PTCE",
+         "body": "Apply with PTCB ($129 per attempt), then take the exam at a Pearson VUE test center or online with a live proctor within 90 days. It covers medications, federal rules, patient safety and order entry.",
+         "exams": ["ptcb-ptce"]},
+        {"title": "Keep your CPhT current",
+         "body": "Recertify every 2 years with 20 hours of continuing education, including at least 1 hour of pharmacy law and 1 hour of patient safety."}
+      ]
     }
   ],
   "soon": [

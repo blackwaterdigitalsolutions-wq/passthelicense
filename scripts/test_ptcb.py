@@ -193,6 +193,48 @@ class PTCB(unittest.TestCase):
         cards.validate(str(p))
         self.assertEqual(cards.errors, [])
 
+    def test_site_section(self):
+        # #1534: the exam page calls out the 2026 outline and the results carry the scaled-score note; the pharmacy
+        # tech path, its homepage tile and the Healthcare directory card appear only once the PTCE is live, and with
+        # six fields the directory splits into even rows.
+        target = Path(self.tmp.name) / 'site_copy'
+        shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+
+        def build(live):
+            p = target / 'site/content/fields.json'
+            reg = json.loads(p.read_text())
+            for x in reg['exams']:
+                if x['slug'] == 'ptcb-ptce':
+                    x['live'] = live
+            p.write_text(json.dumps(reg))
+            shutil.rmtree(target / 'site/dist', ignore_errors=True)
+            subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+            return target / 'site/dist'
+
+        dist = build(False)
+        page = (dist / 'ptcb-ptce-practice-test.html').read_text()
+        self.assertIn('Built to the PTCE content outline v1.4, effective January 6, 2026.', page)
+        self.assertIn('PTCE-Content-Outline.pdf', page)
+        self.assertIn('scaled score from 1,000 to 1,600', page)  # results note, in the quiz spec
+        self.assertIn('Scaled score of 1,400', page)
+        self.assertNotIn('1400%', page)
+        self.assertIn('noindex', page)
+        self.assertFalse((dist / 'paths/pharmacy-technician.html').exists())
+        home = (dist / 'index.html').read_text()
+        self.assertNotIn('/paths/pharmacy-technician"', home)
+        self.assertNotIn('ptcb-ptce-practice-test', home)
+
+        dist = build(True)
+        path = (dist / 'paths/pharmacy-technician.html').read_text()
+        self.assertIn('href="/ptcb-ptce-practice-test"', path)
+        for fact in ('500 hours', 'within 60 days', '$129', 'every 2 years', '20 hours'):
+            self.assertIn(fact, path)
+        home = (dist / 'index.html').read_text()
+        self.assertIn('/paths/pharmacy-technician"', home)
+        self.assertIn('class="dir-grid" style="--dir-cols:3"', home)
+        for alias in ('pharmacy technician', 'ptce', 'cpht'):
+            self.assertIn(alias, home)  # home search aliases
+
     def test_hidden_fixture_build(self):
         target = Path(self.tmp.name) / 'site_copy'
         shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))

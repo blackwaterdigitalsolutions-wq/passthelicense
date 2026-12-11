@@ -14,5 +14,10 @@
   "drivers-permit": ["dmv", "drivers permit", "driver permit", "learners permit", "learner permit", "permit", "drivers license", "driver license", "drivers ed", "driving test", "written driving test", "road signs"],
   "insurance": ["insurance", "insurance license", "insurance agent"],
   "securities": ["securities", "finra", "securities license", "stock license"],
-  "transportation": ["transportation", "driving"]
+  "transportation": ["transportation", "driving"],
+  "ptcb-ptce": ["ptcb", "ptce", "cpht", "pharmacy tech", "pharmacy technician", "pharm tech", "pharmacy technician certification"],
+  "healthcare": ["healthcare", "health care", "pharmacy"],
+  "nmls": ["nmls", "safe mlo", "mlo", "mortgage loan originator", "loan officer", "mortgage license"],
+  "nmls-safe-mlo": ["nmls", "safe mlo", "mlo", "mortgage loan originator", "loan officer", "mortgage license"],
+  "mortgage": ["mortgage", "home loans"]
 }
