@@ -10,10 +10,10 @@ Every fact in the table below is from a PTCB page. Prep-vendor pages were used o
 | Items | 90 multiple choice (80 scored, 10 unscored and not identified), four choices, one best answer | PTCB guidebook, CPhT program |
 | Time | 1 hour 50 minutes for questions; about 2 hours seat time with the tutorial and survey | PTCB guidebook, CPhT program |
 | Pass | Scaled score 1,400; possible range 1,000 to 1,600 (modified-Angoff standard) | PTCB guidebook, CPhT program |
-| Delivery | Computer-based at Pearson VUE test centers. PTCB lists no online-proctored option | PTCB guidebook, CPhT program |
-| Results | Unofficial result printed at the test site; official result in the PTCB Account in two to three weeks | PTCB CPhT page |
+| Delivery | Computer-based, either in person at more than 1,400 Pearson VUE (Pearson Professional) test centers, including 100+ military bases, or online from the candidate's own computer with a live remote proctor (Pearson OnVUE). The candidate picks when scheduling. The older guidebook CPhT program page still says test centers only and is out of date | PTCB CPhT page |
+| Results | Unofficial result on screen right after the post-exam survey (a printed copy is available at a test center); official result in the PTCB Account within three weeks | PTCB CPhT page |
 | Outline | v1.4, effective January 6, 2026: Medications 35%, Federal Requirements 18.75%, Patient Safety and Quality Assurance 23.75%, Order Entry and Processing 22.5% | PTCE content outline |
-| What changed in 2026 | Nonsterile compounding (old 1.9 and 4.1) and alligations removed; DSCSA added; weight moved from Medications and Patient Safety to Federal Requirements and Order Entry | PTCE job analysis news post; outline |
+| What changed in 2026 | Nonsterile compounding (old 1.9 and 4.1) and alligations removed; Narrow Therapeutic Index medications (old 1.8) removed as a knowledge area; DSCSA added; weight moved from Medications and Patient Safety to Federal Requirements and Order Entry | PTCE job analysis news post; outline |
 | Calculation areas | 1.4, 1.7, 2.2, 2.4, 3.3, 3.5, 4.1, 4.2, 4.3 | PTCE content outline |
 | Pass rate | 69 percent of PTCEs in 2025; 49,253 PTCEs given in 2025. PTCB posts one overall rate, not a first-time rate | PTCB Credentials by the Numbers |
 
@@ -22,9 +22,9 @@ Every fact in the table below is from a PTCB page. Prep-vendor pages were used o
 | Fact | Value | Source |
 |---|---|---|
 | Fee | $129 application and exam fee, per attempt (each attempt needs a new application and payment) | PTCB CPhT page; PTCB fees article; retake policy |
-| Authorization | 90 days to schedule and sit after approval; fees are forfeited if it lapses | PTCB guidebook, general application information |
+| Authorization | 90 days to schedule and sit after approval; fees are forfeited if it lapses | PTCB help center, authorization and withdrawal articles |
 | Extensions | Up to two 90-day extensions at $20 each (nonrefundable), requested inside the current window | PTCB fees article; PTCB special accommodations page |
-| Withdrawal | Refund of exam fees less a $25 administrative fee if withdrawn by the last day of the authorization period | PTCB guidebook, general application information |
+| Withdrawal | Refund of exam fees less a $50 administrative fee if withdrawn by the last day of the authorization period; a scheduled appointment must be cancelled with Pearson first | PTCB fees article (amount); PTCB application withdrawal article (rule) |
 | Eligibility, pathway 1 | Finish a PTCB-Recognized Education/Training Program, or be within 60 days of finishing when applying (a pharmacy degree also qualifies) | PTCB guidebook, CPhT program |
 | Eligibility, pathway 2 | At least 500 hours of pharmacy technician work experience, complete at the time of application | PTCB guidebook, CPhT program; PTCB CPhT page |
 | Disclosure | Full disclosure of criminal history and any State Board of Pharmacy registration or licensure actions; compliance with PTCB policies | PTCB guidebook, CPhT program |
@@ -63,8 +63,9 @@ next to the rule, since the two PTCB pages disagree.
 
 - PTCB publishes a PTCE References List (guidebook appendix D, v1.0 November 2018) of textbooks and
   references. It is older than the 2026 outline; use it to pick topics only.
-- Official PTCB practice tools: the PTCE Practice Bank ($65) and the Pre-PTCE practice exam. Both use
-  former PTCE questions. We may name and link them on the exam page; we never copy or paraphrase their items.
+- Official PTCB practice tools: the PTCE Practice Bank ($65 per candidate) and the Pre-PTCE practice exam
+  ($29 per exam; $19 bulk for employers and educators; $10 off when bundled with the CPhT application).
+  Both use former PTCE questions. We may name and link them on the exam page; we never copy or paraphrase their items.
 
 ## Notes for the build
 
@@ -74,22 +75,25 @@ next to the rule, since the two PTCB pages disagree.
 - State rules (registration, licensure, whether a state requires PTCB certification) are set by each
   State Board of Pharmacy. Not in launch scope (master plan decision 3).
 
-## Gaps for Muse
+## Gaps for Muse (resolved 2026-12-11, PR #1536 review)
 
-- Confirm in a normal browser that https://ptcb.zendesk.com/hc/en-us/articles/38854976101389-Retake-Policy
-  still shows v1.2 (no 60-day wait for attempts 2 and 3). If PTCB has posted a newer version, note it on #1517.
-- Confirm the PTCE Practice Bank ($65) and Pre-PTCE prices on the official practice tools page before
-  any page names a price. Until then, pages name the tools without prices.
+- Retake Policy help center article still shows v1.2 (March 2025). Matches the Retakes section.
+- Practice tool prices confirmed on the official practice tools page: Practice Bank $65, Pre-PTCE $29.
+  Pages may name these prices.
+- Outline: now cited at the ptcb.org PDF linked from the job analysis post (v1.4,
+  August 2024, effective January 6, 2026; weights and calculation statements match this doc). The old
+  lib24watch download link failed on a text fetch.
 
 ## Sources
 
-- PTCE content outline, effective January 2026: https://www.ptcb.org/lib24watch/files/download/1489
+- PTCE content outline v1.4, effective January 6, 2026: https://ptcb.org/wp-content/uploads/2025/07/PTCE-Content-Outline.pdf
 - PTCE job analysis (what changed): https://ptcb.org/news/ptce-job-analysis-study/
 - Guidebook, CPhT program (format, scoring, eligibility, delivery): https://myaccount.ptcb.org/guidebook/ptcb-certified-pharmacy-technician-cpht-program
-- CPhT page (fee, results timing, 500 hours): https://myaccount.ptcb.org/credentials/certified-pharmacy-technician
-- Fees: https://ptcb.zendesk.com/hc/en-us/articles/37186944783501-Certification-and-Certificate-Program-Fees
+- CPhT page (fee, delivery incl. online proctoring, results timing, 500 hours): https://myaccount.ptcb.org/credentials/certified-pharmacy-technician
+- Fees (incl. $50 administrative fee on withdrawn applications): https://ptcb.zendesk.com/hc/en-us/articles/37186944783501-Certification-and-Certificate-Program-Fees
 - Extensions: https://www.ptcb.org/get-certified/apply/special-accomodations
-- Authorization and withdrawal: https://myaccount.ptcb.org/guidebook/general-application-information
+- Authorization to schedule: https://ptcb.zendesk.com/hc/en-us/articles/37186901435917-Authorization-to-Schedule-Exam
+- Application withdrawal: https://ptcb.zendesk.com/hc/en-us/articles/38854854080525-Application-Withdrawal
 - Retake policy v1.2: https://ptcb.zendesk.com/hc/en-us/articles/38854976101389-Retake-Policy
 - Older guidebook retake page (out of date): https://www.ptcb.org/guidebook/after-the-exam
 - Maintaining certifications: https://www.ptcb.org/guidebook/maintaining-ptcb-certifications
