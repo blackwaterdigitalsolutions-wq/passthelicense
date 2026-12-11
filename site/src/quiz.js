@@ -478,9 +478,11 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         '<div data-r="qpane">'+
           '<div class="card"><div class="qsec" data-r="sec" id="'+qid+'-topic"></div><figure class="qimg" data-r="img" hidden><img alt="" width="160" height="160" decoding="async"></figure><p class="qtext" data-r="text" id="'+qid+'" role="heading" aria-level="2" tabindex="-1" aria-describedby="'+qid+'-position '+qid+'-topic"></p><div class="choices" data-r="choices" role="radiogroup" aria-labelledby="'+qid+'" aria-describedby="'+qid+'-help"></div><div class="explain" data-r="explain" role="status" hidden></div></div>'+
           '<div class="qtools" data-r="tools" hidden><button type="button" class="flagbtn" data-act="flag" aria-pressed="false">Flag for review</button><button type="button" class="linkbtn" data-act="grid">See all questions</button></div>'+
-          '<div class="qnav"><button type="button" class="btn ghost" data-act="prev">Back</button><button type="button" class="btn" data-act="next">Next</button></div>'+
+          // #1555: .qfoot holds Back/Next and the Keyboard shortcuts / study row. On desktop with a bottom anchor ad the
+          // whole footer sticks above the ad, so the row below the buttons no longer lands behind it.
+          '<div class="qfoot"><div class="qnav"><button type="button" class="btn ghost" data-act="prev">Back</button><button type="button" class="btn" data-act="next">Next</button></div>'+
           '<div class="hintwrap"><button type="button" class="linkbtn hintbtn" data-act="kbd" data-r="kbdbtn" aria-expanded="false" aria-controls="'+qid+'-help">Keyboard shortcuts</button>'+
-          '<div class="hint" data-r="hint" id="'+qid+'-help" hidden></div></div>'+
+          '<div class="hint" data-r="hint" id="'+qid+'-help" hidden></div></div></div>'+
         '</div>'+
       '</div>'+
       '<div data-v="results" hidden><div class="results-layout"><div class="results-main">'+
@@ -534,11 +536,18 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     }
     // #1508: scroll down only as far as needed to show the Back/Next row above a bottom anchor ad (or the
     // fold), never past stopAt (default: the explanation when answered, else the quiz top).
+    // #1555: on desktop with a bottom anchor the footer (Back/Next plus the shortcuts row) sticks above the ad, so
+    // there the target is the answers (or, once answered, the explanation), shown above the footer as far as stopAt allows.
     function revealNav(behavior,stopAt){
-      var nb=$('.qnav'),exw=r('explain'),hd=document.querySelector('header.top');
+      var nb=$('.qnav'),ft=$('.qfoot'),exw=r('explain'),hd=document.querySelector('header.top');
       if(!nb||getComputedStyle(nb).position==='sticky')return; // phones: the bar sticks above the anchor already
-      var stop=stopAt||((exw&&!exw.hidden&&exw.getBoundingClientRect().height>0)?exw:root);
-      var need=nb.getBoundingClientRect().bottom-(window.innerHeight-adEdge('bottom'))+16;
+      var shown=exw&&!exw.hidden&&exw.getBoundingClientRect().height>0,need;
+      if(ft&&getComputedStyle(ft).position==='sticky'){
+        var below=shown?exw:r('choices');   // the explanation when answered, else the last answer
+        if(!below)return;
+        need=below.getBoundingClientRect().bottom-(window.innerHeight-adEdge('bottom')-ft.getBoundingClientRect().height)+16;
+      } else need=nb.getBoundingClientRect().bottom-(window.innerHeight-adEdge('bottom'))+16;
+      var stop=stopAt||(shown?exw:root);
       var room=stop.getBoundingClientRect().top-(adEdge('top')+(hd?hd.getBoundingClientRect().height:0)+16);
       var by=Math.min(need,room);
       if(by>0)window.scrollBy({top:by,behavior:behavior});

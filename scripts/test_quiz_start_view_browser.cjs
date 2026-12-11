@@ -13,7 +13,7 @@ const pages=['/life-health-practice-test.html','/states/alabama-life-and-health-
       const head=document.querySelector('header.top').getBoundingClientRect().bottom;
       const quiz=document.querySelector('[data-quiz]').getBoundingClientRect().top;
       const text=document.querySelector('[data-r=text]').getBoundingClientRect();
-      const nav=document.querySelector('.qnav');const navTop=nav&&getComputedStyle(nav).position==='sticky'?nav.getBoundingClientRect().top:innerHeight;
+      const nav=[document.querySelector('.qfoot'),document.querySelector('.qnav')].find(n=>n&&getComputedStyle(n).position==='sticky');const navTop=nav?nav.getBoundingClientRect().top:innerHeight;   // #1555: desktop sticks .qfoot
       const ks=[...document.querySelectorAll('[data-k]')].map(k=>k.getBoundingClientRect());
       // All four answers must show whenever the card is short enough to fit at all (a long Series 7
       // calculation question can be taller than a phone screen; then the first answer must still show).

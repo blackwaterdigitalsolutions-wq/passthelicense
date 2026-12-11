@@ -54,28 +54,38 @@ const pinDiv=([edge,h])=>{const d=document.createElement('div');d.className='zz-
  assert.ok(end<=900-100+1,'footer ends above the bottom anchor: '+end);
  // #1508: going Back lands each answered question clear of a bottom anchor, not at the old scroll position.
  // Forward through Q1-Q6, then Back through Q5-Q3 after scrolling to the page end each time.
- for(const [vw,vh,kind] of [[540,900,'ins'],[1024,800,'ins'],[540,1097,'div']]){   // phone (sticky Back/Next bar), desktop, and #1551's phone with a div anchor
+ // #1555: 1920x959 with a ~290px anchor is the live desktop case where the shortcuts / study row landed behind the ad.
+ for(const [vw,vh,kind,AD] of [[540,900,'ins',130],[1024,800,'ins',130],[540,1097,'div',130],[1920,959,'ins',290]]){   // phone (sticky Back/Next bar), desktop, #1551's phone with a div anchor, #1555's tall desktop anchor
  await page.setViewportSize({width:vw,height:vh});
  await page.evaluate(()=>{try{localStorage.clear();sessionStorage.clear();}catch(e){}});
  await page.goto(origin+'/cdl-school-bus-practice-test.html');
- await page.evaluate(kind==='div'?pinDiv:pin,['bottom',130]);
- await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ad-bottom').trim()==='130px');
+ await page.evaluate(kind==='div'?pinDiv:pin,['bottom',AD]);
+ await page.waitForFunction(ad=>getComputedStyle(document.documentElement).getPropertyValue('--ad-bottom').trim()===ad+'px',AD);
  await page.click('[data-act="start"]');await page.waitForTimeout(200);
- const geo=()=>page.evaluate(()=>{const vh=innerHeight,ad=130,q=document.querySelector('[data-v="quiz"]');
+ const geo=()=>page.evaluate(ad=>{const vh=innerHeight,q=document.querySelector('[data-v="quiz"]');
   const hb=document.querySelector('header.top').getBoundingClientRect().bottom;
   const ch=[...q.querySelectorAll('button.choice')].map(b=>b.getBoundingClientRect());
-  const nav=q.querySelector('.qnav').getBoundingClientRect(),ex=q.querySelector('[data-r="explain"]');
+  // #1555: on desktop the sticky footer is .qfoot (Back/Next plus the shortcuts / study row); on phones only .qnav sticks
+  const ft=q.querySelector('.qfoot'),wide=getComputedStyle(ft).position==='sticky';
+  const nav=(wide?ft:q.querySelector('.qnav')).getBoundingClientRect(),ex=q.querySelector('[data-r="explain"]');
+  const row=[...q.querySelectorAll('.hintwrap button')].filter(b=>!b.hidden).map(b=>b.getBoundingClientRect());
   const exTop=ex&&!ex.hidden&&ex.getBoundingClientRect().height?ex.getBoundingClientRect().top:null;
   return {count:q.querySelector('[data-r="count"]').textContent,top:q.querySelector('[data-r="text"]').getBoundingClientRect().top,hb,
-   choicesClear:ch.every(r=>r.top>=hb&&r.bottom<=Math.min(vh-ad,nav.top)),sticky:getComputedStyle(q.querySelector('.qnav')).position==='sticky',navClear:nav.top>=hb&&nav.bottom<=vh-ad,
-   exAtTop:exTop!==null&&exTop<=hb+17,limit:vh-ad};});
+   choicesClear:ch.every(r=>r.top>=hb&&r.bottom<=Math.min(vh-ad,nav.top)),wide,navClear:nav.top>=hb&&nav.bottom<=vh-ad,
+   rowClear:row.length>0&&row.every(r=>r.top>=hb&&r.bottom<=vh-ad),exSeen:exTop===null||exTop<=nav.top-16,
+   exAtTop:exTop!==null&&exTop<=hb+17,limit:vh-ad};},AD);
  const check=(g,tag)=>{
   assert.ok(g.top>=g.hb,tag+' question text clear of header: '+JSON.stringify(g));
   assert.ok(g.choicesClear,tag+' every answer clear of the bottom anchor: '+JSON.stringify(g));
-  assert.ok(g.navClear||g.exAtTop,tag+' Back/Next clear of the anchor (or scrolled as far as the explanation allows): '+JSON.stringify(g));};
+  assert.ok(g.navClear||g.exAtTop,tag+' Back/Next clear of the anchor (or scrolled as far as the explanation allows): '+JSON.stringify(g));
+  // #1555: on desktop the Keyboard shortcuts / Show study material row rides in the sticky footer, clear of the ad,
+  // and an answered question's explanation starts above that footer.
+  if(g.wide){assert.ok(g.rowClear,tag+' shortcuts / study row clear of the anchor: '+JSON.stringify(g));
+   assert.ok(g.exSeen,tag+' explanation starts above the sticky footer: '+JSON.stringify(g));}};
  for(let i=1;i<=6;i++){
   await page.click('[data-v="quiz"] button.choice[data-k="'+(i%4)+'"]');await page.waitForTimeout(700);
-  {const g=await geo();assert.ok(g.navClear||g.exAtTop,'forward Q'+i+' answered: Next clear of the anchor: '+JSON.stringify(g));}
+  {const g=await geo();assert.ok(g.navClear||g.exAtTop,'forward Q'+i+' answered: Next clear of the anchor: '+JSON.stringify(g));
+   if(g.wide)assert.ok(g.rowClear&&g.exSeen,vw+'px forward Q'+i+' answered: row clear and explanation above the footer: '+JSON.stringify(g));}
   if(i<6){await page.click('[data-act="next"]');await page.waitForTimeout(150);check(await geo(),vw+'px forward Q'+(i+1));}
  }
  for(const want of [5,4,3]){
