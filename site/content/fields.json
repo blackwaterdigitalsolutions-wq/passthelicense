@@ -359,7 +359,7 @@
         "questions": 80,
         "minutes": 110,
         "passing_score": "Scaled score of 1,400 (scale 1,000 to 1,600)",
-        "vendor": "PTCB (test given at Pearson VUE centers)"
+        "vendor": "PTCB (test delivered by Pearson VUE, in person or online proctored)"
       },
       "source_url": "https://myaccount.ptcb.org/guidebook/ptcb-certified-pharmacy-technician-cpht-program",
       "live": false,
