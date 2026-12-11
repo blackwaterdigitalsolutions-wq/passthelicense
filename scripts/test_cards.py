@@ -260,8 +260,8 @@ class Cards(unittest.TestCase):
             self.assertEqual(check_duplicates.main(), 0)
             self.assertEqual(merge_wave.main(), 0)
         for deck, kind, bank in banks.all_card_banks():
-            if deck in ('RE', 'DP', 'CDL', 'MLO'):
-                continue  # RE, DP, CDL and MLO decks are covered by test_re.py, test_dp.py, test_cdl.py and test_mlo.py
+            if deck in ('RE', 'DP', 'CDL', 'MLO', 'PTCB'):
+                continue  # RE, DP, CDL, MLO and PTCB decks are covered by test_re.py, test_dp.py, test_cdl.py, test_mlo.py and test_ptcb.py
             self.assertEqual(Path(bank).read_bytes(), Path(banks.card_bank_paths(deck, kind)[1]).read_bytes())
             self.assertEqual(len(cards.read_dicts(bank)), 5)
         self.assertEqual(len(list(Path('question-bank/waves-archive').glob('FC_*.csv'))), 5)

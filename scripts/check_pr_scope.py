@@ -27,9 +27,9 @@ import subprocess
 import sys
 
 # wave-9-OR-OK-CT, pc-general-4, re-wave-2-TX-FL, dp-wave-12-va-wa, cdl-general-17-20 (a batched
-# PR), s24-batch-3, mlo-batch-2, fc-lh-1, fc-sec-27, fc-dp-wave-3-ca-tx. Not fc-card-images (no number).
+# PR), s24-batch-3, mlo-batch-2, ptcb-batch-4, fc-lh-1, fc-sec-27, fc-dp-wave-3-ca-tx. Not fc-card-images (no number).
 CONTENT_BRANCH = re.compile(
-    r'^(wave-\d+|(pc|re|dp|cdl|lh)-(general|wave)-\d+|(s\d+|sie|nasaa|mlo)-batch-\d+'
+    r'^(wave-\d+|(pc|re|dp|cdl|lh)-(general|wave)-\d+|(s\d+|sie|nasaa|mlo|ptcb)-batch-\d+'
     r'|fc-[a-z0-9]+(-wave)?-\d+)(\D|$)')
 
 ALLOWED = ['incoming/*.csv', 'incoming/*.xlsx', 'question-bank/*.csv', 'question-bank/*/*.csv',
