@@ -8,6 +8,11 @@ const pin=([edge,h])=>{const i=document.createElement('ins');i.className='adsbyg
  i.setAttribute('data-anchor-status','displayed');
  i.style.cssText='display:block;position:fixed;left:0;right:0;'+edge+':0;height:'+h+'px;z-index:2147483647;background:#f0f';
  document.body.appendChild(i);};
+// #1551: the live shopping anchor is not an ins.adsbygoogle: a fixed div Google appends to the body, with the ad in
+// an iframe inside it. ad-clear.js must measure that too, or the phone Back/Next bar sticks behind it.
+const pinDiv=([edge,h])=>{const d=document.createElement('div');d.className='zz-shopping-anchor';
+ d.style.cssText='position:fixed;left:0;right:0;'+edge+':0;height:'+h+'px;z-index:2147483647;background:#0ff';
+ d.innerHTML='<iframe style="width:100%;height:100%;border:0" srcdoc="ad"></iframe>';document.body.appendChild(d);};
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox','--single-process','--no-zygote']});
  const page=await browser.newPage({viewport:{width:540,height:900}});
@@ -49,11 +54,11 @@ const pin=([edge,h])=>{const i=document.createElement('ins');i.className='adsbyg
  assert.ok(end<=900-100+1,'footer ends above the bottom anchor: '+end);
  // #1508: going Back lands each answered question clear of a bottom anchor, not at the old scroll position.
  // Forward through Q1-Q6, then Back through Q5-Q3 after scrolling to the page end each time.
- for(const [vw,vh] of [[540,900],[1024,800]]){   // phone (sticky Back/Next bar) and desktop
+ for(const [vw,vh,kind] of [[540,900,'ins'],[1024,800,'ins'],[540,1097,'div']]){   // phone (sticky Back/Next bar), desktop, and #1551's phone with a div anchor
  await page.setViewportSize({width:vw,height:vh});
  await page.evaluate(()=>{try{localStorage.clear();sessionStorage.clear();}catch(e){}});
  await page.goto(origin+'/cdl-school-bus-practice-test.html');
- await page.evaluate(pin,['bottom',130]);
+ await page.evaluate(kind==='div'?pinDiv:pin,['bottom',130]);
  await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ad-bottom').trim()==='130px');
  await page.click('[data-act="start"]');await page.waitForTimeout(200);
  const geo=()=>page.evaluate(()=>{const vh=innerHeight,ad=130,q=document.querySelector('[data-v="quiz"]');
@@ -83,7 +88,7 @@ const pin=([edge,h])=>{const i=document.createElement('ins');i.className='adsbyg
  }
  await page.setViewportSize({width:540,height:900});
  // a full-screen vignette is ignored
- await page.evaluate(()=>document.querySelectorAll('ins.adsbygoogle').forEach(e=>e.remove()));
+ await page.evaluate(()=>document.querySelectorAll('ins.adsbygoogle,.zz-shopping-anchor').forEach(e=>e.remove()));
  await page.evaluate(()=>{const i=document.createElement('ins');i.className='adsbygoogle';i.style.cssText='display:block;position:fixed;inset:0;';document.body.appendChild(i);});
  await page.waitForTimeout(200);
  assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--ad-top').trim()+'|'+getComputedStyle(document.documentElement).getPropertyValue('--ad-bottom').trim()),'0px|0px');
