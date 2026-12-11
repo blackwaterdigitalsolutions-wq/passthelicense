@@ -40,10 +40,10 @@ const tab=p=>p.evaluate(()=>(document.querySelector('[data-sample-tab][aria-pres
     assert.equal(await page.locator('nav.main a[aria-current="page"]').innerText(),'Career paths');  // #1414
     const n=await page.locator('.path-step').count();assert.ok(n>=2,c.href+' steps');
     assert.ok(await page.locator('.path-step .path-test .btn').count()>=1,c.href+' practice links');
-    assert.ok(await page.locator('.path-side-box',{hasText:'Other paths'}).locator('a').count()===3,c.href+' other paths');
+    assert.ok(await page.locator('.path-side-box',{hasText:'Other paths'}).locator('a').count()===cards.length-1,c.href+' other paths');
   }
   await page.goto(origin+'/paths/');
-  assert.equal(await page.locator('.path-index .path-card').count(),4);
+  assert.equal(await page.locator('.path-index .path-card').count(),cards.length);
 
   // phone: cards stack in one column
   await page.setViewportSize({width:390,height:844});await page.goto(origin+'/');
