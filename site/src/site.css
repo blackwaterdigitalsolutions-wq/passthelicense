@@ -660,6 +660,16 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
 }
 
 /* Print-friendly state study lists and quiz results (issue #307). */
+/* Printing: no ads on paper. Our own slots are .ad-slot; Google's Auto ads add their own units (in-page
+   .google-auto-placed boxes, anchor bars, vignettes) anywhere in the page. ad-clear.js also hides any unit
+   whose inline style beats this, just before printing. */
+@media print{
+  .ad-slot, ins.adsbygoogle, .adsbygoogle, .google-auto-placed, .ap_container,
+  iframe[id^="aswift_"], iframe[id^="google_ads_iframe"], div[id^="google_ads_iframe"],
+  iframe[src*="googlesyndication"], iframe[src*="doubleclick"]{display:none!important;visibility:hidden!important;height:0!important;margin:0!important}
+  body{padding-bottom:0!important}
+  header.top{top:0!important}
+}
 @media print {
   :root, :root[data-theme="dark"] { color-scheme:light; --paper:#fff; --ink:#000; --muted:#333; --wash:#fff; --line:#999; --link:#000; }
   *, *::before, *::after { color:#000!important; background-color:transparent!important; border-color:#999!important; box-shadow:none!important; text-shadow:none!important; }

@@ -37,5 +37,24 @@
     });
   }
   window.addEventListener('resize', queue);
+  // Printing: hide every Google ad unit, including ones whose inline style uses !important (which beats the
+  // print stylesheet), then put them back exactly as they were.
+  var hidden = [];
+  window.addEventListener('beforeprint', function () {
+    if (hidden.length) return;   // already hidden (some browsers fire beforeprint twice)
+    var els = document.querySelectorAll('ins.adsbygoogle, .google-auto-placed, iframe[id^="aswift_"], iframe[id^="google_ads_iframe"]');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      hidden.push([e, e.style.getPropertyValue('display'), e.style.getPropertyPriority('display')]);
+      e.style.setProperty('display', 'none', 'important');
+    }
+  });
+  window.addEventListener('afterprint', function () {
+    for (var i = 0; i < hidden.length; i++) {
+      var h = hidden[i];
+      if (h[1]) h[0].style.setProperty('display', h[1], h[2]); else h[0].style.removeProperty('display');
+    }
+    hidden = [];
+  });
   queue();
 })();
