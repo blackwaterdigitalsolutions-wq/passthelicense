@@ -319,7 +319,7 @@
         "vendor": "NMLS (test delivered by Prometric)"
       },
       "source_url": "https://mortgage.nationwidelicensingsystem.org/knowledge/Products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_faq/mlo_testing_hbk_testOutline.html",
-      "live": false,
+      "live": true,
       "_note": "Setup #1461, master #1458. Hidden until launch #1481. 115 scored questions split by the NMLS outline weights (24/11/20/27/18 percent: 28, 13, 23, 31, 20); 190 minutes and 75 percent from the NMLS handbook. Outline may be revised after the 2026 CSBS job analysis (watch #1459)."
     }
   ],
@@ -353,7 +353,7 @@
         "nmls-safe-mlo"
       ],
       "state_facts": "mlo_exams.json",
-      "live": false,
+      "live": true,
       "_note": "Setup #1461, master #1458. One national test; each state's MLO licensing facts (agency, state PE and CE hours) come from mlo_exams.json (research #1460). Pages built from the family come with the site section #1480.",
       "desc": "Practice for the one national SAFE MLO test, plus your state's MLO licensing and education rules."
     }

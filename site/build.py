@@ -3096,7 +3096,8 @@ _ld = [crumb_schema([('guides/index.html', 'Guides')]), {'@context': 'https://sc
            {'@type': 'ListItem', 'position': i, 'url': SITE + '/' + g['page'][:-5], 'name': g['h1']}
            for i, g in enumerate(sorted(LISTED_GUIDES, key=lambda g: (int(g['step']) if g.get('step') else 99, g['order'])), 1)]}}]
 FILES['guides/index.html'] = page('guides/index.html', ('Insurance, Securities and Real Estate Exam Guides' if RE_NAT else 'Insurance and Securities Exam Guides') + ' | Pass the License',
-    f'Plain-English guides for {FIELDS_TEXT} licensing exams: which exam to take, how to study, and what to do if you fail.',
+    f'Plain-English guides for {FIELDS_TEXT} licensing exams: which exam to take, how to study, and what to do if you fail.'
+    if len(FIELDS_TEXT) < 60 else 'Plain-English guides for licensing exams in every field: which exam to take, how to study, and what to do if you fail.',
     body, '', _ld, noindex=not GUIDES_LIVE)
 if not GUIDES_LIVE: HIDDEN_PAGES.add('guides/index.html')
 
