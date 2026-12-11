@@ -39,6 +39,13 @@
       "icon": "calculator",
       "credential": null,
       "note": "One national test; your state licenses you"
+    },
+    {
+      "slug": "healthcare",
+      "name": "Healthcare",
+      "icon": "cross",
+      "credential": null,
+      "note": "National certification exams"
     }
   ],
   "exams": [
@@ -321,6 +328,42 @@
       "source_url": "https://mortgage.nationwidelicensingsystem.org/knowledge/Products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_faq/mlo_testing_hbk_testOutline.html",
       "live": false,
       "_note": "Setup #1461, master #1458. Hidden until launch #1481. 115 scored questions split by the NMLS outline weights (24/11/20/27/18 percent: 28, 13, 23, 31, 20); 190 minutes and 75 percent from the NMLS handbook. Outline may be revised after the 2026 CSBS job analysis (watch #1459)."
+    },
+    {
+      "slug": "ptcb-ptce",
+      "field": "healthcare",
+      "name": "PTCB Pharmacy Technician (PTCE)",
+      "desc": "The PTCB certification exam for pharmacy technicians: medications, federal requirements, patient safety and order entry, built to the 2026 outline.",
+      "kind": "national",
+      "prefix": "PTCB",
+      "bank": "PTCB_General_Bank.csv",
+      "sections": {
+        "Medications": {
+          "name": "Medications",
+          "count": 28
+        },
+        "Federal Requirements": {
+          "name": "Federal Requirements",
+          "count": 15
+        },
+        "Patient Safety and Quality Assurance": {
+          "name": "Patient Safety and Quality Assurance",
+          "count": 19
+        },
+        "Order Entry and Processing": {
+          "name": "Order Entry and Processing",
+          "count": 18
+        }
+      },
+      "facts": {
+        "questions": 80,
+        "minutes": 110,
+        "passing_score": "Scaled score of 1,400 (scale 1,000 to 1,600)",
+        "vendor": "PTCB (test delivered by Pearson VUE, in person or online proctored)"
+      },
+      "source_url": "https://myaccount.ptcb.org/guidebook/ptcb-certified-pharmacy-technician-cpht-program",
+      "live": false,
+      "_note": "Setup #1518, master #1516, research docs/ptcb-research.md (#1517). Hidden until launch #1535. 80 scored questions split by the PTCE outline v1.4 weights effective 2026-01-06 (35/18.75/23.75/22.5 percent: 28, 15, 19, 18; https://www.ptcb.org/lib24watch/files/download/1489). The real exam also has 10 unscored items, 110 minutes for 90 questions. Scaled passing score, so no percent pass mark."
     }
   ],
   "families": [

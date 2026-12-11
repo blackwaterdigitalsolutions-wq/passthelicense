@@ -36,7 +36,7 @@ OWNERS = [("for-claude", "Claude"), ("claude", "Claude"), ("for-codex", "Codex")
           ("for-trevor", "Trevor")]
 FLAGS = ["priority-1-high", "priority-3-low", "blocked", "review", "source-check",
          "created-by-trevor", "wave", "master-plan"]
-CONTENT_PREFIXES = ("wave-", "pc-", "sie-", "s7-", "s6-", "nasaa-", "re-", "dp-", "cdl-", "mlo-", "fc-")
+CONTENT_PREFIXES = ("wave-", "pc-", "sie-", "s7-", "s6-", "nasaa-", "re-", "dp-", "cdl-", "mlo-", "ptcb-", "fc-")
 
 
 def api(path):

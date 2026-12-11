@@ -62,7 +62,7 @@ import json
 import os
 import re
 
-ICONS = ('shield', 'chart', 'house', 'truck', 'plane', 'calculator', 'briefcase', 'scale')
+ICONS = ('shield', 'chart', 'house', 'truck', 'plane', 'calculator', 'briefcase', 'scale', 'cross')
 KINDS = ('national', 'state-run')
 LEGACY = ('insurance', 'securities', 'real-estate')
 SLUG = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*$')

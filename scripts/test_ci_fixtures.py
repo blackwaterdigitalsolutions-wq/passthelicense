@@ -39,6 +39,8 @@ class Picker(unittest.TestCase):
         self.assertEqual(self.slow('incoming/FC_CDL_1.csv'), ['test_cards.py', 'test_cdl.py'])
         self.assertEqual(self.slow('incoming/MLO_Batch_1.csv', 'site/content/mlo_exams.json'), ['test_mlo.py'])
         self.assertEqual(self.slow('incoming/FC_MLO_1.csv'), ['test_cards.py', 'test_mlo.py'])
+        self.assertEqual(self.slow('incoming/PTCB_Batch_1.csv'), ['test_ptcb.py'])
+        self.assertEqual(self.slow('incoming/FC_PTCB_1.csv'), ['test_cards.py', 'test_ptcb.py'])
 
     def test_cards(self):
         self.assertEqual(self.slow('incoming/FC_LH_1.csv'), ['test_cards.py'])

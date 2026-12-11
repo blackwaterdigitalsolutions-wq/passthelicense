@@ -15,6 +15,7 @@ Incoming file names (in incoming/) decide which exam a file belongs to:
   - Driver permit state wave:     DP_Wave_N_<ST-ST>.csv
   - CDL batch:                    CDL_General_N.csv (no state bank)
   - NMLS SAFE MLO batch:          MLO_Batch_N.csv (no state bank)
+  - PTCB PTCE batch:              PTCB_Batch_N.csv (no state bank)
 Flashcard files start with "FC_" and are handled by scripts/cards.py (decks
 are registered at the bottom of this file).
 A file whose name starts with "<PREFIX>_" for a prefix below belongs to that
@@ -69,6 +70,26 @@ MLO_TOPICS = {
     'Ethics': ('Ethical issues', 'Ethical behavior'),
 }
 MLO_GENERAL_HEADERS = SECURITIES_HEADERS + ['Topic']
+# PTCB PTCE (setup #1518, master #1516): one national bank. Section is one of the four PTCE domains (outline
+# v1.4, effective 2026-01-06); Topic is the outline knowledge area, so a revised outline can be remapped row by row.
+PTCB_SECTIONS = ('Medications', 'Federal Requirements', 'Patient Safety and Quality Assurance',
+                 'Order Entry and Processing')
+PTCB_TOPICS = {
+    'Medications': ('1.1 Names and classes', '1.2 Therapeutic duplications', '1.3 Interactions and contraindications',
+                    '1.4 Strengths, doses and dosage forms', '1.5 Side effects and allergies', '1.6 Indications',
+                    '1.7 Drug stability', '1.8 Storage'),
+    'Federal Requirements': ('2.1 Hazardous and non-hazardous waste', '2.2 Controlled substance prescriptions',
+                             '2.3 Controlled substance handling', '2.4 Restricted drug programs', '2.5 Recalls',
+                             '2.6 DSCSA'),
+    'Patient Safety and Quality Assurance': ('3.1 High-alert and look-alike drugs', '3.2 Error prevention',
+                                             '3.3 Pharmacist intervention', '3.4 Event reporting',
+                                             '3.5 Prescription error types', '3.6 Infection prevention'),
+    'Order Entry and Processing': ('4.1 Calculations and sig codes', '4.2 Administration supplies',
+                                   '4.3 Lot, expiration and NDC', '4.4 Returns'),
+}
+PTCB_GENERAL_HEADERS = SECURITIES_HEADERS + ['Topic']
+# Removed from the 2026 outline (PTCB job analysis): a row that teaches them is out of scope.
+PTCB_REMOVED_TERMS = ('compounding', 'alligation')
 GENERAL_HEADERS = ['ID', 'Batch', 'Line', 'Section', 'Question', 'Choice A',
                    'Choice B', 'Choice C', 'Choice D', 'Answer', 'Explanation']
 
@@ -168,6 +189,15 @@ EXAMS['MLO'] = {
     'outline': {'Topic': tuple(t for ts in MLO_TOPICS.values() for t in ts)},
     'topics_by_section': MLO_TOPICS,  # validate_wave: each row's Topic must belong to its Section
 }
+EXAMS['PTCB'] = {
+    'name': 'PTCB PTCE', 'state_bank': None, 'general_bank': 'PTCB_General_Bank.csv',
+    'lines': {'PTCB': 'PTCB'}, 'general_id': re.compile(r'^(PTCB)-(\d{3})$'),
+    'headers': PTCB_GENERAL_HEADERS,  # incoming/PTCB_Batch_N.csv on branch ptcb-batch-N
+    'sections': PTCB_SECTIONS,
+    'outline': {'Topic': tuple(t for ts in PTCB_TOPICS.values() for t in ts)},
+    'topics_by_section': PTCB_TOPICS,
+    'removed_terms': PTCB_REMOVED_TERMS,  # validate_wave: not in the question, choices or explanation
+}
 GENERAL_ID = re.compile(r'^([A-Z])-(\d{3})$')
 
 
@@ -206,6 +236,7 @@ def all_banks():
 #   Driver permit:         FC_DP_N.csv, FC_DP_Wave_N_<ST-ST>.csv (IDs FC-DP-001, FC-DP-CA-001)
 #   CDL:                   FC_CDL_N.csv (IDs FC-CDL-001; Topic = one of the eight tests; no state deck)
 #   NMLS SAFE MLO:         FC_MLO_N.csv (IDs FC-MLO-001; Topic = one of the five outline areas; no state deck)
+#   PTCB PTCE:             FC_PTCB_N.csv (IDs FC-PTCB-001; Topic = one of the four PTCE domains; no state deck)
 # Every future exam ships with its flashcards at launch: a new insurance
 # exam adds a CARD_DECKS entry in its setup PR; a new securities exam adds
 # its tag to SEC_CARD_EXAMS (cards share one securities bank).
@@ -242,6 +273,9 @@ CARD_DECKS = {
     'MLO': {'name': 'NMLS SAFE MLO', 'exam': 'MLO', 'bank': 'MLO_Cards.csv',
             'state_bank': None, 'id_prefix': 'FC',
             'lines': {'NMLS': 'MLO'}},
+    'PTCB': {'name': 'PTCB PTCE', 'exam': 'PTCB', 'bank': 'PTCB_Cards.csv',
+             'state_bank': None, 'id_prefix': 'FC',
+             'lines': {'PTCB': 'PTCB'}},
     # One shared securities term bank. Each row's Exams cell lists the exams
     # it applies to with that exam's outline section, e.g. "S6=F3; SIE=2".
     'SEC': {'name': 'Securities', 'exam': None, 'bank': 'SEC_Cards.csv',
