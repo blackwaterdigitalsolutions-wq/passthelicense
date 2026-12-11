@@ -1,23 +1,28 @@
 // Issue #1488: keep page content clear of AdSense anchor ads.
 // Auto ads keep the anchor and vignette formats (#1437). On phones a top anchor sat over the sticky header
 // and the question card, and a bottom one covers whatever sits at the bottom of the screen.
-// This measures any fixed AdSense unit pinned to an edge of the screen and sets two CSS variables:
+// This measures any fixed AdSense unit (or other Auto ads element, #1551) pinned to an edge of the screen and sets two CSS variables:
 //   --ad-top     height covered at the top (the sticky header moves below it)
 //   --ad-bottom  height covered at the bottom (the page gets that much room at its end)
 // It never adds, moves, hides or resizes an ad. Full-screen vignettes are ignored; they close themselves.
 (function () {
   var root = document.documentElement, raf = 0, last = '';
+  var OWN = ':not(header):not(main):not(footer):not(script):not(style):not(link):not(noscript):not(dialog):not([aria-modal="true"]):not(.skip)';
   function measure() {
     raf = 0;
     var t = 0, b = 0, vh = window.innerHeight || 0;
-    var els = document.querySelectorAll('ins.adsbygoogle');
+    // #1551: a shopping anchor (and other Auto ads formats) can arrive as a fixed element Google appends to the
+    // body, not an ins.adsbygoogle, so the page's own regions and dialogs aside, anything pinned to an edge at
+    // the body's top level (or one level in) counts too. The site has no fixed elements of its own there.
+    var els = document.querySelectorAll('ins.adsbygoogle, body > ' + OWN + ', body > ' + OWN + ' > *');
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
       if (e.getAttribute('data-anchor-status') === 'dismissed') continue;
       var s = window.getComputedStyle(e);
-      if (s.position !== 'fixed' || s.display === 'none' || s.visibility === 'hidden') continue;
+      if (s.position !== 'fixed' || s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) continue;
       var r = e.getBoundingClientRect();
       if (r.height < 1 || r.width < 1 || r.height > vh * 0.6) continue;
+      if (e.tagName !== 'INS' && r.width < (window.innerWidth || 0) / 2) continue;   // anchors span the screen; a small widget does not count
       if (r.top < vh / 2) t = Math.max(t, Math.round(Math.min(r.bottom, vh)));
       else b = Math.max(b, Math.round(vh - Math.max(r.top, 0)));
     }
