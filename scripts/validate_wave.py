@@ -245,6 +245,18 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
     m_batch = re.search(r'_(?:General|Batch)_(\d+)', name)
     m_wave = re.match(r'^[A-Z]+_Wave_\d+_([A-Z]{2}(?:-[A-Z]{2})*)\.csv$', name) if kind == 'state' and sourced else None
     wave_states = set(m_wave.group(1).split('-')) if m_wave else None
+    # Reserved ID blocks (PTCB #1519-#1528): batch N numbers from (N-1)*block + 1 whatever the bank or other
+    # incoming files hold, so batches built in parallel off main validate and merge in any order.
+    block = exam.get('id_block') if kind == 'general' and m_batch else None
+    block_end = None
+    if block:
+        start = (int(m_batch.group(1)) - 1) * block
+        block_end = min(start + block, 999)  # three-digit IDs: the last block stops at 999
+        key0 = next(iter(exam['lines'].values()))
+        nxt = {key0: start}
+        if start >= 999:
+            err(path, f'{exam["name"]} batch {m_batch.group(1)} has no ID block (IDs stop at 999, so batches 1-'
+                      f'{-(-999 // block)} only)')
     length_rows = []
     for i, r in enumerate(rows, start=2):
         tag = f'row {i}'
@@ -295,7 +307,10 @@ def validate(path, bank_ids=None, bank_max=None, used_ids=None):
             err(path, f'{tag}: duplicate ID {qid}')
         seen.add(qid)
         want = nxt.get(key, 0) + 1
-        if n != want:
+        if block_end is not None and n > block_end:
+            err(path, f'{tag}: {qid} is past this batch\'s ID block (last is {want_fmt(key, block_end)}; '
+                      f'a batch holds at most {block} rows)')
+        elif n != want:
             err(path, f'{tag}: {qid} breaks sequence (next should be {want_fmt(key, want)})')
         else:
             nxt[key] = n

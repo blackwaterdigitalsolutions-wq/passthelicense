@@ -1,6 +1,7 @@
 """PTCB PTCE pipeline regressions (setup #1518, master #1516). Fixtures stay in temporary directories.
 
-Covers the bank registry, the validator (Section, Topic and the terms the 2026 outline removed) and merger for
+Covers the bank registry, the validator (Section, Topic, the terms the 2026 outline removed and the per-batch
+ID blocks that let batches merge in any order) and merger for
 PTCB_Batch_N files, card names, the hidden exam drawing 80 questions by the PTCE outline weights, and a hidden
 fixture build."""
 import csv
@@ -129,7 +130,7 @@ class PTCB(unittest.TestCase):
                          ('Source Type', 'Guess'),
                          ('Question', 'Which step comes first in nonsterile compounding?'),
                          ('Explanation', 'Solve it with the alligation method.')]:
-            bad = rows(1, 4, batch='2')
+            bad = rows(1, 101, batch='2')  # batch 2's ID block starts at PTCB-101
             bad[0][col] = val
             if col == 'Batch':
                 bad[0]['Batch'] = '9'
@@ -137,6 +138,49 @@ class PTCB(unittest.TestCase):
             self.assertTrue(self.check('incoming/PTCB_Batch_2.csv'), (col, val))
         write(Path('incoming/PTCB_General_1.csv'), rows(1, 4), banks.PTCB_GENERAL_HEADERS)
         self.assertTrue(self.check('incoming/PTCB_General_1.csv'))  # name must be PTCB_Batch_N.csv
+
+    def run_all(self):
+        """validate_wave.main() over everything in incoming/, the way CI runs it."""
+        validator.errors = []
+        return validator.main()
+
+    def test_id_blocks_make_batches_independent(self):
+        # Batch 3 alone, off an empty bank: it starts at PTCB-201, not PTCB-001.
+        write(Path('incoming/PTCB_Batch_3.csv'), rows(3, 201, batch='3'), banks.PTCB_GENERAL_HEADERS)
+        self.assertEqual(self.check('incoming/PTCB_Batch_3.csv'), [])
+        self.assertTrue(self.check_rows(rows(2, 1, batch='3'), 3))  # wrong block
+        self.assertTrue(self.check_rows(rows(2, 202, batch='3'), 3))  # must start at the block's first ID
+        self.assertTrue(self.check_rows(rows(2, 201, batch='3')[:1] + rows(1, 203, batch='3'), 3))  # no gaps
+        # A full block holds 100 rows; row 101 would run into batch 4's block.
+        self.assertEqual(self.check_rows(rows(100, 201, batch='3'), 3), [])
+        errs = self.check_rows(rows(101, 201, batch='3'), 3)
+        self.assertTrue(any('ID block' in e for e in errs), errs)
+        # Batches 1-10 fit (batch 10 stops at PTCB-999); 11 has no block.
+        self.assertEqual(self.check_rows(rows(2, 901, batch='10'), 10), [])
+        self.assertTrue(self.check_rows(rows(100, 901, batch='10'), 10))
+        self.assertTrue(self.check_rows(rows(1, 999, batch='11'), 11))
+        # Several batches in one run, in any order and with gaps between them, all pass together.
+        for f in Path('incoming').glob('*.csv'):
+            f.unlink()
+        for n in (5, 2, 9):
+            write(Path(f'incoming/PTCB_Batch_{n}.csv'), rows(3, (n - 1) * 100 + 1, batch=str(n)),
+                  banks.PTCB_GENERAL_HEADERS)
+        self.assertEqual(self.run_all(), 0, validator.errors)
+        # Merging one batch does not shift the others: batch 5 merged, batches 2 and 9 still validate.
+        ok, info = merge_wave.merge_one('incoming/PTCB_Batch_5.csv')
+        self.assertTrue(ok, info)
+        self.assertEqual(self.run_all(), 0, validator.errors)
+        # A batch reusing an ID that is already in the bank still fails as a duplicate.
+        write(Path('incoming/PTCB_Batch_5.csv'), rows(1, 401, batch='5'), banks.PTCB_GENERAL_HEADERS)
+        errs = self.check('incoming/PTCB_Batch_5.csv')
+        self.assertTrue(any('duplicate ID' in e for e in errs), errs)
+
+    def check_rows(self, items, n):
+        p = Path(f'incoming/PTCB_Batch_{n}.csv')
+        write(p, items, banks.PTCB_GENERAL_HEADERS)
+        errs = self.check(p)
+        p.unlink()
+        return errs
 
     def test_card_names(self):
         self.assertTrue(cards.parse_name('incoming/FC_PTCB_1.csv'))

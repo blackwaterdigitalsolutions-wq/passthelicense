@@ -39,6 +39,14 @@ Incoming question files add an empty `Reviewed` column at the end (canonical ban
 Cut each branch fresh from `origin/main`; add only the incoming file (`scripts/check_pr_scope.py`).
 Card Topics must already be a Section in the question bank, so cards follow their questions.
 
+### ID blocks: batches never wait on each other
+
+Each question batch owns a block of 100 IDs (`id_block` in `banks.EXAMS['PTCB']`): batch N numbers from
+`PTCB-(N-1)01`, so batch 1 is `PTCB-001`..., batch 2 `PTCB-101`..., batch 10 `PTCB-901` to `PTCB-999`.
+The validator checks a batch against its own block only, not against the bank or other open batches, so all
+ten batch PRs can be built off `main` at once and merged in any order. A batch holds at most 100 rows (99 for
+batch 10); there are no batches past 10. Gaps between blocks in the bank are expected.
+
 ## Row rules
 
 - `Line` is `PTCB`; `Batch` equals N in the file name; `Section` is one of the four domains above.
