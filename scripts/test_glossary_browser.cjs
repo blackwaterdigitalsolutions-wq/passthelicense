@@ -117,8 +117,8 @@ const LH=origin+'/glossary/life-health.html',SEC=origin+'/glossary/securities.ht
 
   // ---------- hub, phone width, dark mode ----------
   await page.goto(origin+'/glossary/index.html');
-  assert.deepEqual(await page.locator('.exam h3').allTextContents(),['Life and Health','Property and Casualty','Real Estate',"Driver's Permit",'CDL General Knowledge','CDL Air Brakes','CDL Combination','CDL Doubles/Triples','CDL Tank','CDL HazMat','CDL Passenger','CDL School Bus'],'the hub lists only live glossaries (real estate #919, driver permit #1205, CDL launches #1365, #1377)');
-  assert.deepEqual(await page.locator('.hub-field-h').allTextContents(),['Insurance','Real Estate','Transportation'],'glossaries grouped by field, registry order (#1137)');
+  assert.deepEqual(await page.locator('.exam h3').allTextContents(),['Life and Health','Property and Casualty','Real Estate',"Driver's Permit",'CDL General Knowledge','CDL Air Brakes','CDL Combination','CDL Doubles/Triples','CDL Tank','CDL HazMat','CDL Passenger','CDL School Bus','NMLS SAFE MLO'],'the hub lists only live glossaries (real estate #919, driver permit #1205, CDL launches #1365, #1377, NMLS #1481)');
+  assert.deepEqual(await page.locator('.hub-field-h').allTextContents(),['Insurance','Real Estate','Transportation','Mortgage'],'glossaries grouped by field, registry order (#1137)');
   await page.setViewportSize({width:360,height:740});
   await page.goto(LH);await page.waitForSelector('.gl-tools:not([hidden])');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'no sideways scroll at 360px');

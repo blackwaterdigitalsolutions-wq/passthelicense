@@ -178,8 +178,8 @@ const DECK=origin+'/flashcards/life-health.html';
   const sm=await (await page.request.get(origin+'/sitemap.xml')).text();
   assert.ok(sm.includes('/flashcards/life-health')&&!sm.includes('/flashcards/series-6'),'sitemap lists only live decks');
   await page.goto(origin+'/flashcards/index.html');
-  assert.deepEqual(await page.locator('.exam h3').allInnerTexts(),['Life and Health','Property and Casualty','Real Estate',"Driver's Permit",'CDL General Knowledge','CDL Air Brakes','CDL Combination','CDL Doubles/Triples','CDL Tank','CDL HazMat','CDL Passenger','CDL School Bus'],'hub lists only live decks (real estate #919, driver permit #1205, CDL launches #1365, #1377)');
-  assert.deepEqual(await page.locator('.hub-field-h').allInnerTexts(),['Insurance','Real Estate','Transportation'],'decks grouped by field, registry order (#1137)');
+  assert.deepEqual(await page.locator('.exam h3').allInnerTexts(),['Life and Health','Property and Casualty','Real Estate',"Driver's Permit",'CDL General Knowledge','CDL Air Brakes','CDL Combination','CDL Doubles/Triples','CDL Tank','CDL HazMat','CDL Passenger','CDL School Bus','NMLS SAFE MLO'],'hub lists only live decks (real estate #919, driver permit #1205, CDL launches #1365, #1377, NMLS #1481)');
+  assert.deepEqual(await page.locator('.hub-field-h').allInnerTexts(),['Insurance','Real Estate','Transportation','Mortgage'],'decks grouped by field, registry order (#1137)');
   const data=await (await page.request.get(origin+'/assets/q-fc-life-health.js')).text();
   assert.ok(data.startsWith('window.FC=')&&data.includes('"Test term 15"')||data.includes('Test term 15'),'card data file');
   // Series 6 preview: sections keep their function names
