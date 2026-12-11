@@ -1134,7 +1134,7 @@
     "figures": [
       {"type": "table", "title": "The schedules", "span": 2, "head": ["Schedule", "Examples", "Refills"], "rows": [
           ["I", "heroin; no accepted medical use", "Not dispensed"],
-          ["II", "oxycodone, fentanyl, methylphenidate, amphetamine", "None"],
+          ["II", "oxycodone, fentanyl, methylphenidate, amphetamine", "No refills"],
           ["III", "buprenorphine, testosterone, Tylenol with codeine", "Up to 5 in 6 months"],
           ["IV", "alprazolam, zolpidem, tramadol", "Up to 5 in 6 months"],
           ["V", "pregabalin, low-codeine cough syrups", "Follow the prescription"]
