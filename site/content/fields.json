@@ -362,6 +362,9 @@
         "vendor": "PTCB (test delivered by Pearson VUE, in person or online proctored)"
       },
       "source_url": "https://myaccount.ptcb.org/guidebook/ptcb-certified-pharmacy-technician-cpht-program",
+      "outline_note": "Built to the PTCE content outline v1.4, effective January 6, 2026. Compounding and alligations are no longer tested, and the DSCSA is new.",
+      "outline_url": "https://ptcb.org/wp-content/uploads/2025/07/PTCE-Content-Outline.pdf",
+      "result_note": "The real PTCE reports a scaled score from 1,000 to 1,600 and you pass at 1,400, so a practice percentage does not convert to it.",
       "live": false,
       "_note": "Setup #1518, master #1516, research docs/ptcb-research.md (#1517). Hidden until launch #1535. 80 scored questions split by the PTCE outline v1.4 weights effective 2026-01-06 (35/18.75/23.75/22.5 percent: 28, 15, 19, 18; https://www.ptcb.org/lib24watch/files/download/1489). The real exam also has 10 unscored items, 110 minutes for 90 questions. Scaled passing score, so no percent pass mark."
     }

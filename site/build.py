@@ -424,6 +424,12 @@ _FIELD_WORDS = ['insurance', 'securities'] + (['real estate'] if RE_NAT else [])
 _FIELD_WORDS = list(dict.fromkeys(_FIELD_WORDS))
 # hub copy (#918); fields with a live registry exam join it (audit 2026-12-10: Transportation was left out)
 FIELDS_TEXT = ', '.join(_FIELD_WORDS[:-1]) + ' and ' + _FIELD_WORDS[-1]
+def fields_desc(fmt, fallback=None):
+    """A meta description that names every field, or a shorter one once the list would push it past 160
+    characters (search engines cut longer ones; test_seo_lengths). fmt holds {fields}; without a fallback the
+    list becomes "every field". #1481, #1534."""
+    d = fmt.format(fields=FIELDS_TEXT)
+    return d if len(d) <= 160 else (fallback or fmt.format(fields='every field'))
 def re_state_page(code): return f"real-estate/{slugify(STATE_NAMES[code])}.html"
 def re_hidden(fd): return bool(fd.get('re')) and not REAL_ESTATE_LIVE  # RE deck and glossary stay noindex in a preview
 
@@ -1462,7 +1468,8 @@ PATH_ICONS = {
     'chart': '<path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/>',
     'clock': '<circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/>',
     'house': '<path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',
-    'key': '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 7l3 3"/>'}
+    'key': '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 7l3 3"/>',
+    'pill': '<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>'}
 def _path_exams(slugs): return [_LIVE_BY_SLUG[s] for s in slugs if s in _LIVE_BY_SLUG]
 PATHS = [dict(pd, page=f"paths/{pd['slug']}.html") for pd in PATHS_DATA['paths']
          if any(_path_exams(st.get('exams', [])) for st in pd['steps'])]
@@ -1652,6 +1659,10 @@ def _dir_card(f):
             f'<h3>{e(f["name"])}</h3></a>')
     return f'<div class="dir-card">{head}' + ''.join(_dir_row(f, x) for x in shown) + more + '</div>'
 _dir_cards = ''.join(_dir_card(f) for f in FIELDS if f['live'])
+# #1534: past five fields the cards no longer fit one laptop row, so they split into even rows (six: three and three)
+# rather than leaving one card alone on a second row.
+_dir_n = sum(1 for f in FIELDS if f['live'])
+_dir_grid_attr = f' style="--dir-cols:{-(-_dir_n // 2)}"' if _dir_n > 5 else ''
 _dir_state_note = ('<p class="dir-note"><span data-field-state hidden>Testing somewhere else? '
                    '<button type="button" class="linklike" data-state-open>Change your state</button> or </span>'
                    '<span data-field-nostate>Testing in a state? <button type="button" class="linklike" data-state-open>Pick your state</button> or </span>'
@@ -1692,7 +1703,7 @@ body = body_template('home.html',
     routes_attr=e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':'))),
     hero_eyebrow=e(f'Free practice for {_fields_phrase} licenses'),
     hero_stats=hero_stats, free_strip=_free_strip, exam_options=_exam_options, search_attr=search_attr, quick_picks=_quick_picks,
-    dir_cards=_dir_cards, dir_state_note=_dir_state_note, path_tiles=_path_tiles, paths_soon=_paths_soon,
+    dir_cards=_dir_cards, dir_grid_attr=_dir_grid_attr, dir_state_note=_dir_state_note, path_tiles=_path_tiles, paths_soon=_paths_soon,
     tool_tiles=_tool_tiles, sample_tabs=sample_tabs, samples_html=samples_html,
     home_guides=home_guides_list(),
     home_faqs_top=faq_html(_faq_top),
@@ -2432,7 +2443,8 @@ body = content('about.html', crumbs=crumbs('', [(None, 'About')]), CONTACT=CONTA
     founder=(e(GUIDE_AUTHOR['name']) + ', ' if AUTHOR_LIVE else ''),
     author_box=author_box('', 72, 'Founder', GUIDE_AUTHOR['bio'], cred='both'))  # About keeps the full bio (#1130)
 FILES['about.html'] = page('about.html', 'About | Pass the License',
-    f'Free {FIELDS_TEXT} licensing exam practice tests, with state law questions, explanations, and sources.',
+    fields_desc('Free {fields} licensing exam practice tests, with state law questions, explanations, and sources.',
+                'Free licensing exam practice tests in every field, with state law questions, explanations, and sources.'),
     body, 'about.html', [crumb_schema([('about.html', 'About')])] + ([{
         '@context': 'https://schema.org', '@type': 'Person', 'name': GUIDE_AUTHOR['name'], 'url': SITE + '/about#author',
         'image': SITE + '/assets/' + GUIDE_AUTHOR['headshot'], 'description': GUIDE_AUTHOR['bio']}] if AUTHOR_LIVE else []))
@@ -2639,7 +2651,8 @@ def _reg_spec(x, state=None):
         passing = sf['passing_pct']
     return {'name': x['name'], 'questions': total, 'minutes': x['facts']['minutes'] if isinstance(x['facts']['minutes'], int) else round(total * 1.5),
             'passing_score': passing, 'functions': fns, 'source_url': (sf or {}).get('official_page') or x['source_url'], 'section_label': 'section',
-            'official_note': 'This practice result is not an official result or a guarantee of passing.'}
+            'official_note': (x.get('result_note', '') + ' ' if x.get('result_note') else '') +   # #1534: e.g. a scaled-score exam
+                             'This practice result is not an official result or a guarantee of passing.'}
 def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, state_block, title, desc, state=None):
     p = '../' * path.count('/')
     topics = {k: v['name'] for k, v in x['functions'].items()}
@@ -2660,6 +2673,9 @@ def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, s
               'Always confirm with the exam provider before you test.</p>' + _reg_study(x, p)[0] + '</section>'
               '<section class="block narrow" id="sections"><h2>What the exam covers</h2>'
               '<p class="sub">A full practice exam takes as many questions from each part as the real exam scores.</p>'
+              + (f'<p class="note outline-note">{e(x["outline_note"])}' +   # #1534: the outline this exam is built to
+                 (f' <a href="{e(x["outline_url"])}" target="_blank" rel="noopener">See the outline</a>.' if x.get('outline_url') else '') + '</p>'
+                 if x.get('outline_note') else '') +
               f'<div class="tlist fnlist">{fn}</div></section>' + state_block)
     body = exam_shell(p, crumb_items, field_icon(f['icon']), h1, lede,
         _reg_byline(f) + (f'<p class="note">Not testing in {e(STATE_NAMES[state])}? <a href="{p}{x["page"]}#states">Change state</a></p>' if state else ''),
@@ -3097,8 +3113,7 @@ _ld = [crumb_schema([('guides/index.html', 'Guides')]), {'@context': 'https://sc
            {'@type': 'ListItem', 'position': i, 'url': SITE + '/' + g['page'][:-5], 'name': g['h1']}
            for i, g in enumerate(sorted(LISTED_GUIDES, key=lambda g: (int(g['step']) if g.get('step') else 99, g['order'])), 1)]}}]
 FILES['guides/index.html'] = page('guides/index.html', ('Insurance, Securities and Real Estate Exam Guides' if RE_NAT else 'Insurance and Securities Exam Guides') + ' | Pass the License',
-    f'Plain-English guides for {FIELDS_TEXT} licensing exams: which exam to take, how to study, and what to do if you fail.'
-    if len(FIELDS_TEXT) < 60 else 'Plain-English guides for licensing exams in every field: which exam to take, how to study, and what to do if you fail.',
+    fields_desc('Plain-English guides for {fields} licensing exams: which exam to take, how to study, and what to do if you fail.'),
     body, '', _ld, noindex=not GUIDES_LIVE)
 if not GUIDES_LIVE: HIDDEN_PAGES.add('guides/index.html')
 
@@ -3153,7 +3168,7 @@ if FC_BUILT:
         f'<p>{e(_short_desc(fd["desc"]))} {plural(len(fd["cards"]), "card")}.</p><span class="go">Start studying</span></a>')
     body = body_template('flashcards_hub.html', crumbs=crumbs('../', [(None, 'Flashcards')]), decks=_cards)
     FILES['flashcards/index.html'] = page('flashcards/index.html', ttl('Flashcards for Your Licensing Exam'),
-        f'Free plain-English flashcards for {FIELDS_TEXT} licensing exams. Flip, mark what you know and drill what you do not.',
+        fields_desc('Free plain-English flashcards for {fields} licensing exams. Flip, mark what you know and drill what you do not.'),
         body, 'flashcards/index.html', [crumb_schema([('flashcards/index.html', 'Flashcards')])], noindex=not _live)
     if not _live: HIDDEN_PAGES.add('flashcards/index.html')
 
@@ -3233,7 +3248,7 @@ if CHEAT_SHEETS:
             'or <a href="../exams.html">take a practice test</a>.</p></section>'
             '<div class="ad-slot" data-ad="cheats-hub-below"></div></div>')  # issue #1117
     FILES['cheat-sheets/index.html'] = page('cheat-sheets/index.html', ttl('Printable Licensing Exam Cheat Sheets'),
-        f'Free one-page printable cheat sheets for {FIELDS_TEXT} licensing exams: the key terms, numbers and rules.',
+        fields_desc('Free one-page printable cheat sheets for {fields} licensing exams: the key terms, numbers and rules.'),
         body, 'cheat-sheets/index.html', [crumb_schema([('cheat-sheets/index.html', 'Cheat sheets')])])
 
 # ---------------------------------------------------------------- glossary pages (issues #218, #467)
@@ -3356,7 +3371,7 @@ if GLOSSARIES:
                   f'flashcard so you can drill it.</p>{glossary.top_terms_html(_picks)}</section>') if _picks else ''
     body = body_template('glossary_hub.html', crumbs=crumbs('../', [(None, 'Glossary')]), glossaries=_gcards, most_used=_most_used)
     FILES['glossary/index.html'] = page('glossary/index.html', ttl('Insurance, Securities and Real Estate Exam Glossary' if RE_NAT else 'Insurance and Securities Exam Glossary'),
-        f'Plain-English glossaries for {FIELDS_TEXT} licensing exams, with a flashcard for every term.',
+        fields_desc('Plain-English glossaries for {fields} licensing exams, with a flashcard for every term.'),
         body, 'glossary/index.html', [crumb_schema([('glossary/index.html', 'Glossary')])], noindex=not _glive)
     if not _glive: HIDDEN_PAGES.add('glossary/index.html')
 
