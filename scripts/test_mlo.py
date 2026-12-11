@@ -54,6 +54,16 @@ def write(path, items, headers, reviewed=True):
         w.writerows(items)
 
 
+def set_nmls_live(target, live):
+    """Set the NMLS exam and family live or hidden in a copied site (launched #1481; fixtures still cover the preview)."""
+    p = Path(target) / 'site/content/fields.json'
+    reg = json.loads(p.read_text())
+    for x in reg['exams'] + reg['families']:
+        if x['slug'] in ('nmls-safe-mlo', 'nmls'):
+            x['live'] = live
+    p.write_text(json.dumps(reg))
+
+
 def load(path):
     with open(path, encoding='utf-8') as fh:
         return json.load(fh)
@@ -86,7 +96,7 @@ class MLO(unittest.TestCase):
         reg = load(ROOT / 'site/content/fields.json')
         x = next(x for x in reg['exams'] if x['prefix'] == 'MLO')
         self.assertEqual(x['slug'], 'nmls-safe-mlo')
-        self.assertFalse(x['live'])  # hidden until launch #1481
+        self.assertTrue(x['live'])  # launched #1481
         self.assertEqual(list(x['sections']), list(banks.MLO_SECTIONS))  # validator and site agree
         self.assertEqual({k: v['count'] for k, v in x['sections'].items()}, WEIGHTS)
         self.assertEqual(x['facts']['questions'], 115)
@@ -94,7 +104,7 @@ class MLO(unittest.TestCase):
         self.assertEqual(x['facts']['passing_score'], 75)
         fam = next(f for f in reg['families'] if f['slug'] == 'nmls')
         self.assertEqual(fam['exams'], ['nmls-safe-mlo'])
-        self.assertFalse(fam['live'])
+        self.assertTrue(fam['live'])
         field = next(f for f in reg['fields'] if f['slug'] == 'mortgage')
         self.assertIsNone(field['credential'])  # name-only byline (#1123)
 
@@ -193,6 +203,7 @@ class MLO(unittest.TestCase):
         # the loan officer path and its homepage card appear only once NMLS is live, and replace the "coming later" line.
         target = Path(self.tmp.name) / 'site_copy'
         shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+        set_nmls_live(target, False)  # the hidden preview first; the live half follows
 
         def build():
             shutil.rmtree(target / 'site/dist', ignore_errors=True)
@@ -215,11 +226,7 @@ class MLO(unittest.TestCase):
         self.assertFalse((dist / 'paths/mortgage-loan-originator.html').exists())
         self.assertIn('path coming later', (dist / 'index.html').read_text())
 
-        reg = json.loads((target / 'site/content/fields.json').read_text())
-        for x in reg['exams'] + reg['families']:
-            if x['slug'] in ('nmls-safe-mlo', 'nmls'):
-                x['live'] = True
-        (target / 'site/content/fields.json').write_text(json.dumps(reg))
+        set_nmls_live(target, True)
         # A live exam's cheat sheet must resolve every card (the launch gate); this half checks paths only, so the
         # NMLS sheets are taken out of the copy rather than waiting on every card batch.
         for name in ('cheat_sheets.json', 'cheat_topics.json'):
@@ -237,6 +244,10 @@ class MLO(unittest.TestCase):
     def test_hidden_fixture_build(self):
         target = Path(self.tmp.name) / 'site_copy'
         shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+        set_nmls_live(target, False)  # fixture banks: this checks the hidden preview build
+        for name in ('cheat_sheets.json', 'cheat_topics.json'):  # the real sheets cite real cards, not these fixtures
+            p = target / 'site/content' / name
+            p.write_text(json.dumps({k: v for k, v in json.loads(p.read_text()).items() if not k.startswith('nmls-safe-mlo')}))
         qs = []
         for i, sec in enumerate(banks.MLO_SECTIONS):
             qs += rows(2, 2 * i + 1, sec)
