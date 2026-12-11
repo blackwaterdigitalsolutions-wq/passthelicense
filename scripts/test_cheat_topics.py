@@ -103,6 +103,7 @@ class Build(unittest.TestCase):
         for slug, t in data.items():
             if slug.startswith('_') or t['exam'] == 'real-estate' or t['exam'].startswith('cdl-'): continue  # real estate: test_re.py (#919); CDL until launch #1365/#1377: test_cdl.py
             if t['exam'] == 'nmls-safe-mlo': continue  # NMLS until launch #1481: test_mlo.py (cards still merging)
+            if t['exam'] == 'ptcb-ptce': continue  # PTCB until launch #1535: test_ptcb.py (cards still merging)
             pages.append((slug, t))
             pages += [(x + slug[len(t['exam']):], dict(t, exam=x)) for x in t.get('also', [])]
         self.assertGreaterEqual(len(pages), 15)

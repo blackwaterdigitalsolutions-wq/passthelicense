@@ -1079,5 +1079,193 @@
         ["FC-MLO-071", "Where states license MLOs."]
       ]]
     ]
+  },
+  "ptcb-ptce-top-drugs": {
+    "exam": "ptcb-ptce",
+    "title": "Top drugs by class",
+    "blurb": "Name endings that give away the class, the main drugs in each, and the warnings the exam likes to ask about.",
+    "figures": [
+      {"type": "table", "title": "Heart and blood pressure", "span": 2, "head": ["Class", "Ending", "Examples"], "rows": [
+          ["ACE inhibitor", "-pril", "lisinopril, enalapril"],
+          ["ARB", "-sartan", "losartan, valsartan"],
+          ["Beta blocker", "-olol", "metoprolol, atenolol"],
+          ["Calcium channel blocker", "-dipine", "amlodipine, nifedipine"],
+          ["Statin", "-statin", "atorvastatin"]
+        ], "cards": ["FC-PTCB-152", "FC-PTCB-153", "FC-PTCB-154", "FC-PTCB-155", "FC-PTCB-156"]},
+      {"type": "table", "title": "Diabetes", "head": ["Class", "Ending", "Example"], "rows": [
+          ["DPP-4 inhibitor", "-gliptin", "sitagliptin"],
+          ["SGLT2 inhibitor", "-gliflozin", "empagliflozin"],
+          ["GLP-1 agonist", "-glutide", "semaglutide"]
+        ], "cards": ["FC-PTCB-157", "FC-PTCB-158", "FC-PTCB-159"]},
+      {"type": "table", "title": "Stomach, infection and anxiety", "head": ["Class", "Ending", "Example"], "rows": [
+          ["Proton pump inhibitor", "-prazole", "omeprazole"],
+          ["H2 blocker", "-tidine", "famotidine"],
+          ["Benzodiazepine", "-azepam, -azolam", "lorazepam, alprazolam"],
+          ["Fluoroquinolone", "-floxacin", "ciprofloxacin"],
+          ["Penicillin", "-cillin", "amoxicillin"],
+          ["Tetracycline", "-cycline", "doxycycline"],
+          ["Antiviral", "-vir", "acyclovir, oseltamivir"]
+        ], "cards": ["FC-PTCB-160", "FC-PTCB-161", "FC-PTCB-162", "FC-PTCB-163", "FC-PTCB-164", "FC-PTCB-165", "FC-PTCB-166"]},
+      {"type": "boxes", "title": "Insulin by speed", "groups": [["Mealtime", [["Rapid-acting", "lispro (Humalog), aspart (NovoLog)"], ["Short-acting", "regular, about 30 minutes before a meal"]]], ["Background", [["Intermediate", "NPH, cloudy, rolled to mix"], ["Long-acting", "glargine (Lantus), degludec (Tresiba)"]]]], "cards": ["FC-PTCB-055", "FC-PTCB-056", "FC-PTCB-057", "FC-PTCB-058", "FC-PTCB-053", "FC-PTCB-054"]}
+    ],
+    "sections": [
+      ["Warnings to know", [
+        ["FC-PTCB-030", "INR checks; vitamin K foods; many interactions."],
+        ["FC-PTCB-035", "Narrow index; toxicity: nausea, vision changes."],
+        ["FC-PTCB-041", "First line for type 2; lactic acidosis warning."],
+        ["FC-PTCB-045", "Can cause or worsen heart failure."],
+        ["FC-PTCB-040", "Lung, liver and heart rhythm toxicity warning."],
+        ["FC-PTCB-102", "Serious rash warning; look-alike with Lamisil."],
+        ["FC-PTCB-105", "Narrow index; blood levels monitored."],
+        ["FC-PTCB-075", "Taken in the evening; mood and behavior warning."],
+        ["FC-PTCB-132", "Tendon rupture warning; dairy and antacids block it."],
+        ["FC-PTCB-136", "No alcohol during and for 3 days after."],
+        ["FC-PTCB-137", "C. difficile diarrhea warning."],
+        ["FC-PTCB-147", "Tardive dyskinesia warning."],
+        ["FC-PTCB-090", "Lowers the seizure threshold."],
+        ["FC-PTCB-122", "Too much damages the liver; check combination products."]
+      ]]
+    ]
+  },
+  "ptcb-ptce-controlled-substances": {
+    "exam": "ptcb-ptce",
+    "title": "Controlled substances and DEA forms",
+    "blurb": "The five schedules, refill and transfer limits, the DEA forms, and the deadlines that go with them.",
+    "figures": [
+      {"type": "table", "title": "The schedules", "span": 2, "head": ["Schedule", "Examples", "Refills"], "rows": [
+          ["I", "heroin; no accepted medical use", "Not dispensed"],
+          ["II", "oxycodone, fentanyl, methylphenidate, amphetamine", "None"],
+          ["III", "buprenorphine, testosterone, Tylenol with codeine", "Up to 5 in 6 months"],
+          ["IV", "alprazolam, zolpidem, tramadol", "Up to 5 in 6 months"],
+          ["V", "pregabalin, low-codeine cough syrups", "Follow the prescription"]
+        ], "cards": ["FC-PTCB-183", "FC-PTCB-184", "FC-PTCB-185", "FC-PTCB-186", "FC-PTCB-187", "FC-PTCB-188"]},
+      {"type": "table", "title": "DEA forms", "head": ["Form", "Used for"], "rows": [
+          ["224", "Pharmacy registration"],
+          ["222", "Ordering Schedule I and II drugs"],
+          ["CSOS", "Electronic version of Form 222"],
+          ["106", "Theft or significant loss"],
+          ["41", "Destruction"]
+        ], "cards": ["FC-PTCB-195", "FC-PTCB-196", "FC-PTCB-197", "FC-PTCB-198", "FC-PTCB-199"]},
+      {"type": "table", "title": "Deadlines", "head": ["Rule", "Time limit"], "rows": [
+          ["Written Rx after an emergency C-II", "7 days"],
+          ["Rest of a C-II partial fill", "72 hours"],
+          ["Report theft or loss (Form 106)", "45 days"],
+          ["C-III and C-IV refills", "6 months from writing"],
+          ["Inventory", "Every 2 years"],
+          ["Keep DEA records", "At least 2 years"]
+        ], "cards": ["FC-PTCB-189", "FC-PTCB-190", "FC-PTCB-198", "FC-PTCB-188", "FC-PTCB-200", "FC-PTCB-201"]}
+    ],
+    "sections": [
+      ["Also know", [
+        ["FC-PTCB-182", "Sorts abuse-prone drugs into Schedules I to V."],
+        ["FC-PTCB-191", "One transfer only, unless a shared real-time database."],
+        ["FC-PTCB-192", "Date, patient, drug, strength, form, quantity, directions, prescriber and DEA number."],
+        ["FC-PTCB-193", "Electronic controlled prescriptions with two-factor security."],
+        ["FC-PTCB-194", "DEA number; written on controlled prescriptions."],
+        ["FC-PTCB-202", "Collection receptacle at a registered collector pharmacy."],
+        ["FC-PTCB-275", "Takes expired drugs, controlled ones too, for credit or destruction."],
+        ["FC-PTCB-203", "Pseudoephedrine behind the counter: limits, ID, logbook."],
+        ["FC-PTCB-204", "No more than 3.6 grams a day per buyer."],
+        ["FC-PTCB-205", "Name, address, signature, time; kept 2 years."],
+        ["FC-PTCB-095", "Benzodiazepine; Schedule IV."],
+        ["FC-PTCB-101", "Schedule V."],
+        ["FC-PTCB-117", "Schedule II since 2014."],
+        ["FC-PTCB-121", "Opioid use disorder film or tablet; Schedule III."]
+      ]]
+    ]
+  },
+  "ptcb-ptce-math": {
+    "exam": "ptcb-ptce",
+    "title": "Pharmacy math",
+    "blurb": "The conversions and formulas behind the calculation questions, each with a worked example from the practice bank.",
+    "figures": [
+      {"type": "table", "title": "Conversions", "head": ["Measure", "Equals"], "rows": [
+          ["1 teaspoon", "5 mL"],
+          ["1 tablespoon", "15 mL"],
+          ["1 fl oz", "30 mL"],
+          ["1 kg", "2.2 lb"],
+          ["1 mg", "1,000 mcg"],
+          ["1 g", "1,000 mg"]
+        ], "cards": ["FC-PTCB-258", "FC-PTCB-259", "FC-PTCB-260", "FC-PTCB-261", "FC-PTCB-262"], "questions": ["PTCB-812", "PTCB-820"]},
+      {"type": "table", "title": "Worked examples", "span": 2, "head": ["Find", "Example"], "rows": [
+          ["Daily volume", "2 tsp bid: 10 mL x 2 = 20 mL"],
+          ["Quantity to dispense", "1 tablet bid for 30 days: 2 x 30 = 60 tablets"],
+          ["Days supply", "2 capsules tid, #90: 90 / 6 = 15 days"],
+          ["Volume for a dose", "375 mg of 250 mg/5 mL: 1.5 x 5 = 7.5 mL"],
+          ["Dose by weight", "25 mg/kg/day for 20 kg: 500 mg a day"],
+          ["Percent strength", "2% = 2 g/100 mL = 20 mg/mL"],
+          ["IV hours", "1,000 mL at 125 mL per hour = 8 hours"]
+        ], "cards": ["FC-PTCB-263", "FC-PTCB-258"], "questions": ["PTCB-815", "PTCB-823", "PTCB-824", "PTCB-832", "PTCB-830", "PTCB-833", "PTCB-838"]},
+      {"type": "table", "title": "Insulin math", "head": ["Find", "Example"], "rows": [
+          ["Syringe sizes (U-100)", "0.3, 0.5 and 1 mL hold 30, 50 and 100 units"],
+          ["Volume for a dose", "35 units / 100 units per mL = 0.35 mL"],
+          ["Days in a vial", "10 mL x 100 = 1,000 units; 1,000 / 20 = 50 days"]
+        ], "cards": ["FC-PTCB-269", "FC-PTCB-181"], "questions": ["PTCB-829", "PTCB-828"]}
+    ],
+    "sections": [
+      ["Also know", [
+        ["FC-PTCB-263", "Quantity / amount per day."],
+        ["FC-PTCB-269", "U-100: 0.3, 0.5, 1 mL hold 30, 50, 100 units."],
+        ["FC-PTCB-271", "Higher gauge, thinner needle."],
+        ["FC-PTCB-231", "Write 0.5 mg, never .5 mg."],
+        ["FC-PTCB-232", "Never 5.0 mg; read as 50 mg."],
+        ["FC-PTCB-253", "Every 4 hours (q6h every 6, q8h every 8)."],
+        "FC-PTCB-246",
+        "FC-PTCB-247",
+        "FC-PTCB-248",
+        ["FC-PTCB-256", "Drops."],
+        ["FC-PTCB-179", "2 to 8 C (36 to 46 F); never frozen."],
+        ["FC-PTCB-180", "20 to 25 C (68 to 77 F)."],
+        ["FC-PTCB-181", "Kept at room temperature once opened; Lantus lasts 28 days."]
+      ]]
+    ]
+  },
+  "ptcb-ptce-sig-codes": {
+    "exam": "ptcb-ptce",
+    "title": "Sig codes and safe abbreviations",
+    "blurb": "The prescription abbreviations to read on sight, the ones never to write, and how look-alike names are kept apart.",
+    "figures": [
+      {"type": "table", "title": "How often", "head": ["Code", "Means"], "rows": [
+          ["BID", "Twice a day"],
+          ["TID", "Three times a day"],
+          ["QID", "Four times a day"],
+          ["Q4H", "Every 4 hours"],
+          ["PRN", "As needed"],
+          ["HS", "At bedtime"]
+        ], "cards": ["FC-PTCB-246", "FC-PTCB-247", "FC-PTCB-248", "FC-PTCB-253", "FC-PTCB-249", "FC-PTCB-250"]},
+      {"type": "table", "title": "How and when", "head": ["Code", "Means"], "rows": [
+          ["PO", "By mouth"],
+          ["SL", "Under the tongue"],
+          ["AC", "Before meals"],
+          ["PC", "After meals"],
+          ["NPO", "Nothing by mouth"],
+          ["STAT", "Immediately"],
+          ["gtt", "Drops"]
+        ], "cards": ["FC-PTCB-245", "FC-PTCB-257", "FC-PTCB-251", "FC-PTCB-252", "FC-PTCB-254", "FC-PTCB-255", "FC-PTCB-256"]},
+      {"type": "table", "title": "Never write", "span": 2, "head": ["Item", "Why"], "rows": [
+          ["Trailing zero (5.0 mg)", "Misread as 50 mg"],
+          ["No leading zero (.5 mg)", "Misread as 5 mg; write 0.5 mg"],
+          ["U, IU, Q.D., Q.O.D., MS, MSO4, MgSO4", "On The Joint Commission Do Not Use List"],
+          ["cc, ug", "On the ISMP error-prone list"]
+        ], "cards": ["FC-PTCB-232", "FC-PTCB-231", "FC-PTCB-230", "FC-PTCB-233"]},
+      {"type": "boxes", "title": "Look-alike names", "groups": [["Tall Man lettering", [["hydrOXYzine", "vs hydrALAZINE"]]], ["Other look-alike", [["Lamictal", "vs Lamisil"]]]], "cards": ["FC-PTCB-228", "FC-PTCB-229", "FC-PTCB-102"]}
+    ],
+    "sections": [
+      ["Safety terms", [
+        ["FC-PTCB-227", "Insulin, heparin, warfarin, opioids."],
+        ["FC-PTCB-234", "Scan to match drug, strength and package to the Rx."],
+        ["FC-PTCB-235", "Two items, such as name and date of birth."],
+        ["FC-PTCB-236", "Wrong drug, dose, patient or route."],
+        ["FC-PTCB-237", "Harm from a drug, from an error or a known side effect."],
+        ["FC-PTCB-238", "Caught before the patient; still reported."],
+        ["FC-PTCB-239", "FDA reporting for adverse events and errors."],
+        ["FC-PTCB-240", "Reporting problems after a vaccine."],
+        ["FC-PTCB-241", "Looks for system causes, not blame."],
+        ["FC-PTCB-242", "Tracks errors and changes processes."],
+        ["FC-PTCB-225", "Pharmacist check for duplications, interactions, doses, allergies."],
+        ["FC-PTCB-178", "Two drugs of one class or effect; flag for the pharmacist."],
+        ["FC-PTCB-243", "Soap and water for at least 20 seconds, or alcohol rub."]
+      ]]
+    ]
   }
 }
