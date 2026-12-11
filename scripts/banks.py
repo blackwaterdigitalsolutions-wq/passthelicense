@@ -197,6 +197,7 @@ EXAMS['PTCB'] = {
     'outline': {'Topic': tuple(t for ts in PTCB_TOPICS.values() for t in ts)},
     'topics_by_section': PTCB_TOPICS,
     'removed_terms': PTCB_REMOVED_TERMS,  # validate_wave: not in the question, choices or explanation
+    'id_block': 100,  # validate_wave: batch N owns PTCB-(N-1)01 to PTCB-N00, so batches never wait on each other
 }
 GENERAL_ID = re.compile(r'^([A-Z])-(\d{3})$')
 
