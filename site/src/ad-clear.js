@@ -37,12 +37,15 @@
     });
   }
   window.addEventListener('resize', queue);
-  // Printing: hide every Google ad unit, including ones whose inline style uses !important (which beats the
+  // Printing: hide every Google ad unit and Ad intents pill, including ones whose inline style uses !important (which beats the
   // print stylesheet), then put them back exactly as they were.
   var hidden = [];
   window.addEventListener('beforeprint', function () {
     if (hidden.length) return;   // already hidden (some browsers fire beforeprint twice)
-    var els = document.querySelectorAll('ins.adsbygoogle, .google-auto-placed, iframe[id^="aswift_"], iframe[id^="google_ads_iframe"]');
+    // #1550: Ad intents pills are links inside page text, marked with the google-anno classes, and its "Discover
+    // more" boxes are <ins> elements without the adsbygoogle class. The site's own pages use no <ins>.
+    var els = document.querySelectorAll('ins, .google-auto-placed, iframe[id^="aswift_"], iframe[id^="google_ads_iframe"], ' +
+                                        '.google-anno, [class*="google-anno"]:not(.google-anno-skip)');
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
       hidden.push([e, e.style.getPropertyValue('display'), e.style.getPropertyPriority('display')]);
