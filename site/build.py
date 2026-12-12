@@ -3209,7 +3209,9 @@ for _slug, cs in CHEAT_SHEETS.items():
     if _more: body = body.replace('\n</div>\n<script>', '\n  ' + _more + '\n</div>\n<script>', 1)
     _hide = _cs_hidden(fd)  # real estate preview (#1019), registry exam preview (#1204)
     FILES[pth] = page(pth, ttl(f"{fd['name']} Cheat Sheet (Printable)"),
-        f"Free printable {fd['name']} cheat sheet: {n} must-know terms, numbers and rules on one page, taken from our {fd['name']} flashcards.",
+        (f"Free printable {fd['name']} cheat sheet: {n} must-know terms, numbers and rules on one page, taken from our {fd['name']} flashcards."
+         if len(fd['name']) <= 30 else  # a long exam name (PTCB, #1535) would push the description past 160 characters
+         f"Free printable {fd['name']} cheat sheet: {n} must-know terms, numbers and rules on one page, from our flashcards."),
         body, '', [crumb_schema([(cs['exam_page'], fd['name']), (pth, 'Cheat sheet')])], noindex=_hide)
     if _hide: HIDDEN_PAGES.add(pth)
 
