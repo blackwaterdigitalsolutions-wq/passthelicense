@@ -55,12 +55,13 @@ SLOW = {
     'CDL': ['test_cdl.py'],
     'MLO': ['test_mlo.py'],
     'PTCB': ['test_ptcb.py'],
+    'NCLEX': ['test_nclex.py'],
     'CARDS': ['test_cards.py'],
     'CHEAT': ['test_cheat_topics.py'],
     'NONE': [],
 }
 
-ALL_SLOW = ['test_sie.py', 'test_s7.py', 'test_s7_site.py', 'test_s24.py', 'test_s57.py', 'test_nasaa.py', 'test_re.py', 'test_dp.py', 'test_dp_site.py', 'test_cdl.py', 'test_mlo.py', 'test_ptcb.py', 'test_ad_slots.py',
+ALL_SLOW = ['test_sie.py', 'test_s7.py', 'test_s7_site.py', 'test_s24.py', 'test_s57.py', 'test_nasaa.py', 'test_re.py', 'test_dp.py', 'test_dp_site.py', 'test_cdl.py', 'test_mlo.py', 'test_ptcb.py', 'test_nclex.py', 'test_ad_slots.py',
             'test_cards.py', 'test_cheat_topics.py', 'test_exam_page.py']
 
 # Data files and how to find their topic. Anything else is code and runs everything.
@@ -87,6 +88,8 @@ def topics_for(path):
             return None
         out.add(prefix)
         return out
+    if path.endswith('.json') and path.startswith(CSV_DIRS) and name.startswith('NCLEX_'):
+        return {'NCLEX'}  # NCLEX JSON batches and banks (#1563)
     if any(fnmatch.fnmatch(path, p) for p in NO_SLOW_DATA):
         return {'NONE'}
     if path in CHEAT_DATA:
@@ -180,7 +183,8 @@ def _one(t):
 # time on a 4-core runner, so each is slower than it would be alone; only the ratios matter). Unknown ones count as 150.
 WEIGHTS = {'test_s7_site.py': 370, 'test_nasaa.py': 339, 'test_re.py': 221, 'test_sie.py': 204, 'test_s57.py': 176,
            'test_s24.py': 172, 'test_s7.py': 171, 'test_dp_site.py': 167, 'test_cdl.py': 113, 'test_cards.py': 101,
-           'test_exam_page.py': 77, 'test_ad_slots.py': 63, 'test_cheat_topics.py': 54, 'test_dp.py': 39}
+           'test_exam_page.py': 77, 'test_ad_slots.py': 63, 'test_cheat_topics.py': 54, 'test_dp.py': 39,
+           'test_nclex.py': 2}  # test_nclex: about 1 s locally (no site build)
 DEFAULT_WEIGHT = 150
 
 
