@@ -213,7 +213,7 @@ items; uncorrected errors; RN content relabeled as PN.
 1. Free, correctly scored NGN case studies and bow-ties (paid banks gate these).
 2. A free full-length simulation with the real stopping rules.
 3. PN-first content that respects LPN/VN scope.
-4. A public "clinically reviewed" date and a reference citation on every item.
+4. A reference citation on every item and a public correction log.
 5. A rationale for every distractor.
 6. Accessibility (keyboard, screen reader, contrast).
 
@@ -264,16 +264,20 @@ inside the item when a value is borderline.
   NGN News example items. Paraphrase and write original items only.
 - **Exam security:** disclosing NCLEX items is illegal. Never accept, ask for or publish "recalled"
   questions, and say so publicly.
-- **Clinical review:** every item needs an independent licensed RN reviewer before it is published
-  (an NCLEX-PN-experienced reviewer for PN items), with reviewer and date stored per item.
-- **Disclaimers:** educational only, not clinical or medical advice, no pass guarantee.
+- **Clinical review:** not legally required. Competitors advertise licensed RN review; Trevor decided
+  on 2026-12-12 not to use a reviewer. Accuracy instead rests on the accuracy process in the master plan
+  (#1560): primary sources only, two checks on every number, Claude self-check and Muse fact-check on
+  every PR, error reporting and a public correction log.
+- **Disclaimers:** a very strong disclaimer that says plainly the content was not reviewed by a licensed
+  nurse, is not clinical or medical advice, must not be used for patient care, may contain errors, and
+  carries no pass guarantee (#1571).
 
 ## 8. Build implications
 
 ### Data model (one schema for every item type; JSON, not flat CSV)
 
 Case study: `case_id, exam (RN|PN), title, setting, client_summary, client_need_tags[], tabs[]
-{tab_name, version, entries[] {timestamp, text|table}}, item_ids[6], reviewer_id, review_date,
+{tab_name, version, entries[] {timestamp, text|table}}, item_ids[6], status, checked_by, checked_date,
 references[]`
 
 Item:
@@ -290,7 +294,7 @@ Item:
 - `scoring_model` (zero_one | plus_minus | rationale | dichotomous), `scoring_unit`, `max_points`
 - `ui_constraints`
 - `rationale_overall, rationale_by_option {id: why right or wrong}, teaching_point, references[]`
-- `status (draft|clinical_review|published|retired), author_id, reviewer_id, review_date,
+- `status (draft|fact_checked|published|retired), author_id, checked_by, checked_date,
   guideline_flags[]` (AHA2025, SSC2026, ADA2026, AHA_BP2025, TJC_NPG2026)
 
 ### Full-length simulation blueprint
