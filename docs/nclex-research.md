@@ -6,12 +6,20 @@ providers. Including the question formats."). Official NCSBN files are the sourc
 marked "secondary" or "unverified" below must be checked against an official file before it goes into
 a question, a page or a cheat sheet.
 
+**Verification pass (#1562, 2026-12-12).** Every fact below was re-checked against an official
+source where one could be reached. Tags: **[V]** verified against the official source named in the
+row or paragraph; **[C]** corrected in this pass; **[U]** not verified, so it must not be used in
+items, cards, cheat sheets or pages until it is (see section 9). Untagged text is planning or
+recommendation, not fact.
+
 ## 1. The exam (both RN and PN)
 
-- **Test plans:** the 2026 NCLEX-RN and NCLEX-PN Test Plans are in effect April 1, 2026 through
-  March 31, 2029. Plans are revised every three years; the next is expected April 2029 (NCSBN approves
+- **Test plans [V]:** the 2026 NCLEX-RN and NCLEX-PN Test Plans are effective April 2026 (both plan
+  covers); in effect April 1, 2026 through March 31, 2029 [U for the end date: from the three-year
+  cycle, not read on the plan itself]. Plans are revised every three years; the next is expected April 2029 (NCSBN approves
   new plans at its August Annual Meeting before they take effect).
-- **What changed from 2023 (small):** "Safety and Infection Control" is now "Safety and Infection
+- **What changed from 2023 (small) [V for the renaming, enhanced barrier precautions and the pacing
+  line, all read in the 2026 plans; U for "ranges unchanged", which needs the 2023 plan side by side]:** "Safety and Infection Control" is now "Safety and Infection
   Prevention and Control". Some activity statements were updated (new: care that supports unbiased
   treatment and equal access regardless of culture, ethnicity, sexual orientation, gender identity or
   expression; infection prevention now names enhanced barrier precautions). The "one to two minutes per
@@ -19,7 +27,7 @@ a question, a page or a cheat sheet.
 - **Watch out:** several prep sites claim the 2026 weights changed or that the RN exam is 75-145
   items. Both are wrong per the official PDFs. Never copy exam facts from a prep site.
 
-### Exam length and composition (same for RN and PN)
+### Exam length and composition (same for RN and PN) [V: both 2026 test plans, Candidate Bulletin April 2026]
 
 | Fact | Value |
 |---|---|
@@ -27,14 +35,18 @@ a question, a page or a cheat sheet.
 | Time | 5 hours, including all breaks |
 | Minimum-length exam | 52 content-area items + 18 case-study items (3 case studies x 6) + 15 unscored pretest items |
 | Standalone clinical judgment items | About 10 percent (bow-tie and trend), depending on length |
-| Navigation | No going back after Next; every item must be answered |
+| Navigation | Answer can change until Next; then no going back, and every item must be answered |
+| Breaks | Optional; offered after about 2 hours and about 3.5 hours; count against the 5 hours (Bulletin) |
+| On-screen tools | **[C]** Only an on-screen calculator; candidates get a physical erasable noteboard and marker. No highlight, strike-through or notes tools are listed (Bulletin) |
+| Retakes | **[V]** At least 45 test-free days between attempts, up to 8 times a year, unless the jurisdiction limits it (Bulletin) |
+| Results for failing candidates | Candidate Performance Report: items administered and relative strengths and weaknesses by test plan area (Bulletin) |
 | Pretest items | Look identical to scored items |
 
 ### CAT and pass/fail
 
 After each answer the computer re-estimates ability and picks the next item to (1) fill the test plan
 percentages, (2) give about a 50 percent chance of a correct answer, and (3) never repeat an item for a
-repeat candidate. Testing stops by one of three rules:
+repeat candidate [U for the selection details]. Testing stops by one of three rules [V: both test plans]:
 
 1. **95 percent confidence interval rule** (most common): stops once the computer is 95 percent sure
    ability is clearly above or below the passing standard, after the minimum number of items.
@@ -42,31 +54,42 @@ repeat candidate. Testing stops by one of three rules:
 3. **Run-out-of-time (R.O.O.T.) rule:** fail if the minimum number of items was not answered;
    otherwise the final ability estimate decides.
 
-Passing standards: **0.00 logits (RN)** and **-0.18 logits (PN)**, upheld December 2022 and in force
-through March 31, 2029. The two scales are separate and not comparable.
+Passing standards **[C]:** 0.00 logits (RN) and -0.18 logits (PN) were the standards through March 31,
+2026 (NCSBN news release Dec 8, 2022; NCSBN quarterly pass-rate files, 2024-2025). The earlier draft
+said they run to 2029; that was wrong. NCSBN's 2025 timeline had new standard-setting panels (July and
+September 2025) and a Board decision in December 2025 for standards effective April 1, 2026. **[U]**
+The values in effect since April 1, 2026 were not found on an official page. Do not publish a logit
+value until confirmed. There is no fixed percentage to pass (both test plans, Bulletin).
 
-### Pass rates (NCSBN 2025 NCLEX Examination Statistics, Research Brief Vol. 96, June 2026)
+### Pass rates [V]
 
-Figures checked against several secondary summaries that cite the brief; re-check against the PDF
-before publishing.
+2025: NCSBN, *2025 NCLEX Examination Statistics*, Research Brief Vol. 96, June 2026, Tables 1 and 12.
+2024: NCSBN quarterly pass-rate file, 2024 Q4 (year-to-date totals). The 2022 and 2023 columns in the
+earlier draft were dropped: they could not be read from the official files in this pass.
 
-| First-time, U.S.-educated | 2022 | 2023 | 2024 | 2025 |
+| Candidate group | RN 2024 | RN 2025 | PN 2024 | PN 2025 |
 |---|---|---|---|---|
-| NCLEX-RN | 79.9% | 88.6% | 91.2% | 86.7% (167,272 of 192,916) |
-| NCLEX-PN | 79.9% | 86.7% | 88.4% | 86.6% (47,470 of 54,818) |
+| First-time, U.S.-educated | 91.16% (186,686) | 86.7% (167,272 of 192,916) | 88.38% (50,570) | 86.6% (47,470 of 54,818) |
+| Repeat, U.S.-educated | 50.93% | 52.7% (22,404 of 42,513) | 41.92% | 41.7% (5,558 of 13,342) |
+| First-time, internationally educated | 53.81% | 47.3% (24,999 of 52,827) | 51.14% | 53.7% (213 of 397) |
+| All candidates | 73.26% (317,710) | 69.1% (226,946 of 328,443) | 79.07% (63,142) | 77.3% (53,362 of 68,996) |
 
-Other 2025 RN groups: U.S.-educated repeaters 52.7 percent (22,404 of 42,513); first-time
-internationally educated 47.3 percent (24,999 of 52,827); all RN candidates 69.1 percent
-(226,946 of 328,443). Repeaters and internationally educated nurses are the two biggest underserved
-audiences.
+Repeaters and internationally educated RN candidates are the two biggest underserved audiences. PN
+repeaters (about 42 percent) are the weakest PN group.
 
-### Fee
+### Fee [V: NCSBN news "NCLEX Fee Changes Feb. 1", posted 08/21/2026; Bulletin April 2026]
 
-$200 today. NCSBN's "NCLEX Fee Changes Feb. 1" announcement (August 21, 2026): $350 in the U.S.
+$200 today (Bulletin; CA$360 in Canada). NCSBN's "NCLEX Fee Changes Feb. 1" announcement (August 21, 2026): $350 in the U.S.
 (CA$570 in Canada) for registrations completed on or after February 1, 2027, retakes included. First
-change since 2000. The exam date does not matter, only the registration date.
+change since 2000. The exam date does not matter, only the registration date. International scheduling
+and change fees are not changing (Oklahoma Board of Nursing notice of the same change).
 
-## 2. Test plan weights (official ranges; NCSBN chart midpoints in brackets)
+## 2. Test plan weights (official ranges; NCSBN chart midpoints in brackets) [V]
+
+RN ranges and chart midpoints read from the 2026 RN plan. PN ranges read from the 2026 PN plan's
+Distribution of Content table (the PDF text separates labels from ranges; the mapping below follows
+the table order and agrees with the PN pie chart: Coordinated Care 21, Safety 13, Health Promotion 9,
+Psychosocial 12, Basic Care 10, Pharmacological 13, Reduction of Risk 12, Physiological Adaptation 10).
 
 | Client Needs category / subcategory | NCLEX-RN | NCLEX-PN |
 |---|---|---|
@@ -98,7 +121,7 @@ A single exam can differ by up to 3 points per category because length varies.
 
 ## 3. Next Generation NCLEX (NGN) and the Clinical Judgment Measurement Model (NCJMM)
 
-Six cognitive functions, in order: (1) recognize cues, (2) analyze cues, (3) prioritize hypotheses,
+Six cognitive functions, in order [V: 2026 RN test plan]: (1) recognize cues, (2) analyze cues, (3) prioritize hypotheses,
 (4) generate solutions, (5) take action, (6) evaluate outcomes.
 
 - **Case study:** six items about one client, one item per function in order, with the client record
@@ -138,35 +161,50 @@ named tab, each a time-stamped table or text block, with an "updated" flag per i
 | Matrix MR | Grid of checkboxes, at least 1 per column | +/- per column, each floored at 0, summed | total keys | Current |
 | Drop-down cloze | 1+ drop-downs in a passage (3-5 options each) | 0/1 per drop-down | drop-downs | Current |
 | Drop-down table | Drop-downs inside table cells | 0/1 per drop-down | drop-downs | Current |
-| Drop-down rationale | "At risk for ___ as evidenced by ___" with 2 (dyad) or 3 (triad) drop-downs | Rationale (paired) | dyad 1, triad 2 | Current |
+| Drop-down rationale | "At risk for ___ as evidenced by ___" with 2 (dyad) or 3 (triad) drop-downs | Rationale (paired) | dyad 1; triad not published [C] | Current |
 | Drag-and-drop cloze | 1-5 targets, word bank of 4-10 tokens (always more tokens than targets) | 0/1 per target | targets | Current |
-| Drag-and-drop rationale | Dyad/triad sentence filled by dragging | Rationale (paired) | dyad 1, triad 2 | Current |
+| Drag-and-drop rationale | Dyad/triad sentence filled by dragging | Rationale (paired) | dyad 1; triad not published [C] | Current |
 | Highlight text | Click predefined text segments | +/- (see note) | keys | Current |
 | Highlight table | Click predefined rows/cells | +/- (see note) | keys | Current |
 | Bow-tie | 5 targets: 1 condition, 2 actions, 2 parameters (NCSBN example: 4 / 5 / 5 options) | 0/1 per target | 5 | Current, standalone only |
 | Trend | Data over time, any format except bow-tie | Rule of the underlying format | varies | Current, standalone |
 | Ordered response | Drag all options into sequence | All-or-nothing (historical) | 1 | Legacy, possible |
 | Calculation (fill in) | Type a number, rounded as told | All-or-nothing | 1 | Legacy, possible |
-| Hot spot (image) | Click a region of an image | All-or-nothing | 1 | Legacy, possible |
+| Hot spot (image) | Click a region of an image | All-or-nothing | 1 | Legacy; not on Elsevier's 2026 list of NCLEX types [C]: build last, low priority |
 | Chart/exhibit | Read a tabbed exhibit, then MC/MR | Rule of underlying format | varies | Covered by case panes |
 | Audio / graphic options | Sound clip or picture options | Rule of underlying format | varies | Legacy, low frequency |
+
+**[V]** NCSBN's NGN News (Winter 2022) lists the NGN types (extended multiple response: SATA, select N,
+grouping; matrix MC and MR; drag-and-drop cloze and rationale; drop-down cloze, rationale and table;
+highlight in text and in table; bow-tie; trend, which can use every new type except bow-tie). It says
+they are added to "all current NCLEX item types" without listing those. It also says any type can
+appear at any time and a case study can mix types across steps. Elsevier, which claims fidelity to
+NCSBN, lists fill-in-the-blank calculation and ordered response among current types (not image hot
+spot). Triads are real: NCSBN-conference item templates (Hensel, 2021) and Elsevier both describe
+one cause with two effects.
 
 The 2026 test plans no longer list item formats; they say any item may include multimedia and point
 candidates to the NCLEX Candidate Tutorial. Calculation items matter most among the legacy types because
 both plans list "perform calculations needed for medication administration".
 
-### Scoring rules (NCSBN NGN News, Summer 2021; NCSBN Help Center FAQ "What are the current scoring models?")
+### Scoring rules [V: NCSBN NGN News, Summer 2021; NCSBN Help Center FAQ "What are the current scoring models?"]
 
 - **0/1:** 1 point per correct response, nothing subtracted. Used for single-response items and for
   multi-point items with a fixed number of responses.
 - **+/-:** +1 per key picked, -1 per distractor picked, floored at 0. Used where the candidate may pick
   as many or as few as they like. Matrix MR scores column by column and MR grouping group by group, each
   floored at 0 before summing.
-- **Rationale:** a point only when both parts of a linked cause/effect pair are right. Dyad = 1 point;
-  triad = one cause with two effects, up to 2 points.
-- **Highlight is a known ambiguity:** NGN-era NCSBN and ATI scoring material lists highlight as +/-;
-  the current NCSBN FAQ names only SATA, matrix MR and MR grouping under +/- and does not mention
-  highlight. Use +/- (industry convention) and keep the rule a per-item setting.
+- **Rationale:** a point only when both parts of a linked cause/effect pair are right. Dyad = 1 point.
+  **[C]** Triad scoring is not published by NCSBN (FAQ, NGN News) or by ATI's scoring overview. The
+  "up to 2 points" in the earlier draft came from secondary sites. House rule: write dyads only; the
+  engine keeps triad support behind a per-item setting.
+- **Bow-tie [V]:** always 5 points, one per correct token; action and parameter tokens can go in either
+  slot on their side (NCSBN FAQ). Scored 0/1 per target (NGN News example: 4 of 5; ATI lists it 0/1).
+- **Drag-and-drop [V for ATI's overview, not NCSBN]:** cloze is 0/1 per target; rationale uses
+  rationale scoring.
+- **Highlight is a known ambiguity [C]:** ATI's scoring overview lists highlight text and table as +/-
+  (presented as ATI's rules, not attributed to NCSBN). The current NCSBN FAQ and NGN News (Summer 2021,
+  Winter 2022) do not give a highlight scoring rule at all. Use +/- (industry convention) and keep the rule a per-item setting.
 - **Weighting in CAT:** NCSBN uses the partial scores in ability estimation but has not published the
   weights. Our results show raw points and percent of max per item.
 
@@ -180,13 +218,17 @@ both plans list "perform calculations needed for medication administration".
 | Select 4: 3 keys + 1 distractor | 3 |
 | Drop-down cloze, 3 menus, 2 right | 2 |
 | Bow-tie: condition right, both actions right, 1 of 2 parameters | 4 of 5 |
-| MR grouping example | 3 of 5 |
+| MR grouping: rows score 2, 0 (1 key + 1 distractor), 1 (2 keys + 1 distractor) | 3 of 5 |
+| Drop-down table, 3 drop-downs, 2 right | 2 |
+| SATA (+/-) can never go below 0; a matrix MR column or grouping row below 0 does not reduce the others | floor rule |
+
+All of these are **[V]** against NGN News Summer 2021 and the NCSBN FAQ.
 
 **UI constraints are part of the item:** select N blocks pick N+1; matrix MC needs exactly one per
 row; matrix MR needs at least one per column; MR grouping at least one per group; bow-tie needs all
 five targets filled before Next. Banks that score SATA all-or-nothing are teaching pre-2023 rules.
 
-## 5. Competitors (indicative, late 2026; prices change often and are often promotional)
+## 5. Competitors (indicative, late 2026; prices change often and are often promotional) [U: secondary throughout, never used in site copy without a fresh check]
 
 | Provider | Price | Bank | NGN / CAT / readiness | Notes |
 |---|---|---|---|---|
@@ -219,7 +261,7 @@ items; uncorrected errors; RN content relabeled as PN.
 
 ## 6. Content standards
 
-**NCSBN conventions:** client is an adult unless an age is given; ethnicity and beliefs are
+**NCSBN conventions [V: 2026 RN and PN test plans]:** client is an adult unless an age is given; ethnicity and beliefs are
 self-reported; settings include acute, long-term, rehab, outpatient and community/home. Terms: "client",
 "order" (interventions), "prescription" (medications), "primary health care provider", "unlicensed
 assistive personnel (UAP)" (PN plan also uses "assistive personnel"). Each test plan's Appendix B has
@@ -233,7 +275,7 @@ distractors from common errors; no stem-word cues or absolute-word giveaways; on
 reduction; acute/unstable before chronic/stable; unexpected before expected; assess before acting when
 data are thin; least restrictive and least invasive first.
 
-**Delegation:** five rights (task, circumstance, person, direction/communication, supervision/
+**Delegation [V: 2026 PN test plan lists the five rights; RN plan: delegate and supervise LPN/VN, assistive personnel and other RNs]:** five rights (task, circumstance, person, direction/communication, supervision/
 evaluation). Direction to UAP must be specific and measurable. RN items cover delegating to and
 supervising LPN/VN and UAP; PN items cover assigning tasks to assistive personnel and monitoring them.
 
@@ -247,22 +289,24 @@ inside the item when a value is borderline.
 
 | Topic | What changed | Item impact |
 |---|---|---|
-| CPR/ECC | 2025 AHA Guidelines (Circulation, Oct 22, 2025): one unified Chain of Survival; conscious choking adults and children: alternate 5 back blows and 5 abdominal thrusts; infants: 5 back blows + 5 chest thrusts with the heel of one hand; routine mechanical CPR not recommended; two-finger infant compressions dropped (training-provider summary, verify) | Retire "abdominal thrusts only" keys and separate in-hospital/out-of-hospital chains |
-| Blood pressure | 2025 AHA/ACC guideline (Sept 2025): categories unchanged (normal <120/<80; elevated 120-129/<80; stage 1 130-139 or 80-89; stage 2 >=140 or >=90); goal <130/80; "hypertensive urgency" replaced by "severe hypertension" (>180 and/or >120 without acute organ damage); emergency: lower no more than 25 percent in hour 1, then to <160/100 over 2-6 h, then 130-140 systolic over 24-48 h; PREVENT equations; stage 2 starts with two drugs, ideally one pill | Drop "urgency"; check emergency-lowering keys |
-| Diabetes | ADA Standards of Care 2026 (Jan 2026): A1C <7 percent for many adults (<8.0 for older adults with significant limits); hypoglycemia level 1 <70 to >=54 mg/dL, level 2 <54, level 3 severe needing help; hospitals should have a nurse-initiated protocol for glucose <70; CGM from diagnosis | Use the level definitions and nurse-initiated protocol |
-| Sepsis | Surviving Sepsis Campaign 2026 adult guideline (Mar 23, 2026), replaces 2021: at least 30 mL/kg crystalloid in first 3 h still suggested (adjusted/ideal weight if BMI >30); initial MAP 60-65 in septic shock for adults 65+; antibiotics immediately (ideally within 1 h) for shock, within 3 h for possible sepsis without shock | Re-review all sepsis items. Hour-1 bundle status unconfirmed: check full text before writing bundle-sequence items |
-| Joint Commission | For hospitals and critical access hospitals, National Patient Safety Goals replaced by National Performance Goals from Jan 1, 2026 (14 goals) | Update "NPSG" wording; other program types may still use NPSGs |
+| CPR/ECC [V: AHA "Top Things to Know" (Oct 22, 2025), AHA newsroom, AHA/AAP release, AHA course update sheets] | 2025 AHA Guidelines (Circulation, Oct 22, 2025): one consolidated Chain of Survival; severe choking in adults and children: alternate 5 back blows and 5 abdominal thrusts, starting with back blows (chest thrusts instead if the rescuer cannot encircle the abdomen, e.g. obesity or pregnancy); infants: 5 back blows alternating with 5 chest thrusts, chest thrusts with the heel of one hand, no abdominal thrusts; infant compressions with the 2-thumb encircling technique or heel of one hand; the 2-finger technique is no longer recommended. **[C]** "Routine mechanical CPR not recommended" was dropped: not found in the AHA summaries | Retire "abdominal thrusts only" keys and 2-finger infant compression keys |
+| Blood pressure | 2025 AHA/ACC multisociety guideline (published Aug 14, 2025; Circulation and Hypertension). **[V via AHA newsroom, ACC, AMA, Hypertension journal record]:** replaces 2017; goal <130/80 reaffirmed; PREVENT equations replace the pooled cohort equations; "hypertensive urgency" is now "severe hypertension" (>180/120 without acute target organ damage, treat with oral drugs as an outpatient); hypertensive emergency = >180 and/or >120 with acute target organ damage, ICU admission and IV therapy (guideline section 6.2 text via Guideline Central). **[U]** The category cut points (only reported by secondary sources as unchanged) and the staged lowering (no more than 25 percent in hour 1, <160/100 over 2-6 h, 130-140 over 24-48 h; reported by clinician.com and epocrates, not read in the guideline, which was unreachable) | Drop "urgency". No keys on staged lowering numbers until verified |
+| Diabetes [V: ADA Standards of Care 2026, section 6, Diabetes Care 49(Suppl 1):S132, published Dec 8, 2025] | A1C <7% for many nonpregnant adults without significant hypoglycemia (rec 6.3a); **[C]** less stringent goals such as A1C up to 8% for people with significant cognitive or functional limits, frailty, severe comorbidity or limited life expectancy (rec 6.5); hypoglycemia level 1 <70 and >=54 mg/dL, level 2 <54, level 3 = severe event needing another person's help regardless of glucose (Table 6.4); conscious person: glucose preferred, **[C] 15 g carbohydrate for most people** (5-10 g on automated insulin delivery), recheck and repeat after 15 minutes if still low (rec 6.15); glucagon prescribed for everyone on insulin or at high risk (rec 6.16). **[U]** "Nurse-initiated hospital hypoglycemia protocol" (2026 section 16 unreachable; 2025 text only says protocols with order sets) | Use the level definitions and the 15 g rule. No nurse-initiated protocol keys until verified |
+| Sepsis [V: SCCM guideline page, published 03/23/2026] | Surviving Sepsis Campaign 2026 adult guideline: 129 statements (46 new); at least 30 mL/kg IV crystalloid in the first 3 h suggested for sepsis-induced hypoperfusion or septic shock (actual weight, or adjusted/ideal weight if BMI >30); initial MAP target 65 for septic shock, 60-65 suggested for adults 65 and older; antimicrobials immediately, ideally within 1 h, for septic shock and **[C]** also for probable or definite sepsis without shock; possible sepsis without shock: rapid time-limited workup, then antimicrobials within 3 h if concern persists; measure lactate, serial lactate suggested; norepinephrine first-line vasopressor. **[U]** Hour-1 bundle: not mentioned on the page | Re-review all sepsis items. No bundle-sequence items |
+| Joint Commission [V: Joint Commission NPG documents "Effective January 2026 for the Hospital Program" and "for the Critical Access Hospital Program"; law-firm summaries agree. The Joint Commission website blocked direct reading] | National Performance Goals chapter replaces National Patient Safety Goals for hospital and critical access hospital programs from Jan 1, 2026; 14 goals; existing requirements reorganized, not new ones | Update "NPSG" wording; other program types may still use NPSGs |
 
 ## 7. Legal and IP
 
-- **Trademarks:** NCSBN, NCLEX, NCLEX-RN and NCLEX-PN are registered NCSBN trademarks. Use them only
+- **Trademarks [V: NCSBN trademark notice in the 2025 statistics brief]:** NCSBN, NCLEX, NCLEX-RN and NCLEX-PN are registered NCSBN trademarks. Use them only
   descriptively ("NCLEX-RN(R) practice exam"), add the (R) on first use, and put a non-affiliation line
   in the footer of every NCLEX page. Never "official NCLEX", never logos. Treat "Next Generation NCLEX" /
   "NGN" as an NCSBN designation and attribute it the same way (registration status not verified).
-- **Copyright:** the test plans allow reproduction only for boards and nonprofit education; commercial
+- **Copyright [V: both test plans]:** the test plans allow reproduction only for boards and nonprofit education; commercial
   use is prohibited. Even an ad-supported free site must not reproduce test plan text, sample items or
   NGN News example items. Paraphrase and write original items only.
-- **Exam security:** disclosing NCLEX items is illegal. Never accept, ask for or publish "recalled"
+- **Exam security [V: Bulletin]:** disclosing NCLEX items before, during or after the exam is
+  prohibited and can bring criminal prosecution, civil liability or licensing action; candidates may not
+  reconstruct items from memory. Never accept, ask for or publish "recalled"
   questions, and say so publicly.
 - **Clinical review:** not legally required. Competitors advertise licensed RN review; Trevor decided
   on 2026-12-12 not to use a reviewer. Accuracy instead rests on the accuracy process in the master plan
@@ -342,15 +386,21 @@ offer flag, strike-through, notes and lab references; simulation mode turns them
 live NCLEX offers highlight or strike-through tools is unconfirmed: check the Candidate Tutorial before
 claiming either.
 
-## 9. Open items to verify before content work
+## 9. Open items (after the 2026-12-12 verification pass)
 
-1. Pass rate figures against the 2025 NCLEX Examination Statistics PDF itself.
-2. NCLEX Candidate Tutorial: on-screen tools (highlight, strike-through, calculator) and which legacy
-   formats it still shows.
-3. Highlight scoring (+/-) and triad rationale scoring (2 points) against any current NCSBN material.
-4. Surviving Sepsis Campaign 2026 full text: is the Hour-1 bundle kept?
-5. 2025 AHA infant compression technique and choking sequence against the AHA guideline itself.
-6. Competitor prices and bank sizes (secondary; refresh before any comparison copy).
+Resolved in this pass: pass rates (2024, 2025), on-screen tools (calculator and noteboard only),
+highlight scoring (not published by NCSBN; ATI uses +/-), triad scoring (not published; dyads only),
+the Surviving Sepsis 2026 summary, 2025 AHA choking and infant CPR, ADA 2026 levels and goals, the fee
+change, and the Joint Commission change.
+
+Still open. None of these may be used in content until verified:
+1. The NCLEX-RN and NCLEX-PN passing standards in effect since April 1, 2026 (values and end date).
+2. Test plan end date (March 31, 2029) on an official page, and the "ranges unchanged from 2023" claim.
+3. 2025 AHA/ACC BP guideline text: category cut points and staged lowering in hypertensive emergency.
+4. ADA 2026 section 16 (hospital): any nurse-initiated hypoglycemia protocol recommendation.
+5. Surviving Sepsis 2026 full text: Hour-1 bundle status.
+6. CAT item-selection details (50 percent rule, no repeats) on an official page.
+7. Competitor prices, bank sizes and claims (refresh before any comparison copy).
 
 ## Sources
 
@@ -374,3 +424,25 @@ claiming either.
 - Competitor trademark wording example (Blueprint): https://blueprintprep.com/nclex-complete-self-prep-package
 - NCSBN Learning Extension (discontinued notice): https://ww2.learningext.com/
 - Competitor bank size summary (secondary): https://readyforrn.com/best-nclex-prep/
+
+Added in the 2026-12-12 verification pass:
+- NCSBN fee change news (08/21/2026): https://ncsbn.org/news/nclex-fee-changes-feb1
+- Oklahoma Board of Nursing fee notice: https://oklahoma.gov/nursing/news-and-alerts/nclex-fee-incease.html
+- NCSBN 2024 Q4 pass rates: https://www.ncsbn.org/public-files/NCLEX_Stats_2024_Q4_Passrates.pdf
+- NCSBN 2025 Q1 pass rates (passing standard footnotes): https://ncsbn.org/public-files/NCLEX_Stats_2025_Q1_PassRates.pdf
+- NCSBN passing standard news release (12/08/2022): https://ncsbn.org/news/ncsbn-upholds-nclexrn-and-nclexpn-examination-passing-standards
+- NCSBN 2025 Annual Meeting exams update (passing standard timeline): https://www.ncsbn.org/public-files/presentations/2025am_exams-update.pdf
+- NGN News, Winter 2022 (item types): https://www.ncsbn.org/public-files/NGN_Winter22_English_Final.pdf
+- NCSBN conference item templates (Hensel, 2021): https://www.nursing.umaryland.edu/media/son/mnwc/2021next-gen-nclex/Handout-2-Sample-Question-templates.docx
+- Elsevier NCLEX item types: https://www.elsevier.com/health/nclex
+- AHA Top Things to Know, 2025 CPR and ECC: https://professional.heart.org/en/science-news/2025-aha-guidelines-for-cpr-and-ecc\top-things-to-know
+- AHA/AAP pediatric release: https://www.aap.org/en/news-room/news-releases/aap/2025/american-academy-of-pediatrics-and-american-heart-association-release-updated-cpr-and-emergency-cardiovascular-care-guidelines-for-pediatric-and-neonatal-resuscitation/
+- AHA infant CPR course update: https://cpr.heart.org/en/-/media/CPR-Files/Courses-and-Kits/CPR-Anytime/Infant-CPR-Anytime/KJ2004-2025-GL-Update-Infant-CPR-Anytime_260407_FINAL.pdf?sc_lang=en
+- AHA BP guideline news release: https://newsroom.heart.org/news/new-high-blood-pressure-guideline-emphasizes-prevention-early-treatment-to-reduce-cvd-risk
+- ACC summary of the BP guideline: https://www.acc.org/latest-in-cardiology/articles/2025/10/01/01/new-in-clinical-guidance-hbp
+- AMA summary of the BP guideline: https://www.ama-assn.org/delivering-care/new-bp-guideline-5-things-physicians-should-know
+- BP guideline section 6.2 (Guideline Central): https://eguideline.guidelinecentral.com/i/1512419/76
+- ADA 2026 section 6: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178
+- Joint Commission NPG, hospital program: https://digitalassets.jointcommission.org/api/public/content/9ca80055182b4274842a5780a94f2c82
+- ABIM Laboratory Test Reference Ranges, January 2026: https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf
+- NBME Laboratory Reference Values: https://nbme.org/sites/default/files/2024-12/Laboratory_Reference_Values.pdf
