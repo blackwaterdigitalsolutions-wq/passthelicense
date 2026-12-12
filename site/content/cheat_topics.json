@@ -1129,7 +1129,7 @@
   },
   "ptcb-ptce-controlled-substances": {
     "exam": "ptcb-ptce",
-    "title": "Controlled substances and DEA forms",
+    "title": "Controlled drug rules",
     "blurb": "The five schedules, refill and transfer limits, the DEA forms, and the deadlines that go with them.",
     "figures": [
       {"type": "table", "title": "The schedules", "span": 2, "head": ["Schedule", "Examples", "Refills"], "rows": [
@@ -1222,7 +1222,7 @@
   },
   "ptcb-ptce-sig-codes": {
     "exam": "ptcb-ptce",
-    "title": "Sig codes and safe abbreviations",
+    "title": "Sig codes and abbreviations",
     "blurb": "The prescription abbreviations to read on sight, the ones never to write, and how look-alike names are kept apart.",
     "figures": [
       {"type": "table", "title": "How often", "head": ["Code", "Means"], "rows": [
