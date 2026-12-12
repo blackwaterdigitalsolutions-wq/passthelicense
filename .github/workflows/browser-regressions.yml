@@ -17,8 +17,8 @@ on:
             'scripts/test_timer_lifecycle.cjs', 'scripts/test_quiz_controls.cjs', 'scripts/test_report_response.cjs',
             '!site/content/guides/**', '!site/src/guides/**', '!site/print/**',
             '!site/data/*.csv', '!site/data/state_facts*.json', '!site/data/state_license_guides.json',
-            '!site/content/*_exams.json']
-    # Data never triggers this suite: question/card CSVs, state licensing facts, and per-state exam
+            '!site/content/*_exams.json', '!site/data/NCLEX_*.json']
+    # Data never triggers this suite: question/card CSVs, NCLEX JSON banks, state licensing facts, and per-state exam
     # fact files named <topic>_exams.json (real_estate_exams.json now; name future ones the same
     # way). validate-waves builds the site, checks links and runs that exam's fixtures on those PRs,
     # and the nightly run here covers the rest. exams.json (live switches) still triggers it.

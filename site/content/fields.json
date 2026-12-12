@@ -367,6 +367,122 @@
       "result_note": "The real PTCE reports a scaled score from 1,000 to 1,600 and you pass at 1,400, so a practice percentage does not convert to it.",
       "live": true,
       "_note": "Setup #1518, master #1516, research docs/ptcb-research.md (#1517). Launched #1535 (2026-12-12). 80 scored questions split by the PTCE outline v1.4 weights effective 2026-01-06 (35/18.75/23.75/22.5 percent: 28, 15, 19, 18; https://www.ptcb.org/lib24watch/files/download/1489). The real exam also has 10 unscored items, 110 minutes for 90 questions. Scaled passing score, so no percent pass mark."
+    },
+    {
+      "slug": "nclex-rn",
+      "field": "healthcare",
+      "name": "NCLEX-RN",
+      "desc": "The licensing exam for registered nurses: Next Generation NCLEX item types, case studies and clinical judgment, built to the 2026 test plan.",
+      "kind": "national",
+      "engine": "ngn",
+      "prefix": "RN",
+      "bank": "NCLEX_Items.json",
+      "cases": "NCLEX_Cases.json",
+      "sections": {
+        "MOC": {
+          "name": "Management of Care",
+          "count": 9
+        },
+        "SIPC": {
+          "name": "Safety and Infection Prevention and Control",
+          "count": 7
+        },
+        "HPM": {
+          "name": "Health Promotion and Maintenance",
+          "count": 5
+        },
+        "PSY": {
+          "name": "Psychosocial Integrity",
+          "count": 5
+        },
+        "BCC": {
+          "name": "Basic Care and Comfort",
+          "count": 5
+        },
+        "PPT": {
+          "name": "Pharmacological and Parenteral Therapies",
+          "count": 8
+        },
+        "RRP": {
+          "name": "Reduction of Risk Potential",
+          "count": 6
+        },
+        "PA": {
+          "name": "Physiological Adaptation",
+          "count": 7
+        }
+      },
+      "facts": {
+        "questions": 85,
+        "max_questions": 150,
+        "minutes": 300,
+        "content_items": 52,
+        "case_studies": 3,
+        "pretest": 15,
+        "passing_score": "Pass/fail by computerized adaptive testing (passing standard 0.00 logits)",
+        "vendor": "NCSBN (delivered by Pearson VUE)"
+      },
+      "source_url": "https://www.nclex.com/test-plans.page",
+      "live": false,
+      "_note": "Setup #1563, master #1560, research docs/nclex-research.md. Hidden until launch #1605. NGN engine: items are JSON (site/ngn_items.py), not CSV. 85 to 150 items in 5 hours; the minimum-length exam is 52 content items + 3 case studies (18 items) + 15 unscored pretest items (2026 test plan, in effect Apr 1 2026 to Mar 31 2029). Section counts are the 52 content items at the test plan midpoints (18/13/9/9/9/16/12/14 percent)."
+    },
+    {
+      "slug": "nclex-pn",
+      "field": "healthcare",
+      "name": "NCLEX-PN",
+      "desc": "The licensing exam for practical and vocational nurses: Next Generation NCLEX item types, case studies and clinical judgment within PN scope, built to the 2026 test plan.",
+      "kind": "national",
+      "engine": "ngn",
+      "prefix": "PN",
+      "bank": "NCLEX_Items.json",
+      "cases": "NCLEX_Cases.json",
+      "sections": {
+        "CC": {
+          "name": "Coordinated Care",
+          "count": 11
+        },
+        "SIPC": {
+          "name": "Safety and Infection Prevention and Control",
+          "count": 7
+        },
+        "HPM": {
+          "name": "Health Promotion and Maintenance",
+          "count": 5
+        },
+        "PSY": {
+          "name": "Psychosocial Integrity",
+          "count": 6
+        },
+        "BCC": {
+          "name": "Basic Care and Comfort",
+          "count": 5
+        },
+        "PT": {
+          "name": "Pharmacological Therapies",
+          "count": 7
+        },
+        "RRP": {
+          "name": "Reduction of Risk Potential",
+          "count": 6
+        },
+        "PA": {
+          "name": "Physiological Adaptation",
+          "count": 5
+        }
+      },
+      "facts": {
+        "questions": 85,
+        "max_questions": 150,
+        "minutes": 300,
+        "content_items": 52,
+        "case_studies": 3,
+        "pretest": 15,
+        "passing_score": "Pass/fail by computerized adaptive testing (passing standard -0.18 logits)",
+        "vendor": "NCSBN (delivered by Pearson VUE)"
+      },
+      "source_url": "https://www.nclex.com/test-plans.page",
+      "live": false,
+      "_note": "Setup #1563, master #1560, research docs/nclex-research.md. Hidden until launch #1606. NGN engine: items are JSON (site/ngn_items.py), not CSV. Same length and make-up as the RN exam. Section counts are the 52 content items at the 2026 PN test plan midpoints (21/13/9/12/10/13/12/10 percent). PN items stay inside LPN/VN scope."
     }
   ],
   "families": [

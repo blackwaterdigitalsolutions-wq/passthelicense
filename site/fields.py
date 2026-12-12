@@ -42,6 +42,17 @@ An exam on the shared engine (a config entry plus question banks, no new templat
                       code. Exams that share a prefix must all share one bank, each with its own bank_section;
                       a row whose Section belongs to no exam in the group stops the build.
 
+An exam on the NGN item engine (NCLEX setup #1563): add "engine": "ngn". Its items are nested JSON, not CSV rows:
+    prefix            the exam code inside the bank, "RN" or "PN" (item IDs RN-0001, RN-CS-001-1, ...)
+    bank, cases       NCLEX_Items.json and NCLEX_Cases.json in site/data/ (schema: ngn_items.py); the whole bank
+                      is checked, and only published items (and published case studies whose six items are all
+                      published) are loaded, as x['ngn'] = {'items': [...], 'cases': [...]}; x['qs'] stays empty
+    sections          exactly the exam's client need categories (ngn_items.CLIENT_NEEDS), each with its scored
+                      count on the minimum-length exam; the counts add up to facts.content_items
+    facts             questions (minimum length), max_questions, minutes, passing_score, vendor, and
+                      content_items + 6 * case_studies + pretest = questions
+    live              must stay false until the NGN exam page exists (site section #1604)
+
 A family (optional top-level "families" list, CDL setup #1348) groups national exams that one state licenses
 together, such as the eight CDL knowledge tests:
     slug, field, name family name, e.g. "Commercial Driver's License (CDL)"; short (optional) for crumbs, e.g. "CDL"
@@ -61,6 +72,8 @@ import csv
 import json
 import os
 import re
+
+import ngn_items
 
 ICONS = ('shield', 'chart', 'house', 'truck', 'plane', 'calculator', 'briefcase', 'scale', 'cross')
 KINDS = ('national', 'state-run')
@@ -198,6 +211,43 @@ def _functions(x):
     return out
 
 
+def load_ngn(data_dir, x):
+    """An NGN exam (#1563): check its client need sections and facts, check the whole JSON bank, and return the
+    published items and case studies for this exam."""
+    if x['kind'] != 'national' or x['prefix'] not in ngn_items.CLIENT_NEEDS:
+        _fail(f'exam {x["slug"]}: an ngn exam is national with prefix RN or PN')
+    if not x.get('cases'):
+        _fail(f'exam {x["slug"]}: an ngn exam needs cases (the case study bank)')
+    needs = ngn_items.CLIENT_NEEDS[x['prefix']]
+    secs = x.get('sections') or {}
+    if list(secs) != list(needs) or any(secs[c].get('name') != needs[c] for c in needs):
+        _fail(f'exam {x["slug"]}: sections must be the {x["prefix"]} client needs in order: {needs}')
+    facts = x['facts']
+    for k in ('max_questions', 'content_items', 'case_studies', 'pretest'):
+        if not isinstance(facts.get(k), int) or isinstance(facts.get(k), bool) or facts[k] < 1:
+            _fail(f'exam {x["slug"]}: facts.{k} must be a whole number')
+    if facts['content_items'] + 6 * facts['case_studies'] + facts['pretest'] != facts['questions']:
+        _fail(f'exam {x["slug"]}: content_items + 6 x case_studies + pretest must equal facts.questions')
+    if sum(s.get('count', 0) for s in secs.values()) != facts['content_items']:
+        _fail(f'exam {x["slug"]}: section counts must add up to facts.content_items')
+    if x['live']:
+        _fail(f'exam {x["slug"]}: an ngn exam cannot go live until its exam page is built (site section #1604)')
+    items, cases = [], []
+    for name, key, out in ((x['bank'], 'items', items), (x['cases'], 'cases', cases)):
+        path = os.path.join(data_dir, name)
+        if os.path.exists(path):
+            data = ngn_items.load_json(path)
+            if not isinstance(data, dict) or not isinstance(data.get(key), list):
+                _fail(f'{name}: must be {{"{key}": [...]}}')
+            out += data[key]
+    errs, _ = ngn_items.check_bank(items, cases)
+    errs += ngn_items.missing_images(items, image_dir(data_dir))
+    if errs:
+        _fail(f'exam {x["slug"]}: {len(errs)} problem(s) in {x["bank"]} / {x["cases"]}, first: {errs[0]}')
+    pub_items, pub_cases = ngn_items.published(items, cases, x['prefix'])
+    return {'items': pub_items, 'cases': pub_cases}
+
+
 def load_family_facts(content_dir, fam):
     """Per-state facts for an exam family (CDL #1348): {code: facts}. Checks one entry per state plus DC,
     agency, an https official_page and https sources, and plain ASCII, so a bad edit stops the build."""
@@ -311,6 +361,8 @@ def load(content_dir, data_dir, credential_keys):
     # its rows would otherwise stop the build as a bad Section in another exam and hide the real mistake.
     for pre in groups:
         grp = [x for x in reg.get('exams', []) if x.get('prefix') == pre]
+        if any(x.get('engine') == 'ngn' for x in grp) and len(grp) > 1:
+            _fail(f'two exams share a prefix ({pre}): each ngn exam has its own prefix (RN, PN)')
         if not pre or len(grp) == 1:
             continue  # a missing prefix is reported per exam below
         secs = groups[pre]
@@ -342,6 +394,14 @@ def load(content_dir, data_dir, credential_keys):
         if not str(x['source_url']).startswith('https://'):
             _fail(f'exam {x["slug"]}: source_url must be an https link')
         x = dict(x, live=bool(x.get('live')), page=x['slug'] + '-practice-test.html')
+        if x.get('engine') not in (None, 'ngn'):
+            _fail(f'exam {x["slug"]}: engine must be "ngn" or left out')
+        if x.get('engine') == 'ngn':  # NCLEX (#1563): JSON items, not CSV rows; no MC page until #1604
+            x['ngn'] = load_ngn(data_dir, x)
+            x['functions'] = {c: {'name': s['name'], 'count': s['count']} for c, s in x['sections'].items()}
+            x['qs'], x['states'] = [], {}
+            exams.append(x)
+            continue
         if x.get('state_facts'):
             if x['kind'] != 'state-run':
                 _fail(f'exam {x["slug"]}: state_facts is for state-run exams only')

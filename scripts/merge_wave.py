@@ -21,7 +21,8 @@ For each .xlsx/.csv in incoming/ (sorted):
   3. Move the file to question-bank/waves-archive/.
 
 Flashcard files (FC_...) merge into the card banks the same way, via
-scripts/cards.py.
+scripts/cards.py. NCLEX batches (incoming/NCLEX_*.json) merge into
+NCLEX_Items.json and NCLEX_Cases.json via scripts/nclex.py.
 
 A file that fails validation is left in incoming/ untouched and reported.
 Prints a per-file summary. Exit 0 if every file merged, 1 otherwise.
@@ -36,6 +37,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banks  # noqa: E402
 import validate_wave  # noqa: E402
 import cards  # noqa: E402
+import nclex  # noqa: E402
 
 ARCHIVE = 'question-bank/waves-archive'
 
@@ -90,12 +92,14 @@ def merge_one(path):
 
 def main():
     waves = sorted(glob.glob('incoming/*.xlsx') + glob.glob('incoming/*.csv'), key=cards.file_order)
+    waves += nclex.incoming_files()  # NCLEX JSON batches (#1563)
     if not waves:
         print('No wave files in incoming/.')
         return 0
     failed = 0
     for w in waves:
-        ok, info = cards.merge_one(w) if banks.is_card_file(w) else merge_one(w)
+        ok, info = (nclex.merge_one(w) if nclex.is_nclex_file(w) else
+                    cards.merge_one(w) if banks.is_card_file(w) else merge_one(w))
         if ok:
             print(f'MERGED {w}: {info[0]}')
         else:

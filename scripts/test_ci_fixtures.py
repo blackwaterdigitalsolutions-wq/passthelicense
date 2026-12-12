@@ -41,6 +41,9 @@ class Picker(unittest.TestCase):
         self.assertEqual(self.slow('incoming/FC_MLO_1.csv'), ['test_cards.py', 'test_mlo.py'])
         self.assertEqual(self.slow('incoming/PTCB_Batch_1.csv'), ['test_ptcb.py'])
         self.assertEqual(self.slow('incoming/FC_PTCB_1.csv'), ['test_cards.py', 'test_ptcb.py'])
+        self.assertEqual(self.slow('incoming/NCLEX_RN_1.json'), ['test_nclex.py'])
+        self.assertEqual(self.slow('incoming/NCLEX_PN_CS_2.json', 'question-bank/NCLEX_Items.json',
+                                   'site/data/NCLEX_Cases.json'), ['test_nclex.py'])
 
     def test_cards(self):
         self.assertEqual(self.slow('incoming/FC_LH_1.csv'), ['test_cards.py'])
@@ -64,7 +67,8 @@ class Picker(unittest.TestCase):
             self.assertTrue(browser_runs(files, pats), files)
         for files in (['incoming/CDL_General_1.csv'], ['site/data/LH_Cards.csv'], ['scripts/banks.py'],
                       ['scripts/test_cdl.py'], ['site/content/guides/how-to-get-licensed-in-iowa.txt'],
-                      ['site/content/real_estate_exams.json'], ['site/print/x.html'], ['site/data/state_facts.json']):
+                      ['site/content/real_estate_exams.json'], ['site/print/x.html'], ['site/data/state_facts.json'],
+                      ['site/data/NCLEX_Items.json'], ['incoming/NCLEX_RN_1.json']):
             self.assertFalse(browser_runs(files, pats), files)
 
     def test_glob_rules(self):

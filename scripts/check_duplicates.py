@@ -11,7 +11,8 @@ separate groups); general questions within the same exam's general bank.
   - Near duplicates (90%+ similar wording) are warnings only, for a human
     to look at. They don't fail the check.
 
-Flashcard terms and definitions are scanned the same way (scripts/cards.py).
+Flashcard terms and definitions are scanned the same way (scripts/cards.py),
+and NCLEX items by stem plus choices (scripts/nclex.py).
 
 Run from the repo root: python3 scripts/check_duplicates.py
 """
@@ -27,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banks  # noqa: E402
 import validate_wave  # noqa: E402
 import cards  # noqa: E402
+import nclex  # noqa: E402
 
 NEAR = 0.90
 
@@ -90,6 +92,9 @@ def main():
     c_err, c_warn = cards.duplicate_scan()  # flashcard banks and FC_ files
     errors += ['cards ' + e for e in c_err]
     warnings += ['cards ' + w for w in c_warn]
+    n_err, n_warn = nclex.duplicate_scan()  # NCLEX JSON banks and batches (#1563)
+    errors += n_err
+    warnings += n_warn
     for w in warnings:
         print('WARNING', w)
     for e in errors:

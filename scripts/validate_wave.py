@@ -25,6 +25,7 @@ Checks:
      (warn above 30%)
 
 Flashcard files (FC_...) are checked by scripts/cards.py, same run.
+NCLEX batches (incoming/NCLEX_*.json) are checked by scripts/nclex.py, same run.
 
 Exit 0 = all files valid. Exit 1 = problems, details on stdout.
 """
@@ -37,6 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import banks  # noqa: E402
 import cards  # noqa: E402
+import nclex  # noqa: E402
 
 STATE_WAVE_HEADERS = banks.STATE_HEADERS + ['Reviewed']
 GENERAL_WAVE_HEADERS = banks.GENERAL_HEADERS + ['Reviewed']
@@ -360,7 +362,12 @@ def main():
     RUN_MAX.clear()
     cards.reset_validation()
     waves = sorted(glob.glob('incoming/*.xlsx') + glob.glob('incoming/*.csv'), key=cards.file_order)
-    if not waves:
+    # NCLEX JSON batches and the NCLEX banks (#1563): rules in scripts/nclex.py and site/ngn_items.py.
+    n_err, n_warn, n_files = nclex.validate_all()
+    for w in n_warn:
+        print('WARNING', w)
+    errors.extend(n_err)
+    if not waves and not n_files and not n_err:
         print('No wave files in incoming/ -- nothing to validate.')
         return 0
     used = set()
@@ -378,7 +385,7 @@ def main():
         for e in errors:
             print('  -', e)
         return 1
-    print(f'All {len(waves)} wave file(s) valid.')
+    print(f'All {len(waves) + len(n_files)} wave file(s) valid.')
     return 0
 
 
