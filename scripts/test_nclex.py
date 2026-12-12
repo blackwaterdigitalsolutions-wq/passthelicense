@@ -287,6 +287,25 @@ class Schema(Tmp):
         self.assertTrue(any('"assess"' in x for x in w), w)
 
 
+class CardDecks(unittest.TestCase):
+    """NCLEX flashcards (#1599): one deck per exam, topics are the client needs."""
+    def test_card_files_and_topics(self):
+        import banks
+        import cards
+        self.assertTrue(cards.NAME_GENERAL.match('FC_RN_1.csv'))
+        self.assertTrue(cards.NAME_GENERAL.match('FC_PN_12.csv'))
+        self.assertFalse(cards.NAME_GENERAL.match('FC_NCLEX_1.csv'))
+        rn = cards.allowed_topics('RN', 'general')
+        pn = cards.allowed_topics('PN', 'general')
+        self.assertEqual(rn, {'NCLEX-RN': set(ngn.CLIENT_NEEDS['RN'].values())})
+        self.assertEqual(pn, {'NCLEX-PN': set(ngn.CLIENT_NEEDS['PN'].values())})
+        self.assertIn('Coordinated Care', pn['NCLEX-PN'])
+        self.assertNotIn('Coordinated Care', rn['NCLEX-RN'])
+        for deck in ('RN', 'PN'):
+            for p in banks.card_bank_paths(deck, 'general'):
+                self.assertTrue(os.path.exists(os.path.join(ROOT, p)) or os.path.exists(p), p)
+
+
 class Files(Tmp):
     def test_names_and_blocks(self):
         self.assertEqual(self.file_errs('NCLEX_RN_1.json', {'items': every_type()}), [])

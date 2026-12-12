@@ -238,6 +238,7 @@ def all_banks():
 #   CDL:                   FC_CDL_N.csv (IDs FC-CDL-001; Topic = one of the eight tests; no state deck)
 #   NMLS SAFE MLO:         FC_MLO_N.csv (IDs FC-MLO-001; Topic = one of the five outline areas; no state deck)
 #   PTCB PTCE:             FC_PTCB_N.csv (IDs FC-PTCB-001; Topic = one of the four PTCE domains; no state deck)
+#   NCLEX-RN / NCLEX-PN:   FC_RN_N.csv / FC_PN_N.csv (IDs FC-RN-001 / FC-PN-001; Topic = a client need; no state deck)
 # Every future exam ships with its flashcards at launch: a new insurance
 # exam adds a CARD_DECKS entry in its setup PR; a new securities exam adds
 # its tag to SEC_CARD_EXAMS (cards share one securities bank).
@@ -277,6 +278,15 @@ CARD_DECKS = {
     'PTCB': {'name': 'PTCB PTCE', 'exam': 'PTCB', 'bank': 'PTCB_Cards.csv',
              'state_bank': None, 'id_prefix': 'FC',
              'lines': {'PTCB': 'PTCB'}},
+    # NCLEX (#1599, setup #1563): one deck per exam, <prefix>_Cards.csv as for every registry exam. The item bank
+    # is JSON, so a card's Topic must be one of that exam's client needs (ngn_items.CLIENT_NEEDS), not a CSV Section.
+    # A card that applies to both exams goes in both files (FC_RN_N.csv and FC_PN_N.csv).
+    'RN': {'name': 'NCLEX-RN', 'exam': 'RN', 'bank': 'RN_Cards.csv',
+           'state_bank': None, 'id_prefix': 'FC', 'ngn': True,
+           'lines': {'NCLEX-RN': 'RN'}},
+    'PN': {'name': 'NCLEX-PN', 'exam': 'PN', 'bank': 'PN_Cards.csv',
+           'state_bank': None, 'id_prefix': 'FC', 'ngn': True,
+           'lines': {'NCLEX-PN': 'PN'}},
     # One shared securities term bank. Each row's Exams cell lists the exams
     # it applies to with that exam's outline section, e.g. "S6=F3; SIE=2".
     'SEC': {'name': 'Securities', 'exam': None, 'bank': 'SEC_Cards.csv',

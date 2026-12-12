@@ -11,6 +11,7 @@ Card files live in incoming/ next to question files but always start with
   CDL batch N            FC_CDL_N.csv                 branch fc-cdl-N
   NMLS batch N           FC_MLO_N.csv                 branch fc-mlo-N
   PTCB batch N           FC_PTCB_N.csv                branch fc-ptcb-N
+  NCLEX batch N          FC_RN_N.csv / FC_PN_N.csv    branch fc-nclex-N (both files in one PR)
   State deck wave N      FC_LH_Wave_N_<ST-ST>.csv     branch fc-lh-wave-N-<ST-ST>
                          FC_PC_Wave_N_<ST-ST>.csv     branch fc-pc-wave-N-<ST-ST>
 
@@ -40,7 +41,7 @@ BATCH_MIN, BATCH_MAX = 30, 70   # general batches aim for about 50 cards
 NEAR_TERM = 0.90
 NEAR_DEF = 0.85
 
-NAME_GENERAL = re.compile(r'^FC_(LH|PC|SEC|RE|DP|CDL|MLO|PTCB)_([1-9]\d*)\.csv$')
+NAME_GENERAL = re.compile(r'^FC_(LH|PC|SEC|RE|DP|CDL|MLO|PTCB|RN|PN)_([1-9]\d*)\.csv$')
 NAME_STATE = re.compile(r'^FC_(LH|PC|RE|DP)_Wave_([1-9]\d*)_([A-Z]{2}(?:-[A-Z]{2})*)\.csv$')
 
 errors = []
@@ -174,6 +175,11 @@ def allowed_topics(deck, kind):
     and practice-test topics always line up. {line: set} for general decks,
     {'*': set} for state decks."""
     exam = banks.CARD_DECKS[deck]['exam']
+    if banks.CARD_DECKS[deck].get('ngn'):  # NCLEX (#1599): the item bank is JSON; topics are the client needs
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site'))
+        import ngn_items  # noqa: E402
+        line = next(iter(banks.CARD_DECKS[deck]['lines']))
+        return {line: set(ngn_items.CLIENT_NEEDS[exam].values())}
     if kind == 'state':
         path = banks.bank_paths(exam, 'state')[0]
         return {'*': {r['Topic'].strip() for r in read_dicts(path) if r.get('Topic', '').strip()}}
@@ -263,7 +269,7 @@ def validate(path, used_ids=None):
     earlier files in the same run."""
     parsed = parse_name(path)
     if not parsed:
-        err(path, 'card files must be named FC_LH_N.csv, FC_PC_N.csv, FC_SEC_N.csv, FC_RE_N.csv, FC_DP_N.csv, FC_CDL_N.csv, FC_MLO_N.csv, FC_PTCB_N.csv, '
+        err(path, 'card files must be named FC_LH_N.csv, FC_PC_N.csv, FC_SEC_N.csv, FC_RE_N.csv, FC_DP_N.csv, FC_CDL_N.csv, FC_MLO_N.csv, FC_PTCB_N.csv, FC_RN_N.csv, FC_PN_N.csv, '
                   'FC_LH_Wave_N_<ST-ST>.csv, FC_PC_Wave_N_<ST-ST>.csv, FC_RE_Wave_N_<ST-ST>.csv or FC_DP_Wave_N_<ST-ST>.csv')
         return
     deck, kind, number, file_states = parsed
