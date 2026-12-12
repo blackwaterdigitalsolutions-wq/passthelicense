@@ -2775,7 +2775,8 @@ FAM_PAGE_DEFAULTS = {  # CDL wording (#1364); a family overrides any of these in
     'state_lede': 'How to get a {short} learner permit in {state}, what the knowledge tests involve, and free practice for each one.',
     'state_meta': '{state} {short} learner permit rules, knowledge tests and fees from official sources, plus free {short} practice tests.',
     'hub_meta': '', 'federal_rows': ['clp', 'ages', 'tests', 'passing', 'eldt', 'medical'],
-    'doc_link': {'url': 'manual_url', 'title': 'manual_title', 'default_title': '{state} CDL manual', 'note': '(official PDF)'}}
+    'doc_link': {'url': 'manual_url', 'title': 'manual_title', 'default_title': '{state} CDL manual', 'note': '(official PDF)'},
+    'missing_note': '', 'missing_key': ''}  # PTCB (#1612): a note for states whose main fact is not confirmed yet
 def _fam_copy(fam, key, **kw):
     v = (fam.get('page') or {}).get(key, FAM_PAGE_DEFAULTS[key])
     return v.format(**kw) if isinstance(v, str) else v
@@ -2841,9 +2842,13 @@ for _fam in REGISTRY_FAMILIES:
         _man = (f'<p><a href="{e(_sf[_dl["url"]])}" target="_blank" rel="noopener">{e(_sf.get(_dl.get("title", "")) or _dl["default_title"].format(state=_nm))}</a> {e(_dl["note"])}</p>'
                 if _sf.get(_dl['url']) else '')
         _src = _src_links(_sf['sources'])
+        _left_off = ('Anything the state does not publish is left off; the federal rules below still apply. ' if _fam['federal'] else
+                     'Anything we could not confirm on an official state page is left off. ')  # PTCB (#1612) has no federal block
+        _missing = (f'<p class="note">{e(_fam_copy(_fam, "missing_note", state=_nm))}</p>'
+                    if (_fam.get('page') or {}).get('missing_note') and not _sf.get(_fam_copy(_fam, 'missing_key')) else '')
         _sb = (f'<section class="block narrow" id="state-rules"><h2>{e(_nm)} {e(_short)} rules at a glance</h2><dl class="facts glance">{_fam_state_facts(dict(_sf, _code=c), _fam)}</dl>'
                f'<p class="note">From the <a href="{e(_sf["official_page"])}" target="_blank" rel="noopener">{e(_sf["agency"])}</a>. '
-               'Anything the state does not publish is left off; the federal rules below still apply. Always confirm with the state before you test.</p>'
+               f'{_left_off}Always confirm with the state before you test.</p>{_missing}'
                f'{_man}<p class="note">Sources: {_src}</p></section>'
                f'<section class="block" id="tests"><h2>{e(_fam_copy(_fam, "state_tests_h2", short=_short, state=_nm))}</h2>'
                f'<p class="sub">{e(_fam_copy(_fam, "state_tests_sub", short=_short, state=_nm))}</p><div class="tlist">{_links}</div>{_fam_soon(_fam)}'
@@ -2854,7 +2859,7 @@ for _fam in REGISTRY_FAMILIES:
                  f'<div class="exam-title">{field_icon(_f["icon"])}<h1>{e(_nm)} {e(_short)} requirements</h1></div>'
                  f'<p class="lede">{e(_fam_copy(_fam, "state_lede", short=_short, state=_nm))}</p>'
                  f'{_reg_byline(_f)}</div>{_sb}</div>')
-        FILES[_path] = page(_path, ttl(f'{_nm} {_short} Requirements and Practice Tests'),
+        FILES[_path] = page(_path, fit_title(f'{_nm} {_short} Requirements and Practice Tests', f'{_nm} {_short} Requirements'),  # DC pharmacy tech (#1612)
                             _fam_copy(_fam, 'state_meta', short=_short, state=_nm),
                             _body, 'exams.html', [crumb_schema(_ci[:-1] + [(_path, _nm)])], noindex=_hide)
         if _hide: HIDDEN_PAGES.add(_path)

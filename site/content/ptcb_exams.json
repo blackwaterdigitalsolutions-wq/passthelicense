@@ -1,0 +1,825 @@
+{
+ "_about": "Per-state pharmacy technician requirements for the PTCB PTCE family (#1612, follow-up to launch #1535). Every fact comes from the state board of pharmacy page or state code in sources; null means not confirmed on an official page (see gaps). Researched 2026-12-12; secondary guides were used only to find the official pages.",
+ "exam": "pharmacy-technician",
+ "page": {
+  "pass_note": "Scored like the real exam: 80 questions in 110 minutes, weighted by the 2026 PTCE outline.",
+  "states_sub": "What each state requires to work as a pharmacy technician, from each State Board of Pharmacy.",
+  "state_tests_h2": "Practice for the PTCB exam",
+  "state_tests_sub": "The PTCE is one national exam, so this practice counts in every state.",
+  "state_lede": "What {state} requires to work as a pharmacy technician: the state credential, whether you need PTCB certification, and free PTCE practice.",
+  "state_meta": "{state} pharmacy technician requirements: the state credential, PTCB certification rules and renewal, plus free PTCE practice tests.",
+  "hub_meta": "Free PTCB (PTCE) practice test for pharmacy technicians, plus what every state requires to register or get licensed.",
+  "state_rows": [
+   {
+    "key": "agency",
+    "label": "State board"
+   },
+   {
+    "key": "credential",
+    "label": "State credential"
+   },
+   {
+    "key": "national_cert",
+    "label": "National certification (PTCB)"
+   },
+   {
+    "key": "requirements",
+    "label": "What you need"
+   },
+   {
+    "key": "renewal",
+    "label": "Renewal"
+   },
+   {
+    "key": "fee",
+    "label": "Fees"
+   }
+  ],
+  "doc_link": {
+   "url": "tech_page",
+   "default_title": "{state} Board of Pharmacy: pharmacy technician page",
+   "note": "(official site)"
+  },
+  "entry_sub": "{n}, plus pharmacy tech rules for every state",
+  "missing_note": "We have not yet confirmed {state}'s technician rules on an official page. Check with the board linked above before you apply.",
+  "missing_key": "credential"
+ },
+ "states": {
+  "AK": {
+   "name": "Alaska",
+   "agency": "Alaska Board of Pharmacy",
+   "official_page": "https://www.commerce.alaska.gov/web/cbpl/ProfessionalLicensing/BoardofPharmacy.aspx",
+   "credential": "Pharmacy technician license",
+   "national_cert": null,
+   "requirements": "A license is required before beginning employment as a technician.",
+   "renewal": "Every 2 years (licensing periods end June 30 of even-numbered years)",
+   "fee": null,
+   "tech_page": "https://commerce.alaska.gov/web/cbpl/ProfessionalLicensing/BoardofPharmacy/ApplicationsForms",
+   "sources": [
+    "https://commerce.alaska.gov/web/cbpl/ProfessionalLicensing/BoardofPharmacy/ApplicationsForms",
+    "https://www.commerce.alaska.gov/web/Portals/5/pub/pha4306.pdf"
+   ],
+   "gaps": "whether national certification is required (renewal form asks about PTCB or NHA certification) not confirmed"
+  },
+  "AL": {
+   "name": "Alabama",
+   "agency": "Alabama State Board of Pharmacy",
+   "official_page": "https://albop.com/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": "Register with the Board (with a Board-approved criminal background check) before doing technician work.",
+   "renewal": "Every 2 years (expires December 31 of odd-numbered years); 3 hours of CE a year, 1 hour of it live",
+   "fee": "$60 registration plus $40 background check",
+   "tech_page": "https://albop.com/technician/",
+   "sources": [
+    "https://albop.com/technician/",
+    "https://admincode.legislature.state.al.us/api/rule/680-X-2-.14",
+    "https://alison.legislature.state.al.us/code-of-alabama?section=34-23-131"
+   ],
+   "gaps": "national certification rule not stated on the official page; Board-approved training within 6 months of registration (r. 680-X-2-.14(9)(a)) seen only in secondary sources"
+  },
+  "AR": {
+   "name": "Arkansas",
+   "agency": "Arkansas State Board of Pharmacy",
+   "official_page": "https://www.pharmacyboard.arkansas.gov/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": "Register with the Board and pass a criminal background check; the Board issues a registration and a permit before you start work.",
+   "renewal": "Every 2 years (expires December 31)",
+   "fee": null,
+   "tech_page": null,
+   "sources": [
+    "https://ssl-adh.ark.org/images/uploads/pdf/Rule_03_-Technicians.pdf"
+   ],
+   "gaps": "national certification rule and fee not checked"
+  },
+  "AZ": {
+   "name": "Arizona",
+   "agency": "Arizona State Board of Pharmacy",
+   "official_page": "https://pharmacy.az.gov/",
+   "credential": "Pharmacy technician license (pharmacy technician trainee registration first)",
+   "national_cert": "Required for the technician license: pass the PTCB or ExCPT exam",
+   "requirements": "Trainees must be at least 18. A trainee registration lasts 36 months and cannot be renewed; pass PTCB or ExCPT and finish training to move up to the technician license.",
+   "renewal": "Every 2 years",
+   "fee": "$25 trainee; $82 technician license",
+   "tech_page": "https://pharmacy.az.gov/licenses/technician-trainee",
+   "sources": [
+    "https://pharmacy.az.gov/licenses/technician-trainee",
+    "https://www.azleg.gov/ars/32/01923-01.htm",
+    "https://azpharmacy.gov/technician-license-information"
+   ],
+   "gaps": null
+  },
+  "CA": {
+   "name": "California",
+   "agency": "California State Board of Pharmacy",
+   "official_page": "https://www.pharmacy.ca.gov/",
+   "credential": "Pharmacy technician license",
+   "national_cert": "One of several ways to qualify (PTCB or NHA certification), not the only one",
+   "requirements": "High school diploma or GED, plus one of: a Board-recognized training course, graduation from a school of pharmacy, or PTCB or NHA certification. Fingerprints required.",
+   "renewal": "Every 2 years; 1 hour of cultural competency training to renew",
+   "fee": null,
+   "tech_page": "https://www.pharmacy.ca.gov/applicants/tch.shtml",
+   "sources": [
+    "https://www.pharmacy.ca.gov/applicants/tch.shtml",
+    "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=4202"
+   ],
+   "gaps": null
+  },
+  "CO": {
+   "name": "Colorado",
+   "agency": "Colorado State Board of Pharmacy",
+   "official_page": "https://dpo.colorado.gov/Pharmacy",
+   "credential": "Pharmacy technician certification (issued by the state Board)",
+   "national_cert": "Required: keep an active certification with a Board-approved certifier such as PTCB",
+   "requirements": "State certification has been required to practice since 2020. A one-time provisional certification of up to 18 months lets you work while you finish the requirements.",
+   "renewal": "Renew with the state and keep national certification and its CE current",
+   "fee": null,
+   "tech_page": "https://dpo.colorado.gov/Pharmacy/Technician",
+   "sources": [
+    "https://dpo.colorado.gov/Pharmacy/Technician",
+    "https://dpo.colorado.gov/Pharmacy/CE"
+   ],
+   "gaps": null
+  },
+  "CT": {
+   "name": "Connecticut",
+   "agency": "Connecticut Commission of Pharmacy (Department of Consumer Protection)",
+   "official_page": "https://portal.ct.gov/dcp/drug-control-division/commission-of-pharmacy-licenses",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": "You must hold a position at a Connecticut pharmacy to apply; technicians work under a pharmacist's direct supervision.",
+   "renewal": "Every year (expires March 31)",
+   "fee": "$100 application; $50 renewal",
+   "tech_page": "https://portal.ct.gov/dcp/drug-control-division/commission-of-pharmacy-licenses/pharmacy-technician-registration",
+   "sources": [
+    "https://portal.ct.gov/dcp/drug-control-division/commission-of-pharmacy-licenses/pharmacy-technician-registration"
+   ],
+   "gaps": "national certification not mentioned on the official page"
+  },
+  "DC": {
+   "name": "District of Columbia",
+   "agency": "DC Board of Pharmacy (DC Health)",
+   "official_page": "https://dchealth.dc.gov/service/board-pharmacy",
+   "credential": "Pharmacy technician registration (pharmacy technician trainee registration also offered)",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": "DC Health registrations now expire on the last day of the holder's birth month",
+   "fee": null,
+   "tech_page": "https://dchealth.dc.gov/node/1165086",
+   "sources": [
+    "https://dchealth.dc.gov/service/board-pharmacy"
+   ],
+   "gaps": "age, education and certification-or-training rule (17 DCMR ch. 99, D.C. Code 3-1207.51) not checked on an official page"
+  },
+  "DE": {
+   "name": "Delaware",
+   "agency": "Delaware Board of Pharmacy (Division of Professional Regulation)",
+   "official_page": "https://dpr.delaware.gov/boards/pharmacy/",
+   "credential": "No state technician license or registration (the Board lists none)",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": null,
+   "sources": [
+    "https://dpr.delaware.gov/boards/pharmacy/"
+   ],
+   "gaps": "the Board page lists no technician credential; training and certified-technician duties (24 Del. Admin. Code 2500-19.0) not checked on an official page"
+  },
+  "FL": {
+   "name": "Florida",
+   "agency": "Florida Board of Pharmacy",
+   "official_page": "https://floridaspharmacy.gov/",
+   "credential": "Registered pharmacy technician",
+   "national_cert": "Not required, and PTCB certification cannot replace the Board-approved training program",
+   "requirements": "At least 17 years old and finish a Board-approved training program, which cannot be waived.",
+   "renewal": "Every 2 years (expires December 31 of even-numbered years); 20 hours of CE, including 2 hours on medication errors",
+   "fee": "$105 in all ($50 application, $50 licensure, $5 unlicensed activity)",
+   "tech_page": "https://floridaspharmacy.gov/registered-pharmacy-technician/",
+   "sources": [
+    "https://floridaspharmacy.gov/registered-pharmacy-technician/",
+    "https://floridaspharmacy.gov/registered-pharmacy-technician-renewal/"
+   ],
+   "gaps": null
+  },
+  "GA": {
+   "name": "Georgia",
+   "agency": "Georgia State Board of Pharmacy",
+   "official_page": "https://gbp.georgia.gov/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": "Not required; the Board recognizes PTCB or NHA certification if you hold it",
+   "requirements": "At least 17 and enrolled in high school or holding a diploma or GED.",
+   "renewal": "Every 2 years (by June 30 of odd-numbered years); 20 hours of CE",
+   "fee": null,
+   "tech_page": "https://gbp.georgia.gov/faqs-other-information/pharmacy-technician-faqs",
+   "sources": [
+    "https://gbp.georgia.gov/faqs-other-information/pharmacy-technician-faqs"
+   ],
+   "gaps": null
+  },
+  "HI": {
+   "name": "Hawaii",
+   "agency": "Hawaii Board of Pharmacy",
+   "official_page": "https://cca.hawaii.gov/pvl/boards/pharmacy/",
+   "credential": "Pharmacy technician (license type listed by the Board)",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://cca.hawaii.gov/pvl/boards/pharmacy/application_publications/",
+   "sources": [
+    "https://cca.hawaii.gov/pvl/boards/pharmacy/"
+   ],
+   "gaps": "Hawaii's technician registration is new (Act 93, 2025); age, certification and renewal rules not confirmed on an official page"
+  },
+  "IA": {
+   "name": "Iowa",
+   "agency": "Iowa Board of Pharmacy (Department of Inspections, Appeals, and Licensing)",
+   "official_page": "https://dial.iowa.gov/licenses/health-professions/pharmacy",
+   "credential": "Certified pharmacy technician registration (pharmacy technician trainee registration first)",
+   "national_cert": "Required: keep active PTCB or NHA certification the whole time you are registered",
+   "requirements": "Start with a trainee registration, then register as a certified technician once nationally certified.",
+   "renewal": "Generally every 2 years, aligned with national certification",
+   "fee": "$40 renewal",
+   "tech_page": "https://dial.iowa.gov/licenses/health-professions/pharmacy/certified-pharmacy-technician-registration",
+   "sources": [
+    "https://dial.iowa.gov/licenses/health-professions/pharmacy/certified-pharmacy-technician-registration",
+    "https://dial.iowa.gov/licenses/health-professions/pharmacy"
+   ],
+   "gaps": null
+  },
+  "ID": {
+   "name": "Idaho",
+   "agency": "Idaho Board of Pharmacy (Division of Occupational and Professional Licenses)",
+   "official_page": "https://dopl.idaho.gov/bop/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": "Apply with a current government-issued photo ID and fingerprints.",
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://dopl.idaho.gov/bop/bop-pharmacy-technicians/",
+   "sources": [
+    "https://dopl.idaho.gov/bop/bop-pharmacy-technicians/"
+   ],
+   "gaps": "certification (voluntary since 2025 per secondary sources) and renewal not confirmed on an official page"
+  },
+  "IL": {
+   "name": "Illinois",
+   "agency": "Illinois Department of Financial and Professional Regulation (IDFPR)",
+   "official_page": "https://idfpr.illinois.gov/profs/pharm.html",
+   "credential": "Registered pharmacy technician, then registered certified pharmacy technician",
+   "national_cert": "Required within 2 years of first registering (become a registered certified pharmacy technician)",
+   "requirements": "At least 16 and in or through high school or a GED program to register; at least 18 for the certified registration. You may assist a pharmacist for up to 60 days after applying.",
+   "renewal": "Registration is renewed every year",
+   "fee": null,
+   "tech_page": "https://idfpr.illinois.gov/profs/pharm.html",
+   "sources": [
+    "https://ilga.gov/legislation/ilcs/documents/022500850K9.htm",
+    "https://idfpr.illinois.gov/Forms/Online/Pharmacy%20Technician.pdf",
+    "https://my.ilga.gov/ftp/JCAR/AdminCode/068/068013300B02000R.html"
+   ],
+   "gaps": null
+  },
+  "IN": {
+   "name": "Indiana",
+   "agency": "Indiana Board of Pharmacy (Professional Licensing Agency)",
+   "official_page": "https://www.in.gov/pla/professions/indiana-board-of-pharmacy/",
+   "credential": "Pharmacy technician license (and a pharmacy technician in training permit)",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": null,
+   "sources": [
+    "https://www.in.gov/pla/professions/indiana-board-of-pharmacy/"
+   ],
+   "gaps": "age, training-or-certification rule and renewal not confirmed on an official page"
+  },
+  "KS": {
+   "name": "Kansas",
+   "agency": "Kansas State Board of Pharmacy",
+   "official_page": "https://pharmacy.ks.gov/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": "Required before your first renewal: pass the PTCB or ExCPT exam",
+   "requirements": "Register with the Board before working; pass a Board-approved certification exam before the first renewal.",
+   "renewal": "Every 2 years (expires October 31); 20 hours of CE",
+   "fee": "$77 application",
+   "tech_page": "https://pharmacy.ks.gov/licensing-registration/pharmacy-technicians",
+   "sources": [
+    "https://pharmacy.ks.gov/licensing-registration/pharmacy-technicians"
+   ],
+   "gaps": null
+  },
+  "KY": {
+   "name": "Kentucky",
+   "agency": "Kentucky Board of Pharmacy",
+   "official_page": "https://pharmacy.ky.gov/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": "All pharmacy technicians must register with the Board, with an NABP e-Profile ID.",
+   "renewal": "Every year (expires March 31)",
+   "fee": null,
+   "tech_page": "https://pharmacy.ky.gov/professionals/Pages/Pharmacy-Technicians.aspx",
+   "sources": [
+    "https://pharmacy.ky.gov/professionals/Pages/Pharmacy-Technicians.aspx"
+   ],
+   "gaps": "minimum age and the certified-technician option not confirmed on an official page"
+  },
+  "LA": {
+   "name": "Louisiana",
+   "agency": "Louisiana Board of Pharmacy",
+   "official_page": "https://www.pharmacy.la.gov/",
+   "credential": "Pharmacy technician certificate (candidate registration first)",
+   "national_cert": null,
+   "requirements": "Start with a candidate registration and a Board-approved training program, then apply for the technician certificate.",
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.pharmacy.la.gov/page/information-for-pharmacy-technicians-and-candidates",
+   "sources": [
+    "https://www.pharmacy.la.gov/page/information-for-pharmacy-technicians-and-candidates"
+   ],
+   "gaps": "exam requirement (PTCB or ExCPT), age, candidate time limit and renewal not confirmed on an official page"
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "agency": "Massachusetts Board of Registration in Pharmacy",
+   "official_page": "https://www.mass.gov/orgs/board-of-registration-in-pharmacy",
+   "credential": "Pharmacy technician license",
+   "national_cert": "Not required, but accepted as a way to qualify; every technician needs the state license even if nationally certified",
+   "requirements": "At least 18 with a high school diploma or equivalent (such as a GED).",
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.mass.gov/how-to/apply-for-a-pharmacy-technician-license",
+   "sources": [
+    "https://www.mass.gov/how-to/apply-for-a-pharmacy-technician-license"
+   ],
+   "gaps": "other qualifying pathways, trainee license and renewal not confirmed on an official page"
+  },
+  "MD": {
+   "name": "Maryland",
+   "agency": "Maryland Board of Pharmacy",
+   "official_page": "https://health.maryland.gov/pharmacy/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": "One way to qualify: the Board takes applications from nationally certified and non-certified applicants",
+   "requirements": "Apply as a nationally certified, non-certified or reciprocity applicant; registration rules are in COMAR 10.34.34.04.",
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://health.maryland.gov/pharmacy/Pages/Technicians.aspx",
+   "sources": [
+    "https://health.maryland.gov/pharmacy/Pages/Technicians.aspx"
+   ],
+   "gaps": "age, education, training hours, renewal and CE not confirmed on an official page"
+  },
+  "ME": {
+   "name": "Maine",
+   "agency": "Maine Board of Pharmacy",
+   "official_page": "https://www.maine.gov/pfr/professionallicensing/professions/board-pharmacy",
+   "credential": null,
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": null,
+   "sources": [
+    "https://www.maine.gov/pfr/professionallicensing/professions/board-pharmacy"
+   ],
+   "gaps": "the Board page does not describe a technician credential; Maine's technician license rules not confirmed on an official page"
+  },
+  "MI": {
+   "name": "Michigan",
+   "agency": "Michigan Board of Pharmacy (LARA Bureau of Professional Licensing)",
+   "official_page": "https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/pharmacy",
+   "credential": "Pharmacy technician license",
+   "national_cert": null,
+   "requirements": "Qualify through a Board-approved training program or examination (the Board publishes the approved list).",
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/pharmacy",
+   "sources": [
+    "https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/pharmacy"
+   ],
+   "gaps": "whether PTCB or NHA alone qualifies, education and renewal not confirmed on an official page"
+  },
+  "MN": {
+   "name": "Minnesota",
+   "agency": "Minnesota Board of Pharmacy",
+   "official_page": "https://mn.gov/boards/pharmacy/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": "Not required; PTCB or NHA ExCPT certification counts as the required training",
+   "requirements": "At least 18 with a high school diploma or equivalent. Finish training within 12 months of getting your registration number.",
+   "renewal": "Every year (renew before December 1; expires December 31)",
+   "fee": null,
+   "tech_page": "https://mn.gov/boards/pharmacy/licenseregistration/newtechnician.jsp",
+   "sources": [
+    "https://mn.gov/boards/pharmacy/licenseregistration/newtechnician.jsp"
+   ],
+   "gaps": null
+  },
+  "MO": {
+   "name": "Missouri",
+   "agency": "Missouri Board of Pharmacy",
+   "official_page": "https://pr.mo.gov/pharmacists.asp",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": "Apply through the MOPRO online licensing portal.",
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://pr.mo.gov/pharmacists-technicians.asp",
+   "sources": [
+    "https://pr.mo.gov/pharmacists-technicians.asp"
+   ],
+   "gaps": "requirements, certification and renewal not stated on the official page"
+  },
+  "MS": {
+   "name": "Mississippi",
+   "agency": "Mississippi Board of Pharmacy",
+   "official_page": "https://mbp.ms.gov/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": "Not required by the Board (employers may require it)",
+   "requirements": "At least 18 with a high school diploma or equivalent.",
+   "renewal": "Renew online through the Board's Licensure Gateway",
+   "fee": null,
+   "tech_page": "https://mbp.ms.gov/licensing/pharmacy-technicians",
+   "sources": [
+    "https://mbp.ms.gov/licensing/pharmacy-technicians"
+   ],
+   "gaps": null
+  },
+  "MT": {
+   "name": "Montana",
+   "agency": "Montana Board of Pharmacy",
+   "official_page": "https://boards.bsd.dli.mt.gov/pharmacy/",
+   "credential": "Certified pharmacy technician license (provisional license first)",
+   "national_cert": "Required: pass PTCB, ExCPT or another Board-approved certification exam",
+   "requirements": "High school diploma or equivalent. A provisional license lasts 12 months and requires employment at a Montana pharmacy; report a passing exam within that time.",
+   "renewal": "Every year (May 2 to June 30)",
+   "fee": null,
+   "tech_page": "https://boards.bsd.dli.mt.gov/pharmacy/license-information/pharmacy-technician",
+   "sources": [
+    "https://boards.bsd.dli.mt.gov/pharmacy/license-information/pharmacy-technician"
+   ],
+   "gaps": null
+  },
+  "NC": {
+   "name": "North Carolina",
+   "agency": "North Carolina Board of Pharmacy",
+   "official_page": "https://www.ncbop.org/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": "Not required; PTCB or ExCPT certified technicians are treated as having met the training requirement",
+   "requirements": "Non-certified technicians need a high school diploma or equivalent, finish the pharmacy's training within 180 days, and register within 30 days of finishing it.",
+   "renewal": "Every year (renewals open November 1)",
+   "fee": null,
+   "tech_page": "https://www.ncbop.org/pharmacy-technicians.html",
+   "sources": [
+    "https://www.ncbop.org/pharmacy-technicians.html"
+   ],
+   "gaps": null
+  },
+  "ND": {
+   "name": "North Dakota",
+   "agency": "North Dakota State Board of Pharmacy",
+   "official_page": "https://www.nodakpharmacy.com/",
+   "credential": "Pharmacy technician registration (technician in training registration first)",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.nodakpharmacy.com/renew/tech/",
+   "sources": [
+    "https://www.nodakpharmacy.com/"
+   ],
+   "gaps": "training and certification rule (N.D. Admin. Code 61-02-07.1-07) not summarized on the official page"
+  },
+  "NE": {
+   "name": "Nebraska",
+   "agency": "Nebraska DHHS Licensure Unit (Board of Pharmacy)",
+   "official_page": "https://dhhs.ne.gov/licensure/Pages/Pharmacy.aspx",
+   "credential": "Pharmacy technician registration",
+   "national_cert": "Required within a year of registering (for technicians employed on or after January 1, 2016)",
+   "requirements": "At least 18 and a high school graduate or equivalent.",
+   "renewal": "Every 2 years (January 1 of odd-numbered years)",
+   "fee": null,
+   "tech_page": "https://dhhs.ne.gov/licensure/pages/pharmacy-technician.aspx",
+   "sources": [
+    "https://dhhs.ne.gov/licensure/pages/pharmacy-technician.aspx"
+   ],
+   "gaps": null
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "agency": "New Hampshire Board of Pharmacy (Office of Professional Licensure and Certification)",
+   "official_page": "https://www.oplc.nh.gov/board-pharmacy",
+   "credential": "Registered, certified or advanced pharmacy technician",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.oplc.nh.gov/board-pharmacy",
+   "sources": [
+    "https://www.oplc.nh.gov/board-pharmacy"
+   ],
+   "gaps": "which tier needs national certification, age and renewal not stated on the official page"
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "agency": "New Jersey Board of Pharmacy (Division of Consumer Affairs)",
+   "official_page": "https://www.njconsumeraffairs.gov/phar/Pages/default.aspx",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": null,
+   "sources": [
+    "https://www.njconsumeraffairs.gov/phar/Pages/default.aspx"
+   ],
+   "gaps": "technician registration details not found on an official page that could be opened"
+  },
+  "NM": {
+   "name": "New Mexico",
+   "agency": "New Mexico Board of Pharmacy (Regulation and Licensing Department)",
+   "official_page": "https://www.rld.nm.gov/boards-and-commissions/individual-boards-and-commissions/pharmacy/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": null,
+   "sources": [
+    "https://www.rld.nm.gov/boards-and-commissions/individual-boards-and-commissions/pharmacy/"
+   ],
+   "gaps": "national certification within one year (secondary sources) not confirmed on an official page"
+  },
+  "NV": {
+   "name": "Nevada",
+   "agency": "Nevada State Board of Pharmacy",
+   "official_page": "https://bop.nv.gov/",
+   "credential": "Pharmaceutical technician registration (pharmaceutical technician in training registration also offered)",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.bop.nv.gov/applications-services/",
+   "sources": [
+    "https://bop.nv.gov/"
+   ],
+   "gaps": "credential names, age, education and renewal from secondary sources only; not stated on the Board home page"
+  },
+  "NY": {
+   "name": "New York",
+   "agency": "New York State Board of Pharmacy (NYSED Office of the Professions)",
+   "official_page": "https://www.op.nysed.gov/professions/pharmacy",
+   "credential": "Registered pharmacy technician license",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.op.nysed.gov/professions/registered-pharmacy-technicians/license-requirements",
+   "sources": [
+    "https://www.op.nysed.gov/professions/registered-pharmacy-technicians/license-requirements"
+   ],
+   "gaps": "the NYSED site could not be opened; settings covered, certification rule and renewal not confirmed"
+  },
+  "OH": {
+   "name": "Ohio",
+   "agency": "Ohio State Board of Pharmacy",
+   "official_page": "https://www.pharmacy.ohio.gov/",
+   "credential": "Technician trainee, registered pharmacy technician or certified pharmacy technician",
+   "national_cert": "Needed for the certified technician registration only",
+   "requirements": "Pick the registration category that fits: trainee, registered or certified.",
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.pharmacy.ohio.gov/Licensing/Techs/Apply",
+   "sources": [
+    "https://www.pharmacy.ohio.gov/Licensing/Techs/Apply"
+   ],
+   "gaps": "age, education, trainee time limit and renewal cycle not stated on the official page; certified tier needing PTCB or ExCPT from secondary sources"
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "agency": "Oklahoma State Board of Pharmacy",
+   "official_page": "https://oklahoma.gov/pharmacy.html",
+   "credential": "Pharmacy technician permit",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": "Every year (permits expire on the last day of your birth month)",
+   "fee": null,
+   "tech_page": "https://oklahoma.gov/pharmacy/licensees-applications/forms-applications/technicians.html",
+   "sources": [
+    "https://oklahoma.gov/pharmacy/licensees-applications/forms-applications/technicians.html"
+   ],
+   "gaps": "education requirement and certification rule not stated on the official page"
+  },
+  "OR": {
+   "name": "Oregon",
+   "agency": "Oregon Board of Pharmacy",
+   "official_page": "https://www.oregon.gov/pharmacy/",
+   "credential": "Pharmacy technician license or certified Oregon pharmacy technician license",
+   "national_cert": "Needed for the certified Oregon pharmacy technician license (PTCB or NHA), not for the pharmacy technician license",
+   "requirements": "At least 18 and finished high school or equivalent.",
+   "renewal": "Pharmacy technician licenses expire June 30 of even-numbered years",
+   "fee": null,
+   "tech_page": "https://www.oregon.gov/pharmacy/Pages/Pharmacy-Technician-.aspx",
+   "sources": [
+    "https://www.oregon.gov/pharmacy/Pages/Pharmacy-Technician-.aspx"
+   ],
+   "gaps": null
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "agency": "Pennsylvania State Board of Pharmacy",
+   "official_page": "https://www.pa.gov/agencies/dos/department-and-offices/bpoa/boards-commissions/pharmacy",
+   "credential": "Pharmacy technician registration (pharmacy technician trainee registration also offered)",
+   "national_cert": null,
+   "requirements": "Pennsylvania's technician registration is new: technicians had to register with the Board by June 28, 2026.",
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.pa.gov/agencies/dos/department-and-offices/bpoa/boards-commissions/pharmacy/pharmacy-technician-registration-snapshot",
+   "sources": [
+    "https://www.pa.gov/agencies/dos/department-and-offices/bpoa/boards-commissions/pharmacy"
+   ],
+   "gaps": "age, education, approved-program rule and renewal not summarized on the official page"
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "agency": "Rhode Island Board of Pharmacy (Department of Health)",
+   "official_page": "https://health.ri.gov/licensing/pharmacy",
+   "credential": "Pharmacy technician license (Pharmacy Technician II for nationally certified technicians)",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": "Every 2 years (expires December 31 of even-numbered years); Pharmacy Technician II needs 10 hours of CE a year",
+   "fee": "$25 renewal",
+   "tech_page": "https://health.ri.gov/licensing/pharmacy",
+   "sources": [
+    "https://health.ri.gov/licensing/pharmacy"
+   ],
+   "gaps": "age, education and the Tech I versus Tech II certification rule not confirmed on the official page"
+  },
+  "SC": {
+   "name": "South Carolina",
+   "agency": "South Carolina Board of Pharmacy (Department of Labor, Licensing and Regulation)",
+   "official_page": "https://llr.sc.gov/bop/",
+   "credential": "Pharmacy technician registration or state-certified pharmacy technician registration",
+   "national_cert": null,
+   "requirements": "You need an active South Carolina technician registration (or the state-certified registration) to work in a pharmacy.",
+   "renewal": "Renewed every year",
+   "fee": null,
+   "tech_page": "https://llr.sc.gov/bop/techs.aspx",
+   "sources": [
+    "https://llr.sc.gov/bop/techs.aspx"
+   ],
+   "gaps": "national certification for the state-certified tier from secondary sources only"
+  },
+  "SD": {
+   "name": "South Dakota",
+   "agency": "South Dakota Board of Pharmacy",
+   "official_page": "https://doh.sd.gov/licensing-and-records/boards/pharmacy/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": "At least 16.",
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://doh.sd.gov/licensing-and-records/boards/pharmacy/licensing-requirements/pharmacy-technicians/",
+   "sources": [
+    "https://doh.sd.gov/licensing-and-records/boards/pharmacy/licensing-requirements/pharmacy-technicians/"
+   ],
+   "gaps": "renewal cycle not stated on the official page"
+  },
+  "TN": {
+   "name": "Tennessee",
+   "agency": "Tennessee Board of Pharmacy",
+   "official_page": "https://www.tn.gov/health/health-program-areas/health-professional-boards/pharmacy-board.html",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": null,
+   "sources": [
+    "https://www.tn.gov/health/health-program-areas/health-professional-boards/pharmacy-board.html"
+   ],
+   "gaps": "technician registration details not on the Board page that could be opened"
+  },
+  "TX": {
+   "name": "Texas",
+   "agency": "Texas State Board of Pharmacy",
+   "official_page": "https://www.pharmacy.texas.gov/",
+   "credential": "Pharmacy technician registration (pharmacy technician trainee registration first if not certified)",
+   "national_cert": "Required for the technician registration: PTCB or NHA ExCPT certification",
+   "requirements": "Without certification you register as a technician trainee, then upgrade once you pass PTCB or ExCPT.",
+   "renewal": "Every 2 years, with required CE",
+   "fee": null,
+   "tech_page": "https://www.pharmacy.texas.gov/applicants/tech-and-trainee.asp",
+   "sources": [
+    "https://www.pharmacy.texas.gov/applicants/tech-and-trainee.asp"
+   ],
+   "gaps": "trainee time limit and education rule not stated on the official page"
+  },
+  "UT": {
+   "name": "Utah",
+   "agency": "Utah Division of Professional Licensing (Board of Pharmacy)",
+   "official_page": "https://commerce.utah.gov/dopl/pharmacy/",
+   "credential": "Pharmacy technician license (pharmacy technician trainee license first)",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": null,
+   "sources": [
+    "https://commerce.utah.gov/dopl/pharmacy/apply-for-a-license/pharmacist/"
+   ],
+   "gaps": "training hours, PTCB or NHA requirement and renewal from secondary sources only"
+  },
+  "VA": {
+   "name": "Virginia",
+   "agency": "Virginia Board of Pharmacy (Department of Health Professions)",
+   "official_page": "https://www.dhp.virginia.gov/Boards/Pharmacy/",
+   "credential": "Pharmacy technician registration",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.dhp.virginia.gov/Boards/Pharmacy/PractitionerResources/ContinuingEducation/PharmacyTechnician/",
+   "sources": [
+    "https://www.dhp.virginia.gov/Boards/Pharmacy/"
+   ],
+   "gaps": "training program and PTCE or ExCPT requirement from secondary sources only"
+  },
+  "VT": {
+   "name": "Vermont",
+   "agency": "Vermont Board of Pharmacy (Office of Professional Regulation)",
+   "official_page": "https://sos.vermont.gov/pharmacy/",
+   "credential": "Pharmacy technician registration (pharmacy technician trainee also offered)",
+   "national_cert": null,
+   "requirements": null,
+   "renewal": null,
+   "fee": null,
+   "tech_page": null,
+   "sources": [
+    "https://sos.vermont.gov/pharmacy/"
+   ],
+   "gaps": "technician details not on the Board page that could be opened; training-or-certification pathways from secondary sources only"
+  },
+  "WA": {
+   "name": "Washington",
+   "agency": "Washington Pharmacy Quality Assurance Commission (Department of Health)",
+   "official_page": "https://doh.wa.gov/licenses-permits-and-certificates/professions-new-renew-or-update/pharmacy-professions",
+   "credential": "Pharmacy technician certification (state)",
+   "national_cert": "Required: proof of passing a national pharmacy technician certification exam",
+   "requirements": "Finish a Commission-approved technician training program plus eight hours of pharmacy law study.",
+   "renewal": "Every 2 years, on or before your birthday; CE required",
+   "fee": "$140 renewal",
+   "tech_page": "https://doh.wa.gov/licenses-permits-and-certificates/professions-new-renew-or-update/pharmacy-professions/licensing-information",
+   "sources": [
+    "https://doh.wa.gov/licenses-permits-and-certificates/professions-new-renew-or-update/pharmacy-professions/licensing-information"
+   ],
+   "gaps": null
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "agency": "Wisconsin Pharmacy Examining Board (Department of Safety and Professional Services)",
+   "official_page": "https://dsps.wi.gov/Pages/Professions/Pharmacist/Default.aspx",
+   "credential": "Pharmacy technician (state credential)",
+   "national_cert": "Not required; only technicians who give vaccines need PTCB or NHA certification",
+   "requirements": null,
+   "renewal": "Renew online; no continuing education requirement",
+   "fee": null,
+   "tech_page": "https://dsps.wi.gov/Pages/Professions/PharmacyTech/Default.aspx",
+   "sources": [
+    "https://dsps.wi.gov/Pages/Professions/PharmacyTech/Default.aspx"
+   ],
+   "gaps": "age, education and renewal date not stated on the official page"
+  },
+  "WV": {
+   "name": "West Virginia",
+   "agency": "West Virginia Board of Pharmacy",
+   "official_page": "https://www.wvbop.com/",
+   "credential": "Pharmacy technician registration (trainee registration first)",
+   "national_cert": "Required: PTCB or ExCPT national certification",
+   "requirements": "High school diploma or GED and an approved pharmacy technician training program, plus national certification (or registration in another state and West Virginia residence).",
+   "renewal": null,
+   "fee": null,
+   "tech_page": "https://www.wvbop.com/practitioners/pharmtechs/index.asp",
+   "sources": [
+    "https://www.wvbop.com/practitioners/pharmtechs/index.asp"
+   ],
+   "gaps": "renewal date and CE not stated on the technician page"
+  },
+  "WY": {
+   "name": "Wyoming",
+   "agency": "Wyoming State Board of Pharmacy",
+   "official_page": "https://pharmacyboard.wyo.gov/",
+   "credential": "Pharmacy technician license (pharmacy technician-in-training permit first)",
+   "national_cert": "Required for the technician license: current PTCB or ExCPT certification",
+   "requirements": "A training permit lasts two years and covers only the sponsoring pharmacy.",
+   "renewal": "10 hours of ACPE-accredited CE to renew",
+   "fee": null,
+   "tech_page": "https://pharmacyboard.wyo.gov/licensing/pharmacy-technician",
+   "sources": [
+    "https://pharmacyboard.wyo.gov/licensing/pharmacy-technician"
+   ],
+   "gaps": null
+  }
+ }
+}

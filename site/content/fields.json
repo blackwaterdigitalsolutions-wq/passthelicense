@@ -402,6 +402,19 @@
       "live": true,
       "_note": "Setup #1461, master #1458. One national test; each state's MLO licensing facts (agency, state PE and CE hours) come from mlo_exams.json (research #1460). Pages built from the family come with the site section #1480.",
       "desc": "Practice for the one national SAFE MLO test, plus your state's MLO licensing and education rules."
+    },
+    {
+      "slug": "pharmacy-technician",
+      "field": "healthcare",
+      "name": "Pharmacy Technician (PTCB)",
+      "short": "Pharmacy Tech",
+      "exams": [
+        "ptcb-ptce"
+      ],
+      "state_facts": "ptcb_exams.json",
+      "live": true,
+      "_note": "#1612, follow-up to PTCB launch #1535. One national exam (PTCE); each state's technician registration or license rules come from ptcb_exams.json.",
+      "desc": "Practice for the national PTCB exam (PTCE), plus what your state requires to work as a pharmacy technician."
     }
   ]
 }
