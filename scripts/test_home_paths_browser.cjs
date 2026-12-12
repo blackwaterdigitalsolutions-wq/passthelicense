@@ -19,7 +19,7 @@ const tab=p=>p.evaluate(()=>(document.querySelector('[data-sample-tab][aria-pres
   // career path tiles
   await page.goto(origin+'/');
   const cards=await page.$$eval('.home-paths .hpath',as=>as.map(a=>({href:a.getAttribute('href'),h:a.querySelector('.hpath-h').textContent})));
-  assert.deepEqual(cards.map(c=>c.h),['Sell insurance','Become a financial advisor','Become an investment adviser','Sell real estate','Become a loan officer']);
+  assert.deepEqual(cards.map(c=>c.h),['Sell insurance','Become a financial advisor','Become an investment adviser','Sell real estate','Become a loan officer','Become a pharmacy tech']);  // pharmacy tech: PTCB launch #1535
   cards.forEach(c=>assert.match(c.href,/^\/paths\/[a-z-]+$/,c.h));
   assert.equal(await page.locator('.home-paths .dir-note').count(),0);  // no path is still "coming later"
   assert.equal(await page.locator('nav.main a',{hasText:'Paths'}).getAttribute('href'),'/paths/');

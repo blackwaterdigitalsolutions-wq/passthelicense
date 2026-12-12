@@ -329,8 +329,8 @@ def cmd_publish(a):
 
 
 def cmd_reopen(a):
-    if a.flag not in ngn_items.GUIDELINE_FLAGS:
-        sys.exit(f'unknown guideline flag {a.flag}; one of {", ".join(ngn_items.GUIDELINE_FLAGS)}')
+    if a.flag not in ngn_items.GUIDELINE_FLAGS and not ngn_items.DAILYMED_FLAG.fullmatch(a.flag):
+        sys.exit(f'unknown guideline flag {a.flag}; one of {", ".join(ngn_items.GUIDELINE_FLAGS)} or DAILYMED:<drug>')
     items, cases = read_bank()
     n = 0
     for o in items + cases:

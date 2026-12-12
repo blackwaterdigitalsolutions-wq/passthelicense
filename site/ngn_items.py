@@ -18,7 +18,7 @@ An item is a JSON object with exactly these keys (no others, so a typo fails ins
     difficulty         1-5 (author's estimate; seeds the adaptive phase #1607)
     bloom_level        apply / analyze / evaluate / create (the exam tests application or higher)
     item_type          one of TYPES
-    is_trend           true for a trend item (standalone, any type but bowtie, with an exhibit)
+    is_trend           true for a trend item (standalone, any type but bowtie, exhibit with 3+ time points)
     stem, instructions the question and its how-to-answer line ("Select all that apply.")
     exhibit_refs       case items: [{"tab": name, "version": n}], the client record tab versions it shows
     exhibit            standalone items only, optional ({"tabs": [...]}, required for trend items)
@@ -35,7 +35,7 @@ An item is a JSON object with exactly these keys (no others, so a typo fails ins
                        and teaching point (dose, lab range, threshold, timing) that is not scenario data
     status             draft / fact_checked / published / retired; only published items reach the site
     author_id, checked_by, checked_date   checked_* are set from fact_checked on (YYYY-MM-DD)
-    guideline_flags    subset of GUIDELINE_FLAGS: the guidelines the item depends on (re-review trigger)
+    guideline_flags    GUIDELINE_FLAGS and DAILYMED:<drug>: the guidelines and labels it depends on (re-review trigger)
 
 A case study:
 
@@ -77,7 +77,9 @@ BLOOM = ('apply', 'analyze', 'evaluate', 'create')
 STATUSES = ('draft', 'fact_checked', 'published', 'retired')
 # Guideline register (docs/workflow/nclex.md): when one changes, every item carrying its flag goes back to draft
 # (python3 scripts/nclex.py reopen <FLAG>).
-GUIDELINE_FLAGS = ('AHA2025', 'SSC2026', 'ADA2026', 'AHA_BP2025', 'TJC_NPG2026')
+GUIDELINE_FLAGS = ('AHA2025', 'AHA_BP2025', 'ADA2026', 'SSC2026', 'TJC_NPG2026', 'CDC_ISOLATION', 'NCSBN_2026_PLAN')
+# A drug fact also carries DAILYMED:<generic name> (docs/workflow/nclex.md section 8), e.g. DAILYMED:furosemide.
+DAILYMED_FLAG = re.compile(r'DAILYMED:[a-z][a-z0-9-]*(?: [a-z0-9-]+)*')
 
 TYPES = ('mc', 'sata', 'select_n', 'mr_grouping', 'matrix_mc', 'matrix_mr', 'dropdown_cloze', 'dropdown_table',
          'dropdown_rationale', 'dnd_cloze', 'dnd_rationale', 'highlight_text', 'highlight_table', 'bowtie',
@@ -202,13 +204,12 @@ def _slot_key(key, names, layout, errs, tag, kind):
 
 
 def _pairs(key, names, errs, tag):
-    """Rationale items: a dyad (2 slots, 1 pair) or triad (3 slots, 2 pairs sharing the cause slot)."""
+    """Rationale items: a dyad (2 slots, 1 pair: cause and effect). Triads are not authored (#1562)."""
     pairs = key.get('pairs')
     if (not isinstance(pairs, list) or len(pairs) != len(names) - 1 or
             any(not isinstance(p, list) or len(p) != 2 or not set(p) <= set(names) or p[0] == p[1] for p in pairs) or
             {s for p in pairs for s in p} != set(names) or len({p[0] for p in pairs}) != 1):
-        errs.append(f'{tag}: key.pairs must be [[cause, effect]] for a dyad or [[cause, effect1], [cause, effect2]] '
-                    'for a triad, using every slot')
+        errs.append(f'{tag}: key.pairs must be [[cause, effect]] using both slots (dyads only)')
         return 0
     return len(pairs)
 
@@ -220,12 +221,12 @@ def _check_type(it, errs, tag):
         errs.append(f'{tag}: layout and key must be objects')
         return None
     if t == 'mc':
-        ids = _opts(lay, 'options', 3, 6, errs, tag)
+        ids = _opts(lay, 'options', 4, 4, errs, tag)  # style guide section 7: 4 options, 1 key
         if ids and key.get('correct') not in ids:
             errs.append(f'{tag}: key.correct must be one option id')
         return ('zero_one',), 'item', 1, ids
     if t in ('sata', 'select_n'):
-        ids = _opts(lay, 'options', 5, 10, errs, tag)
+        ids = _opts(lay, 'options', 5 if t == 'sata' else 6, 10, errs, tag)  # select N: 6-10 options
         corr = key.get('correct')
         if not isinstance(corr, list) or not corr or len(set(corr)) != len(corr) or not set(corr) <= set(ids):
             errs.append(f'{tag}: key.correct must be a list of distinct option ids')
@@ -249,7 +250,7 @@ def _check_type(it, errs, tag):
                 errs.append(f'{tag}: each group is {{"id", "label", "options"}}')
                 return None
             gids.append(g['id'])
-            gopts = _opts(g, 'options', 2, 6, errs, tag)
+            gopts = _opts(g, 'options', 2, 4, errs, tag)
             ids += gopts
             k = corr.get(g['id'])
             if not isinstance(k, list) or not k or len(set(k)) != len(k) or not set(k) <= set(gopts):
@@ -260,8 +261,9 @@ def _check_type(it, errs, tag):
             errs.append(f'{tag}: key.correct must have exactly one entry per group')
         return ('plus_minus',), 'group', total, ids + gids
     if t in ('matrix_mc', 'matrix_mr'):
-        rows = _opts(lay, 'rows', 2, 10, errs, tag)
-        cols = _opts(lay, 'columns', 2, 5, errs, tag)
+        mc = t == 'matrix_mc'  # style guide: matrix MC 3-7 rows, 2-4 columns
+        rows = _opts(lay, 'rows', 3 if mc else 2, 7 if mc else 10, errs, tag)
+        cols = _opts(lay, 'columns', 2, 4 if mc else 5, errs, tag)
         corr = key.get('correct')
         if not rows or not cols or not isinstance(corr, dict):
             errs.append(f'{tag}: matrix items need rows, columns and key.correct')
@@ -286,7 +288,8 @@ def _check_type(it, errs, tag):
         if (t == 'dropdown_table') != ('table' in lay):
             errs.append(f'{tag}: dropdown_table (and only it) uses layout.table')
             return None
-        lo, hi = (2, 3) if t.endswith('rationale') else ((2, 10) if t == 'dropdown_table' else (1, 5))
+        # Rationale items are dyads only: triad scoring is not published (style guide section 7, #1562).
+        lo, hi = (2, 2) if t.endswith('rationale') else (1, 5)  # section 7: 1-5 drop-downs or targets
         names, ids = _slot_layout(lay, errs, tag, lo, hi, kind)
         if not names or not ids:
             return None
@@ -313,9 +316,9 @@ def _check_type(it, errs, tag):
                 return None
             ids = [r['id'] for r in rows]
         corr = key.get('correct')
-        if len(ids) < 4 or not isinstance(corr, list) or not corr or len(set(corr)) != len(corr) or \
+        if not 6 <= len(ids) <= 15 or not isinstance(corr, list) or not corr or len(set(corr)) != len(corr) or \
                 not set(corr) <= set(ids) or len(corr) >= len(ids):
-            errs.append(f'{tag}: highlight needs 4+ selectable parts and 1+ keys (fewer than the parts)')
+            errs.append(f'{tag}: highlight needs 6-15 selectable parts and 1+ keys (fewer than the parts)')
             return None
         return ('plus_minus', 'zero_one'), 'item', len(corr), ids
     if t == 'bowtie':
@@ -407,6 +410,20 @@ def _check_tabs(tabs, errs, tag):
     return {(name, v) for name, vs in seen.items() for v in vs}
 
 
+def _time_points(tabs):
+    """The most time points any one tab shows: timed entries, or rows of a table."""
+    best = 0
+    for t in tabs if isinstance(tabs, list) else []:
+        ents = t.get('entries') if isinstance(t, dict) else None
+        if not isinstance(ents, list):
+            continue
+        timed = len({e.get('time') for e in ents if isinstance(e, dict) and e.get('time')})
+        rows = max([len(e['table'].get('rows') or []) for e in ents if isinstance(e, dict) and
+                    isinstance(e.get('table'), dict)] or [0])
+        best = max(best, timed, rows)
+    return best
+
+
 def _scenario_text(it, case=None):
     """Everything the candidate is shown about the client: numbers here are scenario data, not claims."""
     parts = [it.get('stem'), it.get('layout'), it.get('exhibit')]
@@ -469,8 +486,9 @@ def _refs(obj, errs, tag):
 
 def _flags(obj, errs, tag):
     fl = obj.get('guideline_flags')
-    if not isinstance(fl, list) or not set(fl) <= set(GUIDELINE_FLAGS) or len(set(fl)) != len(fl):
-        errs.append(f'{tag}: guideline_flags must be a list from {", ".join(GUIDELINE_FLAGS)}')
+    if (not isinstance(fl, list) or len(set(map(str, fl))) != len(fl) or
+            any(f not in GUIDELINE_FLAGS and not (isinstance(f, str) and DAILYMED_FLAG.fullmatch(f)) for f in fl)):
+        errs.append(f'{tag}: guideline_flags must be a list from {", ".join(GUIDELINE_FLAGS)} or DAILYMED:<drug>')
 
 
 def expected_ui(it):
@@ -537,6 +555,8 @@ def check_item(it):
                 errs.append(f'{tag}: exhibit is {{"tabs": [...]}}')
             else:
                 _check_tabs(ex['tabs'], errs, tag)
+                if it['is_trend'] and _time_points(ex['tabs']) < 3:
+                    errs.append(f'{tag}: a trend item shows data over at least 3 time points')
         elif it['is_trend']:
             errs.append(f'{tag}: a trend item needs an exhibit with the data over time')
     if not isinstance(it['is_trend'], bool) or (it['is_trend'] and t == 'bowtie'):

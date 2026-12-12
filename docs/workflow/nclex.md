@@ -1,16 +1,216 @@
-# NCLEX-RN and NCLEX-PN pipeline
+# NCLEX pipeline and style guide
 
-Setup #1563; master plan #1560. Research: `docs/nclex-research.md`. The style guide, scope rules, house tables
-and guideline register come with #1562 and go in the sections marked below.
+Master plan #1560. Research: `docs/nclex-research.md` (verified 2026-12-12, #1562). Setup: #1563
+(field, banks, validator). This file covers how NCLEX content is written, sourced and checked. Read
+it in full before any NCLEX content PR. File names, the item schema and the status
+commands are in section 8 (setup #1563); the validator enforces the authoring limits in section 7.
 
-Two national exams under the Healthcare field (name-only byline, #1123), both hidden (`"live": false`) until
-their launches (#1605 RN, #1606 PN): `nclex-rn` (prefix `RN`) and `nclex-pn` (prefix `PN`) in
-`site/content/fields.json`. They set `"engine": "ngn"`: Next Generation NCLEX items are nested, so their banks
-are JSON, not the flat CSVs other exams use, and the multiple-choice exam page is not built for them. The NGN
-pages come with the engine issues (#1564-#1570) and the site section (#1604); until then the registry refuses
-`"live": true` for an ngn exam.
+Two exams on one item bank: NCLEX-RN and NCLEX-PN. Field: Healthcare (name-only byline). Both stay
+hidden until their launch issues (#1605 RN, #1606 PN).
 
-## The exam (registry facts)
+## 1. Accuracy process (Trevor, 2026-12-12)
+
+No licensed nurse reviews this content. Trevor chose that knowingly, so the process below has to
+catch errors on its own. It is stricter than the insurance rules, and it applies to every item, case
+study, card, cheat sheet and page fact.
+
+1. **Primary sources only.** Clinical facts come from the governing source:
+   - a current guideline document (AHA, ADA, Surviving Sepsis Campaign, CDC, Joint Commission, ACOG,
+     AAP and so on), read in the guideline itself or the publisher's official summary;
+   - FDA labeling on DailyMed for drug facts (indications, doses, adverse effects, boxed warnings,
+     antidotes);
+   - NCSBN files for exam facts, scope and delegation (test plans, Candidate Bulletin, NCSBN
+     delegation guidelines);
+   - government health agencies (CDC, NIH/MedlinePlus, FDA, CMS) for public-health facts;
+   - a named nursing or medical text by edition and chapter, when the fact is stable textbook content.
+
+   Never prep sites (UWorld, Archer, Kaplan, Nurseslabs and the like), Quizlet, blogs, forums,
+   Wikipedia or AI summaries. They can point you to a primary source; they are never the source.
+2. **Numbers get two checks.** Every dose, lab value, vital sign threshold, timing, rate or percentage
+   cites its source. A number taken straight from the governing guideline or drug label needs only
+   that source. Any other number needs two independent primary sources that agree.
+3. **No "Secondary" facts.** Unlike state insurance law, an NCLEX fact that cannot be verified from a
+   primary source is not used. No `Secondary - ...` rows, no exceptions.
+4. **Avoid practice that varies.** Where facilities, texts or guidelines disagree (lab ranges, some
+   procedures, local policy), either the stem supplies the range or policy, or the item is not
+   written. Section 6 covers lab values.
+5. **Respect the do-not-use list.** Anything marked **[U]** in `docs/nclex-research.md` or listed in
+   section 9 of that file is off limits until it is verified there.
+6. **Claude self-check before every PR.** Re-read each item against its cited source: the key, every
+   distractor, every number, the rationale for every option, scope (RN vs PN), and the scoring setup.
+   Paste the checklist in section 9 into the PR body, filled in.
+7. **Muse fact-check on every content PR**, against the cited sources, before merge. Not just format:
+   Muse opens the sources and checks the facts. A disputed item is removed from the PR, not argued; it
+   can come back in a later PR with better sourcing.
+8. **Status flow:** `draft` -> `fact_checked` (set when Muse's pass is done) -> `published`.
+   `retired` for pulled items. Only `published` items reach the site build.
+9. **After launch:** a "report an error" button on every question; Claude triages reports within 3
+   days; a confirmed error is set to `retired` at once (hidden), then fixed in a new PR and logged in
+   the public correction log.
+10. **Guideline changes:** the source watch (#1608) checks the sources monthly. When a guideline
+    changes, every item with that guideline flag goes back to `draft` until it is rechecked.
+
+## 2. What NCSBN's own item-writing tips say (paraphrased, test plans Appendix B)
+
+Both 2026 test plans include item-writing tips for educators. In our words:
+
+- An item has client data (a scenario or exhibits such as vital signs), a stem (a question or a
+  sentence to complete), one or more keys, and distractors.
+- Start from one nursing concept (a client needs category or an integrated process) and build the
+  client data and stem around it.
+- Write the key(s) to what an entry-level nurse should know.
+- List the common errors and misconceptions about the concept, and build the distractors from that
+  list.
+- Write a rationale that explains the keys and the distractors.
+
+Never copy test plan text, NCSBN sample items or NGN News example items into anything we publish. The
+test plans forbid commercial reproduction.
+
+## 3. House style for every item
+
+**Conventions (from the test plans):**
+- The client is an adult unless an age is given.
+- Ethnicity, culture and beliefs are the client's self-report ("the client, who identifies as...").
+- Settings: acute care, long-term care, rehabilitation, outpatient and community/home.
+- Terms: "client" (never "patient"), "order" for interventions, "prescription" for medications,
+  "primary health care provider" (never "doctor" or "physician" unless the role matters), "unlicensed
+  assistive personnel (UAP)"; PN items may say "assistive personnel".
+- Generic drug names only, lowercase (furosemide, not Lasix).
+- Doses written the safe way, per the Joint Commission Official "Do Not Use" List: no trailing zero
+  (5 mg, not 5.0 mg; lab results may show precision), always a leading zero (0.5 mg), "units" never
+  "U", "international units" never "IU", "daily" and "every other day" never Q.D. or Q.O.D., and
+  "morphine sulfate" or "magnesium sulfate" spelled out (never MS, MSO4 or MgSO4). Use "mcg", never
+  "ug" or the micro sign, and "mL", never "cc" (ISMP list, via the Wolters Kluwer January 2026
+  pocket card). Times on the 24-hour clock (0900, 1430), as NCSBN's examples do.
+  Sources: https://www.jointcommission.org:443/-/media/tjc/documents/resources/patient-safety-topics/patient-safety/do_not_use_list_9_14_18.pdf
+  and https://jointcommission.org/standards/standard-faqs/hospital-and-hospital-clinics/information-management-im/000001457
+- Plain ASCII everywhere. Write "less than" or "<", never special characters.
+
+**Stem:**
+- One clear clinical problem, at the application level or higher. No pure recall dressed as a
+  scenario.
+- Enough data to reason. If a lab value matters, give the value and, when it is near a boundary, the
+  reference range (section 6).
+- Positive wording. "Except" or "not" only when unavoidable, and then capitalized ("Which action
+  should the nurse NOT delegate?").
+- No "all of the above" or "none of the above".
+- Priority stems ("first", "priority", "most important") must have exactly one defensible answer, and
+  the rationale must name the framework that decides it.
+
+**Options:**
+- Parallel in length, grammar and level of detail. The key must not be the longest or most technical.
+- Plausible distractors built from real errors (wrong timing, wrong order, out of scope, unsafe but
+  tempting, right action for a different condition).
+- No word from the stem repeated only in the key; no absolutes ("always", "never") as giveaways.
+- Each option a single action or finding, not two joined by "and".
+
+**Rationales (every option, every item):**
+- Why the key is right, tied to the source.
+- Why each distractor is wrong: not just "incorrect", but what makes it unsafe, premature, out of
+  scope or irrelevant.
+- For priority items, name the framework (section 5).
+- One-line teaching point.
+- References: source name, edition or year, section or recommendation number, and URL where there is
+  one.
+
+## 4. RN vs PN scope
+
+The 2026 test plans use different verbs for the two roles. Items must match.
+
+| | NCLEX-RN items | NCLEX-PN items |
+|---|---|---|
+| Data | Assess, analyze, interpret | Collect data, monitor, recognize and report |
+| Planning | Develop and initiate the plan of care | Contribute to the plan of care |
+| Teaching | Provide and evaluate education | Reinforce education |
+| Interventions | Perform, titrate, initiate | Provide, assist with, perform within scope |
+| Others | Delegate to and supervise LPN/VN, UAP and other RNs; evaluate delegated tasks | Assign tasks to assistive personnel and monitor them |
+
+Rules:
+- A PN key never requires RN-only scope: independent comprehensive assessment, developing the plan of
+  care, initial teaching, evaluating the client's response to RN-level care.
+- A PN item about a change in condition is usually a "recognize and report" item: the right action is
+  to collect the data and report to the RN or primary health care provider, sometimes after an
+  immediate safety step.
+- Scope that varies by state (for example LPN IV push, LPN in charge roles) is not tested. Write
+  around it.
+- RN delegation items follow the five rights of delegation (right task, circumstance, person,
+  direction/communication, supervision/evaluation) and keep the RN accountable for supervision.
+- Direction to UAP in a key is specific and measurable: what, how much, how often, when to report.
+  "Ambulate the client in the hall" is weaker than a direction with distance, frequency and a start
+  time.
+- Tasks a key may not delegate to UAP: assessment, teaching, evaluation, care of an unstable client,
+  medication administration.
+
+## 5. Prioritization frameworks (name them in rationales)
+
+- Airway, then breathing, then circulation.
+- Maslow: physiological needs before safety, safety before psychosocial.
+- Acute or unstable before chronic or stable; unexpected findings before expected ones.
+- Safety and risk reduction: the action that prevents the most harm first.
+- Assess (RN) or collect data (PN) before acting when the data are not enough to act on.
+- Least restrictive and least invasive first.
+
+These are teaching frameworks, not NCSBN rules. An item must not hinge on a framework alone when the
+clinical facts point another way.
+
+## 6. Lab values
+
+House table: `site/content/nclex_labs.json`. For each test it holds the ABIM range (January 2026) and
+the NBME range, with their URLs, plus two derived numbers:
+
+- `clearly_low_below`: the lower of the two lower limits.
+- `clearly_high_above`: the higher of the two upper limits.
+
+Rules:
+1. An item may treat a value as abnormal without stating a range only if it is below
+   `clearly_low_below` or above `clearly_high_above`, so it is abnormal under both sources.
+2. Anything between the two sources' limits, or any test that is not in the table, needs the reference
+   range written in the stem or exhibit. Write it the way the exam does: "Potassium 5.4 mEq/L
+   (3.5-5.0 mEq/L)".
+3. Therapeutic drug levels (digoxin, lithium, phenytoin, vancomycin), INR goals and similar targets
+   are not in either table. Take them from the drug label or the governing guideline, and state them
+   in the stem.
+4. Values with sex-specific ranges (hemoglobin, hematocrit, creatinine) need the client's sex in the
+   stem.
+5. Cheat sheets and flashcards show both ranges, or the house rule, never a single "normal" number
+   that only one source supports.
+
+## 7. Item types and scoring (how to author them)
+
+Full catalog and the verified scoring rules: `docs/nclex-research.md` section 4. Authoring rules:
+
+| Type | Authoring rules |
+|---|---|
+| Multiple choice | 4 options, 1 key. |
+| SATA | 5-10 options, 1 or more keys; tell the candidate "Select all that apply". Scored +/-, floor 0. |
+| Select N | "Select N"; N keys exactly; 6-10 options. Scored 0/1 per pick; the UI blocks pick N+1. |
+| MR grouping | 2-5 groups (often body systems), each with 2-4 options and at least 1 key per group. +/- per group, floor 0 per group. |
+| Matrix MC | 3-7 rows, 2-4 columns, exactly one key per row. 0/1 per row. |
+| Matrix MR | Columns each need at least one key; a row may hold more than one key. +/- per column, floor 0 per column. |
+| Drop-down cloze / table | 1-5 drop-downs, 3-5 options each. 0/1 per drop-down. |
+| Drop-down or drag-and-drop rationale | Dyads only: "The client is at highest risk for [cause] as evidenced by [effect]". 1 point only if both are right. No triads (scoring not published). |
+| Drag-and-drop cloze | 1-5 targets; more tokens than targets (4-10). 0/1 per target. |
+| Highlight text / table | Predefined segments only (whole phrases or rows), 6-15 segments. Scored +/-, kept as a per-item setting (NCSBN has not published a rule). |
+| Bow-tie | 1 condition (from 4 options), 2 actions (from 5), 2 parameters (from 5). 5 points, 0/1 per target. Standalone only. |
+| Trend | Data over at least 3 time points in an exhibit, answered with any type except bow-tie. Standalone. |
+| Calculation | Numeric answer with units, rounding rule stated in the stem ("Round to the nearest tenth"). Exact match after rounding. Show the full working in the rationale. |
+| Ordered response | 4-6 steps, all must be placed. All-or-nothing. Only for sequences a primary source defines. |
+| Hot spot (image) | Not authored until the image renderer exists (#1567); low priority. |
+
+Case studies: six items in order, one per clinical judgment step (recognize cues, analyze cues,
+prioritize hypotheses, generate solutions, take action, evaluate outcomes). The client record has
+named tabs (Nurses' Notes, History and Physical, Vital Signs, Laboratory Results, Orders, and so on)
+with time-stamped entries; later items may add entries, and the stem says which entry to use. Mix
+formats across the six items. Every case states the setting and, for PN, keeps the LPN/VN in scope.
+
+## 8. Exams, files, schema and status (setup #1563)
+
+Both exams are `"engine": "ngn"` entries in `site/content/fields.json` (`nclex-rn`, prefix `RN`; `nclex-pn`,
+prefix `PN`). The multiple-choice exam page is not built for them, and the registry refuses `"live": true` until
+the NGN page exists (#1604). The code is the reference for every rule below: `site/ngn_items.py` (schema, used by
+the build and the scripts) and `scripts/nclex.py` (files, ID blocks, merge, duplicate scan, status commands).
+
+### The exam (registry facts)
 
 | | RN | PN |
 |---|---|---|
@@ -34,7 +234,7 @@ test plan midpoints (RN 9/7/5/5/5/8/6/7, PN 11/7/5/6/5/7/6/5). The build checks 
 | `RRP` | Reduction of Risk Potential | same |
 | `PA` | Physiological Adaptation | same |
 
-## Banks (identical copies in `question-bank/` and `site/data/`)
+### Banks (identical copies in `question-bank/` and `site/data/`)
 
 | Bank | File | Holds |
 |---|---|---|
@@ -44,7 +244,7 @@ test plan midpoints (RN 9/7/5/5/5/8/6/7, PN 11/7/5/6/5/7/6/5). The build checks 
 Only `published` items reach the site, plus `published` case studies whose six items are all published.
 The site build checks the whole bank every run, so a bad edit stops the build with a plain message.
 
-## Incoming files, branches and ID blocks
+### Incoming files, branches and ID blocks
 
 | Item | File in `incoming/` | Branch | IDs (batch N owns) |
 |---|---|---|---|
@@ -72,7 +272,7 @@ python3 scripts/ci_fixtures.py --changed-from origin/main   # after committing; 
 The watcher merges a file with `scripts/merge_wave.py` like any other batch: both bank copies, then
 `question-bank/waves-archive/`.
 
-## Item schema
+### Item schema
 
 The full field list is the docstring of `site/ngn_items.py` (the code is the reference; this table is the
 summary). Every item has exactly these keys, so a typo fails instead of being ignored.
@@ -88,7 +288,7 @@ summary). Every item has exactly these keys, so a typo fails instead of being ig
 | `difficulty` | 1-5 (author's estimate; seeds the adaptive phase #1607) |
 | `bloom_level` | `apply`, `analyze`, `evaluate` or `create` |
 | `item_type` | one of the 17 types below |
-| `is_trend` | trend items are standalone NGN items with an `exhibit` (any type but bow-tie) |
+| `is_trend` | trend items are standalone NGN items with an `exhibit` of 3+ time points (any type but bow-tie) |
 | `stem`, `instructions` | instructions required except for plain multiple choice |
 | `exhibit_refs` / `exhibit` | case items name the case tab versions they show; standalone items may carry their own `{"tabs": [...]}` |
 | `layout`, `key` | per type, below |
@@ -97,34 +297,35 @@ summary). Every item has exactly these keys, so a typo fails instead of being ig
 | `references` | 1+ `{"source", "detail", "url"}` (url https, optional) |
 | `number_sources` | `{"value", "refs"}` for every clinical number with a unit in the rationales or teaching point, unless it is scenario data the item shows |
 | `status`, `author_id`, `checked_by`, `checked_date` | status flow below |
-| `guideline_flags` | `AHA2025`, `SSC2026`, `ADA2026`, `AHA_BP2025`, `TJC_NPG2026` (register below) |
+| `guideline_flags` | `AHA2025`, `AHA_BP2025`, `ADA2026`, `SSC2026`, `TJC_NPG2026`, `CDC_ISOLATION`, `NCSBN_2026_PLAN`, and `DAILYMED:<drug>` for drug facts |
 
-### Types, layouts and scoring
+#### Types, layouts and scoring
 
 | `item_type` | Layout | Key | Model / unit / max | UI constraint |
 |---|---|---|---|---|
-| `mc` | `options` (3-6) | `correct`: id | zero_one / item / 1 | select 1 |
+| `mc` | `options` (exactly 4) | `correct`: id | zero_one / item / 1 | select 1 |
 | `sata` | `options` (5-10) | `correct`: [ids] | plus_minus / item / keys | at least 1 |
-| `select_n` | `options` (5-10), `select`: N | `correct`: N ids | zero_one / option / N | exactly N |
-| `mr_grouping` | `groups` (2-5) of `{id, label, options}` | `correct`: {group: [ids]} | plus_minus / group / keys | 1+ per group |
-| `matrix_mc` | `rows` (2-10), `columns` (2-5) | `correct`: {row: column} | zero_one / row / rows | one per row |
-| `matrix_mr` | `rows`, `columns` | `correct`: {column: [rows]} | plus_minus / column / keys | 1+ per column |
+| `select_n` | `options` (6-10), `select`: N | `correct`: N ids | zero_one / option / N | exactly N |
+| `mr_grouping` | `groups` (2-5) of `{id, label, options}` (2-4 options each) | `correct`: {group: [ids]} | plus_minus / group / keys | 1+ per group |
+| `matrix_mc` | `rows` (3-7), `columns` (2-4) | `correct`: {row: column} | zero_one / row / rows | one per row |
+| `matrix_mr` | `rows` (2-10), `columns` (2-5) | `correct`: {column: [rows]} | plus_minus / column / keys | 1+ per column |
 | `dropdown_cloze` | `text` with 1-5 `{slot}` markers, `slots`: {slot: 3-5 options} | `correct`: {slot: id} | zero_one / slot / slots | fill all |
-| `dropdown_table` | `table` {columns, rows} with 2-10 `{slot}` cells, `slots` | same | zero_one / slot / slots | fill all |
-| `dropdown_rationale` | `text` with 2 (dyad) or 3 (triad) slots, `slots` | `correct`, `pairs`: [[cause, effect]] (triad: two pairs, same cause) | rationale / pair / 1 or 2 | fill all |
+| `dropdown_table` | `table` {columns, rows} with 1-5 `{slot}` cells, `slots` | same | zero_one / slot / slots | fill all |
+| `dropdown_rationale` | `text` with 2 slots (dyads only), `slots` | `correct`, `pairs`: [[cause, effect]] | rationale / pair / 1 | fill all |
 | `dnd_cloze` | `text` with 1-5 slots, `tokens` (4-10, more than slots) | `correct`: {slot: token} (each token once) | zero_one / slot / slots | fill all |
-| `dnd_rationale` | `text` with 2-3 slots, `tokens` | `correct`, `pairs` | rationale / pair / 1 or 2 | fill all |
-| `highlight_text` | `segments`: `{text}` (fixed) and `{id, text}` (selectable), 4+ selectable | `correct`: [ids] | plus_minus (or zero_one) / item / keys | at least 1 |
-| `highlight_table` | `columns`, `rows` of `{id, cells}` (4+) | `correct`: [row ids] | plus_minus (or zero_one) / item / keys | at least 1 |
+| `dnd_rationale` | `text` with 2 slots, `tokens` | `correct`, `pairs` | rationale / pair / 1 | fill all |
+| `highlight_text` | `segments`: `{text}` (fixed) and `{id, text}` (selectable), 6-15 selectable | `correct`: [ids] | plus_minus (or zero_one) / item / keys | at least 1 |
+| `highlight_table` | `columns`, `rows` of `{id, cells}` (6-15) | `correct`: [row ids] | plus_minus (or zero_one) / item / keys | at least 1 |
 | `bowtie` | `condition` (3-6), `actions` (4-6), `parameters` (4-6) | `condition`, 2 `actions`, 2 `parameters` | zero_one / target / 5 | 1 + 2 + 2; standalone only |
 | `ordered_response` | `options` (4-6) | `sequence`: every id | dichotomous / item / 1 | order all |
 | `calc_fib` | `units`, `rounding` (whole, tenth, hundredth) | `answer` (already rounded), `tolerance` | dichotomous / item / 1 | numeric |
 | `hotspot_image` | `image` (in `site/src/q-img/`), `alt`, `regions` (rect 4, circle 3, poly 6+ coords) | `correct`: region id | dichotomous / item / 1 | select 1 |
 
 Option, row, column, group and region ids are distinct lower-case ids within the item. The scoring library
-(#1564) scores from these fields; highlight reads its model from the item (master plan decision 4).
+(#1564) scores from these fields; highlight reads its model from the item (master plan decision 4). The
+limits here are the ones section 7 sets, so the validator enforces the style guide.
 
-### Case studies
+#### Case studies
 
 `case_id`, `exam`, `title`, `setting`, `client_summary`, `client_need_tags`, `references`, `status`,
 `author_id`, `checked_by`, `checked_date`, `guideline_flags`, `item_ids` (`<case_id>-1` to `-6`) and `tabs`.
@@ -133,7 +334,7 @@ each later version is the whole tab as it reads by then. An entry is `{"time": "
 `{"time": ..., "table": {"columns": [...], "rows": [[...]]}}` (time optional, 24-hour). Each item's
 `exhibit_refs` picks one version per tab it shows, and a later step never shows an earlier version.
 
-## Status flow (accuracy process, master plan #1560)
+### Status flow (accuracy process, master plan #1560)
 
 `draft` -> `fact_checked` -> `published`; `retired` for pulled items. Only `published` reaches the site.
 
@@ -149,7 +350,7 @@ each later version is the whole tab as it reads by then. An entry is `{"time": "
    every item and case study carrying the flag (and any case holding such an item) goes back to `draft`
    until it is checked again.
 
-## Mechanical checks (validator and build)
+### Mechanical checks (validator and build)
 
 Schema and type rules above; plain ASCII; ID formats and blocks; new items never `published`; every option
 has a rationale; 1+ reference per item and case; clinical numbers covered by `number_sources`; case items in
@@ -160,8 +361,28 @@ Exact duplicates (stem plus every choice) fail; 90 percent near duplicates are w
 
 Fixture test: `scripts/test_nclex.py` (in `ci_fixtures.py` as `NCLEX`).
 
-## Style guide, scope, house tables and guideline register (#1562)
+## 9. PR checklist (paste into every NCLEX content PR)
 
-To be written by #1562: RN vs PN scope verbs, delegation rules, prioritization frameworks, NCSBN terms, the
-item-writing checklist, the self-check checklist for every PR body, the house lab table
-(`site/content/nclex_labs.json`) and the guideline register behind `guideline_flags`.
+```
+NCLEX accuracy checklist (docs/workflow/nclex.md section 1)
+- [ ] Every fact traced to a primary source; no prep sites, blogs, Quizlet, Wikipedia or AI summaries
+- [ ] Every number has its source; numbers not from the governing guideline/label have two sources
+- [ ] Nothing used that is marked [U] in docs/nclex-research.md
+- [ ] Key and every distractor re-read against the source (count: __ items checked)
+- [ ] A rationale for every option, and a teaching point
+- [ ] RN/PN scope checked against section 4 (PN keys use PN verbs only)
+- [ ] Lab values follow section 6 (ranges stated where required)
+- [ ] Scoring model, keys and UI constraints match section 7 for each type
+- [ ] Guideline flags set; references include edition/year and URL
+- [ ] Status is draft; no NCSBN text or sample items copied; plain ASCII
+- [ ] Validator and duplicate scan pass
+Items I was unsure of and left out: (list, with reason)
+For Muse: fact-check every item against the cited sources before merge.
+```
+
+## 10. Disclaimer
+
+Every NCLEX page carries the strong disclaimer from #1571 (no licensed nurse reviewed the content;
+not clinical advice; never use for patient care; may contain errors; no pass guarantee). Rationales
+end with a short practice-only line. Content must never read as clinical instructions to a real
+patient's care: write it as exam reasoning about a fictional client.

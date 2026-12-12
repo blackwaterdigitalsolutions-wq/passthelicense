@@ -55,6 +55,16 @@ def write(path, items, headers, reviewed=True):
         w.writerows(items)
 
 
+def set_ptcb_live(target, live):
+    """Set the PTCE exam live or hidden in a copied site (launched #1535; fixtures still cover the preview)."""
+    p = Path(target) / 'site/content/fields.json'
+    reg = json.loads(p.read_text())
+    for x in reg['exams']:
+        if x['slug'] == 'ptcb-ptce':
+            x['live'] = live
+    p.write_text(json.dumps(reg))
+
+
 def load(path):
     with open(path, encoding='utf-8') as fh:
         return json.load(fh)
@@ -88,7 +98,7 @@ class PTCB(unittest.TestCase):
         reg = load(ROOT / 'site/content/fields.json')
         x = next(x for x in reg['exams'] if x['prefix'] == 'PTCB')
         self.assertEqual(x['slug'], 'ptcb-ptce')
-        self.assertFalse(x['live'])  # hidden until launch #1535
+        self.assertTrue(x['live'])  # launched #1535
         self.assertEqual(list(x['sections']), list(banks.PTCB_SECTIONS))  # validator and site agree
         self.assertEqual({k: v['count'] for k, v in x['sections'].items()}, WEIGHTS)
         self.assertEqual(x['facts']['questions'], sum(WEIGHTS.values()))
@@ -270,6 +280,7 @@ class PTCB(unittest.TestCase):
         write(target / 'site/data/PTCB_General_Bank.csv', qs, banks.PTCB_GENERAL_HEADERS, reviewed=False)
         write(target / 'site/data/PTCB_Cards.csv', card_rows(list(banks.PTCB_SECTIONS)), banks.CARD_GENERAL_HEADERS,
               reviewed=False)
+        set_ptcb_live(target, False)  # the hidden preview (launched #1535; test_live_build covers the live site)
         subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
         dist = target / 'site/dist'
         self.assertNotIn('ptcb', (dist / 'sitemap.xml').read_text())  # hidden exam stays out of the sitemap
@@ -281,6 +292,27 @@ class PTCB(unittest.TestCase):
         page = (dist / 'ptcb-ptce-practice-test.html').read_text()
         self.assertIn('1,400', page)
         self.assertNotIn('1,400%', page)
+
+
+    def test_live_build(self):
+        # #1535: with the real banks the PTCE, its flashcards and its five cheat sheets are indexed and in the sitemap.
+        target = Path(self.tmp.name) / 'site_copy'
+        shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+        subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+        dist = target / 'site/dist'
+        sm = (dist / 'sitemap.xml').read_text()
+        pages = ['ptcb-ptce-practice-test', 'paths/pharmacy-technician', 'cheat-sheets/ptcb-ptce',
+                 'cheat-sheets/ptcb-ptce-top-drugs', 'cheat-sheets/ptcb-ptce-controlled-substances',
+                 'cheat-sheets/ptcb-ptce-math', 'cheat-sheets/ptcb-ptce-sig-codes']
+        fc = [p for p in dist.glob('flashcards/*.html') if 'ptcb' in p.name]
+        self.assertTrue(fc)
+        pages.append('flashcards/' + fc[0].stem)
+        for slug in pages:
+            self.assertIn('/' + slug + '<', sm, slug)
+            self.assertNotIn('name="robots" content="noindex', (dist / f'{slug}.html').read_text(), slug)
+        hub = (dist / 'cheat-sheets/index.html').read_text()
+        self.assertIn('cheat-sheets/ptcb-ptce-math', hub)
+        self.assertIn('Healthcare', (dist / 'index.html').read_text())
 
 
 if __name__ == '__main__':

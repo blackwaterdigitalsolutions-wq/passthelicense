@@ -49,19 +49,19 @@ def item(iid, item_type, layout, key, model, unit, mx, ui, rationale_ids, exam=N
 
 def every_type(exam='RN', start=1):
     """One valid standalone item of each non-NGN type, numbered from start (bow-tie and trend are NGN IDs)."""
-    o5, o4 = opts('o', 5), opts('o', 4)
+    o6, o5, o4 = opts('o', 6), opts('o', 5), opts('o', 4)
     sl = {'s1': opts('a', 3), 's2': opts('b', 4)}
     sl_ids = [o['id'] for v in sl.values() for o in v]
     tok = opts('t', 5)
-    segs = [{'text': 'Client reports'}] + [{'id': f'h{i}', 'text': f'finding {i}'} for i in range(1, 6)]
+    segs = [{'text': 'Client reports'}] + [{'id': f'h{i}', 'text': f'finding {i}'} for i in range(1, 7)]
     rows = opts('r', 4)
     cols = opts('c', 3)
     specs = [
         ('mc', {'options': o4}, {'correct': 'o2'}, 'zero_one', 'item', 1, {'select': 1}, ['o1', 'o2', 'o3', 'o4']),
         ('sata', {'options': o5}, {'correct': ['o1', 'o3', 'o4']}, 'plus_minus', 'item', 3, {'min_select': 1},
          [o['id'] for o in o5]),
-        ('select_n', {'options': o5, 'select': 2}, {'correct': ['o2', 'o5']}, 'zero_one', 'option', 2,
-         {'select': 2}, [o['id'] for o in o5]),
+        ('select_n', {'options': o6, 'select': 2}, {'correct': ['o2', 'o5']}, 'zero_one', 'option', 2,
+         {'select': 2}, [o['id'] for o in o6]),
         ('mr_grouping', {'groups': [{'id': 'g1', 'label': 'System 1', 'options': opts('x', 3)},
                                     {'id': 'g2', 'label': 'System 2', 'options': opts('y', 3)}]},
          {'correct': {'g1': ['x1'], 'g2': ['y2', 'y3']}}, 'plus_minus', 'group', 3, {'min_per_group': 1},
@@ -80,14 +80,14 @@ def every_type(exam='RN', start=1):
          {'fill_all': True}, sl_ids),
         ('dnd_cloze', {'text': 'First {s1}, then {s2}.', 'tokens': tok}, {'correct': {'s1': 't1', 's2': 't4'}},
          'zero_one', 'slot', 2, {'fill_all': True}, [t['id'] for t in tok]),
-        ('dnd_rationale', {'text': 'Risk of {s1} as shown by {s2} and {s3}.', 'tokens': tok},
-         {'correct': {'s1': 't1', 's2': 't2', 's3': 't3'}, 'pairs': [['s1', 's2'], ['s1', 's3']]}, 'rationale',
-         'pair', 2, {'fill_all': True}, [t['id'] for t in tok]),
+        ('dnd_rationale', {'text': 'Risk of {s1} as shown by {s2}.', 'tokens': tok},
+         {'correct': {'s1': 't1', 's2': 't2'}, 'pairs': [['s1', 's2']]}, 'rationale',
+         'pair', 1, {'fill_all': True}, [t['id'] for t in tok]),
         ('highlight_text', {'segments': segs}, {'correct': ['h2', 'h4']}, 'plus_minus', 'item', 2, {'min_select': 1},
-         ['h1', 'h2', 'h3', 'h4', 'h5']),
+         ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']),
         ('highlight_table', {'columns': ['Time', 'Finding'], 'rows': [{'id': f'r{i}', 'cells': ['0800', f'F{i}']}
-                                                                     for i in range(1, 5)]},
-         {'correct': ['r3']}, 'zero_one', 'item', 1, {'min_select': 1}, ['r1', 'r2', 'r3', 'r4']),
+                                                                     for i in range(1, 7)]},
+         {'correct': ['r3']}, 'zero_one', 'item', 1, {'min_select': 1}, [f'r{i}' for i in range(1, 7)]),
         ('ordered_response', {'options': o4}, {'sequence': ['o3', 'o1', 'o4', 'o2']}, 'dichotomous', 'item', 1,
          {'order_all': True}, ['o1', 'o2', 'o3', 'o4']),
         ('calc_fib', {'units': 'mL/hr', 'rounding': 'whole'}, {'answer': 125, 'tolerance': 0}, 'dichotomous',
@@ -103,7 +103,8 @@ def every_type(exam='RN', start=1):
 
 def trend_table():
     return {'tabs': [{'tab': 'Vital Signs', 'version': 1, 'entries': [
-        {'time': '0800', 'table': {'columns': ['Time', 'Pulse'], 'rows': [['0800', '88'], ['1200', '104']]}}]}]}
+        {'time': '0800', 'table': {'columns': ['Time', 'Pulse'], 'rows': [['0800', '88'], ['1200', '104'],
+                                                                         ['1600', '118']]}}]}]}
 
 
 def ngn_items_for(exam='RN', start=1):
@@ -174,6 +175,7 @@ class Tmp(unittest.TestCase):
 class Schema(Tmp):
     def test_every_type_is_valid(self):
         items = every_type() + ngn_items_for()
+        items[0]['guideline_flags'] = ['DAILYMED:furosemide', 'CDC_ISOLATION']
         self.assertEqual(len({i['item_type'] for i in items}), len(ngn.TYPES))
         self.assertEqual(self.errs(items), [])
 
@@ -204,7 +206,12 @@ class Schema(Tmp):
         x = copy.deepcopy(t[9]); x['layout']['tokens'] = opts('t', 4)[:2]; cases.append((x, 'tokens needs 4-10'))
         x = copy.deepcopy(t[14]); x['key']['answer'] = 12.5; cases.append((x, 'already rounded'))
         x = copy.deepcopy(t[13]); x['key']['sequence'] = ['o1', 'o2']; cases.append((x, 'key.sequence'))
-        x = copy.deepcopy(t[11]); x['key']['correct'] = ['h1', 'h2', 'h3', 'h4', 'h5']; cases.append((x, 'highlight needs'))
+        x = copy.deepcopy(t[11]); x['key']['correct'] = [f'h{i}' for i in range(1, 7)]; cases.append((x, 'highlight needs'))
+        x = copy.deepcopy(t[11]); x['layout']['segments'] = x['layout']['segments'][:5]; x['key']['correct'] = ['h1']
+        x['rationale_by_option'] = {f'h{i}': 'r' for i in range(1, 5)}; cases.append((x, 'highlight needs 6-15'))
+        x = copy.deepcopy(t[0]); x['layout']['options'] = opts('o', 5); cases.append((x, 'layout.options needs 4-4'))
+        x = copy.deepcopy(t[10]); x['layout']['text'] = 'Risk of {s1} as shown by {s2} and {s3}.'
+        cases.append((x, 'needs 2-2 distinct'))
         bow = ngn_items_for()[0]
         x = copy.deepcopy(bow); x['key']['actions'] = ['a1', 'a1']; cases.append((x, 'two distinct actions'))
         for bad, needle in cases:
@@ -220,6 +227,7 @@ class Schema(Tmp):
                                (dict(status='published'), 'needs checked_by and checked_date'),
                                (dict(checked_by='Muse'), 'a draft has empty checked_by'),
                                (dict(guideline_flags=['AHA2020']), 'guideline_flags'),
+                               (dict(guideline_flags=['DAILYMED:Lasix']), 'guideline_flags'),
                                (dict(references=[{'source': 'X', 'url': 'http://x'}]), 'each reference'),
                                (dict(integrated_process=['Nursing Process'], exam='PN', item_id='PN-0001',
                                      client_need='CC'), 'integrated_process')):
@@ -229,6 +237,9 @@ class Schema(Tmp):
     def test_ngn_ids_and_trend(self):
         bow, trend = ngn_items_for()
         self.assertTrue(any('use the RN-NGN-0001 IDs' in e for e in self.errs([dict(bow, item_id='RN-0001')])))
+        short = copy.deepcopy(trend)
+        short['exhibit']['tabs'][0]['entries'][0]['table']['rows'].pop()
+        self.assertTrue(any('at least 3 time points' in e for e in self.errs([short])))
         no_ex = copy.deepcopy(trend)
         del no_ex['exhibit']
         self.assertTrue(any('trend item needs an exhibit' in e for e in self.errs([no_ex])))
@@ -384,11 +395,11 @@ class Status(Tmp):
 
 class Registry(Tmp):
     def load(self, data_dir='site/data', edit=None):
-        """The real registry cut down to the Healthcare field (the other exams need their own banks and images)."""
+        """The real registry cut down to the two NCLEX exams (the others need their own banks and images)."""
         content = Path('content')
         content.mkdir(exist_ok=True)
         reg = json.loads((ROOT / 'site' / 'content' / 'fields.json').read_text())
-        reg['exams'] = [x for x in reg['exams'] if x['field'] == 'healthcare']
+        reg['exams'] = [x for x in reg['exams'] if x.get('engine') == 'ngn']
         reg['families'] = []
         if edit:
             edit(reg)
