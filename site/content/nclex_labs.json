@@ -1,0 +1,640 @@
+{
+ "_about": "House lab-value table for NCLEX content (docs/workflow/nclex.md section 6). Adult ranges, conventional units. An item may treat a value as abnormal without stating a range only if it is below clearly_low_below or above clearly_high_above (abnormal under both sources). Everything else, and any test not listed here, needs the range in the stem. Checked 2026-12-12 (#1562).",
+ "sources": {
+  "abim": {
+   "title": "ABIM Laboratory Test Reference Ranges, January 2026",
+   "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+  },
+  "nbme": {
+   "title": "NBME Laboratory Reference Values",
+   "url": "https://nbme.org/sites/default/files/2024-12/Laboratory_Reference_Values.pdf"
+  }
+ },
+ "not_in_table": {
+  "note": "State these in the stem from the drug label or governing guideline; neither source lists them, or the sources use different units or categories.",
+  "tests": [
+   "INR and INR goals",
+   "digoxin level",
+   "lithium level",
+   "phenytoin level",
+   "vancomycin trough or AUC",
+   "hemoglobin A1c (ABIM 4.0-5.6%, NBME 6% or less; use ADA goals for diabetes items)",
+   "D-dimer (sources use different units)",
+   "troponin (assay-specific)",
+   "lipid panel (sources use different categories)",
+   "urine osmolality",
+   "pediatric and pregnancy ranges"
+  ]
+ },
+ "labs": [
+  {
+   "key": "sodium",
+   "name": "Sodium, serum",
+   "unit": "mEq/L",
+   "sex": null,
+   "abim": {
+    "low": 136,
+    "high": 145
+   },
+   "nbme": {
+    "low": 136,
+    "high": 146
+   },
+   "clearly_low_below": 136,
+   "clearly_high_above": 146,
+   "agree": false
+  },
+  {
+   "key": "potassium",
+   "name": "Potassium, serum",
+   "unit": "mEq/L",
+   "sex": null,
+   "abim": {
+    "low": 3.5,
+    "high": 5.0
+   },
+   "nbme": {
+    "low": 3.5,
+    "high": 5.0
+   },
+   "clearly_low_below": 3.5,
+   "clearly_high_above": 5.0,
+   "agree": true
+  },
+  {
+   "key": "chloride",
+   "name": "Chloride, serum",
+   "unit": "mEq/L",
+   "sex": null,
+   "abim": {
+    "low": 98,
+    "high": 106
+   },
+   "nbme": {
+    "low": 95,
+    "high": 105
+   },
+   "clearly_low_below": 95,
+   "clearly_high_above": 106,
+   "agree": false
+  },
+  {
+   "key": "bicarbonate",
+   "name": "Bicarbonate, serum",
+   "unit": "mEq/L",
+   "sex": null,
+   "abim": {
+    "low": 23,
+    "high": 28
+   },
+   "nbme": {
+    "low": 22,
+    "high": 28
+   },
+   "clearly_low_below": 22,
+   "clearly_high_above": 28,
+   "agree": false
+  },
+  {
+   "key": "bun",
+   "name": "Urea nitrogen (BUN), serum",
+   "unit": "mg/dL",
+   "sex": null,
+   "abim": {
+    "low": 8,
+    "high": 20
+   },
+   "nbme": {
+    "low": 7,
+    "high": 18
+   },
+   "clearly_low_below": 7,
+   "clearly_high_above": 20,
+   "agree": false
+  },
+  {
+   "key": "creatinine_female",
+   "name": "Creatinine, serum (female)",
+   "unit": "mg/dL",
+   "sex": "female",
+   "abim": {
+    "low": 0.5,
+    "high": 1.1
+   },
+   "nbme": {
+    "low": 0.6,
+    "high": 1.2
+   },
+   "clearly_low_below": 0.5,
+   "clearly_high_above": 1.2,
+   "agree": false,
+   "note": "NBME gives one range for both sexes"
+  },
+  {
+   "key": "creatinine_male",
+   "name": "Creatinine, serum (male)",
+   "unit": "mg/dL",
+   "sex": "male",
+   "abim": {
+    "low": 0.7,
+    "high": 1.3
+   },
+   "nbme": {
+    "low": 0.6,
+    "high": 1.2
+   },
+   "clearly_low_below": 0.6,
+   "clearly_high_above": 1.3,
+   "agree": false,
+   "note": "NBME gives one range for both sexes"
+  },
+  {
+   "key": "glucose_fasting",
+   "name": "Glucose, fasting",
+   "unit": "mg/dL",
+   "sex": null,
+   "abim": {
+    "low": 70,
+    "high": 99
+   },
+   "nbme": {
+    "low": 70,
+    "high": 100
+   },
+   "clearly_low_below": 70,
+   "clearly_high_above": 100,
+   "agree": false
+  },
+  {
+   "key": "calcium",
+   "name": "Calcium, total, serum",
+   "unit": "mg/dL",
+   "sex": null,
+   "abim": {
+    "low": 8.6,
+    "high": 10.2
+   },
+   "nbme": {
+    "low": 8.4,
+    "high": 10.2
+   },
+   "clearly_low_below": 8.4,
+   "clearly_high_above": 10.2,
+   "agree": false
+  },
+  {
+   "key": "magnesium",
+   "name": "Magnesium, serum",
+   "unit": "mg/dL",
+   "sex": null,
+   "abim": {
+    "low": 1.6,
+    "high": 2.6
+   },
+   "nbme": {
+    "low": 1.5,
+    "high": 2.0
+   },
+   "clearly_low_below": 1.5,
+   "clearly_high_above": 2.6,
+   "agree": false
+  },
+  {
+   "key": "phosphorus",
+   "name": "Phosphorus, serum",
+   "unit": "mg/dL",
+   "sex": null,
+   "abim": {
+    "low": 3.0,
+    "high": 4.5
+   },
+   "nbme": {
+    "low": 3.0,
+    "high": 4.5
+   },
+   "clearly_low_below": 3.0,
+   "clearly_high_above": 4.5,
+   "agree": true
+  },
+  {
+   "key": "albumin",
+   "name": "Albumin, serum",
+   "unit": "g/dL",
+   "sex": null,
+   "abim": {
+    "low": 3.5,
+    "high": 5.5
+   },
+   "nbme": {
+    "low": 3.5,
+    "high": 5.5
+   },
+   "clearly_low_below": 3.5,
+   "clearly_high_above": 5.5,
+   "agree": true
+  },
+  {
+   "key": "bilirubin_total",
+   "name": "Bilirubin, total",
+   "unit": "mg/dL",
+   "sex": null,
+   "abim": {
+    "low": 0.3,
+    "high": 1.0
+   },
+   "nbme": {
+    "low": 0.1,
+    "high": 1.0
+   },
+   "clearly_low_below": 0.1,
+   "clearly_high_above": 1.0,
+   "agree": false
+  },
+  {
+   "key": "alt",
+   "name": "Alanine aminotransferase (ALT)",
+   "unit": "U/L",
+   "sex": null,
+   "abim": {
+    "low": 10,
+    "high": 40
+   },
+   "nbme": {
+    "low": 10,
+    "high": 40
+   },
+   "clearly_low_below": 10,
+   "clearly_high_above": 40,
+   "agree": true
+  },
+  {
+   "key": "ast",
+   "name": "Aspartate aminotransferase (AST)",
+   "unit": "U/L",
+   "sex": null,
+   "abim": {
+    "low": 10,
+    "high": 40
+   },
+   "nbme": {
+    "low": 12,
+    "high": 38
+   },
+   "clearly_low_below": 10,
+   "clearly_high_above": 40,
+   "agree": false
+  },
+  {
+   "key": "alk_phos",
+   "name": "Alkaline phosphatase",
+   "unit": "U/L",
+   "sex": null,
+   "abim": {
+    "low": 30,
+    "high": 120
+   },
+   "nbme": {
+    "low": 25,
+    "high": 100
+   },
+   "clearly_low_below": 25,
+   "clearly_high_above": 120,
+   "agree": false
+  },
+  {
+   "key": "amylase",
+   "name": "Amylase, serum",
+   "unit": "U/L",
+   "sex": null,
+   "abim": {
+    "low": 25,
+    "high": 125
+   },
+   "nbme": {
+    "low": 25,
+    "high": 125
+   },
+   "clearly_low_below": 25,
+   "clearly_high_above": 125,
+   "agree": true
+  },
+  {
+   "key": "osmolality_serum",
+   "name": "Osmolality, serum",
+   "unit": "mOsm/kg H2O",
+   "sex": null,
+   "abim": {
+    "low": 275,
+    "high": 295
+   },
+   "nbme": {
+    "low": 275,
+    "high": 295
+   },
+   "clearly_low_below": 275,
+   "clearly_high_above": 295,
+   "agree": true
+  },
+  {
+   "key": "tsh",
+   "name": "Thyroid-stimulating hormone (TSH)",
+   "unit": "microU/mL",
+   "sex": null,
+   "abim": {
+    "low": 0.5,
+    "high": 4.0
+   },
+   "nbme": {
+    "low": 0.4,
+    "high": 4.0
+   },
+   "clearly_low_below": 0.4,
+   "clearly_high_above": 4.0,
+   "agree": false
+  },
+  {
+   "key": "abg_ph",
+   "name": "Arterial pH",
+   "unit": "",
+   "sex": null,
+   "abim": {
+    "low": 7.38,
+    "high": 7.44
+   },
+   "nbme": {
+    "low": 7.35,
+    "high": 7.45
+   },
+   "clearly_low_below": 7.35,
+   "clearly_high_above": 7.45,
+   "agree": false,
+   "note": "ABIM is room air; most nursing texts teach 7.35-7.45"
+  },
+  {
+   "key": "abg_paco2",
+   "name": "Arterial PaCO2",
+   "unit": "mm Hg",
+   "sex": null,
+   "abim": {
+    "low": 38,
+    "high": 42
+   },
+   "nbme": {
+    "low": 33,
+    "high": 45
+   },
+   "clearly_low_below": 33,
+   "clearly_high_above": 45,
+   "agree": false,
+   "note": "ABIM is room air"
+  },
+  {
+   "key": "abg_pao2",
+   "name": "Arterial PaO2",
+   "unit": "mm Hg",
+   "sex": null,
+   "abim": {
+    "low": 75,
+    "high": 100
+   },
+   "nbme": {
+    "low": 75,
+    "high": 105
+   },
+   "clearly_low_below": 75,
+   "clearly_high_above": 105,
+   "agree": false,
+   "note": "ABIM is room air"
+  },
+  {
+   "key": "hemoglobin_female",
+   "name": "Hemoglobin (female)",
+   "unit": "g/dL",
+   "sex": "female",
+   "abim": {
+    "low": 12,
+    "high": 16
+   },
+   "nbme": {
+    "low": 12.0,
+    "high": 16.0
+   },
+   "clearly_low_below": 12,
+   "clearly_high_above": 16,
+   "agree": true
+  },
+  {
+   "key": "hemoglobin_male",
+   "name": "Hemoglobin (male)",
+   "unit": "g/dL",
+   "sex": "male",
+   "abim": {
+    "low": 14,
+    "high": 18
+   },
+   "nbme": {
+    "low": 13.5,
+    "high": 17.5
+   },
+   "clearly_low_below": 13.5,
+   "clearly_high_above": 18,
+   "agree": false
+  },
+  {
+   "key": "hematocrit_female",
+   "name": "Hematocrit (female)",
+   "unit": "%",
+   "sex": "female",
+   "abim": {
+    "low": 37,
+    "high": 47
+   },
+   "nbme": {
+    "low": 36,
+    "high": 46
+   },
+   "clearly_low_below": 36,
+   "clearly_high_above": 47,
+   "agree": false
+  },
+  {
+   "key": "hematocrit_male",
+   "name": "Hematocrit (male)",
+   "unit": "%",
+   "sex": "male",
+   "abim": {
+    "low": 42,
+    "high": 50
+   },
+   "nbme": {
+    "low": 41,
+    "high": 53
+   },
+   "clearly_low_below": 41,
+   "clearly_high_above": 53,
+   "agree": false
+  },
+  {
+   "key": "wbc",
+   "name": "Leukocyte count (WBC)",
+   "unit": "/microL",
+   "sex": null,
+   "abim": {
+    "low": 4000,
+    "high": 11000
+   },
+   "nbme": {
+    "low": 4500,
+    "high": 11000
+   },
+   "clearly_low_below": 4000,
+   "clearly_high_above": 11000,
+   "agree": false,
+   "note": "/microL is the same as /mm3"
+  },
+  {
+   "key": "platelets",
+   "name": "Platelet count",
+   "unit": "/microL",
+   "sex": null,
+   "abim": {
+    "low": 150000,
+    "high": 450000
+   },
+   "nbme": {
+    "low": 150000,
+    "high": 400000
+   },
+   "clearly_low_below": 150000,
+   "clearly_high_above": 450000,
+   "agree": false,
+   "note": "/microL is the same as /mm3"
+  },
+  {
+   "key": "pt",
+   "name": "Prothrombin time (PT)",
+   "unit": "seconds",
+   "sex": null,
+   "abim": {
+    "low": 11,
+    "high": 13
+   },
+   "nbme": {
+    "low": 11,
+    "high": 15
+   },
+   "clearly_low_below": 11,
+   "clearly_high_above": 15,
+   "agree": false,
+   "note": "PT and aPTT vary by reagent and lab: prefer stating the range in the stem"
+  },
+  {
+   "key": "aptt",
+   "name": "Activated partial thromboplastin time (aPTT)",
+   "unit": "seconds",
+   "sex": null,
+   "abim": {
+    "low": 25,
+    "high": 35
+   },
+   "nbme": {
+    "low": 25,
+    "high": 40
+   },
+   "clearly_low_below": 25,
+   "clearly_high_above": 40,
+   "agree": false,
+   "note": "PT and aPTT vary by reagent and lab: prefer stating the range in the stem"
+  },
+  {
+   "key": "lipase",
+   "name": "Lipase, serum",
+   "unit": "U/L",
+   "sex": null,
+   "abim": {
+    "low": 10,
+    "high": 140
+   },
+   "nbme": null,
+   "clearly_low_below": null,
+   "clearly_high_above": null,
+   "agree": false,
+   "note": "One source only: always state the reference range in the stem"
+  },
+  {
+   "key": "ammonia",
+   "name": "Ammonia, plasma",
+   "unit": "microg/dL",
+   "sex": null,
+   "abim": {
+    "low": 40,
+    "high": 70
+   },
+   "nbme": null,
+   "clearly_low_below": null,
+   "clearly_high_above": null,
+   "agree": false,
+   "note": "One source only: always state the reference range in the stem"
+  },
+  {
+   "key": "fibrinogen",
+   "name": "Fibrinogen, plasma",
+   "unit": "mg/dL",
+   "sex": null,
+   "abim": {
+    "low": 200,
+    "high": 400
+   },
+   "nbme": null,
+   "clearly_low_below": null,
+   "clearly_high_above": null,
+   "agree": false,
+   "note": "One source only: always state the reference range in the stem"
+  },
+  {
+   "key": "lactate",
+   "name": "Lactate, serum or plasma",
+   "unit": "mmol/L",
+   "sex": null,
+   "abim": {
+    "low": 0.7,
+    "high": 2.1
+   },
+   "nbme": null,
+   "clearly_low_below": null,
+   "clearly_high_above": null,
+   "agree": false,
+   "note": "One source only: always state the reference range in the stem"
+  },
+  {
+   "key": "bnp",
+   "name": "B-type natriuretic peptide (BNP), plasma",
+   "unit": "pg/mL",
+   "sex": null,
+   "abim": {
+    "low": null,
+    "high": 100
+   },
+   "nbme": null,
+   "clearly_low_below": null,
+   "clearly_high_above": null,
+   "agree": false,
+   "note": "One source only: always state the reference range in the stem"
+  },
+  {
+   "key": "urine_sg",
+   "name": "Urine specific gravity",
+   "unit": "",
+   "sex": null,
+   "abim": {
+    "low": 1.002,
+    "high": 1.03
+   },
+   "nbme": null,
+   "clearly_low_below": null,
+   "clearly_high_above": null,
+   "agree": false,
+   "note": "One source only: always state the reference range in the stem"
+  }
+ ]
+}
