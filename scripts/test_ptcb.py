@@ -107,7 +107,7 @@ class PTCB(unittest.TestCase):
         self.assertIn('1,400', x['facts']['passing_score'])
         field = next(f for f in reg['fields'] if f['slug'] == 'healthcare')
         self.assertIsNone(field['credential'])  # name-only byline (#1123)
-        self.assertFalse(any('ptcb-ptce' in f['exams'] for f in reg.get('families', [])))  # national, no state facts
+        self.assertEqual([f['slug'] for f in reg.get('families', []) if 'ptcb-ptce' in f['exams']], ['pharmacy-technician'])  # state pages #1612
 
     def registry_variant(self, data_rows):
         shutil.copytree(ROOT / 'site/content', 'content', dirs_exist_ok=True)
@@ -313,6 +313,48 @@ class PTCB(unittest.TestCase):
         hub = (dist / 'cheat-sheets/index.html').read_text()
         self.assertIn('cheat-sheets/ptcb-ptce-math', hub)
         self.assertIn('Healthcare', (dist / 'index.html').read_text())
+
+
+    def test_state_pages(self):
+        # #1612: one requirements page per state plus DC from ptcb_exams.json under the pharmacy-technician family.
+        # Facts not confirmed on an official page stay null and the page says so; there is no federal block, so the
+        # page must not point to "federal rules below".
+        data = load(ROOT / 'site/content/ptcb_exams.json')
+        states = data['states']
+        self.assertEqual(len(states), 51)
+        for code, d in states.items():
+            self.assertTrue(d['official_page'].startswith('https://'), code)
+            self.assertTrue(d['sources'] and all(u.startswith('https://') for u in d['sources']), code)
+            if d.get('tech_page'):
+                self.assertTrue(d['tech_page'].startswith('https://'), code)
+            facts = [d.get(k) for k in ('credential', 'national_cert', 'requirements', 'renewal', 'fee')]
+            if not all(facts):
+                self.assertTrue(d.get('gaps') or d.get('fee') is None, code)  # a missing fact is a listed gap
+        reg = load(ROOT / 'site/content/fields.json')
+        fam = next(f for f in reg['families'] if f['slug'] == 'pharmacy-technician')
+        self.assertEqual(fam['exams'], ['ptcb-ptce'])
+        self.assertEqual(fam['state_facts'], 'ptcb_exams.json')
+        self.assertTrue(fam['live'])
+        target = Path(self.tmp.name) / 'site_copy'
+        shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
+        subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
+        dist = target / 'site/dist'
+        sm = (dist / 'sitemap.xml').read_text()
+        self.assertIn('/pharmacy-technician-practice-tests<', sm)
+        pages = sorted((dist / 'states').glob('*-pharmacy-technician-requirements.html'))
+        self.assertEqual(len(pages), 51)
+        for p in pages:
+            html = p.read_text()
+            self.assertIn('/states/' + p.stem + '<', sm, p.name)
+            self.assertNotIn('federal rules below', html, p.name)
+            self.assertIn('href="/ptcb-ptce-practice-test"', html, p.name)
+        tx = (dist / 'states/texas-pharmacy-technician-requirements.html').read_text()
+        self.assertIn('National certification (PTCB)', tx)
+        self.assertIn('pharmacy.texas.gov', tx)
+        missing = [c for c, d in states.items() if not d.get('credential')]
+        for c in missing:
+            name = states[c]['name'].lower().replace(' ', '-')
+            self.assertIn('not yet confirmed', (dist / f'states/{name}-pharmacy-technician-requirements.html').read_text())
 
 
 if __name__ == '__main__':

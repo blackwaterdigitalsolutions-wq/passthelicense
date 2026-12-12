@@ -18,6 +18,7 @@
   "ptcb-ptce": ["ptcb", "ptce", "cpht", "pharmacy tech", "pharmacy technician", "pharm tech", "pharmacy technician certification"],
   "healthcare": ["healthcare", "health care", "pharmacy"],
   "nmls": ["nmls", "safe mlo", "mlo", "mortgage loan originator", "loan officer", "mortgage license"],
+  "pharmacy-technician": ["ptcb", "ptce", "cpht", "pharmacy tech", "pharmacy technician", "pharm tech", "pharmacy technician certification", "pharmacy technician license", "pharmacy technician registration"],
   "nmls-safe-mlo": ["nmls", "safe mlo", "mlo", "mortgage loan originator", "loan officer", "mortgage license"],
   "mortgage": ["mortgage", "home loans"]
 }
