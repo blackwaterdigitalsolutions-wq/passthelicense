@@ -1,0 +1,31 @@
+{
+  "_note": "NCLEX exam page facts (#1604), from docs/nclex-research.md (verified pass 2026-12-12). Every fact carries its official source. Plain ASCII.",
+  "verified": "2026-12-12",
+  "bulletin_url": "https://nclex.com/files/NCLEX_Examination_Candidate_Bulletin_April_2026.pdf",
+  "fee": {
+    "now": "$200 (CA$360 in Canada)",
+    "change": "$350 (CA$570 in Canada) for registrations completed on or after February 1, 2027, retakes included. The registration date counts, not the test date.",
+    "source": "NCSBN, NCLEX Fee Changes Feb. 1 (August 21, 2026)",
+    "source_url": "https://ncsbn.org/news/nclex-fee-changes-feb1"
+  },
+  "retakes": "At least 45 test-free days between attempts, up to 8 attempts a year, unless your board of nursing sets a stricter limit.",
+  "time": "5 hours, including all breaks",
+  "breaks": "Optional breaks are offered after about 2 hours and about 3.5 hours. They count against the 5 hours.",
+  "tools": "An on-screen calculator. You also get an erasable noteboard and marker at the test center.",
+  "exams": {
+    "RN": {
+      "test_plan_url": "https://www.nclex.com/files/2026_rn_test-plan.pdf",
+      "ranges": {"MOC": "15-21%", "SIPC": "10-16%", "HPM": "6-12%", "PSY": "6-12%", "BCC": "6-12%", "PPT": "13-19%", "RRP": "9-15%", "PA": "11-17%"},
+      "pass_rates": {"first_us": "86.7%", "repeat_us": "52.7%", "first_intl": "47.3%"}
+    },
+    "PN": {
+      "test_plan_url": "https://www.nclex.com/files/2026_pn_test-plan.pdf",
+      "ranges": {"CC": "18-24%", "SIPC": "10-16%", "HPM": "6-12%", "PSY": "9-15%", "BCC": "7-13%", "PT": "10-16%", "RRP": "9-15%", "PA": "7-13%"},
+      "pass_rates": {"first_us": "86.6%", "repeat_us": "41.7%", "first_intl": "53.7%"}
+    }
+  },
+  "pass_rates_source": "NCSBN, 2025 NCLEX Examination Statistics (June 2026)",
+  "pass_rates_url": "https://ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf",
+  "scoring_source": "NCSBN, What are the current scoring models",
+  "scoring_url": "https://ncsbn.zendesk.com/hc/en-us/articles/14690447982359-What-are-the-current-scoring-models"
+}
