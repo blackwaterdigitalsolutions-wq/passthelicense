@@ -258,6 +258,7 @@ AUTHOR_LIVE = True  # compliance clearance confirmed by Trevor 2026-10-24, recor
 # Guides linked from the rest of the site (issue #211). Every such link is behind GUIDES_LIVE, and a
 # guide is linked only once its content/guides/<slug>.txt exists (checked against FILES before writing).
 GUIDE_FAILED = 'failed-insurance-exam-score-report'  # quiz results screen, under a score below passing
+GUIDE_FAILED_SEC = 'failed-securities-exam-score-report'  # the same line on securities exams (#1624)
 GUIDE_RETAKE = 'pass-insurance-exam-second-try'      # state pages, next to the retake rule
 RETAKE_PAGE = 'exam-retake-rules.html'  # retake rules: insurance by state (#210) and securities (#1052); old insurance URL 301s here
 OLD_RETAKE_URL = '/insurance-exam-retake-rules'
@@ -290,7 +291,9 @@ def compare_note(key, p=''):
 SAMPLE_ID = 'L-073'  # insurance question shown in the home page hero
 # Issue #612: one hero sample per field, so a securities visitor is not shown an insurance question.
 # A field whose sample ID is missing from its bank falls back to that bank's first question.
-SAMPLE_IDS = {'Insurance': SAMPLE_ID, 'Securities': 'S6-017'}
+# Issue #1624: the registry fields get their own sample too (they showed a Series 6 question before).
+SAMPLE_IDS = {'Insurance': SAMPLE_ID, 'Securities': 'S6-017', 'Transportation': 'CDL-012', 'Mortgage': 'MLO-042',
+              'Healthcare': 'PTCB-002'}
 # Date shown at the top of each legal page. Change it only when that page's text changes.
 LEGAL_UPDATED = {'disclaimer.html': 'December 2, 2026', 'privacy.html': 'November 28, 2026', 'terms.html': 'October 14, 2026'}
 FONT_FILES = ['lexend-400.woff2', 'lexend-700.woff2', 'bricolage-grotesque-700.woff2', 'bricolage-grotesque-800.woff2',
@@ -305,7 +308,7 @@ BRAND_FILES = ['logo-footer.svg', 'logo-mark.svg', 'logo-512.png', 'logo-light.s
 
 def e(s): return html.escape(str(s), quote=True)
 def noun(n, one, many=None): return one if n == 1 else (many or one + 's')  # '1 question', '2 questions'
-def plural(n, one, many=None): return f'{n} {noun(n, one, many)}'
+def plural(n, one, many=None): return f'{n:,} {noun(n, one, many)}' if isinstance(n, int) else f'{n} {noun(n, one, many)}'  # #1624: 3,511
 TITLE_MAX, DESC_MAX = 60, 160  # issue #970: what Google shows in full on a results page
 def ttl(main):
     # Add the site name only when the whole title stays short enough to show in full in search results.
@@ -744,6 +747,10 @@ def _quiz_scripts(body, p):
         for d in LIVE_SECURITIES:
             bank.update({q['id']: dict(q, tag=f"{d['name']} / {d['functions'][q['sec']]['name']}") for q in d['qs']})
         bank.update({q['id']: dict(q, tag=f"Real estate / {q['sec']}") for q in RE_NAT})
+        for x in REGISTRY_EXAMS:
+            if x['live']:
+                bank.update({q['id']: dict(q, tag=f"{x['name']} / {x['functions'][q['sec']]['name']}") for q in x['qs']
+                             if q['id'] not in bank})
         sq = {i: {k: bank[i][k] for k in ('id', 'q', 'c', 'a', 'e', 'tag')} for i in sids if i in bank}
         if sq:
             return '<script>window.SAMPLE_QUESTIONS=' + json.dumps(sq, ensure_ascii=True).replace('</', '<\\/') + ';</script>\n'
@@ -849,8 +856,13 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
             qjs += f'<script>window.PTL_TERMS_CFG={json.dumps(_cfg)};</script>\n<script defer src="{p}assets/termlinks.js"></script>\n'
     if 'data-quiz' in body:  # results-screen ad unit, filled when results open (issue #1117)
         qjs += f'<script>window.PTL_AD={json.dumps({"client": ADSENSE_CLIENT, "slot": ADSENSE_UNIT})};</script>\n'
-    if 'data-quiz' in body and guide_page(GUIDE_FAILED):  # quiet results-screen link (issue #211)
-        qjs += f'<script>window.PTL_GUIDE_FAILED="/guides/{GUIDE_FAILED}";</script>\n'
+    # Quiet results-screen link (issue #211). #1624: only on exams that guide is about (insurance, securities);
+    # CDL, NMLS, PTCB and the rest have no score-report guide, so they show no link.
+    _xm = re.search(r'data-exam="([^"]+)"', body) if 'data-quiz' in body else None
+    _gf = None if not _xm else (GUIDE_FAILED if _xm.group(1) in {d['slug'] for d in EXAM_DEFS} else
+                                GUIDE_FAILED_SEC if _xm.group(1) in {d['slug'] for d in SECURITIES_DEFS} else None)
+    if _gf and guide_page(_gf):
+        qjs += f'<script>window.PTL_GUIDE_FAILED="/guides/{_gf}";</script>\n'
     body = fill_ad_slots(place_ad_slots(body, path))
     pst = page_state(path)  # issue #1133: a state's page remembers that state for the visitor
     return template('page.html', title=e(title), desc=e(desc), body_attr=f' data-page-state="{pst}"' if pst else '',
@@ -1584,6 +1596,11 @@ def _sample_for(field):
         return q and (q['id'], next((x['page'] for x in EXAMS if q['line'] in x['lines']), MAIN['page']))
     if field == 'Real Estate':
         return RE_NAT[0]['id'], RE_TEST
+    slug = next((f['slug'] for f in REGISTRY_FIELDS if f['name'] == field and not f['legacy']), None)
+    reg = [x for x in REGISTRY_EXAMS if x['live'] and x['qs'] and x['field'] == slug]
+    if reg:  # a registry field (#1624): its own sample, else its first live exam's first question
+        hit = next(((q['id'], x['page']) for x in reg for q in x['qs'] if q['id'] == SAMPLE_IDS.get(field)), None)
+        return hit or (reg[0]['qs'][0]['id'], reg[0]['page'])
     for d in LIVE_SECURITIES:
         q = next((q for q in d['qs'] if q['id'] == SAMPLE_IDS.get(field)), None)
         if q: return q['id'], d['page']
@@ -3520,7 +3537,7 @@ FILES[NGN_PREVIEW] = page(NGN_PREVIEW, 'NCLEX Item Screen Preview | Pass the Lic
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
-for _slug in (GUIDE_FAILED, GUIDE_RETAKE, TAX_GUIDE, *(c[0] for c in COMPARE_GUIDES)):  # never link a guide page that was not built (issue #211)
+for _slug in (GUIDE_FAILED, GUIDE_FAILED_SEC, GUIDE_RETAKE, TAX_GUIDE, *(c[0] for c in COMPARE_GUIDES)):  # never link a guide page that was not built (issue #211)
     if guide_page(_slug) and guide_page(_slug) not in FILES: raise SystemExit(f'Guide link to missing page: {_slug}')
 
 # ---------------------------------------------------------------- clean links

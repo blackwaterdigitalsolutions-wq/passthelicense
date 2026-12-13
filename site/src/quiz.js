@@ -6,6 +6,7 @@
    Mount points: <div data-quiz data-lines="Life,Health" [data-state="WV"] [data-sec="Annuities"] [data-title="..."]> */
 (function(){
   var L=['A','B','C','D'];
+  function nf(n){return (+n).toLocaleString('en-US');}  // counts with thousands separators (#1624)
   // Data files named in the browser carry their content version (issue #967): build.py writes the
   // window.PTL_V map of every q-*.js into the top of this file, so these URLs can be cached for a year.
   function assetSrc(n){var v=window.PTL_V&&window.PTL_V[n];return '/assets/'+n+(v?'?v='+v:'');}
@@ -183,7 +184,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         '; '+esc(histMixLabel(latest))+'; '+latest.n+' questions; '+esc(histTimerLabel(latest))+'.</p>';
     }
     var rows=hs.slice().reverse().map(function(x){
-      var known=!!histKey(x),count=Number.isInteger(x.n)&&x.n>0?x.n+' questions':'Question count not recorded';
+      var known=!!histKey(x),count=Number.isInteger(x.n)&&x.n>0?nf(x.n)+' questions':'Question count not recorded';
       var scope=known?histScopeLabel(x):'Older/unspecified attempt';
       var details=known?histMixLabel(x)+' / '+count+' / '+histTimerLabel(x):
         (x.st?(STATES[x.st]||x.st)+' (recorded state) / ':'')+count+' / Lines, content mix and timing not recorded';
@@ -228,7 +229,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
   // Only a set built on the setup screen, not tied to one topic, and not short can be read as a broad measure.
   // A run saved before this field existed has no kind, so it stays neutral.
   function isBroadSet(kind,fixedSec,n){return kind==='built'&&!fixedSec&&n>=BROAD_MIN;}
-  function plural(n,w){return n+' '+w+(n===1?'':'s');}
+  function plural(n,w){return nf(n)+' '+w+(n===1?'':'s');}
   // What was actually measured: counts of general questions by line and of state law questions by state.
   function scopeText(items,states){
     var g={},s={},parts=[],hasG=false,hasS=false;
@@ -438,21 +439,21 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       '<details class="setup-customize" data-r="customize"><summary>Customize</summary>';
     var timerSeg='<div data-wrap="timer" hidden>'+seg('timer','Timer',[['on','Timed','Generic practice pace (72 sec/question)'],['off','Untimed','No clock']])+'<p class="muted">For timed tests, the clock keeps running while the test is open, including when you switch tabs. Save and leave pauses it. After navigating away, reloading, or closing the tab or browser, resume continues from the last saved time remaining.</p></div>';
     if(fixedSec){
-      h+='<p class="sub">'+GEN.length+' questions on this '+(SEC?(SEC.section_label||'function'):'topic')+'. Practice mode shows the answer and explanation after each question.</p>';
+      h+='<p class="sub">'+nf(GEN.length)+' questions on this '+(SEC?(SEC.section_label||'function'):'topic')+'. Practice mode shows the answer and explanation after each question.</p>';
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Scored at the end']])+timerSeg;
       h+=seg('count','Questions',[['10','10'],['25','25']].filter(function(it){return +it[0]<=GEN.length;}).concat([['all','All']]));
     } else {
       if(fixedState){
         var sn=STATES[fixedState]||fixedState, sc=statePool().length;
-        h+=seg('content','Questions from',[['mix','General + '+sn+' law'],['state',sn+' law only',sc+' questions'],['general','General only',GEN.length+' questions']]);
+        h+=seg('content','Questions from',[['mix','General + '+sn+' law'],['state',sn+' law only',nf(sc)+' questions'],['general','General only',nf(GEN.length)+' questions']]);
       }
       if(presentLines.length>1){
         // Registry state pages (#1386): lines are "General" and "<State> law" — the combined
         // count is a mixed total, not general questions, and a law line's count is law questions.
         var isLaw=function(l){return / law$/.test(l);};
         var hasLaw=presentLines.some(isLaw);
-        var ll=[['all',presentLines.join(' and '),lineCount('all')+(hasLaw?' questions':' general questions')]];
-        presentLines.forEach(function(l){ll.push([l,l+' only',lineCount(l)+(isLaw(l)?' law questions':' general questions')]);});
+        var ll=[['all',presentLines.join(' and '),nf(lineCount('all'))+(hasLaw?' questions':' general questions')]];
+        presentLines.forEach(function(l){ll.push([l,l+' only',nf(lineCount(l))+(isLaw(l)?' law questions':' general questions')]);});
         h+='<div data-wrap="line">'+seg('line','Exam',ll)+'</div>';
       }
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
@@ -488,9 +489,10 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       '<div data-v="results" hidden><div class="results-layout"><div class="results-main">'+
         '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl>'+
           '<details class="secondary results-notes" data-r="rnotes"><summary>About this score</summary><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></details></div></div></div>'+
-        '<div class="ad-slot" data-ad="results"></div>'+
         '<div class="actions gap results-actions"><button type="button" class="btn" data-act="review-go" data-r="reviewgo"></button><button type="button" class="btn ghost" data-act="retry">Retry missed questions</button>'+
           '<p class="results-links"><button type="button" class="linkbtn" data-act="copyscore">Copy my score</button><button type="button" class="linkbtn" data-act="again">Start over</button></p></div>'+
+        // #1624: the ad sits below Review missed / Retry missed, so the next step is right under the score
+        '<div class="ad-slot" data-ad="results"></div>'+
         '<p class="results-jump" data-r="topicjump"><button type="button" class="linkbtn" data-act="topics-go">Jump to topic scores and drills</button></p>'+
         '<div class="gap" data-r="sharewrap"><p class="fine" data-r="copystatus" role="status"></p><input type="text" class="share-box" data-r="sharebox" readonly hidden aria-label="Score line to copy"></div>'+
         '<div class="card gap" data-r="revcard"><h3 class="h-gap" data-r="revhead" tabindex="-1">Review your answers</h3>'+
@@ -659,9 +661,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       start.textContent='Start '+(n?(/^(8|11$|18$)/.test(String(n))?'an ':'a ')+n+'-question ':'')+
         (fixedState?((STATES[fixedState]||fixedState)+' '):'')+
         (opts.mode==='exam'?'exam-mode test':'practice test');
-      var c=$('.seg[data-key="content"] [data-val="state"] small');if(c)c.textContent=s.length+' eligible questions';
-      c=$('.seg[data-key="content"] [data-val="general"] small');if(c)c.textContent=g.length+' questions';
-      var all=$('.seg[data-key="count"] [data-val="all"]');if(all)all.textContent='All ('+(pending?'...':selectedPool(g,s,'all').length)+')';
+      var c=$('.seg[data-key="content"] [data-val="state"] small');if(c)c.textContent=nf(s.length)+' eligible questions';
+      c=$('.seg[data-key="content"] [data-val="general"] small');if(c)c.textContent=nf(g.length)+' questions';
+      var all=$('.seg[data-key="count"] [data-val="all"]');if(all)all.textContent='All ('+(pending?'...':nf(selectedPool(g,s,'all').length))+')';
       var summary=r('setup-summary');
       if(pending){summary.textContent=failed?'State questions could not load. Set size and mix are unavailable; retry Start or choose another state.':'Loading state questions. Set size and mix will appear here when ready.';return;}
       if(SEC){
@@ -1002,7 +1004,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         b.textContent=(kind==='all'?'All questions ('+qs.length+')':'Missed questions ('+missed.length+')');
         b.setAttribute('aria-pressed',kind===run.reviewView?'true':'false');
       });
-      r('review-summary').textContent='Showing '+items.length+' of '+qs.length+' questions'+(showAll?' in the order you took them.':' you missed or left unanswered.');
+      r('review-summary').textContent='Showing '+nf(items.length)+' of '+nf(qs.length)+' questions'+(showAll?' in the order you took them.':' you missed or left unanswered.');
       r('review').innerHTML=items.map(function(x){
         var q=x.src,position=qs.indexOf(x)+1;
         return '<li class="ritem" value="'+position+'"><h4 class="rq">Question '+position+': '+esc(q.q)+'</h4>'+imgHtml(q)+
