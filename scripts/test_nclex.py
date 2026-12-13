@@ -2,7 +2,8 @@
 
 Covers the item schema for all 17 item types (site/ngn_items.py), case studies, the file rules (names, ID
 blocks, status), the validator, merger and duplicate scan wiring, the status commands (mark-checked, publish,
-reopen) and the site registry loading only published items for the two hidden NGN exams."""
+reopen), the scoring library agreeing with the schema's max_points (#1564) and the site registry loading only
+published items for the two hidden NGN exams."""
 import copy
 import json
 import os
@@ -410,6 +411,39 @@ class Status(Tmp):
         data = json.loads(Path('incoming/NCLEX_RN_1.json').read_text())
         self.assertTrue(all(it['status'] == 'fact_checked' and it['checked_by'] == 'Muse' for it in data['items']))
         self.assertEqual(nclex.validate_file('incoming/NCLEX_RN_1.json')[0], [])
+
+
+class Scoring(Tmp):
+    """The JS scoring library (#1564) agrees with the schema: a perfect response to every fixture scores the
+    item's max_points, and an empty one scores 0."""
+    JS = r"""
+const S = require(process.argv[1]);
+const items = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));
+const perfect = it => {
+  const k = it.key;
+  if (it.item_type === 'bowtie') return {condition: k.condition, actions: k.actions, parameters: k.parameters};
+  if (it.item_type === 'ordered_response') return k.sequence;
+  if (it.item_type === 'calc_fib') return String(k.answer);
+  return k.correct;
+};
+console.log(JSON.stringify(items.map(it => [it.item_id, S.score(it, perfect(it)).points, S.maxPoints(it),
+                                            S.score(it, null).points, S.ready(it, perfect(it)).ok])));
+"""
+
+    def test_perfect_scores_match_max_points(self):
+        import shutil
+        import subprocess
+        if not shutil.which('node'):
+            self.skipTest('node is not installed')
+        c, citems = case()
+        items = every_type() + ngn_items_for() + citems + every_type('PN', 101)
+        self.assertEqual(self.errs(items, [c]), [])
+        write('items.json', items)
+        out = subprocess.run(['node', '-e', self.JS, str(ROOT / 'site' / 'src' / 'ngn-score.js'), 'items.json'],
+                             capture_output=True, text=True, check=True).stdout
+        got = {iid: (p, mx, empty, ready) for iid, p, mx, empty, ready in json.loads(out)}
+        for it in items:
+            self.assertEqual(got[it['item_id']], (it['max_points'], it['max_points'], 0, True), it['item_type'])
 
 
 class Registry(Tmp):

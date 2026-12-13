@@ -321,9 +321,32 @@ summary). Every item has exactly these keys, so a typo fails instead of being ig
 | `calc_fib` | `units`, `rounding` (whole, tenth, hundredth) | `answer` (already rounded), `tolerance` | dichotomous / item / 1 | numeric |
 | `hotspot_image` | `image` (in `site/src/q-img/`), `alt`, `regions` (rect 4, circle 3, poly 6+ coords) | `correct`: region id | dichotomous / item / 1 | select 1 |
 
-Option, row, column, group and region ids are distinct lower-case ids within the item. The scoring library
-(#1564) scores from these fields; highlight reads its model from the item (master plan decision 4). The
-limits here are the ones section 7 sets, so the validator enforces the style guide.
+Option, row, column, group and region ids are distinct lower-case ids within the item. The limits here are
+the ones section 7 sets, so the validator enforces the style guide.
+
+#### Scoring library (#1564)
+
+`site/src/ngn-score.js` (plain ES5, no page code; `window.PTL_NGN_SCORE` in the browser, `require` in Node)
+scores any item from these fields:
+
+- `score(item, response)` -> `{points, max, model, units, note}`; `units` is the per-row, column, group,
+  drop-down, pair or bow-tie side breakdown for the results screen.
+- `maxPoints(item)` -> the maximum (always equal to `max_points`).
+- `ready(item, response)` -> `{ok, message}`: the UI constraint that enables Next.
+
+Response shapes are listed at the top of the file. Rules it applies:
+
+- Highlight reads its model from the item (master plan decision 4).
+- Bow-tie actions and parameters may sit in either slot on their side.
+- Select N with more than N picks scores 0.
+- An id not on the item counts as a wrong pick.
+- Calculation answers must be plain numbers with a leading zero, rounded as the item says (trailing zeros
+  are fine), within the key's tolerance.
+
+Tests:
+
+- `scripts/test_ngn_score.cjs` (fast fixture) holds NCSBN's worked examples (docs/nclex-research.md section 4).
+- `scripts/test_nclex.py` checks that a perfect answer to every fixture item scores its `max_points`.
 
 #### Case studies
 
