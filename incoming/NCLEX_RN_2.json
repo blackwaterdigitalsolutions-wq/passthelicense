@@ -48,9 +48,9 @@
       "ui_constraints": {
         "select": 1
       },
-      "rationale_overall": "Restraint or seclusion follows the order of a physician or other licensed practitioner responsible for the client, and orders cannot be standing or PRN.",
+      "rationale_overall": "Restraint or seclusion follows the order of a physician or other licensed practitioner responsible for the client. The order must be specific, and it cannot be standing or PRN.",
       "rationale_by_option": {
-        "o1": "An order must come before use, and it cannot be an open-ended standing order.",
+        "o1": "An order for restraint must be specific to the episode. An open-ended or standing order is not allowed.",
         "o2": "Correct. The rule bars standing and PRN orders for restraint or seclusion. A specific order for the current episode meets it.",
         "o3": "An as-needed order is not allowed for restraint or seclusion.",
         "o4": "Only a physician or other licensed practitioner authorized by policy and state law can order restraint."
@@ -122,7 +122,7 @@
       },
       "rationale_overall": "The type of restraint or technique must be the least restrictive intervention that will be effective to protect the client from harm, so less restrictive options come first.",
       "rationale_by_option": {
-        "o1": "Restraint is not the first choice, and it needs a prior order from an authorized practitioner.",
+        "o1": "Restraint is not the first choice, and it needs an order from an authorized practitioner.",
         "o2": "Correct. This is a less restrictive way to keep the client safe, and it should be tried before restraint.",
         "o3": "Sedation is not the least restrictive step and is not an alternative the nurse may start without an order.",
         "o4": "A threat does not address the safety risk and is not a least restrictive alternative."
@@ -2105,7 +2105,7 @@
         "o1": "A family member may not fully convey the information and may misstate what is said.",
         "o2": "The client has a right to understand now, and delay does not meet the need.",
         "o3": "Correct. Providing competent interpreter services at no cost is the provider's responsibility.",
-        "o4": "A child interpreter is not a competent interpreter for a health decision."
+        "o4": "A minor child may not be relied on to interpret except as a temporary measure in an emergency with no qualified interpreter available, so a child is not an appropriate choice here."
       },
       "teaching_point": "Arrange a qualified interpreter at no cost; do not rely on family.",
       "references": [
@@ -2113,6 +2113,11 @@
           "source": "HHS Office for Civil Rights, May an LEP person use a family member as an interpreter? (FAQ)",
           "detail": "Provider responsibility for competent interpreter services at no cost; family and friends; right to decline",
           "url": "https://www.hhs.gov/civil-rights/for-individuals/faqs/may-an-lep-person-use-a-family-member-as-an-interpreter/index.html"
+        },
+        {
+          "source": "HHS, 45 CFR 92.201 Meaningful access for individuals with limited English proficiency (eCFR)",
+          "detail": "(e)(2) unqualified adults as interpreters; (e)(3) minor children as interpreters (emergency exception only)",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-92/subpart-C/section-92.201"
         }
       ],
       "number_sources": [],
@@ -2176,7 +2181,7 @@
       "rationale_overall": "A client with limited English can always decline an interpreter provided by the facility, and the facility remains responsible for competent interpretation services.",
       "rationale_by_option": {
         "o1": "A client can always decline an interpreter provided by the facility.",
-        "o2": "Correct. The client may decline, and the facility keeps competent interpretation available.",
+        "o2": "Correct. The client may ask that her daughter interpret when a qualified interpreter is present. The request is documented and the interpreter stays available.",
         "o3": "A signed statement does not show understanding.",
         "o4": "Leaving removes the chance to check that the information is conveyed."
       },
@@ -2466,19 +2471,19 @@
       "ui_constraints": {
         "select": 1
       },
-      "rationale_overall": "A sentinel event is a patient safety event that results in death, permanent harm or severe temporary harm.",
+      "rationale_overall": "A sentinel event is a patient safety event that reaches a patient and results in death, permanent harm, or severe temporary harm and intervention required to sustain life.",
       "rationale_by_option": {
-        "o1": "No harm resulted, so it is not a sentinel event.",
-        "o2": "Correct. A sentinel event is a patient safety event that results in death, permanent harm or severe temporary harm.",
+        "o1": "The event caused no harm, so it is not a sentinel event.",
+        "o2": "Correct. The event reached the client and resulted in death, which meets the sentinel event definition.",
         "o3": "This is a near miss that did not reach the client.",
         "o4": "No injury occurred, so the event does not meet the definition."
       },
-      "teaching_point": "Sentinel event: death, permanent harm or severe temporary harm.",
+      "teaching_point": "Sentinel event: reaches the client and causes death, permanent harm, or severe temporary harm needing life-sustaining intervention.",
       "references": [
         {
-          "source": "The Joint Commission, Sentinel Event (resource page)",
-          "detail": "Definition of a sentinel event",
-          "url": "https://jointcommission.org/resources/sentinel-event/"
+          "source": "The Joint Commission, Sentinel Event Policy and Procedures (read 2026-12-13)",
+          "detail": "Definition of a sentinel event: a patient safety event that reaches a patient and results in death, permanent harm, or severe temporary harm and intervention required to sustain life",
+          "url": "https://jointcommission.org/sentinel_event_policy_and_procedures"
         }
       ],
       "number_sources": [],
@@ -2543,7 +2548,7 @@
         "o1": "Correct. Near misses and unsafe conditions are among the events reporting systems capture so the cause can be fixed.",
         "o2": "A near miss shows a system weakness that can harm the next client.",
         "o3": "A verbal comment does not enter the review system.",
-        "o4": "The client received no wrong dose, and event reports do not belong in the medical record."
+        "o4": "No wrong dose reached the client, so there is nothing to chart as an error. The near miss goes through the safety event reporting system."
       },
       "teaching_point": "Report near misses; they show system problems before harm occurs.",
       "references": [
