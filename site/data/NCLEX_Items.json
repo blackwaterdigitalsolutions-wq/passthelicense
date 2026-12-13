@@ -12684,7 +12684,7 @@
    "ui_constraints": {
     "one_per_row": true
    },
-   "rationale_overall": "Airborne: chickenpox, measles, pulmonary TB. Droplet: influenza, pertussis, mumps. Contact: C. diff, norovirus.",
+   "rationale_overall": "Airborne: chickenpox (plus contact until lesions crust), measles, pulmonary TB. Droplet: influenza, pertussis, mumps. Contact: C. diff, norovirus.",
    "rationale_by_option": {
     "r1": "Airborne.",
     "r2": "Droplet.",
@@ -12699,6 +12699,11 @@
      "source": "MedlinePlus (NIH), Isolation precautions",
      "detail": "Which germs need airborne, droplet and contact precautions",
      "url": "https://medlineplus.gov/ency/patientinstructions/000446.htm"
+    },
+    {
+     "source": "CDC, Clinical Overview of Chickenpox (Varicella)",
+     "detail": "Infection control: standard, airborne and contact precautions",
+     "url": "https://www.cdc.gov/chickenpox/hcp/clinical-overview/index.html"
     }
    ],
    "number_sources": [],
@@ -12926,7 +12931,7 @@
    "ui_constraints": {
     "min_select": 1
    },
-   "rationale_overall": "Chickenpox, measles and TB of the lungs need airborne precautions.",
+   "rationale_overall": "Chickenpox, measles and TB of the lungs need airborne precautions. CDC adds contact precautions for chickenpox until the lesions are dry and crusted.",
    "rationale_by_option": {
     "o1": "Correct.",
     "o2": "Correct.",
@@ -12940,6 +12945,11 @@
      "source": "MedlinePlus (NIH), Isolation precautions",
      "detail": "Which germs need airborne, droplet and contact precautions",
      "url": "https://medlineplus.gov/ency/patientinstructions/000446.htm"
+    },
+    {
+     "source": "CDC, Clinical Overview of Chickenpox (Varicella)",
+     "detail": "Infection control: standard, airborne and contact precautions",
+     "url": "https://www.cdc.gov/chickenpox/hcp/clinical-overview/index.html"
     }
    ],
    "number_sources": [],
