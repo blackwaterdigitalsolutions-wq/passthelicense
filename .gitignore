@@ -2,3 +2,4 @@ site/dist/
 __pycache__/
 *.pyc
 source-report.md
+source-summary.md
