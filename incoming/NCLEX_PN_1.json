@@ -1,0 +1,5424 @@
+{
+  "items": [
+    {
+      "item_id": "PN-0001",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Choosing tasks for assistive personnel",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN is assigning tasks to assistive personnel (AP) in a long-term care facility. Which task is most appropriate to assign to the AP?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Helping a stable resident walk to the dining room"
+          },
+          {
+            "id": "o2",
+            "text": "Reinforcing a resident's teaching about a new inhaler"
+          },
+          {
+            "id": "o3",
+            "text": "Giving a resident a scheduled oral medication"
+          },
+          {
+            "id": "o4",
+            "text": "Collecting data on a resident who has new confusion"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Assistive personnel take routine tasks for stable clients that need no clinical judgment, such as help with walking.",
+      "rationale_by_option": {
+        "o1": "Correct. Helping a stable resident with ambulation is a routine task that needs no clinical judgment.",
+        "o2": "Teaching, including reinforcement, is not an assistive personnel task.",
+        "o3": "Medication administration is not a routine assistive personnel task.",
+        "o4": "A change in condition needs licensed nurse data collection and reporting."
+      },
+      "teaching_point": "Routine and stable can go to assistive personnel.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0002",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Right person",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Before assigning a task to assistive personnel, what should the LPN/VN do first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Ask which task the assistive personnel would prefer"
+          },
+          {
+            "id": "o2",
+            "text": "Compare the client's needs with the assistive personnel's knowledge and skills"
+          },
+          {
+            "id": "o3",
+            "text": "Assign the task to whoever is closest to the room"
+          },
+          {
+            "id": "o4",
+            "text": "Tell the client that the assistive personnel will decide what care is needed"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Assignments start by matching what the client needs to what the assistive personnel is trained to do.",
+      "rationale_by_option": {
+        "o1": "Preference does not make the assignment safe.",
+        "o2": "Correct. The test plan expects the LPN/VN to match client needs to the assistive personnel's skills before assigning.",
+        "o3": "Being nearby does not show competence for the task.",
+        "o4": "Deciding what care is needed takes nursing judgment."
+      },
+      "teaching_point": "Match the task to the person's skills.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse and delegatee responsibilities pp.7-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0003",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Giving directions",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN asks assistive personnel to measure a resident's vital signs. Which instruction is best?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Check the resident's vital signs sometime this morning"
+          },
+          {
+            "id": "o2",
+            "text": "Let me know if the resident looks sick"
+          },
+          {
+            "id": "o3",
+            "text": "Take the vital signs at 1000 and 1400 and tell me right away if any reading is different from this morning"
+          },
+          {
+            "id": "o4",
+            "text": "Do the vital signs when you have a chance and chart them"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Right direction and communication means specific instructions with clear reporting expectations and no independent decisions left to the assistive personnel.",
+      "rationale_by_option": {
+        "o1": "Vague timing gives no clear expectation.",
+        "o2": "This leaves the judgment to the assistive personnel.",
+        "o3": "Correct. Clear, specific directions include what to do, when, and what to report.",
+        "o4": "This has no schedule and no reporting expectations."
+      },
+      "teaching_point": "Say what, when and what to report.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse and delegatee responsibilities pp.7-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0004",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process",
+        "Communication and Documentation"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Responding to reported changes",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Assistive personnel tells the LPN/VN that a resident who was talkative at breakfast is now hard to wake. What should the LPN/VN do first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Ask the assistive personnel to check on the resident again in an hour"
+          },
+          {
+            "id": "o2",
+            "text": "Record the report in the chart and continue the medication pass"
+          },
+          {
+            "id": "o3",
+            "text": "Tell the assistive personnel to let the resident sleep"
+          },
+          {
+            "id": "o4",
+            "text": "Go to the resident, collect data, and report the change to the RN"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "A change in level of consciousness is unexpected. The LPN/VN collects data and recognizes and reports the change.",
+      "rationale_by_option": {
+        "o1": "Waiting delays care for a resident whose condition may be changing.",
+        "o2": "Recording alone does not respond to the change.",
+        "o3": "A new change in alertness is not expected and should not be ignored.",
+        "o4": "Correct. The LPN/VN collects data on a change in condition and reports it promptly."
+      },
+      "teaching_point": "Recognize, collect data, and report changes in condition.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0005",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Right person",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Assistive personnel says she has not been shown how to use the facility's new mechanical lift. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Assign the transfer to trained staff and let the supervisor know about the training need"
+          },
+          {
+            "id": "o2",
+            "text": "Ask her to try it carefully and call if there is a problem"
+          },
+          {
+            "id": "o3",
+            "text": "Have another untrained assistive personnel help her"
+          },
+          {
+            "id": "o4",
+            "text": "Skip the transfer for today"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Assistive personnel accept only tasks they are trained and competent to do. Training gaps are reported to the supervisor or nurse leader.",
+      "rationale_by_option": {
+        "o1": "Correct. Do not assign tasks beyond the person's training, and report the training need.",
+        "o2": "A delegatee should not accept a task she is not trained for.",
+        "o3": "Two untrained staff do not make the task safe.",
+        "o4": "Skipping needed care is not appropriate when trained staff can do it."
+      },
+      "teaching_point": "No training, no assignment.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse and delegatee responsibilities pp.7-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0006",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Feeding and dysphagia",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A resident had a stroke and now has trouble swallowing. Who should help the resident eat?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Any assistive personnel on the unit"
+          },
+          {
+            "id": "o2",
+            "text": "A licensed nurse or staff with specific training in feeding clients with swallowing problems"
+          },
+          {
+            "id": "o3",
+            "text": "The resident's roommate"
+          },
+          {
+            "id": "o4",
+            "text": "The dietary aide who delivered the tray"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Helping stable clients eat is routine, but a client with dysphagia needs trained staff.",
+      "rationale_by_option": {
+        "o1": "Feeding a client with dysphagia is not a routine assistive personnel task.",
+        "o2": "Correct. Clients with dysphagia or aspiration risk need specifically trained staff.",
+        "o3": "A roommate is not trained to feed a client at risk of aspiration.",
+        "o4": "Delivering trays does not include training to feed clients at risk of aspiration."
+      },
+      "teaching_point": "Dysphagia means trained staff only.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0007",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Assistive personnel role",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A resident asks assistive personnel what a new medication is for. What should the assistive personnel do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Explain the medication using the drug reference"
+          },
+          {
+            "id": "o2",
+            "text": "Tell the resident to ask the pharmacist"
+          },
+          {
+            "id": "o3",
+            "text": "Tell the LPN/VN about the resident's question"
+          },
+          {
+            "id": "o4",
+            "text": "Ignore the question because it is not their job"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Client education is not an assistive personnel task. They pass questions to the nurse.",
+      "rationale_by_option": {
+        "o1": "Assistive personnel do not provide client education.",
+        "o2": "This does not let the nurse know about the question.",
+        "o3": "Correct. Assistive personnel report client questions to the nurse.",
+        "o4": "Client questions should be passed on, not ignored."
+      },
+      "teaching_point": "Questions about care go to the nurse.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0008",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Delegatee responsibilities",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN learns that assistive personnel gave an assigned task to another assistive personnel without asking. What is the best response?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Thank the assistive personnel for getting help"
+          },
+          {
+            "id": "o2",
+            "text": "Say nothing since the task got done"
+          },
+          {
+            "id": "o3",
+            "text": "Remove the assistive personnel from all client care"
+          },
+          {
+            "id": "o4",
+            "text": "Explain that an assigned task cannot be passed to someone else without the nurse"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The delegatee bears responsibility for the task and cannot pass it on to someone else.",
+      "rationale_by_option": {
+        "o1": "Passing on the task should not be encouraged.",
+        "o2": "Unsafe practice should be addressed even if the task was done.",
+        "o3": "Addressing the issue starts with clear expectations, not removal from care.",
+        "o4": "Correct. A delegatee cannot delegate the task further."
+      },
+      "teaching_point": "Assigned tasks are not passed along.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse and delegatee responsibilities pp.7-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0009",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Changing assignments",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A resident the LPN/VN assigned to assistive personnel for morning care develops new shortness of breath. What should the LPN/VN do about the assignment?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Report the change and tell the supervisor that the assignment may need to change"
+          },
+          {
+            "id": "o2",
+            "text": "Leave the assignment as is because it was made at the start of the shift"
+          },
+          {
+            "id": "o3",
+            "text": "Ask the assistive personnel to decide whether to keep the resident"
+          },
+          {
+            "id": "o4",
+            "text": "Wait until the end of the shift to discuss it"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Assignments depend on a stable client. When the client's status changes, the LPN/VN reports it and tells the supervisor the assignment may need to change.",
+      "rationale_by_option": {
+        "o1": "Correct. The test plan expects the LPN/VN to tell the supervisor when an assignment needs to change, such as after a status change.",
+        "o2": "A change in condition can make an assignment unsafe.",
+        "o3": "The assistive personnel does not decide on assignments.",
+        "o4": "Waiting leaves an unstable resident with care that may not match the need."
+      },
+      "teaching_point": "A status change can change the assignment.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse and delegatee responsibilities pp.7-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0010",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Rights of delegation",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which situation meets the \"right circumstance\" for assigning a task to assistive personnel?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The assistive personnel has finished all other work"
+          },
+          {
+            "id": "o2",
+            "text": "The client is stable and the task has a predictable outcome"
+          },
+          {
+            "id": "o3",
+            "text": "The client's condition changed in the past hour"
+          },
+          {
+            "id": "o4",
+            "text": "The client asked for a particular staff member"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The rights of delegation are right task, circumstances, person, direction and communication, and supervision and evaluation. Right circumstance means a stable client.",
+      "rationale_by_option": {
+        "o1": "Free time does not make an assignment safe.",
+        "o2": "Correct. The right circumstance means the client is stable.",
+        "o3": "A recent change means the client may not be stable.",
+        "o4": "Client preference does not establish safety."
+      },
+      "teaching_point": "Right circumstance means a stable client.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse and delegatee responsibilities pp.7-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0011",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Monitoring assistive personnel",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "After assistive personnel helps a resident shower, what should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Assume the shower went well"
+          },
+          {
+            "id": "o2",
+            "text": "Ask the assistive personnel to document the resident's skin condition in detail"
+          },
+          {
+            "id": "o3",
+            "text": "Ask how the resident tolerated the shower and check on the resident"
+          },
+          {
+            "id": "o4",
+            "text": "Wait for the resident to complain before checking"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Monitoring assistive personnel activities and following up after a task are part of supervision.",
+      "rationale_by_option": {
+        "o1": "Assuming is not monitoring.",
+        "o2": "Describing skin condition takes clinical judgment beyond the assistive personnel role.",
+        "o3": "Correct. The LPN/VN monitors assistive personnel activities and follows up after the task.",
+        "o4": "Follow-up should not depend on a complaint."
+      },
+      "teaching_point": "Follow up after every assigned task.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse and delegatee responsibilities pp.7-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0012",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Resource management",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN notices assistive personnel using a new package of supplies for every client, even when most of each package is left unused. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Ignore it because supplies are the manager's problem"
+          },
+          {
+            "id": "o2",
+            "text": "Lock up the supplies"
+          },
+          {
+            "id": "o3",
+            "text": "Report the assistive personnel for misconduct"
+          },
+          {
+            "id": "o4",
+            "text": "Review supply use with the assistive personnel and show how to avoid waste"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The LPN/VN reviews how assistive personnel use client care supplies and helps provide cost-effective care.",
+      "rationale_by_option": {
+        "o1": "The LPN/VN shares responsibility for cost-effective care.",
+        "o2": "Restricting access could delay care.",
+        "o3": "Teaching comes first for a supply-use problem.",
+        "o4": "Correct. The test plan includes reviewing how assistive personnel use supplies and taking part in cost-effective care."
+      },
+      "teaching_point": "Resource stewardship is part of coordinating care.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0013",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "Admissions",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A new client arrives on the unit. Which action is within the LPN/VN's scope?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Collecting data such as vital signs and the client's report of symptoms"
+          },
+          {
+            "id": "o2",
+            "text": "Completing the admission assessment"
+          },
+          {
+            "id": "o3",
+            "text": "Developing the plan of care"
+          },
+          {
+            "id": "o4",
+            "text": "Deciding whether the client is ready for discharge"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The LPN/VN collects data and contributes to care. Admission assessments, the plan of care and discharge stay with the RN.",
+      "rationale_by_option": {
+        "o1": "Correct. The LPN/VN collects data and shares it with the RN.",
+        "o2": "Admission assessments are an RN responsibility.",
+        "o3": "The RN develops the plan; the LPN/VN contributes to it.",
+        "o4": "Discharge decisions are not within the LPN/VN role."
+      },
+      "teaching_point": "LPN/VNs collect data; RNs assess and plan.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0014",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Teaching and Learning"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "Teaching",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN taught a client how to give an injection. What is the LPN/VN's role in this teaching?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Plan a new teaching session with different content"
+          },
+          {
+            "id": "o2",
+            "text": "Reinforce the teaching the RN already provided"
+          },
+          {
+            "id": "o3",
+            "text": "Decide whether the client has learned enough to go home"
+          },
+          {
+            "id": "o4",
+            "text": "Teach the client a different technique"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "LPN/VNs reinforce education according to the plan of care.",
+      "rationale_by_option": {
+        "o1": "Planning client teaching is an RN responsibility.",
+        "o2": "Correct. LPN/VNs reinforce teaching an RN has provided.",
+        "o3": "Judging readiness for discharge is not the LPN/VN's role.",
+        "o4": "Changing the teaching plan is outside the LPN/VN role."
+      },
+      "teaching_point": "Reinforce, do not redesign, teaching.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0015",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process",
+        "Communication and Documentation"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "Plan of care",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which action shows the LPN/VN contributing to the plan of care?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Writing the client's nursing diagnoses"
+          },
+          {
+            "id": "o2",
+            "text": "Changing the client's goals without the RN"
+          },
+          {
+            "id": "o3",
+            "text": "Sharing data about the client's eating and sleep with the RN at a care conference"
+          },
+          {
+            "id": "o4",
+            "text": "Evaluating whether the care plan worked"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The LPN/VN contributes to developing or updating the plan of care; the RN creates and evaluates it.",
+      "rationale_by_option": {
+        "o1": "Setting nursing diagnoses is an RN responsibility.",
+        "o2": "Changing goals alone is outside the LPN/VN role.",
+        "o3": "Correct. LPN/VNs contribute data and help update the plan with the RN.",
+        "o4": "Evaluating the care plan is an RN responsibility."
+      },
+      "teaching_point": "Contribute data to the plan; the RN owns it.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0016",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "Personal limitations",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN is asked to do a procedure she has never been taught. What should she do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Do the procedure while following the steps in a video"
+          },
+          {
+            "id": "o2",
+            "text": "Ask a family member to help"
+          },
+          {
+            "id": "o3",
+            "text": "Refuse and leave the unit"
+          },
+          {
+            "id": "o4",
+            "text": "Tell the charge nurse she has not been trained and ask for help"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The test plan expects the LPN/VN to recognize personal limitations and seek help.",
+      "rationale_by_option": {
+        "o1": "Watching a video does not give validated competence.",
+        "o2": "Family members are not trained staff.",
+        "o3": "Refusing without asking for help or reassignment leaves the client without care.",
+        "o4": "Correct. Recognizing personal limitations and seeking help is part of legal responsibilities."
+      },
+      "teaching_point": "Know your limits and ask for help.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0017",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "Orders",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN reads a new medication order that is unclear. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Clarify the order with the prescriber or according to facility policy before acting"
+          },
+          {
+            "id": "o2",
+            "text": "Give the dose that seems most likely"
+          },
+          {
+            "id": "o3",
+            "text": "Ask another client what they take"
+          },
+          {
+            "id": "o4",
+            "text": "Skip the medication without telling anyone"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Verifying and processing orders is in the test plan. An unclear order is clarified before action.",
+      "rationale_by_option": {
+        "o1": "Correct. The LPN/VN verifies and processes orders, so an unclear order is clarified before it is carried out.",
+        "o2": "Guessing at an order is unsafe.",
+        "o3": "Other clients are not a source for verifying orders.",
+        "o4": "Skipping without reporting leaves the problem unresolved."
+      },
+      "teaching_point": "Never act on an unclear order.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0018",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "Receiving assignments",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which client is most appropriate for the RN to assign to the LPN/VN?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A client returning from surgery who needs the first postoperative assessment"
+          },
+          {
+            "id": "o2",
+            "text": "A client with stable diabetes who needs scheduled oral medications and routine care"
+          },
+          {
+            "id": "o3",
+            "text": "A client who is being discharged this afternoon"
+          },
+          {
+            "id": "o4",
+            "text": "A client who needs a high-risk medication started"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "LPN/VNs are assigned stable clients with predictable outcomes.",
+      "rationale_by_option": {
+        "o1": "The initial postoperative assessment stays with the RN.",
+        "o2": "Correct. Routine care with predictable outcomes for a stable client fits the LPN/VN.",
+        "o3": "Discharges are an RN responsibility.",
+        "o4": "High-risk medications are an RN responsibility."
+      },
+      "teaching_point": "Stable and predictable fits the LPN/VN.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0019",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "LPN/VN role",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which actions are within the LPN/VN's role?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Collecting data on a stable client"
+          },
+          {
+            "id": "o2",
+            "text": "Reinforcing teaching from the RN"
+          },
+          {
+            "id": "o3",
+            "text": "Giving oral medications that are not high-risk"
+          },
+          {
+            "id": "o4",
+            "text": "Doing a routine dressing change on a stable client"
+          },
+          {
+            "id": "o5",
+            "text": "Discharging a client"
+          },
+          {
+            "id": "o6",
+            "text": "Creating the plan of care"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "LPN/VNs provide routine care with predictable outcomes, collect data, reinforce teaching and give non-high-risk medications. Discharge and care planning stay with the RN.",
+      "rationale_by_option": {
+        "o1": "Correct. Data collection on stable clients is an LPN/VN role.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "Correct.",
+        "o5": "Discharging clients is an RN responsibility.",
+        "o6": "The RN creates the plan; the LPN/VN contributes."
+      },
+      "teaching_point": "Know which tasks are LPN/VN tasks and which stay with the RN.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0020",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "Reporting changes",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN is collecting data on a client and finds new findings that do not fit the client's usual pattern. What is the most appropriate action?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Change the client's plan of care"
+          },
+          {
+            "id": "o2",
+            "text": "Wait to see if the findings go away"
+          },
+          {
+            "id": "o3",
+            "text": "Report the findings to the RN or primary health care provider"
+          },
+          {
+            "id": "o4",
+            "text": "Ask assistive personnel to watch the client"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Recognizing and reporting changes is central to the LPN/VN role.",
+      "rationale_by_option": {
+        "o1": "Changing the plan is not an LPN/VN action alone.",
+        "o2": "Waiting can delay care for a worsening client.",
+        "o3": "Correct. The LPN/VN recognizes and reports changes in condition.",
+        "o4": "Watching does not get the findings to someone who can act on them."
+      },
+      "teaching_point": "Recognize and report.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0021",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "Scope of practice",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which statement best describes how the LPN/VN should provide care?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Any way the client asks"
+          },
+          {
+            "id": "o2",
+            "text": "The same as the RN, since both are licensed nurses"
+          },
+          {
+            "id": "o3",
+            "text": "Based only on what other staff do"
+          },
+          {
+            "id": "o4",
+            "text": "Within the legal scope of practice for the LPN/VN"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Providing care within the legal scope of practice is a legal responsibility.",
+      "rationale_by_option": {
+        "o1": "Client wishes matter but do not change legal scope.",
+        "o2": "The roles differ by scope of practice.",
+        "o3": "Others' practices do not define legal scope.",
+        "o4": "Correct. The test plan expects care within the legal scope of practice."
+      },
+      "teaching_point": "Scope of practice sets the limits.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0022",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "Orders",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A resident's family asks the LPN/VN to change the time of a scheduled treatment to suit their visiting hours. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Discuss the request with the RN or prescriber as the facility requires"
+          },
+          {
+            "id": "o2",
+            "text": "Change the time because the family asked"
+          },
+          {
+            "id": "o3",
+            "text": "Tell the family the time can never change"
+          },
+          {
+            "id": "o4",
+            "text": "Ask the resident's roommate for an opinion"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Orders are verified and processed through the proper channels. The LPN/VN does not change them alone.",
+      "rationale_by_option": {
+        "o1": "Correct. A change to a prescribed treatment goes through the RN or prescriber.",
+        "o2": "The LPN/VN does not change prescribed treatments on request.",
+        "o3": "Times can sometimes be changed through the right process.",
+        "o4": "The roommate has no role in the decision."
+      },
+      "teaching_point": "Order changes go through the right people.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0023",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Informed consent",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client is about to have a surgical procedure. Which action is the nurse's responsibility?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Explaining the risks and benefits of the surgery"
+          },
+          {
+            "id": "o2",
+            "text": "Verifying that a valid, signed consent is in the chart before the procedure"
+          },
+          {
+            "id": "o3",
+            "text": "Deciding whether the client needs the surgery"
+          },
+          {
+            "id": "o4",
+            "text": "Getting the client to sign without reading the form"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The provider informs the client and obtains consent for medical procedures. Nurses typically verify that a valid signed consent is present before the procedure.",
+      "rationale_by_option": {
+        "o1": "Informing clients about medical procedures is the provider's responsibility.",
+        "o2": "Correct. Nurses typically verify that a valid, signed consent exists before the procedure.",
+        "o3": "That is a medical decision.",
+        "o4": "Consent must be informed and voluntary."
+      },
+      "teaching_point": "Verify the signed consent before the procedure.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0024",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation",
+        "Caring"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Informed consent",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Before a procedure, the client tells the LPN/VN, \"I signed the form, but I don't really know what they are going to do.\" What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Explain the procedure's risks to the client"
+          },
+          {
+            "id": "o2",
+            "text": "Tell the client that signing means it is fine"
+          },
+          {
+            "id": "o3",
+            "text": "Report it so the provider can return and explain before the procedure"
+          },
+          {
+            "id": "o4",
+            "text": "Proceed because the form is signed"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "If a client does not understand a procedure, the nurse asks the provider to return and clarify before the procedure.",
+      "rationale_by_option": {
+        "o1": "Explaining a medical procedure's risks is the provider's responsibility.",
+        "o2": "A signature without understanding is not informed consent.",
+        "o3": "Correct. When the client does not understand, the nurse asks the provider to return and clarify.",
+        "o4": "Proceeding ignores the client's lack of understanding."
+      },
+      "teaching_point": "No understanding, no informed consent.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0025",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Informed consent",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A 16-year-old client needs a non-emergency procedure. Who is the appropriate person to give consent?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The client's older sibling"
+          },
+          {
+            "id": "o2",
+            "text": "The LPN/VN caring for the client"
+          },
+          {
+            "id": "o3",
+            "text": "The client's friend"
+          },
+          {
+            "id": "o4",
+            "text": "The client's parent or legal guardian"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Identifying the appropriate person to consent, such as a parent or legal guardian, is part of the LPN/VN role.",
+      "rationale_by_option": {
+        "o1": "A sibling is not the legal decision maker for a minor.",
+        "o2": "The nurse does not consent for the client.",
+        "o3": "A friend has no legal authority to consent.",
+        "o4": "Correct. The LPN/VN identifies the appropriate person to consent, such as a parent or legal guardian."
+      },
+      "teaching_point": "Know who can legally consent.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0026",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Caring",
+        "Communication and Documentation"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Right to refuse",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A competent adult client refuses a prescribed treatment. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Respect the refusal, make sure the client's concerns are heard, and report the refusal"
+          },
+          {
+            "id": "o2",
+            "text": "Give the treatment anyway because it was prescribed"
+          },
+          {
+            "id": "o3",
+            "text": "Ask the family to persuade the client"
+          },
+          {
+            "id": "o4",
+            "text": "Tell the client the refusal will be ignored"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The test plan includes recognizing the client's right to refuse treatment.",
+      "rationale_by_option": {
+        "o1": "Correct. Clients have the right to refuse treatment. The refusal is reported and documented.",
+        "o2": "Giving treatment against a competent client's wishes violates the right to refuse.",
+        "o3": "Pressuring the client does not respect the right to refuse.",
+        "o4": "The client's refusal must be respected."
+      },
+      "teaching_point": "Competent adults can refuse treatment.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0027",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process",
+        "Communication and Documentation"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Capacity",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which client behavior should lead the LPN/VN to raise a concern about the client's capacity to make a decision?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The client asks questions about the risks"
+          },
+          {
+            "id": "o2",
+            "text": "The client is newly hallucinating and cannot state a choice"
+          },
+          {
+            "id": "o3",
+            "text": "The client gives a clear reason for declining a test"
+          },
+          {
+            "id": "o4",
+            "text": "The client asks for time to talk with family"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Formally assessing capacity is outside nursing scope, but nurses can start an evaluation and share data. Triggers include being unable to voice a decision, hallucinations and agitation.",
+      "rationale_by_option": {
+        "o1": "Asking questions shows engagement.",
+        "o2": "Correct. Hallucinations and inability to voice a decision are triggers for questioning capacity.",
+        "o3": "A clear reason is consistent with capacity.",
+        "o4": "Wanting to consult family is reasonable."
+      },
+      "teaching_point": "Raise capacity concerns; providers determine capacity.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0028",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Teaching and Learning"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Advance directives",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client being admitted asks what an advance directive is. What is the LPN/VN's best action?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Tell the client that only older adults need them"
+          },
+          {
+            "id": "o2",
+            "text": "Tell the client to hire a lawyer first"
+          },
+          {
+            "id": "o3",
+            "text": "Provide information about advance directives and check whether the client already has one"
+          },
+          {
+            "id": "o4",
+            "text": "Change the subject because it is upsetting"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The LPN/VN provides information about advance directives, reviews the client's understanding and verifies whether directives exist.",
+      "rationale_by_option": {
+        "o1": "Any adult can make advance directives.",
+        "o2": "An attorney is not required to complete an advance directive.",
+        "o3": "Correct. The LPN/VN provides information about advance directives and verifies whether the client has them.",
+        "o4": "Avoiding the topic does not meet the client's need for information."
+      },
+      "teaching_point": "Inform and verify.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0029",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Advance directives",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which document names a person to make health care decisions for the client if the client cannot?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A living will"
+          },
+          {
+            "id": "o2",
+            "text": "A financial power of attorney"
+          },
+          {
+            "id": "o3",
+            "text": "A consent form for surgery"
+          },
+          {
+            "id": "o4",
+            "text": "A durable power of attorney for health care"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "A durable power of attorney for health care names an agent; a living will states treatment wishes; a financial power of attorney is separate.",
+      "rationale_by_option": {
+        "o1": "A living will states which treatments the person wants or refuses; it does not name a decision maker.",
+        "o2": "A financial power of attorney covers money matters, not health care.",
+        "o3": "A consent form covers one procedure.",
+        "o4": "Correct. It names an agent to make health care decisions consistent with the person's wishes."
+      },
+      "teaching_point": "Living will = wishes; health care power of attorney = decision maker.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0030",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Advance directives",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Under the Patient Self-Determination Act, what must a hospital do for adult clients?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Give written information about the right to accept or refuse treatment and to make advance directives"
+          },
+          {
+            "id": "o2",
+            "text": "Require every client to sign an advance directive"
+          },
+          {
+            "id": "o3",
+            "text": "Choose a decision maker for each client"
+          },
+          {
+            "id": "o4",
+            "text": "Keep advance directives out of the medical record"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The Patient Self-Determination Act requires facilities to give adults written information about their right to accept or refuse treatment and to create advance directives.",
+      "rationale_by_option": {
+        "o1": "Correct. Facilities must give adults this written information.",
+        "o2": "The act requires information, not a signed directive.",
+        "o3": "Clients choose their own agent.",
+        "o4": "Directives should be in the record and part of care."
+      },
+      "teaching_point": "Facilities must inform; clients decide.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0031",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Mandatory reporting",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN suspects a resident is being neglected by a family caregiver. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Confront the caregiver in front of the resident"
+          },
+          {
+            "id": "o2",
+            "text": "Follow the facility's policy for reporting suspected neglect"
+          },
+          {
+            "id": "o3",
+            "text": "Wait for more proof before saying anything"
+          },
+          {
+            "id": "o4",
+            "text": "Tell other residents about it"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Reporting suspected abuse or neglect follows facility policy and the law.",
+      "rationale_by_option": {
+        "o1": "Confrontation could put the resident at risk and is not the reporting process.",
+        "o2": "Correct. The test plan includes following policy for reporting abuse and neglect.",
+        "o3": "The reporting policy is followed when neglect is suspected; waiting for more proof can leave the resident at risk.",
+        "o4": "Sharing with others breaks confidentiality."
+      },
+      "teaching_point": "Suspicion of neglect means following the reporting policy.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0032",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Unsafe practice",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN sees a coworker skip hand hygiene and prepare to give medications to the wrong client. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Say nothing to avoid conflict"
+          },
+          {
+            "id": "o2",
+            "text": "Wait until the end of the shift to mention it"
+          },
+          {
+            "id": "o3",
+            "text": "Intervene right away and then report the unsafe practice as policy requires"
+          },
+          {
+            "id": "o4",
+            "text": "Tell the client to watch the coworker"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The LPN/VN intervenes in or reports unsafe practice by health care personnel.",
+      "rationale_by_option": {
+        "o1": "Ignoring unsafe practice puts clients at risk.",
+        "o2": "Delay lets the error reach the client.",
+        "o3": "Correct. The test plan expects the LPN/VN to respond to unsafe practice by intervening or reporting.",
+        "o4": "The client should not be made responsible for staff safety."
+      },
+      "teaching_point": "Stop unsafe practice, then report it.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0033",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Confidentiality",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Two staff members are discussing a client by name in a public elevator. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Join the conversation"
+          },
+          {
+            "id": "o2",
+            "text": "Ignore it because the client is not present"
+          },
+          {
+            "id": "o3",
+            "text": "Tell the client what was said"
+          },
+          {
+            "id": "o4",
+            "text": "Remind them not to discuss clients in public areas"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The LPN/VN identifies staff actions that may affect confidentiality and intervenes.",
+      "rationale_by_option": {
+        "o1": "Joining adds to the breach.",
+        "o2": "Confidentiality applies whether or not the client is present.",
+        "o3": "This does not stop the breach.",
+        "o4": "Correct. The test plan includes identifying staff actions that affect confidentiality and intervening."
+      },
+      "teaching_point": "Client information stays private, everywhere.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0034",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Confidentiality",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN is curious about a neighbor who was admitted to another unit. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Not access the record, since the LPN/VN is not involved in the neighbor's care"
+          },
+          {
+            "id": "o2",
+            "text": "Look up the neighbor's record to check on them"
+          },
+          {
+            "id": "o3",
+            "text": "Ask a friend on that unit how the neighbor is doing"
+          },
+          {
+            "id": "o4",
+            "text": "Post good wishes on social media with the neighbor's diagnosis"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The LPN/VN follows facility rules on accessing records and maintains client confidentiality.",
+      "rationale_by_option": {
+        "o1": "Correct. Follow facility rules on accessing records; access is for care.",
+        "o2": "Accessing records without a care reason breaks facility rules and confidentiality.",
+        "o3": "Asking for information without a need breaks confidentiality.",
+        "o4": "This discloses health information."
+      },
+      "teaching_point": "Access records only for care you provide.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0035",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Culture and Spirituality",
+        "Communication and Documentation"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Advocacy",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client who speaks limited English needs instructions about a new diet. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Speak louder and more slowly in English"
+          },
+          {
+            "id": "o2",
+            "text": "Use a qualified interpreter"
+          },
+          {
+            "id": "o3",
+            "text": "Ask the client's young child to translate"
+          },
+          {
+            "id": "o4",
+            "text": "Give the written English handout only"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Interpreters help ensure the client understands care and instructions.",
+      "rationale_by_option": {
+        "o1": "Volume does not overcome a language barrier.",
+        "o2": "Correct. The test plan includes using interpreters to make sure the client understands.",
+        "o3": "A young family member is not a qualified interpreter; the test plan calls for interpreters to make sure the client understands.",
+        "o4": "A handout in English may not be understood."
+      },
+      "teaching_point": "Use interpreters for understanding.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0036",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Caring",
+        "Culture and Spirituality"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Advocacy",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which action best shows the LPN/VN advocating for unbiased care?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Spending less time with clients whose values differ from the nurse's"
+          },
+          {
+            "id": "o2",
+            "text": "Assigning clients to staff based on staff preferences about identity"
+          },
+          {
+            "id": "o3",
+            "text": "Giving the same quality of care regardless of a client's culture, sexual orientation or gender identity"
+          },
+          {
+            "id": "o4",
+            "text": "Avoiding questions about a client's needs to save time"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The 2026 PN test plan includes supporting care that promotes unbiased treatment and equal access regardless of culture, ethnicity, sexual orientation or gender identity and expression.",
+      "rationale_by_option": {
+        "o1": "This is biased care.",
+        "o2": "This creates unequal care.",
+        "o3": "Correct. The 2026 test plan includes supporting unbiased treatment and equal access to care.",
+        "o4": "This does not address the client's needs."
+      },
+      "teaching_point": "Equal care for every client.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0037",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Handoff report",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "At the end of the shift, which information is most important for the LPN/VN to include in handoff report?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The client's favorite television show"
+          },
+          {
+            "id": "o2",
+            "text": "The LPN/VN's personal opinion of the family"
+          },
+          {
+            "id": "o3",
+            "text": "Tasks that went smoothly with no issues"
+          },
+          {
+            "id": "o4",
+            "text": "A change in the client's condition and any pending lab results"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Continuity of care includes giving report and following up on unresolved issues such as lab results.",
+      "rationale_by_option": {
+        "o1": "This is not essential to safe care.",
+        "o2": "Opinions are not part of a care report.",
+        "o3": "Routine details matter less than changes and unresolved items.",
+        "o4": "Correct. Changes and unresolved issues must be passed on for continuity of care."
+      },
+      "teaching_point": "Hand off changes and loose ends.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0038",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Continuity of care",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A lab result that was drawn this morning has not come back by the afternoon. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Follow up on the result and pass it on in report if it is still pending"
+          },
+          {
+            "id": "o2",
+            "text": "Assume it was normal"
+          },
+          {
+            "id": "o3",
+            "text": "Draw the lab again without an order"
+          },
+          {
+            "id": "o4",
+            "text": "Remove it from the to-do list"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The LPN/VN follows up on unresolved issues such as lab results.",
+      "rationale_by_option": {
+        "o1": "Correct. Following up on unresolved issues such as lab results is part of continuity of care.",
+        "o2": "An unreported result is not a normal result.",
+        "o3": "Repeating a test without an order is not appropriate.",
+        "o4": "Dropping it leaves the issue unresolved."
+      },
+      "teaching_point": "Close the loop on pending results.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0039",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process",
+        "Communication and Documentation"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Referral",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client recovering from a stroke coughs during meals and has trouble swallowing. Which action by the LPN/VN is most appropriate?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Tell the client to eat faster"
+          },
+          {
+            "id": "o2",
+            "text": "Recognize the need for a referral, such as to speech therapy, and report it"
+          },
+          {
+            "id": "o3",
+            "text": "Remove all food from the room until tomorrow"
+          },
+          {
+            "id": "o4",
+            "text": "Ask assistive personnel to handle feeding"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Recognizing the need for a referral and taking part in the referral process are LPN/VN responsibilities.",
+      "rationale_by_option": {
+        "o1": "Eating faster increases the risk.",
+        "o2": "Correct. The test plan includes recognizing the need for a referral, such as to speech therapy.",
+        "o3": "Withholding food without a plan is not appropriate.",
+        "o4": "Feeding a client with swallowing problems needs trained staff."
+      },
+      "teaching_point": "Swallowing problems point to a referral.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0040",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Staff conflict",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Two assistive personnel argue loudly at the nurses' station about assignments. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Take sides with the one who is more experienced"
+          },
+          {
+            "id": "o2",
+            "text": "Ignore it because it is not about a client"
+          },
+          {
+            "id": "o3",
+            "text": "Recognize the conflict and report it to the supervisor if it is not resolved"
+          },
+          {
+            "id": "o4",
+            "text": "Change both of their assignments without telling anyone"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Recognizing and reporting staff conflict is part of management and supervision concepts.",
+      "rationale_by_option": {
+        "o1": "Taking sides does not resolve the conflict.",
+        "o2": "Staff conflict can affect client care.",
+        "o3": "Correct. The test plan includes recognizing and reporting staff conflict.",
+        "o4": "Changes should go through the proper process."
+      },
+      "teaching_point": "Recognize and report staff conflict.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0041",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Quality improvement",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN notices that several clients have had falls at night on the unit. Which action is most appropriate?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Keep it private to protect coworkers"
+          },
+          {
+            "id": "o2",
+            "text": "Restrain clients at night"
+          },
+          {
+            "id": "o3",
+            "text": "Wait to see if more falls happen"
+          },
+          {
+            "id": "o4",
+            "text": "Report the pattern to the nurse manager or risk manager and take part in improvement efforts"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The LPN/VN reports concerns to the right people and takes part in quality improvement activities.",
+      "rationale_by_option": {
+        "o1": "Not reporting a safety pattern harms clients.",
+        "o2": "Restraints are not a first response to a fall pattern and have their own risks.",
+        "o3": "Waiting allows harm to continue.",
+        "o4": "Correct. Reporting concerns and taking part in quality improvement are in the test plan."
+      },
+      "teaching_point": "Report patterns; join improvement work.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0042",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Documentation",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "When should the LPN/VN document care?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Accurately, completely and on time, as care is given"
+          },
+          {
+            "id": "o2",
+            "text": "At the end of the week"
+          },
+          {
+            "id": "o3",
+            "text": "Only when something goes wrong"
+          },
+          {
+            "id": "o4",
+            "text": "Before the care is given, to save time"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Documentation must be accurate, complete and timely.",
+      "rationale_by_option": {
+        "o1": "Correct. The test plan includes entering documentation accurately, completely and on time.",
+        "o2": "Late documentation may be inaccurate.",
+        "o3": "All care must be documented.",
+        "o4": "Documenting care before it is given is inaccurate."
+      },
+      "teaching_point": "Document what you did, when you did it.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0043",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Evidence-based practice",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN wants to answer a question about a care practice. Which source is best to use?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A social media post"
+          },
+          {
+            "id": "o2",
+            "text": "A current, credible source such as a professional journal or clinical guideline"
+          },
+          {
+            "id": "o3",
+            "text": "What a coworker remembers from school"
+          },
+          {
+            "id": "o4",
+            "text": "An advertisement for a product"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Clinical decisions use data from credible sources and evidence-based practice.",
+      "rationale_by_option": {
+        "o1": "Social media is not a credible clinical source.",
+        "o2": "Correct. The test plan includes using data from credible sources in clinical decisions.",
+        "o3": "Memory is not a current, credible source.",
+        "o4": "Advertising is not a neutral clinical source."
+      },
+      "teaching_point": "Use credible, current sources.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0044",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Collaboration",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A resident's care needs have changed and several disciplines are involved. What can the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Change orders from each discipline to match"
+          },
+          {
+            "id": "o2",
+            "text": "Wait for someone else to notice"
+          },
+          {
+            "id": "o3",
+            "text": "Recognize the need for a care conference and help plan it"
+          },
+          {
+            "id": "o4",
+            "text": "Tell the family nothing has changed"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Collaboration includes identifying the need for a care conference and taking part as a team member.",
+      "rationale_by_option": {
+        "o1": "The LPN/VN does not change other disciplines' orders.",
+        "o2": "The LPN/VN can raise the need.",
+        "o3": "Correct. Identifying the need for a care conference and helping plan it are in the test plan.",
+        "o4": "This is inaccurate and does not help coordination."
+      },
+      "teaching_point": "Speak up when a care conference is needed.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0045",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Continuity of care",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client was discharged home yesterday. The facility asks the LPN/VN to call the client. What is the purpose of the call?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "To ask the client to come back for more care"
+          },
+          {
+            "id": "o2",
+            "text": "To change the client's prescriptions"
+          },
+          {
+            "id": "o3",
+            "text": "To ask the client for a donation"
+          },
+          {
+            "id": "o4",
+            "text": "To follow up on how the client is managing after discharge"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Continuity of care includes follow-up with the client after discharge.",
+      "rationale_by_option": {
+        "o1": "A follow-up call is not for recruiting the client back.",
+        "o2": "The LPN/VN does not change prescriptions.",
+        "o3": "This is not part of care.",
+        "o4": "Correct. Following up with the client after discharge is part of continuity of care."
+      },
+      "teaching_point": "Follow-up calls support continuity of care.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0046",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Transfer",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client is being transferred to another facility. Which action by the LPN/VN supports continuity of care?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Recording client information on the transfer form and giving report to the receiving facility"
+          },
+          {
+            "id": "o2",
+            "text": "Sending the client with no paperwork to save time"
+          },
+          {
+            "id": "o3",
+            "text": "Telling the client to explain their own care"
+          },
+          {
+            "id": "o4",
+            "text": "Waiting for the new facility to call with questions"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Participating in transfer includes recording client information on transfer forms and giving report.",
+      "rationale_by_option": {
+        "o1": "Correct. The test plan includes recording information on transfer forms and giving report.",
+        "o2": "Missing information can lead to errors.",
+        "o3": "The client should not be the only source of information.",
+        "o4": "Information should be shared proactively."
+      },
+      "teaching_point": "Information travels with the client.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0047",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Information technology",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The facility uses an electronic health record. Which action is appropriate?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Sharing a password with a coworker who forgot theirs"
+          },
+          {
+            "id": "o2",
+            "text": "Logging out when leaving the workstation"
+          },
+          {
+            "id": "o3",
+            "text": "Leaving a client's record open on the screen in the hallway"
+          },
+          {
+            "id": "o4",
+            "text": "Writing passwords on a sticky note on the monitor"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Confidentiality and information security apply to electronic records; staff follow facility rules for access.",
+      "rationale_by_option": {
+        "o1": "Sharing logins breaks security rules.",
+        "o2": "Correct. Information security is part of maintaining confidentiality when using information technology.",
+        "o3": "An open record in a public area risks a privacy breach.",
+        "o4": "Visible passwords are a security risk."
+      },
+      "teaching_point": "Protect logins and screens.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0048",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Continuity and collaboration",
+      "subtopic": "Care pathways",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The LPN/VN works under a care pathway for clients after hip replacement. How should the LPN/VN use it?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Ignore it if the LPN/VN prefers another approach"
+          },
+          {
+            "id": "o2",
+            "text": "Rewrite the pathway for each client"
+          },
+          {
+            "id": "o3",
+            "text": "Follow the agency's care pathway while collecting data and reporting when the client does not meet expected progress"
+          },
+          {
+            "id": "o4",
+            "text": "Use it only on day shift"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Using agency guidelines such as care plans and pathways supports continuity of care.",
+      "rationale_by_option": {
+        "o1": "Agency guidelines should be followed.",
+        "o2": "Changing agency guidelines is not an individual LPN/VN action.",
+        "o3": "Correct. The test plan includes using agency guidelines such as care pathways.",
+        "o4": "Guidelines apply on every shift."
+      },
+      "teaching_point": "Follow the pathway; report variances.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0049",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Establishing priorities",
+      "subtopic": "ABCs",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "After receiving report, which client should the LPN/VN check first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A resident who wants help choosing clothes"
+          },
+          {
+            "id": "o2",
+            "text": "A resident due for a scheduled oral medication in an hour"
+          },
+          {
+            "id": "o3",
+            "text": "A resident with long-standing knee stiffness"
+          },
+          {
+            "id": "o4",
+            "text": "A resident with new noisy breathing who cannot clear secretions"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Using the ABCs, an airway problem is the highest priority.",
+      "rationale_by_option": {
+        "o1": "This is routine.",
+        "o2": "Scheduled medications are routine.",
+        "o3": "Chronic, expected stiffness can wait.",
+        "o4": "Correct. A threat to the airway comes first."
+      },
+      "teaching_point": "Airway first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0050",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process",
+        "Caring"
+      ],
+      "topic": "Establishing priorities",
+      "subtopic": "Maslow",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A resident has fallen and has a bleeding cut on the arm. The resident is upset and wants the LPN/VN to call a daughter. What should the LPN/VN do first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Apply pressure to control the bleeding and call for help"
+          },
+          {
+            "id": "o2",
+            "text": "Call the daughter"
+          },
+          {
+            "id": "o3",
+            "text": "Fill out the incident report"
+          },
+          {
+            "id": "o4",
+            "text": "Calm the resident before doing anything else"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "On Maslow's hierarchy, physiological needs such as controlling bleeding come before love and belonging.",
+      "rationale_by_option": {
+        "o1": "Correct. Controlling bleeding is a physiological need and comes first.",
+        "o2": "This meets a love-and-belonging need, which comes after physiological needs.",
+        "o3": "Documentation comes after the resident's immediate needs are met.",
+        "o4": "Emotional support is important but does not stop the bleeding."
+      },
+      "teaching_point": "Physiological needs first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0051",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Establishing priorities",
+      "subtopic": "Expected versus unexpected findings",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which resident finding should the LPN/VN report to the RN first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Nausea in a resident with a stomach virus who has been nauseated all morning"
+          },
+          {
+            "id": "o2",
+            "text": "A new fever in a resident admitted for knee pain"
+          },
+          {
+            "id": "o3",
+            "text": "Shrinking redness around a resident's healing wound"
+          },
+          {
+            "id": "o4",
+            "text": "Soreness at an incision that is controlled with ordered medication"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Unexpected findings usually need action first.",
+      "rationale_by_option": {
+        "o1": "This is expected with the illness and is not new.",
+        "o2": "Correct. A new fever is unexpected for this resident and needs reporting.",
+        "o3": "This shows improvement.",
+        "o4": "Controlled soreness after surgery is expected."
+      },
+      "teaching_point": "Unexpected findings come first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0052",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process",
+        "Communication and Documentation"
+      ],
+      "topic": "Establishing priorities",
+      "subtopic": "Change from baseline",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A resident's heart rate was in the 60s at handoff and is now over 100 with no new activity. What should the LPN/VN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Recheck it at the next scheduled vital signs"
+          },
+          {
+            "id": "o2",
+            "text": "Document it and take no action"
+          },
+          {
+            "id": "o3",
+            "text": "Collect more data and report the change to the RN"
+          },
+          {
+            "id": "o4",
+            "text": "Ask assistive personnel to watch the resident"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Changes from the handoff baseline signal the need for prioritized attention.",
+      "rationale_by_option": {
+        "o1": "Waiting may miss a worsening change.",
+        "o2": "Documentation alone does not respond to the change.",
+        "o3": "Correct. A significant change from baseline needs prompt follow-up and reporting.",
+        "o4": "Watching does not get the change to someone who can act."
+      },
+      "teaching_point": "Compare with baseline and report changes.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0053",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Establishing priorities",
+      "subtopic": "CURE hierarchy",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which resident need is most urgent?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A resident who wants a manicure"
+          },
+          {
+            "id": "o2",
+            "text": "A resident due for routine morning care"
+          },
+          {
+            "id": "o3",
+            "text": "A resident asking about the activity calendar"
+          },
+          {
+            "id": "o4",
+            "text": "A resident at risk of falls who needs the bathroom right away"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "In the CURE hierarchy, urgent needs involve discomfort or a significant safety risk and come after critical needs.",
+      "rationale_by_option": {
+        "o1": "A manicure is an extra.",
+        "o2": "Routine care can follow urgent needs.",
+        "o3": "This is routine.",
+        "o4": "Correct. An immediate toileting need in a resident at risk of falls is an urgent safety need."
+      },
+      "teaching_point": "Safety risks are urgent.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0054",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Establishing priorities",
+      "subtopic": "Recognizing priority findings",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which resident findings should the LPN/VN report to the RN right away?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "New confusion in a resident who was alert this morning"
+          },
+          {
+            "id": "o2",
+            "text": "New difficulty breathing"
+          },
+          {
+            "id": "o3",
+            "text": "New chest pain"
+          },
+          {
+            "id": "o4",
+            "text": "A request for an extra blanket"
+          },
+          {
+            "id": "o5",
+            "text": "Usual morning stiffness from long-standing arthritis"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "New, unexpected or critical findings are reported right away; expected or chronic findings and comfort requests can wait.",
+      "rationale_by_option": {
+        "o1": "Correct. A change from baseline.",
+        "o2": "Correct. A breathing problem is critical.",
+        "o3": "Correct. Chest pain is critical.",
+        "o4": "A comfort request is an extra.",
+        "o5": "Chronic and expected."
+      },
+      "teaching_point": "Report new, unexpected and critical findings first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0055",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Choosing tasks for assistive personnel",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which tasks can the LPN/VN assign to assistive personnel for stable residents?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Taking vital signs"
+          },
+          {
+            "id": "o2",
+            "text": "Helping with bathing"
+          },
+          {
+            "id": "o3",
+            "text": "Measuring intake and output"
+          },
+          {
+            "id": "o4",
+            "text": "Transporting a stable resident to an appointment"
+          },
+          {
+            "id": "o5",
+            "text": "Reinforcing teaching about a new medication"
+          },
+          {
+            "id": "o6",
+            "text": "Feeding a resident with dysphagia"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Assistive personnel can take routine tasks for stable residents. Teaching and feeding residents at risk of aspiration stay with qualified staff.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "Correct.",
+        "o5": "Teaching is not an assistive personnel task.",
+        "o6": "Dysphagia needs trained staff."
+      },
+      "teaching_point": "Routine tasks for stable residents can be assigned.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0056",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Informed consent",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which actions are part of the LPN/VN's role in informed consent?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Identifying the appropriate person to consent"
+          },
+          {
+            "id": "o2",
+            "text": "Confirming that consent was obtained before the procedure"
+          },
+          {
+            "id": "o3",
+            "text": "Reporting when the client does not understand the procedure"
+          },
+          {
+            "id": "o4",
+            "text": "Explaining the medical risks of surgery to the client"
+          },
+          {
+            "id": "o5",
+            "text": "Deciding whether the client has the capacity to consent"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "The LPN/VN identifies who can consent, takes part in the process, and confirms consent was obtained. The provider informs the client about medical procedures and capacity is determined by providers.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "This is the provider's responsibility.",
+        "o5": "Formally assessing capacity is outside nursing scope."
+      },
+      "teaching_point": "Take part in consent; the provider informs.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0057",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Caring",
+        "Communication and Documentation"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Client rights",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "A client asks to see the medical record and wants to know who can read it. Which client rights should the LPN/VN support?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Confidentiality of health information"
+          },
+          {
+            "id": "o2",
+            "text": "Taking part in decisions about care"
+          },
+          {
+            "id": "o3",
+            "text": "Refusing treatment"
+          },
+          {
+            "id": "o4",
+            "text": "Choosing which staff member works each shift"
+          },
+          {
+            "id": "o5",
+            "text": "Demanding a specific diagnosis"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "The test plan lists informing clients of their rights, including confidentiality and informed consent, involving clients in care decisions, and recognizing the right to refuse treatment.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "Clients do not control staffing.",
+        "o5": "Diagnosis is a clinical decision, not a client right."
+      },
+      "teaching_point": "Clients have rights to privacy, participation and refusal.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0058",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "LPN/VN scope",
+      "subtopic": "Changes in condition",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "A resident's condition is changing. Which actions are within the LPN/VN's role?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Collect data on the change"
+          },
+          {
+            "id": "o2",
+            "text": "Report the change to the RN"
+          },
+          {
+            "id": "o3",
+            "text": "Tell the supervisor the assignment may need to change"
+          },
+          {
+            "id": "o4",
+            "text": "Change the plan of care alone"
+          },
+          {
+            "id": "o5",
+            "text": "Decide the resident no longer needs monitoring"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "The LPN/VN recognizes and reports changes, collects data, and tells the supervisor when assignments need to change.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "The LPN/VN contributes to but does not change the plan alone.",
+        "o5": "This decision is not within the LPN/VN role."
+      },
+      "teaching_point": "Collect, report, and flag assignment changes.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        },
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0059",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Establishing priorities",
+      "subtopic": "ABCs",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "select_n",
+      "is_trend": false,
+      "stem": "The LPN/VN has just received report on six residents. Which 2 residents should the LPN/VN check first?",
+      "instructions": "Select 2.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A resident with new trouble breathing"
+          },
+          {
+            "id": "o2",
+            "text": "A resident with new chest pain"
+          },
+          {
+            "id": "o3",
+            "text": "A resident asking for the newspaper"
+          },
+          {
+            "id": "o4",
+            "text": "A resident who wants help writing a letter"
+          },
+          {
+            "id": "o5",
+            "text": "A stable resident due for a routine bath"
+          },
+          {
+            "id": "o6",
+            "text": "A resident asking about lunch"
+          }
+        ],
+        "select": 2
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2"
+        ]
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "option",
+      "max_points": 2,
+      "ui_constraints": {
+        "select": 2
+      },
+      "rationale_overall": "Breathing and circulation problems come before routine needs.",
+      "rationale_by_option": {
+        "o1": "Correct. A breathing problem is critical.",
+        "o2": "Correct. Chest pain is critical.",
+        "o3": "Routine.",
+        "o4": "Routine.",
+        "o5": "Routine care for a stable resident.",
+        "o6": "Routine."
+      },
+      "teaching_point": "Check breathing and chest pain first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0060",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Matching tasks to the team",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each task, specify the most appropriate team member for a stable resident.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Reinforcing teaching the RN gave about a new diet"
+          },
+          {
+            "id": "r2",
+            "text": "Helping the resident to the bathroom"
+          },
+          {
+            "id": "r3",
+            "text": "Giving a scheduled oral medication that is not high-risk"
+          },
+          {
+            "id": "r4",
+            "text": "Measuring intake and output"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "LPN/VN"
+          },
+          {
+            "id": "c2",
+            "text": "Assistive personnel"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c1",
+          "r4": "c2"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "LPN/VNs reinforce teaching and give non-high-risk medications; assistive personnel do routine tasks such as toileting and intake and output.",
+      "rationale_by_option": {
+        "r1": "LPN/VN: reinforcing teaching.",
+        "r2": "Assistive personnel: helping with toileting is an activity of daily living.",
+        "r3": "LPN/VN: non-high-risk medications.",
+        "r4": "Assistive personnel: a routine measurement."
+      },
+      "teaching_point": "Match each task to the right role.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0061",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Informed consent",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each situation, specify who is responsible.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Explaining the risks of a surgical procedure"
+          },
+          {
+            "id": "r2",
+            "text": "Confirming a signed consent is on the chart before the procedure"
+          },
+          {
+            "id": "r3",
+            "text": "Making the formal determination of decision-making capacity"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Provider"
+          },
+          {
+            "id": "c2",
+            "text": "Nurse"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "The provider informs and obtains consent for medical procedures and determines capacity; the nurse verifies consent and raises concerns.",
+      "rationale_by_option": {
+        "r1": "Provider: informing the client about medical procedures is the provider's responsibility.",
+        "r2": "Nurse: nurses typically verify that a valid signed consent is present.",
+        "r3": "Provider: formally assessing capacity is outside nursing scope; nurses can start an evaluation and contribute data."
+      },
+      "teaching_point": "Know the provider's part and the nurse's part.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0062",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Matching tasks to the team",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mr",
+      "is_trend": false,
+      "stem": "For each task, specify who can do it for a stable resident.",
+      "instructions": "Select all that apply in each row. Each column has at least one answer.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Taking vital signs"
+          },
+          {
+            "id": "r2",
+            "text": "Reinforcing teaching from the RN"
+          },
+          {
+            "id": "r3",
+            "text": "Helping with bathing"
+          },
+          {
+            "id": "r4",
+            "text": "Collecting data on a change in condition"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Assistive personnel"
+          },
+          {
+            "id": "c2",
+            "text": "LPN/VN"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "c1": [
+            "r1",
+            "r3"
+          ],
+          "c2": [
+            "r1",
+            "r2",
+            "r3",
+            "r4"
+          ]
+        }
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "column",
+      "max_points": 6,
+      "ui_constraints": {
+        "min_per_column": 1
+      },
+      "rationale_overall": "LPN/VNs can do tasks assistive personnel do plus data collection and reinforcing teaching.",
+      "rationale_by_option": {
+        "r1": "Both: routine for assistive personnel and within LPN/VN scope.",
+        "r2": "LPN/VN only: assistive personnel do not teach.",
+        "r3": "Both: routine care.",
+        "r4": "LPN/VN only: a change in condition needs licensed data collection."
+      },
+      "teaching_point": "LPN/VNs can do what assistive personnel do, and more.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0063",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Choosing tasks for assistive personnel",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "dropdown_cloze",
+      "is_trend": false,
+      "stem": "Complete the sentence about the LPN/VN's assignment.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [],
+      "layout": {
+        "text": "The LPN/VN should assign {s1} to assistive personnel because the task is {s2}.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "a stable resident needing help with bathing"
+            },
+            {
+              "id": "a2",
+              "text": "a resident with new confusion"
+            },
+            {
+              "id": "a3",
+              "text": "a resident needing teaching about insulin"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "routine and needs no clinical judgment"
+            },
+            {
+              "id": "b2",
+              "text": "complex and changing"
+            },
+            {
+              "id": "b3",
+              "text": "a teaching task"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "slot",
+      "max_points": 2,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "Assistive personnel take routine tasks for stable residents that need no clinical judgment.",
+      "rationale_by_option": {
+        "a1": "Correct. Help with bathing for a stable resident is routine.",
+        "a2": "New confusion needs licensed data collection and reporting.",
+        "a3": "Teaching is not an assistive personnel task.",
+        "b1": "Correct. Assistive personnel take routine tasks that need no clinical judgment.",
+        "b2": "Complex, changing care stays with licensed nurses.",
+        "b3": "Teaching cannot be assigned to assistive personnel."
+      },
+      "teaching_point": "Assign routine tasks for stable residents.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0064",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process",
+        "Communication and Documentation"
+      ],
+      "topic": "Establishing priorities",
+      "subtopic": "Changes reported by assistive personnel",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "The LPN/VN receives a report from assistive personnel. Highlight the findings that the LPN/VN should follow up on.",
+      "instructions": "Click to highlight the findings that need follow-up.",
+      "exhibit_refs": [],
+      "layout": {
+        "segments": [
+          {
+            "text": "Assistive personnel report at 1100:"
+          },
+          {
+            "id": "h1",
+            "text": "Resident ate all of breakfast."
+          },
+          {
+            "id": "h2",
+            "text": "Resident said her chest feels tight, which she has not said before."
+          },
+          {
+            "id": "h3",
+            "text": "Resident walked to the activity room with her walker."
+          },
+          {
+            "id": "h4",
+            "text": "Resident's right foot looked more swollen than yesterday."
+          },
+          {
+            "id": "h5",
+            "text": "Resident asked for her hair to be curled."
+          },
+          {
+            "id": "h6",
+            "text": "Resident napped after lunch as usual."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h2",
+          "h4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 2,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "The LPN/VN follows up on new or changed findings reported by assistive personnel and reports them to the RN.",
+      "rationale_by_option": {
+        "h1": "Expected.",
+        "h2": "Correct. New chest tightness is unexpected and needs prompt follow-up and reporting.",
+        "h3": "Expected activity.",
+        "h4": "Correct. Swelling that has increased is a change from the day before.",
+        "h5": "A routine request.",
+        "h6": "Usual pattern."
+      },
+      "teaching_point": "New or changed findings need follow-up.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0065",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Rights of delegation",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "dropdown_table",
+      "is_trend": false,
+      "stem": "For each situation, choose the right of delegation it shows.",
+      "instructions": "Choose one option in each row.",
+      "exhibit_refs": [],
+      "layout": {
+        "table": {
+          "columns": [
+            "Situation",
+            "Right of delegation"
+          ],
+          "rows": [
+            [
+              "The resident is stable",
+              "{s1}"
+            ],
+            [
+              "The assistive personnel has been trained on the task",
+              "{s2}"
+            ],
+            [
+              "The LPN/VN checks back after the task",
+              "{s3}"
+            ]
+          ]
+        },
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "Right circumstance"
+            },
+            {
+              "id": "a2",
+              "text": "Right person"
+            },
+            {
+              "id": "a3",
+              "text": "Right supervision"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "Right circumstance"
+            },
+            {
+              "id": "b2",
+              "text": "Right person"
+            },
+            {
+              "id": "b3",
+              "text": "Right task"
+            }
+          ],
+          "s3": [
+            {
+              "id": "c1",
+              "text": "Right direction"
+            },
+            {
+              "id": "c2",
+              "text": "Right supervision and evaluation"
+            },
+            {
+              "id": "c3",
+              "text": "Right person"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b2",
+          "s3": "c2"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "slot",
+      "max_points": 3,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "The rights are task, circumstances, person, direction and communication, and supervision and evaluation.",
+      "rationale_by_option": {
+        "a1": "Correct. A stable resident is the right circumstance.",
+        "a2": "Right person is about the delegatee's skills.",
+        "a3": "Supervision is about follow-up.",
+        "b1": "Right circumstance is about the resident's stability.",
+        "b2": "Correct. Training and competence make the right person.",
+        "b3": "Right task is about whether the task can be transferred.",
+        "c1": "Direction is about instructions before the task.",
+        "c2": "Correct. Checking back is supervision and evaluation.",
+        "c3": "Right person is about competence."
+      },
+      "teaching_point": "Know each right of delegation.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse and delegatee responsibilities pp.7-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        },
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0066",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Assignment to assistive personnel",
+      "subtopic": "Assignment process",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mr_grouping",
+      "is_trend": false,
+      "stem": "For each phase of an assignment, select the appropriate LPN/VN actions.",
+      "instructions": "Select all that apply in each group.",
+      "exhibit_refs": [],
+      "layout": {
+        "groups": [
+          {
+            "id": "g1",
+            "label": "Before assigning",
+            "options": [
+              {
+                "id": "x1",
+                "text": "Compare resident needs with the assistive personnel's skills"
+              },
+              {
+                "id": "x2",
+                "text": "Let the assistive personnel pick the residents"
+              },
+              {
+                "id": "x3",
+                "text": "Organize information for the assignment"
+              }
+            ]
+          },
+          {
+            "id": "g2",
+            "label": "After assigning",
+            "options": [
+              {
+                "id": "y1",
+                "text": "Monitor the assistive personnel's activities"
+              },
+              {
+                "id": "y2",
+                "text": "Stop checking once the assignment is made"
+              },
+              {
+                "id": "y3",
+                "text": "Tell the supervisor if a resident's status changes"
+              }
+            ]
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "g1": [
+            "x1",
+            "x3"
+          ],
+          "g2": [
+            "y1",
+            "y3"
+          ]
+        }
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "group",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_per_group": 1
+      },
+      "rationale_overall": "The test plan has the LPN/VN compare needs with skills, organize assignment information, monitor assistive personnel and report when assignments need to change.",
+      "rationale_by_option": {
+        "x1": "Correct. Match needs to skills.",
+        "x2": "The LPN/VN makes the assignment.",
+        "x3": "Correct. Organize information for assignments.",
+        "y1": "Correct. Monitor assistive personnel activities.",
+        "y2": "Supervision continues after the assignment.",
+        "y3": "Correct. Report status changes that affect the assignment."
+      },
+      "teaching_point": "Plan the assignment, then supervise it.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0067",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Teaching and Learning"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Advance directives",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each statement, specify which document it describes.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "States which treatments the person wants or refuses if incapacitated"
+          },
+          {
+            "id": "r2",
+            "text": "Names an agent to make health care decisions"
+          },
+          {
+            "id": "r3",
+            "text": "Covers decisions about money and property"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Living will"
+          },
+          {
+            "id": "c2",
+            "text": "Durable power of attorney for health care"
+          },
+          {
+            "id": "c3",
+            "text": "Financial power of attorney"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c3"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "A living will states treatment wishes, a durable power of attorney for health care names a decision maker, and a financial power of attorney is a separate document for money matters.",
+      "rationale_by_option": {
+        "r1": "Living will: states treatment wishes if incapacitated.",
+        "r2": "Durable power of attorney for health care: names an agent and an alternate.",
+        "r3": "Financial power of attorney: a separate document; a health care power of attorney does not manage finances."
+      },
+      "teaching_point": "Wishes, decision maker, money: three different documents.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0068",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Establishing priorities",
+      "subtopic": "CURE hierarchy",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each resident need, specify the CURE level.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "New chest pain"
+          },
+          {
+            "id": "r2",
+            "text": "Needs the bathroom right away and is at risk of falls"
+          },
+          {
+            "id": "r3",
+            "text": "Scheduled morning care"
+          },
+          {
+            "id": "r4",
+            "text": "Asks for nail polish"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Critical"
+          },
+          {
+            "id": "c2",
+            "text": "Urgent"
+          },
+          {
+            "id": "c3",
+            "text": "Routine"
+          },
+          {
+            "id": "c4",
+            "text": "Extra"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c3",
+          "r4": "c4"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "CURE sorts needs into critical, urgent, routine and extras.",
+      "rationale_by_option": {
+        "r1": "Critical: needs immediate action.",
+        "r2": "Urgent: a significant safety risk.",
+        "r3": "Routine: typical daily care.",
+        "r4": "Extra: a comfort measure done when time allows."
+      },
+      "teaching_point": "Critical, urgent, routine, extras.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0069",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Confidentiality",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "select_n",
+      "is_trend": false,
+      "stem": "Which 2 actions protect client confidentiality or privacy?",
+      "instructions": "Select 2.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Remind a coworker not to discuss a client in the cafeteria"
+          },
+          {
+            "id": "o2",
+            "text": "Close the curtain before helping a resident change"
+          },
+          {
+            "id": "o3",
+            "text": "Share a resident's diagnosis with a curious visitor"
+          },
+          {
+            "id": "o4",
+            "text": "Leave the medication cart screen open while away"
+          },
+          {
+            "id": "o5",
+            "text": "Post a photo of a resident on social media with permission from a coworker"
+          },
+          {
+            "id": "o6",
+            "text": "Read a friend's record out of concern"
+          }
+        ],
+        "select": 2
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2"
+        ]
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "option",
+      "max_points": 2,
+      "ui_constraints": {
+        "select": 2
+      },
+      "rationale_overall": "The test plan includes maintaining confidentiality, intervening when staff actions affect it, following rules for accessing records, and providing for privacy needs.",
+      "rationale_by_option": {
+        "o1": "Correct. Intervening when staff actions affect confidentiality.",
+        "o2": "Correct. Providing for privacy needs.",
+        "o3": "Sharing a diagnosis with a visitor breaks confidentiality.",
+        "o4": "An open screen risks disclosure.",
+        "o5": "A coworker cannot give permission to post a resident's photo.",
+        "o6": "Records are accessed only for care."
+      },
+      "teaching_point": "Protect both information and privacy.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-12",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    }
+  ]
+}
