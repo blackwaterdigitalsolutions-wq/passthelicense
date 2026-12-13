@@ -617,7 +617,7 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
 .xcols .tlist{grid-template-columns:1fr}
 .xblock > h3 a{color:var(--ink);text-decoration:none}
 .xblock > h3 a:hover{text-decoration:underline;text-decoration-color:var(--hl-2);text-decoration-thickness:4px;text-underline-offset:4px}
-.xlink{margin:16px 0 0;padding:10px 14px;border-left:4px solid var(--hl-2);background:var(--wash);font-size:15px;max-width:62ch}
+.xlink,.nearby{margin:16px 0 0;padding:10px 14px;border-left:4px solid var(--hl-2);background:var(--wash);font-size:15px;max-width:62ch}
 .soon-box{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border:2px dashed var(--line);border-radius:14px;max-width:64ch}
 .soon-box p{margin:0;color:var(--muted)}
 
@@ -707,7 +707,7 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
      Results (html.print-results, set by quiz.js while the results screen shows): the score, review and topic scores only. */
   textarea, input, select, label, .fb-note, .share-box, .flagbtn, .linkbtn, .quiz-loading, .report-form, .results-jump, .results-actions, .pick-note { display:none!important; }
   .page-head{background:none!important;box-shadow:none!important;clip-path:none!important}
-  .page-head .onpage, .page-head .lede, .xlink, #keep-studying, #faqs, .tfilter { display:none!important; }
+  .page-head .onpage, .page-head .lede, .xlink, .nearby, #keep-studying, #faqs, .tfilter { display:none!important; }
   html:not(.print-results) .quiz { display:none!important; }
   html.print-results .wrap > :not(.page-head):not(.quiz):not(.study-main),
   html.print-results .study-main > :not(.page-head):not(.quiz) { display:none!important; }
