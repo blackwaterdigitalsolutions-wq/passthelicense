@@ -394,11 +394,11 @@
    "requirements": "Licensed by the Maine Board of Pharmacy; works under the direct supervision of a licensed pharmacist.",
    "renewal": "Every year, expiring December 31",
    "fee": "$20 license plus $21 criminal background check",
-   "tech_page": "http://www.maine.gov/pfr/professionallicensing/node/411",
+   "tech_page": "https://www.maine.gov/pfr/professionallicensing/node/411",
    "sources": [
     "https://www.maine.gov/pfr/professionallicensing/professions/board-pharmacy",
     "https://legislature.maine.gov/statutes/32/title32sec13721.html",
-    "http://www.maine.gov/pfr/professionallicensing/node/411"
+    "https://www.maine.gov/pfr/professionallicensing/node/411"
    ],
    "gaps": "renewal fee conflict (board page says no cost, fee rule lists $20) and chapter 7 training details not confirmed in official text"
   },
@@ -538,7 +538,7 @@
    "tech_page": "https://www.oplc.nh.gov/board-pharmacy",
    "sources": [
     "https://www.oplc.nh.gov/board-pharmacy",
-    "http://gc.nh.gov/rules/state_agencies/ph.html",
+    "https://gc.nh.gov/rules/state_agencies/ph.html",
     "https://gc.nh.gov/rsa/html/xxx/318/318-mrg.htm"
    ],
    "gaps": "fee conflict between rule text and OPLC listing; left unstated until resolved"
@@ -621,7 +621,7 @@
    "tech_page": "https://www.pharmacy.ohio.gov/Licensing/Techs/Apply",
    "sources": [
     "https://www.pharmacy.ohio.gov/Licensing/Techs/Apply",
-    "http://codes.ohio.gov/ohio-administrative-code/chapter-4729:3-2",
+    "https://codes.ohio.gov/ohio-administrative-code/chapter-4729:3-2",
     "https://www.pharmacy.ohio.gov/Licensing/Techs/CertifiedTech"
    ]
   },
