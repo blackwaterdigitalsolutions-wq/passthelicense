@@ -59,7 +59,7 @@
    "teaching_point": "A worsening headache after birth is an urgent warning sign, not a routine complaint.",
    "references": [
     {
-     "source": "CDC, Hear Her campaign: Urgent Maternal Warning Signs (page reviewed 2026)",
+     "source": "CDC, Hear Her campaign: Urgent Maternal Warning Signs (May 15, 2024)",
      "detail": "Warning signs during pregnancy and in the year after delivery; seek medical care immediately",
      "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html"
     }
@@ -146,12 +146,19 @@
    "teaching_point": "Teach the warning signs before discharge so the client knows when to get care immediately.",
    "references": [
     {
-     "source": "CDC, Hear Her campaign: Urgent Maternal Warning Signs (page reviewed 2026)",
+     "source": "CDC, Hear Her campaign: Urgent Maternal Warning Signs (May 15, 2024)",
      "detail": "Warning signs during pregnancy and in the year after delivery; seek medical care immediately",
      "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "100.4 F",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -718,7 +725,20 @@
      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "45 to 75",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "starts at 45",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -1104,7 +1124,14 @@
      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "65 to 75",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -1275,7 +1302,14 @@
      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/low-dose-aspirin-use-for-the-prevention-of-morbidity-and-mortality-from-preeclampsia-preventive-medication"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "age 35 or older",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -1349,7 +1383,7 @@
    ],
    "number_sources": [
     {
-     "value": "000 mcg",
+     "value": "4,000 mcg",
      "refs": [
       0
      ]
@@ -1956,7 +1990,14 @@
      "url": "https://www.cdc.gov/vitamin-k-deficiency/hcp/fact-sheet"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "81 times",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -2313,11 +2354,11 @@
    "ui_constraints": {
     "one_per_row": true
    },
-   "rationale_overall": "Under the CDC algorithm, a screen passes when the right hand and foot are both at least 95% and differ by 3% or less. It fails with any reading below 90%, readings below 95% in both sites on two measures 1 hour apart, or a difference of more than 3% on two measures 1 hour apart.",
+   "rationale_overall": "Under the CDC algorithm, a screen passes when the right hand and foot are both at least 95% and differ by 3% or less. It fails with any reading below 90%, a reading below 95% in either the right hand or the foot on two measures 1 hour apart, or a difference of more than 3% on two measures 1 hour apart.",
    "rationale_by_option": {
     "r1": "Pass. Both readings are at least 95% and differ by 3% or less.",
     "r2": "Fail. Any reading below 90% in the right hand or foot fails the screen.",
-    "r3": "Fail. Below 95% in the right hand and foot on two measures 1 hour apart fails the screen.",
+    "r3": "Fail. A reading below 95% in either the right hand or the foot on two measures 1 hour apart fails the screen; here both sites are below 95%.",
     "r4": "Fail. A difference of more than 3% between the right hand and foot on two measures 1 hour apart fails the screen, even though both readings are 95% or higher."
    },
    "teaching_point": "Pass: both 95% or higher and within 3%.",
@@ -3058,7 +3099,20 @@
      "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "400 international units",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "32 ounces",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -3119,7 +3173,7 @@
    "rationale_by_option": {
     "o1": "Correct. NHTSA says to keep a child rear-facing as long as possible, until the top height or weight limit set by the seat's manufacturer.",
     "o2": "The switch is based on reaching the seat's limits, not a birthday.",
-    "o3": "Booster seats are for older children (about 8 to 12) who have outgrown a harnessed seat.",
+    "o3": "A booster seat comes after the child outgrows a forward-facing seat with a harness, not now. NHTSA's 8 to 12 age range is how long children stay in a booster until the seat belt fits, not when they start.",
     "o4": "NHTSA recommends that children ride in the back seat at least through age 12."
    },
    "teaching_point": "Rear-facing until the seat's limits, not a birthday.",
@@ -3130,7 +3184,14 @@
      "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "age 12",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -3238,7 +3299,14 @@
      "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "age 12",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -3310,7 +3378,14 @@
      "url": "https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "65 and older",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -3402,7 +3477,14 @@
      "url": "https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "65 and older",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -3474,7 +3556,26 @@
      "url": "https://www.cdc.gov/contraception/hcp/usmec/summary-contraceptive.html"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "35 or older",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "15 or more cigarettes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "fewer than 15",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -3709,7 +3810,20 @@
      "url": "https://www.uspreventiveservicestaskforce.org/uspstf/document/final-recommendation-statement/osteoporosis-screening"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "65 and older",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "younger than 65",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
