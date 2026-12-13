@@ -1349,38 +1349,38 @@
    "bloom_level": "analyze",
    "item_type": "dropdown_rationale",
    "is_trend": false,
-   "stem": "Thirty minutes into a red blood cell transfusion, a client's temperature rises from 37 C to 38.2 C and the client has chills.",
+   "stem": "Thirty minutes into a red blood cell transfusion, a client's temperature rises from 37 C to 38.2 C and the client has chills. Respirations and lung sounds are unchanged.",
    "instructions": "Choose the option that best completes each blank.",
    "exhibit_refs": [],
    "layout": {
-    "text": "The nurse should {s1} because {s2}.",
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
     "slots": {
      "s1": [
       {
        "id": "a1",
-       "text": "stop the transfusion"
+       "text": "a transfusion reaction"
       },
       {
        "id": "a2",
-       "text": "slow the transfusion by half"
+       "text": "circulatory overload"
       },
       {
        "id": "a3",
-       "text": "continue and recheck in 1 hour"
+       "text": "an expected response to transfusion"
       }
      ],
      "s2": [
       {
        "id": "b1",
-       "text": "a temperature rise of 1 C or more with chills can signal a transfusion reaction"
+       "text": "a temperature rise of 1 C or more with chills"
       },
       {
        "id": "b2",
-       "text": "a fever during a transfusion is expected"
+       "text": "unchanged respirations and lung sounds"
       },
       {
        "id": "b3",
-       "text": "chills are a sign of fluid overload"
+       "text": "the time since the transfusion started"
       }
      ]
     }
@@ -1403,16 +1403,16 @@
    "ui_constraints": {
     "fill_all": true
    },
-   "rationale_overall": "A temperature rise of 1 C or more, or chills or rigors, during or within 4 hours after a transfusion fits a febrile nonhemolytic reaction, and acute hemolytic reactions also begin with a rise in temperature and pulse. Any suspected reaction means the transfusion is discontinued immediately and reported to the transfusion service.",
+   "rationale_overall": "A temperature rise of 1 C or more, or chills or rigors, during or within 4 hours after a transfusion fits a febrile nonhemolytic reaction, and acute hemolytic reactions also begin with a rise in temperature and pulse. When a transfusion reaction occurs, the transfusion is discontinued immediately and the reaction is reported to the transfusion service.",
    "rationale_by_option": {
-    "a1": "Correct. When a transfusion reaction occurs, the transfusion must be discontinued immediately.",
-    "a2": "Slowing keeps the component running; the Circular says to discontinue it immediately.",
-    "a3": "Waiting keeps the component running; the Circular says to discontinue it immediately.",
-    "b1": "Correct. A febrile nonhemolytic reaction is a temperature elevation of 1 C or more, or chills or rigors, during or within 4 hours after a transfusion, and acute hemolytic reactions also begin with a rise in temperature.",
-    "b2": "The Circular treats a temperature rise during transfusion as a possible reaction, not an expected finding.",
-    "b3": "Fluid overload (TACO) shows as respiratory distress with evidence of volume overload, not chills."
+    "a1": "Correct. A temperature rise of 1 C or more, or chills or rigors, during or within 4 hours after a transfusion fits a febrile nonhemolytic reaction, and acute hemolytic reactions also begin with a rise in temperature.",
+    "a2": "Circulatory overload (TACO) shows as new or worsening respiratory distress with evidence of volume overload, which this client does not have.",
+    "a3": "The Circular describes a temperature rise during transfusion as a transfusion reaction, not an expected response.",
+    "b1": "Correct. The Circular defines a febrile nonhemolytic reaction by a temperature elevation of 1 C or more, or chills or rigors.",
+    "b2": "Unchanged breathing points away from circulatory overload; it does not show a reaction.",
+    "b3": "Timing alone does not show a reaction; the fever with chills does."
    },
-   "teaching_point": "Fever of 1 C or more during a transfusion: stop it.",
+   "teaching_point": "Fever of 1 C or more during a transfusion: treat it as a reaction and stop the transfusion.",
    "references": [
     {
      "source": "AABB, Circular of Information for the Use of Human Blood and Blood Components (dated June 2024)",
