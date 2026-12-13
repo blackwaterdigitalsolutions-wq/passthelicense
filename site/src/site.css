@@ -443,12 +443,18 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .choice.wrong{background:var(--bad-bg)}
 .choice.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--on-answer)}
 .choice:disabled,.choice[aria-disabled="true"]{cursor:default;color:var(--ink)}
+/* #1628: a check or an x beside the marked answers, so right and wrong read without color */
+.choice.right::after,.choice.wrong::after{margin-left:auto;flex:none;font-weight:800;font-size:20px;line-height:1}
+.choice.right::after{content:"\2713";content:"\2713" / "";color:var(--ok)}
+.choice.wrong::after{content:"\2715";content:"\2715" / "";color:var(--bad)}
 .explain{margin-top:14px;padding:14px 16px;border-left:4px solid var(--hl-2);background:var(--wash);font-size:16px}
 .explain b{display:block;margin-bottom:4px}
 .explain.ok b{color:var(--ok)} .explain.no b{color:var(--bad)}
 .explain .source{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 .explain .report{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
 .qnav{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+/* #1628: a disabled Next stays readable (the shared .btn:disabled fades to 40% and nearly vanishes in dark mode) */
+.qnav .btn:disabled{opacity:1;background:var(--wash);border-color:var(--line-strong);color:var(--muted)}
 /* phones: Back/Next stay in reach at the bottom of the screen while a long question or explanation scrolls */
 /* #1508: the phone Back/Next bar sticks just above a bottom anchor ad (--ad-bottom, set by ad-clear.js), not under it.
    On wider screens the bar sticks there too while a bottom anchor shows, so Back/Next is never hidden behind it. */
@@ -464,7 +470,12 @@ details.sect .sq:first-child{border-top:0;padding-top:4px}
 .hint{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
 @media (max-width:600px),(hover:none){.hintbtn{display:none}}
 .score{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.ring{--p:0;width:124px;height:124px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--wash) 0);display:grid;place-items:center;flex:none;border:2px solid var(--ink)}
+.ring{--p:0;width:124px;height:124px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--wash) 0);display:grid;place-items:center;flex:none;border:2px solid var(--ink);position:relative}
+/* #1628: a tick on the ring at our study target (--t, set by quiz.js), with a small key under the ring */
+.ringwrap{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.ring::after{content:"";position:absolute;left:50%;top:-7px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 1.5px var(--paper);transform-origin:50% 67px;transform:rotate(calc(var(--t,80)*3.6deg))}
+.ringkey{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+.ringkey i{display:inline-block;width:4px;height:12px;border-radius:2px;background:var(--ink)}
 .ring div{width:96px;height:96px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-family:var(--head);font-size:30px;font-weight:800;border:2px solid var(--ink)}
 .pass-seal{display:block;margin:0 0 8px;line-height:0}
 .pass-seal[hidden]{display:none}
