@@ -222,13 +222,18 @@
           "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
           "detail": "Safe sleep recommendations",
           "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+        },
+        {
+          "source": "NICHD Safe to Sleep, Safe Sleep Terms and Definitions",
+          "detail": "Room sharing (AAP: at least the first 6 months)",
+          "url": "https://safetosleep.nichd.nih.gov/about/terms"
         }
       ],
       "number_sources": [
         {
           "value": "6 months",
           "refs": [
-            0
+            1
           ]
         }
       ],
@@ -1639,7 +1644,7 @@
         "o1": "Correct.",
         "o2": "Not enough.",
         "o3": "Aerobic activity is also needed.",
-        "o4": "That is the target for children."
+        "o4": "Not the adult target; children 6 to 17 need at least 60 minutes a day of moderate-to-vigorous activity."
       },
       "teaching_point": "150 to 300 minutes plus strength twice.",
       "references": [
@@ -3259,7 +3264,7 @@
       "bloom_level": "apply",
       "item_type": "mc",
       "is_trend": false,
-      "stem": "A client's daughter is named in a durable power of attorney for health care. When does she make decisions for the client?",
+      "stem": "A client's daughter is named as health care proxy in his durable power of attorney for health care. The document follows the common pattern NIA describes. When does she make decisions for the client?",
       "instructions": "",
       "exhibit_refs": [],
       "layout": {
@@ -3291,14 +3296,14 @@
       "ui_constraints": {
         "select": 1
       },
-      "rationale_overall": "An advance directive takes effect only if the person cannot communicate their own wishes; the health care proxy then decides.",
+      "rationale_overall": "NIA: advance directives take effect only if the person cannot communicate their own wishes; the health care proxy then decides.",
       "rationale_by_option": {
         "o1": "Not while the client can communicate.",
         "o2": "The document covers decisions while living.",
         "o3": "This document covers health care.",
         "o4": "Correct."
       },
-      "teaching_point": "The proxy acts when the client cannot.",
+      "teaching_point": "When a proxy's authority starts depends on the document and state law; some documents give immediate authority, so check the client's document.",
       "references": [
         {
           "source": "NIA, Advance Care Planning: Advance Directives for Health Care (reviewed October 31, 2022)",
@@ -3372,7 +3377,7 @@
       "ui_constraints": {
         "min_select": 1
       },
-      "rationale_overall": "Signs of neglect include dehydration, malnutrition, untreated bed sores, poor hygiene, untreated health problems and unsafe living conditions.",
+      "rationale_overall": "DOJ red flags of neglect include dehydration, malnutrition, untreated bed sores, poor personal hygiene and unattended or untreated health problems.",
       "rationale_by_option": {
         "o1": "Correct.",
         "o2": "Correct.",
@@ -3383,9 +3388,9 @@
       "teaching_point": "Recognize and report neglect.",
       "references": [
         {
-          "source": "National Center on Elder Abuse (HHS ACL), Types and Signs of Elder Mistreatment",
-          "detail": "Signs by type",
-          "url": "https://ncea.acl.gov/typesandsignsofeldermistreatment"
+          "source": "U.S. Department of Justice, Elder Justice Initiative: Red Flags of Elder Abuse",
+          "detail": "Red flags by type",
+          "url": "https://www.justice.gov/elderjustice/red-flags-elder-abuse"
         }
       ],
       "number_sources": [],
@@ -3424,7 +3429,7 @@
           },
           {
             "id": "r2",
-            "text": "Sudden unexplained withdrawal of large sums of money"
+            "text": "Unexplained withdrawal of large sums of money by a companion"
           },
           {
             "id": "r3",
@@ -3432,7 +3437,7 @@
           },
           {
             "id": "r4",
-            "text": "Withdrawal from daily activities and emotional distress"
+            "text": "Extremely withdrawn and emotionally upset"
           }
         ],
         "columns": [
@@ -3468,7 +3473,7 @@
       "ui_constraints": {
         "one_per_row": true
       },
-      "rationale_overall": "NCEA lists signs by type: rope marks (physical), unexplained withdrawals (financial), untreated bed sores (neglect), withdrawal and distress (emotional).",
+      "rationale_overall": "DOJ red flags by type: rope marks (physical), unexplained withdrawals of large sums (financial), untreated bed sores (neglect), being withdrawn and emotionally upset (emotional).",
       "rationale_by_option": {
         "r1": "Physical.",
         "r2": "Financial.",
@@ -3478,9 +3483,9 @@
       "teaching_point": "Match signs to types.",
       "references": [
         {
-          "source": "National Center on Elder Abuse (HHS ACL), Types and Signs of Elder Mistreatment",
-          "detail": "Signs by type",
-          "url": "https://ncea.acl.gov/typesandsignsofeldermistreatment"
+          "source": "U.S. Department of Justice, Elder Justice Initiative: Red Flags of Elder Abuse",
+          "detail": "Red flags by type",
+          "url": "https://www.justice.gov/elderjustice/red-flags-elder-abuse"
         }
       ],
       "number_sources": [],
@@ -3540,19 +3545,19 @@
       "ui_constraints": {
         "select": 1
       },
-      "rationale_overall": "Added signers, unexplained withdrawals and unpaid bills are signs of financial abuse.",
+      "rationale_overall": "DOJ red flags of financial exploitation include added names on a bank signature card, unexplained withdrawals of large sums and bills left unpaid despite adequate resources.",
       "rationale_by_option": {
         "o1": "Correct.",
-        "o2": "They are signs listed by NCEA.",
+        "o2": "They are red flags listed by DOJ.",
         "o3": "Nurses recognize and report.",
         "o4": "Signs should be reported."
       },
       "teaching_point": "Recognize and report financial abuse.",
       "references": [
         {
-          "source": "National Center on Elder Abuse (HHS ACL), Types and Signs of Elder Mistreatment",
-          "detail": "Signs by type",
-          "url": "https://ncea.acl.gov/typesandsignsofeldermistreatment"
+          "source": "U.S. Department of Justice, Elder Justice Initiative: Red Flags of Elder Abuse",
+          "detail": "Red flags by type",
+          "url": "https://www.justice.gov/elderjustice/red-flags-elder-abuse"
         }
       ],
       "number_sources": [],
@@ -4029,7 +4034,7 @@
         {
           "value": "12 months",
           "refs": [
-            2
+            3
           ]
         },
         {
