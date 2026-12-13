@@ -248,6 +248,9 @@ class DriversPermit(unittest.TestCase):
         referenced = set()
         for f in (dist / 'assets').glob('q-*.js'):
             referenced |= set(re.findall(r'"img":"([^"]+)"', f.read_text()))
+        # NCLEX hot spot items (#1567) carry their image as "image" in the pages that show them
+        for f in dist.glob('*.html'):
+            referenced |= set(re.findall(r'"image":"([^"]+)"', f.read_text()))
         copied = sorted(p.name for p in (dist / 'assets/q-img').iterdir())
         self.assertIn('stop-sign.svg', copied)
         self.assertEqual(copied, sorted(referenced))

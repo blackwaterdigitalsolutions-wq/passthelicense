@@ -94,8 +94,9 @@ def every_type(exam='RN', start=1):
         ('calc_fib', {'units': 'mL/hr', 'rounding': 'whole'}, {'answer': 125, 'tolerance': 0}, 'dichotomous',
          'item', 1, {'numeric': True}, []),
         ('hotspot_image', {'image': 'fixture-chest.svg', 'alt': 'Fixture chest outline', 'regions': [
-            {'id': 'p1', 'shape': 'circle', 'coords': [10, 10, 5]}, {'id': 'p2', 'shape': 'rect', 'coords': [0, 0, 5, 5]},
-            {'id': 'p3', 'shape': 'poly', 'coords': [0, 0, 4, 0, 2, 3]}]}, {'correct': 'p2'}, 'dichotomous', 'item', 1,
+            {'id': 'p1', 'label': 'Area 1', 'shape': 'circle', 'coords': [10, 10, 5]},
+            {'id': 'p2', 'label': 'Area 2', 'shape': 'rect', 'coords': [0, 0, 5, 5]},
+            {'id': 'p3', 'label': 'Area 3', 'shape': 'poly', 'coords': [0, 0, 4, 0, 2, 3]}]}, {'correct': 'p2'}, 'dichotomous', 'item', 1,
          {'select': 1}, ['p1', 'p2', 'p3']),
     ]
     return [item(f'{exam}-{start + i:04d}', t, lay, key, m, u, mx, ui, rids, exam=exam)

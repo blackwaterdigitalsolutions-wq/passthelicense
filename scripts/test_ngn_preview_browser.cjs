@@ -1,5 +1,5 @@
-// Browser checks for the NCLEX item screens, sets 1 and 2 (#1565, #1566), on the hidden preview page ngn-preview.html.
-// Each of the fourteen types: Check answer stays disabled until the answer rule is met, the response is scored
+// Browser checks for the NCLEX item screens, sets 1 and 2 and the older formats (#1565, #1566, #1567), on the hidden preview page ngn-preview.html.
+// Each of the seventeen types (plus a trend item): Check answer stays disabled until the answer rule is met, the response is scored
 // by the scoring library (points out of max), the rationale for every option shows, and the controls lock.
 // Keyboard paths: radios with Space and arrow keys, highlight toggles with Enter, focus moves to the feedback.
 // Run against a local build: python3 -m http.server 8765 --bind 127.0.0.1 --directory site/dist
@@ -25,7 +25,7 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(origin).hostname)) throw new Er
 
   const head = await page.content();
   assert.match(head, /<meta name="robots" content="noindex/, 'preview page is noindex');
-  assert.strictEqual(await page.locator('.ngn-card').count(), 14, 'fourteen sample items');
+  assert.strictEqual(await page.locator('.ngn-card').count(), 18, 'eighteen sample items');
   assert.strictEqual(await page.locator('.ad-slot').count(), 0, 'no ad slots on the preview');
 
   const card = id => page.locator('.ngn-card', {has: page.locator(`[data-item="${id}"]`)});
@@ -208,6 +208,63 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(origin).hostname)) throw new Er
   assert.match(await check('RN-NGN-9901'), /5 of 5 points/);
   assert.strictEqual(await bt.locator('.ngn-target.right').count(), 5);
   assert.strictEqual(await whyCount('RN-NGN-9901'), 14);
+
+  // 15. Calculation: a missing leading zero is flagged as typed; trailing zeros are fine.
+  const calc = card('RN-9914');
+  const box = calc.getByLabel('Answer (mL)');
+  await box.fill('.5');
+  assert.strictEqual(await box.getAttribute('aria-invalid'), 'true');
+  assert.match(await calc.locator('.ngn-calc-err').textContent(), /leading zero/);
+  assert.match(await calc.locator('.ngn-rule').textContent(), /nearest tenth/);
+  await box.fill('0.50');
+  assert.strictEqual(await box.getAttribute('aria-invalid'), null);
+  assert.match(await check('RN-9914'), /1 of 1 point\./);
+  assert.ok(await box.isDisabled());
+
+  // 16. Ordered response by keyboard: add every option, move one down three times; focus follows it.
+  const ord = card('RN-9915');
+  assert.ok(await disabled('RN-9915'));
+  for (const o of ['Gloves', 'Gown', 'Mask or respirator', 'Goggles or face shield']) {
+    await ord.getByRole('button', {name: `Add ${o} to the order`}).focus();
+    await page.keyboard.press('Enter');
+  }
+  assert.ok(!(await disabled('RN-9915')));
+  await ord.getByRole('button', {name: 'Move Gloves down'}).focus();
+  for (let i = 0; i < 3; i++) {
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(20);
+  }
+  assert.strictEqual(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'Move Gloves up', 'focus stays with the moved option');
+  assert.deepStrictEqual(await ord.locator('.ngn-ord .ngn-t').allTextContents(), ['Gown', 'Mask or respirator', 'Goggles or face shield', 'Gloves']);
+  assert.match(await ord.locator('.ngn-live').textContent(), /Gloves moved to position 4 of 4/);
+  await ord.getByRole('button', {name: 'Take Gown out of the order'}).click();
+  assert.ok(await disabled('RN-9915'), 'every option must be placed');
+  await ord.getByRole('button', {name: 'Add Gown to the order'}).click();
+  for (let i = 0; i < 3; i++) await ord.getByRole('button', {name: 'Move Gown up'}).click();
+  assert.match(await check('RN-9915'), /1 of 1 point\./);
+  assert.strictEqual(await ord.locator('.ngn-ord.right').count(), 4);
+  assert.strictEqual(await ord.getByRole('button', {name: /Move/}).count(), 0, 'read-only after check');
+
+  // 17. Hot spot: a click on the image and the named radio for keyboard users pick the same area.
+  const hot = card('RN-9916');
+  await hot.locator('.ngn-region[data-id="p1"]').click();
+  assert.ok(await hot.getByLabel("Client's right of the sternum, second intercostal space").isChecked());
+  await hot.getByLabel("Client's right of the sternum, second intercostal space").focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  assert.ok(await hot.getByLabel("Client's left midclavicular line, fifth intercostal space").isChecked());
+  assert.match(await hot.locator('.ngn-region[data-id="p4"]').getAttribute('class'), /picked/);
+  assert.match(await hot.locator('.ngn-region[data-id="p4"]').getAttribute('class'), /focus/);
+  assert.match(await check('RN-9916'), /1 of 1 point\./);
+  assert.match(await hot.locator('.ngn-hot-pick').textContent(), /Correct area: Client's left midclavicular line/);
+  assert.ok(await hot.locator('img').evaluate(n => n.complete && n.naturalWidth > 0), 'image loads');
+
+  // 18. Trend item: the exhibit table shows the readings over time above the question.
+  const tr = card('RN-NGN-9902');
+  assert.strictEqual(await tr.locator('.ngn-exhibit tbody tr').count(), 3);
+  for (const o of ['Pulse is rising', 'Blood pressure is falling', 'Urine output is falling', 'Breathing rate is rising']) await tr.getByLabel(o).check();
+  assert.match(await check('RN-NGN-9902'), /4 of 4 points/);
 
   // Every form control has an accessible name.
   const unnamed = await page.evaluate(() => [...document.querySelectorAll('.ngn-item input, .ngn-item select, .ngn-item button')]

@@ -1324,6 +1324,351 @@
    "checked_by": "",
    "checked_date": "",
    "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9914",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Morphine 2 mg IV is prescribed. The vial is labeled 4 mg/mL. How many mL should the nurse give?",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "mL",
+    "rounding": "tenth"
+   },
+   "key": {
+    "answer": 0.5,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Divide the dose wanted by the strength on hand, then multiply by the volume it comes in.",
+   "rationale_by_option": {},
+   "teaching_point": "Write a leading zero before a decimal point and never a trailing zero after a whole number.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses",
+     "detail": "dosage calculation",
+     "url": "https://openstax.org/details/books/pharmacology-nurses"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9915",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Infection control",
+   "subtopic": "",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "ordered_response",
+   "is_trend": false,
+   "stem": "In what order should the nurse put on personal protective equipment before entering a room?",
+   "instructions": "Place every option in order, first to last.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Gloves"
+     },
+     {
+      "id": "o2",
+      "text": "Gown"
+     },
+     {
+      "id": "o3",
+      "text": "Goggles or face shield"
+     },
+     {
+      "id": "o4",
+      "text": "Mask or respirator"
+     }
+    ]
+   },
+   "key": {
+    "sequence": [
+     "o2",
+     "o4",
+     "o3",
+     "o1"
+    ]
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "order_all": true
+   },
+   "rationale_overall": "CDC order for putting on PPE: gown, mask or respirator, goggles or face shield, gloves.",
+   "rationale_by_option": {
+    "o1": "Gloves go on last so they can cover the gown cuffs.",
+    "o2": "The gown goes on first.",
+    "o3": "Eye protection goes on after the mask or respirator.",
+    "o4": "The mask or respirator goes on after the gown."
+   },
+   "teaching_point": "Gloves always go on last.",
+   "references": [
+    {
+     "source": "CDC, Sequence for Putting On Personal Protective Equipment",
+     "detail": "poster",
+     "url": "https://www.cdc.gov/infection-control/media/pdfs/Toolkits-PPE-Sequence-P.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9916",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Cardiovascular assessment",
+   "subtopic": "",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "hotspot_image",
+   "is_trend": false,
+   "stem": "Where should the nurse place the stethoscope to count the apical pulse?",
+   "instructions": "Click or tap the area on the image.",
+   "exhibit_refs": [],
+   "layout": {
+    "image": "nclex-chest-front.svg",
+    "alt": "Front view of an adult chest outline with the clavicles, sternum and ribs",
+    "regions": [
+     {
+      "id": "p1",
+      "label": "Client's right of the sternum, second intercostal space",
+      "shape": "circle",
+      "coords": [
+       140,
+       101,
+       14
+      ]
+     },
+     {
+      "id": "p2",
+      "label": "Client's left of the sternum, second intercostal space",
+      "shape": "circle",
+      "coords": [
+       180,
+       101,
+       14
+      ]
+     },
+     {
+      "id": "p3",
+      "label": "Client's left of the sternum, fourth intercostal space",
+      "shape": "circle",
+      "coords": [
+       182,
+       160,
+       14
+      ]
+     },
+     {
+      "id": "p4",
+      "label": "Client's left midclavicular line, fifth intercostal space",
+      "shape": "circle",
+      "coords": [
+       226,
+       197,
+       14
+      ]
+     }
+    ]
+   },
+   "key": {
+    "correct": "p4"
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The apical pulse is heard best at the point of maximal impulse.",
+   "rationale_by_option": {
+    "p1": "This is the aortic area.",
+    "p2": "This is the pulmonic area.",
+    "p3": "This is the tricuspid area.",
+    "p4": "The apex of the heart lies at the left fifth intercostal space, midclavicular line: the point of maximal impulse."
+   },
+   "teaching_point": "Count the apical pulse for a full minute.",
+   "references": [
+    {
+     "source": "OpenStax, Clinical Nursing Skills",
+     "detail": "cardiovascular assessment",
+     "url": "https://openstax.org/details/books/clinical-nursing-skills"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-NGN-9902",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A client had abdominal surgery this morning. Review the vital signs. Which trends suggest that the client is getting worse?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Pulse is rising"
+     },
+     {
+      "id": "o2",
+      "text": "Blood pressure is falling"
+     },
+     {
+      "id": "o3",
+      "text": "Urine output is falling"
+     },
+     {
+      "id": "o4",
+      "text": "Breathing rate is rising"
+     },
+     {
+      "id": "o5",
+      "text": "Readings are all steady"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Together these trends point to hypovolemia, such as bleeding after surgery.",
+   "rationale_by_option": {
+    "o1": "A rising pulse is an early sign of blood or fluid loss.",
+    "o2": "A falling blood pressure shows the body can no longer compensate.",
+    "o3": "Falling urine output shows the kidneys are getting less blood.",
+    "o4": "A rising breathing rate is part of the compensation.",
+    "o5": "Every reading is moving in a worrying direction."
+   },
+   "teaching_point": "Look at the direction of the readings over time, not one value.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "shock and postoperative care",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Pulse",
+          "BP",
+          "Resp",
+          "Urine output"
+         ],
+         "rows": [
+          [
+           "0800",
+           "84/min",
+           "128/78 mm Hg",
+           "16/min",
+           "60 mL/hr"
+          ],
+          [
+           "1000",
+           "102/min",
+           "112/70 mm Hg",
+           "20/min",
+           "40 mL/hr"
+          ],
+          [
+           "1200",
+           "118/min",
+           "98/62 mm Hg",
+           "24/min",
+           "20 mL/hr"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
   }
  ],
  "case": {

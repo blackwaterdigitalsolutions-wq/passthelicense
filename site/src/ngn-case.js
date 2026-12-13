@@ -63,24 +63,7 @@
     return null;
   }
 
-  function entryNode(entry) {
-    var box = el('div', {className: 'ngn-entry'});
-    if (entry.time) add(box, el('p', {className: 'ngn-time'}, entry.time));
-    if (entry.text != null) add(box, el('p', {className: 'ngn-etext'}, entry.text));
-    if (entry.table) {
-      var tbl = el('table', {className: 'ngn-rtable'}), head = el('tr'), cols = entry.table.columns || [], rows = entry.table.rows || [];
-      for (var c = 0; c < cols.length; c++) add(head, el('th', {scope: 'col'}, cols[c]));
-      add(tbl, add(el('thead'), head));
-      var tb = el('tbody');
-      for (var r = 0; r < rows.length; r++) {
-        var tr = el('tr');
-        for (c = 0; c < rows[r].length; c++) add(tr, el(c === 0 ? 'th' : 'td', c === 0 ? {scope: 'row'} : null, rows[r][c]));
-        add(tb, tr);
-      }
-      add(box, add(el('div', {className: 'ngn-scroll', role: 'region', tabindex: '0', 'aria-label': 'Table'}), add(tbl, tb)));
-    }
-    return box;
-  }
+  function entryNode(entry) { return root.PTL_NGN_RENDER.entryNode(entry); }  // shared with item exhibits (#1567)
 
   function mount(host, caseStudy, itemList, opts) {
     opts = opts || {};

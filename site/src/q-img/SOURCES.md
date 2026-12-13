@@ -125,3 +125,11 @@ Text uses the reader's own sans-serif system font, not a licensed highway font.
 
 Placards leave off the hazard word except where it is required (RADIOACTIVE, DANGEROUS), so questions
 can ask what the colors, symbol and class number mean. Hazard words are optional on the others (49 CFR 172.519).
+
+## NCLEX hot spot images (#1567)
+Drawn for this site (no outside artwork). Hot spot areas are defined in the item JSON, not in the image;
+the R and L marks are the client's right and left.
+
+| File | Shows |
+|---|---|
+| nclex-chest-front.svg | Front view of an adult chest outline: clavicles, sternum and ribs (preview sample, #1567) |

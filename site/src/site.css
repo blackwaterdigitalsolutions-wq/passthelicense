@@ -1913,3 +1913,41 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
   .ngn-tie{grid-template-columns:1fr 1fr 1fr}
   .ngn-banks{grid-template-columns:1fr 1fr 1fr;align-items:start}
 }
+/* NCLEX older formats (#1567): calculation, ordered response, hot spot; and item exhibits (trend items). */
+.ngn-exhibit{border:1px solid var(--line-strong);border-radius:10px;background:var(--wash);padding:10px 12px;margin:0 0 14px}
+.ngn-exhibit-h{font-size:14px;margin:4px 0 8px}
+.ngn-calc{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ngn-calc-label{font-weight:700}
+.ngn-calc-box{display:inline-flex;align-items:center;gap:8px}
+.ngn-calc-input{font:inherit;font-size:18px;width:9em;padding:8px 10px;border:2px solid var(--line-strong);border-radius:8px;background:var(--paper);color:var(--ink)}
+.ngn-calc-input:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.ngn-calc-input[aria-invalid="true"]{border-color:var(--bad)}
+.ngn-calc-input.right{border-color:var(--ok);background:var(--ok-bg)}
+.ngn-calc-input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.ngn-calc .ngn-tag{flex-basis:100%;padding:0}
+.ngn-units{font-weight:600}
+.ngn-rule{margin:6px 0 0;color:var(--muted)}
+.ngn-calc-err{margin:4px 0 0;min-height:1.2em;font-size:14px;color:var(--bad)}
+.ngn-order-wrap{margin-top:12px}
+.ngn-order{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ngn-ord{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--line-strong);border-radius:10px;background:var(--paper)}
+.ngn-ord-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pencil);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ngn-ord .ngn-t{flex:1;min-width:8em}
+.ngn-ord-tools{display:flex;gap:6px}
+.ngn-ord-tools .btn:disabled{opacity:.35}
+.ngn-ord.right{border-color:var(--ok);background:var(--ok-bg)}
+.ngn-ord.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.ngn-ord .ngn-tag{flex-basis:100%;padding-left:38px}
+.ngn-ord-empty{color:var(--muted);font-size:15px;padding:8px 2px}
+.ngn-hot{position:relative;display:inline-block;max-width:100%;line-height:0;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.ngn-hot-img{display:block;max-width:100%;height:auto}
+.ngn-hot-svg{position:absolute;inset:0;width:100%;height:100%}
+.ngn-region{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer}
+.ngn-region:hover{stroke:var(--line-strong);stroke-dasharray:4 3}
+.ngn-region.focus{stroke:var(--link);stroke-width:4;stroke-dasharray:none}
+.ngn-region.picked{fill:rgba(255,210,31,.55);stroke:#141b3d;stroke-dasharray:none}
+.ngn-region.right{fill:rgba(19,122,75,.45);stroke:var(--ok);stroke-dasharray:none}
+.ngn-region.wrong{fill:rgba(196,45,36,.4);stroke:var(--bad);stroke-dasharray:none}
+.ngn-item.checked .ngn-region{cursor:default}
+.ngn-hot-pick{margin:8px 0 0;font-size:15px;font-weight:600}
+.ngn-hot-pick:empty{display:none}

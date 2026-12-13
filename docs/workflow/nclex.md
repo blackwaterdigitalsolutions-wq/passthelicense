@@ -319,7 +319,7 @@ summary). Every item has exactly these keys, so a typo fails instead of being ig
 | `bowtie` | `condition` (3-6), `actions` (4-6), `parameters` (4-6) | `condition`, 2 `actions`, 2 `parameters` | zero_one / target / 5 | 1 + 2 + 2; standalone only |
 | `ordered_response` | `options` (4-6) | `sequence`: every id | dichotomous / item / 1 | order all |
 | `calc_fib` | `units`, `rounding` (whole, tenth, hundredth) | `answer` (already rounded), `tolerance` | dichotomous / item / 1 | numeric |
-| `hotspot_image` | `image` (in `site/src/q-img/`), `alt`, `regions` (rect 4, circle 3, poly 6+ coords) | `correct`: region id | dichotomous / item / 1 | select 1 |
+| `hotspot_image` | `image` (in `site/src/q-img/`, listed in its SOURCES.md), `alt`, `regions`: `{id, label, shape, coords}` (rect 4, circle 3, poly 6+ coords, in the image's own pixels) | `correct`: region id | dichotomous / item / 1 | select 1 |
 
 Option, row, column, group and region ids are distinct lower-case ids within the item. The limits here are
 the ones section 7 sets, so the validator enforces the style guide.
@@ -357,7 +357,17 @@ rule, a line per row / column / drop-down when there is more than one, the overa
 every option, the teaching point and the sources). Set 1 covers `mc`, `sata`, `select_n`, `matrix_mc`,
 `matrix_mr`, `dropdown_cloze`, `dropdown_table`, `dropdown_rationale`, `highlight_text` and
 `highlight_table`; set 2 (#1566) adds `mr_grouping`, `dnd_cloze`, `dnd_rationale` and `bowtie`; the older
-formats (#1567) add the rest.
+formats (#1567) add `calc_fib`, `ordered_response` and `hotspot_image`, so every type has a screen.
+
+- Calculation: a text box (so "0.5" stays as typed) labelled with the units, the rounding rule under it,
+  and a message as soon as the text is not a plain number with a leading zero.
+- Ordered response: press an option to add it to the order, then Up, Down or Remove; focus stays with the
+  moved option and each move is announced. No dragging.
+- Hot spot: click or tap the image, or use the radio group of areas (visually hidden, outlined on the image
+  when focused). Each region's `label` names it for keyboard and screen reader users: write where it is
+  ("Client's left midclavicular line, fifth intercostal space"), never the answer's name ("mitral area").
+  Images live in `site/src/q-img/` with an entry in its SOURCES.md; the build copies only those in use.
+- Exhibits: an item with an `exhibit` (trend items) shows the latest version of each tab above the question.
 
 - Drag-and-drop and bow-tie never need dragging: press a word, then a target (or a target, then a word),
   by tap, click, Enter or Space. A filled target pressed with nothing held sends its word back; Escape lets
