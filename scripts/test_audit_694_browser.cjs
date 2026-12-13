@@ -44,7 +44,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   assert.equal(seg.countRows,1,'question count buttons fit on one row');
   // Item 7: Show answer uses the site +/- marker, not the browser triangle.
   const marker=await page.evaluate(()=>{const s=document.querySelector('.sq details summary');return {list:getComputedStyle(s).listStyleType,before:getComputedStyle(s,'::before').content};});
-  assert.equal(marker.list,'none');assert.equal(marker.before,'"+"');
+  assert.equal(marker.list,'none');assert.match(marker.before,/^"\+"( \/ "")?$/,'plus marker, with empty alt text for screen readers (#1624)');
   await page.close();
   // Item 8: the selected flashcard topic uses the site yellow in both themes.
   for(const scheme of ['light','dark']){
