@@ -1,0 +1,3178 @@
+{
+ "items": [
+  {
+   "item_id": "RN-0601",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "ACE inhibitors",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client started lisinopril two days ago. Which finding requires the nurse's immediate action?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A dry cough at night"
+     },
+     {
+      "id": "o2",
+      "text": "Swelling of the lips and tongue"
+     },
+     {
+      "id": "o3",
+      "text": "A blood pressure lower than at admission"
+     },
+     {
+      "id": "o4",
+      "text": "Mild dizziness when first standing"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The lisinopril label warns of angioedema involving the face, extremities, lips, tongue, glottis and larynx. Airway swelling is an emergency; the drug is stopped and treatment started.",
+   "rationale_by_option": {
+    "o1": "Cough is a listed adverse reaction but does not threaten the airway.",
+    "o2": "Correct. The label warns of angioedema of the face, extremities, lips, tongue, glottis and larynx; swelling of the tongue or larynx can block the airway.",
+    "o3": "Lowering blood pressure is the intended effect.",
+    "o4": "Light-headedness early in therapy should be reported, but it is not as urgent as airway swelling."
+   },
+   "teaching_point": "Lip, tongue or throat swelling on an ACE inhibitor is an emergency.",
+   "references": [
+    {
+     "source": "DailyMed label, lisinopril tablets (Solco Healthcare, repackaged by Bryant Ranch Prepack; revised 9/2025)",
+     "detail": "Boxed warning (fetal toxicity); warnings: angioedema, hypotension, hyperkalemia; adverse reactions; drug interactions (lithium, NSAIDs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0b068b4-1e55-446b-912b-3534e9e6fb75"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lisinopril"
+   ]
+  },
+  {
+   "item_id": "RN-0602",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "ACE inhibitors",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client taking lisinopril asks about using a salt substitute to cut down on sodium. Which response by the nurse is best?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Salt substitutes only matter if you also take a diuretic.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Use extra salt substitute to replace the potassium this drug removes.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Ask your provider first; many contain potassium.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Salt substitutes are a safe way to lower sodium with this medicine.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The lisinopril label lists potassium-sparing diuretics, potassium supplements and potassium-containing salt substitutes as risk factors for hyperkalemia.",
+   "rationale_by_option": {
+    "o1": "Salt substitutes are a risk factor on their own, not only with a diuretic.",
+    "o2": "Lisinopril can raise potassium; it does not remove it.",
+    "o3": "Correct. The label lists potassium-containing salt substitutes, potassium supplements and potassium-sparing diuretics as risk factors for hyperkalemia.",
+    "o4": "Potassium-containing salt substitutes raise the risk of hyperkalemia with lisinopril."
+   },
+   "teaching_point": "ACE inhibitor + potassium salt substitute = hyperkalemia risk.",
+   "references": [
+    {
+     "source": "DailyMed label, lisinopril tablets (Solco Healthcare, repackaged by Bryant Ranch Prepack; revised 9/2025)",
+     "detail": "Boxed warning (fetal toxicity); warnings: angioedema, hypotension, hyperkalemia; adverse reactions; drug interactions (lithium, NSAIDs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0b068b4-1e55-446b-912b-3534e9e6fb75"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lisinopril"
+   ]
+  },
+  {
+   "item_id": "RN-0603",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "ACE inhibitors",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client taking lisinopril for hypertension tells the nurse that a home pregnancy test was positive. Which action is appropriate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Notify the prescriber so lisinopril can be stopped promptly."
+     },
+     {
+      "id": "o2",
+      "text": "Tell the client to double the dose to protect the baby from high blood pressure."
+     },
+     {
+      "id": "o3",
+      "text": "Tell the client to keep taking lisinopril until the first prenatal visit."
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client to take lisinopril every other day during pregnancy."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Lisinopril carries a boxed warning for fetal toxicity: when pregnancy is detected, discontinue it as soon as possible.",
+   "rationale_by_option": {
+    "o1": "Correct. The boxed warning says to discontinue lisinopril as soon as possible when pregnancy is detected.",
+    "o2": "Increasing the dose increases fetal exposure.",
+    "o3": "Waiting continues fetal exposure; the label says to stop as soon as possible.",
+    "o4": "Every-other-day dosing still exposes the fetus."
+   },
+   "teaching_point": "Pregnancy: stop the ACE inhibitor and call the prescriber.",
+   "references": [
+    {
+     "source": "DailyMed label, lisinopril tablets (Solco Healthcare, repackaged by Bryant Ranch Prepack; revised 9/2025)",
+     "detail": "Boxed warning (fetal toxicity); warnings: angioedema, hypotension, hyperkalemia; adverse reactions; drug interactions (lithium, NSAIDs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0b068b4-1e55-446b-912b-3534e9e6fb75"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lisinopril"
+   ]
+  },
+  {
+   "item_id": "RN-0604",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Hematologic drugs",
+   "subtopic": "Anticoagulants",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A client taking warfarin calls the clinic. Highlight the findings the warfarin label tells clients to report.",
+   "instructions": "Click to highlight the findings to report.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Client report:"
+     },
+     {
+      "id": "h1",
+      "text": "My gums bleed when I brush my teeth."
+     },
+     {
+      "id": "h2",
+      "text": "My urine has turned dark brown."
+     },
+     {
+      "id": "h3",
+      "text": "I have been sleeping well."
+     },
+     {
+      "id": "h4",
+      "text": "I have new bruises I cannot explain."
+     },
+     {
+      "id": "h5",
+      "text": "I eat a similar amount of green vegetables each week."
+     },
+     {
+      "id": "h6",
+      "text": "My stools look black and tarry."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h4",
+     "h6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The warfarin label tells clients to report signs of bleeding, including bleeding gums, red or dark brown urine, unusual bruising, nosebleeds, red or tar black stools, and pain, swelling, headache, dizziness or weakness.",
+   "rationale_by_option": {
+    "h1": "Correct. Bleeding gums are a sign of bleeding to report.",
+    "h2": "Correct. Red or dark brown urine is a sign of bleeding to report.",
+    "h3": "Sleeping well is not a sign of bleeding.",
+    "h4": "Correct. Unusual bruising is a sign of bleeding to report.",
+    "h5": "Keeping vitamin K intake consistent is what the label advises.",
+    "h6": "Correct. Red or tar black stools are a sign of bleeding to report."
+   },
+   "teaching_point": "Warfarin: report gum bleeding, dark urine, black stools, unusual bruising.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "RN-0605",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Hematologic drugs",
+   "subtopic": "Anticoagulants",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client starting warfarin asks whether to stop eating leafy green vegetables. Which response matches the label?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Keep your vitamin K intake about the same each day.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Eat as many leafy greens as possible to prevent bleeding.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Diet has no effect on how warfarin works.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Stop eating all foods that contain vitamin K.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The warfarin label advises clients to eat a normal, balanced diet with a consistent amount of vitamin K, because dietary changes can affect INR.",
+   "rationale_by_option": {
+    "o1": "Correct. The label advises a normal, balanced diet that keeps vitamin K intake consistent.",
+    "o2": "Large swings in vitamin K intake can change the INR.",
+    "o3": "The boxed warning notes that dietary changes affect INR.",
+    "o4": "The label does not tell clients to avoid vitamin K; it asks for consistency."
+   },
+   "teaching_point": "Warfarin: consistent vitamin K, not zero vitamin K.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "RN-0606",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hematologic drugs",
+   "subtopic": "Anticoagulants",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client taking warfarin for a deep vein thrombosis has an INR of 2.4 today. How should the nurse interpret this result?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "INR is not used to monitor warfarin."
+     },
+     {
+      "id": "o2",
+      "text": "It is within the target range for this indication."
+     },
+     {
+      "id": "o3",
+      "text": "It is dangerously high, and vitamin K is needed now."
+     },
+     {
+      "id": "o4",
+      "text": "It is too low, and the dose needs to be doubled."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For venous thromboembolism, the warfarin label says to adjust the dose to maintain a target INR of 2.5 (INR range 2.0 to 3.0), with later INR checks every 1 to 4 weeks.",
+   "rationale_by_option": {
+    "o1": "The boxed warning requires regular INR monitoring for all clients on warfarin.",
+    "o2": "Correct. For venous thromboembolism, the label targets an INR of 2.5 with a range of 2 to 3.",
+    "o3": "2.4 is inside the target range, not high.",
+    "o4": "2.4 is inside the 2 to 3 range, so it is not too low."
+   },
+   "teaching_point": "DVT on warfarin: INR goal 2 to 3.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "target INR of 2.5",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "range 2.0 to 3.0",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 to 4 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "RN-0607",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Hematologic drugs",
+   "subtopic": "Anticoagulants",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client on warfarin mentions starting garlic and ginkgo supplements. Which action should the nurse take?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell the client to stop warfarin while taking the supplements."
+     },
+     {
+      "id": "o2",
+      "text": "Reassure the client that herbal products do not interact with warfarin."
+     },
+     {
+      "id": "o3",
+      "text": "Advise taking the supplements at a different time of day than warfarin."
+     },
+     {
+      "id": "o4",
+      "text": "Tell the prescriber; some botanicals raise bleeding risk."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The warfarin label says some botanicals, such as garlic and Ginkgo biloba, may cause bleeding, and INR should be checked more often when a botanical is started or stopped.",
+   "rationale_by_option": {
+    "o1": "Stopping warfarin without the prescriber risks clotting.",
+    "o2": "The label names botanicals that can cause bleeding.",
+    "o3": "Separating the times does not remove the interaction.",
+    "o4": "Correct. The label notes some botanicals such as garlic and Ginkgo biloba may cause bleeding, and more frequent INR monitoring is advised when starting or stopping them."
+   },
+   "teaching_point": "Any new supplement on warfarin: tell the prescriber, recheck INR.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "RN-0608",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Beta blockers",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with coronary artery disease wants to stop metoprolol tartrate because of tiredness. Which response is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"You can stop it today since tiredness means it is no longer needed.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Cut the dose in half each time you feel tired.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Take it only on days when you feel well.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Don't stop it yourself; it is tapered over 1 to 2 weeks.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The metoprolol tartrate label warns about stopping abruptly in clients with ischemic heart disease; the dose is reduced gradually over 1 to 2 weeks with monitoring. Tiredness and dizziness are common adverse reactions.",
+   "rationale_by_option": {
+    "o1": "Stopping abruptly is the risk the label warns about.",
+    "o2": "Dose changes are made by the prescriber, gradually.",
+    "o3": "Taking it only some days is not how the label directs dosing.",
+    "o4": "Correct. The label says to reduce the dose gradually over 1 to 2 weeks and monitor the client when stopping."
+   },
+   "teaching_point": "Never stop a beta blocker abruptly.",
+   "references": [
+    {
+     "source": "DailyMed label, metoprolol tartrate tablets (Sun Pharmaceutical Industries; rev. 01/2024)",
+     "detail": "2.1 administration; 5.1 abrupt cessation; 5.2 heart failure; 5.3 bronchospastic disease; 5.6 hypoglycemia; 6.1 adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ae551f6-b6cc-46df-b3d7-eb2963295e0a"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 to 2 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metoprolol"
+   ]
+  },
+  {
+   "item_id": "RN-0609",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Beta blockers",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with diabetes who takes insulin is starting metoprolol tartrate. Which teaching is most important?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Low blood sugar cannot happen while you take this drug.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"You no longer need to check your blood sugar.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"It may hide a fast heartbeat from low blood sugar.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"This drug will raise your blood sugar, so skip your insulin.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The metoprolol label warns that beta blockers may mask early signs of hypoglycemia, such as tachycardia. Clients with diabetes keep checking glucose.",
+   "rationale_by_option": {
+    "o1": "Hypoglycemia can still happen; its warning signs may be masked.",
+    "o2": "Glucose monitoring remains important, more so when warning signs may be hidden.",
+    "o3": "Correct. The label says beta blockers may prevent early warning signs of hypoglycemia, such as tachycardia.",
+    "o4": "Skipping insulin is unsafe and is not what the label says."
+   },
+   "teaching_point": "Beta blockers can mask the racing heart of hypoglycemia.",
+   "references": [
+    {
+     "source": "DailyMed label, metoprolol tartrate tablets (Sun Pharmaceutical Industries; rev. 01/2024)",
+     "detail": "2.1 administration; 5.1 abrupt cessation; 5.2 heart failure; 5.3 bronchospastic disease; 5.6 hypoglycemia; 6.1 adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ae551f6-b6cc-46df-b3d7-eb2963295e0a"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metoprolol"
+   ]
+  },
+  {
+   "item_id": "RN-0610",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Beta blockers",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse reviews teaching about metoprolol tartrate. For each statement, indicate whether it matches the label.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Take it with or right after meals."
+     },
+     {
+      "id": "r2",
+      "text": "It is a good choice for clients with bronchospastic disease."
+     },
+     {
+      "id": "r3",
+      "text": "Report shortness of breath or a slow pulse."
+     },
+     {
+      "id": "r4",
+      "text": "Heart failure symptoms can worsen when the dose is being increased."
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Matches the label"
+     },
+     {
+      "id": "c2",
+      "text": "Does not match"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Metoprolol tartrate is taken with or immediately after meals. Clients with bronchospastic disease generally should not receive beta blockers. Shortness of breath and bradycardia occur, and heart failure can worsen during up-titration.",
+   "rationale_by_option": {
+    "r1": "Matches. The label says to take metoprolol tartrate with or immediately following meals.",
+    "r2": "Does not match. The label says clients with bronchospastic disease should, in general, not receive beta blockers.",
+    "r3": "Matches. Shortness of breath and bradycardia are listed adverse reactions.",
+    "r4": "Matches. The label warns that heart failure may worsen during up-titration."
+   },
+   "teaching_point": "With meals; watch breathing, pulse and heart failure.",
+   "references": [
+    {
+     "source": "DailyMed label, metoprolol tartrate tablets (Sun Pharmaceutical Industries; rev. 01/2024)",
+     "detail": "2.1 administration; 5.1 abrupt cessation; 5.2 heart failure; 5.3 bronchospastic disease; 5.6 hypoglycemia; 6.1 adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ae551f6-b6cc-46df-b3d7-eb2963295e0a"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metoprolol"
+   ]
+  },
+  {
+   "item_id": "RN-0611",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Cardiac glycosides",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "An older adult taking digoxin reports several new symptoms. Which findings are signs of digoxin toxicity listed on the label?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Loss of appetite"
+     },
+     {
+      "id": "o2",
+      "text": "Changes in vision"
+     },
+     {
+      "id": "o3",
+      "text": "Nausea and vomiting"
+     },
+     {
+      "id": "o4",
+      "text": "Itchy skin"
+     },
+     {
+      "id": "o5",
+      "text": "Increased urination"
+     },
+     {
+      "id": "o6",
+      "text": "A new irregular heart rhythm"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The digoxin label says the most common signs of toxicity are nausea, vomiting, anorexia and fatigue; almost every type of arrhythmia has been linked to overdose, and visual disturbances such as blurred vision or green-yellow color changes can occur. In infants and children, cardiac arrhythmias are the earliest and most frequent sign.",
+   "rationale_by_option": {
+    "o1": "Correct. Anorexia is a listed sign of toxicity.",
+    "o2": "Correct. Visual changes are a listed sign of toxicity.",
+    "o3": "Correct. Nausea and vomiting are listed signs of toxicity.",
+    "o4": "Itching is not among the toxicity signs listed.",
+    "o5": "Increased urination is not among the toxicity signs listed.",
+    "o6": "Correct. Arrhythmias are a listed sign of toxicity."
+   },
+   "teaching_point": "Digoxin toxicity: GI upset, vision changes, arrhythmias.",
+   "references": [
+    {
+     "source": "DailyMed label, digoxin tablets (Amneal Pharmaceuticals of New York; revised 7/2025)",
+     "detail": "Warnings (sinus bradycardia, heart block, toxicity risk factors); serum digoxin concentrations and sampling time; signs of toxicity; drug interactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfac7f13-28be-423d-9389-9089da29da17"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:digoxin"
+   ]
+  },
+  {
+   "item_id": "RN-0612",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Cardiac glycosides",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client takes digoxin and furosemide. Which laboratory result raises the client's risk of digoxin toxicity the most?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Low serum potassium"
+     },
+     {
+      "id": "o2",
+      "text": "Elevated serum albumin"
+     },
+     {
+      "id": "o3",
+      "text": "High serum sodium"
+     },
+     {
+      "id": "o4",
+      "text": "Low serum glucose"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The digoxin label names hypokalemia, hypomagnesemia, hypercalcemia and renal impairment as factors that raise toxicity risk. The furosemide label warns of hypokalemia and notes digitalis can exaggerate its effects on the heart.",
+   "rationale_by_option": {
+    "o1": "Correct. The digoxin label names hypokalemia as a condition that increases toxicity risk, and furosemide can cause hypokalemia.",
+    "o2": "High albumin is not named as a digoxin toxicity risk.",
+    "o3": "High sodium is not named as a digoxin toxicity risk.",
+    "o4": "Low glucose is not named as a digoxin toxicity risk."
+   },
+   "teaching_point": "Low potassium makes digoxin more toxic.",
+   "references": [
+    {
+     "source": "DailyMed label, digoxin tablets (Amneal Pharmaceuticals of New York; revised 7/2025)",
+     "detail": "Warnings (sinus bradycardia, heart block, toxicity risk factors); serum digoxin concentrations and sampling time; signs of toxicity; drug interactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfac7f13-28be-423d-9389-9089da29da17"
+    },
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:digoxin",
+    "DAILYMED:furosemide"
+   ]
+  },
+  {
+   "item_id": "RN-0613",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Cardiac glycosides",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A nurse is planning when to draw a serum digoxin level for a client who takes digoxin each morning.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The sample should be drawn {s1}. Levels above {s2} are linked to more toxicity without more benefit.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "just before the next dose or at least 6 hours after the last dose"
+      },
+      {
+       "id": "a2",
+       "text": "within 1 hour after the dose"
+      },
+      {
+       "id": "a3",
+       "text": "at any time of day"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "2 ng/mL"
+      },
+      {
+       "id": "b2",
+       "text": "0.5 ng/mL"
+      },
+      {
+       "id": "b3",
+       "text": "5 ng/mL"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "The digoxin label: draw serum levels just before the next scheduled dose or at least 6 hours after the last dose. Levels below 0.5 ng/mL are associated with reduced efficacy, and levels above 2 ng/mL with increased toxicity without increased benefit.",
+   "rationale_by_option": {
+    "a1": "Correct. The label says to draw the sample just before the next scheduled dose or at least 6 hours after the last dose.",
+    "a2": "A sample drawn soon after a dose does not reflect the level the label uses.",
+    "a3": "The label gives a specific timing for the sample.",
+    "b1": "Correct. The label says levels above 2 ng/mL are associated with increased toxicity without increased benefit.",
+    "b2": "The label links levels below 0.5 ng/mL to reduced efficacy, not toxicity.",
+    "b3": "The label's toxicity threshold is lower than this."
+   },
+   "teaching_point": "Draw digoxin right before the dose; above 2 ng/mL adds risk.",
+   "references": [
+    {
+     "source": "DailyMed label, digoxin tablets (Amneal Pharmaceuticals of New York; revised 7/2025)",
+     "detail": "Warnings (sinus bradycardia, heart block, toxicity risk factors); serum digoxin concentrations and sampling time; signs of toxicity; drug interactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfac7f13-28be-423d-9389-9089da29da17"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "6 hours",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "below 0.5 ng/mL",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "above 2 ng/mL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:digoxin"
+   ]
+  },
+  {
+   "item_id": "RN-0614",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Loop diuretics",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client receiving furosemide reports ringing in the ears. Which other medication on the client's list increases this risk the most?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Levothyroxine"
+     },
+     {
+      "id": "o2",
+      "text": "Acetaminophen"
+     },
+     {
+      "id": "o3",
+      "text": "Gentamicin"
+     },
+     {
+      "id": "o4",
+      "text": "Ondansetron"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Furosemide has caused tinnitus and reversible or irreversible hearing impairment, with higher risk with rapid IV injection, severe renal impairment or high doses, and it may increase aminoglycoside ototoxicity. The gentamicin label says to avoid potent diuretics such as furosemide.",
+   "rationale_by_option": {
+    "o1": "Levothyroxine is not named as raising furosemide's ototoxicity.",
+    "o2": "Acetaminophen is not named as raising furosemide's ototoxicity.",
+    "o3": "Correct. The furosemide label says it may increase the ototoxic potential of aminoglycoside antibiotics, and the gentamicin label says to avoid potent diuretics such as furosemide.",
+    "o4": "Ondansetron is not named as raising furosemide's ototoxicity."
+   },
+   "teaching_point": "Loop diuretic + aminoglycoside = ears at risk.",
+   "references": [
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    },
+    {
+     "source": "DailyMed label, gentamicin sulfate injection (Hospira; revised 10/2022)",
+     "detail": "Boxed warning (nephrotoxicity, ototoxicity, neurotoxicity, diuretics, serum concentrations); precautions (hydration, elderly)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=977180b3-a222-4282-d485-4a3217674305"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:furosemide",
+    "DAILYMED:gentamicin"
+   ]
+  },
+  {
+   "item_id": "RN-0615",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Loop diuretics",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A nurse teaches a client going home on furosemide. Which 3 instructions match the furosemide label?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Expect your blood sugar to drop on this drug."
+     },
+     {
+      "id": "o2",
+      "text": "Keep appointments for blood tests of potassium and other electrolytes."
+     },
+     {
+      "id": "o3",
+      "text": "Stop the drug if you urinate more often."
+     },
+     {
+      "id": "o4",
+      "text": "Protect your skin from the sun, which may affect you more."
+     },
+     {
+      "id": "o5",
+      "text": "Drink alcohol to help you relax at night."
+     },
+     {
+      "id": "o6",
+      "text": "Get up slowly, because dizziness on standing can occur."
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "Furosemide teaching: rise slowly (orthostatic hypotension, worse with alcohol), keep electrolyte checks, protect the skin from the sun, and watch for low potassium. Blood glucose may rise.",
+   "rationale_by_option": {
+    "o1": "The label reports increases in blood glucose, not drops.",
+    "o2": "Correct. The label calls for checking serum electrolytes, including potassium.",
+    "o3": "More urination is the expected effect of a diuretic.",
+    "o4": "Correct. The label notes the skin may be more sensitive to sunlight.",
+    "o5": "Alcohol can make orthostatic hypotension worse.",
+    "o6": "Correct. Orthostatic hypotension may occur and can be made worse by alcohol, barbiturates or narcotics."
+   },
+   "teaching_point": "Furosemide: rise slowly, check labs, sun protection.",
+   "references": [
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:furosemide"
+   ]
+  },
+  {
+   "item_id": "RN-0616",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Loop diuretics",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is about to give a first dose of furosemide. Which allergy on the client's record should the nurse report to the prescriber first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Sulfonamides"
+     },
+     {
+      "id": "o2",
+      "text": "Shellfish"
+     },
+     {
+      "id": "o3",
+      "text": "Eggs"
+     },
+     {
+      "id": "o4",
+      "text": "Iodinated contrast"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The furosemide label states that patients allergic to sulfonamides may also be allergic to furosemide.",
+   "rationale_by_option": {
+    "o1": "Correct. The furosemide label says clients allergic to sulfonamides may also be allergic to furosemide.",
+    "o2": "Shellfish allergy is not a furosemide precaution on the label.",
+    "o3": "Egg allergy is not a furosemide precaution on the label.",
+    "o4": "Iodinated contrast allergy is not a furosemide precaution on the label."
+   },
+   "teaching_point": "Sulfonamide allergy: check before furosemide.",
+   "references": [
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:furosemide"
+   ]
+  },
+  {
+   "item_id": "RN-0617",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Endocrine drugs",
+   "subtopic": "Thyroid hormone",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client is starting levothyroxine. Which instruction matches the label?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Take it only on days when you feel tired."
+     },
+     {
+      "id": "o2",
+      "text": "Take it at bedtime with a calcium supplement."
+     },
+     {
+      "id": "o3",
+      "text": "Take it with breakfast and a glass of milk to prevent stomach upset."
+     },
+     {
+      "id": "o4",
+      "text": "Take it on an empty stomach one-half to one hour before breakfast."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Levothyroxine is taken once daily on an empty stomach, one-half to one hour before breakfast, with a full glass of water, and separated by at least 4 hours from iron, calcium supplements and antacids.",
+   "rationale_by_option": {
+    "o1": "Replacement therapy is generally taken every day, for life.",
+    "o2": "Calcium supplements reduce absorption and should be separated by at least 4 hours.",
+    "o3": "Food and calcium-containing products can reduce absorption.",
+    "o4": "Correct. The label says to take it once daily on an empty stomach, one-half to one hour before breakfast, with a full glass of water."
+   },
+   "teaching_point": "Empty stomach, one-half to one hour before breakfast.",
+   "references": [
+    {
+     "source": "DailyMed label, levothyroxine sodium tablets (Accord Healthcare; revised 6/2024)",
+     "detail": "Boxed warning (not for obesity or weight loss); administration; TSH monitoring; adverse reactions (overtreatment); drugs that reduce absorption",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6233381-3043-4e9a-aaa6-a6b105e5142b"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "once daily",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "one-half to one hour",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "4 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:levothyroxine"
+   ]
+  },
+  {
+   "item_id": "RN-0618",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Endocrine drugs",
+   "subtopic": "Thyroid hormone",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client takes levothyroxine and a daily iron supplement. Which plan matches the levothyroxine label?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Take the iron 30 minutes after levothyroxine."
+     },
+     {
+      "id": "o2",
+      "text": "Separate the two doses by at least 4 hours."
+     },
+     {
+      "id": "o3",
+      "text": "Take them together so neither dose is forgotten."
+     },
+     {
+      "id": "o4",
+      "text": "Stop levothyroxine while taking iron."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Iron, calcium supplements and antacids can reduce levothyroxine absorption; the label says not to take levothyroxine within 4 hours of these agents.",
+   "rationale_by_option": {
+    "o1": "That is less than the 4 hours the label calls for.",
+    "o2": "Correct. The label says not to take levothyroxine within 4 hours of iron, calcium supplements or antacids.",
+    "o3": "Taking them together reduces levothyroxine absorption.",
+    "o4": "Levothyroxine replacement is generally lifelong; the doses are separated instead."
+   },
+   "teaching_point": "Separate levothyroxine and iron or calcium by 4 hours.",
+   "references": [
+    {
+     "source": "DailyMed label, levothyroxine sodium tablets (Accord Healthcare; revised 6/2024)",
+     "detail": "Boxed warning (not for obesity or weight loss); administration; TSH monitoring; adverse reactions (overtreatment); drugs that reduce absorption",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6233381-3043-4e9a-aaa6-a6b105e5142b"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "4 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:levothyroxine"
+   ]
+  },
+  {
+   "item_id": "RN-0619",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Endocrine drugs",
+   "subtopic": "Thyroid hormone",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A client's levothyroxine dose was raised six weeks ago. Highlight the findings that suggest overtreatment according to the label.",
+   "instructions": "Click to highlight the findings of overtreatment.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Visit note:"
+     },
+     {
+      "id": "h1",
+      "text": "Reports a pounding heartbeat at rest."
+     },
+     {
+      "id": "h2",
+      "text": "Has lost weight without trying."
+     },
+     {
+      "id": "h3",
+      "text": "Feels cold all the time."
+     },
+     {
+      "id": "h4",
+      "text": "Has a fine tremor of the hands."
+     },
+     {
+      "id": "h5",
+      "text": "Has trouble falling asleep."
+     },
+     {
+      "id": "h6",
+      "text": "Reports constipation."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The levothyroxine label says adverse reactions are mainly those of hyperthyroidism from overdosage, such as palpitations, arrhythmias, weight loss, heat intolerance, tremors and insomnia. TSH is checked 6 to 8 weeks after a dose change.",
+   "rationale_by_option": {
+    "h1": "Correct. Palpitations are a sign of overtreatment.",
+    "h2": "Correct. Weight loss is a sign of overtreatment.",
+    "h3": "Feeling cold points away from overtreatment; the label lists heat intolerance.",
+    "h4": "Correct. Tremor is a sign of overtreatment.",
+    "h5": "Correct. Insomnia is a sign of overtreatment.",
+    "h6": "Constipation is not among the overtreatment signs the label lists."
+   },
+   "teaching_point": "Too much levothyroxine looks like hyperthyroidism.",
+   "references": [
+    {
+     "source": "DailyMed label, levothyroxine sodium tablets (Accord Healthcare; revised 6/2024)",
+     "detail": "Boxed warning (not for obesity or weight loss); administration; TSH monitoring; adverse reactions (overtreatment); drugs that reduce absorption",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6233381-3043-4e9a-aaa6-a6b105e5142b"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "6 to 8 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:levothyroxine"
+   ]
+  },
+  {
+   "item_id": "RN-0620",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Musculoskeletal drugs",
+   "subtopic": "Bisphosphonates",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client is starting alendronate for osteoporosis. Which instruction is correct?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Lie down right after taking it to prevent dizziness."
+     },
+     {
+      "id": "o2",
+      "text": "Take it with coffee or juice to make it easier to swallow."
+     },
+     {
+      "id": "o3",
+      "text": "Take it at bedtime with a glass of milk."
+     },
+     {
+      "id": "o4",
+      "text": "On rising, with plain water; stay upright 30 minutes."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Alendronate is taken on rising, with a full glass (6 to 8 ounces) of plain water only, at least one-half hour before the first food, beverage or medication of the day. The client stays upright for at least 30 minutes and until after the first food of the day.",
+   "rationale_by_option": {
+    "o1": "Lying down after the dose is what the label says to avoid.",
+    "o2": "Other beverages, including coffee, juice and mineral water, reduce absorption.",
+    "o3": "Bedtime dosing and milk do not match the label; only plain water is used.",
+    "o4": "Correct. The label says to take it on rising, with 6 to 8 ounces of plain water, at least one-half hour before the first food, beverage or medication, and not to lie down for at least 30 minutes and until after the first food of the day."
+   },
+   "teaching_point": "Plain water, upright 30 minutes, nothing else first.",
+   "references": [
+    {
+     "source": "DailyMed label, alendronate sodium tablets (Amneal Pharmaceuticals of New York; revised 2/2021)",
+     "detail": "Administration instructions; contraindications; warnings (upper GI reactions, osteonecrosis of the jaw, atypical femur fractures); calcium and vitamin D",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c23fb7fe-c6b9-4f77-bde7-992222b589d3"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "6 to 8 ounces",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "one-half hour",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "30 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:alendronate"
+   ]
+  },
+  {
+   "item_id": "RN-0621",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Musculoskeletal drugs",
+   "subtopic": "Bisphosphonates",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client taking alendronate calls the clinic. Which symptoms should prompt the client to stop the drug and seek care, according to the label?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Trouble swallowing"
+     },
+     {
+      "id": "o2",
+      "text": "Pain behind the breastbone"
+     },
+     {
+      "id": "o3",
+      "text": "Increased appetite"
+     },
+     {
+      "id": "o4",
+      "text": "Pain when swallowing"
+     },
+     {
+      "id": "o5",
+      "text": "New or worsening heartburn"
+     },
+     {
+      "id": "o6",
+      "text": "Mild headache"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The alendronate label tells clients to stop the drug and seek medical attention for dysphagia, odynophagia, retrosternal pain or new or worsening heartburn. New thigh or groin pain should be evaluated to rule out a femoral fracture.",
+   "rationale_by_option": {
+    "o1": "Correct. Dysphagia is a listed warning sign.",
+    "o2": "Correct. Retrosternal pain is a listed warning sign.",
+    "o3": "Increased appetite is not one of the upper GI warning signs.",
+    "o4": "Correct. Odynophagia (painful swallowing) is a listed warning sign.",
+    "o5": "Correct. New or worsening heartburn is a listed warning sign.",
+    "o6": "A mild headache is not one of the upper GI warning signs."
+   },
+   "teaching_point": "Swallowing pain or new heartburn on alendronate: stop and call.",
+   "references": [
+    {
+     "source": "DailyMed label, alendronate sodium tablets (Amneal Pharmaceuticals of New York; revised 2/2021)",
+     "detail": "Administration instructions; contraindications; warnings (upper GI reactions, osteonecrosis of the jaw, atypical femur fractures); calcium and vitamin D",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c23fb7fe-c6b9-4f77-bde7-992222b589d3"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:alendronate"
+   ]
+  },
+  {
+   "item_id": "RN-0622",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Endocrine drugs",
+   "subtopic": "Biguanides",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with heart failure who takes metformin is scheduled for a CT scan with iodinated contrast. Which plan matches the metformin label?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Continue metformin as usual, since contrast does not affect it."
+     },
+     {
+      "id": "o2",
+      "text": "Stop metformin for good after any contrast study."
+     },
+     {
+      "id": "o3",
+      "text": "Give a double dose of metformin the morning of the scan."
+     },
+     {
+      "id": "o4",
+      "text": "Hold it for the scan and recheck kidney function in 48 hours."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Metformin is stopped at or before an iodinated contrast study in clients with eGFR 30 to 60, liver disease, alcoholism, heart failure, or intra-arterial contrast. eGFR is re-evaluated 48 hours after the procedure, and metformin is restarted if renal function is stable.",
+   "rationale_by_option": {
+    "o1": "Contrast is a listed lactic acidosis risk factor.",
+    "o2": "The label allows restarting once renal function is stable.",
+    "o3": "Extra metformin adds to lactic acidosis risk around contrast.",
+    "o4": "Correct. For clients with heart failure, the label says to stop metformin at or before the imaging procedure, recheck kidney function (eGFR) at 48 hours, and restart if renal function is stable."
+   },
+   "teaching_point": "Contrast + metformin: hold, recheck kidneys at 48 hours, then restart.",
+   "references": [
+    {
+     "source": "DailyMed label, metformin hydrochloride tablets (A-S Medication Solutions; revised 7/2025)",
+     "detail": "Boxed warning (lactic acidosis); dosing in renal impairment and with iodinated contrast; warnings (vitamin B12, hypoglycemia with insulin or secretagogues); adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bb62088f-e9af-4644-9f57-cb90bab0f199"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "eGFR 30 to 60",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "48 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metformin"
+   ]
+  },
+  {
+   "item_id": "RN-0623",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Endocrine drugs",
+   "subtopic": "Biguanides",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client taking metformin reports muscle aches, unusual sleepiness, belly pain and trouble breathing. Which complication should the nurse suspect?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Expected stomach upset"
+     },
+     {
+      "id": "o2",
+      "text": "Lactic acidosis"
+     },
+     {
+      "id": "o3",
+      "text": "Hyperglycemia from a missed dose"
+     },
+     {
+      "id": "o4",
+      "text": "Vitamin B12 deficiency"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Metformin's boxed warning: lactic acidosis can be fatal and may present only with malaise, myalgias, respiratory distress, somnolence and abdominal pain. Risk factors include renal impairment, age 65 or older, contrast, surgery, hypoxic states, excess alcohol and hepatic impairment.",
+   "rationale_by_option": {
+    "o1": "Diarrhea and nausea are common, but muscle aches, sleepiness and breathing trouble together suggest lactic acidosis.",
+    "o2": "Correct. The boxed warning describes lactic acidosis with nonspecific symptoms such as malaise, myalgias, respiratory distress, somnolence and abdominal pain.",
+    "o3": "This cluster matches the boxed warning, not a missed dose.",
+    "o4": "B12 deficiency develops slowly and is checked every 2 to 3 years; it does not explain this cluster."
+   },
+   "teaching_point": "Metformin + aches, sleepiness, breathing trouble = think lactic acidosis.",
+   "references": [
+    {
+     "source": "DailyMed label, metformin hydrochloride tablets (A-S Medication Solutions; revised 7/2025)",
+     "detail": "Boxed warning (lactic acidosis); dosing in renal impairment and with iodinated contrast; warnings (vitamin B12, hypoglycemia with insulin or secretagogues); adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bb62088f-e9af-4644-9f57-cb90bab0f199"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "age 65 or older",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "2 to 3 years",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metformin"
+   ]
+  },
+  {
+   "item_id": "RN-0624",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Endocrine drugs",
+   "subtopic": "Biguanides",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse reviews a client's notes about metformin. For each statement, indicate whether it matches the label.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Take it with meals to reduce stomach upset."
+     },
+     {
+      "id": "r2",
+      "text": "Vitamin B12 levels are checked from time to time."
+     },
+     {
+      "id": "r3",
+      "text": "Low blood sugar risk rises when taken with insulin."
+     },
+     {
+      "id": "r4",
+      "text": "Drinking a lot of alcohol is safe with this drug."
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Matches the label"
+     },
+     {
+      "id": "c2",
+      "text": "Does not match"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Metformin: take with meals; check vitamin B12 every 2 to 3 years; hypoglycemia risk rises with insulin or secretagogues; excessive alcohol is a lactic acidosis risk factor.",
+   "rationale_by_option": {
+    "r1": "Matches. Metformin is taken with meals to reduce stomach upset.",
+    "r2": "Matches. The label calls for vitamin B12 checks every 2 to 3 years.",
+    "r3": "Matches. Hypoglycemia risk rises with insulin or insulin secretagogues.",
+    "r4": "Does not match. Excessive alcohol is a risk factor for lactic acidosis."
+   },
+   "teaching_point": "With meals, check B12, limit alcohol.",
+   "references": [
+    {
+     "source": "DailyMed label, metformin hydrochloride tablets (A-S Medication Solutions; revised 7/2025)",
+     "detail": "Boxed warning (lactic acidosis); dosing in renal impairment and with iodinated contrast; warnings (vitamin B12, hypoglycemia with insulin or secretagogues); adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bb62088f-e9af-4644-9f57-cb90bab0f199"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 to 3 years",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metformin"
+   ]
+  },
+  {
+   "item_id": "RN-0625",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Statins",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client taking atorvastatin reports new, unexplained muscle pain and weakness with a fever. Which action is appropriate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Report it to the prescriber promptly."
+     },
+     {
+      "id": "o2",
+      "text": "Tell the client this is expected and needs no follow-up."
+     },
+     {
+      "id": "o3",
+      "text": "Tell the client to exercise more to loosen the muscles."
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client to double the dose to lower cholesterol faster."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The atorvastatin label tells clients to promptly report unexplained muscle pain, tenderness or weakness, especially with malaise or fever. Risk factors include age 65 or older, uncontrolled hypothyroidism, renal impairment and some interacting drugs.",
+   "rationale_by_option": {
+    "o1": "Correct. The label tells clients to promptly report unexplained muscle pain, tenderness or weakness, especially with malaise or fever.",
+    "o2": "The label calls for prompt reporting, not reassurance.",
+    "o3": "Exercise does not address possible myopathy.",
+    "o4": "A higher dose does not address muscle symptoms."
+   },
+   "teaching_point": "Statin + unexplained muscle pain: report promptly.",
+   "references": [
+    {
+     "source": "DailyMed label, atorvastatin calcium tablets (REMEDYREPACK; revised 10/2026)",
+     "detail": "Dosing; warnings (myopathy and rhabdomyolysis, hepatic dysfunction); interactions (grapefruit juice); pregnancy and lactation",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=604a011e-6c64-4895-8f6e-d28f119c4c22"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "age 65 or older",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:atorvastatin"
+   ]
+  },
+  {
+   "item_id": "RN-0626",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Cardiovascular drugs",
+   "subtopic": "Statins",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client taking atorvastatin asks about grapefruit juice. Which response matches the label?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Avoid large amounts, more than 1.2 liters a day.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Take the drug with grapefruit juice to help it work.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Grapefruit juice has no effect on this drug.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"You must take the drug at bedtime with grapefruit juice.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Atorvastatin is taken once daily at any time of day, with or without food. Large amounts of grapefruit juice, more than 1.2 liters a day, are not recommended.",
+   "rationale_by_option": {
+    "o1": "Correct. The label says large amounts of grapefruit juice, more than 1.2 liters daily, are not recommended.",
+    "o2": "The label does not advise taking it with grapefruit juice.",
+    "o3": "The label lists grapefruit juice as an interaction.",
+    "o4": "Atorvastatin can be taken at any time of day, and grapefruit juice is not required."
+   },
+   "teaching_point": "Atorvastatin: any time of day; avoid large amounts of grapefruit juice.",
+   "references": [
+    {
+     "source": "DailyMed label, atorvastatin calcium tablets (REMEDYREPACK; revised 10/2026)",
+     "detail": "Dosing; warnings (myopathy and rhabdomyolysis, hepatic dysfunction); interactions (grapefruit juice); pregnancy and lactation",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=604a011e-6c64-4895-8f6e-d28f119c4c22"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "once daily",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1.2 liters",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:atorvastatin"
+   ]
+  },
+  {
+   "item_id": "RN-0627",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Anti-infectives",
+   "subtopic": "Fluoroquinolones",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A 70-year-old client taking ciprofloxacin and prednisone reports sudden heel pain and swelling. Which action is the priority?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell the client this is a common sign the drug is working."
+     },
+     {
+      "id": "o2",
+      "text": "Hold the next dose and notify the prescriber."
+     },
+     {
+      "id": "o3",
+      "text": "Encourage a walk to work out the stiffness."
+     },
+     {
+      "id": "o4",
+      "text": "Apply heat and give the next ciprofloxacin dose."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Ciprofloxacin carries a boxed warning for tendinitis and tendon rupture, peripheral neuropathy, CNS effects and worsening myasthenia gravis. Risk of tendon rupture is higher over age 60, with corticosteroids and in transplant recipients. Stop the drug at the first sign of tendon pain, swelling or inflammation.",
+   "rationale_by_option": {
+    "o1": "Tendon pain is a serious adverse reaction, not a sign of effect.",
+    "o2": "Correct. The boxed warning covers tendinitis and tendon rupture; risk is higher over age 60 and with corticosteroids, and the drug is stopped at the first sign of tendon pain or swelling.",
+    "o3": "Walking it off does not address the warning; the drug is stopped at the first sign of tendon pain.",
+    "o4": "Giving the next dose continues exposure despite tendon symptoms."
+   },
+   "teaching_point": "Fluoroquinolone + older + steroid + tendon pain = stop and report.",
+   "references": [
+    {
+     "source": "DailyMed label, ciprofloxacin tablets (RedPharm Drug; SPL effective 1/2022, text revised 10/2016)",
+     "detail": "Boxed warning; administration with multivalent cations; warnings (tendinitis and tendon rupture, crystalluria, photosensitivity, dysglycemia, C. difficile, QT); interactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=505d0a1e-6cfd-6b9d-e054-00144ff88e88&type=display"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "over age 60",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:ciprofloxacin"
+   ]
+  },
+  {
+   "item_id": "RN-0628",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Anti-infectives",
+   "subtopic": "Fluoroquinolones",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client taking ciprofloxacin also uses a magnesium/aluminum antacid. Which schedule matches the label?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Timing does not matter as long as both are taken daily."
+     },
+     {
+      "id": "o2",
+      "text": "Take both at the same time with milk."
+     },
+     {
+      "id": "o3",
+      "text": "Take the antacid 30 minutes before ciprofloxacin."
+     },
+     {
+      "id": "o4",
+      "text": "Give it 2 hours before or 6 hours after the antacid."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Ciprofloxacin is taken at least 2 hours before or 6 hours after magnesium/aluminum antacids, sucralfate, and products containing calcium, iron or zinc. It should not be taken with dairy products alone, and clients stay well hydrated.",
+   "rationale_by_option": {
+    "o1": "The label gives specific timing because absorption is reduced.",
+    "o2": "Antacids and dairy alone reduce absorption.",
+    "o3": "That is too close; the label gives 2 and 6 hours.",
+    "o4": "Correct. The label says to take ciprofloxacin at least 2 hours before or 6 hours after magnesium/aluminum antacids and products with calcium, iron or zinc."
+   },
+   "teaching_point": "Cipro: 2 hours before or 6 hours after antacids and minerals.",
+   "references": [
+    {
+     "source": "DailyMed label, ciprofloxacin tablets (RedPharm Drug; SPL effective 1/2022, text revised 10/2016)",
+     "detail": "Boxed warning; administration with multivalent cations; warnings (tendinitis and tendon rupture, crystalluria, photosensitivity, dysglycemia, C. difficile, QT); interactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=505d0a1e-6cfd-6b9d-e054-00144ff88e88&type=display"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 hours",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "6 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:ciprofloxacin"
+   ]
+  },
+  {
+   "item_id": "RN-0629",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Anti-infectives",
+   "subtopic": "Fluoroquinolones",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A nurse teaches a client with diabetes who is starting ciprofloxacin. Which 3 instructions match the label?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Drink plenty of fluids."
+     },
+     {
+      "id": "o2",
+      "text": "Avoid too much sun or tanning beds."
+     },
+     {
+      "id": "o3",
+      "text": "Keep taking it if a tendon becomes painful."
+     },
+     {
+      "id": "o4",
+      "text": "Take it with a glass of milk alone."
+     },
+     {
+      "id": "o5",
+      "text": "Check your blood sugar, since it can drop."
+     },
+     {
+      "id": "o6",
+      "text": "Expect watery diarrhea and ignore it."
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "Ciprofloxacin teaching: stay well hydrated, avoid excessive sun, monitor glucose (dysglycemia), do not take with dairy alone, stop at the first sign of tendon pain, and report diarrhea.",
+   "rationale_by_option": {
+    "o1": "Correct. Clients are kept well hydrated to prevent highly concentrated urine and crystalluria.",
+    "o2": "Correct. Excessive sun or UV exposure should be avoided because of photosensitivity.",
+    "o3": "The drug is stopped at the first sign of tendon pain.",
+    "o4": "Dairy products alone reduce absorption.",
+    "o5": "Correct. Hypoglycemia has occurred, mainly in clients also taking a sulfonylurea; glucose is monitored.",
+    "o6": "Diarrhea after antibacterial use can be C. difficile and needs evaluation."
+   },
+   "teaching_point": "Fluids, sun protection, glucose checks.",
+   "references": [
+    {
+     "source": "DailyMed label, ciprofloxacin tablets (RedPharm Drug; SPL effective 1/2022, text revised 10/2016)",
+     "detail": "Boxed warning; administration with multivalent cations; warnings (tendinitis and tendon rupture, crystalluria, photosensitivity, dysglycemia, C. difficile, QT); interactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=505d0a1e-6cfd-6b9d-e054-00144ff88e88&type=display"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:ciprofloxacin"
+   ]
+  },
+  {
+   "item_id": "RN-0630",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Anti-infectives",
+   "subtopic": "Aminoglycosides",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse monitors a client receiving IV gentamicin. Which findings are signs of ototoxicity named on the label?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Dry skin"
+     },
+     {
+      "id": "o2",
+      "text": "Ringing in the ears"
+     },
+     {
+      "id": "o3",
+      "text": "Vertigo"
+     },
+     {
+      "id": "o4",
+      "text": "Dizziness"
+     },
+     {
+      "id": "o5",
+      "text": "Roaring in the ears"
+     },
+     {
+      "id": "o6",
+      "text": "Increased thirst"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The gentamicin label lists dizziness, vertigo, tinnitus, roaring in the ears and hearing loss as evidence of ototoxicity, which requires a dose change or stopping the drug. Aminoglycoside ototoxicity is usually irreversible.",
+   "rationale_by_option": {
+    "o1": "Dry skin is not a listed sign of ototoxicity.",
+    "o2": "Correct. Tinnitus is a listed sign of ototoxicity.",
+    "o3": "Correct. Vertigo is a listed sign of ototoxicity.",
+    "o4": "Correct. Dizziness is a listed sign of ototoxicity.",
+    "o5": "Correct. Roaring in the ears is a listed sign of ototoxicity.",
+    "o6": "Thirst is not a listed sign of ototoxicity."
+   },
+   "teaching_point": "Aminoglycoside: ask about dizziness, ringing and hearing.",
+   "references": [
+    {
+     "source": "DailyMed label, gentamicin sulfate injection (Hospira; revised 10/2022)",
+     "detail": "Boxed warning (nephrotoxicity, ototoxicity, neurotoxicity, diuretics, serum concentrations); precautions (hydration, elderly)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=977180b3-a222-4282-d485-4a3217674305"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:gentamicin"
+   ]
+  },
+  {
+   "item_id": "RN-0631",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Anti-infectives",
+   "subtopic": "Aminoglycosides",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client receiving gentamicin has a trough level of 3 mcg/mL and a rising serum creatinine. Which action is appropriate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give the next dose with IV furosemide."
+     },
+     {
+      "id": "o2",
+      "text": "Give the next dose early to keep levels steady."
+     },
+     {
+      "id": "o3",
+      "text": "Encourage the client to limit fluids."
+     },
+     {
+      "id": "o4",
+      "text": "Hold the dose and notify the prescriber."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The gentamicin label says to adjust dosage so that prolonged peak levels above 12 mcg/mL and trough levels above 2 mcg/mL are avoided, to monitor renal function, to avoid potent diuretics, and to keep clients well hydrated.",
+   "rationale_by_option": {
+    "o1": "The label says to avoid potent diuretics such as furosemide with gentamicin.",
+    "o2": "Giving it early raises levels further.",
+    "o3": "The label says clients should be well hydrated.",
+    "o4": "Correct. The label says to avoid trough levels above 2 mcg/mL and warns of nephrotoxicity; dosage is adjusted."
+   },
+   "teaching_point": "High trough + rising creatinine: hold and call.",
+   "references": [
+    {
+     "source": "DailyMed label, gentamicin sulfate injection (Hospira; revised 10/2022)",
+     "detail": "Boxed warning (nephrotoxicity, ototoxicity, neurotoxicity, diuretics, serum concentrations); precautions (hydration, elderly)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=977180b3-a222-4282-d485-4a3217674305"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "above 12 mcg/mL",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "above 2 mcg/mL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:gentamicin"
+   ]
+  },
+  {
+   "item_id": "RN-0632",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Endocrine drugs",
+   "subtopic": "Corticosteroids",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who has taken prednisone for months wants to stop it because the rash has cleared. Which response is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Stop it today now that the rash is gone.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Ask your provider first; the dose is lowered slowly.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Skip doses on days you feel well.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Double the dose for a week, then stop taking it completely.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The prednisone label warns that adrenocortical insufficiency may result from too rapid withdrawal of corticosteroids, and tells patients not to stop taking the medicine without first talking to the doctor.",
+   "rationale_by_option": {
+    "o1": "Stopping abruptly risks adrenal insufficiency.",
+    "o2": "Correct. The label warns that adrenocortical insufficiency may result from too rapid withdrawal, and tells patients not to stop without first talking to the doctor.",
+    "o3": "Skipping doses is not a planned taper.",
+    "o4": "Increasing the dose before stopping is not what the label describes."
+   },
+   "teaching_point": "Long-term steroids are tapered, never stopped suddenly.",
+   "references": [
+    {
+     "source": "DailyMed label, prednisone tablets (Par Health, repackaged by A-S Medication Solutions; revised 06/2026)",
+     "detail": "Warnings (infections, chickenpox and measles, vaccines, fluid and electrolytes); precautions (adrenal insufficiency, psychiatric effects, diabetes); dosage (food, stress)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b5b088b9-8f90-468f-b7a4-a5274aa0aec9"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:prednisone"
+   ]
+  },
+  {
+   "item_id": "RN-0633",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Endocrine drugs",
+   "subtopic": "Corticosteroids",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse reviews teaching for a client on long-term prednisone. For each statement, indicate whether it matches the label.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Avoid exposure to chickenpox or measles."
+     },
+     {
+      "id": "r2",
+      "text": "Live vaccines are safe while on this drug."
+     },
+     {
+      "id": "r3",
+      "text": "Blood sugar may rise, and diabetes medicine may need adjusting."
+     },
+     {
+      "id": "r4",
+      "text": "Taking it with food or milk can reduce stomach irritation."
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Matches the label"
+     },
+     {
+      "id": "c2",
+      "text": "Does not match"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Prednisone can mask some signs of infection; clients avoid chickenpox and measles exposure, and live vaccines are contraindicated at immunosuppressive doses. It can raise glucose, cause sodium retention and potassium loss, and is taken with food to reduce gastric irritation.",
+   "rationale_by_option": {
+    "r1": "Matches. Clients on corticosteroids should be warned to avoid exposure to chickenpox or measles.",
+    "r2": "Does not match. The label says live or live, attenuated vaccines are contraindicated at immunosuppressive doses.",
+    "r3": "Matches. Corticosteroids may increase blood glucose, so antidiabetic doses may need adjusting.",
+    "r4": "Matches. Gastric irritation may be reduced by taking it with meals, food or milk."
+   },
+   "teaching_point": "Steroids: infection risk, no live vaccines, watch glucose, take with food.",
+   "references": [
+    {
+     "source": "DailyMed label, prednisone tablets (Par Health, repackaged by A-S Medication Solutions; revised 06/2026)",
+     "detail": "Warnings (infections, chickenpox and measles, vaccines, fluid and electrolytes); precautions (adrenal insufficiency, psychiatric effects, diabetes); dosage (food, stress)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b5b088b9-8f90-468f-b7a4-a5274aa0aec9"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:prednisone"
+   ]
+  },
+  {
+   "item_id": "RN-0634",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Endocrine drugs",
+   "subtopic": "Corticosteroids",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client on prednisone has new ankle swelling. Which laboratory change should the nurse also watch for?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Low serum sodium"
+     },
+     {
+      "id": "o2",
+      "text": "Low blood glucose"
+     },
+     {
+      "id": "o3",
+      "text": "Low serum potassium"
+     },
+     {
+      "id": "o4",
+      "text": "Elevated serum calcium"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The prednisone label warns that sodium retention with resulting edema and potassium loss may occur, and that corticosteroids may increase blood glucose.",
+   "rationale_by_option": {
+    "o1": "The label describes sodium retention, not loss.",
+    "o2": "Corticosteroids can raise blood glucose.",
+    "o3": "Correct. The label says sodium retention with edema and potassium loss may occur with corticosteroids.",
+    "o4": "The label describes decreased bone formation, not high calcium."
+   },
+   "teaching_point": "Steroids: holds sodium (edema), loses potassium.",
+   "references": [
+    {
+     "source": "DailyMed label, prednisone tablets (Par Health, repackaged by A-S Medication Solutions; revised 06/2026)",
+     "detail": "Warnings (infections, chickenpox and measles, vaccines, fluid and electrolytes); precautions (adrenal insufficiency, psychiatric effects, diabetes); dosage (food, stress)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b5b088b9-8f90-468f-b7a4-a5274aa0aec9"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:prednisone"
+   ]
+  },
+  {
+   "item_id": "RN-0635",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Anti-infectives",
+   "subtopic": "Penicillins",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Before giving a first dose of amoxicillin, the nurse reviews the client's history. Which finding is the reason to hold the dose and call the prescriber?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A rash from touching poison ivy last summer"
+     },
+     {
+      "id": "o2",
+      "text": "Past anaphylaxis to a cephalosporin"
+     },
+     {
+      "id": "o3",
+      "text": "Seasonal pollen allergy"
+     },
+     {
+      "id": "o4",
+      "text": "Nausea with a previous opioid"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The amoxicillin label lists a history of serious hypersensitivity (such as anaphylaxis) to amoxicillin or other beta-lactams, including penicillins and cephalosporins, as a contraindication. If an allergic reaction occurs, the drug is stopped and treatment started.",
+   "rationale_by_option": {
+    "o1": "Contact dermatitis from poison ivy is not a contraindication.",
+    "o2": "Correct. Amoxicillin is contraindicated after a serious hypersensitivity reaction, such as anaphylaxis, to beta-lactams including cephalosporins.",
+    "o3": "Pollen allergy is not a contraindication.",
+    "o4": "Opioid nausea is a side effect, not a beta-lactam allergy."
+   },
+   "teaching_point": "Beta-lactam anaphylaxis history: do not give amoxicillin.",
+   "references": [
+    {
+     "source": "DailyMed label, amoxicillin capsules (REMEDYREPACK; revised 8/2025)",
+     "detail": "Contraindications; warnings (anaphylaxis, C. difficile, rash in mononucleosis); patient counseling",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=82c0c5d1-df2d-4352-bd12-99f955af569e"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:amoxicillin"
+   ]
+  },
+  {
+   "item_id": "RN-0636",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Anti-infectives",
+   "subtopic": "Penicillins",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client prescribed amoxicillin for 10 days feels better on day 4. Which instruction should the nurse give?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Stop now and save the rest for the next infection.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Finish every dose, even though you feel better.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Take the rest only if your fever comes back.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Cut the remaining doses in half.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Amoxicillin counseling: take it as prescribed even when feeling better early; skipping doses or stopping early can reduce effectiveness and raise the chance of resistant bacteria. C. difficile diarrhea can occur more than 2 months after antibacterial use.",
+   "rationale_by_option": {
+    "o1": "Stopping early can reduce effectiveness and promote resistance.",
+    "o2": "Correct. The label says to take it exactly as prescribed even if feeling better; skipping or stopping early can reduce effectiveness and increase resistance.",
+    "o3": "Taking it only for symptoms does not follow the prescription.",
+    "o4": "Changing the dose reduces effectiveness."
+   },
+   "teaching_point": "Finish the antibiotic course.",
+   "references": [
+    {
+     "source": "DailyMed label, amoxicillin capsules (REMEDYREPACK; revised 8/2025)",
+     "detail": "Contraindications; warnings (anaphylaxis, C. difficile, rash in mononucleosis); patient counseling",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=82c0c5d1-df2d-4352-bd12-99f955af569e"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:amoxicillin"
+   ]
+  },
+  {
+   "item_id": "RN-0637",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Gastrointestinal drugs",
+   "subtopic": "Antiemetics",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is about to give ondansetron. Which finding should the nurse report before giving it?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Nausea rated 6 out of 10"
+     },
+     {
+      "id": "o2",
+      "text": "Last bowel movement this morning"
+     },
+     {
+      "id": "o3",
+      "text": "A low serum potassium level"
+     },
+     {
+      "id": "o4",
+      "text": "Mild headache"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Ondansetron can prolong the QT interval. The label says to avoid it in congenital long QT syndrome and to monitor the ECG in clients with hypokalemia or hypomagnesemia, heart failure or bradyarrhythmias.",
+   "rationale_by_option": {
+    "o1": "Nausea is the reason for the drug.",
+    "o2": "A recent bowel movement is not a concern.",
+    "o3": "Correct. The label recommends ECG monitoring in electrolyte abnormalities such as hypokalemia or hypomagnesemia because of QT prolongation.",
+    "o4": "Headache is a common adverse reaction, not a reason to hold."
+   },
+   "teaching_point": "Low potassium or magnesium + ondansetron: QT risk.",
+   "references": [
+    {
+     "source": "DailyMed label, ondansetron hydrochloride tablets (Aurobindo, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "Contraindications (apomorphine); warnings (QT prolongation, serotonin syndrome, masking of ileus); adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e0f69f57-aeb9-4890-85aa-e5976208e8be"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:ondansetron"
+   ]
+  },
+  {
+   "item_id": "RN-0638",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Gastrointestinal drugs",
+   "subtopic": "Antiemetics",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "A client who takes sertraline daily is receiving ondansetron after surgery. The client becomes agitated and has a tremor, muscle rigidity and overactive reflexes.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The nurse suspects {s1} because {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "serotonin syndrome"
+      },
+      {
+       "id": "a2",
+       "text": "masked ileus"
+      },
+      {
+       "id": "a3",
+       "text": "an expected headache"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "ondansetron was given with another serotonergic drug"
+      },
+      {
+       "id": "b2",
+       "text": "the client had abdominal surgery"
+      },
+      {
+       "id": "b3",
+       "text": "headache is a common adverse reaction"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "The ondansetron label warns of serotonin syndrome, mostly with other serotonergic drugs (SSRIs, SNRIs, tramadol), with signs such as agitation, hallucinations, tremor, rigidity and hyperreflexia. After abdominal surgery it may also mask a progressive ileus.",
+   "rationale_by_option": {
+    "a1": "Correct. Agitation, tremor, rigidity and hyperreflexia are serotonin syndrome symptoms listed on the label.",
+    "a2": "Ileus causes decreased bowel activity, not these neuromuscular signs.",
+    "a3": "These findings are not a headache.",
+    "b1": "Correct. The label says most serotonin syndrome cases involved 5-HT3 antagonists with other serotonergic drugs such as SSRIs.",
+    "b2": "Abdominal surgery relates to the risk of a masked ileus, not these signs.",
+    "b3": "A common headache does not explain these signs."
+   },
+   "teaching_point": "SSRI + ondansetron + rigidity and tremor = serotonin syndrome.",
+   "references": [
+    {
+     "source": "DailyMed label, ondansetron hydrochloride tablets (Aurobindo, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "Contraindications (apomorphine); warnings (QT prolongation, serotonin syndrome, masking of ileus); adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e0f69f57-aeb9-4890-85aa-e5976208e8be"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:ondansetron"
+   ]
+  }
+ ]
+}
