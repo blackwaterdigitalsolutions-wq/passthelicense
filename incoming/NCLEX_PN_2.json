@@ -385,7 +385,7 @@
       ],
       "topic": "Infection prevention",
       "subtopic": "Airborne Precautions",
-      "difficulty": 1,
+      "difficulty": 2,
       "bloom_level": "apply",
       "item_type": "mc",
       "is_trend": false,
@@ -396,7 +396,7 @@
         "options": [
           {
             "id": "o1",
-            "text": "Airborne"
+            "text": "Airborne and Contact"
           },
           {
             "id": "o2",
@@ -421,15 +421,20 @@
       "ui_constraints": {
         "select": 1
       },
-      "rationale_overall": "Chickenpox, measles and pulmonary TB need airborne precautions.",
+      "rationale_overall": "CDC: use Standard Precautions, Airborne Precautions (negative air-flow room) and Contact Precautions until lesions are dry and crusted for a client with chickenpox.",
       "rationale_by_option": {
-        "o1": "Correct.",
-        "o2": "Chickenpox is airborne.",
-        "o3": "Chickenpox is airborne.",
+        "o1": "Correct. CDC calls for Standard, Airborne and Contact Precautions for varicella, with contact precautions until the lesions are dry and crusted.",
+        "o2": "Chickenpox needs airborne and contact precautions, not droplet.",
+        "o3": "Contact alone misses the airborne spread.",
         "o4": "More is needed."
       },
-      "teaching_point": "Chickenpox means airborne.",
+      "teaching_point": "Chickenpox means airborne plus contact until the lesions crust.",
       "references": [
+        {
+          "source": "CDC, Clinical Overview of Chickenpox (Varicella)",
+          "detail": "Infection control: standard, airborne and contact precautions",
+          "url": "https://www.cdc.gov/chickenpox/hcp/clinical-overview/index.html"
+        },
         {
           "source": "MedlinePlus (NIH), Isolation precautions",
           "detail": "Which germs need airborne, droplet and contact precautions",
@@ -971,7 +976,7 @@
       "ui_constraints": {
         "one_per_row": true
       },
-      "rationale_overall": "Airborne: chickenpox, measles, pulmonary TB. Droplet: influenza, pertussis, mumps. Contact: C. diff, norovirus.",
+      "rationale_overall": "Airborne: chickenpox (plus contact until lesions crust), measles, pulmonary TB. Droplet: influenza, pertussis, mumps. Contact: C. diff, norovirus.",
       "rationale_by_option": {
         "r1": "Droplet.",
         "r2": "Airborne.",
