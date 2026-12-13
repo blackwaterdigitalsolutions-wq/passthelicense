@@ -209,6 +209,7 @@
     if(Object.keys(marks).length)html+='<p class="fc-reset"><button type="button" class="linkbtn" data-act="reset">Reset my progress on this deck</button></p>';
     root.className='fc fc-setup';
     root.innerHTML=html;
+    document.documentElement.classList.add('fc-app'); // #1629: the app shows the topics, so the static deck list steps aside
     if(focus){var h=document.getElementById('fc-setup-h');if(h)h.focus();}
   }
   function readSetup(){
@@ -356,6 +357,10 @@
     });
   }
 
+  /* #1629: the hint under the card follows the input actually in use, so a touch-screen laptop or a phone
+     that reports a fine pointer gets the swipe hint once it is touched, and a key press brings the keyboard hint back. */
+  root.addEventListener('pointerdown',function(e){document.documentElement.classList.toggle('fc-touch',e.pointerType==='touch');},true);
+  document.addEventListener('keydown',function(){document.documentElement.classList.remove('fc-touch');});
   /* ---------- swipe and tap ---------- */
   function bindCard(){
     var sx=0,sy=0,pid=null,card=el.card,stG=card.querySelector('.fc-stamp-got'),stL=card.querySelector('.fc-stamp-learn');

@@ -58,7 +58,15 @@
    "default_title": "NMLS education requirements for {state}",
    "note": "(NMLS)"
   },
-  "entry_sub": "{n}, plus MLO licensing rules for every state"
+  "entry_sub": "{n}, plus MLO licensing rules for every state",
+  "hub_intro": "Every mortgage loan originator takes the same national SAFE MLO test, whatever the state. Practice it below, then check your state's licensing agency and education hours.",
+  "hub_faqs": [
+   {"q": "How many questions are on the SAFE MLO test?", "a": "The SAFE MLO National Test with Uniform State Content has 120 items: 115 are scored and 5 are unscored. You get 190 minutes, and every state uses the same test.", "source": "NMLS MLO Testing Handbook: test outline", "url": "https://mortgage.nationwidelicensingsystem.org/knowledge/Products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_faq/mlo_testing_hbk_testOutline.html"},
+   {"q": "What score do I need to pass?", "a": "75 percent or better. The test gives one overall score.", "source": "NMLS MLO Testing Handbook: FAQ", "url": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_faq/mlo_testing_hbk_FAQ.html"},
+   {"q": "How soon can I retake it if I fail?", "a": "You wait 30 days after a failed attempt. After three failed attempts in a row, you wait 180 days.", "source": "NMLS MLO Testing Handbook: retake policy", "url": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_retake.html"},
+   {"q": "How much education do I need first?", "a": "20 hours of NMLS-approved pre-licensing education: 3 hours of federal law, 3 of ethics, 2 of nontraditional mortgage lending and 12 of electives. Some states add hours on state law; each state page below lists them.", "source": "NMLS MLO Testing Handbook: pre-licensing education", "url": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_faq/mlo_testing_hbk_FAQ_educ_PE.html"},
+   {"q": "Does a passing score expire?", "a": "Only if you go 5 years without a valid state license or federal registration.", "source": "NMLS MLO Testing Handbook: test result expiration", "url": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_expiration.html"}
+  ]
  },
  "federal": {
   "test": "SAFE MLO National Test with Uniform State Content: 120 items (115 scored, 5 unscored), 190 minutes; one test for every state",
