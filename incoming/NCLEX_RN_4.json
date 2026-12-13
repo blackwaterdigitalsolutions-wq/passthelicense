@@ -1,0 +1,3836 @@
+{
+ "items": [
+  {
+   "item_id": "RN-0301",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process",
+    "Communication and Documentation"
+   ],
+   "topic": "Postpartum care",
+   "subtopic": "Urgent maternal warning signs",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Five days after a vaginal birth, a client calls the clinic and says, \"I've had a headache since yesterday, and it keeps getting worse.\" Which response by the nurse is appropriate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Rest when the baby sleeps, and call back if it lasts 2 more days.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Please get medical care right away for this headache.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Mention the headache at your postpartum checkup.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Drink extra fluids, because new parents often get headaches.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC lists a headache that won't go away or gets worse over time as an urgent maternal warning sign during pregnancy and in the year after delivery. The client needs medical care right away; reassurance or waiting is unsafe.",
+   "rationale_by_option": {
+    "o1": "Waiting 2 more days delays care for a warning sign that CDC says needs immediate medical care.",
+    "o2": "Correct. A headache that won't go away or gets worse over time is one of CDC's urgent maternal warning signs in the year after delivery, and CDC says to seek medical care immediately.",
+    "o3": "Deferring the symptom to a routine visit misses a sign that needs care now.",
+    "o4": "Explaining the headache away with fluids treats an urgent warning sign as an ordinary complaint."
+   },
+   "teaching_point": "A worsening headache after birth is an urgent warning sign, not a routine complaint.",
+   "references": [
+    {
+     "source": "CDC, Hear Her campaign: Urgent Maternal Warning Signs (May 15, 2024)",
+     "detail": "Warning signs during pregnancy and in the year after delivery; seek medical care immediately",
+     "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0302",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Postpartum care",
+   "subtopic": "Urgent maternal warning signs",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse is teaching a client who gave birth yesterday about warning signs to watch for in the year after delivery. Which symptoms should the nurse tell the client need medical care right away?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A temperature of 100.4 F or higher"
+     },
+     {
+      "id": "o2",
+      "text": "Chest pain or a fast-beating heart"
+     },
+     {
+      "id": "o3",
+      "text": "Thoughts about harming herself or her baby"
+     },
+     {
+      "id": "o4",
+      "text": "Severe swelling, redness or pain in one leg"
+     },
+     {
+      "id": "o5",
+      "text": "Feeling tired after night feedings that improves with rest"
+     },
+     {
+      "id": "o6",
+      "text": "Feeling hungry between meals"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "CDC's Hear Her campaign lists urgent maternal warning signs during pregnancy and in the year after delivery, including fever of 100.4 F or higher, chest pain or a fast-beating heart, thoughts of harming oneself or the baby, and severe swelling, redness or pain of a leg or arm. Any of these needs medical care right away.",
+   "rationale_by_option": {
+    "o1": "Correct. Fever of 100.4 F or higher is on CDC's urgent warning sign list.",
+    "o2": "Correct. Chest pain or a fast-beating heart is an urgent warning sign.",
+    "o3": "Correct. Thoughts about harming oneself or the baby are an urgent warning sign.",
+    "o4": "Correct. Severe swelling, redness or pain of a leg or arm is an urgent warning sign.",
+    "o5": "Tiredness that improves with rest is not on CDC's list. The list names overwhelming tiredness.",
+    "o6": "Hunger between meals is not on CDC's list of urgent warning signs."
+   },
+   "teaching_point": "Teach the warning signs before discharge so the client knows when to get care immediately.",
+   "references": [
+    {
+     "source": "CDC, Hear Her campaign: Urgent Maternal Warning Signs (May 15, 2024)",
+     "detail": "Warning signs during pregnancy and in the year after delivery; seek medical care immediately",
+     "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "100.4 F",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0303",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Newborn nutrition",
+   "subtopic": "Breastfeeding contraindications",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who planned to breastfeed asks the nurse whether breastfeeding is safe. Which situation is a reason CDC gives for the infant not to receive breast milk?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The client takes methadone at a stable dose for opioid use disorder."
+     },
+     {
+      "id": "o2",
+      "text": "The client has a covered herpes lesion on one breast only."
+     },
+     {
+      "id": "o3",
+      "text": "The infant has been diagnosed with classic galactosemia."
+     },
+     {
+      "id": "o4",
+      "text": "The client gave birth by cesarean."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC lists classic galactosemia in the infant as a reason the infant should not receive breast milk. Stable methadone treatment is not a contraindication, and a covered herpes lesion on one breast allows feeding from the other breast.",
+   "rationale_by_option": {
+    "o1": "CDC says breastfeeding should be encouraged for a mother on stable methadone or buprenorphine treatment who has stopped illicit opioids.",
+    "o2": "CDC says the infant can feed directly from the unaffected breast if the lesions on the other breast are completely covered.",
+    "o3": "Correct. An infant diagnosed with classic galactosemia should not receive breast milk, according to CDC.",
+    "o4": "A cesarean birth is not on CDC's list of contraindications to breastfeeding."
+   },
+   "teaching_point": "Classic galactosemia in the infant rules out breast milk.",
+   "references": [
+    {
+     "source": "CDC, Contraindications to Breastfeeding (updated December 8, 2025)",
+     "detail": "When breastfeeding or expressed milk is not advised; temporary contraindications",
+     "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/contraindications"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0304",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Newborn nutrition",
+   "subtopic": "Breastfeeding contraindications",
+   "difficulty": 4,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A postpartum client has just been diagnosed with untreated, active tuberculosis and wants to keep giving her newborn breast milk. Which instruction is consistent with CDC guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"You can keep breastfeeding directly while you wear a mask.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Your expressed breast milk can be given to the baby while you are not breastfeeding directly.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"You will need to stop giving breast milk of any kind for good.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"You can return to direct breastfeeding as soon as you start medication.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For untreated, active tuberculosis, CDC says the mother should temporarily not breastfeed directly but may feed expressed breast milk. Direct breastfeeding may resume after 2 weeks of appropriate treatment once a provider documents she is no longer contagious.",
+   "rationale_by_option": {
+    "o1": "CDC says a mother with untreated, active tuberculosis should temporarily not breastfeed directly; a mask is not the guidance given.",
+    "o2": "Correct. CDC says the mother should temporarily not breastfeed directly but may give expressed breast milk.",
+    "o3": "The restriction is temporary, and expressed milk may be fed.",
+    "o4": "CDC says direct breastfeeding may resume after 2 weeks of appropriate treatment, once a primary health care provider documents she is no longer contagious, not when treatment starts."
+   },
+   "teaching_point": "Active TB: no direct breastfeeding for now, but expressed milk is allowed.",
+   "references": [
+    {
+     "source": "CDC, Contraindications to Breastfeeding (updated December 8, 2025)",
+     "detail": "When breastfeeding or expressed milk is not advised; temporary contraindications",
+     "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/contraindications"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0305",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Infant safety",
+   "subtopic": "Safe sleep",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse is teaching the parents of a newborn about safe sleep. Which instructions should the nurse include?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Place the baby on the back for naps and at night."
+     },
+     {
+      "id": "o2",
+      "text": "Use a firm, flat surface covered only with a fitted sheet."
+     },
+     {
+      "id": "o3",
+      "text": "Keep the baby's own sleep space in the parents' room for at least the first 6 months."
+     },
+     {
+      "id": "o4",
+      "text": "Offer a pacifier for naps and at night once feeding is going well."
+     },
+     {
+      "id": "o5",
+      "text": "Place the baby on the side if the baby has reflux."
+     },
+     {
+      "id": "o6",
+      "text": "Put padded bumpers in the crib so the baby cannot bump the rails."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Safe to Sleep, based on the AAP 2022 recommendations, advises back sleeping for every sleep until 1 year, a firm flat surface with only a fitted sheet, room sharing without bed sharing for at least the first 6 months, and a pacifier once feeding is going well. Reflux does not change the back position, and bumpers do not belong in the crib.",
+   "rationale_by_option": {
+    "o1": "Correct. Babies sleep on their backs for every sleep, including naps, until 1 year old.",
+    "o2": "Correct. The sleep surface is firm, flat and level, covered only with a fitted sheet.",
+    "o3": "Correct. Safe to Sleep recommends room sharing, in the baby's own sleep space, for at least the first 6 months.",
+    "o4": "Correct. A pacifier is offered for naps and at night once the baby is feeding well.",
+    "o5": "Safe to Sleep says to place all babies, including those with reflux, on their backs to sleep.",
+    "o6": "Safe to Sleep says to keep bumpers and soft bedding out of the baby's sleep area."
+   },
+   "teaching_point": "Back, alone, in a bare crib, in the parents' room.",
+   "references": [
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations for infants",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 year",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "6 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0306",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Infant safety",
+   "subtopic": "Safe sleep",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The parent of a 3-month-old says, \"Swaddling still helps her sleep, but this week she started rolling over.\" Which response by the nurse is appropriate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Swaddle her more tightly so she cannot roll.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"It is time to stop swaddling her for sleep.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Switch to a weighted swaddle to keep her calm.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Keep swaddling, and place her on her side.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Safe to Sleep says to stop swaddling a baby when they start rolling over, usually around 3 months of age, and to avoid weighted swaddles and other weighted products.",
+   "rationale_by_option": {
+    "o1": "A tighter swaddle does not make swaddling safe once the baby rolls; Safe to Sleep says to stop.",
+    "o2": "Correct. Safe to Sleep says to stop swaddling when the baby starts rolling over, usually around 3 months of age.",
+    "o3": "Safe to Sleep advises avoiding weighted products, including weighted swaddles.",
+    "o4": "Side sleeping is unsafe; babies sleep on their backs, and swaddling should stop once the baby rolls."
+   },
+   "teaching_point": "Rolling over means swaddling stops.",
+   "references": [
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations for infants",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "3 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0307",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Infant safety",
+   "subtopic": "Safe sleep",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "During a home visit, the nurse sees a 6-week-old asleep in an infant car seat on the living room floor after a drive. Which action should the nurse recommend?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Leave the baby in the car seat until the baby wakes."
+     },
+     {
+      "id": "o2",
+      "text": "Move the baby to the baby's regular sleep space as soon as possible."
+     },
+     {
+      "id": "o3",
+      "text": "Loosen the car seat straps so the baby can sleep more comfortably."
+     },
+     {
+      "id": "o4",
+      "text": "Place a rolled blanket beside the baby's head in the car seat."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Safe to Sleep advises against using car seats and other sitting devices for sleep. A baby who falls asleep in one should be moved to the regular sleep space as soon as possible.",
+   "rationale_by_option": {
+    "o1": "Car seats and other sitting devices are not for routine sleep.",
+    "o2": "Correct. Safe to Sleep says that if a baby falls asleep in a car seat or other sitting device, move the baby to the regular sleep space as soon as possible.",
+    "o3": "Loosening the straps does not make a car seat a safe sleep space.",
+    "o4": "Soft objects do not belong in the baby's sleep area."
+   },
+   "teaching_point": "Asleep in a car seat at home: move the baby to the crib.",
+   "references": [
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations for infants",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0308",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Infant safety",
+   "subtopic": "Safe sleep",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews a parent's plans for a 2-month-old. For each plan, indicate whether it is consistent or not consistent with Safe to Sleep guidance.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Napping with the baby on the couch on weekend afternoons"
+     },
+     {
+      "id": "r2",
+      "text": "Using a home breathing monitor to prevent SIDS"
+     },
+     {
+      "id": "r3",
+      "text": "Giving the baby tummy time while awake with an adult watching"
+     },
+     {
+      "id": "r4",
+      "text": "Taking off the baby's hat for sleep indoors"
+     },
+     {
+      "id": "r5",
+      "text": "Keeping the home smoke-free and vape-free"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Consistent"
+     },
+     {
+      "id": "c2",
+      "text": "Not consistent"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c2",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Safe to Sleep says couches and armchairs are never safe for infant sleep, home monitors do not prevent SIDS, tummy time is for awake and supervised times, the head stays uncovered during sleep, and the baby's surroundings stay smoke-free and vape-free.",
+   "rationale_by_option": {
+    "r1": "Not consistent. Couches and armchairs are never safe places for babies to sleep.",
+    "r2": "Not consistent. Home monitors are not effective at detecting or preventing SIDS.",
+    "r3": "Consistent. Supervised tummy time while the baby is awake is recommended.",
+    "r4": "Consistent. Keep the baby's head and face uncovered during sleep and take off the hat indoors.",
+    "r5": "Consistent. A smoke-free and vape-free environment lowers the baby's risk."
+   },
+   "teaching_point": "Sofas and monitors give false comfort; supervision, a bare head and clean air help.",
+   "references": [
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations for infants",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0309",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Health screening",
+   "subtopic": "Colorectal cancer screening",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A 47-year-old client with no symptoms and no personal or family history of colorectal cancer asks when to start colorectal cancer screening. Which response by the nurse is consistent with the USPSTF recommendation?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Screening is recommended starting at your age now.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Screening starts at age 50.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Screening is only needed if you notice blood in your stool.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Screening starts at age 60 for people at average risk.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The 2021 USPSTF recommendation is to screen for colorectal cancer in all adults aged 45 to 75, so a 47-year-old at average risk is due now.",
+   "rationale_by_option": {
+    "o1": "Correct. The USPSTF recommends screening adults 45 to 49 (grade B) and 50 to 75 (grade A).",
+    "o2": "Age 50 was the older starting age; the 2021 recommendation starts screening at 45.",
+    "o3": "Screening is for people without symptoms; it does not wait for bleeding.",
+    "o4": "Waiting until 60 leaves out the recommended 45 to 59 age group."
+   },
+   "teaching_point": "Average-risk colorectal cancer screening starts at 45.",
+   "references": [
+    {
+     "source": "USPSTF, Colorectal Cancer: Screening, final recommendation (May 18, 2021)",
+     "detail": "Ages 45 to 75; screening strategies and intervals",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "45 to 75",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "starts at 45",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0310",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Health screening",
+   "subtopic": "Colorectal cancer screening",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A 52-year-old client at average risk asks how often each colorectal screening test is repeated if the results are normal.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "Colonoscopy is repeated every {s1}. A fecal immunochemical test (FIT) is repeated every {s2}. CT colonography is repeated every {s3}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "3 years"
+      },
+      {
+       "id": "a2",
+       "text": "5 years"
+      },
+      {
+       "id": "a3",
+       "text": "10 years"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "year"
+      },
+      {
+       "id": "b2",
+       "text": "3 years"
+      },
+      {
+       "id": "b3",
+       "text": "5 years"
+      }
+     ],
+     "s3": [
+      {
+       "id": "c1",
+       "text": "year"
+      },
+      {
+       "id": "c2",
+       "text": "5 years"
+      },
+      {
+       "id": "c3",
+       "text": "10 years"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a3",
+     "s2": "b1",
+     "s3": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 3,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "The USPSTF lists screening strategies with their intervals: colonoscopy every 10 years, FIT every year, stool DNA-FIT every 1 to 3 years, and CT colonography or flexible sigmoidoscopy every 5 years.",
+   "rationale_by_option": {
+    "a1": "Too short for colonoscopy; 3 years is not a USPSTF colonoscopy interval.",
+    "a2": "5 years is the interval for CT colonography and flexible sigmoidoscopy, not colonoscopy.",
+    "a3": "Correct. Colonoscopy is every 10 years.",
+    "b1": "Correct. FIT is every year.",
+    "b2": "1 to 3 years is the interval for stool DNA-FIT, not FIT alone.",
+    "b3": "FIT is a yearly test; 5 years is too long.",
+    "c1": "CT colonography is not yearly.",
+    "c2": "Correct. CT colonography is every 5 years.",
+    "c3": "10 years is the colonoscopy interval."
+   },
+   "teaching_point": "Colonoscopy 10 years, FIT yearly, CT colonography 5 years.",
+   "references": [
+    {
+     "source": "USPSTF, Colorectal Cancer: Screening, final recommendation (May 18, 2021)",
+     "detail": "Ages 45 to 75; screening strategies and intervals",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "10 years",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 to 3 years",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "5 years",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0311",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Health screening",
+   "subtopic": "Lung cancer screening",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which client meets USPSTF criteria for annual lung cancer screening with low-dose CT?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A 48-year-old who currently smokes and has a 30 pack-year history"
+     },
+     {
+      "id": "o2",
+      "text": "A 62-year-old with a 25 pack-year history who quit 8 years ago"
+     },
+     {
+      "id": "o3",
+      "text": "A 70-year-old with a 25 pack-year history who quit 20 years ago"
+     },
+     {
+      "id": "o4",
+      "text": "A 58-year-old who currently smokes and has a 10 pack-year history"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The USPSTF recommends annual low-dose CT for adults aged 50 to 80 with at least a 20 pack-year history who currently smoke or quit within the past 15 years.",
+   "rationale_by_option": {
+    "o1": "Too young: the age range is 50 to 80 years.",
+    "o2": "Correct. Age 50 to 80, at least 20 pack-years, and quit within the past 15 years.",
+    "o3": "Quit more than 15 years ago, so screening is not recommended.",
+    "o4": "Fewer than 20 pack-years, so the client does not meet criteria."
+   },
+   "teaching_point": "Lung screening: 50 to 80, 20 pack-years, quit within 15 years.",
+   "references": [
+    {
+     "source": "USPSTF, Lung Cancer: Screening, final recommendation (March 9, 2021)",
+     "detail": "Annual low-dose CT: ages 50 to 80, 20 pack-years, current smoker or quit within 15 years",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "15 years",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "50 to 80 years",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0312",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Health screening",
+   "subtopic": "Breast cancer screening",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A 42-year-old client with no symptoms and no history that puts her at higher risk asks whether she needs a mammogram yet. Which response is consistent with the 2024 USPSTF recommendation?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Screening mammograms every 2 years are recommended starting now.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Mammograms are not recommended until age 50.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"A breast ultrasound every year is recommended instead.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Mammograms are only needed if you find a lump.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "In 2024 the USPSTF recommended biennial (every 2 years) screening mammography for women aged 40 to 74.",
+   "rationale_by_option": {
+    "o1": "Correct. The USPSTF recommends biennial screening mammography for women aged 40 to 74.",
+    "o2": "The 2024 recommendation starts at 40, not 50.",
+    "o3": "The recommendation is mammography; the USPSTF found the evidence insufficient for supplemental screening, such as ultrasound, in dense breasts.",
+    "o4": "Screening is for people without symptoms; a lump needs diagnostic evaluation, not screening."
+   },
+   "teaching_point": "Mammography every 2 years from 40 to 74.",
+   "references": [
+    {
+     "source": "USPSTF, Breast Cancer: Screening, final recommendation (April 30, 2024)",
+     "detail": "Biennial screening mammography, women 40 to 74",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 years",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0313",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Health screening",
+   "subtopic": "Abdominal aortic aneurysm screening",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews four clients at a primary care visit. For each client, indicate the USPSTF recommendation for one-time abdominal aortic aneurysm (AAA) screening with ultrasonography.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "A 68-year-old man who smoked for 30 years"
+     },
+     {
+      "id": "r2",
+      "text": "A 70-year-old man who has never smoked"
+     },
+     {
+      "id": "r3",
+      "text": "A 67-year-old woman who has never smoked and has no family history of AAA"
+     },
+     {
+      "id": "r4",
+      "text": "A 72-year-old woman who smoked for 25 years"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Recommended"
+     },
+     {
+      "id": "c2",
+      "text": "Offer selectively"
+     },
+     {
+      "id": "c3",
+      "text": "Not recommended"
+     },
+     {
+      "id": "c4",
+      "text": "Evidence insufficient"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The 2019 USPSTF AAA recommendation depends on sex and smoking history: men 65 to 75 who ever smoked are screened once, men who never smoked are screened selectively, women who never smoked are not screened routinely, and the evidence is insufficient for women who ever smoked.",
+   "rationale_by_option": {
+    "r1": "Recommended. Men 65 to 75 who have ever smoked: one-time screening (grade B).",
+    "r2": "Offer selectively. Men 65 to 75 who have never smoked: selectively offer based on individual factors (grade C).",
+    "r3": "Not recommended. Women who have never smoked and have no family history of AAA: routine screening is not recommended (grade D).",
+    "r4": "Evidence insufficient. Women 65 to 75 who have ever smoked: the evidence is insufficient (I statement)."
+   },
+   "teaching_point": "AAA: one-time ultrasound for men 65 to 75 who ever smoked.",
+   "references": [
+    {
+     "source": "USPSTF, Abdominal Aortic Aneurysm: Screening, final recommendation (December 10, 2019)",
+     "detail": "One-time ultrasonography by sex and smoking history",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "65 to 75",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0314",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Prenatal care",
+   "subtopic": "Preeclampsia prevention",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "At a 14-week prenatal visit, which client should the nurse anticipate the primary health care provider will recommend low-dose aspirin for?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A client who had preeclampsia in a previous pregnancy"
+     },
+     {
+      "id": "o2",
+      "text": "A 28-year-old client who has had one uncomplicated birth"
+     },
+     {
+      "id": "o3",
+      "text": "A client whose only risk factor is that this is her first pregnancy"
+     },
+     {
+      "id": "o4",
+      "text": "A client who had an uncomplicated pregnancy 3 years ago"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The USPSTF recommends low-dose aspirin (81 mg daily) after 12 weeks of gestation for pregnant persons at high risk of preeclampsia. A history of preeclampsia is a high-risk factor. People with 2 or more moderate-risk factors may also benefit.",
+   "rationale_by_option": {
+    "o1": "Correct. A history of preeclampsia is a high-risk factor; the USPSTF recommends 81 mg aspirin daily after 12 weeks.",
+    "o2": "No risk factors for preeclampsia are present.",
+    "o3": "Nulliparity is a moderate-risk factor; one moderate factor alone does not meet the recommendation.",
+    "o4": "An uncomplicated prior pregnancy is not a risk factor."
+   },
+   "teaching_point": "Prior preeclampsia: expect low-dose aspirin after 12 weeks.",
+   "references": [
+    {
+     "source": "USPSTF, Aspirin Use to Prevent Preeclampsia, final recommendation (September 28, 2021)",
+     "detail": "81 mg daily after 12 weeks for high risk; high- and moderate-risk factors",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/low-dose-aspirin-use-for-the-prevention-of-morbidity-and-mortality-from-preeclampsia-preventive-medication"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "81 mg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "12 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0315",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Prenatal care",
+   "subtopic": "Preeclampsia prevention",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The nurse reviews the history of a client at 13 weeks of gestation. Which 2 findings are high-risk factors for preeclampsia in the USPSTF recommendation?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Chronic hypertension"
+     },
+     {
+      "id": "o2",
+      "text": "Twin gestation"
+     },
+     {
+      "id": "o3",
+      "text": "First pregnancy"
+     },
+     {
+      "id": "o4",
+      "text": "Age 36 years"
+     },
+     {
+      "id": "o5",
+      "text": "Prepregnancy body mass index of 32"
+     },
+     {
+      "id": "o6",
+      "text": "Mother had preeclampsia"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "The USPSTF lists high-risk factors (history of preeclampsia, multifetal gestation, chronic hypertension, pregestational diabetes, kidney disease, autoimmune disease) and moderate-risk factors (nulliparity, obesity, family history, age 35 or older and others). One high-risk factor, or possibly 2 or more moderate factors, supports low-dose aspirin.",
+   "rationale_by_option": {
+    "o1": "Correct. Chronic hypertension is a high-risk factor.",
+    "o2": "Correct. Multifetal gestation is a high-risk factor.",
+    "o3": "Nulliparity is a moderate-risk factor.",
+    "o4": "Age 35 or older is a moderate-risk factor.",
+    "o5": "Obesity (prepregnancy BMI over 30) is a moderate-risk factor.",
+    "o6": "A family history of preeclampsia in a mother or sister is a moderate-risk factor."
+   },
+   "teaching_point": "High risk: prior preeclampsia, multiples, chronic hypertension, diabetes, kidney or autoimmune disease.",
+   "references": [
+    {
+     "source": "USPSTF, Aspirin Use to Prevent Preeclampsia, final recommendation (September 28, 2021)",
+     "detail": "81 mg daily after 12 weeks for high risk; high- and moderate-risk factors",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/low-dose-aspirin-use-for-the-prevention-of-morbidity-and-mortality-from-preeclampsia-preventive-medication"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "age 35 or older",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0316",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Preconception care",
+   "subtopic": "Folic acid",
+   "difficulty": 4,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client whose last pregnancy was affected by a neural tube defect plans to try to conceive again in 3 months. What does the nurse expect the client to be advised about folic acid?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "400 mcg daily, starting at the first prenatal visit"
+     },
+     {
+      "id": "o2",
+      "text": "4,000 mcg daily, starting 1 month before trying to conceive and through the first 3 months of pregnancy"
+     },
+     {
+      "id": "o3",
+      "text": "400 mcg daily, starting after the first trimester"
+     },
+     {
+      "id": "o4",
+      "text": "No folic acid is needed if the client eats fortified cereal"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For someone who has had an NTD-affected pregnancy and plans another, CDC recommends 4,000 mcg of folic acid daily, starting 1 month before trying to conceive and continuing through the first 3 months of pregnancy.",
+   "rationale_by_option": {
+    "o1": "Starting at the first prenatal visit will not prevent neural tube defects, and this client needs the higher amount.",
+    "o2": "Correct. CDC: 4,000 mcg daily, starting 1 month before trying to conceive and continuing through the first 3 months of pregnancy.",
+    "o3": "Neural tube defects form early; starting after the first trimester is too late.",
+    "o4": "CDC gives a specific folic acid recommendation for a previous NTD-affected pregnancy."
+   },
+   "teaching_point": "After an NTD-affected pregnancy: 4,000 mcg daily, before conception through the first trimester.",
+   "references": [
+    {
+     "source": "CDC, Folic Acid: Facts for Clinicians (reviewed 2026)",
+     "detail": "400 mcg daily; 4,000 mcg after a previous NTD-affected pregnancy",
+     "url": "https://www.cdc.gov/folic-acid/hcp/clinical-overview/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "4,000 mcg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 month",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0317",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Preconception care",
+   "subtopic": "Folic acid",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with no history of a neural tube defect plans to become pregnant next year and asks when to start folic acid. Which response is consistent with CDC's recommendation?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Start 400 mcg every day at least 1 month before you try to conceive.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Start folic acid at your first prenatal visit.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Start folic acid once a pregnancy test is positive.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Folic acid is only needed in the third trimester.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC recommends 400 mcg of folic acid daily for anyone who could become pregnant, starting at least 1 month before conception and continuing through pregnancy. Starting at the first prenatal visit will not prevent neural tube defects.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC recommends 400 mcg daily, starting at least 1 month before conception and continuing through pregnancy.",
+    "o2": "CDC says starting at the first prenatal visit will not prevent neural tube defects.",
+    "o3": "By the time a pregnancy is confirmed, it may be too late to prevent a neural tube defect.",
+    "o4": "Folic acid prevents neural tube defects, which form early in pregnancy."
+   },
+   "teaching_point": "Folic acid works only if it is on board before conception.",
+   "references": [
+    {
+     "source": "CDC, Folic Acid: Facts for Clinicians (reviewed 2026)",
+     "detail": "400 mcg daily; 4,000 mcg after a previous NTD-affected pregnancy",
+     "url": "https://www.cdc.gov/folic-acid/hcp/clinical-overview/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "400 mcg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 month",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0318",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Prenatal care",
+   "subtopic": "Immunizations in pregnancy",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client at 30 weeks of gestation received Tdap during her pregnancy 2 years ago and asks whether she needs it again. Which response is consistent with CDC guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"No, one dose protects you through later pregnancies.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Yes, Tdap is given in every pregnancy, ideally between 27 and 36 weeks.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Yes, but only after the baby is born.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"No, Tdap is not given during pregnancy.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC recommends one dose of Tdap in every pregnancy, even if the person had Tdap before. The optimal timing is between 27 and 36 weeks of gestation.",
+   "rationale_by_option": {
+    "o1": "CDC recommends a dose in every pregnancy, even if Tdap was given before.",
+    "o2": "Correct. One dose in every pregnancy; the optimal timing is between 27 and 36 weeks of gestation.",
+    "o3": "The recommendation is during pregnancy, ideally between 27 and 36 weeks.",
+    "o4": "Tdap is recommended during pregnancy."
+   },
+   "teaching_point": "Tdap every pregnancy, ideally 27 to 36 weeks.",
+   "references": [
+    {
+     "source": "CDC, Guidelines for Vaccinating Pregnant Persons (updated August 22, 2025)",
+     "detail": "Tdap timing; vaccines not given during pregnancy; avoiding pregnancy after MMR",
+     "url": "https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "36 weeks",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "27 to 36 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0319",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Prenatal care",
+   "subtopic": "Immunizations in pregnancy",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A pregnant client asks which vaccines she should not receive while pregnant. Which vaccines does CDC say are not given during pregnancy?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Measles, mumps and rubella (MMR)"
+     },
+     {
+      "id": "o2",
+      "text": "Varicella"
+     },
+     {
+      "id": "o3",
+      "text": "Live attenuated influenza (nasal spray)"
+     },
+     {
+      "id": "o4",
+      "text": "Tdap"
+     },
+     {
+      "id": "o5",
+      "text": "Inactivated influenza"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "CDC lists live vaccines, including MMR, varicella and live attenuated influenza vaccine, among those not given during pregnancy. Tdap and inactivated or recombinant influenza vaccine are recommended in pregnancy.",
+   "rationale_by_option": {
+    "o1": "Correct. MMR is not given during pregnancy; give it after pregnancy if indicated.",
+    "o2": "Correct. Varicella vaccine is not given during pregnancy; give it after pregnancy if indicated.",
+    "o3": "Correct. Live attenuated influenza vaccine is not given during pregnancy.",
+    "o4": "Tdap is recommended in every pregnancy.",
+    "o5": "Inactivated influenza vaccine is recommended in pregnancy."
+   },
+   "teaching_point": "No live vaccines in pregnancy; Tdap and the flu shot are recommended.",
+   "references": [
+    {
+     "source": "CDC, Guidelines for Vaccinating Pregnant Persons (updated August 22, 2025)",
+     "detail": "Tdap timing; vaccines not given during pregnancy; avoiding pregnancy after MMR",
+     "url": "https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0320",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Postpartum care",
+   "subtopic": "Immunizations",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A postpartum client who is not immune to rubella receives the MMR vaccine before discharge. Which instruction should the nurse include?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Avoid becoming pregnant for 28 days after this vaccine.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"You will need to stop breastfeeding for 28 days.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Avoid becoming pregnant for 1 week after this vaccine.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"No special precautions are needed after this vaccine.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "MMR is a live vaccine that is given after pregnancy if indicated. CDC says to counsel patients to avoid pregnancy for 28 days after receiving it.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC says to counsel patients to avoid pregnancy for 28 days after MMR.",
+    "o2": "The CDC guidance is about avoiding pregnancy, not stopping breastfeeding.",
+    "o3": "1 week is too short; the CDC interval is 28 days.",
+    "o4": "MMR is a live vaccine, and CDC calls for counseling to avoid pregnancy afterward."
+   },
+   "teaching_point": "After MMR: avoid pregnancy for 28 days.",
+   "references": [
+    {
+     "source": "CDC, Guidelines for Vaccinating Pregnant Persons (updated August 22, 2025)",
+     "detail": "Tdap timing; vaccines not given during pregnancy; avoiding pregnancy after MMR",
+     "url": "https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "28 days",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 week",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0321",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Prenatal care",
+   "subtopic": "Group B strep screening",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client at 36 weeks of gestation has a repeat cesarean birth scheduled. She asks why she needs a vaginal and rectal swab for group B strep. Which response is consistent with CDC guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"The test is done at 36 or 37 weeks in every pregnancy, even when a cesarean is planned.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"The test is only needed if you plan a vaginal birth.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"The test is only done if you had group B strep in a past pregnancy.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"The test is done after the baby is born.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC says group B strep screening happens at 36 or 37 weeks of each pregnancy and should occur even when a cesarean birth is planned. A client who tests positive receives antibiotics during labor.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC says screening happens at 36 or 37 weeks of each pregnancy and should occur even when a cesarean birth is planned.",
+    "o2": "CDC says to screen even when a cesarean is planned.",
+    "o3": "Screening is done in each pregnancy, not only after a past positive result.",
+    "o4": "Screening is done during pregnancy so antibiotics can be given during labor if the result is positive."
+   },
+   "teaching_point": "GBS swab at 36 to 37 weeks, every pregnancy, even with a planned cesarean.",
+   "references": [
+    {
+     "source": "CDC, Screening for Group B Strep Bacteria (updated May 1, 2025)",
+     "detail": "Testing at 36 or 37 weeks of each pregnancy; antibiotics during labor",
+     "url": "https://www.cdc.gov/group-b-strep/testing/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "37 weeks",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "36 to 37 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0322",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Prenatal care",
+   "subtopic": "Gestational diabetes screening",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client at 12 weeks of gestation with no history of diabetes asks when she will be screened for gestational diabetes. Which response is consistent with USPSTF and ACOG guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"At this visit, since all clients are tested in the first trimester.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Between 24 and 28 weeks of pregnancy.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"At 36 weeks, along with the group B strep test.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Only after the baby is born.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The USPSTF recommends screening asymptomatic pregnant people for gestational diabetes at 24 weeks of gestation or later. ACOG recommends testing between 24 and 28 weeks.",
+   "rationale_by_option": {
+    "o1": "The USPSTF found the evidence insufficient for routine screening before 24 weeks.",
+    "o2": "Correct. The USPSTF recommends screening at 24 weeks or later, and ACOG recommends testing between 24 and 28 weeks.",
+    "o3": "36 weeks is the group B strep screening time, not gestational diabetes screening.",
+    "o4": "Gestational diabetes screening happens during pregnancy."
+   },
+   "teaching_point": "Gestational diabetes screening: 24 to 28 weeks.",
+   "references": [
+    {
+     "source": "USPSTF, Gestational Diabetes: Screening, final recommendation (August 10, 2021)",
+     "detail": "Screening at 24 weeks or later; ACOG testing between 24 and 28 weeks",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/gestational-diabetes-screening"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "24 weeks",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "28 weeks",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "24 to 28 weeks",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "36 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0323",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Newborn care",
+   "subtopic": "Vitamin K",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The parents of a newborn ask, \"Why does our baby need a vitamin K shot when I am going to breastfeed?\" Which response by the nurse is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Breast milk contains only low levels of vitamin K.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"The shot replaces the vitamin K the baby lost during birth.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"The shot prevents jaundice in breastfed babies.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"The shot is only needed if the baby is formula-fed.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC explains that newborns are low in vitamin K because little crosses the placenta, they do not yet have the gut bacteria that make it, and breast milk contains low levels. Infants who do not get the shot are 81 times more likely to develop vitamin K deficiency bleeding.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC notes that breast milk has low levels of vitamin K, little crosses the placenta, and newborns lack the gut bacteria that make it.",
+    "o2": "Newborns are low in vitamin K because little crosses the placenta, not because it is lost during birth.",
+    "o3": "The shot prevents vitamin K deficiency bleeding, not jaundice.",
+    "o4": "Late vitamin K deficiency bleeding mostly affects exclusively breastfed infants who did not get vitamin K."
+   },
+   "teaching_point": "Breastfed babies need the vitamin K shot too; breast milk is low in vitamin K.",
+   "references": [
+    {
+     "source": "CDC, How to Protect Babies from Life-threatening Bleeding (updated January 17, 2025)",
+     "detail": "Vitamin K at birth; why newborns are low; VKDB types and risk",
+     "url": "https://www.cdc.gov/vitamin-k-deficiency/hcp/fact-sheet"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "81 times",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0324",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn care",
+   "subtopic": "Vitamin K",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The parents of a newborn declined the vitamin K injection. The mother plans to breastfeed exclusively.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The infant is at highest risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "late vitamin K deficiency bleeding"
+      },
+      {
+       "id": "a2",
+       "text": "gonococcal ophthalmia neonatorum"
+      },
+      {
+       "id": "a3",
+       "text": "critical congenital heart disease"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "exclusive breastfeeding without vitamin K prophylaxis"
+      },
+      {
+       "id": "b2",
+       "text": "the plan to breastfeed on demand"
+      },
+      {
+       "id": "b3",
+       "text": "a normal newborn hearing screen"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "CDC says late vitamin K deficiency bleeding (1 week to 6 months after birth) mostly affects exclusively breastfed infants who received no or inadequate vitamin K. Infants who do not get the shot are 81 times more likely to develop VKDB.",
+   "rationale_by_option": {
+    "a1": "Correct. Late VKDB mostly affects exclusively breastfed infants who received no or inadequate vitamin K.",
+    "a2": "Eye infection risk is not related to the vitamin K decision.",
+    "a3": "Heart defects are not caused by declining vitamin K.",
+    "b1": "Correct. Exclusive breastfeeding without vitamin K prophylaxis is the pattern CDC links to late VKDB.",
+    "b2": "Feeding on demand is not the risk; the missing vitamin K is.",
+    "b3": "A hearing screen result does not relate to bleeding risk."
+   },
+   "teaching_point": "No vitamin K plus exclusive breastfeeding raises the risk of late VKDB.",
+   "references": [
+    {
+     "source": "CDC, How to Protect Babies from Life-threatening Bleeding (updated January 17, 2025)",
+     "detail": "Vitamin K at birth; why newborns are low; VKDB types and risk",
+     "url": "https://www.cdc.gov/vitamin-k-deficiency/hcp/fact-sheet"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 week",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "6 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0325",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Newborn care",
+   "subtopic": "Eye prophylaxis",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A newborn is born at 34 weeks of gestation. Which action should the nurse take to prevent gonococcal ophthalmia neonatorum?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Apply erythromycin 0.5% ophthalmic ointment to both eyes."
+     },
+     {
+      "id": "o2",
+      "text": "Skip eye prophylaxis because the newborn is preterm."
+     },
+     {
+      "id": "o3",
+      "text": "Rinse both eyes with sterile water only."
+     },
+     {
+      "id": "o4",
+      "text": "Wait for the mother's gonorrhea test result before giving anything."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The USPSTF recommends ocular prophylaxis for all newborns, regardless of gestational age, to prevent gonococcal ophthalmia neonatorum. Erythromycin 0.5% ophthalmic ointment is the only agent approved by the FDA for this use in the US.",
+   "rationale_by_option": {
+    "o1": "Correct. The USPSTF recommends ocular prophylaxis for all newborns, regardless of gestational age, with erythromycin 0.5% ophthalmic ointment.",
+    "o2": "The recommendation covers all newborns regardless of gestational age.",
+    "o3": "Water does not prevent gonococcal infection; the recommended agent is erythromycin ointment.",
+    "o4": "Prophylaxis is recommended for all newborns, not only those with a positive maternal test."
+   },
+   "teaching_point": "Every newborn, term or preterm, gets erythromycin eye ointment.",
+   "references": [
+    {
+     "source": "USPSTF, Ocular Prophylaxis for Gonococcal Ophthalmia Neonatorum, reaffirmation (January 29, 2019)",
+     "detail": "All newborns; erythromycin 0.5% ophthalmic ointment",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/document/RecommendationStatementFinal/ocular-prophylaxis-for-gonococcal-ophthalmia-neonatorum-preventive-medication"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "0.5%",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0326",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Newborn care",
+   "subtopic": "Hearing screening",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A 3-week-old did not pass the newborn hearing screen. The parents ask how soon the full hearing evaluation needs to happen. Which response is consistent with the CDC 1-3-6 benchmarks?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"No later than 3 months of age.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Around the child's first birthday.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Only if the baby does not start talking by age 2.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"At the 6-month well-child visit.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC's Early Hearing Detection and Intervention benchmarks are 1-3-6: hearing screening by 1 month of age, diagnostic evaluation by 3 months and enrollment in early intervention by 6 months.",
+   "rationale_by_option": {
+    "o1": "Correct. The benchmarks are screening by 1 month, diagnostic evaluation by 3 months and early intervention by 6 months.",
+    "o2": "Waiting until 1 year misses the 3-month diagnosis benchmark.",
+    "o3": "Waiting for speech delay misses the early window the benchmarks protect.",
+    "o4": "6 months is the benchmark for starting early intervention, not for diagnosis."
+   },
+   "teaching_point": "Hearing: screen by 1 month, diagnose by 3 months, intervene by 6 months.",
+   "references": [
+    {
+     "source": "CDC, Early Hearing Detection and Intervention 1-3-6 benchmarks (reviewed May 7, 2025)",
+     "detail": "Screening by 1 month, diagnosis by 3 months, early intervention by 6 months",
+     "url": "https://www.cdc.gov/hearing-loss-children/articles/baby-hearing-screening-infographic.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 month",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3 months",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "6 months",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 year",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0327",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn care",
+   "subtopic": "Critical congenital heart disease screening",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews pulse oximetry screening results for four newborns, each 26 hours old. For each result, indicate whether it is a pass or a fail under the CDC screening algorithm.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Right hand 97%, foot 96%"
+     },
+     {
+      "id": "r2",
+      "text": "Right hand 89%, foot 95%"
+     },
+     {
+      "id": "r3",
+      "text": "Right hand 94%, foot 93% on two measures 1 hour apart"
+     },
+     {
+      "id": "r4",
+      "text": "Right hand 99%, foot 95% on two measures 1 hour apart"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Pass"
+     },
+     {
+      "id": "c2",
+      "text": "Fail"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Under the CDC algorithm, a screen passes when the right hand and foot are both at least 95% and differ by 3% or less. It fails with any reading below 90%, a reading below 95% in either the right hand or the foot on two measures 1 hour apart, or a difference of more than 3% on two measures 1 hour apart.",
+   "rationale_by_option": {
+    "r1": "Pass. Both readings are at least 95% and differ by 3% or less.",
+    "r2": "Fail. Any reading below 90% in the right hand or foot fails the screen.",
+    "r3": "Fail. A reading below 95% in either the right hand or the foot on two measures 1 hour apart fails the screen; here both sites are below 95%.",
+    "r4": "Fail. A difference of more than 3% between the right hand and foot on two measures 1 hour apart fails the screen, even though both readings are 95% or higher."
+   },
+   "teaching_point": "Pass: both 95% or higher and within 3%.",
+   "references": [
+    {
+     "source": "CDC, Clinical Screening and Diagnosis for Critical Congenital Heart Defects (updated October 14, 2026; algorithm from the AAP clinical report, Oster et al., 2025)",
+     "detail": "Pulse oximetry at 24 hours or older; pass and fail criteria",
+     "url": "https://www.cdc.gov/heart-defects/hcp/screening"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "95%",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3%",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "90%",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 hour",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0328",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Newborn care",
+   "subtopic": "Critical congenital heart disease screening",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A healthy term newborn is scheduled for discharge at 20 hours of age. When should the nurse perform the pulse oximetry screen for critical congenital heart disease?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "As late as possible before discharge"
+     },
+     {
+      "id": "o2",
+      "text": "Within the first hour after birth"
+     },
+     {
+      "id": "o3",
+      "text": "At the first outpatient visit after discharge"
+     },
+     {
+      "id": "o4",
+      "text": "Only if the newborn develops a murmur"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC says pulse oximetry screening for critical congenital heart disease is done at 24 hours of age or older. If discharge is planned before 24 hours, screen as late as possible before discharge.",
+   "rationale_by_option": {
+    "o1": "Correct. Screening is done at 24 hours of age or older; if the newborn goes home before 24 hours, screen as late as possible before discharge.",
+    "o2": "Screening in the first hours of life is not the recommended timing.",
+    "o3": "The screen is done before discharge, not deferred to an outpatient visit.",
+    "o4": "The screen is for every newborn, not only those with findings."
+   },
+   "teaching_point": "CCHD screen at 24 hours or later, or as late as possible before an early discharge.",
+   "references": [
+    {
+     "source": "CDC, Clinical Screening and Diagnosis for Critical Congenital Heart Defects (updated October 14, 2026; algorithm from the AAP clinical report, Oster et al., 2025)",
+     "detail": "Pulse oximetry at 24 hours or older; pass and fail criteria",
+     "url": "https://www.cdc.gov/heart-defects/hcp/screening"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "24 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0329",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Child health",
+   "subtopic": "Lead screening",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A 2-year-old's blood lead level is 5 mcg/dL. The parent says, \"Someone told me anything under 10 is fine.\" Which response by the nurse is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"This level is above CDC's blood lead reference value.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"You are right; this level is normal for a toddler.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Lead levels only matter once they reach 45.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"This level is safe because it is under 10.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC's blood lead reference value, adopted in 2021, is 3.5 mcg/dL, the 97.5th percentile for US children aged 1 to 5 years. A child at or above it has more lead than most children, and CDC says no safe blood lead level in children has been identified.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC's blood lead reference value is 3.5 mcg/dL, and CDC says no safe blood lead level in children has been identified.",
+    "o2": "The level is higher than CDC's reference value, so it is not reassuring.",
+    "o3": "CDC says no safe level has been identified; follow-up does not wait for a high threshold.",
+    "o4": "The current reference value is 3.5 mcg/dL, so a cutoff of 10 is not reassuring."
+   },
+   "teaching_point": "Reference value 3.5 mcg/dL; no safe lead level in children.",
+   "references": [
+    {
+     "source": "CDC, Blood Lead Reference Value update (adopted October 28, 2021)",
+     "detail": "Reference value 3.5 mcg/dL; no safe blood lead level in children",
+     "url": "https://www.cdc.gov/lead-prevention/php/news-features/updates-blood-lead-reference-value.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "3.5 mcg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 to 5 years",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0330",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Growth and development",
+   "subtopic": "Infant milestones",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "At a 2-month well-child visit, which behavior does the nurse expect the infant to show, according to CDC's milestones?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Holds head up when on tummy"
+     },
+     {
+      "id": "o2",
+      "text": "Sits without support"
+     },
+     {
+      "id": "o3",
+      "text": "Rolls from tummy to back"
+     },
+     {
+      "id": "o4",
+      "text": "Pulls up to stand"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC milestones are things most children (75 percent or more) can do by a given age. By 2 months, they include holding the head up when on the tummy and smiling.",
+   "rationale_by_option": {
+    "o1": "Correct. Holding the head up when on the tummy is a CDC milestone by 2 months.",
+    "o2": "Sitting without support is a 9-month milestone.",
+    "o3": "Rolling from tummy to back is a 6-month milestone.",
+    "o4": "Pulling up to stand is a 1-year milestone."
+   },
+   "teaching_point": "2 months: head up on tummy and smiling.",
+   "references": [
+    {
+     "source": "CDC, Milestones by 2 Months (Learn the Signs. Act Early.)",
+     "detail": "Milestones by 2 months",
+     "url": "https://www.cdc.gov/act-early/milestones/2-months.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "75 percent",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "2 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0331",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Growth and development",
+   "subtopic": "Infant milestones",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A parent describes a 9-month-old at a well-child visit. Highlight the behaviors that are CDC milestones for 9 months.",
+   "instructions": "Click to highlight the behaviors that are 9-month milestones.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Parent report:"
+     },
+     {
+      "id": "h1",
+      "text": "She sits without support."
+     },
+     {
+      "id": "h2",
+      "text": "She gets shy and clingy around strangers."
+     },
+     {
+      "id": "h3",
+      "text": "She bangs two blocks together."
+     },
+     {
+      "id": "h4",
+      "text": "She walks across the room without holding on."
+     },
+     {
+      "id": "h5",
+      "text": "She uses her fingers to rake food toward herself."
+     },
+     {
+      "id": "h6",
+      "text": "She says two words together, like \"more milk.\""
+     },
+     {
+      "id": "h7",
+      "text": "She kicks a ball."
+     },
+     {
+      "id": "h8",
+      "text": "She scribbles with a crayon."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "CDC's 9-month milestones include sitting without support, being shy or clingy around strangers, banging two things together and raking food toward herself with her fingers. Walking without holding on and scribbling are 18-month milestones; two-word phrases and kicking a ball are 2-year milestones.",
+   "rationale_by_option": {
+    "h1": "Correct. Sits without support is a 9-month milestone.",
+    "h2": "Correct. Being shy, clingy or fearful around strangers is a 9-month milestone.",
+    "h3": "Correct. Banging two things together is a 9-month milestone.",
+    "h4": "Walking without holding on is an 18-month milestone.",
+    "h5": "Correct. Raking food with the fingers is a 9-month milestone.",
+    "h6": "Saying two words together is a 2-year milestone.",
+    "h7": "Kicking a ball is a 2-year milestone.",
+    "h8": "Scribbling is an 18-month milestone."
+   },
+   "teaching_point": "9 months: sits alone, stranger anxiety, bangs objects, rakes food.",
+   "references": [
+    {
+     "source": "CDC, Learn the Signs. Act Early. Milestone checklists (2021 revision, 2025 printing)",
+     "detail": "Milestones most children (75 percent or more) reach by each age",
+     "url": "https://www.cdc.gov/act-early/media/pdfs/2025/10/cdc-milestone-checklists-ltsae-english-508.pdf"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "9 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0332",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Growth and development",
+   "subtopic": "Toddler milestones",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The nurse reviews four 18-month-olds at well-child visits. Which child has not reached a CDC milestone for this age and needs follow-up with the primary health care provider?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A child who does not yet walk without holding on to anything"
+     },
+     {
+      "id": "o2",
+      "text": "A child who does not yet kick a ball"
+     },
+     {
+      "id": "o3",
+      "text": "A child who does not yet say two words together"
+     },
+     {
+      "id": "o4",
+      "text": "A child who does not yet run"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC's 18-month milestones include walking without holding on, scribbling and trying to say three or more words. Kicking a ball, running and two-word phrases are 2-year milestones. CDC's Learn the Signs. Act Early. program encourages acting early on a missed milestone.",
+   "rationale_by_option": {
+    "o1": "Correct. Walking without holding on to anyone or anything is an 18-month milestone; a missed milestone is shared with the primary health care provider.",
+    "o2": "Kicking a ball is a 2-year milestone, so it is not yet expected.",
+    "o3": "Saying two words together is a 2-year milestone.",
+    "o4": "Running is a 2-year milestone."
+   },
+   "teaching_point": "By 18 months, most children walk without holding on.",
+   "references": [
+    {
+     "source": "CDC, Learn the Signs. Act Early. Milestone checklists (2021 revision, 2025 printing)",
+     "detail": "Milestones most children (75 percent or more) reach by each age",
+     "url": "https://www.cdc.gov/act-early/media/pdfs/2025/10/cdc-milestone-checklists-ltsae-english-508.pdf"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "18 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0333",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Infant nutrition",
+   "subtopic": "Foods to avoid",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The parent of an 8-month-old plans to sweeten the baby's oatmeal with honey. Which response by the nurse is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Honey can cause botulism in children younger than 12 months.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Honey is fine if it is cooked into the food.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"A small amount of honey is safer than sugar.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Honey is safe once the baby has teeth.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC says honey given to children younger than 12 months may cause a severe food poisoning called botulism, and children younger than 24 months should not have added sugars.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC says honey given to children younger than 12 months may cause botulism.",
+    "o2": "The CDC caution is about age, under 12 months, not preparation.",
+    "o3": "CDC also says children younger than 24 months should not have added sugars; honey is not a safer swap.",
+    "o4": "Teeth do not change the risk; the CDC caution is about age."
+   },
+   "teaching_point": "No honey before the first birthday.",
+   "references": [
+    {
+     "source": "CDC, Infant and Toddler Nutrition: Foods and Drinks to Avoid or Limit (updated April 14, 2026)",
+     "detail": "Honey, cow's milk, juice and added sugars",
+     "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "12 months",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "24 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0334",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Infant nutrition",
+   "subtopic": "Foods to avoid",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse is teaching the parents of a 9-month-old about foods and drinks. Which instructions are consistent with CDC guidance?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Do not give cow's milk to drink before 12 months."
+     },
+     {
+      "id": "o2",
+      "text": "Do not give fruit juice before 12 months."
+     },
+     {
+      "id": "o3",
+      "text": "Do not give honey before 12 months."
+     },
+     {
+      "id": "o4",
+      "text": "Avoid foods and drinks with added sugars before 24 months."
+     },
+     {
+      "id": "o5",
+      "text": "Offer up to 4 ounces of 100% fruit juice each day now."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "CDC advises no cow's milk to drink, no fruit or vegetable juice and no honey before 12 months, and no added sugars before 24 months. The AAP limit of 4 ounces of 100% juice a day applies to children 1 through 3 years.",
+   "rationale_by_option": {
+    "o1": "Correct. Cow's milk before 12 months may put the baby at risk for intestinal bleeding and has too many proteins and minerals for the kidneys to handle easily.",
+    "o2": "Correct. Children younger than 12 months should not drink any fruit or vegetable juice.",
+    "o3": "Correct. Honey before 12 months may cause botulism.",
+    "o4": "Correct. Children younger than 24 months should not have added sugars.",
+    "o5": "The limit of 4 ounces of 100% juice a day is for ages 1 through 3; a 9-month-old should have no juice."
+   },
+   "teaching_point": "Under 1 year: no cow's milk, juice or honey; under 2: no added sugars.",
+   "references": [
+    {
+     "source": "CDC, Infant and Toddler Nutrition: Foods and Drinks to Avoid or Limit (updated April 14, 2026)",
+     "detail": "Honey, cow's milk, juice and added sugars",
+     "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "12 months",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "24 months",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "100%",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3 years",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 year",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0335",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Infant nutrition",
+   "subtopic": "Vitamin D",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A newborn will be fed only breast milk. Which instruction about vitamin D is consistent with CDC guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Give 400 international units of vitamin D each day, starting shortly after birth.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Vitamin D is not needed because breast milk has plenty.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Start vitamin D when the baby begins solid foods.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Give vitamin D only during the winter months.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC says infants who are breastfed or partially breastfed need a vitamin D supplement of 400 international units each day, starting shortly after birth. Infants drinking 32 ounces or more of formula a day do not need a supplement.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC: breastfed and partially breastfed infants need 400 international units of vitamin D each day, starting shortly after birth.",
+    "o2": "CDC recommends a supplement for breastfed infants.",
+    "o3": "The supplement starts shortly after birth, not with solid foods.",
+    "o4": "The recommendation is daily, not seasonal."
+   },
+   "teaching_point": "Breastfed infants: vitamin D 400 international units daily from shortly after birth.",
+   "references": [
+    {
+     "source": "CDC, Infant and Toddler Nutrition: Vitamin D (updated April 14, 2026)",
+     "detail": "400 international units daily for breastfed and partially breastfed infants",
+     "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "400 international units",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "32 ounces",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0336",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Child safety",
+   "subtopic": "Car seats",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The parent of a 2-year-old asks whether the child can now ride forward-facing. The child is below the height and weight limits of the rear-facing car seat. Which response is consistent with NHTSA guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Keep your child rear-facing until reaching the seat's top height or weight limit.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Children can face forward at age 2 no matter their size.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Your child can move to a booster seat now.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Your child can ride forward-facing in the front seat.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NHTSA says to keep a child rear-facing as long as possible, until the child reaches the top height or weight limit of the rear-facing car seat set by the manufacturer. Children ride in the back seat at least through age 12.",
+   "rationale_by_option": {
+    "o1": "Correct. NHTSA says to keep a child rear-facing as long as possible, until the top height or weight limit set by the seat's manufacturer.",
+    "o2": "The switch is based on reaching the seat's limits, not a birthday.",
+    "o3": "A booster seat comes after the child outgrows a forward-facing seat with a harness, not now. NHTSA's 8 to 12 age range is how long children stay in a booster until the seat belt fits, not when they start.",
+    "o4": "NHTSA recommends that children ride in the back seat at least through age 12."
+   },
+   "teaching_point": "Rear-facing until the seat's limits, not a birthday.",
+   "references": [
+    {
+     "source": "NHTSA, Car Seats and Booster Seats (2026 page)",
+     "detail": "Rear-facing, forward-facing, booster and seat belt stages",
+     "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "age 12",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0337",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Child safety",
+   "subtopic": "Car seats",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The parent of a 9-year-old who uses a booster seat asks when the child can use the seat belt alone.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "Keep the child in the booster seat until {s1}. The lap belt should lie snugly across {s2}. Children should ride in the back seat at least through age {s3}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "the child is big enough to fit the seat belt properly"
+      },
+      {
+       "id": "a2",
+       "text": "the child turns 10"
+      },
+      {
+       "id": "a3",
+       "text": "the child weighs 60 lb"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the upper thighs"
+      },
+      {
+       "id": "b2",
+       "text": "the stomach"
+      },
+      {
+       "id": "b3",
+       "text": "the lower ribs"
+      }
+     ],
+     "s3": [
+      {
+       "id": "c1",
+       "text": "8"
+      },
+      {
+       "id": "c2",
+       "text": "10"
+      },
+      {
+       "id": "c3",
+       "text": "12"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1",
+     "s3": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 3,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "NHTSA says to keep a child in a booster seat until the child is big enough to fit the seat belt properly. The lap belt lies snugly across the upper thighs, not the stomach, and the shoulder belt crosses the shoulder and chest, not the neck. Children ride in the back seat at least through age 12.",
+   "rationale_by_option": {
+    "a1": "Correct. NHTSA: keep the child in a booster seat until big enough to fit the seat belt properly.",
+    "a2": "NHTSA ties the change to seat belt fit, not a birthday.",
+    "a3": "NHTSA ties the change to seat belt fit, not a set weight.",
+    "b1": "Correct. The lap belt lies snugly across the upper thighs.",
+    "b2": "NHTSA says the lap belt must not lie across the stomach.",
+    "b3": "The lap belt belongs on the upper thighs, not the ribs.",
+    "c1": "Age 8 is too young; NHTSA says at least through age 12.",
+    "c2": "Age 10 is too young; NHTSA says at least through age 12.",
+    "c3": "Correct. NHTSA says to keep the child in the back seat at least through age 12."
+   },
+   "teaching_point": "Booster until the belt fits; back seat through age 12.",
+   "references": [
+    {
+     "source": "NHTSA, Car Seats and Booster Seats (2026 page)",
+     "detail": "Rear-facing, forward-facing, booster and seat belt stages",
+     "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "age 12",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0338",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Older adult health",
+   "subtopic": "Fall prevention",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "At an annual visit, a 72-year-old client who lives at home says, \"I haven't fallen, but I worry about falling.\" Which action should the nurse take next?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Evaluate the client's gait, strength and balance."
+     },
+     {
+      "id": "o2",
+      "text": "Reassure the client that no falls means no fall risk."
+     },
+     {
+      "id": "o3",
+      "text": "Rescreen for fall risk only after the client falls."
+     },
+     {
+      "id": "o4",
+      "text": "Advise the client to limit walking to prevent a fall."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC's STEADI screens community-dwelling adults 65 and older yearly with three key questions: Do you feel unsteady when standing or walking? Do you worry about falling? Have you fallen in the past year? A yes to any question means the client is at risk and should be assessed, including gait, strength and balance.",
+   "rationale_by_option": {
+    "o1": "Correct. In STEADI, a yes to any key screening question means the client is at risk, and the next step is assessment, including gait, strength and balance (for example, the Timed Up and Go, 30-Second Chair Stand or 4-Stage Balance Test).",
+    "o2": "A yes to worrying about falling means the client screens at risk, even without a fall.",
+    "o3": "STEADI screens adults 65 and older yearly; a positive screen is acted on now, not after a fall.",
+    "o4": "Limiting activity is not a STEADI intervention and can reduce strength."
+   },
+   "teaching_point": "Any yes on the three STEADI questions means assess further.",
+   "references": [
+    {
+     "source": "CDC STEADI, Preventing Falls in Older Patients: Pocket Guide (2019)",
+     "detail": "Three key screening questions; screen adults 65 and older yearly; gait, strength and balance tests",
+     "url": "https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "65 and older",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0339",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Older adult health",
+   "subtopic": "Fall prevention",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The nurse is screening a 68-year-old client for fall risk using CDC's STEADI. Which 3 questions are STEADI's key screening questions?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Have you fallen in the past year?"
+     },
+     {
+      "id": "o2",
+      "text": "Do you feel unsteady when standing or walking?"
+     },
+     {
+      "id": "o3",
+      "text": "Do you worry about falling?"
+     },
+     {
+      "id": "o4",
+      "text": "Do you live alone?"
+     },
+     {
+      "id": "o5",
+      "text": "Do you wear glasses?"
+     },
+     {
+      "id": "o6",
+      "text": "Do you have stairs in your home?"
+     },
+     {
+      "id": "o7",
+      "text": "Do you use a cane?"
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "STEADI screens adults 65 and older with three key questions: Have you fallen in the past year? Do you feel unsteady when standing or walking? Do you worry about falling? A yes to any question means the client is at risk.",
+   "rationale_by_option": {
+    "o1": "Correct. One of the three key questions.",
+    "o2": "Correct. One of the three key questions.",
+    "o3": "Correct. One of the three key questions.",
+    "o4": "Living alone is not one of the three key screening questions.",
+    "o5": "Vision may be assessed later, but it is not a key screening question.",
+    "o6": "Home hazards are assessed later, not in the three key questions.",
+    "o7": "Use of an assistive device is not one of the three key questions."
+   },
+   "teaching_point": "Fallen, unsteady, worried: the three STEADI questions.",
+   "references": [
+    {
+     "source": "CDC STEADI, Preventing Falls in Older Patients: Pocket Guide (2019)",
+     "detail": "Three key screening questions; screen adults 65 and older yearly; gait, strength and balance tests",
+     "url": "https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "65 and older",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0340",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Reproductive health",
+   "subtopic": "Contraception",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A 37-year-old client who smokes 20 cigarettes a day asks to start a combined oral contraceptive pill. Which response by the nurse is consistent with the 2024 US Medical Eligibility Criteria?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Combined pills are an unacceptable health risk for you; let's discuss other methods.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Combined pills are safe for you if you cut down to 15 cigarettes a day.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Combined pills are fine for you because you are under 40.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"A copper IUD is also off limits because you smoke.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The 2024 US MEC rates combined hormonal contraceptives category 4 (unacceptable health risk) for people aged 35 or older who smoke 15 or more cigarettes a day, and category 3 for fewer than 15 a day. The copper IUD and progestin-only pill are category 1 for both.",
+   "rationale_by_option": {
+    "o1": "Correct. For age 35 or older and smoking 15 or more cigarettes a day, combined hormonal contraception is category 4, an unacceptable health risk.",
+    "o2": "At age 35 or older, smoking fewer than 15 cigarettes a day is still category 3: risks usually outweigh advantages.",
+    "o3": "The age cutoff in the US MEC smoking rows is 35, not 40.",
+    "o4": "The copper IUD and progestin-only pill are category 1 (no restriction) for smokers 35 or older."
+   },
+   "teaching_point": "35 or older and smoking: no combined hormonal contraception.",
+   "references": [
+    {
+     "source": "CDC, U.S. Medical Eligibility Criteria for Contraceptive Use, 2024, summary chart",
+     "detail": "Combined hormonal contraceptives, age 35 or older and smoking; category definitions",
+     "url": "https://www.cdc.gov/contraception/hcp/usmec/summary-contraceptive.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "35 or older",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "15 or more cigarettes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "fewer than 15",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0341",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Prenatal care",
+   "subtopic": "Tobacco cessation",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A pregnant client who smokes says she wants to quit and asks for a nicotine patch. Which intervention does the USPSTF recommend for pregnant persons who smoke?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Behavioral counseling to quit smoking"
+     },
+     {
+      "id": "o2",
+      "text": "Switching to e-cigarettes during pregnancy"
+     },
+     {
+      "id": "o3",
+      "text": "Cutting down to a few cigarettes a day until birth"
+     },
+     {
+      "id": "o4",
+      "text": "Starting varenicline in the first trimester"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The USPSTF recommends behavioral interventions for tobacco cessation in pregnant persons. It found the evidence on pharmacotherapy and on e-cigarettes in pregnancy insufficient, so behavioral counseling is the recommended intervention; any medication question goes to the primary health care provider.",
+   "rationale_by_option": {
+    "o1": "Correct. The USPSTF recommends behavioral interventions for cessation in pregnant persons who use tobacco.",
+    "o2": "The USPSTF found the evidence on e-cigarettes for cessation insufficient, including in pregnancy.",
+    "o3": "Cutting down is not the recommended intervention; the goal is quitting with behavioral support.",
+    "o4": "The USPSTF found the evidence on pharmacotherapy in pregnancy insufficient, so medication is not the recommended intervention."
+   },
+   "teaching_point": "Pregnant and smoking: behavioral counseling first.",
+   "references": [
+    {
+     "source": "USPSTF, Tobacco Smoking Cessation in Adults, Including Pregnant Persons, final recommendation (January 19, 2021)",
+     "detail": "Behavioral counseling in pregnancy; pharmacotherapy evidence insufficient in pregnancy",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/document/RecommendationStatementFinal/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0342",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Adult health",
+   "subtopic": "Physical activity",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A 45-year-old client walks briskly for 20 minutes on 3 days a week and asks whether that meets the federal physical activity guidelines. Which response is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Adults need 150 to 300 minutes of moderate-intensity activity a week, plus muscle strengthening on 2 days.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Yes, 60 minutes a week meets the guideline for adults.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Adults need at least 60 minutes of vigorous activity every day.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Only muscle strengthening counts toward the guideline.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The Physical Activity Guidelines for Americans (2nd edition) call for adults to get at least 150 to 300 minutes of moderate-intensity aerobic activity a week and to do muscle-strengthening activity at least 2 days a week. The client's 60 minutes a week falls short.",
+   "rationale_by_option": {
+    "o1": "Correct. The guidelines call for 150 to 300 minutes of moderate-intensity aerobic activity a week and muscle-strengthening activity at least 2 days a week.",
+    "o2": "60 minutes a week is below the 150-minute minimum.",
+    "o3": "At least 60 minutes a day is the guideline for children and adolescents aged 6 to 17, not adults.",
+    "o4": "Aerobic activity is part of the guideline, along with muscle strengthening."
+   },
+   "teaching_point": "Adults: 150 to 300 minutes a week of moderate activity, plus strength work 2 days.",
+   "references": [
+    {
+     "source": "HHS, Physical Activity Guidelines for Americans, 2nd edition (Top 10 Things to Know, updated November 19, 2025)",
+     "detail": "Adults: 150 to 300 minutes of moderate-intensity aerobic activity a week; muscle strengthening 2 days a week",
+     "url": "https://odphp.health.gov/our-work/physical-activity/current-guidelines/top-10-things-know"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "150 to 300 minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "2 days",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "60 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0343",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Health screening",
+   "subtopic": "Osteoporosis screening",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which client should the nurse anticipate will be offered osteoporosis screening under the 2025 USPSTF recommendation?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A 66-year-old woman with no prior fractures"
+     },
+     {
+      "id": "o2",
+      "text": "A 70-year-old man with no risk factors"
+     },
+     {
+      "id": "o3",
+      "text": "A 40-year-old premenopausal woman with no risk factors"
+     },
+     {
+      "id": "o4",
+      "text": "A 30-year-old man who lifts weights"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "In 2025 the USPSTF recommended osteoporosis screening for women 65 and older and for postmenopausal women younger than 65 at increased risk. For men, the evidence was insufficient.",
+   "rationale_by_option": {
+    "o1": "Correct. The USPSTF recommends screening women 65 and older to prevent osteoporotic fractures.",
+    "o2": "For men, the USPSTF found the evidence insufficient (I statement), so routine screening is not the recommendation.",
+    "o3": "The recommendation covers women 65 and older and postmenopausal women under 65 at increased risk; this client is neither.",
+    "o4": "Young men are not in any USPSTF osteoporosis screening group."
+   },
+   "teaching_point": "Osteoporosis screening: women 65 and older, and younger postmenopausal women at increased risk.",
+   "references": [
+    {
+     "source": "USPSTF, Osteoporosis to Prevent Fractures: Screening, final recommendation (January 14, 2025)",
+     "detail": "Women 65 and older; younger postmenopausal women at increased risk; men insufficient evidence",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/document/final-recommendation-statement/osteoporosis-screening"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "65 and older",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "younger than 65",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  }
+ ]
+}
