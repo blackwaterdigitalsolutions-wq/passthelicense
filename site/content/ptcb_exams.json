@@ -706,7 +706,7 @@
    "agency": "South Dakota Board of Pharmacy",
    "official_page": "https://doh.sd.gov/licensing-and-records/boards/pharmacy/",
    "credential": "Pharmacy technician registration",
-   "national_cert": null,
+   "national_cert": "Not required for registration; current national certification can be used instead of CE hours at renewal",
    "requirements": "At least 16.",
    "renewal": "Every year, expiring October 31 (renew September 1 to October 31, no grace period); show 6 CE hours from the last 24 months or current national certification, and be employed in a South Dakota pharmacy",
    "fee": "$25 initial registration; $25 renewal",
