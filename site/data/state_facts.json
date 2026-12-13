@@ -685,7 +685,7 @@
       "dept": {"name": "Mississippi Insurance Department", "url": "https://www.mid.ms.gov/"},
       "summary": "Mississippi requires 20 hours of pre-licensing education per line, or 40 hours for life and health together. The passing score for life and health exams is 65 percent.",
       "facts": [
-        {"label": "Exam provider", "value": "Pearson VUE", "source": "Mississippi Insurance Department, How to Get a Mississippi Resident Insurance License", "url": "https://apps.mid.ms.gov/licensing/pdf/how-to-getMsInsLic.pdf"},
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Mississippi Insurance Department, Licensing Examinations", "url": "https://www.mid.ms.gov/mississippi-insurance-department/licensing/licensing-examinations/"},
         {"label": "Exam length", "value": "Combined life, accident and health: 150 minutes. Single line: 120 minutes.", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"},
         {"label": "Passing score", "value": "65 percent for life, accident and health, and the combined exam", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"},
         {"label": "Pre-licensing education", "value": "20 hours per line, or 40 hours for the combined life, accident and health exam", "source": "Pearson VUE, Mississippi Insurance Candidate Handbook (Jul 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122500.pdf"},
@@ -870,15 +870,15 @@
       "dept": {"name": "Delaware Department of Insurance", "url": "https://insurance.delaware.gov/"},
       "summary": "Delaware's insurance exams are given by Pearson VUE for $90. No pre-licensing education is required, and if you fail one part you retake only that part.",
       "facts": [
-        {"label": "Exam provider", "value": "Pearson VUE", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf"},
+        {"label": "Exam provider", "value": "Pearson VUE", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2025/06/ProducerLicenseLawsFAQ.pdf"},
         {"label": "Exam fee", "value": "$90", "source": "Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"},
-        {"label": "Pre-licensing education", "value": "Not required", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf"},
+        {"label": "Pre-licensing education", "value": "Not required", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2025/06/ProducerLicenseLawsFAQ.pdf"},
         {"label": "Retakes", "value": "Wait 24 hours. Retake only the part you failed, but pass both parts within one year or retake the whole exam.", "source": "Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"},
-        {"label": "License renewal", "value": "Every 2 years, by February 28 of even-numbered years", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf"},
+        {"label": "License renewal", "value": "Every 2 years, by February 28 of even-numbered years", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2025/06/ProducerLicenseLawsFAQ.pdf"},
         {"label": "Continuing education", "value": "24 credit hours each 2-year period, including 3 in ethics", "source": "Delaware Department of Insurance, Continuing Education FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/03/CE_FAQ.pdf"}
       ],
       "faqs": [
-        {"q": "Do I need a pre-licensing course in Delaware?", "a": "No. Delaware does not require pre-licensing education for a resident or non-resident producer license.", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2024/08/ProducerLicenseLawsFAQ.pdf"},
+        {"q": "Do I need a pre-licensing course in Delaware?", "a": "No. Delaware does not require pre-licensing education for a resident or non-resident producer license.", "source": "Delaware Department of Insurance, Producer License Laws FAQ", "url": "https://insurance.delaware.gov/wp-content/uploads/sites/15/2025/06/ProducerLicenseLawsFAQ.pdf"},
         {"q": "If I fail part of the Delaware exam, what do I retake?", "a": "Only the part you failed, within one year of passing the first part. Otherwise you retake the whole exam.", "source": "Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"},
         {"q": "How much does the Delaware insurance exam cost?", "a": "$90.", "source": "Pearson VUE, Delaware Insurance Candidate Handbook (Jun 2025)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"}
       ]
