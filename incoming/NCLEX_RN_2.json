@@ -2471,18 +2471,18 @@
       "ui_constraints": {
         "select": 1
       },
-      "rationale_overall": "A sentinel event is a patient safety event that reaches a patient and results in death, permanent harm, or severe temporary harm and intervention required to sustain life.",
+      "rationale_overall": "A sentinel event is a patient safety event that reaches a client and results in death, severe harm or permanent harm.",
       "rationale_by_option": {
         "o1": "The event caused no harm, so it is not a sentinel event.",
         "o2": "Correct. The event reached the client and resulted in death, which meets the sentinel event definition.",
         "o3": "This is a near miss that did not reach the client.",
         "o4": "No injury occurred, so the event does not meet the definition."
       },
-      "teaching_point": "Sentinel event: reaches the client and causes death, permanent harm, or severe temporary harm needing life-sustaining intervention.",
+      "teaching_point": "Sentinel event: reaches the client and causes death, severe harm or permanent harm.",
       "references": [
         {
           "source": "The Joint Commission, Sentinel Event Policy and Procedures (read 2026-12-13)",
-          "detail": "Definition of a sentinel event: a patient safety event that reaches a patient and results in death, permanent harm, or severe temporary harm and intervention required to sustain life",
+          "detail": "Definition of a sentinel event: a patient safety event that reaches a patient and results in death, permanent harm or severe harm (wording summarized; see the policy for the full outcome criteria)",
           "url": "https://jointcommission.org/sentinel_event_policy_and_procedures"
         }
       ],
