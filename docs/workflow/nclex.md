@@ -348,6 +348,31 @@ Tests:
 - `scripts/test_ngn_score.cjs` (fast fixture) holds NCSBN's worked examples (docs/nclex-research.md section 4).
 - `scripts/test_nclex.py` checks that a perfect answer to every fixture item scores its `max_points`.
 
+#### Item screens (#1565)
+
+`site/src/ngn-render.js` draws one item and collects the response in the shape above:
+`PTL_NGN_RENDER.mount(el, item, {onChange})` returns `response()`, `ready()` (the scoring library's answer
+rule) and `check()` (scores, locks the item and shows the practice feedback: points out of max, the scoring
+rule, a line per row / column / drop-down when there is more than one, the overall rationale, a rationale for
+every option, the teaching point and the sources). Set 1 covers `mc`, `sata`, `select_n`, `matrix_mc`,
+`matrix_mr`, `dropdown_cloze`, `dropdown_table`, `dropdown_rationale`, `highlight_text` and
+`highlight_table`; set 2 (#1566) and the older formats (#1567) add the rest.
+
+- Accessibility: native radios, checkboxes and selects in a fieldset or a table with header cells, so Tab,
+  Space and the arrow keys work as the browser does them. Each matrix control is named "row: column", each
+  drop-down "Drop-down N of M", each highlight part is a toggle button (`aria-pressed`). Select N refuses the
+  pick past N and says why in a live region. Check answer uses `aria-disabled`, so it stays focusable and
+  says what is missing; after Check, focus moves to the feedback. Right and wrong are shown in words as well
+  as colour.
+- Item text is set with `textContent`, never parsed as HTML.
+- Pages load it by including `data-ngn` in the body (build.py adds `ngn-score.js` and `ngn-render.js`;
+  `data-ngn` also counts as a practice tool for ad placement).
+- Preview: `ngn-preview.html` (hidden: noindex, not in the sitemap, unlinked, no ads) shows the sample items
+  in `site/content/ngn_preview.json`, one practice card each. They are screen fixtures only, not bank
+  content; the build checks them with the item schema. The NCLEX section (#1604) replaces the page.
+- Tests: `scripts/test_ngn_preview_browser.cjs` (browser regressions) answers every sample by mouse and
+  keyboard and checks the answer rules, scores, rationales, locking, control names and a 360px phone width.
+
 #### Case studies
 
 `case_id`, `exam`, `title`, `setting`, `client_summary`, `client_need_tags`, `references`, `status`,

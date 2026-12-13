@@ -1,0 +1,898 @@
+{
+ "note": "Sample items for the hidden NCLEX screen preview page (#1565). Not exam content, not in the bank.",
+ "items": [
+  {
+   "item_id": "RN-9901",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fall prevention",
+   "subtopic": "",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client is at high risk for falls. Which action should the nurse take?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Place the bed in its lowest position with the wheels locked."
+     },
+     {
+      "id": "o2",
+      "text": "Raise all four side rails."
+     },
+     {
+      "id": "o3",
+      "text": "Apply a vest restraint at night."
+     },
+     {
+      "id": "o4",
+      "text": "Turn off all the lights so the client can sleep."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Fall prevention starts with the environment: a low, locked bed and a clear, lit path.",
+   "rationale_by_option": {
+    "o1": "A low, locked bed shortens any fall and keeps the bed from rolling when the client gets up.",
+    "o2": "Four raised rails act as a restraint and clients climb over them, which raises the fall risk.",
+    "o3": "Restraints are a last resort that need an order; they do not prevent falls and cause injuries.",
+    "o4": "Darkness raises the fall risk; a night light helps the client see the way to the bathroom."
+   },
+   "teaching_point": "Restraints and four raised rails are not fall prevention.",
+   "references": [
+    {
+     "source": "OpenStax, Fundamentals of Nursing",
+     "detail": "safety and oxygenation chapters",
+     "url": "https://openstax.org/details/books/fundamentals-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9902",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetes",
+   "subtopic": "",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client with diabetes says, \"I feel strange.\" Which findings are consistent with hypoglycemia?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Shakiness"
+     },
+     {
+      "id": "o2",
+      "text": "Sweating"
+     },
+     {
+      "id": "o3",
+      "text": "Fruity breath odor"
+     },
+     {
+      "id": "o4",
+      "text": "Confusion"
+     },
+     {
+      "id": "o5",
+      "text": "Frequent urination"
+     },
+     {
+      "id": "o6",
+      "text": "Rapid heart rate"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Hypoglycemia causes adrenergic signs (shaking, sweating, fast heart rate) and brain signs (confusion).",
+   "rationale_by_option": {
+    "o1": "Low blood glucose triggers an adrenergic response that causes tremor.",
+    "o2": "Diaphoresis is part of the same adrenergic response.",
+    "o3": "A fruity breath odor comes from ketones in diabetic ketoacidosis, a high glucose state.",
+    "o4": "The brain depends on glucose, so low levels cause confusion.",
+    "o5": "Frequent urination is osmotic diuresis from high glucose.",
+    "o6": "Tachycardia is part of the adrenergic response."
+   },
+   "teaching_point": "Think adrenergic and neuroglycopenic signs for a low; thirst, urination and ketones for a high.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "endocrine and fluid balance chapters",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9903",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Oxygenation",
+   "subtopic": "",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The nurse is assessing a client for hypoxia. Which 2 findings are early signs of hypoxia?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Restlessness"
+     },
+     {
+      "id": "o2",
+      "text": "Cyanosis of the lips"
+     },
+     {
+      "id": "o3",
+      "text": "Increased heart rate"
+     },
+     {
+      "id": "o4",
+      "text": "Bradycardia"
+     },
+     {
+      "id": "o5",
+      "text": "Clubbing of the fingers"
+     },
+     {
+      "id": "o6",
+      "text": "Barrel chest"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Early hypoxia shows as restlessness, anxiety and a fast heart and breathing rate.",
+   "rationale_by_option": {
+    "o1": "Restlessness and anxiety are early signs as the brain senses a lack of oxygen.",
+    "o2": "Cyanosis is a late sign.",
+    "o3": "Tachycardia is an early compensating response.",
+    "o4": "Bradycardia is a late sign as the heart tires.",
+    "o5": "Clubbing comes from long-term low oxygen, not acute hypoxia.",
+    "o6": "A barrel chest is a chronic change from long-term air trapping."
+   },
+   "teaching_point": "Cyanosis and bradycardia are late signs; do not wait for them.",
+   "references": [
+    {
+     "source": "OpenStax, Fundamentals of Nursing",
+     "detail": "safety and oxygenation chapters",
+     "url": "https://openstax.org/details/books/fundamentals-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9904",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Infection control",
+   "subtopic": "",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse is assigning rooms. For each infection, choose the precautions to use.",
+   "instructions": "Choose one option in each row.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Pulmonary tuberculosis"
+     },
+     {
+      "id": "r2",
+      "text": "Influenza"
+     },
+     {
+      "id": "r3",
+      "text": "Clostridioides difficile infection"
+     },
+     {
+      "id": "r4",
+      "text": "Measles"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Airborne"
+     },
+     {
+      "id": "c2",
+      "text": "Droplet"
+     },
+     {
+      "id": "c3",
+      "text": "Contact"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Match each organism to how it spreads.",
+   "rationale_by_option": {
+    "r1": "Tuberculosis spreads by small airborne particles: airborne precautions.",
+    "r2": "Influenza spreads by large respiratory droplets: droplet precautions.",
+    "r3": "C. difficile spreads by touch and contaminated surfaces: contact precautions.",
+    "r4": "Measles spreads by small airborne particles: airborne precautions."
+   },
+   "teaching_point": "Airborne: measles, chickenpox, tuberculosis.",
+   "references": [
+    {
+     "source": "CDC, Guideline for Isolation Precautions",
+     "detail": "transmission-based precautions",
+     "url": "https://www.cdc.gov/infection-control/hcp/isolation-precautions/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9905",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetes",
+   "subtopic": "",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "matrix_mr",
+   "is_trend": false,
+   "stem": "For each column, mark the findings consistent with that condition.",
+   "instructions": "Each column has at least one answer. A finding may fit more than one column.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Sweating"
+     },
+     {
+      "id": "r2",
+      "text": "Frequent urination"
+     },
+     {
+      "id": "r3",
+      "text": "Shakiness"
+     },
+     {
+      "id": "r4",
+      "text": "Increased thirst"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Hypoglycemia"
+     },
+     {
+      "id": "c2",
+      "text": "Hyperglycemia"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "c1": [
+      "r1",
+      "r3"
+     ],
+     "c2": [
+      "r2",
+      "r4"
+     ]
+    }
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "column",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_per_column": 1
+   },
+   "rationale_overall": "Low glucose: adrenergic signs. High glucose: the three Ps.",
+   "rationale_by_option": {
+    "r1": "Sweating is an adrenergic sign of a low glucose.",
+    "r2": "Frequent urination is osmotic diuresis from a high glucose.",
+    "r3": "Shakiness is an adrenergic sign of a low glucose.",
+    "r4": "Thirst follows the fluid loss of a high glucose."
+   },
+   "teaching_point": "Polyuria, polydipsia, polyphagia point to a high.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "endocrine and fluid balance chapters",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9906",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Infection control",
+   "subtopic": "",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose from the drop-down lists.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "For a client with suspected pulmonary tuberculosis, the nurse arranges {s1} and wears {s2} when entering the room.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "an airborne infection isolation room"
+      },
+      {
+       "id": "a2",
+       "text": "a private room with the door open"
+      },
+      {
+       "id": "a3",
+       "text": "a semi-private room"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "a fit-tested N95 respirator"
+      },
+      {
+       "id": "b2",
+       "text": "a surgical mask"
+      },
+      {
+       "id": "b3",
+       "text": "a gown only"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Airborne precautions: a negative-pressure room and a respirator.",
+   "rationale_by_option": {
+    "a1": "An airborne infection isolation room keeps the air from reaching the hall.",
+    "a2": "An open door lets airborne particles out.",
+    "a3": "Sharing a room exposes the roommate.",
+    "b1": "A fit-tested N95 respirator filters airborne particles.",
+    "b2": "A surgical mask does not seal and does not protect the wearer from airborne particles.",
+    "b3": "A gown does nothing against an airborne organism."
+   },
+   "teaching_point": "Respirator for staff; surgical mask for the client when transported.",
+   "references": [
+    {
+     "source": "CDC, Guideline for Isolation Precautions",
+     "detail": "transmission-based precautions",
+     "url": "https://www.cdc.gov/infection-control/hcp/isolation-precautions/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9907",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid balance",
+   "subtopic": "",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "dropdown_table",
+   "is_trend": false,
+   "stem": "For each finding, choose the fluid balance problem it suggests.",
+   "instructions": "Choose from the drop-down list in each row.",
+   "exhibit_refs": [],
+   "layout": {
+    "table": {
+     "columns": [
+      "Finding",
+      "Suggests"
+     ],
+     "rows": [
+      [
+       "Bounding pulse and crackles in the lungs",
+       "{s1}"
+      ],
+      [
+       "Dry mucous membranes and dark urine",
+       "{s2}"
+      ]
+     ]
+    },
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "fluid volume excess"
+      },
+      {
+       "id": "a2",
+       "text": "fluid volume deficit"
+      },
+      {
+       "id": "a3",
+       "text": "no fluid imbalance"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "fluid volume excess"
+      },
+      {
+       "id": "b2",
+       "text": "fluid volume deficit"
+      },
+      {
+       "id": "b3",
+       "text": "no fluid imbalance"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Excess: bounding pulse, crackles, edema. Deficit: dry membranes, dark urine, weak pulse.",
+   "rationale_by_option": {
+    "a1": "Extra volume fills the vessels and backs fluid into the lungs.",
+    "a2": "A deficit gives a weak, thready pulse.",
+    "a3": "Crackles and a bounding pulse are not normal findings.",
+    "b1": "Excess volume dilutes the urine.",
+    "b2": "Too little fluid dries the mucosa and concentrates the urine.",
+    "b3": "Dry membranes and dark urine are not normal."
+   },
+   "teaching_point": "Pair each finding with the volume it signals.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "endocrine and fluid balance chapters",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9908",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Aspiration",
+   "subtopic": "",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose from the drop-down lists.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "aspiration"
+      },
+      {
+       "id": "a2",
+       "text": "a pressure injury"
+      },
+      {
+       "id": "a3",
+       "text": "urinary retention"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "coughing while drinking thin liquids"
+      },
+      {
+       "id": "b2",
+       "text": "a reddened area over the sacrum"
+      },
+      {
+       "id": "b3",
+       "text": "an empty bladder on scan"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Both parts must match: the risk and the finding that shows it.",
+   "rationale_by_option": {
+    "a1": "Coughing with thin liquids is a sign of a swallowing problem, which leads to aspiration.",
+    "a2": "Pressure injury risk is not what the swallowing finding shows.",
+    "a3": "Nothing in the findings points to retention.",
+    "b1": "Coughing while drinking shows that liquid is entering the airway.",
+    "b2": "A reddened sacrum points to pressure injury, not the risk the sentence names.",
+    "b3": "An empty bladder argues against retention."
+   },
+   "teaching_point": "In a rationale item, a point needs both drop-downs right.",
+   "references": [
+    {
+     "source": "OpenStax, Fundamentals of Nursing",
+     "detail": "safety and oxygenation chapters",
+     "url": "https://openstax.org/details/books/fundamentals-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9909",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurological assessment",
+   "subtopic": "",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "Highlight the findings that require immediate follow-up.",
+   "instructions": "Click or tap the findings to highlight them.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0800: Client admitted after a fall at home."
+     },
+     {
+      "id": "h1",
+      "text": "Alert and oriented to person only."
+     },
+     {
+      "id": "h2",
+      "text": "Skin warm and dry."
+     },
+     {
+      "id": "h3",
+      "text": "New weakness of the right arm."
+     },
+     {
+      "id": "h4",
+      "text": "Lungs clear."
+     },
+     {
+      "id": "h5",
+      "text": "Speech slurred, per family this is new."
+     },
+     {
+      "id": "h6",
+      "text": "Ate all of breakfast."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h3",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "New neurological changes need immediate follow-up.",
+   "rationale_by_option": {
+    "h1": "Confusion after a fall can mean a head injury or a stroke.",
+    "h2": "Warm, dry skin is expected.",
+    "h3": "New one-sided weakness is a stroke sign.",
+    "h4": "Clear lungs are expected.",
+    "h5": "New slurred speech is a stroke sign.",
+    "h6": "Eating well is reassuring."
+   },
+   "teaching_point": "Sudden one-sided weakness or slurred speech: act now.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "endocrine and fluid balance chapters",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9910",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Vital signs",
+   "subtopic": "",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "highlight_table",
+   "is_trend": false,
+   "stem": "Highlight the vital sign that requires follow-up first.",
+   "instructions": "Click or tap a row to highlight it.",
+   "exhibit_refs": [],
+   "layout": {
+    "columns": [
+     "Vital sign",
+     "Result"
+    ],
+    "rows": [
+     {
+      "id": "r1",
+      "cells": [
+       "Temperature",
+       "98.8 F"
+      ]
+     },
+     {
+      "id": "r2",
+      "cells": [
+       "Pulse",
+       "84/min"
+      ]
+     },
+     {
+      "id": "r3",
+      "cells": [
+       "Respirations",
+       "18/min"
+      ]
+     },
+     {
+      "id": "r4",
+      "cells": [
+       "Blood pressure",
+       "124/78 mm Hg"
+      ]
+     },
+     {
+      "id": "r5",
+      "cells": [
+       "Oxygen saturation",
+       "86% on room air"
+      ]
+     },
+     {
+      "id": "r6",
+      "cells": [
+       "Pain",
+       "2 of 10"
+      ]
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "r5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Airway and breathing come before the other findings.",
+   "rationale_by_option": {
+    "r1": "The temperature is in the expected range.",
+    "r2": "The pulse is in the expected range.",
+    "r3": "The respiratory rate is in the expected range.",
+    "r4": "The blood pressure is in the expected range.",
+    "r5": "The oxygen saturation is low on room air and needs follow-up first.",
+    "r6": "Mild pain can be managed after oxygenation."
+   },
+   "teaching_point": "Low oxygen saturation outranks mild pain.",
+   "references": [
+    {
+     "source": "OpenStax, Fundamentals of Nursing",
+     "detail": "safety and oxygenation chapters",
+     "url": "https://openstax.org/details/books/fundamentals-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  }
+ ]
+}

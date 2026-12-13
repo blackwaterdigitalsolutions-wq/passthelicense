@@ -16,6 +16,7 @@ from state_applicability import validate as validate_applicability, coverage as 
 import lastmod
 import guide_format
 import fields as field_registry
+import ngn_items
 import flashcards
 import glossary
 import guide_thumbs
@@ -55,9 +56,9 @@ _AD_SLOT_RE = re.compile(r'<div class="ad-slot" data-ad="([a-z0-9-]+)"></div>')
 # never puts a slot above a practice tool or inside an <article> (the printed cheat sheet, the guide body,
 # which places its own), and never two slots back to back.
 AD_FREE = {'contact.html', 'privacy.html', 'terms.html', 'disclaimer.html', 'progress.html', 'resources.html',
-           '404.html', 'offline.html'}
+           '404.html', 'offline.html', 'ngn-preview.html'}
 AD_TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'data-sample', 'data-plan-form',
-            'data-state-pick')  # any <form> also counts as a tool (_tool_end), so new tools are covered without a listing
+            'data-state-pick', 'data-ngn')  # any <form> also counts as a tool (_tool_end), so new tools are covered without a listing
 AD_GAP = 3000     # visible characters between slots: about one 280px unit per 1.5 phone screens keeps mobile ad
                   # density well under the Better Ads 30% line (Chrome filters every ad on sites over it)
 AD_END_GAP = 700  # text after the last slot that earns one more above the footer
@@ -836,6 +837,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/guides-hub.js"></script>\n'
     if 'data-glossary' in body:  # search, exam filter and the A-Z / By topic switch (issue #467)
         qjs += f'<script defer src="{p}assets/glossary.js"></script>\n'
+    if 'data-ngn' in body:  # NCLEX item screens (#1565): the scoring library, then the renderer
+        qjs += f'<script defer src="{p}assets/ngn-score.js"></script>\n<script defer src="{p}assets/ngn-render.js"></script>\n'
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
         qjs += f'<script defer src="{p}assets/flashcards.js"></script>\n'
     if 'data-quiz' in body:  # flashcard terms in explanations and a flashcards line on the results (issue #468), live exams only
@@ -3495,6 +3498,26 @@ FILES['resources.html'] = page('resources.html', 'Recommended Licensing Exam Cou
     'Courses we recommend for insurance and securities licensing exams, with a plain-language affiliate disclosure.',
     _res_body, '', [crumb_schema([('resources.html', 'Recommended courses')])], noindex='resources.html' in HIDDEN_PAGES)
 
+# NCLEX item screen preview (#1565): the sample items in site/content/ngn_preview.json, one practice card each.
+# Hidden (noindex, out of the sitemap, unlinked, no ads) until the NCLEX section (#1604) replaces it.
+NGN_PREVIEW = 'ngn-preview.html'
+HIDDEN_PAGES.add(NGN_PREVIEW)
+with open(os.path.join(CONTENT, 'ngn_preview.json'), encoding='utf-8') as _fh:
+    _ngn_prev = json.load(_fh)
+for _it in _ngn_prev['items']:
+    _errs = ngn_items.check_item(_it)[0] + ngn_items.check_numbers(_it)
+    if _errs: raise SystemExit('ngn_preview.json: ' + '; '.join(_errs))
+_ngn_json = json.dumps({'items': _ngn_prev['items']}, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
+_ngn_body = ('<div class="wrap single-column"><div class="page-head">' + crumbs('', [(None, 'NCLEX item preview')]) +
+    '<h1>NCLEX item screen preview</h1>'
+    '<p class="lede">Sample items for checking the NCLEX item screens. They are not exam content and are not in '
+    'the question bank. Answer an item, then choose Check answer to see the score and rationales.</p></div>'
+    '<div class="ngn-list" data-ngn="ngn-preview-data"></div>'
+    f'<script type="application/json" id="ngn-preview-data">{_ngn_json}</script></div>')
+FILES[NGN_PREVIEW] = page(NGN_PREVIEW, 'NCLEX Item Screen Preview | Pass the License',
+    'Sample items for checking the NCLEX item screens: multiple choice, SATA, matrix, drop-down and highlight items.',
+    _ngn_body, '', None, noindex=True)
+
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
 for _slug in (GUIDE_FAILED, GUIDE_RETAKE, TAX_GUIDE, *(c[0] for c in COMPARE_GUIDES)):  # never link a guide page that was not built (issue #211)
@@ -3549,6 +3572,11 @@ with open(os.path.join(SRC, 'guides-hub.js'), encoding='utf-8') as _fh:  # guide
     _gh_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'guides-hub.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_gh_src))
+for _ngn_js in ('ngn-score.js', 'ngn-render.js'):  # NCLEX scoring library (#1564) and item screens (#1565)
+    with open(os.path.join(SRC, _ngn_js), encoding='utf-8') as _fh:
+        _ngn_src = _fh.read()
+    with open(os.path.join(DIST, 'assets', _ngn_js), 'w', encoding='utf-8') as _fh:
+        _fh.write(jsmin.minify(_ngn_src))
 with open(os.path.join(SRC, 'planner.js'), encoding='utf-8') as _fh:  # study plan generator (issue #848)
     _pl_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'planner.js'), 'w', encoding='utf-8') as _fh:
