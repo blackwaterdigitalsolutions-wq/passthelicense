@@ -232,9 +232,11 @@ class Schema(Tmp):
                                (dict(guideline_flags=['DAILYMED:Lasix']), 'guideline_flags'),
                                (dict(references=[{'source': 'X', 'url': 'http://x'}]), 'each reference'),
                                (dict(integrated_process=['Nursing Process'], exam='PN', item_id='PN-0001',
-                                     client_need='CC'), 'integrated_process')):
+                                     client_need='CC'), 'integrated_process'),
+                               (dict(body_system='heart'), 'body_system')):
             bad = dict(copy.deepcopy(mc), **change)
             self.assertTrue(any(needle in e for e in self.errs([bad])), (change, self.errs([bad])))
+        self.assertEqual(self.errs([dict(copy.deepcopy(mc), body_system='cardiovascular')]), [], 'body_system is optional')
 
     def test_ngn_ids_and_trend(self):
         bow, trend = ngn_items_for()

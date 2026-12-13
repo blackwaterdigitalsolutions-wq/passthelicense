@@ -8,6 +8,8 @@
  * gives the points for each step.
  *
  * Usage:  PTL_NGN_CASE.mount(el, caseStudy, items, {onDone: function (results) {...}})
+ * Simulation mode (#1569): opts.sim = true scores each item silently on Next (no feedback, no results table),
+ * opts.onStep(result) hears each scored step, and opts.startStep with opts.priorResults resumes a saved case.
  * Needs ngn-score.js and ngn-render.js first. Text is set with textContent only. ES5.
  *
  * The client record tab bar follows the ARIA tabs pattern: one Tab stop, arrow keys / Home / End move between
@@ -73,7 +75,9 @@
     var items = [];
     for (i = 0; i < (caseStudy.item_ids || []).length; i++) if (byId[caseStudy.item_ids[i]]) items.push(byId[caseStudy.item_ids[i]]);
     var base = 'ngn-case-' + safeId(caseStudy.case_id);
-    var step = 0, view = null, results = [], selected = null;
+    var sim = !!opts.sim, S = root.PTL_NGN_SCORE;
+    var step = Math.max(0, Math.min((opts.startStep | 0), items.length - 1)), view = null, selected = null;
+    var results = (opts.priorResults || []).slice(0, step);
 
     var wrap = el('section', {className: 'ngn-case', 'aria-labelledby': base + '-title', 'data-case': caseStudy.case_id});
     var head = el('div', {className: 'ngn-case-head'});
@@ -98,7 +102,7 @@
     var itemHost = el('div', {className: 'ngn-case-item'});
     var live = el('p', {className: 'sr-only', 'aria-live': 'polite'});
     var actions = el('div', {className: 'ngn-actions'});
-    var checkBtn = el('button', {type: 'button', className: 'btn ngn-check', 'aria-disabled': 'true'}, 'Check answer');
+    var checkBtn = el('button', {type: 'button', className: 'btn ngn-check', 'aria-disabled': 'true'}, sim ? 'Next' : 'Check answer');
     var nextBtn = el('button', {type: 'button', className: 'btn go ngn-next', hidden: true}, 'Next item');
     var need = el('p', {className: 'ngn-need'});
     add(actions, checkBtn, nextBtn, need);
@@ -176,6 +180,7 @@
       itemHost.textContent = '';
       view = R.mount(itemHost, it, {onChange: gate});
       checkBtn.hidden = false;
+      if (sim) checkBtn.textContent = step + 1 < items.length ? 'Next' : 'Finish case';
       nextBtn.hidden = true;
       gate();
       live.textContent = fresh.length ? 'New information in the client record: ' + fresh.join(', ') + '.' : '';
@@ -184,9 +189,16 @@
 
     checkBtn.addEventListener('click', function () {
       if (checkBtn.getAttribute('aria-disabled') === 'true') { need.textContent = view.ready().message; return; }
-      var res = view.check();
+      var res = sim ? S.score(items[step], view.response()) : view.check();
       results[step] = {item_id: items[step].item_id, step: step + 1, ncjmm_function: items[step].ncjmm_function,
                        item_type: items[step].item_type, points: res.points, max: res.max};
+      if (opts.onStep) opts.onStep(results[step]);
+      if (sim) {
+        if (step + 1 < items.length) { step++; drawStep(true); return; }
+        checkBtn.setAttribute('aria-disabled', 'true');
+        if (opts.onDone) opts.onDone(summary());
+        return;
+      }
       checkBtn.hidden = true;
       nextBtn.hidden = false;
       nextBtn.textContent = step + 1 < items.length ? 'Next item' : 'See results';
@@ -220,10 +232,15 @@
           add(el('div', {className: 'ngn-scroll', role: 'region', tabindex: '0', 'aria-label': 'Case results'}), tbl));
       resultsBox.hidden = false;
       resultsBox.focus();
-      if (opts.onDone) opts.onDone({points: total, max: max, steps: results.slice()});
+      if (opts.onDone) opts.onDone(summary());
+    }
+    function summary() {
+      var t = 0, m = 0;
+      for (var j = 0; j < results.length; j++) { t += results[j].points; m += results[j].max; }
+      return {points: t, max: m, steps: results.slice()};
     }
 
-    drawStep(false);
+    drawStep(!!opts.focus);
     return {
       step: function () { return step; },
       results: function () { return results.slice(); },

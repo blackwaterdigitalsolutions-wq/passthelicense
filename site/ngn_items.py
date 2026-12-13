@@ -102,7 +102,16 @@ ITEM_KEYS = ('item_id', 'exam', 'case_id', 'case_step', 'ncjmm_function', 'clien
              'exhibit_refs', 'layout', 'key', 'scoring_model', 'scoring_unit', 'max_points', 'ui_constraints',
              'rationale_overall', 'rationale_by_option', 'teaching_point', 'references', 'number_sources',
              'status', 'author_id', 'checked_by', 'checked_date', 'guideline_flags')
-ITEM_OPTIONAL = ('exhibit',)
+ITEM_OPTIONAL = ('exhibit', 'body_system')
+# Optional body system tag (#1569): lets topic quizzes filter by system. Leave it out when no one system fits
+# (delegation, ethics, infection control).
+BODY_SYSTEMS = {
+    'cardiovascular': 'Cardiovascular', 'respiratory': 'Respiratory', 'neurological': 'Neurological',
+    'gastrointestinal': 'Gastrointestinal', 'renal_urinary': 'Renal and urinary', 'endocrine': 'Endocrine',
+    'musculoskeletal': 'Musculoskeletal', 'integumentary': 'Integumentary',
+    'hematologic_immune': 'Hematologic and immune', 'reproductive': 'Reproductive and maternity',
+    'sensory': 'Eyes, ears and senses', 'mental_health': 'Mental health',
+}
 CASE_KEYS = ('case_id', 'exam', 'title', 'setting', 'client_summary', 'client_need_tags', 'tabs', 'item_ids',
              'references', 'status', 'author_id', 'checked_by', 'checked_date', 'guideline_flags')
 
@@ -570,6 +579,8 @@ def check_item(it):
     ip = it['integrated_process']
     if not isinstance(ip, list) or not ip or not set(ip) <= set(PROCESSES[exam]):
         errs.append(f'{tag}: integrated_process must list 1+ of {", ".join(PROCESSES[exam])}')
+    if 'body_system' in it and it['body_system'] not in BODY_SYSTEMS:
+        errs.append(f'{tag}: body_system, when given, is one of {", ".join(BODY_SYSTEMS)}')
     if not _str(it['topic']) or not isinstance(it['subtopic'], str):
         errs.append(f'{tag}: topic is required and subtopic is text (may be empty)')
     d = it['difficulty']

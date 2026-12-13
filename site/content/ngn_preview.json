@@ -154,7 +154,8 @@
    "author_id": "claude",
    "checked_by": "",
    "checked_date": "",
-   "guideline_flags": []
+   "guideline_flags": [],
+   "body_system": "endocrine"
   },
   {
    "item_id": "RN-9903",
@@ -238,7 +239,8 @@
    "author_id": "claude",
    "checked_by": "",
    "checked_date": "",
-   "guideline_flags": []
+   "guideline_flags": [],
+   "body_system": "respiratory"
   },
   {
    "item_id": "RN-9904",
@@ -416,7 +418,8 @@
    "author_id": "claude",
    "checked_by": "",
    "checked_date": "",
-   "guideline_flags": []
+   "guideline_flags": [],
+   "body_system": "endocrine"
   },
   {
    "item_id": "RN-9906",
@@ -788,7 +791,8 @@
    "author_id": "claude",
    "checked_by": "",
    "checked_date": "",
-   "guideline_flags": []
+   "guideline_flags": [],
+   "body_system": "neurological"
   },
   {
    "item_id": "RN-9910",
@@ -1099,7 +1103,8 @@
    "author_id": "claude",
    "checked_by": "",
    "checked_date": "",
-   "guideline_flags": []
+   "guideline_flags": [],
+   "body_system": "cardiovascular"
   },
   {
    "item_id": "RN-9913",
@@ -1544,7 +1549,8 @@
    "author_id": "claude",
    "checked_by": "",
    "checked_date": "",
-   "guideline_flags": []
+   "guideline_flags": [],
+   "body_system": "cardiovascular"
   },
   {
    "item_id": "RN-NGN-9902",
