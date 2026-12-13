@@ -116,21 +116,23 @@
           "version": 1,
           "entries": [
             {
-              "time": "0600",
               "table": {
                 "columns": [
                   "Test",
-                  "Result",
+                  "Admission (Day 1, 0830)",
+                  "Day 2, 0600",
                   "Reference range"
                 ],
                 "rows": [
                   [
                     "Potassium",
+                    "4.1 mEq/L",
                     "3.2 mEq/L",
                     "3.5-5.0 mEq/L"
                   ],
                   [
                     "Sodium",
+                    "139 mEq/L",
                     "138 mEq/L",
                     "136-145 mEq/L"
                   ]
@@ -155,9 +157,9 @@
           "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
         },
         {
-          "source": "DailyMed, Furosemide Tablets (FDA label)",
-          "detail": "Warnings and Precautions (fluid and electrolyte depletion, hypokalemia)",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f56d6f6-a5ea-4171-9e24-d2fdb11a65f8"
+          "source": "DailyMed, Furosemide Injection, USP (FDA label)",
+          "detail": "Warnings (fluid and electrolyte depletion); Precautions (hypokalemia, laboratory tests)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2e3c748-28ce-4c50-a182-721912919840"
         }
       ],
       "status": "draft",
@@ -236,7 +238,7 @@
             },
             {
               "time": "1400",
-              "text": "Oxygen running at a high flow rate after a visitor adjusted it. Client is drowsy and hard to keep awake."
+              "text": "Oxygen running at a high flow rate after a visitor adjusted it. Client is drowsy and hard to keep awake. Wheezes still heard in all lung fields, unchanged from 1000."
             }
           ]
         },
@@ -312,7 +314,7 @@
           "entries": [
             {
               "time": "0900",
-              "text": "Daughter says the client has been confused since yesterday. Cough with rust-colored sputum. Pain on the right side of the chest when breathing deeply. Crackles in the right lower lobe."
+              "text": "Daughter says the client has been confused since yesterday. Productive cough. Pain on the right side of the chest when breathing deeply. Crackles in the right lower lobe. Daughter is at the bedside. Client lives in her own home."
             }
           ]
         },
@@ -423,7 +425,7 @@
           "entries": [
             {
               "time": "0900",
-              "text": "Daughter says the client has been confused since yesterday. Cough with rust-colored sputum. Right-sided chest pain with deep breaths. Crackles in the right lower lobe."
+              "text": "Daughter says the client has been confused since yesterday. Productive cough. Right-sided chest pain with deep breaths. Crackles in the right lower lobe."
             },
             {
               "time": "0800",
@@ -472,7 +474,7 @@
           "entries": [
             {
               "time": "2100",
-              "text": "Client reports pressure in the center of the chest that spreads to the left arm, started while walking to the bathroom. Diaphoretic and nauseated. States, \"It feels like something heavy is sitting on my chest.\" Client took sildenafil yesterday afternoon."
+              "text": "Client reports pressure in the center of the chest that spreads to the left arm, started while walking to the bathroom and has not eased with rest. Was watching television before getting up. Diaphoretic and nauseated. States, \"It feels like something heavy is sitting on my chest.\" Client took sildenafil this afternoon."
             }
           ]
         },
@@ -546,6 +548,11 @@
           "source": "DailyMed, Nitroglycerin Sublingual Tablets (FDA label)",
           "detail": "Dosage and Administration; Contraindications (PDE-5 inhibitors); Warnings (hypotension)",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+        },
+        {
+          "source": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes (JACC 2025;85:2135-2237)",
+          "detail": "Section 4.2 Analgesics, Table 6 footnote: avoid nitrates within 24 h of sildenafil or vardenafil, 48 h of tadalafil",
+          "url": "https://doi.org/10.1016/j.jacc.2024.11.009"
         }
       ],
       "status": "draft",
@@ -574,7 +581,7 @@
           "entries": [
             {
               "time": "0700",
-              "text": "Client reports pain in the left calf. Left lower leg red, warm and more swollen than the right. Client has stayed in bed most of the time since surgery."
+              "text": "Client reports pain in the left calf. Left lower leg red, warm and more swollen than the right. Client has stayed in bed most of the time since surgery. Client asks for the newspaper."
             }
           ]
         },
@@ -677,7 +684,7 @@
           "entries": [
             {
               "time": "1500",
-              "text": "Client is sitting upright, wheezing, and speaking in short phrases. Used rescue inhaler twice at home without relief. Chest tightness. Anxious."
+              "text": "Client is sitting upright, wheezing, and speaking in short phrases. Used rescue inhaler twice at home without relief. Chest tightness. Anxious. Lives with a roommate. Likes to run."
             }
           ]
         },
@@ -759,7 +766,7 @@
       "exam": "RN",
       "title": "Pneumonia with sepsis",
       "setting": "Medical-surgical unit",
-      "client_summary": "A 66-year-old client admitted with pneumonia becomes more unwell overnight.",
+      "client_summary": "A 58-year-old client admitted with pneumonia becomes more unwell overnight.",
       "client_need_tags": [
         "PA"
       ],
@@ -770,7 +777,7 @@
           "entries": [
             {
               "time": "0300",
-              "text": "Client is restless and confused. Skin is cool and mottled on the knees. Urine output low over the last few hours."
+              "text": "Admitted with pneumonia. Client is restless and confused. Skin is cool and mottled on the knees. Urine output low over the last few hours. Daughter visited earlier in the evening. Client likes the window open."
             }
           ]
         },
@@ -1480,9 +1487,9 @@
       "teaching_point": "Diuretic: watch output, potassium and fluid status.",
       "references": [
         {
-          "source": "DailyMed, Furosemide Tablets (FDA label)",
-          "detail": "Warnings and Precautions (fluid and electrolyte depletion, hypokalemia)",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f56d6f6-a5ea-4171-9e24-d2fdb11a65f8"
+          "source": "DailyMed, Furosemide Injection, USP (FDA label)",
+          "detail": "Warnings (fluid and electrolyte depletion); Precautions (hypokalemia, laboratory tests)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2e3c748-28ce-4c50-a182-721912919840"
         },
         {
           "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
@@ -1516,7 +1523,7 @@
       "bloom_level": "analyze",
       "item_type": "matrix_mc",
       "is_trend": false,
-      "stem": "At 1600 and the next morning, the nurse evaluates the client. For each finding, specify whether it shows improvement, no change or decline.",
+      "stem": "At 1600 on Day 1 and at 0600 on Day 2, the nurse evaluates the client. For each finding, specify whether it shows improvement, no change or decline.",
       "instructions": "For each row, select one.",
       "exhibit_refs": [
         {
@@ -1548,7 +1555,7 @@
           },
           {
             "id": "r4",
-            "text": "Morning potassium below the reference range"
+            "text": "Potassium on Day 2 compared with admission"
           }
         ],
         "columns": [
@@ -1580,12 +1587,12 @@
       "ui_constraints": {
         "one_per_row": true
       },
-      "rationale_overall": "The fluid overload is improving, but the low potassium is a new problem caused by the diuretic.",
+      "rationale_overall": "The fluid overload is improving, but potassium has fallen from a normal admission value to below the reference range after IV diuresis.",
       "rationale_by_option": {
         "r1": "Improved from the admission findings.",
         "r2": "Improved: fewer crackles than at admission.",
         "r3": "Improved: now within the prescribed range.",
-        "r4": "Declined: potassium is now low, a known effect of loop diuretics that needs reporting."
+        "r4": "Declined: potassium fell from 4.1 on admission to 3.2, below the reference range. The furosemide label warns that hypokalemia may develop, especially with brisk diuresis, so this needs reporting."
       },
       "teaching_point": "Evaluate both the condition and the treatment's side effects.",
       "references": [
@@ -1595,9 +1602,9 @@
           "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
         },
         {
-          "source": "DailyMed, Furosemide Tablets (FDA label)",
-          "detail": "Warnings and Precautions (fluid and electrolyte depletion, hypokalemia)",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f56d6f6-a5ea-4171-9e24-d2fdb11a65f8"
+          "source": "DailyMed, Furosemide Injection, USP (FDA label)",
+          "detail": "Warnings (fluid and electrolyte depletion); Precautions (hypokalemia, laboratory tests)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2e3c748-28ce-4c50-a182-721912919840"
         }
       ],
       "number_sources": [],
@@ -1845,7 +1852,7 @@
           "s2": [
             {
               "id": "b1",
-              "text": "the client relying on a hypoxic drive to breathe"
+              "text": "chronic carbon dioxide retention from severe COPD"
             },
             {
               "id": "b2",
@@ -1876,21 +1883,26 @@
       "ui_constraints": {
         "fill_all": true
       },
-      "rationale_overall": "Clients with COPD rely on a hypoxic drive, so high-flow oxygen can cause carbon dioxide retention. Oxygen is titrated to the prescribed target.",
+      "rationale_overall": "Clients with severe COPD who retain carbon dioxide are at risk of oxygen-induced hypercapnia, mainly from worsening ventilation-perfusion matching and the Haldane effect, with a smaller part from reduced breathing. Oxygen is titrated to the prescribed target.",
       "rationale_by_option": {
-        "a1": "Correct. High-flow oxygen can lower the respiratory rate and raise carbon dioxide in clients with COPD.",
+        "a1": "Correct. Uncontrolled high-flow oxygen can raise carbon dioxide in clients with severe COPD.",
         "a2": "No data suggest fluid overload.",
         "a3": "No data suggest low glucose.",
-        "b1": "Correct. Clients with COPD rely on a hypoxic drive.",
+        "b1": "Correct. Chronic carbon dioxide retention marks the clients most at risk of oxygen-induced hypercapnia.",
         "b2": "Cough does not explain the oxygen risk.",
         "b3": "Age alone does not explain the risk."
       },
-      "teaching_point": "Titrate oxygen to the target; do not overshoot.",
+      "teaching_point": "Titrate oxygen to the target; uncontrolled high-flow oxygen can raise carbon dioxide in COPD.",
       "references": [
         {
           "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
           "detail": "6.6 COPD",
           "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+        },
+        {
+          "source": "Abdo WF, Heunks LMA. Oxygen-induced hypercapnia in COPD: myths and facts. Crit Care. 2012;16(5):323",
+          "detail": "Pathophysiology: ventilation-perfusion mismatch, Haldane effect, minute ventilation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682248/"
         }
       ],
       "number_sources": [],
@@ -2050,9 +2062,9 @@
       "ui_constraints": {
         "select": 1
       },
-      "rationale_overall": "High-flow oxygen in COPD can cause decreased respiratory rate and carbon dioxide retention, and new drowsiness must be reported.",
+      "rationale_overall": "Uncontrolled high-flow oxygen in severe COPD can cause carbon dioxide retention with drowsiness and slowed breathing, so the flow goes back to the prescribed titration and the change is reported.",
       "rationale_by_option": {
-        "o1": "Correct. Excess oxygen can lower the respiratory drive and raise carbon dioxide; return to the prescribed range and monitor closely, then report.",
+        "o1": "Correct. Excess oxygen can raise carbon dioxide; return to the prescribed range, monitor closely, then report.",
         "o2": "A high saturation with drowsiness and slow breathing is a warning sign, not reassurance.",
         "o3": "The nebulizer does not fix the oxygen problem.",
         "o4": "Waiting is unsafe with a falling level of consciousness."
@@ -2063,6 +2075,11 @@
           "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
           "detail": "6.6 COPD",
           "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+        },
+        {
+          "source": "Abdo WF, Heunks LMA. Oxygen-induced hypercapnia in COPD: myths and facts. Crit Care. 2012;16(5):323",
+          "detail": "Pathophysiology: ventilation-perfusion mismatch, Haldane effect, minute ventilation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682248/"
         }
       ],
       "number_sources": [],
@@ -2154,7 +2171,7 @@
       "rationale_by_option": {
         "r1": "Declined: new drowsiness can mean carbon dioxide retention.",
         "r2": "Declined: the rate is now slow.",
-        "r3": "No change: no new lung data were documented at 1400.",
+        "r3": "No change: wheezes are still heard in all lung fields, the same as at 1000.",
         "r4": "Declined: the flow is above the prescribed titration."
       },
       "teaching_point": "A high saturation is not always good news in COPD.",
@@ -2209,7 +2226,7 @@
           },
           {
             "id": "h2",
-            "text": "Cough with rust-colored sputum."
+            "text": "Productive cough."
           },
           {
             "id": "h3",
@@ -2393,7 +2410,7 @@
         }
       ],
       "layout": {
-        "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+        "text": "The client's priority problem is {s1} as evidenced by {s2}.",
         "slots": {
           "s1": [
             {
@@ -2783,7 +2800,11 @@
           },
           {
             "id": "h3",
-            "text": "Started while walking."
+            "text": "Started while walking to the bathroom."
+          },
+          {
+            "id": "h7",
+            "text": "Has not eased with rest."
           },
           {
             "id": "h4",
@@ -2795,7 +2816,7 @@
           },
           {
             "id": "h6",
-            "text": "Client is watching television."
+            "text": "Was watching television before getting up."
           }
         ]
       },
@@ -2803,9 +2824,9 @@
         "correct": [
           "h1",
           "h2",
-          "h3",
           "h4",
-          "h5"
+          "h5",
+          "h7"
         ]
       },
       "scoring_model": "plus_minus",
@@ -2814,16 +2835,17 @@
       "ui_constraints": {
         "min_select": 1
       },
-      "rationale_overall": "Chest pressure, radiation to the arm, diaphoresis and nausea are symptoms of MI.",
+      "rationale_overall": "Chest pressure, pain spreading to the arm, diaphoresis, nausea and pain that does not ease with rest suggest acute coronary syndrome. Pain brought on by activity alone is typical of stable angina.",
       "rationale_by_option": {
         "h1": "Correct.",
         "h2": "Correct. Radiating pain is typical.",
-        "h3": "Correct. Angina is often brought on by activity.",
+        "h3": "Not keyed: pain triggered by exertion is typical of stable angina. ACS may occur at rest or with minimal exertion, so the onset alone does not point to ACS.",
         "h4": "Correct. Diaphoresis is a symptom of MI.",
         "h5": "Correct. Nausea can occur.",
-        "h6": "Not a clinical finding."
+        "h6": "Not a clinical finding.",
+        "h7": "Correct. ACS pain may improve with rest but does not completely resolve."
       },
-      "teaching_point": "Know the symptoms, including nausea and sweating.",
+      "teaching_point": "Pain that does not go away with rest, plus sweating and nausea, points to ACS rather than stable angina.",
       "references": [
         {
           "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
@@ -2873,7 +2895,7 @@
         "rows": [
           {
             "id": "r1",
-            "text": "Took sildenafil yesterday"
+            "text": "Took sildenafil this afternoon"
           },
           {
             "id": "r2",
@@ -2908,9 +2930,9 @@
       "ui_constraints": {
         "one_per_row": true
       },
-      "rationale_overall": "The FDA label contraindicates nitroglycerin with PDE-5 inhibitors such as sildenafil.",
+      "rationale_overall": "The FDA label contraindicates nitroglycerin with PDE-5 inhibitors such as sildenafil, and the 2025 ACS guideline says to avoid nitrates within 24 hours of sildenafil.",
       "rationale_by_option": {
-        "r1": "Concern: nitroglycerin is contraindicated with PDE-5 inhibitors such as sildenafil because of severe hypotension.",
+        "r1": "Concern: sildenafil taken this afternoon is within the 24-hour window in which the 2025 ACS guideline says to avoid nitrates, because of severe hypotension.",
         "r2": "Not a concern: the blood pressure is not low.",
         "r3": "Not a nitroglycerin contraindication on the label."
       },
@@ -2920,9 +2942,21 @@
           "source": "DailyMed, Nitroglycerin Sublingual Tablets (FDA label)",
           "detail": "Dosage and Administration; Contraindications (PDE-5 inhibitors); Warnings (hypotension)",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+        },
+        {
+          "source": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes (JACC 2025;85:2135-2237)",
+          "detail": "Section 4.2 Analgesics, Table 6 footnote: avoid nitrates within 24 h of sildenafil or vardenafil, 48 h of tadalafil",
+          "url": "https://doi.org/10.1016/j.jacc.2024.11.009"
         }
       ],
-      "number_sources": [],
+      "number_sources": [
+        {
+          "value": "24 hours",
+          "refs": [
+            1
+          ]
+        }
+      ],
       "status": "draft",
       "author_id": "claude",
       "checked_by": "",
@@ -2976,7 +3010,7 @@
           "s2": [
             {
               "id": "b1",
-              "text": "recent sildenafil use"
+              "text": "sildenafil taken this afternoon"
             },
             {
               "id": "b2",
@@ -3007,12 +3041,12 @@
       "ui_constraints": {
         "fill_all": true
       },
-      "rationale_overall": "Concomitant use of nitroglycerin and PDE-5 inhibitors can cause severe hypotension, syncope or myocardial ischemia.",
+      "rationale_overall": "Nitroglycerin given within 24 hours of sildenafil can cause severe hypotension, syncope or myocardial ischemia.",
       "rationale_by_option": {
         "a1": "Correct.",
         "a2": "No data.",
         "a3": "No data.",
-        "b1": "Correct. PDE-5 inhibitors plus nitroglycerin can cause severe hypotension.",
+        "b1": "Correct. Sildenafil taken this afternoon is within the 24-hour window in which nitrates should be avoided.",
         "b2": "Nausea does not create this risk.",
         "b3": "Not clinical."
       },
@@ -3022,9 +3056,21 @@
           "source": "DailyMed, Nitroglycerin Sublingual Tablets (FDA label)",
           "detail": "Dosage and Administration; Contraindications (PDE-5 inhibitors); Warnings (hypotension)",
           "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+        },
+        {
+          "source": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes (JACC 2025;85:2135-2237)",
+          "detail": "Section 4.2 Analgesics, Table 6 footnote: avoid nitrates within 24 h of sildenafil or vardenafil, 48 h of tadalafil",
+          "url": "https://doi.org/10.1016/j.jacc.2024.11.009"
         }
       ],
-      "number_sources": [],
+      "number_sources": [
+        {
+          "value": "24 hours",
+          "refs": [
+            1
+          ]
+        }
+      ],
       "status": "draft",
       "author_id": "claude",
       "checked_by": "",
@@ -3102,7 +3148,7 @@
         "o2": "Correct.",
         "o3": "Correct. Aspirin reduces clot formation.",
         "o4": "Correct.",
-        "o5": "Activity brought on the pain; the client should rest."
+        "o5": "The pain began with activity and has not eased; the client should rest in bed."
       },
       "teaching_point": "ECG, provider, aspirin; flag sildenafil.",
       "references": [
@@ -3520,7 +3566,7 @@
         }
       ],
       "layout": {
-        "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+        "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
         "slots": {
           "s1": [
             {
@@ -4155,9 +4201,13 @@
       "bloom_level": "analyze",
       "item_type": "sata",
       "is_trend": false,
-      "stem": "At 1500, which interventions are appropriate?",
+      "stem": "At 1545, which interventions are appropriate?",
       "instructions": "Select all that apply.",
       "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        },
         {
           "tab": "Orders",
           "version": 1
@@ -4201,15 +4251,15 @@
       "ui_constraints": {
         "min_select": 1
       },
-      "rationale_overall": "Upright or tripod positioning, oxygen, quick-relief bronchodilators and corticosteroids are priority interventions.",
+      "rationale_overall": "A silent chest, drowsiness and cyanosis mean status asthmaticus. While help is on the way, the client stays upright and receives oxygen, the quick-relief bronchodilator and the corticosteroid as prescribed.",
       "rationale_by_option": {
         "o1": "Correct.",
         "o2": "Correct.",
         "o3": "Correct.",
         "o4": "Correct.",
-        "o5": "Upright positioning eases breathing."
+        "o5": "Lying flat makes breathing harder; upright positioning helps lung expansion."
       },
-      "teaching_point": "Upright, oxygen, bronchodilator, steroid.",
+      "teaching_point": "Status asthmaticus: upright, oxygen, bronchodilator, steroid, and get help immediately.",
       "references": [
         {
           "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
@@ -4514,7 +4564,7 @@
       "bloom_level": "analyze",
       "item_type": "matrix_mc",
       "is_trend": false,
-      "stem": "For each finding, specify whether it is a concern for sepsis-induced hypoperfusion.",
+      "stem": "For each finding, specify whether it is a concern for sepsis or septic shock.",
       "instructions": "For each row, select one.",
       "exhibit_refs": [
         {
@@ -4574,11 +4624,11 @@
       "ui_constraints": {
         "one_per_row": true
       },
-      "rationale_overall": "Elevated lactate, low MAP and fever with infection signal possible septic shock.",
+      "rationale_overall": "An elevated lactate and a MAP below the ordered target suggest hypoperfusion, and a rising fever in a client with pneumonia signals worsening infection. Together they raise concern for septic shock.",
       "rationale_by_option": {
         "r1": "Concern: the guideline uses lactate to assess hypoperfusion.",
-        "r2": "Concern: the order targets a MAP of at least 65.",
-        "r3": "Concern: rising fever with infection.",
+        "r2": "Concern: the MAP of 61 is below the ordered target of 65, and the guideline recommends an initial MAP target of 65 mm Hg in septic shock.",
+        "r3": "Concern: a rising fever in a client with pneumonia signals worsening infection (sepsis). Fever itself is not a sign of hypoperfusion.",
         "r4": "Not clinical."
       },
       "teaching_point": "Lactate and MAP guide sepsis care.",
@@ -4589,7 +4639,14 @@
           "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
         }
       ],
-      "number_sources": [],
+      "number_sources": [
+        {
+          "value": "65 mm Hg",
+          "refs": [
+            0
+          ]
+        }
+      ],
       "status": "draft",
       "author_id": "claude",
       "checked_by": "",
@@ -4865,9 +4922,9 @@
       "ui_constraints": {
         "select": 2
       },
-      "rationale_overall": "Norepinephrine is the first-line vasopressor; the provider is told about the response to fluids.",
+      "rationale_overall": "For this adult under 65, the guideline recommends an initial MAP target of 65 mm Hg and norepinephrine as the first-line vasopressor; the provider is told about the response to fluids.",
       "rationale_by_option": {
-        "o1": "Correct. Norepinephrine is the first-line vasopressor in the guideline.",
+        "o1": "Correct. The MAP is still below the ordered target of 65, and norepinephrine is the first-line vasopressor in the guideline.",
         "o2": "Correct.",
         "o3": "Unsafe.",
         "o4": "Antibiotics must not be delayed.",
@@ -4882,7 +4939,14 @@
           "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
         }
       ],
-      "number_sources": [],
+      "number_sources": [
+        {
+          "value": "65 mm Hg",
+          "refs": [
+            0
+          ]
+        }
+      ],
       "status": "draft",
       "author_id": "claude",
       "checked_by": "",
@@ -4959,9 +5023,9 @@
       "ui_constraints": {
         "one_per_row": true
       },
-      "rationale_overall": "MAP at target, falling lactate and better mental status show improving perfusion.",
+      "rationale_overall": "A MAP of 68, within about 5 mm Hg of the 65 target, a falling lactate and better mental status show improving perfusion.",
       "rationale_by_option": {
-        "r1": "Improved: now at the ordered target.",
+        "r1": "Improved: 68 is in a reasonable range around the target of 65 (the guideline says within about 5 mm Hg).",
         "r2": "Improved: trending down.",
         "r3": "Improved."
       },
@@ -4973,7 +5037,20 @@
           "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
         }
       ],
-      "number_sources": [],
+      "number_sources": [
+        {
+          "value": "65 mm Hg",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "value": "5 mm Hg",
+          "refs": [
+            0
+          ]
+        }
+      ],
       "status": "draft",
       "author_id": "claude",
       "checked_by": "",
@@ -5120,7 +5197,7 @@
           },
           {
             "id": "r2",
-            "text": "1400: higher BP with blurred vision, arm weakness and difficulty speaking"
+            "text": "A very high BP with new weakness in one arm and difficulty speaking"
           },
           {
             "id": "r3",
@@ -5154,7 +5231,7 @@
       "rationale_overall": "Under the 2025 AHA/ACC guideline, very high readings without symptoms or acute target organ damage are severe hypertension; with symptoms such as chest pain, shortness of breath, back pain, numbness, weakness, vision change or difficulty speaking, it is a hypertensive emergency.",
       "rationale_by_option": {
         "r1": "Severe hypertension: very high without acute organ damage.",
-        "r2": "Hypertensive emergency: very high with signs of acute organ damage.",
+        "r2": "Hypertensive emergency: AHA lists weakness and difficulty speaking among the symptoms that, with a very high reading, call for emergency care.",
         "r3": "Hypertensive emergency: AHA lists chest pain and shortness of breath among the symptoms that, with a very high reading, call for emergency care."
       },
       "teaching_point": "Organ damage changes the category.",
@@ -5445,19 +5522,19 @@
       "ui_constraints": {
         "select": 1
       },
-      "rationale_overall": "A hypertensive emergency needs urgent escalation; the 2025 guideline recommends ICU-level monitoring and IV therapy.",
+      "rationale_overall": "At 1400 a very high BP with new arm weakness and difficulty speaking means a hypertensive emergency with a possible acute stroke. The nurse escalates immediately and stays with the client; the provider directs stroke evaluation and blood pressure treatment.",
       "rationale_by_option": {
         "o1": "Delay is unsafe.",
-        "o2": "Correct. A hypertensive emergency needs urgent escalation; the guideline recommends ICU admission for monitoring and IV therapy as needed.",
+        "o2": "Correct. New arm weakness and difficulty speaking with a very high reading need emergency care now; the provider decides on stroke evaluation and treatment.",
         "o3": "No medication without an order.",
         "o4": "Teaching waits."
       },
-      "teaching_point": "Emergency: escalate now.",
+      "teaching_point": "Very high BP plus new neuro signs: escalate now and stay with the client.",
       "references": [
         {
-          "source": "2025 AHA/ACC High Blood Pressure Guideline, section 6.2 (Guideline Central)",
-          "detail": "Hypertensive emergencies and severe hypertension",
-          "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
+          "source": "AHA, What Is High Blood Pressure (2025 guideline patient sheet)",
+          "detail": "Severe hypertension and hypertensive emergency definitions",
+          "url": "https://cpr.heart.org/-/media/files/health-topics/answers-by-heart/what-is-high-blood-pressure.pdf?la=en"
         }
       ],
       "number_sources": [],
