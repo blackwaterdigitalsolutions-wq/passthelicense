@@ -419,7 +419,7 @@
         "content_items": 52,
         "case_studies": 3,
         "pretest": 15,
-        "passing_score": "Pass/fail by computerized adaptive testing (passing standard 0.00 logits)",
+        "passing_score": "Pass/fail by computerized adaptive testing; there is no set percentage to pass",
         "vendor": "NCSBN (delivered by Pearson VUE)"
       },
       "source_url": "https://www.nclex.com/test-plans.page",
@@ -477,7 +477,7 @@
         "content_items": 52,
         "case_studies": 3,
         "pretest": 15,
-        "passing_score": "Pass/fail by computerized adaptive testing (passing standard -0.18 logits)",
+        "passing_score": "Pass/fail by computerized adaptive testing; there is no set percentage to pass",
         "vendor": "NCSBN (delivered by Pearson VUE)"
       },
       "source_url": "https://www.nclex.com/test-plans.page",
