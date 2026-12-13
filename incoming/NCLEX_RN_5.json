@@ -283,19 +283,19 @@
    "ui_constraints": {
     "select": 1
    },
-   "rationale_overall": "The NIMH ASQ nurse script starts by asking any visitor to step out of the room for a few minutes, so the client is screened in private.",
+   "rationale_overall": "The NIMH ASQ Toolkit says that, for all patients, any other visitors in the room should be asked to leave during screening, so the client is screened in private.",
    "rationale_by_option": {
-    "o1": "Correct. The NIMH nurse script has the nurse ask visitors to step out so the screening happens in private.",
+    "o1": "Correct. NIMH says visitors in the room should be asked to leave so the screening happens in private.",
     "o2": "The questions are asked of the client.",
     "o3": "The screen is done privately, not skipped.",
-    "o4": "The script calls for privacy, not just a quiet voice."
+    "o4": "The toolkit calls for visitors to leave, not just a quiet voice."
    },
    "teaching_point": "Screen for suicide risk in private.",
    "references": [
     {
-     "source": "NIMH ASQ Toolkit, Nurse Script, adult emergency department (2020)",
-     "detail": "Screen in private; ask visitors to step out",
-     "url": "https://ftp.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/adult-ed/nurse_script_ed_adult_asq_nimh_toolkit.pdf"
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) Toolkit",
+     "detail": "Using the Toolkit: for all patients, other visitors in the room should be asked to leave during screening",
+     "url": "https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials"
     }
    ],
    "number_sources": [],
@@ -2605,7 +2605,7 @@
    "bloom_level": "apply",
    "item_type": "mc",
    "is_trend": false,
-   "stem": "A client who is alert and able to communicate has named her daughter as her health care proxy. The daughter asks the nurse to change the client's treatment plan. Which response is accurate?",
+   "stem": "A client who is alert and able to communicate has named her daughter as her health care proxy. The proxy document says the daughter's authority begins only if the client cannot make or communicate her own decisions. The daughter asks the nurse to change the client's treatment plan. Which response is accurate?",
    "instructions": "",
    "exhibit_refs": [],
    "layout": {
@@ -2637,14 +2637,14 @@
    "ui_constraints": {
     "select": 1
    },
-   "rationale_overall": "NIA explains that advance directives go into effect only if a person cannot communicate their own wishes. A health care proxy makes decisions only when the person cannot make or communicate them.",
+   "rationale_overall": "Under this client's document, the proxy's authority begins only if she cannot make or communicate her own decisions. NIA explains that advance directives go into effect when a person cannot communicate their own wishes. When the proxy's authority starts depends on state law and the document, so the nurse follows what the document says.",
    "rationale_by_option": {
-    "o1": "Correct. NIA says advance directives go into effect only if the person cannot communicate their own wishes; the proxy decides when the person cannot.",
-    "o2": "The proxy acts only when the client cannot make or communicate decisions.",
-    "o3": "The proxy makes health care decisions while the person is alive but unable to communicate.",
-    "o4": "A proxy does not override a client who can communicate."
+    "o1": "Correct. Her document gives the daughter authority only if the client cannot make or communicate decisions; she can now, so she decides.",
+    "o2": "This document starts the proxy's authority only if the client cannot make or communicate decisions.",
+    "o3": "A proxy makes health care decisions while the person is alive but unable to make or communicate them.",
+    "o4": "Under this document the proxy does not decide for a client who can make and communicate her own decisions."
    },
-   "teaching_point": "A proxy acts only when the client cannot speak for themselves.",
+   "teaching_point": "Check when the proxy document says authority begins; often it is only when the client cannot speak for themselves.",
    "references": [
     {
      "source": "NIA, Advance Care Planning: Advance Directives for Health Care (reviewed October 31, 2022)",
