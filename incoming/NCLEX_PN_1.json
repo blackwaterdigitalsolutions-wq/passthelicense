@@ -5153,6 +5153,272 @@
       "guideline_flags": [
         "NCSBN_2026_PLAN"
       ]
+    },
+    {
+      "item_id": "PN-0067",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Teaching and Learning"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Advance directives",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each statement, specify which document it describes.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "States which treatments the person wants or refuses if incapacitated"
+          },
+          {
+            "id": "r2",
+            "text": "Names an agent to make health care decisions"
+          },
+          {
+            "id": "r3",
+            "text": "Covers decisions about money and property"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Living will"
+          },
+          {
+            "id": "c2",
+            "text": "Durable power of attorney for health care"
+          },
+          {
+            "id": "c3",
+            "text": "Financial power of attorney"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c3"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "A living will states treatment wishes, a durable power of attorney for health care names a decision maker, and a financial power of attorney is a separate document for money matters.",
+      "rationale_by_option": {
+        "r1": "Living will: states treatment wishes if incapacitated.",
+        "r2": "Durable power of attorney for health care: names an agent and an alternate.",
+        "r3": "Financial power of attorney: a separate document; a health care power of attorney does not manage finances."
+      },
+      "teaching_point": "Wishes, decision maker, money: three different documents.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "5.6 Other Legal Issues (informed consent, capacity, advance directives)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/5-6-other-legal-issues/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0068",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Clinical Problem-solving Process"
+      ],
+      "topic": "Establishing priorities",
+      "subtopic": "CURE hierarchy",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each resident need, specify the CURE level.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "New chest pain"
+          },
+          {
+            "id": "r2",
+            "text": "Needs the bathroom right away and is at risk of falls"
+          },
+          {
+            "id": "r3",
+            "text": "Scheduled morning care"
+          },
+          {
+            "id": "r4",
+            "text": "Asks for nail polish"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Critical"
+          },
+          {
+            "id": "c2",
+            "text": "Urgent"
+          },
+          {
+            "id": "c3",
+            "text": "Routine"
+          },
+          {
+            "id": "c4",
+            "text": "Extra"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c3",
+          "r4": "c4"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "CURE sorts needs into critical, urgent, routine and extras.",
+      "rationale_by_option": {
+        "r1": "Critical: needs immediate action.",
+        "r2": "Urgent: a significant safety risk.",
+        "r3": "Routine: typical daily care.",
+        "r4": "Extra: a comfort measure done when time allows."
+      },
+      "teaching_point": "Critical, urgent, routine, extras.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "PN-0069",
+      "exam": "PN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "CC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Legal and ethical",
+      "subtopic": "Confidentiality",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "select_n",
+      "is_trend": false,
+      "stem": "Which 2 actions protect client confidentiality or privacy?",
+      "instructions": "Select 2.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Remind a coworker not to discuss a client in the cafeteria"
+          },
+          {
+            "id": "o2",
+            "text": "Close the curtain before helping a resident change"
+          },
+          {
+            "id": "o3",
+            "text": "Share a resident's diagnosis with a curious visitor"
+          },
+          {
+            "id": "o4",
+            "text": "Leave the medication cart screen open while away"
+          },
+          {
+            "id": "o5",
+            "text": "Post a photo of a resident on social media with permission from a coworker"
+          },
+          {
+            "id": "o6",
+            "text": "Read a friend's record out of concern"
+          }
+        ],
+        "select": 2
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2"
+        ]
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "option",
+      "max_points": 2,
+      "ui_constraints": {
+        "select": 2
+      },
+      "rationale_overall": "The test plan includes maintaining confidentiality, intervening when staff actions affect it, following rules for accessing records, and providing for privacy needs.",
+      "rationale_by_option": {
+        "o1": "Correct. Intervening when staff actions affect confidentiality.",
+        "o2": "Correct. Providing for privacy needs.",
+        "o3": "Sharing a diagnosis with a visitor breaks confidentiality.",
+        "o4": "An open screen risks disclosure.",
+        "o5": "A coworker cannot give permission to post a resident's photo.",
+        "o6": "Records are accessed only for care."
+      },
+      "teaching_point": "Protect both information and privacy.",
+      "references": [
+        {
+          "source": "NCSBN, 2026 NCLEX-PN Test Plan",
+          "detail": "Coordinated Care activity statements (assignments/delegation, client rights, confidentiality, continuity of care, informed consent, legal rights and responsibilities, referral, resource management)",
+          "url": "https://www.nclex.com/files/2026_pn_test-plan.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
     }
   ]
 }
