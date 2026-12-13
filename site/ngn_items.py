@@ -356,12 +356,16 @@ def _check_type(it, errs, tag):
             errs.append(f'{tag}: layout needs image (a site/src/q-img file name), alt text and 2+ regions')
             return None
         for r in regions:
-            c = r.get('coords') if isinstance(r, dict) else None
+            if not isinstance(r, dict) or not _str(r.get('label')):
+                errs.append(f'{tag}: each region needs a label: where it is on the image, in words (its name for '
+                            'keyboard and screen reader users; never the answer itself)')
+                return None
+            c = r.get('coords')
             n = {'rect': 4, 'circle': 3}.get(r.get('shape')) if isinstance(r, dict) else None
             if (not isinstance(c, list) or any(not isinstance(v, (int, float)) for v in c) or
                     (r.get('shape') == 'poly' and (len(c) < 6 or len(c) % 2)) or
                     (r.get('shape') != 'poly' and n != len(c))):
-                errs.append(f'{tag}: each region is {{"id", "shape": rect|circle|poly, "coords"}} with matching coords')
+                errs.append(f'{tag}: each region is {{"id", "label", "shape": rect|circle|poly, "coords"}} with matching coords')
                 return None
         ids = [r['id'] for r in regions]
         if key.get('correct') not in ids:

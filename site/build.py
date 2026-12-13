@@ -3529,6 +3529,7 @@ for _it in _ngn_prev['items']:
     if _errs: raise SystemExit('ngn_preview.json: ' + '; '.join(_errs))
 _errs = ngn_items.check_case(_ngn_prev['case']) + ngn_items.check_links(_ngn_prev['case_items'], [_ngn_prev['case']])
 for _it in _ngn_prev['case_items']: _errs += ngn_items.check_item(_it)[0]
+_errs += ngn_items.missing_images(_ngn_prev['items'] + _ngn_prev['case_items'], os.path.join(SRC, 'q-img'))
 if _errs: raise SystemExit('ngn_preview.json case: ' + '; '.join(_errs))
 _ngn_json = json.dumps({k: _ngn_prev[k] for k in ('items', 'case', 'case_items')}, ensure_ascii=True,
                        separators=(',', ':')).replace('</', '<\\/')
@@ -3617,6 +3618,8 @@ shutil.copy(os.path.join(SRC, 'study-layout.js'), os.path.join(DIST, 'assets', '
 # Question images (#1164): copy only the files a built question uses, from site/src/q-img/ to /assets/q-img/.
 _q_imgs = {q['img'] for _x in REGISTRY_EXAMS for q in _x['qs'] + [q for _qs in _x.get('states', {}).values() for q in _qs]
            if q.get('img')}
+for _it in _ngn_prev['items'] + [i for _x in REGISTRY_EXAMS for i in (_x.get('ngn') or {}).get('items', [])]:
+    if _it.get('item_type') == 'hotspot_image': _q_imgs.add(_it['layout']['image'])  # NCLEX hot spots (#1567)
 for _fd in FC_BUILT:  # card images (#1226): the same folder, only files a built card uses
     _q_imgs |= flashcards.images(_fd['cards'] + [c for _sd in _fd['states'].values() for c in _sd['cards']])
 if _q_imgs:
