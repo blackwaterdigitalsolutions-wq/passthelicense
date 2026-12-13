@@ -216,7 +216,7 @@ the build and the scripts) and `scripts/nclex.py` (files, ID blocks, merge, dupl
 |---|---|---|
 | Length | 85 to 150 items, 5 hours | same |
 | Minimum-length exam | 52 content items + 3 case studies (18 items) + 15 pretest | same |
-| Passing standard | 0.00 logits | -0.18 logits |
+| Passing standard | Pass/fail by CAT; no fixed percentage. Do not state a logit value: 0.00 (RN) and -0.18 (PN) ran only through Mar 31, 2026, and the values since Apr 1, 2026 are unverified (`docs/nclex-research.md` section 9) | same |
 
 `sections` in `fields.json` are the eight client need categories with the 52 content items split at the 2026
 test plan midpoints (RN 9/7/5/5/5/8/6/7, PN 11/7/5/6/5/7/6/5). The build checks the codes and names against
