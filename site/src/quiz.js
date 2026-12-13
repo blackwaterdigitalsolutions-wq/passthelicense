@@ -396,7 +396,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     var attrStates=(root.getAttribute('data-states')||'').split(',').filter(Boolean);
     var stateCodes=SEC?[]:attrStates.length?attrStates.slice().sort(function(a,b){return (STATES[a]||a)<(STATES[b]||b)?-1:1;})
       :Object.keys(STATES).filter(function(c){return SQ.some(function(q){return q.st===c;});}).sort(function(a,b){return STATES[a]<STATES[b]?-1:1;});
-    var opts={line:'all',mode:'practice',count:fixedSec?'all':'25',state:fixedState,content:'mix',timer:'on'};
+    // #1626: an exam with a known length (data-securities) starts on its full set, the real exam's length;
+    // syncAvailability falls back to 25 when this page's bank cannot fill that set.
+    var opts={line:'all',mode:'practice',count:fixedSec?'all':SEC?'full':'25',state:fixedState,content:'mix',timer:'on'};
     var run=null,timer=null,reportReturn=null,reportID='',reportSession=0,reportRevision=0;
     var qid='quiz-question-'+(mount.uid=(mount.uid||0)+1),renderedQuestion=null,leaveFocus=null;
     // Build data ties sourced exam timing to a state and license scope. Missing or
@@ -421,6 +423,13 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     function statePool(){return opts.state?SQ.filter(function(q){return q.st===opts.state&&appliesTo(q,selectedLines(),family);}):[];}
     function lineCount(l){return GEN.filter(function(q){return l==='all'||q.line===l;}).length;}
 
+    // #1626: short sets and the full set in order of size (10, Full (20), 25), then All. A short set the same
+    // size as the full set is dropped.
+    function countOpts(full){
+      var o=[['10','10'],['25','25']].filter(function(it){return +it[0]!==full;}).concat([['full','Full weighted set ('+full+')']]);
+      function size(it){return it[0]==='full'?full:+it[0];}
+      return o.sort(function(x,y){return size(x)-size(y);}).concat([['all','All practice questions']]);
+    }
     function seg(key,lbl,list){
       return '<div class="field"><span class="l">'+lbl+'</span><div class="seg" data-key="'+key+'">'+
         list.map(function(it){return '<button type="button" data-val="'+esc(it[0])+'" aria-pressed="'+(String(opts[key])===it[0])+'">'+esc(it[1])+(it[2]?'<small>'+esc(it[2])+'</small>':'')+'</button>';}).join('')+'</div></div>';
@@ -456,7 +465,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         h+='<div data-wrap="line">'+seg('line','Exam',ll)+'</div>';
       }
       h+=seg('mode','Mode',[['practice','Practice','See answers as you go'],['exam','Exam','Timed, scored at the end']])+timerSeg;
-      h+=seg('count','Questions',SEC?[['10','10'],['25','25'],['full','Full weighted set ('+SEC.questions+')'],['all','All practice questions']]:[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
+      h+=seg('count','Questions',SEC?countOpts(+SEC.questions):[['10','10'],['25','25'],['50','50'],['100','100'],['all','All']]);
     }
     h+='<p class="fine" data-r="availability"></p></details>'+
        '<div class="saved" data-r="saved" hidden></div><div class="histbox" data-r="hist" hidden></div></div>';
@@ -643,7 +652,13 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       var g=genPool(),s=fixedSec?[]:statePool(),pending=opts.state&&!stateLoaded(opts.state);
       var pace=paceInfo(),paceLabel=$('.seg[data-key="timer"] [data-val="on"] small');
       if(paceLabel)paceLabel.textContent=SEC?'Practice allowance ('+SEC.minutes+' min per '+SEC.questions+' scored questions)':pace.known?'State exam pace ('+pace.seconds+' sec/question)':'Generic practice pace (72 sec/question)';
-      if(SEC){var full=$('.seg[data-key="count"] [data-val="full"]');if(full)full.disabled=!securitiesSet(g,SEC).length;}
+      if(SEC){
+        var full=$('.seg[data-key="count"] [data-val="full"]');if(full)full.disabled=!securitiesSet(g,SEC).length;
+        if((!full||full.disabled)&&opts.count==='full'){  // #1626: no full set here, so the default drops to 25
+          opts.count='25';
+          root.querySelectorAll('.seg[data-key="count"] button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-val')==='25'));});
+        }
+      }
       var failed=pending&&!r('loaderr').hidden,set=pending?[]:selectedPool(g,s),n=set.length;
       var msg='';
       if(pending)msg+=failed?' State coverage could not load. Retry Start or choose another state.':' Loading state coverage...';
