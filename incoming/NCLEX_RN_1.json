@@ -1,0 +1,3112 @@
+{
+  "items": [
+    {
+      "item_id": "RN-0001",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Tasks for assistive personnel",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN is working with an assistive personnel (AP) on a medical-surgical unit. Which task is most appropriate for the RN to delegate to the AP?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Teaching a client with new diabetes how to draw up insulin"
+          },
+          {
+            "id": "o2",
+            "text": "Assessing the skin of a client admitted an hour ago"
+          },
+          {
+            "id": "o3",
+            "text": "Measuring and recording vital signs for a client who is stable on day 2 after surgery"
+          },
+          {
+            "id": "o4",
+            "text": "Feeding lunch to a client with new dysphagia after a stroke"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Assistive personnel can take routine tasks for stable clients that need no clinical judgment, such as vital signs. Teaching, assessment and feeding a client at risk of aspiration stay with qualified staff.",
+      "rationale_by_option": {
+        "o1": "Client teaching takes nursing knowledge and judgment. Assistive personnel do not provide client education.",
+        "o2": "An admission assessment needs nursing judgment, which cannot be delegated.",
+        "o3": "Correct. Measuring vital signs on a stable client is a routine task with a predictable outcome that needs no clinical judgment, so it suits assistive personnel.",
+        "o4": "A client with dysphagia is at risk of aspiration. Feeding this client takes staff with specific training, not routine assistive personnel."
+      },
+      "teaching_point": "Delegate routine, predictable tasks for stable clients; keep anything that needs nursing judgment.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        },
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0002",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Assignment",
+      "subtopic": "Assigning to the LPN/VN",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The charge RN is making assignments. Which client is most appropriate to assign to an LPN/VN?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A client admitted 30 minutes ago with new chest pain"
+          },
+          {
+            "id": "o2",
+            "text": "A client returning from surgery who needs the initial postoperative assessment"
+          },
+          {
+            "id": "o3",
+            "text": "A client being discharged today who needs discharge teaching"
+          },
+          {
+            "id": "o4",
+            "text": "A client with stable heart failure who needs scheduled oral medications"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "LPN/VNs are assigned stable clients with predictable outcomes. New admissions, initial postoperative assessments and discharges stay with the RN.",
+      "rationale_by_option": {
+        "o1": "A new admission with chest pain is unstable and needs an RN admission assessment.",
+        "o2": "The initial postoperative assessment is an RN responsibility.",
+        "o3": "Discharge and the teaching that goes with it are RN responsibilities. An LPN/VN can reinforce teaching an RN has provided.",
+        "o4": "Correct. Routine care with predictable outcomes for a stable client, including oral medications that are not high-risk, fits the LPN/VN role."
+      },
+      "teaching_point": "Stable and predictable goes to the LPN/VN; new, unstable or complex stays with the RN.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0003",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "ABCs",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "After receiving handoff report, which client should the RN see first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A client who is coughing weakly, cannot clear thick secretions, and has new noisy breathing"
+          },
+          {
+            "id": "o2",
+            "text": "A client with chronic low back pain asking for pain medication that is due now"
+          },
+          {
+            "id": "o3",
+            "text": "A client with diabetes who needs a glucose check before breakfast"
+          },
+          {
+            "id": "o4",
+            "text": "A client waiting for discharge instructions"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Using the ABCs, a possible airway problem is the most critical need. The other clients have routine or less urgent needs.",
+      "rationale_by_option": {
+        "o1": "Correct. Secretions the client cannot clear threaten the airway. Airway comes before every other need.",
+        "o2": "Pain needs attention soon, but chronic pain with a scheduled dose is not a threat to the airway.",
+        "o3": "A routine pre-meal glucose check is scheduled care, not a critical need.",
+        "o4": "Discharge teaching is routine and can wait until critical needs are met."
+      },
+      "teaching_point": "ABCs: a threat to the airway comes first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0004",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment",
+        "Caring"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Maslow",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client arrives in the emergency department after a car crash with a bleeding scalp laceration. The client is crying and asking the nurse to call a spouse. Which action should the nurse take first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Call the client's spouse"
+          },
+          {
+            "id": "o2",
+            "text": "Apply direct pressure to the bleeding laceration"
+          },
+          {
+            "id": "o3",
+            "text": "Stay with the client and offer emotional support"
+          },
+          {
+            "id": "o4",
+            "text": "Ask the client about insurance information"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "On Maslow's hierarchy, physiological needs such as controlling blood loss come before love and belonging. Once the bleeding is controlled, the nurse can help reach the spouse.",
+      "rationale_by_option": {
+        "o1": "Contacting family meets a love-and-belonging need, which comes after physiological needs.",
+        "o2": "Correct. Bleeding threatens circulation, a physiological need. Physiological needs come before love-and-belonging needs on Maslow's hierarchy.",
+        "o3": "Emotional support matters, but it does not stop the bleeding.",
+        "o4": "Registration details do not address any immediate need."
+      },
+      "teaching_point": "Maslow: physiological needs before love and belonging.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0005",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Acute versus chronic",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN is caring for four clients. Which client should the RN assess first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A client with osteoarthritis who reports usual knee stiffness"
+          },
+          {
+            "id": "o2",
+            "text": "A client with type 2 diabetes asking about tomorrow's diet"
+          },
+          {
+            "id": "o3",
+            "text": "A client with sudden, severe right lower abdominal pain that began an hour ago"
+          },
+          {
+            "id": "o4",
+            "text": "A client with chronic back pain who is resting comfortably"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Acute problems with sudden onset take priority over chronic problems.",
+      "rationale_by_option": {
+        "o1": "Chronic osteoarthritis stiffness is a long-standing problem the body has adapted to.",
+        "o2": "A diet question is routine and can wait.",
+        "o3": "Correct. Sudden, severe pain is an acute problem. Acute problems are prioritized over chronic ones because the body has not adapted.",
+        "o4": "A comfortable client with chronic pain does not need to be seen first."
+      },
+      "teaching_point": "Acute and new comes before chronic and stable.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0006",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Expected versus unexpected findings",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which client finding should the RN follow up on first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Nausea in a client admitted with appendicitis"
+          },
+          {
+            "id": "o2",
+            "text": "New fever and nausea in a client admitted for osteoarthritis pain"
+          },
+          {
+            "id": "o3",
+            "text": "Redness that is shrinking in a client being treated for cellulitis"
+          },
+          {
+            "id": "o4",
+            "text": "Incisional soreness controlled with ordered medication in a client after surgery"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Findings that are unexpected for the client's condition usually need follow-up before expected findings.",
+      "rationale_by_option": {
+        "o1": "Nausea is an expected finding with appendicitis.",
+        "o2": "Correct. Fever and nausea are not expected with osteoarthritis. Unexpected findings usually need action first.",
+        "o3": "A shrinking area of redness shows improvement and is expected with treatment.",
+        "o4": "Controlled incisional soreness is expected after surgery."
+      },
+      "teaching_point": "Unexpected findings come before expected ones.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0007",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Change from baseline",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN reviews four clients after report. A client with pneumonia had an oxygen saturation of 93% at the start of the shift and now has 88% with more crackles. Another client's pain is 4 out of 10 and was 5 earlier. A third client is waiting to ambulate. A fourth client asks for a warm blanket. Which client should the RN see first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The client with pneumonia"
+          },
+          {
+            "id": "o2",
+            "text": "The client whose pain is improving"
+          },
+          {
+            "id": "o3",
+            "text": "The client waiting to ambulate"
+          },
+          {
+            "id": "o4",
+            "text": "The client asking for a warm blanket"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Comparing findings with the baseline from handoff shows which client is getting worse. A decline in oxygenation is the priority.",
+      "rationale_by_option": {
+        "o1": "Correct. The oxygen saturation has dropped from the client's baseline and the crackles have increased. A worsening change from baseline in breathing is the priority.",
+        "o2": "Pain that is going down shows the treatment is working.",
+        "o3": "Ambulation is routine care.",
+        "o4": "A comfort request is an extra that can wait."
+      },
+      "teaching_point": "Compare with baseline: a worsening change in breathing comes first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0008",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment",
+        "Communication and Documentation"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Critical laboratory results",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN plans to give discharge teaching to one client when the laboratory calls with a critical low hemoglobin result of 6.9 g/dL for another client. What should the RN do first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Finish the discharge teaching, then check the second client"
+          },
+          {
+            "id": "o2",
+            "text": "Assess the client with the critical result and notify the primary health care provider"
+          },
+          {
+            "id": "o3",
+            "text": "Ask the laboratory to repeat the test before acting"
+          },
+          {
+            "id": "o4",
+            "text": "Document the result and recheck the client at the next scheduled assessment"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "New critical lab results can reorder priorities. The client with the critical result comes before discharge teaching.",
+      "rationale_by_option": {
+        "o1": "A critical result signals a possible change in condition and should not wait for routine teaching.",
+        "o2": "Correct. A new critical lab result can change priorities. The client needs assessment and the provider needs the result.",
+        "o3": "Asking for a repeat delays care for a client who may be unstable.",
+        "o4": "Waiting for the next scheduled assessment ignores the critical result."
+      },
+      "teaching_point": "A new critical result outranks routine teaching.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0009",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "CURE hierarchy",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "The RN uses the CURE hierarchy to plan care. For each client need, specify the CURE level.",
+      "instructions": "For each row, select one level.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "A client reports new chest pain and shortness of breath"
+          },
+          {
+            "id": "r2",
+            "text": "A client at risk of falls needs help to the bathroom right away"
+          },
+          {
+            "id": "r3",
+            "text": "A stable client is due for scheduled morning medications"
+          },
+          {
+            "id": "r4",
+            "text": "A client would like a hair wash before visitors arrive"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Critical"
+          },
+          {
+            "id": "c2",
+            "text": "Urgent"
+          },
+          {
+            "id": "c3",
+            "text": "Routine"
+          },
+          {
+            "id": "c4",
+            "text": "Extra"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c3",
+          "r4": "c4"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "CURE sorts needs into critical (immediate action), urgent (discomfort or a safety risk), routine (daily care) and extras (comfort measures).",
+      "rationale_by_option": {
+        "r1": "Critical: chest pain and breathlessness need immediate action.",
+        "r2": "Urgent: an immediate toileting need in a client at risk of falls is a safety risk that comes right after critical needs.",
+        "r3": "Routine: scheduled medications for a stable client are typical daily care.",
+        "r4": "Extra: a hair wash is a comfort measure done when time allows."
+      },
+      "teaching_point": "CURE: critical, then urgent, then routine, then extras.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0010",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Five rights of delegation",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which situation best meets the \"right circumstance\" for delegating a task to assistive personnel?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The client's condition is stable and the outcome of the task is predictable"
+          },
+          {
+            "id": "o2",
+            "text": "The assistive personnel has more free time than the RN"
+          },
+          {
+            "id": "o3",
+            "text": "The client was admitted within the past hour"
+          },
+          {
+            "id": "o4",
+            "text": "The client's family requested a specific staff member"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The five rights are right task, right circumstance, right person, right directions and communication, and right supervision and evaluation. Right circumstance means the client is stable.",
+      "rationale_by_option": {
+        "o1": "Correct. The right circumstance means the client is stable.",
+        "o2": "Workload alone does not make delegation safe.",
+        "o3": "A new admission still needs RN assessment and may not be stable.",
+        "o4": "Family preference does not establish that delegation is safe."
+      },
+      "teaching_point": "Right circumstance means a stable client.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0011",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Directing assistive personnel",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN delegates blood pressure checks for a stable client to assistive personnel. Which instruction is most appropriate?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Keep an eye on the client's blood pressure today"
+          },
+          {
+            "id": "o2",
+            "text": "Check the client's blood pressure when you have time"
+          },
+          {
+            "id": "o3",
+            "text": "Measure and record the blood pressure every 2 hours until 1600, and tell me right away if the systolic reading is below 100 or above 160"
+          },
+          {
+            "id": "o4",
+            "text": "Let me know if anything seems wrong with the client"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Right directions and communication means clear, specific instructions, two-way communication, and no independent decisions left to the delegatee.",
+      "rationale_by_option": {
+        "o1": "This is vague. It does not say when to measure or when to report.",
+        "o2": "This gives no schedule and no reporting expectations.",
+        "o3": "Correct. Specific, measurable directions say what to do, when, and what to report, which leaves no independent decisions to the delegatee.",
+        "o4": "This leaves the judgment of what is wrong to the delegatee."
+      },
+      "teaching_point": "Give the what, when, and when-to-report in every delegation.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0012",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Accountability",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN delegates a task to assistive personnel. Who remains accountable for the client?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The assistive personnel who performs the task"
+          },
+          {
+            "id": "o2",
+            "text": "The delegating RN"
+          },
+          {
+            "id": "o3",
+            "text": "The unit manager"
+          },
+          {
+            "id": "o4",
+            "text": "The primary health care provider"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The delegating licensed nurse keeps overall accountability for the client. The delegatee bears responsibility for the delegated activity.",
+      "rationale_by_option": {
+        "o1": "The delegatee is responsible for performing the delegated task, but not accountable for the client overall.",
+        "o2": "Correct. The licensed nurse who delegates keeps overall accountability for the client.",
+        "o3": "The nurse leader sets delegation policies but does not take on accountability for each delegated client.",
+        "o4": "The provider does not take over nursing accountability for delegated nursing tasks."
+      },
+      "teaching_point": "Responsibility moves to the delegatee; accountability stays with the delegating nurse.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0013",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Right person",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN asks assistive personnel to insert a urinary catheter, a task the facility allows trained assistive personnel to do. The assistive personnel says they have not been trained on it. What is the RN's best response?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Show the procedure once and then let the assistive personnel do it"
+          },
+          {
+            "id": "o2",
+            "text": "Tell the assistive personnel to try and call if there is trouble"
+          },
+          {
+            "id": "o3",
+            "text": "Perform the task or give it to trained staff, and report the training need to the nurse leader"
+          },
+          {
+            "id": "o4",
+            "text": "Ask another assistive personnel to watch while it is done"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "A delegatee accepts only tasks they are trained and competent to do. When delegation is not appropriate, the delegating nurse performs the task or uses competent staff and reports competence concerns.",
+      "rationale_by_option": {
+        "o1": "A quick demonstration does not establish validated competence.",
+        "o2": "The delegatee should not accept a task without the training and competence to do it.",
+        "o3": "Correct. If the delegatee is not competent, the RN does the task or gives it to someone competent, and reports the competence gap to nursing leadership.",
+        "o4": "Being observed by another assistive personnel does not provide competence."
+      },
+      "teaching_point": "No validated competence, no delegation.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0014",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Supervision and evaluation",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN delegated ambulation of a stable client to assistive personnel. Which action by the RN best shows the \"right supervision and evaluation\"?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Ask the assistive personnel how the client tolerated the walk and check on the client"
+          },
+          {
+            "id": "o2",
+            "text": "Document that the client ambulated without asking how it went"
+          },
+          {
+            "id": "o3",
+            "text": "Assume the walk went well unless told otherwise"
+          },
+          {
+            "id": "o4",
+            "text": "Ask the assistive personnel to evaluate the client's response"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Right supervision and evaluation means the nurse monitors the activity, follows up with the delegatee and client, and evaluates outcomes.",
+      "rationale_by_option": {
+        "o1": "Correct. The RN follows up with the delegatee and the client after the task and evaluates the outcome.",
+        "o2": "Documenting without follow-up skips evaluation.",
+        "o3": "Assuming is not supervising.",
+        "o4": "Evaluating client outcomes is the licensed nurse's job and needs nursing judgment."
+      },
+      "teaching_point": "Close the loop: follow up and evaluate after every delegated task.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0015",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Delegation",
+      "subtopic": "What cannot be delegated",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which task should the RN perform rather than delegate to assistive personnel?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Collecting a routine urine specimen"
+          },
+          {
+            "id": "o2",
+            "text": "Helping a stable client with a bed bath"
+          },
+          {
+            "id": "o3",
+            "text": "Transporting a stable client to radiology"
+          },
+          {
+            "id": "o4",
+            "text": "Evaluating whether a client's pain improved after a new medication"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Clinical reasoning, nursing judgment and evaluation of outcomes stay with the licensed nurse.",
+      "rationale_by_option": {
+        "o1": "Collecting routine specimens is a typical assistive personnel task.",
+        "o2": "Hygiene care for a stable client is a routine assistive personnel task.",
+        "o3": "Transporting stable clients is within the assistive personnel role.",
+        "o4": "Correct. Evaluating a client's response to treatment takes nursing judgment, which cannot be delegated."
+      },
+      "teaching_point": "Evaluation stays with the nurse.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        },
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0016",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Reporting observations",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN asks assistive personnel to give a bed bath to a client at risk for pressure injuries. Which instruction is most appropriate?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Assess the skin while you bathe the client and stage any pressure injuries"
+          },
+          {
+            "id": "o2",
+            "text": "Tell me right away if you see any red or open areas so I can assess them"
+          },
+          {
+            "id": "o3",
+            "text": "Put a dressing on any area that looks red"
+          },
+          {
+            "id": "o4",
+            "text": "Skip any area that looks red and finish the bath"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Assistive personnel can report what they see, but skin assessment needs clinical judgment and stays with the nurse.",
+      "rationale_by_option": {
+        "o1": "Skin assessment and staging take clinical judgment, which assistive personnel cannot do.",
+        "o2": "Correct. The assistive personnel reports observations, and the RN does the assessment.",
+        "o3": "Deciding on treatment takes nursing judgment.",
+        "o4": "Skipping an area and not reporting it leaves a possible problem unaddressed."
+      },
+      "teaching_point": "Assistive personnel observe and report; nurses assess.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        },
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0017",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Feeding and dysphagia",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client had a stroke two days ago and has dysphagia. Who is the most appropriate person to help this client with lunch?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Any available assistive personnel"
+          },
+          {
+            "id": "o2",
+            "text": "The client's visiting family member, without instruction"
+          },
+          {
+            "id": "o3",
+            "text": "The RN or staff with specific training in feeding clients with swallowing problems"
+          },
+          {
+            "id": "o4",
+            "text": "A volunteer who delivers meal trays"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Helping stable clients eat is a routine assistive personnel task, but a client with dysphagia needs a trained team member.",
+      "rationale_by_option": {
+        "o1": "Feeding a client at risk of aspiration is not a routine assistive personnel task.",
+        "o2": "Untrained help without instruction puts the client at risk of aspiration.",
+        "o3": "Correct. Clients with dysphagia or aspiration risk need staff with specific training to assist with eating.",
+        "o4": "Volunteers are not trained to feed a client at risk of aspiration."
+      },
+      "teaching_point": "Dysphagia changes a routine task into one that needs trained staff.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        },
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "3.4 Delegation (five rights; tasks that need nursing judgment stay with the RN)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/3-4-delegation/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0018",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Tasks for assistive personnel",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which tasks can the RN delegate to assistive personnel for clients who are stable?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Measuring and recording vital signs"
+          },
+          {
+            "id": "o2",
+            "text": "Helping a client walk in the hall"
+          },
+          {
+            "id": "o3",
+            "text": "Measuring intake and output"
+          },
+          {
+            "id": "o4",
+            "text": "Collecting a routine urine specimen"
+          },
+          {
+            "id": "o5",
+            "text": "Teaching a client to use an incentive spirometer"
+          },
+          {
+            "id": "o6",
+            "text": "Evaluating a client's response to a pain medication"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Assistive personnel take routine, predictable tasks for stable clients. Teaching and evaluation need nursing judgment.",
+      "rationale_by_option": {
+        "o1": "Correct. A routine task needing no clinical judgment.",
+        "o2": "Correct. Helping with ambulation is an activity of daily living.",
+        "o3": "Correct. A routine measurement with a predictable outcome.",
+        "o4": "Correct. Collecting routine specimens is within the assistive personnel role.",
+        "o5": "Client teaching needs nursing knowledge and is not an assistive personnel task.",
+        "o6": "Evaluation needs nursing judgment and cannot be delegated."
+      },
+      "teaching_point": "Measure, assist and collect can be delegated; teach and evaluate cannot.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        },
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0019",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Assignment",
+      "subtopic": "Assigning to the LPN/VN",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which tasks should the RN keep rather than assign to the LPN/VN?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Developing the client's plan of care"
+          },
+          {
+            "id": "o2",
+            "text": "Completing the admission assessment for a new client"
+          },
+          {
+            "id": "o3",
+            "text": "Discharging a client"
+          },
+          {
+            "id": "o4",
+            "text": "Giving scheduled oral medications that are not high-risk to a stable client"
+          },
+          {
+            "id": "o5",
+            "text": "Doing a routine dressing change for a stable client"
+          },
+          {
+            "id": "o6",
+            "text": "Reinforcing teaching the RN has already given"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Care planning, admission assessments and discharges stay with the RN. Routine care for stable clients, non-high-risk medications and reinforcing teaching fit the LPN/VN role.",
+      "rationale_by_option": {
+        "o1": "Correct. The LPN/VN contributes data, but the RN creates the plan of care.",
+        "o2": "Correct. Admission assessments are an RN responsibility.",
+        "o3": "Correct. Discharging clients is an RN responsibility.",
+        "o4": "LPN/VNs can give medications that are not high-risk.",
+        "o5": "Routine dressing changes on stable clients fit the LPN/VN role.",
+        "o6": "LPN/VNs can reinforce teaching the RN provided."
+      },
+      "teaching_point": "Plan, admit and discharge: RN. Reinforce and carry out: LPN/VN.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0020",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Deciding to delegate",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "The RN is deciding whether to delegate a task. Which factors should the RN consider?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "How stable and predictable the client's condition is"
+          },
+          {
+            "id": "o2",
+            "text": "The delegatee's documented training and competence"
+          },
+          {
+            "id": "o3",
+            "text": "Whether the RN will be able to supervise the task"
+          },
+          {
+            "id": "o4",
+            "text": "State law and the facility's policies on delegation"
+          },
+          {
+            "id": "o5",
+            "text": "Whether the delegatee would like an easier assignment"
+          },
+          {
+            "id": "o6",
+            "text": "How many shifts the delegatee has worked this week"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Factors include client needs, stability and predictability, the delegatee's documented competence, the nurse's ability to supervise, staffing and acuity, state law and employer policy.",
+      "rationale_by_option": {
+        "o1": "Correct. Client stability and predictability are key factors.",
+        "o2": "Correct. The delegatee must have validated competence.",
+        "o3": "Correct. The licensed nurse must be able to supervise and stay available.",
+        "o4": "Correct. Delegation must follow the nurse practice act and employer policy.",
+        "o5": "A staff member's preference does not make delegation safe.",
+        "o6": "Shift count is not a measure of competence for the task."
+      },
+      "teaching_point": "Stable client, competent delegatee, available supervision, allowed by law and policy.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0021",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Recognizing priority findings",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "The RN reviews client findings at the start of the shift. Which findings need immediate follow-up?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "New chest pain in a client admitted for pneumonia"
+          },
+          {
+            "id": "o2",
+            "text": "New confusion in a client who was alert at handoff"
+          },
+          {
+            "id": "o3",
+            "text": "A drop in oxygen saturation with new crackles"
+          },
+          {
+            "id": "o4",
+            "text": "Incisional soreness that is controlled with ordered medication"
+          },
+          {
+            "id": "o5",
+            "text": "Morning joint stiffness in a client with long-standing arthritis"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Critical needs, changes from baseline and unexpected findings come first. Expected or chronic findings can wait.",
+      "rationale_by_option": {
+        "o1": "Correct. Chest pain is a critical need.",
+        "o2": "Correct. A change from baseline in mental status needs follow-up.",
+        "o3": "Correct. A worsening breathing status is a priority.",
+        "o4": "Controlled soreness after surgery is expected.",
+        "o5": "Chronic, expected stiffness can wait."
+      },
+      "teaching_point": "New, unexpected or worsening findings come first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0022",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "ABCs",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "select_n",
+      "is_trend": false,
+      "stem": "The RN has just received report on six clients. Which 2 clients should the RN see first?",
+      "instructions": "Select 2.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A client with heart failure who has new difficulty breathing while lying flat"
+          },
+          {
+            "id": "o2",
+            "text": "A client with new chest pain that started after breakfast"
+          },
+          {
+            "id": "o3",
+            "text": "A client asking for help choosing lunch from the menu"
+          },
+          {
+            "id": "o4",
+            "text": "A stable client due for a scheduled oral medication"
+          },
+          {
+            "id": "o5",
+            "text": "A client requesting help to wash hair"
+          },
+          {
+            "id": "o6",
+            "text": "A client asking when the physical therapist will visit"
+          }
+        ],
+        "select": 2
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2"
+        ]
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "option",
+      "max_points": 2,
+      "ui_constraints": {
+        "select": 2
+      },
+      "rationale_overall": "Breathing and circulation problems are critical needs and come before routine care and extras.",
+      "rationale_by_option": {
+        "o1": "Correct. New difficulty breathing is a critical breathing need.",
+        "o2": "Correct. New chest pain is a critical circulation need.",
+        "o3": "Menu choice is routine.",
+        "o4": "A scheduled medication for a stable client is routine care.",
+        "o5": "A hair wash is an extra.",
+        "o6": "A scheduling question is routine."
+      },
+      "teaching_point": "See the breathing and chest pain problems first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0023",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment",
+        "Communication and Documentation"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Changes reported by assistive personnel",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "The RN delegated morning care for a client to assistive personnel. Highlight the findings in the report that the RN should follow up on.",
+      "instructions": "Click to highlight the findings that need follow-up.",
+      "exhibit_refs": [],
+      "layout": {
+        "segments": [
+          {
+            "text": "Report from the assistive personnel at 1000:"
+          },
+          {
+            "id": "h1",
+            "text": "Client is alert and talking with family."
+          },
+          {
+            "id": "h2",
+            "text": "Client said he got short of breath walking to the bathroom, which is new today."
+          },
+          {
+            "id": "h3",
+            "text": "Ate most of breakfast."
+          },
+          {
+            "id": "h4",
+            "text": "Skin is warm and dry."
+          },
+          {
+            "id": "h5",
+            "text": "Pulse felt irregular when I took it; it was regular this morning."
+          },
+          {
+            "id": "h6",
+            "text": "Client asks for a shower later."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h2",
+          "h5"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 2,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Assistive personnel report observations; the RN follows up on new or changed findings, which may also mean the client is no longer stable enough for delegated care.",
+      "rationale_by_option": {
+        "h1": "Being alert and talking is an expected finding.",
+        "h2": "Correct. New shortness of breath with activity is a change that needs RN assessment.",
+        "h3": "Eating most of a meal is expected.",
+        "h4": "Warm, dry skin is an expected finding.",
+        "h5": "Correct. A new irregular pulse is a change from earlier and needs RN assessment.",
+        "h6": "A shower request is routine."
+      },
+      "teaching_point": "New findings reported by assistive personnel need RN assessment.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        },
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0024",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Assignment",
+      "subtopic": "Assigning to the LPN/VN",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "dropdown_cloze",
+      "is_trend": false,
+      "stem": "Complete the sentence about the charge RN's assignment.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [],
+      "layout": {
+        "text": "The charge RN should assign the client with {s1} to the LPN/VN because that client's condition is {s2}.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "stable heart failure on oral medications"
+            },
+            {
+              "id": "a2",
+              "text": "a new admission for chest pain"
+            },
+            {
+              "id": "a3",
+              "text": "a discharge planned for today"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "stable and predictable"
+            },
+            {
+              "id": "b2",
+              "text": "complex and changing"
+            },
+            {
+              "id": "b3",
+              "text": "in need of an initial assessment"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "slot",
+      "max_points": 2,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "LPN/VNs are assigned stable clients with predictable outcomes.",
+      "rationale_by_option": {
+        "a1": "Correct. Routine care for a stable client fits the LPN/VN role.",
+        "a2": "A new admission needs RN assessment.",
+        "a3": "Discharges stay with the RN.",
+        "b1": "Correct. LPN/VNs care for clients whose condition is stable and outcomes are predictable.",
+        "b2": "Complex, changing conditions need RN care.",
+        "b3": "Initial assessments are an RN responsibility."
+      },
+      "teaching_point": "Assign stable, predictable care to the LPN/VN.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0025",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Assignment",
+      "subtopic": "Matching tasks to the team",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each task, specify the most appropriate member of the nursing team.",
+      "instructions": "For each row, select one team member.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Admission assessment for a new client"
+          },
+          {
+            "id": "r2",
+            "text": "Routine dressing change for a stable client"
+          },
+          {
+            "id": "r3",
+            "text": "Measuring intake and output for a stable client"
+          },
+          {
+            "id": "r4",
+            "text": "Planning a client's discharge teaching"
+          },
+          {
+            "id": "r5",
+            "text": "Helping a stable client with a bath"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "RN"
+          },
+          {
+            "id": "c2",
+            "text": "LPN/VN"
+          },
+          {
+            "id": "c3",
+            "text": "Assistive personnel"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c3",
+          "r4": "c1",
+          "r5": "c3"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 5,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Match each task to the team member whose role fits it: assessment and planning to the RN, routine care with predictable outcomes to the LPN/VN, and routine tasks needing no judgment to assistive personnel.",
+      "rationale_by_option": {
+        "r1": "RN: admission assessments need RN judgment.",
+        "r2": "LPN/VN: routine dressing changes on stable clients fit the LPN/VN role.",
+        "r3": "Assistive personnel: measuring intake and output is a routine task.",
+        "r4": "RN: planning client teaching is an RN responsibility.",
+        "r5": "Assistive personnel: help with hygiene for a stable client is routine."
+      },
+      "teaching_point": "Give each task to the team member whose role fits it.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0026",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Assignment",
+      "subtopic": "Matching tasks to the team",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mr",
+      "is_trend": false,
+      "stem": "For each task, specify every team member who can be given the task for a stable client.",
+      "instructions": "Select all that apply in each row. Each column has at least one answer.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Measuring vital signs for a stable client"
+          },
+          {
+            "id": "r2",
+            "text": "Giving scheduled oral medications that are not high-risk"
+          },
+          {
+            "id": "r3",
+            "text": "Helping a stable client walk in the hall"
+          },
+          {
+            "id": "r4",
+            "text": "Reinforcing teaching the RN provided"
+          },
+          {
+            "id": "r5",
+            "text": "Collecting a routine urine specimen"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Assistive personnel"
+          },
+          {
+            "id": "c2",
+            "text": "LPN/VN"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "c1": [
+            "r1",
+            "r3",
+            "r5"
+          ],
+          "c2": [
+            "r1",
+            "r2",
+            "r3",
+            "r4",
+            "r5"
+          ]
+        }
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "column",
+      "max_points": 8,
+      "ui_constraints": {
+        "min_per_column": 1
+      },
+      "rationale_overall": "LPN/VNs can perform the tasks assistive personnel do, plus routine nursing care such as non-high-risk medications and reinforcing teaching.",
+      "rationale_by_option": {
+        "r1": "Assistive personnel and LPN/VN: a routine task; LPN/VNs can also do tasks assistive personnel can.",
+        "r2": "LPN/VN only: medication administration is not a routine assistive personnel task.",
+        "r3": "Assistive personnel and LPN/VN: helping with ambulation is routine.",
+        "r4": "LPN/VN only: assistive personnel do not provide client education.",
+        "r5": "Assistive personnel and LPN/VN: a routine task."
+      },
+      "teaching_point": "LPN/VNs can do what assistive personnel do, and more.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0027",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Assignment",
+      "subtopic": "Assignment versus delegation",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which example describes an assignment rather than a delegation?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "An RN asks a newly trained assistive personnel to do a sterile procedure that is outside the usual role"
+          },
+          {
+            "id": "o2",
+            "text": "A charge RN gives an LPN/VN routine care for stable clients that is within the LPN/VN scope of practice"
+          },
+          {
+            "id": "o3",
+            "text": "An RN hands off a task to a volunteer"
+          },
+          {
+            "id": "o4",
+            "text": "An RN asks an assistive personnel to evaluate a client's response to treatment"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Assignment covers routine care within someone's scope of practice or routine role. Delegation covers a nursing task beyond the delegatee's usual role, which needs extra training and validated competence.",
+      "rationale_by_option": {
+        "o1": "A task beyond the usual role that needs extra training is delegation.",
+        "o2": "Correct. Assignment is routine care within the person's authorized scope of practice or routine role.",
+        "o3": "Volunteers are not nursing team members who receive assignments or delegation.",
+        "o4": "Evaluation cannot be given to assistive personnel at all."
+      },
+      "teaching_point": "Assignment is routine and in scope; delegation goes beyond the usual role.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0028",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Assignment",
+      "subtopic": "Float staff",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A nurse from the labor and delivery unit is floated to a medical-surgical unit. Which client is most appropriate for the charge RN to assign to the float nurse?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A client with an unstable cardiac rhythm being titrated on an infusion"
+          },
+          {
+            "id": "o2",
+            "text": "A stable client whose care is routine and well within the float nurse's competence"
+          },
+          {
+            "id": "o3",
+            "text": "A client being admitted with a new neurological deficit"
+          },
+          {
+            "id": "o4",
+            "text": "A client with a new tracheostomy who needs frequent suctioning"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Assignments match the nurse's competence to the client's needs. A float nurse from a different specialty should receive stable clients with routine care.",
+      "rationale_by_option": {
+        "o1": "Complex care outside the float nurse's usual practice may not match their competence.",
+        "o2": "Correct. Assign the float nurse a client whose care matches their training and competence.",
+        "o3": "A new, complex admission needs a nurse experienced in that care.",
+        "o4": "Specialized airway care may not match the float nurse's competence."
+      },
+      "teaching_point": "Match the client to the nurse's competence.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0029",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Responding to a change in condition",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "An LPN/VN reports that a client has become restless and that the client's oxygen saturation is lower than earlier in the shift. What should the RN do first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Tell the LPN/VN to recheck the oxygen saturation in an hour"
+          },
+          {
+            "id": "o2",
+            "text": "Assess the client right away"
+          },
+          {
+            "id": "o3",
+            "text": "Document the LPN/VN's report"
+          },
+          {
+            "id": "o4",
+            "text": "Ask the assistive personnel to sit with the client"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "New restlessness with a falling oxygen saturation is a change from baseline that may signal worsening oxygenation. The RN assesses the client first.",
+      "rationale_by_option": {
+        "o1": "Waiting an hour delays care for a client who may be getting worse.",
+        "o2": "Correct. A change in condition reported by a team member needs prompt RN assessment.",
+        "o3": "Documentation does not address the change in condition.",
+        "o4": "Sitting with the client does not provide the needed assessment."
+      },
+      "teaching_point": "A reported change in condition means the RN assesses now.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        },
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0030",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Responding to reported findings",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Assistive personnel reports that a client's blood pressure is much higher than it was earlier in the day. What should the RN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Recheck the blood pressure and assess the client"
+          },
+          {
+            "id": "o2",
+            "text": "Ask the assistive personnel to recheck it tomorrow"
+          },
+          {
+            "id": "o3",
+            "text": "Record the reading and take no further action"
+          },
+          {
+            "id": "o4",
+            "text": "Tell the assistive personnel to give the client a dose of blood pressure medication"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Assistive personnel report changes; the licensed nurse evaluates them and decides what to do.",
+      "rationale_by_option": {
+        "o1": "Correct. The RN evaluates reported findings and assesses the client.",
+        "o2": "Waiting a day ignores a possible change in condition.",
+        "o3": "Recording alone does not evaluate the change.",
+        "o4": "Assistive personnel do not decide on or give medications without specific training and policy, and the decision needs nursing judgment."
+      },
+      "teaching_point": "Delegatees report; the nurse evaluates.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0031",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Delegatee responsibilities",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN learns that an assistive personnel passed a delegated task to another assistive personnel. What is the RN's best response?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Thank the assistive personnel for finding help"
+          },
+          {
+            "id": "o2",
+            "text": "Explain that a delegated task cannot be passed on to someone else"
+          },
+          {
+            "id": "o3",
+            "text": "Ignore it because the task was completed"
+          },
+          {
+            "id": "o4",
+            "text": "Report the assistive personnel to the state board of nursing"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The delegatee bears responsibility for the delegated activity and cannot delegate it to someone else.",
+      "rationale_by_option": {
+        "o1": "Re-delegating is not allowed, so it should not be encouraged.",
+        "o2": "Correct. A delegatee cannot delegate the task further.",
+        "o3": "The RN needs to address an unsafe practice even if the task was done.",
+        "o4": "Re-delegation is first addressed by teaching the expectation and through the nurse leader, not by a board report."
+      },
+      "teaching_point": "Delegated tasks are not passed on.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0032",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Policy and law",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "State law allows assistive personnel with training to do a certain task, but the hospital's policy does not allow it. What should the RN do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Delegate the task, because state law allows it"
+          },
+          {
+            "id": "o2",
+            "text": "Follow the hospital policy and not delegate the task"
+          },
+          {
+            "id": "o3",
+            "text": "Delegate the task only during busy shifts"
+          },
+          {
+            "id": "o4",
+            "text": "Ask the assistive personnel to decide"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Employers set delegation policies that can be more restrictive than the nurse practice act, but not less.",
+      "rationale_by_option": {
+        "o1": "Employer policy can be more restrictive than state law, and the nurse must follow it.",
+        "o2": "Correct. Employer delegation policies may be stricter than state law but not looser, and staff must follow them.",
+        "o3": "Workload does not override policy.",
+        "o4": "The delegatee does not decide what can be delegated."
+      },
+      "teaching_point": "When policy is stricter than law, follow policy.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0033",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Prioritizing with delegation",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Client A has new atrial fibrillation with chest pain and shortness of breath. Client B, who is at risk of falls, needs to use the bathroom urgently. Which action should the RN take?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Help Client B to the bathroom, then assess Client A"
+          },
+          {
+            "id": "o2",
+            "text": "Assess Client A and ask assistive personnel to help Client B to the bathroom"
+          },
+          {
+            "id": "o3",
+            "text": "Ask assistive personnel to assess Client A"
+          },
+          {
+            "id": "o4",
+            "text": "Call the primary health care provider before seeing either client"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Chest pain and breathlessness are critical needs that the RN assesses at once. The toileting need is urgent, so the RN gets help for it rather than leaving the client at risk of falling.",
+      "rationale_by_option": {
+        "o1": "This delays care for the client with a critical need.",
+        "o2": "Correct. The RN assesses the critical client and delegates the routine but urgent toileting help to keep Client B safe.",
+        "o3": "Assessment cannot be delegated.",
+        "o4": "The RN needs assessment data before calling, and Client B still needs help."
+      },
+      "teaching_point": "See the critical client and delegate the urgent, routine need.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        },
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0034",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment",
+        "Nursing Process"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Actual versus risk problems",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client with pneumonia has thick secretions and is having trouble clearing them. The client is also on bed rest. Which nursing problem has priority?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Risk for skin breakdown"
+          },
+          {
+            "id": "o2",
+            "text": "Ineffective airway clearance"
+          },
+          {
+            "id": "o3",
+            "text": "Risk for falls"
+          },
+          {
+            "id": "o4",
+            "text": "Deficient knowledge about the illness"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Actual problems usually guide priority over risk problems, and airway problems come first.",
+      "rationale_by_option": {
+        "o1": "A risk problem with no current signs comes after an actual airway problem.",
+        "o2": "Correct. An actual airway problem that is happening now takes priority.",
+        "o3": "A risk problem has lower priority than an actual airway problem.",
+        "o4": "Teaching needs come after physiological needs."
+      },
+      "teaching_point": "Actual airway problems come before risk problems.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0035",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment",
+        "Caring"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Maslow",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client after surgery has nausea and vomiting and also says she is worried about how the scar will look. Which need should the nurse address first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Her concern about the scar"
+          },
+          {
+            "id": "o2",
+            "text": "Her nausea and vomiting"
+          },
+          {
+            "id": "o3",
+            "text": "Her plans for returning to work"
+          },
+          {
+            "id": "o4",
+            "text": "Her request for more visitors"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Maslow's hierarchy puts physiological needs before safety, love and belonging, and esteem.",
+      "rationale_by_option": {
+        "o1": "Body image is an esteem need, which comes after physiological needs.",
+        "o2": "Correct. Nausea and vomiting are physiological problems, which come first on Maslow's hierarchy.",
+        "o3": "Future plans can wait until physiological needs are met.",
+        "o4": "Visitors meet a love-and-belonging need, which comes after physiological needs."
+      },
+      "teaching_point": "Meet physiological needs before esteem needs.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0036",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Assignment",
+      "subtopic": "LPN/VN role",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN assigned a stable client to an LPN/VN. Which action by the LPN/VN is within this assignment?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Collecting data on the client and reporting changes to the RN"
+          },
+          {
+            "id": "o2",
+            "text": "Revising the client's plan of care without the RN"
+          },
+          {
+            "id": "o3",
+            "text": "Completing an admission assessment on a new client"
+          },
+          {
+            "id": "o4",
+            "text": "Discharging the client home"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "LPN/VNs collect data, monitor stable clients, carry out the care plan and report changes. Planning, admission and discharge stay with the RN.",
+      "rationale_by_option": {
+        "o1": "Correct. LPN/VNs help collect data, monitor stable clients and report changes.",
+        "o2": "The LPN/VN can help revise the plan with the RN but does not revise it alone.",
+        "o3": "Admission assessments are an RN responsibility.",
+        "o4": "Discharging clients is an RN responsibility."
+      },
+      "teaching_point": "LPN/VNs collect data and report; RNs plan, admit and discharge.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0037",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Teaching/Learning",
+        "Communication and Documentation"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Assistive personnel role",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client asks assistive personnel how to use a new inhaler. What is the best action by the assistive personnel?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Explain how to use the inhaler based on the package insert"
+          },
+          {
+            "id": "o2",
+            "text": "Tell the RN that the client has a question about the inhaler"
+          },
+          {
+            "id": "o3",
+            "text": "Tell the client to read the instructions"
+          },
+          {
+            "id": "o4",
+            "text": "Show the client how another client uses an inhaler"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Client education is not an assistive personnel task. They report client questions to the nurse.",
+      "rationale_by_option": {
+        "o1": "Assistive personnel do not provide client education.",
+        "o2": "Correct. Assistive personnel report client concerns to the licensed nurse, who provides the teaching.",
+        "o3": "This leaves the client without teaching and does not inform the nurse.",
+        "o4": "Assistive personnel do not provide client education."
+      },
+      "teaching_point": "Teaching questions go to the nurse.",
+      "references": [
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0038",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Right task and right person",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "In a long-term care facility, the RN is considering delegating an oral medication pass to a certified medication aide. What must the RN confirm first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "That the aide has documented training and competence and that facility policy allows it"
+          },
+          {
+            "id": "o2",
+            "text": "That the aide has worked at the facility for a long time"
+          },
+          {
+            "id": "o3",
+            "text": "That the residents prefer the aide"
+          },
+          {
+            "id": "o4",
+            "text": "That the RN is too busy to give the medications"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "With advanced training and written agency policy, some assistive personnel can give medications. The RN confirms competence and policy before delegating.",
+      "rationale_by_option": {
+        "o1": "Correct. Medication administration can be delegated only to trained assistive personnel with validated competence where agency policy allows it.",
+        "o2": "Time at a facility is not the same as documented competence.",
+        "o3": "Resident preference does not make delegation safe.",
+        "o4": "Workload does not establish that delegation is safe."
+      },
+      "teaching_point": "Check competence and policy before delegating any advanced task.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        },
+        {
+          "source": "Belcik K and Open RN, Leadership and Management of Nursing Care (2022)",
+          "detail": "3.3 Assignment (typical RN, LPN/VN and assistive personnel tasks)",
+          "url": "https://pressbooks.txst.edu/nursinglm/chapter/2-3-assignment/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0039",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Delegation",
+      "subtopic": "Supervision and evaluation",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The RN delegated care of a stable client to assistive personnel. What is the RN's responsibility while the task is being done?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Leave the unit, because the task has been delegated"
+          },
+          {
+            "id": "o2",
+            "text": "Remain available to guide the assistive personnel and step in if needed"
+          },
+          {
+            "id": "o3",
+            "text": "Wait to be told about problems at the end of the shift"
+          },
+          {
+            "id": "o4",
+            "text": "Ask the assistive personnel to decide when to call the RN"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "The licensed nurse stays available to the delegatee, follows up, and evaluates the outcome.",
+      "rationale_by_option": {
+        "o1": "The delegating nurse must stay available.",
+        "o2": "Correct. The licensed nurse remains available to guide the delegatee and to perform the task if needed.",
+        "o3": "Problems need to be reported and handled right away, not at the end of the shift.",
+        "o4": "The RN gives clear reporting expectations; the delegatee does not decide alone."
+      },
+      "teaching_point": "Delegation does not mean leaving: stay available.",
+      "references": [
+        {
+          "source": "NCSBN and ANA, National Guidelines for Nursing Delegation (2019)",
+          "detail": "Definitions p.2; five rights p.4; licensed nurse responsibilities pp.7-8; delegatee responsibilities pp.8-9",
+          "url": "https://www.nursingworld.org/globalassets/practiceandpolicy/nursing-excellence/ana-position-statements/nursing-practice/ana-ncsbn-joint-statement-on-delegation.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0040",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "MOC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Prioritization",
+      "subtopic": "Unexpected findings",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which client should the RN see first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A client 2 days after a hip replacement who rates pain 3 out of 10 after medication"
+          },
+          {
+            "id": "o2",
+            "text": "A client with emphysema whose breathing is at baseline and who wants to talk about smoking cessation"
+          },
+          {
+            "id": "o3",
+            "text": "A client whose heart rate was in the 60s at handoff and is now over 100, with no new explanation"
+          },
+          {
+            "id": "o4",
+            "text": "A client with stable diabetes asking for a snack"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Handoff gives the baseline. A significant change from baseline, such as a heart rate jumping from the 60s to over 100, is unexpected and comes before stable or expected findings.",
+      "rationale_by_option": {
+        "o1": "Pain that is controlled after medication is an expected, improving finding.",
+        "o2": "Teaching is important but can wait when breathing is at baseline.",
+        "o3": "Correct. A large, unexplained change from the baseline given at handoff is unexpected and needs prompt assessment.",
+        "o4": "A snack request is routine."
+      },
+      "teaching_point": "A big change from the handoff baseline comes before stable or expected findings.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing (Maslow, ABCs, CURE, acute vs chronic, actual vs risk, expected vs unexpected, changes from baseline)",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    }
+  ]
+}
