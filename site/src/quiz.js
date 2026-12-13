@@ -63,6 +63,9 @@ function showImg(fig,q){
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function safeUrl(u){return /^https?:\/\//i.test(String(u||''))?u:'';}
+  // One Source line for every explanation (issue #1627): shown wherever the question's bank row has an
+  // https source, the same way on every exam; a row with no source shows nothing.
+  function sourceHtml(q,tag,cls){var u=safeUrl(q&&q.url);return u?'<'+tag+' class="'+cls+'">Source: <a href="'+esc(u)+'" target="_blank" rel="nofollow noopener">'+esc(q.src||'Official source')+'</a></'+tag+'>':'';}
   // Block protocol-relative URLs starting with // or /\ (which browsers normalize to //, leading to open redirect / bypass)
   function safeHref(u){var str=String(u||'').trim();return /^(\/(?![\\\/])|(?:\.\.\/)+|(?:\.\/)+|https?:\/\/|#)/i.test(str)?u:'#';}
   function label(q){return q.st?(STATES[q.st]||q.st)+' law / '+q.sec:q.line+' / '+q.sec;}
@@ -978,7 +981,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         var ok=it.pick===it.answer;
         ex.className='explain '+(ok?'ok':'no');
         ex.innerHTML='<b>'+(ok?'Correct':'Not quite. The answer is '+L[it.answer]+'.')+'</b>'+esc(q.e)+
-          (safeUrl(q.url)?'<span class="source">Source: <a href="'+esc(safeUrl(q.url))+'" target="_blank" rel="nofollow noopener">'+esc(q.src)+'</a></span>':'')+
+          sourceHtml(q,'span','source')+
           '<button type="button" class="report linkbtn" data-report="'+esc(q.id)+'">Report a problem with this question ('+esc(q.id)+')</button>';
         ex.hidden=false;
         if(window.PTL_TERMS)window.PTL_TERMS.decorate(ex); // flashcard terms get a quiet underline once the answer is shown (issue #468)
@@ -1038,7 +1041,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
           '<div class="ra'+(x.pick===x.answer?' correct':'')+'">Your answer: '+(x.pick===null?'No answer':L[x.pick]+'. '+esc(x.choices[x.pick]))+'</div>'+
           '<div class="rc">Correct answer: '+L[x.answer]+'. '+esc(x.choices[x.answer])+'</div>'+
           '<p class="re">'+esc(q.e)+'</p>'+
-          (safeUrl(q.url)?'<p class="cite">Source: <a href="'+esc(safeUrl(q.url))+'" target="_blank" rel="nofollow noopener">'+esc(q.src||'Official source')+'</a></p>':'')+
+          sourceHtml(q,'p','cite')+
           '<button type="button" class="report linkbtn" data-report="'+esc(q.id)+'">Report a problem with this question ('+esc(q.id)+')</button></li>';
       }).join('');
       if(window.PTL_TERMS)[].forEach.call(r('review').querySelectorAll('.re'),window.PTL_TERMS.decorate);
@@ -1269,7 +1272,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       box.querySelectorAll('.choice').forEach(function(x,i){x.disabled=true;if(i===q.a)x.classList.add('right');else if(i===k)x.classList.add('wrong');});
       var ex=box.querySelector('.explain');
       ex.className='explain '+(ok?'ok':'no');
-      ex.innerHTML='<b>'+(ok?'Correct':'Not quite. The answer is '+L[q.a]+'.')+'</b>'+esc(q.e)+'<p class="after"><a href="'+esc(safeHref(next))+'">Keep going with a full practice test</a></p>';
+      ex.innerHTML='<b>'+(ok?'Correct':'Not quite. The answer is '+L[q.a]+'.')+'</b>'+esc(q.e)+sourceHtml(q,'span','source')+'<p class="after"><a href="'+esc(safeHref(next))+'">Keep going with a full practice test</a></p>';
       ex.hidden=false;
     });
   });
