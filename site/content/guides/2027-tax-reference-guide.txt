@@ -79,7 +79,7 @@ The Saver's Match replaces the Saver's Credit (which still applies to ABLE contr
 @@
 :::
 
-Source: [IRS Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf); [26 U.S.C. 6433 (Saver's Match, added by SECURE 2.0)](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section6433&num=0&edition=prelim).
+Source: [IRS Notice 2026-66](https://www.irs.gov/pub/irs-drop/n-26-66.pdf); [26 U.S.C. 6433 (Saver's Match, added by SECURE 2.0)](https://uscode.house.gov/us/usc/t26/s6433/).
 
 ## Required minimum distributions
 
