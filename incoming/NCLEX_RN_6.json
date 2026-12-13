@@ -510,7 +510,14 @@
      "url": "https://medlineplus.gov/ency/patientinstructions/000344.htm"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "1 to 1 1/2 inches",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -1472,7 +1479,20 @@
      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/definition-facts"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "fewer than three bowel movements a week",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "three a week",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -1628,7 +1648,14 @@
      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/treatment"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "22 to 34 grams",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -3096,7 +3123,14 @@
      "url": "https://www.nia.nih.gov/health/sleep/sleep-and-older-adults"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "seven to nine hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -3183,7 +3217,20 @@
      "url": "https://www.nia.nih.gov/health/sleep/sleep-and-older-adults"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "three hours",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "two to three hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
@@ -3255,7 +3302,32 @@
      "url": "https://www.nia.nih.gov/health/sleep/sleep-and-older-adults"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "three nights a week",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "three months",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "three or more nights a week",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "Seven to nine hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
