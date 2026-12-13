@@ -2263,10 +2263,7 @@ def _fc_topic_link(x, t, p):
     """Button to the flashcards for one topic (issue #472): only when that exam's deck is live and has cards for the topic."""
     fd = next((d for d in FC_LIVE if d['slug'] == x['slug']), None)
     ft = fd and next((c for c in fd['topics'] if c['line'] == t['line'] and c['name'] == t['sec']), None)
-    if not ft: return ''
-    # #1643: the deck's glossary next to the topic's flashcards
-    return (f'<a class="btn ghost" href="{p}flashcards/{fd["slug"]}.html#topic={ft["key"]}">Flashcards for this topic</a>'
-            f'<a class="btn ghost" href="{p}glossary/{fd["slug"]}.html">{e(fd["name"])} glossary</a>')
+    return f'<a class="btn ghost" href="{p}flashcards/{fd["slug"]}.html#topic={ft["key"]}">Flashcards for this topic</a>' if ft else ''
 
 for t in TOPICS:
     fname = f"topics/{t['slug']}.html"
@@ -3352,7 +3349,11 @@ for _slug, cs in CHEAT_SHEETS.items():
         crumbs=crumbs('../', [(cs['exam_page'], fd['name']), (None, 'Cheat sheet')]),
         deck=f"../{fd['page']}", practice_link=f' <a href="../{cs["exam_page"]}">Take the practice test</a>',
         regulator=_cs_regulator(fd))
-    _more = _cs_more(_slug, pth) + ('' if _cs_hidden(fd) else _cs_topics(_slug, fd))
+    _more = _cs_more(_slug, pth)
+    # #1643: the topic/glossary links go above the sheet's own ad slot, so the text after the last slot (which
+    # decides whether a page-end slot is added) does not change and ad placement stays as it was
+    _tl = '' if _cs_hidden(fd) else _cs_topics(_slug, fd)
+    if _tl: body = body.replace('<div class="ad-slot" data-ad="sheet-below">', _tl + '\n  <div class="ad-slot" data-ad="sheet-below">', 1)
     if _more: body = body.replace('\n</div>\n<script>', '\n  ' + _more + '\n</div>\n<script>', 1)
     _hide = _cs_hidden(fd)  # real estate preview (#1019), registry exam preview (#1204)
     FILES[pth] = page(pth, ttl(f"{fd['name']} Cheat Sheet (Printable)"),
@@ -3372,8 +3373,10 @@ for _slug, t in CHEAT_TOPICS.items():
         crumbs=crumbs('../', [(t['exam_page'], fd['name']), (main['page'], 'Cheat sheet'), (None, t['title'])]),
         main=f"../{main['page']}", deck=f"../{fd['page']}", practice_link=f' <a href="../{t["exam_page"]}">Take the practice test</a>',
         regulator=_cs_regulator(fd),
-        more=_cs_more(t['exam'], pth) + ('' if _cs_hidden(fd) else _cs_topics(t['exam'], fd)))
+        more=_cs_more(t['exam'], pth))
     _hide = _cs_hidden(fd)
+    _tl = '' if _hide else _cs_topics(t['exam'], fd)  # #1643: above the sheet's ad slot, as on the main sheet
+    if _tl: body = body.replace('<div class="ad-slot" data-ad="sheet-below">', _tl + '\n  <div class="ad-slot" data-ad="sheet-below">', 1)
     FILES[pth] = page(pth, fit_title(f"{fd['name']} {t['title']} Cheat Sheet (Printable)",
                                      f"{fd['name']} {t['title']} Cheat Sheet", f"{fd['name']} {t['title']}"),
         f"Free printable {fd['name']} {t['title'].lower()} cheat sheet: {n} must-know terms plus {len(t['figs'])} charts and worked examples on one page.",
