@@ -1242,7 +1242,15 @@ div.exam.dim:hover{background:transparent}
 .study-main{min-width:0}
 .rail-skip{display:none}
 .results-layout,.results-main,.results-rail{display:contents}
+/* #1625: key numbers fill the right of the exam title band, over the side column, wide screens only */
+.hero-side{display:none}
 @media screen and (min-width:1080px){
+  .study-layout.rail-ready .exam-head{position:relative}
+  .study-layout.rail-ready .exam-head .hero-side{display:block;position:absolute;top:50%;right:-312px;width:280px;transform:translateY(-50%);
+    padding:18px;border:1px solid var(--line-strong);border-radius:12px;background:var(--paper);color:var(--ink)}
+  .hero-side .hero-stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin:0}
+  .hero-side .hero-stats li{display:flex;flex-direction:column;font-size:13px;line-height:1.3;color:var(--muted)}
+  .hero-side .hero-stats b{font-size:22px;margin:0 0 2px;line-height:1.15;overflow-wrap:anywhere}
   .study-layout.rail-ready{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:32px;align-items:start}
   /* Pre-rail layout (#965): when scripts are on (theme.js sets data-theme in the head),
      lay out the desktop columns before study-layout.js runs, so moving links into
@@ -1584,6 +1592,9 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .prog-stat .val{font-family:var(--head);font-size:24px;font-weight:800}
 .prog .btn{background:#1d2b6b;border-color:#1d2b6b;color:#fff}
 .prog .btn.ghost{background:transparent;color:#1d2b6b}
+/* #1625: the dark theme's light ghost text vanished on the yellow progress and welcome boxes, which stay yellow */
+:root[data-theme="dark"] .prog .btn.ghost,:root[data-theme="dark"] .home-welcome .btn.ghost{background:transparent;color:#1d2b6b;border-color:#1d2b6b}
+:root[data-theme="dark"] .prog .btn.ghost:hover,:root[data-theme="dark"] .home-welcome .btn.ghost:hover{background:#fff;color:#1d2b6b;border-color:#1d2b6b}
 .prog-weak{margin-top:20px;padding:18px 20px;background:#fff;border:1px solid #f0dd7a;border-radius:12px}
 .prog-weak h3{margin:0 0 4px;font-size:17px}
 .prog-weak>p{margin:0 0 12px;font-size:14px}
