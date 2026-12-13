@@ -1813,7 +1813,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .ngn-choices{border:0;margin:0;padding:0;display:grid;gap:6px}
 .ngn-choice{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:10px 12px;border-radius:10px;border:2px solid transparent;cursor:pointer;font-size:17px;line-height:1.4}
 .ngn-choice:hover{background:var(--wash)}
-.ngn-choice input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--pencil)}
+.ngn-choice input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--pencil)}
 .ngn-choice:focus-within{border-color:var(--link)}
 .ngn-choice .ngn-t{flex:1;min-width:0}
 .ngn-choice.picked{background:var(--wash)}
@@ -1828,7 +1828,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .ngn-item th,.ngn-item td{border:1px solid var(--line-strong);padding:8px 10px;text-align:left;vertical-align:middle}
 .ngn-item thead th{background:var(--wash)}
 .ngn-matrix td{text-align:center;min-width:64px}
-.ngn-matrix input{width:22px;height:22px;margin:0;accent-color:var(--pencil);cursor:pointer}
+.ngn-matrix input{width:24px;height:24px;margin:0;accent-color:var(--pencil);cursor:pointer}
 .ngn-cloze{font-size:17px;line-height:2.2}
 .ngn-select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--line-strong);border-radius:8px;padding:4px 8px;max-width:100%}
 .ngn-select:focus-visible,.ngn-hl:focus-visible,.ngn-matrix input:focus-visible,.ngn-choice input:focus-visible{outline:3px solid var(--link);outline-offset:2px}
@@ -1881,7 +1881,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .ngn-form-pick{border:0;margin:0 0 8px;padding:0}
 .ngn-form-pick legend{font-weight:700;margin-bottom:6px}
 .ngn-radio{display:flex;align-items:center;gap:8px;margin:4px 0}
-.ngn-radio input,.ngn-check-row input{width:20px;height:20px;margin:0}
+.ngn-radio input,.ngn-check-row input{width:24px;height:24px;margin:0;flex:none}
 .ngn-short,.ngn-count-note{font-size:14px;color:var(--muted);min-height:1em}
 .ngn-resume{border-left:4px solid var(--navy);padding:4px 0 4px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .ngn-resume p{flex-basis:100%;margin:0}

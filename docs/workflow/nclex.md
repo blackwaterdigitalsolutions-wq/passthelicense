@@ -458,6 +458,36 @@ shared exam page (progress box, weak spots, side column):
   case study counts.
 - Test: `scripts/test_ngn_exam_page_browser.cjs`.
 
+#### Accessibility (#1570)
+
+Target: WCAG 2.2 AA in light and dark themes. How the screens meet it:
+- Keyboard: every control is a native radio, checkbox or select, or a button.
+  - Highlight segments are toggle buttons (`aria-pressed`).
+  - Drag-and-drop and bow-tie work by pick-then-place, so dragging is never required.
+  - Ordered response uses Up, Down and Remove buttons. Hot spots have a list of named areas.
+- Matrix: the radios in each row share one `name`, so a row is a native radio group (arrow keys stay in the
+  row). Each input is labelled "row: column".
+- Choice lists and grouping sets are fieldsets with legends.
+- Feedback, step changes and calculator results are announced through polite live regions.
+- Case player: the record tabs are one Tab stop (arrow keys, Home and End). After Next item, focus moves to
+  the new step's heading.
+- Tap targets: every control is at least 24 by 24 px (2.5.8). Radios and checkboxes are 24 px. Keep that if
+  you restyle them.
+
+The audit, `scripts/test_ngn_a11y_browser.cjs`, covers every item type, the case player, the practice modes
+(calculator open, End exam confirm, results) and the exam page. It runs in both themes at 1280 and 320 px,
+plus a 200% text pass. It checks:
+- text contrast
+- control border and focus-ring contrast
+- accessible names and duplicate ids
+- target size
+- sideways scrolling
+
+It runs in the browser checks with the other `test_*_browser.cjs` files.
+
+The audit can't judge how things sound in a real screen reader. Muse makes that pass before launch with
+VoiceOver on iOS and NVDA or TalkBack, as #1570 asks.
+
 #### Case studies
 
 `case_id`, `exam`, `title`, `setting`, `client_summary`, `client_need_tags`, `references`, `status`,
