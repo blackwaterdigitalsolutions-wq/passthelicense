@@ -46,6 +46,7 @@ card ID and the verified state facts.
 | L&H general batch N | `fc-lh-N` | `FC_LH_N.csv` |
 | P&C general batch N | `fc-pc-N` | `FC_PC_N.csv` |
 | Securities batch N | `fc-sec-N` | `FC_SEC_N.csv` |
+| NCLEX batch N (#1599) | `fc-nclex-N` | `FC_RN_N.csv` and `FC_PN_N.csv` (Topic = a client need of that exam) |
 | L&H state wave N | `fc-lh-wave-N-<ST-ST>` | `FC_LH_Wave_N_<ST-ST>.csv` |
 | P&C state wave N | `fc-pc-wave-N-<ST-ST>` | `FC_PC_Wave_N_<ST-ST>.csv` |
 

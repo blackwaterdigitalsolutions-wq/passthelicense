@@ -253,7 +253,7 @@ The site build checks the whole bank every run, so a bad edit stops the build wi
 | Bow-tie and trend batch | `NCLEX_NGN_N.json` | `nclex-ngn-N` | `RN-NGN-0001` or `PN-NGN-0001`: same blocks, one exam per file |
 | RN case studies | `NCLEX_RN_CS_N.json` | `nclex-rn-cs-N` | cases `RN-CS-001` ...: (N-1)x20+1 to Nx20; items `RN-CS-001-1` to `-6` |
 | PN case studies | `NCLEX_PN_CS_N.json` | `nclex-pn-cs-N` | cases `PN-CS-001` ...: same blocks |
-| Flashcards | `FC_NCLEX_N.csv` | `fc-nclex-N` | deck wiring comes with the first card batch (#1599) |
+| Flashcards | `FC_RN_N.csv` and `FC_PN_N.csv` | `fc-nclex-N` | one deck per exam (`RN_Cards.csv`, `PN_Cards.csv`; IDs `FC-RN-001`, `FC-PN-001`); general card header with Line `NCLEX-RN` or `NCLEX-PN`; Topic is one of that exam's client needs; a card for both exams goes in both files |
 
 Each batch owns its ID block, so batches merge in any order (same fix as PTCB #1539). IDs start at the block's
 first number with no gaps. A standalone file is `{"items": [...]}`; a case study file is
