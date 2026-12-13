@@ -7,7 +7,8 @@
 //   - target size: every control at least 24 by 24 CSS pixels (WCAG 2.2, 2.5.8), inline text links excepted
 //   - no sideways scrolling at 320px
 // States: items untouched, items answered and checked (feedback, right and wrong marks), the case player at a later
-// step, the simulation with the calculator open, the End exam confirm and the results report.
+// step, the simulation with the calculator open, the End exam confirm and the results report, plus the
+// one-time acknowledgement and the Report an error form (#1571) on builds that have them.
 // Run against a local build: python3 -m http.server 8765 --bind 127.0.0.1 --directory site/dist
 const assert = require('assert');
 const {chromium} = require('playwright');
@@ -74,7 +75,11 @@ function audit(rootSel) {
       if (!visible(el)) continue;
       const wrapLab = el.matches('input') && el.closest('label');  // the whole label is the click target
       const r = (wrapLab || el).getBoundingClientRect();
-      const inlineLink = el.tagName === 'A' && getComputedStyle(el).display === 'inline';
+      // 2.5.8 exempts a target inside a sentence: an inline link, or a link-styled button in running text
+      // (the "Report an error" line under each rationale, #1571).
+      const inSentence = () => { const p = el.closest('p'); return !!p && p.textContent.trim().length > el.textContent.trim().length; };
+      const inlineLink = (el.tagName === 'A' && getComputedStyle(el).display === 'inline') ||
+        (el.tagName === 'BUTTON' && el.classList.contains('linkish') && inSentence());
       if (!inlineLink && (r.width < 24 || r.height < 24)) out.push(`target ${Math.round(r.width)}x${Math.round(r.height)} ${label(el)}`);
       // non-text contrast (1.4.11) of a form field's edge: the border is what shows where to type or pick. Buttons
       // and tabs carry text, which identifies them (their text contrast counts); native checkboxes and radios are
@@ -139,16 +144,33 @@ async function answerAll(page) {  // answer every item on the preview page by ke
   for (const theme of ['light', 'dark']) {
     await page.emulateMedia({colorScheme: theme});
     const run = async (what, sel) => { for (const p of await page.evaluate(audit, sel)) problems.push(`${theme} ${page.viewportSize().width}px ${what}: ${p}`); };
+    // The one-time "I understand" notice (#1571), on pages that have it: audit it, then accept it.
+    const passGate = async () => {
+      const gate = page.locator('#ngn-ack');
+      if (!(await gate.count()) || !(await gate.isVisible())) return;
+      await run('acknowledgement', '#ngn-ack');
+      await gate.locator('.ngn-ack-ok').click();
+    };
     for (const width of [1280, 320]) {
       await page.setViewportSize({width, height: 900});
       // Item screens and the case player.
       await page.goto(origin + '/ngn-preview.html');
+      await page.evaluate(() => localStorage.clear());
+      await page.reload();
+      await passGate();
       await page.locator('.ngn-case').waitFor();
       await run('items', '.ngn-list, .ngn-case-host');
       const ring = await focusRing(page, '.ngn-list button, .ngn-list input');
       if (ring) problems.push(`${theme} ${width}px focus: ${ring}`);
       await answerAll(page);
       await run('items checked', '.ngn-list');
+      // The Report an error form under a rationale (#1571), where present.
+      const report = page.locator('.ngn-list .ngn-report-open').first();
+      if (await report.count()) {
+        await report.click();
+        await run('report form', '.ngn-list .ngn-legal');
+        await report.click();
+      }
       // case player: step 1 answered and checked, then step 2 (New markers)
       const cs = page.locator('.ngn-case');
       await cs.locator('.ngn-case-item button[aria-pressed]').first().click();
@@ -162,6 +184,7 @@ async function answerAll(page) {  // answer every item on the preview page by ke
       await page.goto(origin + '/ngn-practice-preview.html');
       await page.evaluate(() => localStorage.clear());
       await page.reload();
+      await passGate();
       await page.locator('.ngn-sim-start').waitFor();
       await run('practice start', '.ngn-sim');
       await page.locator('.ngn-sim-go').click();
@@ -180,12 +203,14 @@ async function answerAll(page) {  // answer every item on the preview page by ke
       }
       // Exam page blocks.
       await page.goto(origin + '/nclex-rn-practice-test.html');
+      await passGate();
       await page.locator('.ngn-sim-start').waitFor();
       await run('exam page', '#practice, #exam-facts, #scoring, #sections, #retake, #international, #faqs');
     }
     // 200% text (browser text-size setting): nothing clipped or overflowing at desktop width.
     await page.setViewportSize({width: 1280, height: 900});
     await page.goto(origin + '/ngn-preview.html');
+    await passGate();
     await page.locator('.ngn-case').waitFor();
     await page.addStyleTag({content: 'html{font-size:200% !important}'});
     const clipped = await page.evaluate(() => [...document.querySelectorAll('.ngn-list button, .ngn-case button, .ngn-list label')]

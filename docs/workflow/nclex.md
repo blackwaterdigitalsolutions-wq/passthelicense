@@ -475,7 +475,8 @@ Target: WCAG 2.2 AA in light and dark themes. How the screens meet it:
   you restyle them.
 
 The audit, `scripts/test_ngn_a11y_browser.cjs`, covers every item type, the case player, the practice modes
-(calculator open, End exam confirm, results) and the exam page. It runs in both themes at 1280 and 320 px,
+(calculator open, End exam confirm, results), the exam page, and the one-time acknowledgement and Report an error
+form (#1571) where a build has them. It runs in both themes at 1280 and 320 px,
 plus a 200% text pass. It checks:
 - text contrast
 - control border and focus-ring contrast
