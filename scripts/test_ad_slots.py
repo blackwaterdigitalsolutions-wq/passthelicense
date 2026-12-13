@@ -35,7 +35,7 @@ EXPECT = {
     'life-health-practice-test.html': ['test-below', 'page-end'],
 }
 NO_ADS = ['contact.html', 'privacy.html', 'terms.html', 'disclaimer.html', 'progress.html', 'resources.html', '404.html', 'offline.html',
-          'ngn-preview.html']
+          'ngn-preview.html', 'ngn-practice-preview.html']
 TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'data-sample', 'data-plan-form', 'data-state-pick', 'data-ngn',
          '<form')
 NEW = re.compile(r'(?:page-(?:top|mid-\d+|end)|guide-top|guide-mid-\d+)$')

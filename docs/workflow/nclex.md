@@ -285,6 +285,7 @@ summary). Every item has exactly these keys, so a typo fails instead of being ig
 | `client_need` | one code from the table above |
 | `integrated_process` | 1+ of the exam's integrated processes (`ngn_items.PROCESSES`) |
 | `topic`, `subtopic` | free text; subtopic may be empty |
+| `body_system` (optional) | one of `ngn_items.BODY_SYSTEMS` (cardiovascular, respiratory, neurological, gastrointestinal, renal_urinary, endocrine, musculoskeletal, integumentary, hematologic_immune, reproductive, sensory, mental_health) for the topic quiz filter; leave it out when no one system fits (delegation, ethics, infection control) |
 | `difficulty` | 1-5 (author's estimate; seeds the adaptive phase #1607) |
 | `bloom_level` | `apply`, `analyze`, `evaluate` or `create` |
 | `item_type` | one of the 17 types below |
@@ -407,6 +408,36 @@ formats (#1567) add `calc_fib`, `ordered_response` and `hotspot_image`, so every
 - Pages load it with `data-ngn-case` in the body (it needs `data-ngn` too, which loads the item screens).
 - Preview: the sample case `RN-CS-901` in `site/content/ngn_preview.json` (`case` and `case_items`), checked
   at build with the case and link checks. Test: `scripts/test_ngn_case_browser.cjs` plays all six steps.
+
+#### Practice modes (#1569)
+
+`site/src/ngn-sim.js`: `PTL_NGN_SIM.mount(el, {exam, slug, needs, items, cases, forms?})`, loaded with
+`data-ngn-sim` in the body (the build adds the scoring library, item screens and case player with it).
+
+- Full-length practice exam: two fixed forms per exam from the blueprint in `docs/nclex-research.md`
+  section 8. 85 items = 52 content items at the category midpoints + 3 case studies + 15 pretest-style
+  items; 150 = 117 + 18 + 15. At least 8 (85) or 18 (150) of the content items are standalone NGN items
+  (`-NGN-` IDs, highlight items). Case studies are spread through the form. A bank that cannot fill a
+  category gives a shorter form and says so on the start screen; it never borrows from another category.
+- Exam conditions: 5-hour clock (announced at 60, 30, 10, 5 and 1 minutes left), on-screen calculator
+  (buttons or keyboard, Escape closes it), no back button, Next stays disabled until the item's answer
+  rule is met, no rationales or practice aids until the end. End exam asks first. Running out of time
+  ends the exam; unanswered items score 0 of their maximum.
+- A run in progress is saved on the device (`ptl-ngn-sim:<slug>`) after every item and resumes after a
+  reload, mid-case included. The clock only runs while the page is open. If the bank changed so a saved
+  item no longer exists, the saved run is dropped.
+- Results: points and percent overall, by client need category and by clinical judgment step; pretest
+  items are shown apart and left out of the score. No pass prediction (research doc section 8: not until
+  a validated adaptive model exists, #1607).
+- Topic quizzes: 10, 15, 20 or 25 standalone items filtered by client need, clinical judgment step, item
+  type, body system (only items tagged with one) or NGN item types only; practice mode with rationales
+  after each item. Case study practice plays 1-3 whole cases. Each exam page uses its own bank, so PN
+  pages only ever show PN-scope items.
+- Progress uses the shared on-device keys: `ptl-topics[slug][client need]` (an item counts as right only
+  at full points) for the weak-spots box, and a `ptl-history` entry per finished exam, quiz or case set.
+- Preview: `ngn-practice-preview.html` (hidden, like `ngn-preview.html`) runs a 13-item demo form and the
+  real 85-item form on the sample items. Tests: `scripts/test_ngn_sim.cjs` (forms, report, filters,
+  calculator) and `scripts/test_ngn_sim_browser.cjs` (the whole flow, resume, timeout, phone width).
 
 #### Case studies
 

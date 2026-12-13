@@ -1875,6 +1875,44 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .ngn-time{font-weight:700;margin:0 0 2px;font-size:14px}
 .ngn-etext{margin:0;font-size:15px;line-height:1.5}
 .ngn-rtable{border-collapse:collapse;width:100%;font-size:14px}
+/* NCLEX practice modes (#1569): start screen, simulation bar, calculator, results report */
+.ngn-sim-start,.ngn-quiz-start{border:2px solid var(--line);border-radius:14px;padding:18px;background:var(--paper);margin-bottom:24px}
+.ngn-sim-start h2,.ngn-quiz-start h2{margin-top:0}
+.ngn-form-pick{border:0;margin:0 0 8px;padding:0}
+.ngn-form-pick legend{font-weight:700;margin-bottom:6px}
+.ngn-radio{display:flex;align-items:center;gap:8px;margin:4px 0}
+.ngn-radio input,.ngn-check-row input{width:20px;height:20px;margin:0}
+.ngn-short,.ngn-count-note{font-size:14px;color:var(--muted);min-height:1em}
+.ngn-resume{border-left:4px solid var(--navy);padding:4px 0 4px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ngn-resume p{flex-basis:100%;margin:0}
+.ngn-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0}
+.ngn-filter{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ngn-filter label{font-weight:700;font-size:14px}
+.ngn-filter select{max-width:100%;min-height:44px}
+.ngn-check-row{flex-direction:row;align-items:center;gap:8px;align-self:end;min-height:44px}
+.ngn-check-row label{font-weight:400}
+.ngn-case-pick{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.ngn-case-pick .ngn-filter{max-width:240px;margin-bottom:12px}
+.ngn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--paper);border-bottom:2px solid var(--line);padding:10px 0;margin-bottom:14px}
+.ngn-counter{margin:0;font-weight:700}
+.ngn-clock{margin:0 auto 0 0;font-variant-numeric:tabular-nums}
+.ngn-clock-label{color:var(--muted);font-size:14px}
+.ngn-clock-val{font-weight:700}
+.ngn-pad{border:2px solid var(--line-strong);border-radius:12px;padding:12px;background:var(--paper);max-width:280px;margin:0 0 14px}
+.ngn-pad-disp{display:block;font-size:24px;text-align:right;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;margin-bottom:10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-height:1.4em}
+.ngn-pad-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ngn-key:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.ngn-key{min-height:44px;font-size:18px;border:1px solid var(--line-strong);border-radius:8px;background:var(--wash);color:var(--ink);cursor:pointer}
+.ngn-key-eq{grid-column:span 2;background:var(--hl);border-color:#141b3d;color:#141b3d;font-weight:700}
+.ngn-confirm{border-left:4px solid var(--bad);padding:4px 0 4px 12px;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ngn-confirm p{flex-basis:100%;margin:0}
+.ngn-report{margin-top:24px}
+.ngn-report h2:focus,.ngn-counter:focus{outline:none}
+.ngn-report .ngn-scroll{margin:12px 0 18px}
+.ngn-report caption{text-align:left;font-weight:700;padding-bottom:6px}
+.ngn-timeout{border-left:4px solid var(--bad);padding-left:12px}
+.ngn-disclaimer{font-size:14px}
+
 .ngn-rtable th,.ngn-rtable td{border:1px solid var(--line-strong);padding:6px 8px;text-align:left;white-space:nowrap}
 .ngn-rtable thead th{background:var(--wash)}
 .ngn-stephead{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}

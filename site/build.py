@@ -56,7 +56,7 @@ _AD_SLOT_RE = re.compile(r'<div class="ad-slot" data-ad="([a-z0-9-]+)"></div>')
 # never puts a slot above a practice tool or inside an <article> (the printed cheat sheet, the guide body,
 # which places its own), and never two slots back to back.
 AD_FREE = {'contact.html', 'privacy.html', 'terms.html', 'disclaimer.html', 'progress.html', 'resources.html',
-           '404.html', 'offline.html', 'ngn-preview.html'}
+           '404.html', 'offline.html', 'ngn-preview.html', 'ngn-practice-preview.html'}
 AD_TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'data-sample', 'data-plan-form',
             'data-state-pick', 'data-ngn')  # any <form> also counts as a tool (_tool_end), so new tools are covered without a listing
 AD_GAP = 3000     # visible characters between slots: about one 280px unit per 1.5 phone screens keeps mobile ad
@@ -849,8 +849,10 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/glossary.js"></script>\n'
     if 'data-ngn' in body:  # NCLEX item screens (#1565): the scoring library, then the renderer
         qjs += f'<script defer src="{p}assets/ngn-score.js"></script>\n<script defer src="{p}assets/ngn-render.js"></script>\n'
-        if 'data-ngn-case' in body:  # case study player (#1568)
+        if 'data-ngn-case' in body or 'data-ngn-sim' in body:  # case study player (#1568)
             qjs += f'<script defer src="{p}assets/ngn-case.js"></script>\n'
+        if 'data-ngn-sim' in body:  # practice exam and topic quizzes (#1569)
+            qjs += f'<script defer src="{p}assets/ngn-sim.js"></script>\n'
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
         qjs += f'<script defer src="{p}assets/flashcards.js"></script>\n'
     if 'data-quiz' in body:  # flashcard terms in explanations and a flashcards line on the results (issue #468), live exams only
@@ -3619,6 +3621,27 @@ FILES[NGN_PREVIEW] = page(NGN_PREVIEW, 'NCLEX Item Screen Preview | Pass the Lic
     'Sample items for checking the NCLEX item screens and the case study player: SATA, matrix, drop-down and more.',
     _ngn_body, '', None, noindex=True)
 
+# NCLEX practice modes preview (#1569): the simulation and topic quizzes on the same sample items, with a short demo
+# form beside the real 85-item form (which the samples cannot fill, so it shows the "bank is still growing" note).
+# Hidden like ngn-preview.html; the RN and PN exam pages (#1604) mount the same module on the published bank.
+NGN_PRACTICE = 'ngn-practice-preview.html'
+HIDDEN_PAGES.add(NGN_PRACTICE)
+_demo_form = {'id': 'demo', 'label': 'Short demo form (13 items, 20 minutes)', 'counts': {'SIPC': 2, 'PPT': 2, 'PA': 2},
+              'cases': 1, 'pretest': 1, 'minNgn': 1, 'minutes': 20}
+_real_85 = {'id': '85', 'label': '85 items', 'cases': 3, 'pretest': 15, 'minNgn': 8, 'minutes': 300,
+            'counts': dict(zip(ngn_items.CLIENT_NEEDS['RN'], (9, 7, 5, 5, 5, 8, 6, 7)))}
+_sim_json = json.dumps({'exam': 'RN', 'slug': 'ngn-practice-preview', 'needs': ngn_items.CLIENT_NEEDS['RN'],
+                        'items': _ngn_prev['items'] + _ngn_prev['case_items'], 'cases': [_ngn_prev['case']],
+                        'forms': [_demo_form, _real_85]}, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
+FILES[NGN_PRACTICE] = page(NGN_PRACTICE, 'NCLEX Practice Modes Preview | Pass the License',
+    'Sample run of the NCLEX practice exam simulation and topic quizzes: timer, calculator and results report.',
+    '<div class="wrap"><div class="single-column"><div class="page-head">' + crumbs('', [(None, 'NCLEX practice preview')]) +
+    '<h1>NCLEX practice modes preview</h1>'
+    '<p class="lede">The practice exam and topic quizzes, run on the sample items. They are not exam content and are '
+    'not in the question bank.</p></div>'
+    '<div class="ngn-sim-host" data-ngn-sim="ngn-sim-data"></div></div>'
+    f'<script type="application/json" id="ngn-sim-data">{_sim_json}</script></div>', '', None, noindex=True)
+
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
 for _slug in (GUIDE_FAILED, GUIDE_FAILED_SEC, GUIDE_RETAKE, TAX_GUIDE, *(c[0] for c in COMPARE_GUIDES)):  # never link a guide page that was not built (issue #211)
@@ -3673,7 +3696,7 @@ with open(os.path.join(SRC, 'guides-hub.js'), encoding='utf-8') as _fh:  # guide
     _gh_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'guides-hub.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_gh_src))
-for _ngn_js in ('ngn-score.js', 'ngn-render.js', 'ngn-case.js'):  # NCLEX scoring (#1564), screens (#1565), cases (#1568)
+for _ngn_js in ('ngn-score.js', 'ngn-render.js', 'ngn-case.js', 'ngn-sim.js'):  # NCLEX scoring (#1564), screens (#1565), cases (#1568), practice (#1569)
     with open(os.path.join(SRC, _ngn_js), encoding='utf-8') as _fh:
         _ngn_src = _fh.read()
     with open(os.path.join(DIST, 'assets', _ngn_js), 'w', encoding='utf-8') as _fh:
