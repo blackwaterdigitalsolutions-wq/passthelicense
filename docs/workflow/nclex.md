@@ -439,6 +439,25 @@ formats (#1567) add `calc_fib`, `ordered_response` and `hotspot_image`, so every
   real 85-item form on the sample items. Tests: `scripts/test_ngn_sim.cjs` (forms, report, filters,
   calculator) and `scripts/test_ngn_sim_browser.cjs` (the whole flow, resume, timeout, phone width).
 
+#### Exam pages (#1604)
+
+`nclex-rn-practice-test.html` and `nclex-pn-practice-test.html`, built by `_ngn_page` in `site/build.py` on the
+shared exam page (progress box, weak spots, side column):
+
+- The practice modes above, on the exam's published bank, which ships as `assets/ngn-<slug>.js` (only the
+  fields the screens need). Weak-spot links (`?topic=<code>#practice`) open the topic quiz on that category.
+- At a glance (questions, time, how you pass, fee with the February 1, 2027 change, retakes, tools, vendor),
+  how the NCLEX is scored (CAT stop rules and the three partial-credit rules), the eight categories with their
+  test plan ranges, a section for repeat test-takers and one for internationally educated nurses, FAQs.
+- Every fact on the page comes from `site/content/nclex_exams.json`, each with its official source URL;
+  update the facts there (and the verified date) when NCSBN changes them.
+- Ads: the page's manual slots sit outside the practice area; nothing is placed inside a running exam.
+- Hidden (noindex, unlinked) while the exam's `live` flag is false. `fields.py` refuses `live: true` until the
+  published bank fills the 85-item form: each category's content count, 15 more for pretest and 3 published
+  case studies. Flipping `live` (#1605, #1606) lists the exam on the Healthcare field page with its item and
+  case study counts.
+- Test: `scripts/test_ngn_exam_page_browser.cjs`.
+
 #### Case studies
 
 `case_id`, `exam`, `title`, `setting`, `client_summary`, `client_need_tags`, `references`, `status`,

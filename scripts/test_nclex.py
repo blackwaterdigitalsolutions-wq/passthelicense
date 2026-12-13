@@ -482,6 +482,37 @@ class Registry(Tmp):
         self.assertIn('nclex-rn', [x['slug'] for x in hc['exams']])
         self.assertEqual(sum(s['count'] for s in rn['functions'].values()), 52)
 
+    def test_live_needs_a_full_form(self):
+        # Launch gate (#1604/#1605): live only once the published bank fills the 85-item form.
+        mc, pub = every_type()[0], dict(status='published', checked_by='Muse', checked_date='2026-12-20')
+        counts = {'MOC': 9, 'SIPC': 7, 'HPM': 5, 'PSY': 5, 'BCC': 5, 'PPT': 8, 'RRP': 6, 'PA': 7 + 15}
+        items, cases, n = [], [], 1
+        for code, k in counts.items():
+            for _ in range(k):
+                items.append(dict(copy.deepcopy(mc), item_id=f'RN-{n:04d}', client_need=code,
+                                  stem=f'{mc["stem"]} ({n})', **pub))
+                n += 1
+        for i in range(1, 4):
+            c, citems = case('RN', i)
+            for it in citems: it.update(pub)
+            c.update(pub)
+            cases.append(c)
+            items += citems
+        live = lambda r: next(x for x in r['exams'] if x['slug'] == 'nclex-rn').update(live=True)
+        nclex.write_bank(items, cases)
+        _, ex = self.load(edit=live)
+        rn = next(x for x in ex if x['slug'] == 'nclex-rn')
+        self.assertTrue(rn['live'])
+        self.assertEqual(len(rn['ngn']['cases']), 3)
+        nclex.write_bank([it for it in items if it['item_id'] != 'RN-0001'], cases)  # one Management of Care short
+        with self.assertRaises(fields.RegistryError) as cm:
+            self.load(edit=live)
+        self.assertIn('short: MOC 8 of 9', str(cm.exception))
+        nclex.write_bank(items, cases[:2] + [dict(cases[2], status='draft', checked_by='', checked_date='')])
+        with self.assertRaises(fields.RegistryError) as cm:
+            self.load(edit=live)
+        self.assertIn('2 case studies', str(cm.exception))
+
     def test_registry_refuses_bad_setup(self):
 
         def ex(reg, slug):

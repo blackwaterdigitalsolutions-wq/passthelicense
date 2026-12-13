@@ -269,7 +269,8 @@
     var now = opts.now || function () { return Date.now(); };
     var wrap = el('div', {className: 'ngn-sim'});
     host.appendChild(wrap);
-    var timer = null;
+    var timer = null, topicParam = '';
+    try { topicParam = new URLSearchParams(location.search).get('topic') || ''; } catch (e) { topicParam = ''; }
 
     function needName(code) { return needs[code] || code; }
     function maxOf(it) { return S.maxPoints(it); }
@@ -382,6 +383,7 @@
       }
       grid.addEventListener('change', update);
       add(box, grid, count, go);
+      if (topicParam && ORDER[exam].indexOf(topicParam) >= 0) needSel.value = topicParam;  // a weak-spot link (progress.js)
       update();
       var full = cases.filter(function (c) { return (c.item_ids || []).every(function (id) { return byId[id]; }); });
       if (full.length && C) {
@@ -698,6 +700,10 @@
     }
 
     home(null);
+    if (topicParam && ORDER[exam].indexOf(topicParam) >= 0) {  // after the page layout script has placed everything
+      var toQuiz = function () { var h = wrap.querySelector('#ngn-quiz-h'); if (h) { h.focus(); h.scrollIntoView(); } };
+      if (document.readyState === 'complete') toQuiz(); else root.addEventListener('load', toQuiz);
+    }
     return {element: wrap};
   }
 
@@ -707,12 +713,17 @@
   if (typeof module === 'object' && module && module.exports) { module.exports = api; return; }
   root.PTL_NGN_SIM = api;
 
-  /* <div data-ngn-sim="json-script-id"> mounts the practice modes with that JSON ({exam, slug, needs, items, cases, forms?}). */
+  /* <div data-ngn-sim="json-script-id"> mounts the practice modes with that JSON ({exam, slug, needs, items, cases, forms?});
+     data-ngn-sim="@slug" takes the exam's bank from window.PTL_NGN_DATA[slug] (assets/ngn-<slug>.js, exam pages #1604). */
   function boot() {
     var hosts = document.querySelectorAll('[data-ngn-sim]');
     for (var h = 0; h < hosts.length; h++) {
-      var src = document.getElementById(hosts[h].getAttribute('data-ngn-sim'));
-      if (src) mount(hosts[h], JSON.parse(src.textContent));
+      var ref = hosts[h].getAttribute('data-ngn-sim') || '', data = null;
+      if (ref.charAt(0) === '@') data = (root.PTL_NGN_DATA || {})[ref.slice(1)] || null;
+      else { var src = document.getElementById(ref); if (src) data = JSON.parse(src.textContent); }
+      if (!data) continue;
+      hosts[h].textContent = '';
+      mount(hosts[h], data);
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

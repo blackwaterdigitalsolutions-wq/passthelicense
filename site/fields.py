@@ -51,7 +51,8 @@ An exam on the NGN item engine (NCLEX setup #1563): add "engine": "ngn". Its ite
                       count on the minimum-length exam; the counts add up to facts.content_items
     facts             questions (minimum length), max_questions, minutes, passing_score, vendor, and
                       content_items + 6 * case_studies + pretest = questions
-    live              must stay false until the NGN exam page exists (site section #1604)
+    live              true only once the published bank fills the minimum-length form (each section's count of
+                      standalone items, the pretest items on top, and the case studies); exam page #1604
 
 A family (optional top-level "families" list, CDL setup #1348) groups national exams that one state licenses
 together, such as the eight CDL knowledge tests:
@@ -230,8 +231,6 @@ def load_ngn(data_dir, x):
         _fail(f'exam {x["slug"]}: content_items + 6 x case_studies + pretest must equal facts.questions')
     if sum(s.get('count', 0) for s in secs.values()) != facts['content_items']:
         _fail(f'exam {x["slug"]}: section counts must add up to facts.content_items')
-    if x['live']:
-        _fail(f'exam {x["slug"]}: an ngn exam cannot go live until its exam page is built (site section #1604)')
     items, cases = [], []
     for name, key, out in ((x['bank'], 'items', items), (x['cases'], 'cases', cases)):
         path = os.path.join(data_dir, name)
@@ -245,6 +244,15 @@ def load_ngn(data_dir, x):
     if errs:
         _fail(f'exam {x["slug"]}: {len(errs)} problem(s) in {x["bank"]} / {x["cases"]}, first: {errs[0]}')
     pub_items, pub_cases = ngn_items.published(items, cases, x['prefix'])
+    if x['live']:  # launch gate (#1605, #1606): the practice exam must not come up short for real users
+        stand = [it for it in pub_items if it['case_id'] is None]
+        short = [f'{c} {sum(it["client_need"] == c for it in stand)} of {s["count"]}' for c, s in secs.items()
+                 if sum(it['client_need'] == c for it in stand) < s['count']]
+        if short or len(stand) < facts['content_items'] + facts['pretest'] or len(pub_cases) < facts['case_studies']:
+            _fail(f'exam {x["slug"]}: an ngn exam cannot go live until its published bank fills the '
+                  f'{facts["questions"]}-item form ({facts["content_items"]} content items by section, '
+                  f'{facts["pretest"]} pretest, {facts["case_studies"]} case studies); published: '
+                  f'{len(stand)} standalone, {len(pub_cases)} case studies' + (f'; short: {", ".join(short)}' if short else ''))
     return {'items': pub_items, 'cases': pub_cases}
 
 
@@ -399,7 +407,7 @@ def load(content_dir, data_dir, credential_keys):
         x = dict(x, live=bool(x.get('live')), page=x['slug'] + '-practice-test.html')
         if x.get('engine') not in (None, 'ngn'):
             _fail(f'exam {x["slug"]}: engine must be "ngn" or left out')
-        if x.get('engine') == 'ngn':  # NCLEX (#1563): JSON items, not CSV rows; no MC page until #1604
+        if x.get('engine') == 'ngn':  # NCLEX (#1563): JSON items, not CSV rows; its own exam page (#1604)
             x['ngn'] = load_ngn(data_dir, x)
             x['functions'] = {c: {'name': s['name'], 'count': s['count']} for c, s in x['sections'].items()}
             x['qs'], x['states'] = [], {}

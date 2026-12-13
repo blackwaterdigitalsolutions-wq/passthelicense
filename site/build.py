@@ -851,7 +851,9 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/ngn-score.js"></script>\n<script defer src="{p}assets/ngn-render.js"></script>\n'
         if 'data-ngn-case' in body or 'data-ngn-sim' in body:  # case study player (#1568)
             qjs += f'<script defer src="{p}assets/ngn-case.js"></script>\n'
-        if 'data-ngn-sim' in body:  # practice exam and topic quizzes (#1569)
+        if 'data-ngn-sim' in body:  # practice exam and topic quizzes (#1569), after the exam's bank (#1604)
+            _src = re.search(r'data-ngn-src="([a-z0-9-]+\.js)"', body)
+            if _src: qjs += f'<script defer src="{p}assets/{_src.group(1)}"></script>\n'
             qjs += f'<script defer src="{p}assets/ngn-sim.js"></script>\n'
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
         qjs += f'<script defer src="{p}assets/flashcards.js"></script>\n'
@@ -1017,9 +1019,9 @@ def _fc_page(slug): return next((f"flashcards/{fd['slug']}.html" for fd in FC_LI
 # bank. An ID that is not a visible card in that exam's live deck stops the build. Exams not live yet get no sheet.
 _LIVE_EXAM_PAGES = {x['slug']: x['page'] for x in EXAMS} | {d['slug']: d['page'] for d in LIVE_SECURITIES}
 if RE_BUILD and RE_NAT: _LIVE_EXAM_PAGES['real-estate'] = RE_TEST  # #1019: real estate launches with its sheet (preview pages stay noindex)
-_LIVE_EXAM_PAGES.update({x['slug']: x['page'] for x in REGISTRY_EXAMS if x['live'] and x['qs']})  # shared-engine exams (#1204)
+_LIVE_EXAM_PAGES.update({x['slug']: x['page'] for x in REGISTRY_EXAMS if x['live'] and (x['qs'] or x.get('engine') == 'ngn')})  # shared-engine exams (#1204)
 # A registry exam not live yet still gets its sheets as a preview (#1204): noindex, unlinked, out of the hub.
-_PREVIEW_EXAM_PAGES = {x['slug']: x['page'] for x in REGISTRY_EXAMS if not x['live'] and x['qs']}
+_PREVIEW_EXAM_PAGES = {x['slug']: x['page'] for x in REGISTRY_EXAMS if not x['live'] and (x['qs'] or x.get('engine') == 'ngn')}
 def _cs_hidden(fd): return re_hidden(fd) or (bool(fd.get('registry')) and not fd['live'])
 CHEAT_SHEETS = {}
 def _cheat_sections(_slug, _fd, _secs):
@@ -1191,6 +1193,11 @@ def _sec_entry(d):
 # real estate still build their exam cards from their own code (legacy) until they move onto the shared exam
 # page (#1138-#1140); a new field lists the live exams it declares in the registry.
 def _reg_entry(x):  # exam card for a live registry exam (#1132)
+    if x.get('engine') == 'ngn':  # NCLEX (#1604): practice items and case studies, no state step
+        _ni, _nc = sum(1 for it in x['ngn']['items'] if not it['case_id']), len(x['ngn']['cases'])
+        return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': _ni + 6 * _nc,
+                'sub': f"{plural(_ni, 'practice item')} and {plural(_nc, 'case study', 'case studies')}",
+                'pick': plural(_ni + 6 * _nc, 'practice item'), 'state_step': False, 'links': _reg_links(x)}
     n = len(x['qs']) + sum(len(v) for v in x['states'].values())
     return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': n,
             'sub': (f"{plural(len(x['qs']), 'question')} plus state law for {plural(len(x['states']), 'state')}" if x['kind'] == 'state-run'
@@ -2776,8 +2783,139 @@ def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, s
     REG_PAGES.add(path)
     if hide: HIDDEN_PAGES.add(path)
 
+# NCLEX exam pages (#1604): the NGN practice modes (assets/ngn-sim.js, #1569) on the exam's published bank, with
+# the at-a-glance facts, a scoring explainer, the test plan categories, notes for repeat test-takers and
+# internationally educated nurses, flashcards and cheat sheets, and FAQs. Facts come from content/nclex_exams.json
+# (each with its official source). The bank ships as assets/ngn-<slug>.js. Hidden until the exam's `live` flag
+# (#1605, #1606), which fields.py only allows once the published bank fills the minimum-length form.
+NCLEX_FACTS = load_json('nclex_exams.json')
+NGN_DATA_FILES = {}
+_NGN_KEEP = ('item_id', 'exam', 'case_id', 'case_step', 'ncjmm_function', 'client_need', 'topic', 'subtopic',
+             'item_type', 'is_trend', 'stem', 'instructions', 'exhibit_refs', 'exhibit', 'layout', 'key',
+             'scoring_model', 'scoring_unit', 'max_points', 'ui_constraints', 'rationale_overall',
+             'rationale_by_option', 'teaching_point', 'references', 'body_system')
+def _ngn_counts(x):
+    """(standalone items, case studies) in an NGN exam's published bank."""
+    return sum(1 for it in x['ngn']['items'] if not it['case_id']), len(x['ngn']['cases'])
+def _ngn_data_js(x):
+    data = {'exam': x['prefix'], 'slug': x['slug'], 'needs': {c: s['name'] for c, s in x['sections'].items()},
+            'items': [{k: it[k] for k in _NGN_KEEP if k in it} for it in x['ngn']['items']],
+            'cases': [{k: c[k] for k in ('case_id', 'exam', 'title', 'setting', 'client_summary', 'tabs', 'item_ids')}
+                      for c in x['ngn']['cases']]}
+    return ('window.PTL_NGN_DATA=window.PTL_NGN_DATA||{};window.PTL_NGN_DATA[' + json.dumps(x['slug']) + ']=' +
+            json.dumps(data, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/') + ';\n')
+def _ngn_faqs(x):
+    nf, fa, nm = NCLEX_FACTS, x['facts'], x['name']
+    bul = ('NCLEX Candidate Bulletin', nf['bulletin_url'])
+    return [
+        (f'How many questions are on the {nm}?', f"Between {fa['questions']} and {fa['max_questions']} items. The shortest exam is "
+         f"{fa['content_items']} content items, {fa['case_studies']} case studies of 6 items each and {fa['pretest']} unscored pretest items.") + bul,
+        (f'How long is the {nm}?', f"{nf['time'][0].upper() + nf['time'][1:]}. {nf['breaks']}") + bul,
+        (f'What score do I need to pass the {nm}?', 'There is no set percentage. The exam is adaptive and ends with a pass or fail '
+         'once the computer is 95 percent sure your ability is above or below the passing standard, or at 150 items, or when time runs out.') + bul,
+        (f'How much does the {nm} cost?', f"{nf['fee']['now']}. From February 1, 2027 it is {nf['fee']['change'][0].lower() + nf['fee']['change'][1:]}",
+         nf['fee']['source'], nf['fee']['source_url']),
+        (f'How soon can I retake the {nm}?', nf['retakes']) + bul,
+        ('Does the NCLEX give partial credit?', 'Yes, on many Next Generation item types. Select-all-that-apply items give a point for each '
+         'right choice and take one away for each wrong one (never below zero); drop-downs, matrix rows and bow-tie targets score one '
+         'point each; cause-and-effect pairs score only when both parts are right.', nf['scoring_source'], nf['scoring_url']),
+        (f'Is this {nm} practice free?', 'Yes. Every item, case study and practice exam here is free, and you do not need an account.'),
+        ('Are these real NCLEX questions?', 'No. They are independent practice items written from official sources, each with a rationale. '
+         'Real exam items are confidential. NCLEX is a registered trademark of NCSBN, which is not affiliated with Pass the License.'),
+    ]
+def _ngn_page(x, f):
+    nf, ex, fa = NCLEX_FACTS, NCLEX_FACTS['exams'][x['prefix']], x['facts']
+    nm, n_items, n_cases = e(x['name']), *_ngn_counts(x)
+    other = 'PN' if x['prefix'] == 'RN' else 'RN'
+    vd = datetime.date.fromisoformat(nf['verified'])
+    rows = [('Questions', f"{fa['questions']} to {fa['max_questions']} items"),
+            ('Shortest exam', f"{fa['content_items']} content items, {fa['case_studies']} case studies ({6 * fa['case_studies']} items) "
+                              f"and {fa['pretest']} unscored pretest items"),
+            ('Time', nf['time']), ('How you pass', str(fa['passing_score'])),
+            ('Fee', f"{nf['fee']['now']} today. {nf['fee']['change']}"), ('Retakes', nf['retakes']),
+            ('On-screen tools', nf['tools']), ('Test given by', str(fa['vendor']))]
+    facts = ''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in rows)
+    study_note, study_rail = _reg_study(x, '')
+    cats = ''.join(f'<div class="fn">{e(s["name"])}<span>{e(ex["ranges"][c])} of the exam, '
+                   f'{plural(sum(1 for it in x["ngn"]["items"] if it["client_need"] == c), "practice item")}</span></div>'
+                   for c, s in x['sections'].items())
+    pr = ex['pass_rates']
+    faqs = _ngn_faqs(x)
+    blocks = (
+        f'<section class="block narrow" id="exam-facts"><h2>The {nm} at a glance</h2><dl class="facts glance">{facts}</dl>'
+        f'<p class="note">Exam facts checked on <time datetime="{vd.isoformat()}">{vd.strftime("%B")} {vd.day}, {vd.year}</time> against the '
+        f'<a href="{e(nf["bulletin_url"])}" target="_blank" rel="noopener">NCLEX Candidate Bulletin</a>, the '
+        f'<a href="{e(ex["test_plan_url"])}" target="_blank" rel="noopener">2026 test plan</a> and '
+        f'<a href="{e(nf["fee"]["source_url"])}" target="_blank" rel="noopener">NCSBN&#39;s fee notice</a>. '
+        'Your board of nursing sets the rules for registering, so confirm with it before you test.</p>' + study_note + '</section>'
+        '<section class="block narrow prose" id="scoring"><h2>How the NCLEX is scored</h2>'
+        '<p>The NCLEX is a computerized adaptive test. After each answer the computer re-estimates your ability and picks the next '
+        'item. It stops in one of three ways: once it is 95 percent sure you are above or below the passing standard (after the '
+        f'minimum {fa["questions"]} items), at the maximum of {fa["max_questions"]} items, or when the 5 hours run out. If time runs out '
+        'before the minimum, the result is a fail. There is no set percentage to pass.</p>'
+        '<p>Many Next Generation items give partial credit, and that is what students misread most:</p><ul>'
+        '<li><b>Plus/minus</b> (select all that apply, highlight, multiple-response grids): a point for each right choice and one '
+        'taken away for each wrong one, never below zero. Picking everything to be safe costs points.</li>'
+        '<li><b>One point per part</b> (drop-downs, matrix rows, drag-and-drop blanks, bow-tie targets, select N): each part scores '
+        'on its own, with nothing taken away.</li>'
+        '<li><b>Paired</b> (cause-and-effect rationale items): the point needs both halves right.</li></ul>'
+        '<p>Our practice scores every item by these rules and shows the points you earned on each part. NCSBN uses partial scores '
+        'in its ability estimate but does not publish the weights, so our percentages describe your practice, not a pass or fail. '
+        f'<a href="{e(nf["scoring_url"])}" target="_blank" rel="noopener">NCSBN on its scoring models</a>.</p></section>'
+        '<section class="block narrow" id="sections"><h2>What the exam covers</h2>'
+        '<p class="sub">The test plan splits the exam into eight client need categories. A full practice exam takes as many '
+        'content items from each as the minimum-length exam does, plus 3 case studies that walk one client through the six '
+        f'clinical judgment steps.</p><div class="tlist fnlist">{cats}</div>'
+        f'<p class="note">{plural(n_items, "standalone practice item")} and {plural(n_cases, "case study", "case studies")} so far. '
+        f'Ranges from the <a href="{e(ex["test_plan_url"])}" target="_blank" rel="noopener">2026 {nm} test plan</a>, in effect '
+        'April 1, 2026 to March 31, 2029.</p></section>'
+        '<section class="block narrow prose" id="retake"><h2>Taking it again</h2>'
+        f'<p>You are not alone: in 2025, {e(pr["repeat_us"])} of U.S.-educated candidates retaking the {nm} passed, against '
+        f'{e(pr["first_us"])} of first-time takers. You need at least 45 test-free days between attempts.</p>'
+        '<p>If you did not pass, NCSBN sends a Candidate Performance Report showing how you did in each test plan area and each '
+        'clinical judgment step. Our practice exam results use the same two breakdowns, so you can match them up: start with '
+        'topic quizzes in your weakest categories, then take a full practice exam under the 5-hour clock.</p>'
+        f'<p class="note">Pass rates from <a href="{e(nf["pass_rates_url"])}" target="_blank" rel="noopener">{e(nf["pass_rates_source"])}</a>.</p></section>'
+        '<section class="block narrow prose" id="international"><h2>Educated outside the United States?</h2>'
+        f'<p>In 2025, {e(pr["first_intl"])} of internationally educated candidates taking the {nm} for the first time passed. '
+        'The exam is the same for everyone and is written to U.S. practice: it says "client", uses U.S. units such as mg/dL '
+        'and lb, and expects U.S. scope of practice and delegation rules. Our items follow the same conventions, and every '
+        'rationale explains the reasoning, not only the answer.</p>'
+        '<p>Your board of nursing decides what you need before you can register, such as a credentials review or an English '
+        'test, so check its requirements first.</p></section>'
+        '<section class="block narrow prose" id="how-to-use"><h2>How to use this practice</h2><p>Start with topic quizzes in '
+        'practice mode: every answer shows the points you earned and a rationale for each option. Add case studies once the '
+        'single items feel easier. When you are scoring well, take a full practice exam: like the real one it has a 5-hour '
+        'clock, an on-screen calculator and no going back, and it saves your place if you need to stop.</p>'
+        f'<p>Studying for the {"NCLEX-PN" if other == "PN" else "NCLEX-RN"} instead? Its items are written for '
+        f'{"practical and vocational nurse" if other == "PN" else "registered nurse"} scope, so use that exam&#39;s page.</p>'
+        '<p>Independent study material. NCLEX, NCLEX-RN and NCLEX-PN are registered trademarks of NCSBN, which is not affiliated '
+        'with Pass the License.</p></section>'
+        f'<section class="block narrow" id="faqs"><h2>{nm} FAQs</h2>{faq_html(faqs)}</section>')
+    quiz = (f'<div class="ngn-sim-host" id="practice" data-ngn-sim="@{e(x["slug"])}" data-ngn-src="ngn-{e(x["slug"])}.js">'
+            '<p class="quiz-loading" role="status">Loading practice... If it does not open, <a href="">reload this page</a>.</p>'
+            '<noscript><p class="note">Turn on JavaScript to practice.</p></noscript></div>')
+    crumb = field_crumb(f['slug']) + [(None, x['name'])]
+    lede = (f"Free {x['name']} practice built to the 2026 test plan: full practice exams under the 5-hour clock, case studies "
+            "and topic quizzes, scored with the same partial-credit rules as the real exam.")
+    side = hero_side([(fa['max_questions'], 'items at most'), (n_items + 6 * n_cases, 'practice items')])
+    body = exam_shell('', crumb, field_icon(f['icon']), f"{x['name']} practice test", lede, _reg_byline(f), x['slug'], '',
+                      {c: s['name'] for c, s in x['sections'].items()}, quiz, blocks, rail=study_rail + _reg_rail(x, f, ''),
+                      hero_side=side)
+    NGN_DATA_FILES[f"ngn-{x['slug']}.js"] = _ngn_data_js(x)  # written to assets/ with the other NGN scripts
+    hide = not x['live']
+    FILES[x['page']] = page(x['page'], ttl(f"Free {x['name']} Practice Test"),
+        f"Free {x['name']} practice test: 85 to 150 item practice exams with a 5-hour clock, case studies and partial-credit "
+        "scoring, built to the 2026 test plan.",
+        body, 'exams.html', [crumb_schema(crumb[:-1] + [(x['page'], x['name'])]), faq_schema(faqs)], noindex=hide)
+    REG_PAGES.add(x['page'])
+    if hide: HIDDEN_PAGES.add(x['page'])
+
 for _f in REGISTRY_FIELDS:
     for _x in _f['exams']:
+        if _x.get('engine') == 'ngn':
+            _ngn_page(_x, _f)  # NCLEX (#1604): its own page, built (hidden) even before items are published
+            continue
         if not _x['qs']:
             continue  # nothing to practice yet
         _fam = _fam_of(_x)  # a family's exams sit under its hub page (#1364)
@@ -3228,7 +3366,7 @@ def _fc_practice(fd):
     for d in LIVE_SECURITIES:
         if d['slug'] == fd['practice']: return d['page']
     if fd.get('re') and RE_NAT: return RE_TEST
-    rx = next((x for x in REGISTRY_EXAMS if fd.get('registry') and x['slug'] == fd['practice'] and x['qs']), None)
+    rx = next((x for x in REGISTRY_EXAMS if fd.get('registry') and x['slug'] == fd['practice'] and (x['qs'] or x.get('engine') == 'ngn')), None)
     if rx and (rx['live'] or not fd['live']): return rx['page']  # a preview deck links its preview test (#1204)
     return ''
 
@@ -3696,6 +3834,9 @@ with open(os.path.join(SRC, 'guides-hub.js'), encoding='utf-8') as _fh:  # guide
     _gh_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'guides-hub.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_gh_src))
+for _ngn_name, _ngn_data in NGN_DATA_FILES.items():  # NCLEX exam banks (#1604)
+    with open(os.path.join(DIST, 'assets', _ngn_name), 'w', encoding='ascii') as _fh:
+        _fh.write(_ngn_data)
 for _ngn_js in ('ngn-score.js', 'ngn-render.js', 'ngn-case.js', 'ngn-sim.js'):  # NCLEX scoring (#1564), screens (#1565), cases (#1568), practice (#1569)
     with open(os.path.join(SRC, _ngn_js), encoding='utf-8') as _fh:
         _ngn_src = _fh.read()
