@@ -847,8 +847,9 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/guides-hub.js"></script>\n'
     if 'data-glossary' in body:  # search, exam filter and the A-Z / By topic switch (issue #467)
         qjs += f'<script defer src="{p}assets/glossary.js"></script>\n'
-    if 'data-ngn' in body:  # NCLEX item screens (#1565): the scoring library, then the renderer
-        qjs += f'<script defer src="{p}assets/ngn-score.js"></script>\n<script defer src="{p}assets/ngn-render.js"></script>\n'
+    if 'data-ngn' in body:  # NCLEX item screens (#1565): legal notices (#1571), the scoring library, then the renderer
+        qjs += (f'<script defer src="{p}assets/ngn-legal.js"></script>\n'
+                f'<script defer src="{p}assets/ngn-score.js"></script>\n<script defer src="{p}assets/ngn-render.js"></script>\n')
         if 'data-ngn-case' in body or 'data-ngn-sim' in body:  # case study player (#1568)
             qjs += f'<script defer src="{p}assets/ngn-case.js"></script>\n'
         if 'data-ngn-sim' in body:  # practice exam and topic quizzes (#1569), after the exam's bank (#1604)
@@ -2598,12 +2599,45 @@ def legal(fname, label, title, desc, inner):
                          updated=LEGAL_UPDATED.get(fname, upd), inner=inner)
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema([(fname, label)])])
 
+# NCLEX legal notices (#1571). NCLEX_DISCLAIMER is the wording Trevor approved on 2026-12-12: use it verbatim
+# (banner, one-time acknowledgement, legal pages). The trademark line follows NCSBN's descriptive-use terms: never
+# "official", no logos. The NCLEX section joins the disclaimer and terms when an NCLEX exam goes live (#1605, #1606);
+# until then it shows only on the hidden NCLEX pages. Bump LEGAL_UPDATED for both pages in the launch PR.
+NCLEX_DISCLAIMER = (
+    'Educational exam practice only. Pass the License is not affiliated with or endorsed by NCSBN. These questions, '
+    'answers and explanations were written for exam practice and have not been reviewed by a licensed nurse or other '
+    'clinician. They are not medical, nursing or clinical advice. Never use them to make decisions about patient care, '
+    "medications, doses or treatment. Always follow your nursing program, your facility's policies, current clinical "
+    'guidelines and product labeling, and the direction of your instructor or a licensed health care provider. '
+    'Guidelines change, and this content may contain errors or be out of date. Using this site does not guarantee you '
+    'will pass the NCLEX. If you find an error, please report it with the button on the question.')
+NCLEX_TM = ('NCLEX&reg;, NCLEX-RN&reg; and NCLEX-PN&reg; are registered trademarks of NCSBN, which is not affiliated with '
+            'Pass the License. Next Generation NCLEX (NGN) is NCSBN&#39;s name for the current exam format and is used '
+            'here only to describe it.')
+NCLEX_POLICY = ('We never accept or publish recalled NCLEX questions. Every practice item is original and cites its '
+                'sources, and every correction is listed in our <a href="/nclex-corrections.html">NCLEX correction log</a>.')
+NCLEX_CORRECTIONS = 'nclex-corrections.html'
+NCLEX_LIVE = any(x.get('engine') == 'ngn' and x.get('live') for x in load_json('fields.json').get('exams', []))
+def nclex_legal_section():
+    return content('legal/nclex.html', nclex_disclaimer=e(NCLEX_DISCLAIMER), nclex_tm=NCLEX_TM, nclex_policy=NCLEX_POLICY)
+def nclex_notices():
+    """Top of every NCLEX page: the banner, then the one-time acknowledgement (shown by ngn-legal.js only until the
+    reader chooses I understand on this device; it hides the practice tools until then)."""
+    return ('<aside class="nclex-banner" aria-label="NCLEX practice disclaimer"><p><b>Educational exam practice only.</b> '
+            'Pass the License is not affiliated with or endorsed by NCSBN.</p>'
+            f'<details><summary>Read the full disclaimer</summary><p>{e(NCLEX_DISCLAIMER)}</p><p>{NCLEX_POLICY}</p></details></aside>'
+            '<section class="nclex-ack" id="ngn-ack" aria-labelledby="ngn-ack-h" hidden><h2 id="ngn-ack-h">Before you start</h2>'
+            f'<p>{e(NCLEX_DISCLAIMER)}</p><button type="button" class="btn ngn-ack-ok">I understand</button></section>')
+def nclex_footer():
+    """Bottom of every NCLEX page: the trademark attribution."""
+    return f'<p class="nclex-tm fine">{NCLEX_TM}</p>'
+
 legal('disclaimer.html', 'Disclaimer', 'Disclaimer | Pass the License', 'Pass the License is a study aid only and is not affiliated with any testing provider or regulator.',
-      content('legal/disclaimer.html', CONTACT=CONTACT, fields_text=FIELDS_TEXT))
+      content('legal/disclaimer.html', CONTACT=CONTACT, fields_text=FIELDS_TEXT) + (nclex_legal_section() if NCLEX_LIVE else ''))
 legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'What Pass the License collects, how cookies, ads and analytics work, how long data is kept, and your privacy rights and choices.',
       content('legal/privacy.html', CONTACT=CONTACT))
 legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'The rules for using Pass the License: personal study use, our content, what is not allowed, no warranty, and limits on liability.',
-      content('legal/terms.html', CONTACT=CONTACT))
+      content('legal/terms.html', CONTACT=CONTACT) + (nclex_legal_section() if NCLEX_LIVE else ''))
 
 # ---------------------------------------------------------------- guides (issues #201, #206)
 # Each guide is one plain-text file in content/guides/ (format in guide_format.py, shared with
@@ -2919,8 +2953,10 @@ def _ngn_page(x, f):
         f'{"practical and vocational nurse" if other == "PN" else "registered nurse"} scope, so use that exam&#39;s page.</p>'
         '<p>Independent study material. NCLEX, NCLEX-RN and NCLEX-PN are registered trademarks of NCSBN, which is not affiliated '
         'with Pass the License.</p></section>'
-        f'<section class="block narrow" id="faqs"><h2>{nm} FAQs</h2>{faq_html(faqs)}</section>')
-    quiz = (f'<div class="ngn-sim-host" id="practice" data-ngn-sim="@{e(x["slug"])}" data-ngn-src="ngn-{e(x["slug"])}.js">'
+        f'<section class="block narrow" id="faqs"><h2>{nm} FAQs</h2>{faq_html(faqs)}</section>'
+        '<section class="block narrow prose">' + nclex_legal_section() + nclex_footer() + '</section>')  # #1571
+    quiz = (nclex_notices() +  # #1571: banner and one-time acknowledgement before the practice tool
+            f'<div class="ngn-sim-host" id="practice" data-ngn-sim="@{e(x["slug"])}" data-ngn-src="ngn-{e(x["slug"])}.js">'
             '<p class="quiz-loading" role="status">Loading practice... If it does not open, <a href="">reload this page</a>.</p>'
             '<noscript><p class="note">Turn on JavaScript to practice.</p></noscript></div>')
     crumb = field_crumb(f['slug']) + [(None, x['name'])]
@@ -3800,10 +3836,12 @@ _ngn_body = ('<div class="wrap"><div class="single-column"><div class="page-head
     '<h1>NCLEX item screen preview</h1>'
     '<p class="lede">Sample items for checking the NCLEX item screens. They are not exam content and are not in '
     'the question bank. Answer an item, then choose Check answer to see the score and rationales.</p></div>'
+    + nclex_notices() +
     '<div class="ngn-list" data-ngn="ngn-preview-data"></div></div>'
     '<h2 class="ngn-case-intro">Case study player</h2>'
     '<div class="ngn-case-host" data-ngn-case="ngn-preview-data"></div>'
-    f'<script type="application/json" id="ngn-preview-data">{_ngn_json}</script></div>')
+    f'<script type="application/json" id="ngn-preview-data">{_ngn_json}</script>'
+    '<div class="single-column">' + nclex_legal_section() + nclex_footer() + '</div></div>')
 FILES[NGN_PREVIEW] = page(NGN_PREVIEW, 'NCLEX Item Screen Preview | Pass the License',
     'Sample items for checking the NCLEX item screens and the case study player: SATA, matrix, drop-down and more.',
     _ngn_body, '', None, noindex=True)
@@ -3826,8 +3864,32 @@ FILES[NGN_PRACTICE] = page(NGN_PRACTICE, 'NCLEX Practice Modes Preview | Pass th
     '<h1>NCLEX practice modes preview</h1>'
     '<p class="lede">The practice exam and topic quizzes, run on the sample items. They are not exam content and are '
     'not in the question bank.</p></div>'
-    '<div class="ngn-sim-host" data-ngn-sim="ngn-sim-data"></div></div>'
+    + nclex_notices() + '<div class="ngn-sim-host" data-ngn-sim="ngn-sim-data"></div>'
+    + nclex_legal_section() + nclex_footer() + '</div>'
     f'<script type="application/json" id="ngn-sim-data">{_sim_json}</script></div>', '', None, noindex=True)
+
+# Public NCLEX correction log (#1571): every fixed item from site/content/nclex_corrections.json, newest first.
+# Hidden with the other NCLEX pages until the NCLEX launch (#1605, #1606).
+HIDDEN_PAGES.add(NCLEX_CORRECTIONS)
+_ncx = load_json('nclex_corrections.json')['entries']
+for _c in _ncx:
+    if set(_c) != {'date', 'item_id', 'change', 'pr'} or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', _c['date']) \
+            or not re.fullmatch(r'(RN|PN)-[A-Z0-9-]+', _c['item_id']) or not re.fullmatch(r'\d+', str(_c['pr'])) \
+            or not _c['change'].strip() or not _c['change'].isascii():
+        raise SystemExit(f'nclex_corrections.json: bad entry {_c!r} (date YYYY-MM-DD, item_id RN-/PN-, change, pr number)')
+_ncx = sorted(_ncx, key=lambda c: c['date'], reverse=True)
+_ncx_rows = ''.join(f'<tr><td>{e(c["date"])}</td><td>{e(c["item_id"])}</td><td>{e(c["change"])}</td></tr>' for c in _ncx)
+_ncx_body = ('<div class="wrap"><div class="single-column"><div class="page-head">' + crumbs('', [(None, 'NCLEX correction log')]) +
+    '<h1>NCLEX correction log</h1>'
+    '<p class="lede">Every correction to an NCLEX practice item, newest first: what was wrong and what we changed. '
+    'Found an error? Use Report an error under the item&#39;s rationale.</p></div>'
+    + (f'<div class="ngn-scroll"><table class="nclex-corrections"><thead><tr><th scope="col">Date</th><th scope="col">Item</th>'
+       f'<th scope="col">Correction</th></tr></thead><tbody>{_ncx_rows}</tbody></table></div>' if _ncx else
+       '<p>No corrections yet.</p>')
+    + nclex_legal_section() + nclex_footer() + '</div></div>')
+FILES[NCLEX_CORRECTIONS] = page(NCLEX_CORRECTIONS, 'NCLEX Correction Log | Pass the License',
+    'Every correction to a Pass the License NCLEX practice item: the date, the item and what changed.',
+    _ncx_body, '', None, noindex=True)
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 
@@ -3886,7 +3948,7 @@ with open(os.path.join(DIST, 'assets', 'guides-hub.js'), 'w', encoding='utf-8') 
 for _ngn_name, _ngn_data in NGN_DATA_FILES.items():  # NCLEX exam banks (#1604)
     with open(os.path.join(DIST, 'assets', _ngn_name), 'w', encoding='ascii') as _fh:
         _fh.write(_ngn_data)
-for _ngn_js in ('ngn-score.js', 'ngn-render.js', 'ngn-case.js', 'ngn-sim.js'):  # NCLEX scoring (#1564), screens (#1565), cases (#1568), practice (#1569)
+for _ngn_js in ('ngn-legal.js', 'ngn-score.js', 'ngn-render.js', 'ngn-case.js', 'ngn-sim.js'):  # NCLEX legal (#1571), scoring (#1564), screens (#1565), cases (#1568), practice (#1569)
     with open(os.path.join(SRC, _ngn_js), encoding='utf-8') as _fh:
         _ngn_src = _fh.read()
     with open(os.path.join(DIST, 'assets', _ngn_js), 'w', encoding='utf-8') as _fh:

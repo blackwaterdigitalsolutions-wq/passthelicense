@@ -21,7 +21,20 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(origin).hostname)) throw new Er
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
   await page.goto(origin + '/ngn-preview.html');
+
+  // NCLEX legal notices (#1571): the banner shows, and the practice tools wait behind the one-time acknowledgement.
+  await page.waitForSelector('#ngn-ack', {state: 'visible'});
+  assert.match(await page.locator('.nclex-banner').textContent(), /Educational exam practice only\. Pass the License is not affiliated with or endorsed by NCSBN\./);
+  assert.match(await page.locator('#ngn-ack').textContent(), /have not been reviewed by a licensed nurse or other clinician\./);
+  assert.ok(await page.locator('[data-ngn]').isHidden(), 'items hidden until acknowledged');
+  assert.ok(await page.locator('[data-ngn-case]').isHidden(), 'case hidden until acknowledged');
+  assert.match(await page.locator('.nclex-tm').textContent(), /NCLEX\u00ae, NCLEX-RN\u00ae and NCLEX-PN\u00ae are registered trademarks of NCSBN/);
+  await page.locator('.ngn-ack-ok').click();
+  assert.ok(await page.locator('#ngn-ack').isHidden(), 'acknowledgement closes');
+  assert.ok(await page.locator('[data-ngn]').isVisible(), 'items show after I understand');
+  await page.reload();
   await page.waitForSelector('.ngn-card');
+  assert.ok(await page.locator('#ngn-ack').isHidden(), 'acknowledgement remembered on this device');
 
   const head = await page.content();
   assert.match(head, /<meta name="robots" content="noindex/, 'preview page is noindex');
@@ -47,6 +60,21 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(origin).hostname)) throw new Er
   assert.strictEqual(await whyCount('RN-9901'), 4);
   assert.ok(await card('RN-9901').locator('input').first().isDisabled(), 'locked after check');
   assert.strictEqual(await page.evaluate(() => document.activeElement.className), 'ngn-feedback explain ok', 'focus on feedback');
+
+  // The line under the rationale and its Report an error form, which posts a question report (#1571).
+  const fb1 = card('RN-9901').locator('.ngn-feedback');
+  assert.strictEqual(await fb1.locator('.ngn-legal-line').textContent(), 'Practice content, not clinical advice. Report an error.');
+  assert.ok(await fb1.locator('.ngn-report').isHidden(), 'report form starts closed');
+  let sent = null;
+  await page.route('**/api/feedback', r => { sent = r.request().postDataJSON(); return r.fulfill({status: 200, contentType: 'application/json', body: '{"ok":true}'}); });
+  await fb1.locator('.ngn-report-open').click();
+  assert.strictEqual(await fb1.locator('.ngn-report-open').getAttribute('aria-expanded'), 'true');
+  await fb1.locator('.ngn-report-send').click();
+  assert.match(await fb1.locator('.ngn-report-status').textContent(), /Describe the problem/);
+  await fb1.getByLabel('What is wrong with item RN-9901?', {exact: false}).fill('Test report');
+  await fb1.locator('.ngn-report-send').click();
+  await fb1.locator('.ngn-report-status', {hasText: 'Report received for item RN-9901.'}).waitFor();
+  assert.deepStrictEqual(sent, {rating: 'question report', question_id: 'RN-9901', note: 'Test report', page: '/ngn-preview.html'});
 
   // 2. SATA, plus/minus: one right and one wrong pick nets 0 of 4.
   await card('RN-9902').getByLabel('Shakiness').check();

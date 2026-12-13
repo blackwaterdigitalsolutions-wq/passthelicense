@@ -875,6 +875,7 @@
           }
           add(fb, src);
         }
+        if (root.PTL_NGN_LEGAL) add(fb, root.PTL_NGN_LEGAL.footer(item));  // practice-only note and Report an error (#1571)
         add(wrap, fb);
         return res;
       }
