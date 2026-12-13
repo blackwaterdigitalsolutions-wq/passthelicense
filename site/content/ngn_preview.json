@@ -893,6 +893,437 @@
    "checked_by": "",
    "checked_date": "",
    "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9911",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mr_grouping",
+   "is_trend": false,
+   "stem": "The nurse assesses a client on the second day after surgery. For each body system, select the findings that require follow-up.",
+   "instructions": "Select at least one finding in each group.",
+   "exhibit_refs": [],
+   "layout": {
+    "groups": [
+     {
+      "id": "g1",
+      "label": "Respiratory",
+      "options": [
+       {
+        "id": "x1",
+        "text": "New crackles in both lung bases"
+       },
+       {
+        "id": "x2",
+        "text": "Clear upper lobes"
+       },
+       {
+        "id": "x3",
+        "text": "Oxygen saturation unchanged from yesterday"
+       }
+      ]
+     },
+     {
+      "id": "g2",
+      "label": "Cardiovascular",
+      "options": [
+       {
+        "id": "y1",
+        "text": "New irregular pulse"
+       },
+       {
+        "id": "y2",
+        "text": "Brisk capillary refill"
+       },
+       {
+        "id": "y3",
+        "text": "Skin warm and dry"
+       }
+      ]
+     },
+     {
+      "id": "g3",
+      "label": "Neurological",
+      "options": [
+       {
+        "id": "z1",
+        "text": "New confusion"
+       },
+       {
+        "id": "z2",
+        "text": "Moves all extremities"
+       },
+       {
+        "id": "z3",
+        "text": "Pupils equal and reactive"
+       }
+      ]
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "g1": [
+      "x1"
+     ],
+     "g2": [
+      "y1"
+     ],
+     "g3": [
+      "z1"
+     ]
+    }
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "group",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_per_group": 1
+   },
+   "rationale_overall": "In each system, the new change is the finding to follow up.",
+   "rationale_by_option": {
+    "x1": "New crackles can mean fluid in the lungs or pneumonia.",
+    "x2": "Clear upper lobes are expected.",
+    "x3": "An unchanged saturation is not a new problem.",
+    "y1": "A new irregular pulse needs an apical check and a report.",
+    "y2": "Brisk refill shows good perfusion.",
+    "y3": "Warm, dry skin is expected.",
+    "z1": "New confusion after surgery needs a search for its cause.",
+    "z2": "Moving all limbs is expected.",
+    "z3": "Equal, reactive pupils are expected."
+   },
+   "teaching_point": "Compare with the last assessment: new findings come first.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "assessment and cardiovascular chapters",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9912",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Heart failure",
+   "subtopic": "",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dnd_cloze",
+   "is_trend": false,
+   "stem": "Complete the sentence by moving a word choice into each blank.",
+   "instructions": "Choose a word, then a blank. Each word can be used once.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "For a client with heart failure and fluid overload, the nurse expects to give {s1} and to measure {s2} at the same time every morning.",
+    "tokens": [
+     {
+      "id": "t1",
+      "text": "a diuretic"
+     },
+     {
+      "id": "t2",
+      "text": "an IV fluid bolus"
+     },
+     {
+      "id": "t3",
+      "text": "body weight"
+     },
+     {
+      "id": "t4",
+      "text": "blood glucose"
+     },
+     {
+      "id": "t5",
+      "text": "a laxative"
+     },
+     {
+      "id": "t6",
+      "text": "hearing"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "s1": "t1",
+     "s2": "t3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Remove the fluid and track it by weight.",
+   "rationale_by_option": {
+    "t1": "A diuretic removes the extra fluid.",
+    "t2": "More IV fluid would worsen the overload.",
+    "t3": "Daily weight is the best measure of fluid gain or loss.",
+    "t4": "Glucose does not track fluid balance.",
+    "t5": "A laxative does not treat fluid overload.",
+    "t6": "Hearing is checked with some diuretics but does not track fluid."
+   },
+   "teaching_point": "Weigh at the same time, on the same scale, in the same clothing.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "assessment and cardiovascular chapters",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-9913",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioids",
+   "subtopic": "",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dnd_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence by moving a word choice into each blank.",
+   "instructions": "Choose a word, then a blank. Each word can be used once.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The client using an opioid by patient-controlled analgesia is at risk for {s1} as evidenced by {s2}.",
+    "tokens": [
+     {
+      "id": "t1",
+      "text": "respiratory depression"
+     },
+     {
+      "id": "t2",
+      "text": "a low respiratory rate with heavy sedation"
+     },
+     {
+      "id": "t3",
+      "text": "diarrhea"
+     },
+     {
+      "id": "t4",
+      "text": "a pain score that is going down"
+     },
+     {
+      "id": "t5",
+      "text": "urinary frequency"
+     },
+     {
+      "id": "t6",
+      "text": "high blood pressure"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "s1": "t1",
+     "s2": "t2"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Both parts must be right: the risk and the finding that shows it.",
+   "rationale_by_option": {
+    "t1": "Opioids depress the breathing drive.",
+    "t2": "Sedation usually comes before respiratory depression, so both together are a warning.",
+    "t3": "Opioids cause constipation, not diarrhea.",
+    "t4": "Falling pain shows the drug is working, not a risk.",
+    "t5": "Opioids are more likely to cause retention.",
+    "t6": "Opioids tend to lower blood pressure."
+   },
+   "teaching_point": "Check sedation level along with respiratory rate.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses",
+     "detail": "opioids and allergic reactions",
+     "url": "https://openstax.org/details/books/pharmacology-nurses"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-NGN-9901",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Anaphylaxis",
+   "subtopic": "",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client receiving IV ceftriaxone develops hives, wheezing and throat tightness, and the blood pressure is falling. Complete the diagram by choosing the condition the client is most likely experiencing, 2 actions the nurse should take, and 2 parameters to monitor.",
+   "instructions": "Choose a word, then a box. Each box takes one choice.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Anaphylaxis"
+     },
+     {
+      "id": "k2",
+      "text": "Asthma attack"
+     },
+     {
+      "id": "k3",
+      "text": "Heart failure"
+     },
+     {
+      "id": "k4",
+      "text": "Pulmonary embolism"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Stop the antibiotic infusion"
+     },
+     {
+      "id": "a2",
+      "text": "Give epinephrine as ordered"
+     },
+     {
+      "id": "a3",
+      "text": "Increase the infusion rate"
+     },
+     {
+      "id": "a4",
+      "text": "Encourage oral fluids"
+     },
+     {
+      "id": "a5",
+      "text": "Apply a warm compress to the IV site"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Blood pressure"
+     },
+     {
+      "id": "m2",
+      "text": "Breathing and airway sounds"
+     },
+     {
+      "id": "m3",
+      "text": "Blood glucose"
+     },
+     {
+      "id": "m4",
+      "text": "Urine specific gravity"
+     },
+     {
+      "id": "m5",
+      "text": "Deep tendon reflexes"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a1",
+     "a2"
+    ],
+    "parameters": [
+     "m1",
+     "m2"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Anaphylaxis: stop the cause, give epinephrine, watch airway and blood pressure.",
+   "rationale_by_option": {
+    "k1": "Hives, wheezing, throat tightness and falling blood pressure after a new drug point to anaphylaxis.",
+    "k2": "An asthma attack does not cause hives or low blood pressure.",
+    "k3": "Nothing here suggests heart failure.",
+    "k4": "A pulmonary embolism does not cause hives.",
+    "a1": "Stop the cause first.",
+    "a2": "Epinephrine is the first-line drug for anaphylaxis.",
+    "a3": "More of the drug would worsen the reaction.",
+    "a4": "A client with throat tightness should take nothing by mouth.",
+    "a5": "A compress does not treat a systemic reaction.",
+    "m1": "Blood pressure shows whether shock is getting better.",
+    "m2": "Airway swelling can close the airway.",
+    "m3": "Glucose is not affected.",
+    "m4": "Urine specific gravity is not a priority now.",
+    "m5": "Reflexes are not affected."
+   },
+   "teaching_point": "Epinephrine first; antihistamines do not treat airway swelling or shock.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses",
+     "detail": "opioids and allergic reactions",
+     "url": "https://openstax.org/details/books/pharmacology-nurses"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
   }
  ],
  "case": {
