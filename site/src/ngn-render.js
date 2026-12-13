@@ -1,4 +1,4 @@
-/* NCLEX item screens, set 1 (issue #1565, master plan #1560).
+/* NCLEX item screens: set 1 (issue #1565) and set 2 (issue #1566), master plan #1560.
  *
  * Draws one item from the NCLEX JSON format (site/ngn_items.py, docs/workflow/nclex.md) and collects the
  * answer in the response shape the scoring library takes (site/src/ngn-score.js):
@@ -8,6 +8,13 @@
  *   matrix_mc                {row: col}
  *   matrix_mr                {col: [row, ...]}
  *   dropdown_cloze/_table/_rationale   {slot: "choice id"}
+ *   mr_grouping              {group: [id, ...]}
+ *   dnd_cloze, dnd_rationale {slot: "token id"}
+ *   bowtie                   {condition: id, actions: [id, id], parameters: [id, id]}
+ *
+ * Drag-and-drop and the bow-tie never need dragging: press (tap, click, Enter or Space) a word and then a target,
+ * or a target and then a word. Pressing a filled target with nothing held sends its word back; Escape lets go.
+ * A mouse can also drag a word onto a target. Each move is announced in the live region.
  *
  * Every control is a native form control (radio, checkbox, select) or a button with aria-pressed, inside a
  * fieldset with a legend or a table with header cells, so the keyboard and screen reader behaviour is the
@@ -26,7 +33,10 @@
   'use strict';
 
   var TYPES = ['mc', 'sata', 'select_n', 'matrix_mc', 'matrix_mr', 'dropdown_cloze', 'dropdown_table',
-               'dropdown_rationale', 'highlight_text', 'highlight_table'];
+               'dropdown_rationale', 'highlight_text', 'highlight_table', 'mr_grouping', 'dnd_cloze', 'dnd_rationale',
+               'bowtie'];
+  var BOWTIE = [['actions', 'Actions to take', 'Action to take'], ['condition', 'Potential condition', 'Potential condition'],
+                ['parameters', 'Parameters to monitor', 'Parameter to monitor']];
   var SLOT = /\{([a-z][a-z0-9_]*)\}/g;
 
   function scorer() {
@@ -76,8 +86,11 @@
         return 'Scoring: +1 for each correct choice and -1 for each wrong one' + per + ', never below 0' + (per ? ' for that part' : '') + '.';
       case 'rationale': return 'Scoring: 1 point for each pair, only when both parts are correct.';
       case 'dichotomous': return 'Scoring: 1 point only when the whole answer is correct.';
-      default: return item.item_type === 'mc' ? 'Scoring: 1 point for the correct answer.' :
-        'Scoring: 1 point for each correct ' + ({row: 'row', slot: 'drop-down', option: 'choice'}[item.scoring_unit] || 'answer') + '.';
+      default:
+        if (item.item_type === 'mc') return 'Scoring: 1 point for the correct answer.';
+        if (item.item_type === 'bowtie') return 'Scoring: 1 point for each correct placement (5 in all); an action or parameter may sit in either box on its side.';
+        return 'Scoring: 1 point for each correct ' + ({row: 'row', slot: item.item_type.indexOf('dnd') === 0 ? 'blank' : 'drop-down',
+          option: 'choice'}[item.scoring_unit] || 'answer') + '.';
     }
   }
 
@@ -289,12 +302,185 @@
       };
     }
 
+    /* ---- MR grouping: a fieldset of checkboxes per group (#1566) ---- */
+    var groupInputs = {};
+    function grouping() {
+      var groups = lay.groups || [];
+      for (var g = 0; g < groups.length; g++) {
+        var grp = groups[g], fs = el('fieldset', {className: 'ngn-choices ngn-group', 'aria-describedby': describedBy});
+        add(fs, el('legend', {className: 'ngn-legend'}, grp.label));
+        groupInputs[grp.id] = [];
+        for (var i = 0; i < (grp.options || []).length; i++) {
+          var o = grp.options[i], id = base + '-o-' + safeId(o.id);
+          var lab = el('label', {className: 'ngn-choice', 'for': id, 'data-id': o.id});
+          var inp = el('input', {type: 'checkbox', id: id, value: o.id});
+          inp.addEventListener('change', function () {
+            this.parentNode.className = 'ngn-choice' + (this.checked ? ' picked' : '');
+            say('');
+            changed();
+          });
+          controls.push(inp);
+          groupInputs[grp.id].push(inp);
+          marks.push([lab, 'opt', o.id]);
+          add(fs, add(lab, inp, el('span', {className: 'ngn-t'}, o.text)));
+        }
+        add(body, fs);
+      }
+      resp = function () {
+        var out = {};
+        for (var k in groupInputs) {
+          var list = [];
+          for (var j = 0; j < groupInputs[k].length; j++) if (groupInputs[k][j].checked) list.push(groupInputs[k][j].value);
+          if (list.length) out[k] = list;
+        }
+        return out;
+      };
+    }
+
+    /* ---- placement: drag-and-drop cloze / rationale and bow-tie (#1566) ----
+       Tap or press a word, then a target (or a target, then a word); dragging with a mouse does the same.
+       Pressing a filled target with nothing held sends its word back. Escape lets go. Never drag-only. */
+    var targets = [], tokens = {}, placed = {}, held = null;
+    function tokenKind(id) { return tokens[id] ? tokens[id].kind : null; }
+    function targetName(tg) { return tg.label + ': ' + (placed[tg.id] ? tokens[placed[tg.id]].text : 'empty'); }
+    function drawTarget(tg) {
+      var tok = placed[tg.id];
+      tg.node.textContent = tok ? tokens[tok].text : tg.empty;
+      tg.node.className = 'ngn-target' + (tok ? ' filled' : '') + (held && held.target === tg ? ' held' : '');
+      tg.node.setAttribute('aria-label', targetName(tg));
+      tg.node.setAttribute('aria-pressed', held && held.target === tg ? 'true' : 'false');
+    }
+    function drawTokens() {
+      for (var id in tokens) {
+        var tk = tokens[id], used = false;
+        for (var k in placed) if (placed[k] === id) used = true;
+        tk.node.hidden = used;
+        tk.node.setAttribute('aria-pressed', held && held.token === id ? 'true' : 'false');
+      }
+    }
+    function redraw() { for (var i = 0; i < targets.length; i++) drawTarget(targets[i]); drawTokens(); }
+    function place(tg, id) {
+      if (tokenKind(id) !== tg.kind) { say('"' + tokens[id].text + '" does not go in ' + tg.label.toLowerCase() + '.'); return false; }
+      var old = placed[tg.id];
+      for (var k in placed) if (placed[k] === id) delete placed[k];
+      placed[tg.id] = id;
+      held = null;
+      redraw();
+      say('Placed "' + tokens[id].text + '" in ' + tg.label + '.' + (old && old !== id ? ' "' + tokens[old].text + '" went back to the list.' : ''));
+      changed();
+      return true;
+    }
+    function pressToken(id) {
+      if (state.checked) return;
+      if (held && held.target) { var tg = held.target; if (place(tg, id)) tg.node.focus(); return; }
+      held = held && held.token === id ? null : {token: id};
+      redraw();
+      say(held ? 'Picked "' + tokens[id].text + '". Now choose where it goes.' : 'Let go of "' + tokens[id].text + '".');
+    }
+    function pressTarget(tg) {
+      if (state.checked) return;
+      if (held && held.token) { place(tg, held.token); return; }
+      if (placed[tg.id]) {
+        var back = placed[tg.id];
+        delete placed[tg.id];
+        held = null;
+        redraw();
+        say('"' + tokens[back].text + '" went back to the list.');
+        changed();
+        return;
+      }
+      held = held && held.target === tg ? null : {target: tg};
+      redraw();
+      say(held ? tg.label + ' chosen. Now choose a word for it.' : '');
+    }
+    function makeTarget(id, kind, label, empty) {
+      var tg = {id: id, kind: kind, label: label, empty: empty || 'Empty'};
+      tg.node = el('button', {type: 'button', className: 'ngn-target', 'data-target': id, 'aria-describedby': describedBy});
+      tg.node.addEventListener('click', function () { pressTarget(tg); });
+      tg.node.addEventListener('dragover', function (ev) { if (!state.checked) ev.preventDefault(); });
+      tg.node.addEventListener('drop', function (ev) {
+        ev.preventDefault();
+        var id2 = ev.dataTransfer && ev.dataTransfer.getData('text/plain');
+        if (!state.checked && tokens[id2]) place(tg, id2);
+      });
+      targets.push(tg);
+      controls.push(tg.node);
+      marks.push([tg.node, 'target', tg]);
+      return tg;
+    }
+    function bank(title, kind, list) {
+      var box = el('div', {className: 'ngn-bank', role: 'group', 'aria-label': title});
+      add(box, el('p', {className: 'ngn-bank-h', 'aria-hidden': 'true'}, title));
+      for (var i = 0; i < (list || []).length; i++) {
+        (function (o) {
+          var b = el('button', {type: 'button', className: 'ngn-token', draggable: 'true', 'data-id': o.id, 'aria-pressed': 'false'}, o.text);
+          tokens[o.id] = {id: o.id, text: o.text, kind: kind, node: b};
+          b.addEventListener('click', function () { pressToken(o.id); });
+          b.addEventListener('dragstart', function (ev) {
+            if (state.checked) { ev.preventDefault(); return; }
+            ev.dataTransfer.setData('text/plain', o.id);
+            ev.dataTransfer.effectAllowed = 'move';
+          });
+          controls.push(b);
+          marks.push([b, 'token', o.id]);
+          add(box, b);
+        }(list[i]));
+      }
+      return box;
+    }
+    function keyEscape(ev) {
+      if (ev.key === 'Escape' && held) { held = null; redraw(); say('Let go.'); }
+    }
+    wrap.addEventListener('keydown', keyEscape);
+    function dnd() {
+      var p = pieces(lay.text || ''), n = 0, total = 0, i;
+      for (i = 0; i < p.length; i++) if (p[i].slot) total++;
+      var para = el('p', {className: 'ngn-cloze'});
+      for (i = 0; i < p.length; i++) {
+        if (p[i].slot) { n++; add(para, makeTarget(p[i].slot, 'word', 'Blank ' + n + ' of ' + total, 'Blank ' + n).node); }
+        else add(para, document.createTextNode(p[i].text));
+      }
+      add(body, para, bank('Word choices', 'word', lay.tokens));
+      redraw();
+      resp = function () { var out = {}; for (var k in placed) out[k] = placed[k]; return out; };
+    }
+    function bowtie() {
+      var tie = el('div', {className: 'ngn-tie', role: 'group', 'aria-label': 'Bow-tie'});
+      for (var c = 0; c < BOWTIE.length; c++) {
+        var side = BOWTIE[c][0], col = el('div', {className: 'ngn-bt-col ngn-bt-' + side});
+        add(col, el('p', {className: 'ngn-bank-h', 'aria-hidden': 'true'}, BOWTIE[c][1]));
+        var nslots = side === 'condition' ? 1 : 2;
+        for (var k = 1; k <= nslots; k++) {
+          var lbl = BOWTIE[c][2] + (nslots > 1 ? ' ' + k + ' of 2' : '');
+          add(col, makeTarget(side === 'condition' ? 'condition' : side + k, side, lbl, BOWTIE[c][2]).node);
+        }
+        add(tie, col);
+      }
+      var banks = el('div', {className: 'ngn-banks'});
+      add(banks, bank('Actions to take', 'actions', lay.actions), bank('Potential conditions', 'condition', lay.condition),
+          bank('Parameters to monitor', 'parameters', lay.parameters));
+      add(body, tie, banks);
+      redraw();
+      resp = function () {
+        var out = {actions: [], parameters: []};
+        if (placed.condition) out.condition = placed.condition;
+        for (var k2 = 1; k2 <= 2; k2++) {
+          if (placed['actions' + k2]) out.actions.push(placed['actions' + k2]);
+          if (placed['parameters' + k2]) out.parameters.push(placed['parameters' + k2]);
+        }
+        return out;
+      };
+    }
+
     switch (t) {
       case 'mc': choiceList(false); break;
       case 'sata': case 'select_n': choiceList(true); break;
       case 'matrix_mc': matrix(false); break;
       case 'matrix_mr': matrix(true); break;
       case 'dropdown_cloze': case 'dropdown_table': case 'dropdown_rationale': dropdowns(); break;
+      case 'mr_grouping': grouping(); break;
+      case 'dnd_cloze': case 'dnd_rationale': dnd(); break;
+      case 'bowtie': bowtie(); break;
       default: highlight();
     }
 
@@ -306,6 +492,22 @@
         case 'matrix_mr': return has(obj(key.correct)[id[1]], id[0]);
         case 'dropdown_cloze': case 'dropdown_table': case 'dropdown_rationale':
           return String(obj(key.correct)[id]) === String(selects[id].value);
+        case 'mr_grouping':
+          var kc = obj(key.correct);
+          for (var g in kc) if (has(kc[g], id)) return true;
+          return false;
+        case 'dnd_cloze': case 'dnd_rationale':
+          if (kind === 'target') return placed[id.id] != null && String(obj(key.correct)[id.id]) === String(placed[id.id]);
+          for (var sl in obj(key.correct)) if (String(key.correct[sl]) === String(id)) return true;
+          return false;
+        case 'bowtie':
+          if (kind === 'target') {
+            var got = placed[id.id];
+            if (got == null) return false;
+            if (id.kind === 'condition') return String(got) === String(key.condition);
+            return has(key[id.kind], got);
+          }
+          return String(key.condition) === String(id) || has(key.actions, id) || has(key.parameters, id);
         default: return has(key.correct, id);
       }
     }
@@ -321,6 +523,16 @@
           var on = n.querySelector('input').checked;
           n.className = right ? 'right' : (on ? 'wrong' : '');
           if (right || on) add(n, el('span', {className: 'ngn-tag'}, right ? (on ? 'Correct' : 'Correct answer') : 'Not correct'));
+        } else if (kind === 'target') {
+          n.className += right ? ' right' : ' wrong';
+          var want = t === 'bowtie' ? '' : obj(key.correct)[id.id];
+          n.setAttribute('aria-label', targetName(id) + (right ? ', correct' : ', not correct'));
+          add(n, el('span', {className: 'ngn-tag'}, right ? 'Correct' : (want ? 'Correct answer: ' + tokens[want].text : 'Not correct')));
+        } else if (kind === 'token') {
+          if (right && n.hidden === false) {
+            n.className += ' right';
+            add(n, el('span', {className: 'ngn-tag'}, 'Correct answer, not placed'));
+          }
         } else if (kind === 'slot') {
           n.className += right ? ' right' : ' wrong';
           var after = el('span', {className: 'ngn-tag'}, right ? 'Correct' : 'Correct answer: ' + optText(obj(lay.slots)[id], obj(key.correct)[id]));
@@ -356,6 +568,20 @@
           for (i = 0; i < parts.length; i++) if (parts[i].id != null)
             line(t === 'highlight_text' ? parts[i].text : (parts[i].cells || []).join(', '), parts[i].id, has(key.correct, parts[i].id), has(r, parts[i].id));
           break;
+        case 'mr_grouping':
+          for (i = 0; i < (lay.groups || []).length; i++) {
+            var grp = lay.groups[i];
+            for (j = 0; j < (grp.options || []).length; j++)
+              line(grp.label + ' - ' + grp.options[j].text, grp.options[j].id, keyHas('opt', grp.options[j].id), has(obj(r)[grp.id], grp.options[j].id));
+          }
+          break;
+        case 'dnd_cloze': case 'dnd_rationale': case 'bowtie':
+          var lists = t === 'bowtie' ? [lay.actions, lay.condition, lay.parameters] : [lay.tokens];
+          var usedIds = {};
+          for (var pk in placed) usedIds[placed[pk]] = 1;
+          for (i = 0; i < lists.length; i++) for (j = 0; j < (lists[i] || []).length; j++)
+            line(lists[i][j].text, lists[i][j].id, keyHas('token', lists[i][j].id), !!usedIds[lists[i][j].id]);
+          break;
         default:
           var slots = obj(lay.slots);
           for (var s in slots) {
@@ -377,7 +603,7 @@
         state.checked = true;
         state.result = res;
         for (var i = 0; i < controls.length; i++) {
-          if (controls[i].tagName === 'BUTTON') controls[i].setAttribute('aria-disabled', 'true');
+          if (controls[i].tagName === 'BUTTON') { controls[i].setAttribute('aria-disabled', 'true'); controls[i].removeAttribute('draggable'); }
           else controls[i].disabled = true;
         }
         wrap.className += ' checked';
@@ -415,6 +641,9 @@
       var lists = [lay.rows, lay.columns, lay.options];
       for (var i = 0; i < lists.length; i++) for (var j = 0; j < (lists[i] || []).length; j++) if (String(lists[i][j].id) === String(id)) return lists[i][j].text;
       if (selects[id]) return selects[id].getAttribute('aria-label');
+      for (i = 0; i < (lay.groups || []).length; i++) if (String(lay.groups[i].id) === String(id)) return lay.groups[i].label;
+      for (i = 0; i < targets.length; i++) if (targets[i].id === id) return targets[i].label;
+      if (t === 'bowtie') return {condition: 'Potential condition', actions: 'Actions to take', parameters: 'Parameters to monitor'}[id] || String(id);
       if (String(id).indexOf('+') > 0) return 'Both parts';
       return String(id);
     }

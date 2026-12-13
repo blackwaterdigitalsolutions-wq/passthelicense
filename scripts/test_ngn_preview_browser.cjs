@@ -1,5 +1,5 @@
-// Browser checks for the NCLEX item screens, set 1 (#1565), on the hidden preview page ngn-preview.html.
-// Each of the ten types: Check answer stays disabled until the answer rule is met, the response is scored
+// Browser checks for the NCLEX item screens, sets 1 and 2 (#1565, #1566), on the hidden preview page ngn-preview.html.
+// Each of the fourteen types: Check answer stays disabled until the answer rule is met, the response is scored
 // by the scoring library (points out of max), the rationale for every option shows, and the controls lock.
 // Keyboard paths: radios with Space and arrow keys, highlight toggles with Enter, focus moves to the feedback.
 // Run against a local build: python3 -m http.server 8765 --bind 127.0.0.1 --directory site/dist
@@ -25,7 +25,7 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(origin).hostname)) throw new Er
 
   const head = await page.content();
   assert.match(head, /<meta name="robots" content="noindex/, 'preview page is noindex');
-  assert.strictEqual(await page.locator('.ngn-card').count(), 10, 'ten sample items');
+  assert.strictEqual(await page.locator('.ngn-card').count(), 14, 'fourteen sample items');
   assert.strictEqual(await page.locator('.ad-slot').count(), 0, 'no ad slots on the preview');
 
   const card = id => page.locator('.ngn-card', {has: page.locator(`[data-item="${id}"]`)});
@@ -134,6 +134,80 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(origin).hostname)) throw new Er
   assert.ok(await disabled('RN-9910'));
   await hb.getByRole('button', {name: 'Oxygen saturation, 86% on room air'}).click();
   assert.match(await check('RN-9910'), /1 of 1 point\./);
+
+  // 11. MR grouping: at least one per group; plus/minus floored per group.
+  const mg = card('RN-9911');
+  await mg.getByLabel('New crackles in both lung bases').check();
+  await mg.getByLabel('New irregular pulse').check();
+  assert.ok(await disabled('RN-9911'));
+  assert.match(await mg.locator('.ngn-need').textContent(), /each group/);
+  await mg.getByLabel('Brisk capillary refill').check();
+  await mg.getByLabel('New confusion').check();
+  assert.match(await check('RN-9911'), /2 of 3 points/);   // cardiovascular: 1 - 1 = 0
+  assert.deepStrictEqual(await mg.locator('.ngn-units li').allTextContents(), ['Respiratory: 1 of 1', 'Cardiovascular: 0 of 1', 'Neurological: 1 of 1']);
+  assert.strictEqual(await whyCount('RN-9911'), 9);
+
+  // 12. Drag-and-drop cloze by keyboard: word then blank, blank then word, send back, Escape.
+  const dc2 = card('RN-9912');
+  const word = (c, t) => c.locator('.ngn-token', {hasText: t});
+  const blank = (c, n) => c.locator('.ngn-target').nth(n);
+  await word(dc2, 'a diuretic').focus();
+  await page.keyboard.press('Enter');
+  assert.strictEqual(await word(dc2, 'a diuretic').getAttribute('aria-pressed'), 'true');
+  assert.match(await dc2.locator('.ngn-live').textContent(), /Picked "a diuretic"/);
+  await blank(dc2, 0).focus();
+  await page.keyboard.press('Enter');
+  assert.strictEqual(await blank(dc2, 0).getAttribute('aria-label'), 'Blank 1 of 2: a diuretic');
+  assert.ok(await word(dc2, 'a diuretic').isHidden(), 'a placed word leaves the list');
+  await word(dc2, 'hearing').focus();
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Escape');
+  assert.strictEqual(await word(dc2, 'hearing').getAttribute('aria-pressed'), 'false', 'Escape lets go');
+  await blank(dc2, 1).click();                           // target first, then the word
+  assert.strictEqual(await blank(dc2, 1).getAttribute('aria-pressed'), 'true');
+  await word(dc2, 'hearing').click();
+  assert.strictEqual(await blank(dc2, 1).getAttribute('aria-label'), 'Blank 2 of 2: hearing');
+  assert.ok(!(await disabled('RN-9912')));
+  await blank(dc2, 1).click();                           // a filled blank with nothing held: the word goes back
+  assert.strictEqual(await blank(dc2, 1).getAttribute('aria-label'), 'Blank 2 of 2: empty');
+  assert.ok(await word(dc2, 'hearing').isVisible());
+  assert.ok(await disabled('RN-9912'));
+  assert.match(await dc2.locator('.ngn-need').textContent(), /Fill every target/);
+  await word(dc2, 'body weight').click();
+  await blank(dc2, 1).click();
+  assert.match(await check('RN-9912'), /2 of 2 points/);
+  assert.strictEqual(await whyCount('RN-9912'), 6);
+  await word(dc2, 'hearing').click({force: true});
+  assert.strictEqual(await word(dc2, 'hearing').getAttribute('aria-pressed'), 'false', 'locked after check');
+
+  // 13. Drag-and-drop rationale with a mouse drag; a wrong pair scores 0 and shows the right word.
+  const dr2 = card('RN-9913');
+  await word(dr2, 'respiratory depression').dragTo(blank(dr2, 0));
+  assert.strictEqual(await blank(dr2, 0).getAttribute('aria-label'), 'Blank 1 of 2: respiratory depression');
+  await word(dr2, 'diarrhea').click();
+  await blank(dr2, 1).click();
+  assert.match(await check('RN-9913'), /0 of 1 point\./);
+  assert.match(await blank(dr2, 1).textContent(), /Correct answer: a low respiratory rate with heavy sedation/);
+
+  // 14. Bow-tie: words only fit their own side; a new word replaces the old one; actions fit either box.
+  const bt = card('RN-NGN-9901');
+  const put = async (w, i) => { await word(bt, w).click(); await bt.locator('.ngn-target').nth(i).click(); };
+  await word(bt, 'Anaphylaxis').click();
+  await bt.locator('.ngn-target').nth(0).click();          // an action box
+  assert.match(await bt.locator('.ngn-live').textContent(), /does not go in action to take 1 of 2/);
+  assert.strictEqual(await bt.locator('.ngn-target').nth(0).getAttribute('aria-label'), 'Action to take 1 of 2: empty');
+  await bt.locator('.ngn-target').nth(2).click();          // the condition box (the word is still held)
+  await put('Encourage oral fluids', 0);
+  await put('Give epinephrine as ordered', 0);             // replaces, oral fluids goes back
+  assert.ok(await word(bt, 'Encourage oral fluids').isVisible());
+  assert.ok(await disabled('RN-NGN-9901'));
+  assert.match(await bt.locator('.ngn-need').textContent(), /Fill all five places/);
+  await put('Stop the antibiotic infusion', 1);
+  await put('Breathing and airway sounds', 3);
+  await put('Blood pressure', 4);
+  assert.match(await check('RN-NGN-9901'), /5 of 5 points/);
+  assert.strictEqual(await bt.locator('.ngn-target.right').count(), 5);
+  assert.strictEqual(await whyCount('RN-NGN-9901'), 14);
 
   // Every form control has an accessible name.
   const unnamed = await page.evaluate(() => [...document.querySelectorAll('.ngn-item input, .ngn-item select, .ngn-item button')]

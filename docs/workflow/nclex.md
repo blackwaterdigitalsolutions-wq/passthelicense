@@ -356,7 +356,13 @@ rule) and `check()` (scores, locks the item and shows the practice feedback: poi
 rule, a line per row / column / drop-down when there is more than one, the overall rationale, a rationale for
 every option, the teaching point and the sources). Set 1 covers `mc`, `sata`, `select_n`, `matrix_mc`,
 `matrix_mr`, `dropdown_cloze`, `dropdown_table`, `dropdown_rationale`, `highlight_text` and
-`highlight_table`; set 2 (#1566) and the older formats (#1567) add the rest.
+`highlight_table`; set 2 (#1566) adds `mr_grouping`, `dnd_cloze`, `dnd_rationale` and `bowtie`; the older
+formats (#1567) add the rest.
+
+- Drag-and-drop and bow-tie never need dragging: press a word, then a target (or a target, then a word),
+  by tap, click, Enter or Space. A filled target pressed with nothing held sends its word back; Escape lets
+  go; a word only fits its own side of the bow-tie. A mouse can also drag. Every move is announced. Targets
+  are named ("Blank 1 of 2: a diuretic", "Action to take 2 of 2: empty").
 
 - Accessibility: native radios, checkboxes and selects in a fieldset or a table with header cells, so Tab,
   Space and the arrow keys work as the browser does them. Each matrix control is named "row: column", each
@@ -370,8 +376,9 @@ every option, the teaching point and the sources). Set 1 covers `mc`, `sata`, `s
 - Preview: `ngn-preview.html` (hidden: noindex, not in the sitemap, unlinked, no ads) shows the sample items
   in `site/content/ngn_preview.json`, one practice card each. They are screen fixtures only, not bank
   content; the build checks them with the item schema. The NCLEX section (#1604) replaces the page.
-- Tests: `scripts/test_ngn_preview_browser.cjs` (browser regressions) answers every sample by mouse and
-  keyboard and checks the answer rules, scores, rationales, locking, control names and a 360px phone width.
+- Tests: `scripts/test_ngn_preview_browser.cjs` (browser regressions) answers every sample by mouse,
+  keyboard and drag and checks the answer rules, scores, rationales, locking, control names and a 360px
+  phone width.
 
 #### Case study player (#1568)
 

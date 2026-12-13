@@ -1800,7 +1800,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .ngn-hltext{font-size:17px;line-height:2}
 .ngn-hl{font:inherit;color:var(--ink);background:transparent;border:2px dashed var(--line-strong);border-radius:6px;padding:0 4px;cursor:pointer;text-align:left}
 .ngn-hl[aria-pressed="true"]{background:var(--hl);color:#141b3d;border-style:solid;border-color:#141b3d}
-.ngn-live{min-height:1.2em;margin:8px 0 0;font-size:14px;color:var(--bad)}
+.ngn-live{min-height:1.2em;margin:8px 0 0;font-size:14px;color:var(--muted)}
 .ngn-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
 .ngn-actions .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 .ngn-need{margin:0;font-size:14px;color:var(--muted)}
@@ -1850,4 +1850,31 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 @media (min-width:900px){
   .ngn-split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
   .ngn-record,.ngn-pane{max-height:78vh;overflow:auto;position:sticky;top:90px}
+}
+/* NCLEX set 2 (#1566): MR grouping, drag-and-drop and bow-tie. Targets and words are buttons; drag is optional. */
+.ngn-group{border:1px solid var(--line);border-radius:10px;padding:8px 10px 10px;margin:0 0 10px}
+.ngn-legend{font-weight:700;padding:0 6px}
+.ngn-target{font:inherit;font-size:16px;color:var(--muted);background:var(--paper);border:2px dashed var(--line-strong);border-radius:8px;padding:4px 12px;min-width:120px;min-height:40px;cursor:pointer;text-align:left;vertical-align:middle;margin:2px 0}
+.ngn-target.filled{color:var(--ink);border-style:solid;border-color:var(--pencil);background:var(--wash);font-weight:600}
+.ngn-target.held,.ngn-target[aria-pressed="true"]{outline:3px solid var(--hl-2);outline-offset:1px}
+.ngn-target:focus-visible,.ngn-token:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.ngn-target.right{border-color:var(--ok);background:var(--ok-bg)}
+.ngn-target.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.ngn-target .ngn-tag{display:block;margin:2px 0 0;padding:0;font-size:12px}
+.ngn-banks{display:grid;gap:12px;margin-top:14px}
+.ngn-bank{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--wash)}
+.ngn-banks .ngn-bank{margin-top:0}
+.ngn-bank-h{flex-basis:100%;margin:0 0 2px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ngn-token{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:2px solid var(--line-strong);border-radius:10px;padding:6px 14px;cursor:grab;text-align:left}
+.ngn-token[aria-pressed="true"]{background:var(--hl);color:#141b3d;border-color:#141b3d}
+.ngn-token.right{border-color:var(--ok);background:var(--ok-bg)}
+.ngn-token .ngn-tag{display:block;margin:0;padding:0;font-size:12px}
+.ngn-item.checked .ngn-token,.ngn-item.checked .ngn-target{cursor:default}
+.ngn-tie{display:grid;gap:12px;align-items:center}
+.ngn-bt-col{display:flex;flex-direction:column;gap:8px}
+.ngn-bt-col .ngn-target{width:100%}
+.ngn-bt-condition .ngn-target{min-height:56px;font-size:17px}
+@media (min-width:700px){
+  .ngn-tie{grid-template-columns:1fr 1fr 1fr}
+  .ngn-banks{grid-template-columns:1fr 1fr 1fr;align-items:start}
 }
