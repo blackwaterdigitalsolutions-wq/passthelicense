@@ -184,7 +184,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         '; '+esc(histMixLabel(latest))+'; '+latest.n+' questions; '+esc(histTimerLabel(latest))+'.</p>';
     }
     var rows=hs.slice().reverse().map(function(x){
-      var known=!!histKey(x),count=Number.isInteger(x.n)&&x.n>0?nf(x.n)+' questions':'Question count not recorded';
+      var known=!!histKey(x),count=Number.isInteger(x.n)&&x.n>0?x.n.toLocaleString('en-US')+' questions':'Question count not recorded';
       var scope=known?histScopeLabel(x):'Older/unspecified attempt';
       var details=known?histMixLabel(x)+' / '+count+' / '+histTimerLabel(x):
         (x.st?(STATES[x.st]||x.st)+' (recorded state) / ':'')+count+' / Lines, content mix and timing not recorded';
@@ -229,7 +229,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
   // Only a set built on the setup screen, not tied to one topic, and not short can be read as a broad measure.
   // A run saved before this field existed has no kind, so it stays neutral.
   function isBroadSet(kind,fixedSec,n){return kind==='built'&&!fixedSec&&n>=BROAD_MIN;}
-  function plural(n,w){return nf(n)+' '+w+(n===1?'':'s');}
+  function plural(n,w){return (+n).toLocaleString('en-US')+' '+w+(n===1?'':'s');}
   // What was actually measured: counts of general questions by line and of state law questions by state.
   function scopeText(items,states){
     var g={},s={},parts=[],hasG=false,hasS=false;
