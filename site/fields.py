@@ -294,6 +294,9 @@ def load_family_guide(content_dir, fam):
     for r in page.get('state_rows', []):
         if not isinstance(r, dict) or not r.get('key') or not r.get('label'):
             _fail(f'family {fam["slug"]}: each page.state_rows entry needs a key and a label')
+    for f in page.get('hub_faqs', []):  # #1629: every hub FAQ answer carries its official source
+        if not isinstance(f, dict) or not f.get('q') or not f.get('a') or not f.get('source') or not str(f.get('url', '')).startswith('https://'):
+            _fail(f'family {fam["slug"]}: each page.hub_faqs entry needs q, a, source and an https url')
     if not json.dumps(page).isascii():
         _fail(f'family {fam["slug"]}: page text must be plain ASCII')
     return {'hub': hub, 'federal': fed, 'page': page}

@@ -1607,6 +1607,8 @@ _fields_phrase = _and(_field_names) if _field_names else 'licensing'
 _CHECK = ('<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" '
           'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 _free_strip = ''.join(f'<li>{_CHECK}{t}</li>' for t in ('Free', 'No sign-up', 'An explanation for every question'))
+# #1629: phones hide the side card, so the same promises show as one line under the search box
+_hero_mini = f'Free &middot; No sign-up &middot; {_n_questions:,} questions, each explained'
 _field_of = {x['slug']: _f for _f in FIELDS for x in _f['live']}
 _all_live = [x for _f in FIELDS for x in _f['live']]
 _exam_options = ''.join(f'<option value="{e(x["name"])}" data-href="./{e(x["page"])}"></option>' for x in _all_live)
@@ -1652,7 +1654,9 @@ def _dir_row(f, x):
     if not urls and rx:  # same page names as _reg_state_page further down
         urls = {c: f"/states/{slugify(STATE_NAMES[c])}-{rx['slug']}-practice-exam" for c in rx['states']}
     sh = f" data-state-href='{e(json.dumps(urls, separators=(',', ':')))}'" if urls else ''
-    return (f'<a class="dir-row" href="{e(x["page"])}"{sh}><span><span class="dir-name">{e(x["name"])}</span>'
+    # #1629: a field whose only exam has the field's own name (Real Estate / Real Estate) gets a short row label
+    label = 'Practice test' if len(f['live']) == 1 and x['name'].lower() == f['name'].lower() else x['name']
+    return (f'<a class="dir-row" href="{e(x["page"])}"{sh}><span><span class="dir-name">{e(label)}</span>'
             f'<span class="dir-meta">{count}{law}</span></span>{_ROW_GO}</a>')
 def _dir_card(f):
     xs = sorted(f['live'], key=lambda x: _TOP_RANK.get(x['slug'], 99))
@@ -1707,7 +1711,7 @@ _faq_top, _faq_rest = home_faqs[:HOME_FAQS_SHOWN], home_faqs[HOME_FAQS_SHOWN:]
 body = body_template('home.html',
     routes_attr=e(json.dumps(_routes, ensure_ascii=True, separators=(',', ':'))),
     hero_eyebrow=e(f'Free practice for {_fields_phrase} licenses'),
-    hero_stats=hero_stats, free_strip=_free_strip, exam_options=_exam_options, search_attr=search_attr, quick_picks=_quick_picks,
+    hero_stats=hero_stats, hero_mini=_hero_mini, free_strip=_free_strip, exam_options=_exam_options, search_attr=search_attr, quick_picks=_quick_picks,
     dir_cards=_dir_cards, dir_grid_attr=_dir_grid_attr, dir_state_note=_dir_state_note, path_tiles=_path_tiles, paths_soon=_paths_soon,
     tool_tiles=_tool_tiles, sample_tabs=sample_tabs, samples_html=samples_html,
     home_guides=home_guides_list(),
@@ -2781,7 +2785,9 @@ FAM_PAGE_DEFAULTS = {  # CDL wording (#1364); a family overrides any of these in
     'state_meta': '{state} {short} learner permit rules, knowledge tests and fees from official sources, plus free {short} practice tests.',
     'hub_meta': '', 'federal_rows': ['clp', 'ages', 'tests', 'passing', 'eldt', 'medical'],
     'doc_link': {'url': 'manual_url', 'title': 'manual_title', 'default_title': '{state} CDL manual', 'note': '(official PDF)'},
-    'missing_note': '', 'missing_key': ''}  # PTCB (#1612): a note for states whose main fact is not confirmed yet
+    'missing_note': '', 'missing_key': '',  # PTCB (#1612): a note for states whose main fact is not confirmed yet
+    # #1629: the tests block's H2 no longer repeats the H1; an optional intro and sourced FAQ follow the family's own page block
+    'tests_h2': 'Pick a practice test', 'hub_intro': '', 'hub_faqs': []}
 def _fam_copy(fam, key, **kw):
     v = (fam.get('page') or {}).get(key, FAM_PAGE_DEFAULTS[key])
     return v.format(**kw) if isinstance(v, str) else v
@@ -2824,10 +2830,14 @@ for _fam in REGISTRY_FAMILIES:
     _mine = (f'<p class="field-state" data-field-state hidden>Your state: <b data-state-show></b>. '
              f'<a href="#states" data-state-href=\'{json.dumps(_surls, separators=(",", ":"))}\'>See your state&#39;s {e(_short)} rules</a>. '
              '<button type="button" class="linklike" data-state-open>Change state</button></p>')
-    _blocks = (f'<section class="block" id="tests"><h2>{e(_short)} practice tests</h2><p class="sub">{e(_fam_copy(_fam, "pass_note"))}</p>'
+    _hub_faqs = [(f['q'], f['a'], f.get('source', ''), f.get('url', '')) for f in _fam_copy(_fam, 'hub_faqs')]
+    _intro = _fam_copy(_fam, 'hub_intro')
+    _blocks = ((f'<section class="block narrow hub-intro"><p>{e(_intro)}</p></section>' if _intro else '') +
+               f'<section class="block" id="tests"><h2>{e(_fam_copy(_fam, "tests_h2", short=_short))}</h2><p class="sub">{e(_fam_copy(_fam, "pass_note"))}</p>'
                f'<div class="tlist">{_tests}</div>{_fam_soon(_fam)}</section>' + _fam_chart(_fam, '') +
                f'<section class="block" id="states"><h2>{e(_short)} rules by state</h2><p class="sub">{e(_fam_copy(_fam, "states_sub"))}</p>'
-               f'{_mine}<div class="tlist">{_grid}</div></section>' + _fam_federal(_fam))
+               f'{_mine}<div class="tlist">{_grid}</div></section>' + _fam_federal(_fam) +
+               (f'<section class="block narrow" id="faqs"><h2>{e(_short)} FAQs</h2>{faq_html(_hub_faqs)}</section>' if _hub_faqs else ''))
     _body = (f'<div class="wrap"><div class="page-head exam-head">{crumbs("", field_crumb(_f["slug"]) + [(None, _short)])}'
              f'<div class="exam-title">{field_icon(_f["icon"])}<h1>{e(_short)} practice tests</h1></div><p class="lede">{e(_fam.get("desc", ""))}</p>{_reg_byline(_f)}</div>'
              f'{_blocks}</div>')
@@ -2835,7 +2845,8 @@ for _fam in REGISTRY_FAMILIES:
                         f'Free {_short} practice tests for all {len(_xs)} knowledge tests, which tests you need, and {_short} rules for every state.'
                         if len(_ready) == len(_xs) else
                         f'Free {_short} practice tests for {plural(len(_ready), "knowledge test")}, which tests you need, and {_short} rules for every state.'),
-                       _body, 'exams.html', [crumb_schema(field_crumb(_f['slug']) + [(_hub, _short)])], noindex=_hide)
+                       _body, 'exams.html', [crumb_schema(field_crumb(_f['slug']) + [(_hub, _short)])] + ([faq_schema(_hub_faqs)] if _hub_faqs else []),
+                       noindex=_hide)
     if _hide: HIDDEN_PAGES.add(_hub)
     for c in _codes:
         _sf, _nm, _path = _fam['state_facts'][c], STATE_NAMES[c], _fam_state_page(_fam, c)
