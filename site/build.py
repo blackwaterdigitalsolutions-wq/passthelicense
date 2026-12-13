@@ -1839,8 +1839,13 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
                     f'''<section class="block"><h2>State law</h2>{state_soon('', x)}</section>''')
     base_faqs = test_faqs(x)
     fc = _fc_page(x['slug'])  # flashcards from the exam page itself, like the securities hubs
+    # #1643: link the exam's own glossary (glossary/<deck slug>), not only the glossary index
+    _gl = f"glossary/{fc[len('flashcards/'):]}" if fc else ''
     fc_note = (f'<p class="note">Prefer short cards? <a href="{fc}">Study {e(x["name"])} flashcards</a> or look a word up in the '
-               f'<a href="glossary/index.html">glossary</a>.</p>') if fc else ''
+               f'<a href="{_gl}">{e(x["name"])} glossary</a>.</p>') if fc else ''
+    if len(lines) > 1 and x['lp']:  # #1643: the combined hub links its single-line tests in the page, not only the footer
+        _pl = [f'<a href="{v["page"]}">{e(l)} only</a>' for l, v in x['lp'].items()]
+        fc_note = (f'<p class="note">Taking only one part of the exam? Practice {" or ".join(_pl)}.</p>') + fc_note
     fc_rail = (f'<nav aria-label="Flashcards"><h2>Flashcards</h2><ul><li><a href="{fc}">{e(x["name"])} flashcards</a></li></ul></nav>') if fc else ''
     cs = cheat_page(x['slug'])  # issue #850
     if cs:
@@ -2344,6 +2349,29 @@ def other_exams(p, s):
         out += f'<p class="xlink"><b>Studying for {e(ox["name"])}?</b> {msg}</p>'
     return out
 
+# #1643: nearby states for the same exam on each insurance state page, so every state page is linked from its
+# neighbors (most of them already indexed), not only from the hubs. Land neighbors, up to 4; AK and HI get the
+# nearest West Coast states.
+NEARBY = {'AL': 'FL GA MS TN', 'AK': 'WA OR', 'AZ': 'CA NV NM UT', 'AR': 'MO TN MS LA', 'CA': 'OR NV AZ HI',
+          'CO': 'WY NE KS NM', 'CT': 'NY MA RI', 'DE': 'MD PA NJ', 'DC': 'MD VA', 'FL': 'GA AL', 'GA': 'FL AL TN SC',
+          'HI': 'CA WA', 'ID': 'WA OR MT UT', 'IL': 'IN WI IA MO', 'IN': 'IL OH MI KY', 'IA': 'IL MN MO NE',
+          'KS': 'MO NE OK CO', 'KY': 'OH IN TN WV', 'LA': 'TX MS AR', 'ME': 'NH MA', 'MD': 'VA PA DE DC',
+          'MA': 'NY CT RI NH', 'MI': 'OH IN WI', 'MN': 'WI IA ND SD', 'MS': 'AL LA TN AR', 'MO': 'IL KS AR IA',
+          'MT': 'ID WY ND SD', 'NE': 'IA KS CO SD', 'NV': 'CA AZ UT OR', 'NH': 'MA VT ME', 'NJ': 'NY PA DE',
+          'NM': 'TX AZ CO OK', 'NY': 'NJ PA CT MA', 'NC': 'VA SC TN GA', 'ND': 'MN SD MT', 'OH': 'PA MI IN KY',
+          'OK': 'TX KS AR MO', 'OR': 'WA CA ID NV', 'PA': 'NY NJ OH MD', 'RI': 'MA CT', 'SC': 'NC GA',
+          'SD': 'ND MN NE IA', 'TN': 'KY GA AL MS', 'TX': 'OK LA NM AR', 'UT': 'AZ NV ID CO', 'VT': 'NH NY MA',
+          'VA': 'MD NC WV KY', 'WA': 'OR ID AK', 'WV': 'VA PA OH KY', 'WI': 'IL MN MI IA', 'WY': 'CO MT ID UT'}
+
+def nearby_states(p, s):
+    """#1643: one line on a state page linking the same exam's pages for neighboring states."""
+    x = s['exam']
+    links = [STATE_PAGE[(x['slug'], c)] for c in NEARBY.get(s['code'], '').split() if (x['slug'], c) in STATE_PAGE]
+    if not links: return ''
+    names = [f'<a href="{p}{n["page"]}">{e(n["name"])}</a>' for n in links]
+    lst = names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
+    return f'<p class="nearby"><b>Testing in a nearby state?</b> {e(x["name"])} practice exams for {lst}.</p>'
+
 FC_BY_SLUG = {d['slug']: d for d in FC_DECKS}
 
 KEY_TERMS_SHOWN = 5  # issue #700
@@ -2437,7 +2465,7 @@ for s in STATES:
     _quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{x["slug"]}" data-lines="{e(",".join(x["lines"]))}" data-state="{s["code"]}"'
              f'{pace_attr(x)}{pass_attr} data-title="Build your {e(nm)} practice exam"><p class="quiz-loading" role="status">Loading practice test... '
              'If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll '
-             'down to study the questions.</p></noscript></div>') + other_exams(p, s)
+             'down to study the questions.</p></noscript></div>') + other_exams(p, s) + nearby_states(p, s)
     _keep = ''.join(f'<a href="{p}topics/{t["slug"]}.html">{e(t["sec"])}<span>{e(t["line"])}</span></a>' for t in TOPICS if t['line'] in x['lines'])
     _blocks = (facts_block + f'<section class="block narrow" id="state-law"><h2>{e(nm)} state law questions</h2>'
                f'<p class="sub">Every {e(nm)} question with its answer, explanation, and the law it comes from.</p>'
@@ -3437,6 +3465,21 @@ def _cs_more(exam, skip):
     if len(rows) < 1 or not cheat_topics(exam): return ''
     return ('<nav class="cs-more" aria-label="More cheat sheets"><h2>More ' + e(CHEAT_SHEETS[exam]['deck']['name']) + ' cheat sheets</h2><ul class="fc-links">' +
             ''.join(f'<li><a href="../{pg}">{e(lb)}</a></li>' for pg, lb in rows) + '</ul></nav>')
+def _cs_topics(exam, fd):
+    """#1643: screen-only links from an exam's main cheat sheet to its topic practice pages and its glossary."""
+    x = next((x for x in EXAMS if x['slug'] == exam), None)
+    d = next((d for d in LIVE_SECURITIES if d['slug'] == exam), None)
+    rows = ([(f"topics/{t['slug']}.html", t['sec']) for t in TOPICS if t['line'] in x['lines']] if x else
+            [(pg, d['functions'][k]['name']) for k, pg in d['function_pages'].items()] if d else [])
+    gl = 'glossary/securities.html' if fd['securities'] else f"glossary/{fd['slug']}.html" if fd.get('live') and fd['cards'] else ''
+    if not rows and not gl: return ''
+    out = '<nav class="cs-more" aria-label="Topics and glossary">'
+    if rows:
+        out += (f"<h2>Practice {e(fd['name'])} by topic</h2><ul class=\"fc-links\">" +
+                ''.join(f'<li><a href="../{pg}">{e(lb)}</a></li>' for pg, lb in rows) + '</ul>')
+    if gl:
+        out += f'<p class="note">Need a definition? Look it up in the <a href="../{gl}">{"securities" if fd["securities"] else e(fd["name"])} glossary</a>.</p>'
+    return out + '</nav>'
 for _slug, cs in CHEAT_SHEETS.items():
     fd, pth = cs['deck'], cs['page']
     _secs = _cs_secs_html(cs['sections'])
@@ -3447,6 +3490,10 @@ for _slug, cs in CHEAT_SHEETS.items():
         deck=f"../{fd['page']}", practice_link=f' <a href="../{cs["exam_page"]}">Take the practice test</a>',
         regulator=_cs_regulator(fd))
     _more = _cs_more(_slug, pth)
+    # #1643: the topic/glossary links go above the sheet's own ad slot, so the text after the last slot (which
+    # decides whether a page-end slot is added) does not change and ad placement stays as it was
+    _tl = '' if _cs_hidden(fd) else _cs_topics(_slug, fd)
+    if _tl: body = body.replace('<div class="ad-slot" data-ad="sheet-below">', _tl + '\n  <div class="ad-slot" data-ad="sheet-below">', 1)
     if _more: body = body.replace('\n</div>\n<script>', '\n  ' + _more + '\n</div>\n<script>', 1)
     _hide = _cs_hidden(fd)  # real estate preview (#1019), registry exam preview (#1204)
     FILES[pth] = page(pth, ttl(f"{fd['name']} Cheat Sheet (Printable)"),
@@ -3468,6 +3515,8 @@ for _slug, t in CHEAT_TOPICS.items():
         regulator=_cs_regulator(fd),
         more=_cs_more(t['exam'], pth))
     _hide = _cs_hidden(fd)
+    _tl = '' if _hide else _cs_topics(t['exam'], fd)  # #1643: above the sheet's ad slot, as on the main sheet
+    if _tl: body = body.replace('<div class="ad-slot" data-ad="sheet-below">', _tl + '\n  <div class="ad-slot" data-ad="sheet-below">', 1)
     FILES[pth] = page(pth, fit_title(f"{fd['name']} {t['title']} Cheat Sheet (Printable)",
                                      f"{fd['name']} {t['title']} Cheat Sheet", f"{fd['name']} {t['title']}"),
         f"Free printable {fd['name']} {t['title'].lower()} cheat sheet: {n} must-know terms plus {len(t['figs'])} charts and worked examples on one page.",
