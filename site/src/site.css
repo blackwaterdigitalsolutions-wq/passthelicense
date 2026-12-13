@@ -1281,6 +1281,8 @@ div.exam.dim:hover{background:transparent}
   .study-layout:has([data-v=quiz]:not([hidden])) > .study-rail{display:none}
   .study-layout:has([data-v=quiz]:not([hidden])) .quiz{max-width:820px}
   .study-layout:has([data-v=results]:not([hidden])) > .study-rail{display:none}
+  /* #1625: the key-numbers card sits over the side column, so it goes when the column does (test and results) */
+  .study-layout:has([data-v=quiz]:not([hidden])) .exam-head .hero-side,.study-layout:has([data-v=results]:not([hidden])) .exam-head .hero-side{display:none}
   .study-layout:has([data-v=results]:not([hidden])) .quiz{max-width:none}
   .results-layout:has([data-r=brkcard]:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start}
   .results-main{display:block;min-width:0}
