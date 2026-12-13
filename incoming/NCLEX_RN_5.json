@@ -1,0 +1,3376 @@
+{
+ "items": [
+  {
+   "item_id": "RN-0401",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Suicide risk",
+   "subtopic": "Suicide risk screening",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client in the emergency department is screened with the ASQ. The client answers yes to \"In the past week, have you been having thoughts about killing yourself?\" and yes to \"Are you having thoughts of killing yourself right now?\" Which action should the nurse take?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep the client in sight, remove dangerous objects from the room and alert the clinician responsible for the client's care."
+     },
+     {
+      "id": "o2",
+      "text": "Give the client the crisis line number and allow discharge once the medical problem is treated."
+     },
+     {
+      "id": "o3",
+      "text": "Schedule an outpatient mental health appointment for next week."
+     },
+     {
+      "id": "o4",
+      "text": "Repeat the screening questions in 4 hours to see whether the answers change."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "On the NIMH ASQ, a yes to any of questions 1 to 4 plus a yes to question 5 is an acute positive screen (imminent risk). The client needs a STAT safety and full mental health evaluation, cannot leave until evaluated, is kept in sight, and dangerous objects are removed from the room.",
+   "rationale_by_option": {
+    "o1": "Correct. A yes to question 5 is an acute positive screen. NIMH says the client needs a STAT safety and full mental health evaluation, cannot leave until evaluated, and should be kept in sight with dangerous objects removed.",
+    "o2": "An acute positive screen means the client cannot leave until evaluated for safety.",
+    "o3": "An acute positive screen needs an urgent evaluation now, not a later appointment.",
+    "o4": "Delaying to repeat the screen leaves an imminent risk unaddressed."
+   },
+   "teaching_point": "ASQ acute positive: keep the client in sight, remove dangers, urgent evaluation.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, adult and youth (form dated 9/29/2025)",
+     "detail": "Questions 1-5; negative, non-acute positive and acute positive screens; next steps",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0402",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Suicide risk",
+   "subtopic": "Suicide risk screening",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A medical client answers yes to \"In the past few weeks, have you wished you were dead?\" and no to \"Are you having thoughts of killing yourself right now?\" on the ASQ. There are no other safety concerns. Which action is consistent with the NIMH ASQ next steps?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Arrange a brief suicide safety assessment and alert the clinician responsible for the client's care."
+     },
+     {
+      "id": "o2",
+      "text": "Start 1-to-1 observation until a psychiatrist arrives."
+     },
+     {
+      "id": "o3",
+      "text": "Document a negative screen because the client denied current thoughts."
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client no follow-up is needed."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "On the NIMH ASQ, a yes to any of questions 1 to 4 with a no to question 5 is a non-acute positive screen (potential risk). The client needs a brief suicide safety assessment, the clinician is alerted, and 1-to-1 observation is not required unless there are other safety concerns.",
+   "rationale_by_option": {
+    "o1": "Correct. A non-acute positive screen means potential risk; the client needs a brief suicide safety assessment to decide whether a full mental health evaluation is needed, and the clinician is alerted.",
+    "o2": "NIMH says a non-acute positive screen does not require 1-to-1 observation while awaiting further assessment unless there are other safety concerns.",
+    "o3": "A yes to any of questions 1 to 4 is a positive screen, even with a no to question 5.",
+    "o4": "A positive screen always gets follow-up."
+   },
+   "teaching_point": "ASQ non-acute positive: brief safety assessment; no 1-to-1 unless other concerns.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, adult and youth (form dated 9/29/2025)",
+     "detail": "Questions 1-5; negative, non-acute positive and acute positive screens; next steps",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0403",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide risk",
+   "subtopic": "Suicide risk screening",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews ASQ results for four clients. For each result, indicate how the screen is classified.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "No to questions 1 through 4"
+     },
+     {
+      "id": "r2",
+      "text": "Yes to question 4 (past attempt), no to question 5"
+     },
+     {
+      "id": "r3",
+      "text": "Yes to question 1, yes to question 5"
+     },
+     {
+      "id": "r4",
+      "text": "Yes to questions 2 and 3, no to question 5"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Negative"
+     },
+     {
+      "id": "c2",
+      "text": "Non-acute positive"
+     },
+     {
+      "id": "c3",
+      "text": "Acute positive"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The ASQ is negative when all of questions 1 to 4 are no. A yes to any of questions 1 to 4 is positive: acute if question 5 is also yes, and non-acute if question 5 is no.",
+   "rationale_by_option": {
+    "r1": "Negative. No to all of questions 1 through 4; no intervention is needed at this time.",
+    "r2": "Non-acute positive. A yes to any of questions 1 to 4 with a no to question 5 means potential risk.",
+    "r3": "Acute positive. A yes to question 5 after a yes to questions 1 to 4 means imminent risk.",
+    "r4": "Non-acute positive. Yes answers to questions 1 to 4 with a no to question 5 mean potential risk."
+   },
+   "teaching_point": "Question 5 separates acute from non-acute positive screens.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, adult and youth (form dated 9/29/2025)",
+     "detail": "Questions 1-5; negative, non-acute positive and acute positive screens; next steps",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0404",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Suicide risk",
+   "subtopic": "Suicide risk screening",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The nurse is about to screen an adult client for suicide risk with the ASQ. The client's friend is in the room. Which action should the nurse take first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Ask the friend to step out of the room for a few minutes."
+     },
+     {
+      "id": "o2",
+      "text": "Ask the friend to answer the questions for the client."
+     },
+     {
+      "id": "o3",
+      "text": "Skip the screen because a visitor is present."
+     },
+     {
+      "id": "o4",
+      "text": "Ask the questions quietly with the friend still present."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The NIMH ASQ Toolkit says that, for all patients, any other visitors in the room should be asked to leave during screening, so the client is screened in private.",
+   "rationale_by_option": {
+    "o1": "Correct. NIMH says visitors in the room should be asked to leave so the screening happens in private.",
+    "o2": "The questions are asked of the client.",
+    "o3": "The screen is done privately, not skipped.",
+    "o4": "The toolkit calls for visitors to leave, not just a quiet voice."
+   },
+   "teaching_point": "Screen for suicide risk in private.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) Toolkit",
+     "detail": "Using the Toolkit: for all patients, other visitors in the room should be asked to leave during screening",
+     "url": "https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0405",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Suicide risk",
+   "subtopic": "Suicide risk screening",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A hospital is updating its policy to meet The Joint Commission National Patient Safety Goal 15.01.01. Which clients must be screened for suicide risk with a validated screening tool?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Clients being evaluated or treated for behavioral health conditions as their primary reason for care"
+     },
+     {
+      "id": "o2",
+      "text": "Only clients who report a past suicide attempt"
+     },
+     {
+      "id": "o3",
+      "text": "Only clients younger than 25"
+     },
+     {
+      "id": "o4",
+      "text": "Only clients who ask to speak with a counselor"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The Joint Commission's NPSG.15.01.01 requires screening patients who are being evaluated or treated for behavioral health conditions as their primary reason for care, using a validated screening tool, one that has been scientifically tested for reliability.",
+   "rationale_by_option": {
+    "o1": "Correct. The Joint Commission requires screening, with a validated tool, of patients being evaluated or treated for behavioral health conditions as their primary reason for care.",
+    "o2": "The requirement covers the behavioral health group, not only those with a past attempt.",
+    "o3": "Age is not the criterion.",
+    "o4": "Screening does not wait for a request."
+   },
+   "teaching_point": "NPSG 15.01.01: validated suicide screening for behavioral health clients.",
+   "references": [
+    {
+     "source": "The Joint Commission, NPSG.15.01.01 suicide risk screening FAQ (HAP/CAH; updated March 24, 2023)",
+     "detail": "Screen patients evaluated or treated for behavioral health conditions as their primary reason for care with a validated tool",
+     "url": "https://www.jointcommission.org/standards/standard-faqs/critical-access-hospital/national-patient-safety-goals-npsg/000002240"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0406",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Suicide risk",
+   "subtopic": "Warning signs",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A parent says their adult son has changed in the past month. Which findings are warning signs of suicide according to NIMH?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "He says he is a burden to his family."
+     },
+     {
+      "id": "o2",
+      "text": "He has been giving away important possessions."
+     },
+     {
+      "id": "o3",
+      "text": "He has been researching ways to die."
+     },
+     {
+      "id": "o4",
+      "text": "He has withdrawn from his friends."
+     },
+     {
+      "id": "o5",
+      "text": "He started a new exercise routine with a friend."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIMH lists warning signs that include talking about being a burden, giving away important items, making a plan or researching ways to die, and withdrawing from friends. Get help as soon as possible, particularly if the behavior is new or has increased recently.",
+   "rationale_by_option": {
+    "o1": "Correct. Talking about being a burden to others is a warning sign.",
+    "o2": "Correct. Giving away important items is a warning sign.",
+    "o3": "Correct. Making a plan or researching ways to die is a warning sign.",
+    "o4": "Correct. Withdrawing from friends is a warning sign.",
+    "o5": "A new exercise routine with a friend is not on NIMH's list of warning signs."
+   },
+   "teaching_point": "New or increasing warning signs mean get help now.",
+   "references": [
+    {
+     "source": "NIMH, Warning Signs of Suicide (revised 2025)",
+     "detail": "Talking, feeling and behavior warning signs; get help, 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0407",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide risk",
+   "subtopic": "Warning signs",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A client's sister describes the client to the nurse. Highlight the statements that are warning signs of suicide according to NIMH.",
+   "instructions": "Click to highlight the warning signs.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Sister's report:"
+     },
+     {
+      "id": "h1",
+      "text": "He keeps saying he has no reason to live."
+     },
+     {
+      "id": "h2",
+      "text": "He went back to work last month."
+     },
+     {
+      "id": "h3",
+      "text": "He made a will last week."
+     },
+     {
+      "id": "h4",
+      "text": "He has been drinking much more often."
+     },
+     {
+      "id": "h5",
+      "text": "He calls our mother every Sunday."
+     },
+     {
+      "id": "h6",
+      "text": "He has been driving extremely fast."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h3",
+     "h4",
+     "h6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIMH lists feeling there is no reason to live, making a will, using drugs or alcohol more often and taking dangerous risks such as driving extremely fast among the warning signs of suicide.",
+   "rationale_by_option": {
+    "h1": "Correct. Feeling there is no reason to live is a warning sign.",
+    "h2": "Returning to work is not on NIMH's list of warning signs.",
+    "h3": "Correct. Making a will is listed with saying goodbye and giving away items.",
+    "h4": "Correct. Using drugs or alcohol more often is a warning sign.",
+    "h5": "Keeping regular contact with family is not a warning sign.",
+    "h6": "Correct. Taking dangerous risks such as driving extremely fast is a warning sign."
+   },
+   "teaching_point": "Watch for talk, feelings and behavior changes, especially new ones.",
+   "references": [
+    {
+     "source": "NIMH, Warning Signs of Suicide (revised 2025)",
+     "detail": "Talking, feeling and behavior warning signs; get help, 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0408",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Suicide risk",
+   "subtopic": "Crisis resources",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's spouse asks the nurse whether the 988 Suicide and Crisis Lifeline is only for people who are suicidal. Which response is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"It is also for mental health or substance use crises, and for people worried about a loved one.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"It only takes calls from the person in crisis.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"It is only open during business hours.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"You can only reach it by phone call.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "SAMHSA describes 988 as 24/7 support by call, text or online chat for anyone in a suicidal, mental health or substance use crisis, or who has a loved one in distress.",
+   "rationale_by_option": {
+    "o1": "Correct. SAMHSA says 988 is for anyone who needs support for a suicidal, mental health or substance use crisis, or who has a loved one in distress.",
+    "o2": "People with a loved one in distress can also contact 988.",
+    "o3": "988 offers support 24/7.",
+    "o4": "People can call or text 988 or chat online."
+   },
+   "teaching_point": "988: call, text or chat, 24/7, for the person or a worried loved one.",
+   "references": [
+    {
+     "source": "SAMHSA, 988 Suicide and Crisis Lifeline FAQs (updated December 16, 2025)",
+     "detail": "Call, text or chat; for anyone in a suicidal, mental health or substance use crisis, or with a loved one in distress; 24/7",
+     "url": "https://www.samhsa.gov/mental-health/988/faqs"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0409",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Suicide risk",
+   "subtopic": "Lethal means safety",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse is talking with the family of a client at elevated risk of suicide who is going home. Which measures are consistent with CDC guidance on reducing access to lethal means?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Store firearms unloaded in a gun safe or lock box."
+     },
+     {
+      "id": "o2",
+      "text": "Store ammunition separately from firearms."
+     },
+     {
+      "id": "o3",
+      "text": "Keep medicines in a locked box or other secure place."
+     },
+     {
+      "id": "o4",
+      "text": "Keep loaded firearms in a bedside drawer for quick access."
+     },
+     {
+      "id": "o5",
+      "text": "Keep extra pills on the counter so doses are not missed."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "CDC's Suicide Prevention Resource for Action describes separating people at elevated risk from easy access to lethal means: firearms stored unloaded in a gun safe or lock box, separate from ammunition, and medicines kept in a locked box or other secure location.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC describes storing firearms in a gun safe or lock box, unloaded.",
+    "o2": "Correct. Ammunition is stored separately from firearms.",
+    "o3": "Correct. Medicines are kept in a locked box or other secure location.",
+    "o4": "Easy access to a loaded firearm is the opposite of lethal means safety.",
+    "o5": "Medicines left out are easy to access; CDC advises secure storage."
+   },
+   "teaching_point": "Lethal means safety: lock up firearms unloaded and apart from ammunition; lock up medicines.",
+   "references": [
+    {
+     "source": "CDC, Suicide Prevention Resource for Action (2022), Create Protective Environments",
+     "detail": "Reducing access to lethal means: safe storage of firearms and medications",
+     "url": "https://www.cdc.gov/suicide/pdf/preventionresource.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0410",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Mental health concepts",
+   "subtopic": "Depression screening",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A clinic is setting its screening policy. Which statement reflects the 2023 USPSTF recommendation on depression and suicide risk screening in adults?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Screen all adults for depression, including pregnant and postpartum persons and older adults."
+     },
+     {
+      "id": "o2",
+      "text": "Screen for depression only in adults with a prior diagnosis."
+     },
+     {
+      "id": "o3",
+      "text": "Screen all adults for suicide risk with a grade A recommendation."
+     },
+     {
+      "id": "o4",
+      "text": "Do not screen pregnant persons for depression."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "In 2023 the USPSTF recommended screening for depression in adults, including pregnant and postpartum persons and older adults (grade B). For suicide risk screening in adults, the evidence was insufficient (I statement).",
+   "rationale_by_option": {
+    "o1": "Correct. The USPSTF recommends screening for depression in the adult population, including pregnant and postpartum persons and older adults (grade B).",
+    "o2": "Screening is for the adult population, not only those already diagnosed.",
+    "o3": "For suicide risk screening the USPSTF found the evidence insufficient (I statement).",
+    "o4": "Pregnant and postpartum persons are included."
+   },
+   "teaching_point": "USPSTF: screen all adults for depression; suicide risk screening is an I statement.",
+   "references": [
+    {
+     "source": "USPSTF, Depression and Suicide Risk in Adults: Screening, final recommendation (June 20, 2023)",
+     "detail": "Screen adults for depression, including pregnant and postpartum persons and older adults (B); suicide risk screening I statement",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-depression-suicide-risk-adults"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0411",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Mental health concepts",
+   "subtopic": "Anxiety screening",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "For which client does the 2023 USPSTF recommendation support screening for anxiety disorders?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A 34-year-old who is 2 months postpartum"
+     },
+     {
+      "id": "o2",
+      "text": "A 72-year-old at a wellness visit"
+     },
+     {
+      "id": "o3",
+      "text": "An 81-year-old in assisted living"
+     },
+     {
+      "id": "o4",
+      "text": "A 68-year-old after hip surgery"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The 2023 USPSTF recommendation supports screening for anxiety disorders in adults younger than 65, including pregnant and postpartum persons. More research is needed for adults 65 and older.",
+   "rationale_by_option": {
+    "o1": "Correct. The USPSTF recommends screening adults younger than 65 for anxiety disorders, including pregnant and postpartum persons.",
+    "o2": "For adults 65 and older, the USPSTF says more research is needed to recommend for or against screening.",
+    "o3": "For adults 65 and older, the USPSTF says more research is needed.",
+    "o4": "For adults 65 and older, the USPSTF says more research is needed."
+   },
+   "teaching_point": "Anxiety screening: adults younger than 65.",
+   "references": [
+    {
+     "source": "USPSTF, Anxiety Disorders in Adults: Screening, final recommendation announcement (June 20, 2023)",
+     "detail": "Screening adults younger than 65, including pregnant and postpartum persons; more research needed for 65 and older",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/announcements/final-recommendation-statement-screening-anxiety-disorders-adults"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0412",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Perinatal mental health",
+   "subtopic": "Postpartum mood",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "On day 4 after birth, a client says she cries easily and feels moody but is caring for and bonding with her baby. Which response by the nurse is appropriate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Mild mood changes are common in the first 2 weeks. Tell us if they are severe or last longer than 2 weeks.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"These are signs of postpartum psychosis, and you need to go to the emergency room.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"This means you have postpartum depression and need medication.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"These feelings will last for about a year.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIMH says the baby blues are mild, short-lasting mood changes in the first 2 weeks after birth. Symptoms that are severe or last longer than 2 weeks may be postpartum depression and need follow-up.",
+   "rationale_by_option": {
+    "o1": "Correct. NIMH describes the baby blues as mild, short-lasting mood changes in the first 2 weeks after birth; symptoms that are severe or last longer than 2 weeks may be postpartum depression.",
+    "o2": "Mild tearfulness with normal bonding does not describe psychosis.",
+    "o3": "Mild, short-lasting mood changes in the first 2 weeks fit the baby blues, not a diagnosis of depression.",
+    "o4": "The baby blues are short-lasting."
+   },
+   "teaching_point": "Baby blues: mild and gone within 2 weeks; longer or severe needs follow-up.",
+   "references": [
+    {
+     "source": "NIMH, Perinatal Depression (revised 2023)",
+     "detail": "Baby blues versus perinatal depression; postpartum psychosis is an emergency",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0413",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Perinatal mental health",
+   "subtopic": "Postpartum psychosis",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A family member calls the clinic about a client who gave birth 1 week ago. The client is seeing things that are not there and has not slept. Which instruction should the nurse give?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Take her to the nearest emergency room or call 911 now.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Bring her to her 6-week postpartum visit.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Let her sleep, and call back tomorrow if she is not better.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"This is the baby blues and will pass within 2 weeks.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIMH describes postpartum psychosis as a psychiatric emergency that requires hospitalization; the person should get immediate help by calling 911 or going to the nearest emergency room.",
+   "rationale_by_option": {
+    "o1": "Correct. NIMH calls postpartum psychosis a psychiatric emergency that requires hospitalization and says to call 911 or go to the nearest emergency room.",
+    "o2": "Waiting weeks delays care for an emergency.",
+    "o3": "Waiting until tomorrow delays care for an emergency.",
+    "o4": "Seeing things that are not there is not the baby blues."
+   },
+   "teaching_point": "Postpartum psychosis is an emergency.",
+   "references": [
+    {
+     "source": "NIMH, Perinatal Depression (revised 2023)",
+     "detail": "Baby blues versus perinatal depression; postpartum psychosis is an emergency",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0414",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Perinatal mental health",
+   "subtopic": "Postpartum mood",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Five weeks after birth, a client reports feeling sad and empty most of the day, nearly every day, since the second week after delivery. She has trouble bonding with her baby.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "postpartum depression"
+      },
+      {
+       "id": "a2",
+       "text": "the baby blues"
+      },
+      {
+       "id": "a3",
+       "text": "normal fatigue"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "a persistent sad mood lasting longer than 2 weeks with trouble bonding"
+      },
+      {
+       "id": "b2",
+       "text": "the time of day she feels sad"
+      },
+      {
+       "id": "b3",
+       "text": "the fact that she gave birth"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "NIMH lists a persistent sad, anxious or empty mood most of the day, nearly every day, for at least 2 weeks, and trouble bonding with the baby among perinatal depression symptoms. Symptoms lasting longer than 2 weeks after birth point away from the baby blues.",
+   "rationale_by_option": {
+    "a1": "Correct. Symptoms that are severe or last longer than 2 weeks after birth may indicate postpartum depression.",
+    "a2": "The baby blues are mild and short-lasting, in the first 2 weeks.",
+    "a3": "A persistent empty mood with trouble bonding is more than fatigue.",
+    "b1": "Correct. A persistent sad or empty mood for at least 2 weeks and trouble bonding are symptoms NIMH lists.",
+    "b2": "The time of day does not distinguish the conditions.",
+    "b3": "Giving birth alone does not show depression."
+   },
+   "teaching_point": "Longer than 2 weeks, with trouble bonding, suggests postpartum depression.",
+   "references": [
+    {
+     "source": "NIMH, Perinatal Depression (revised 2023)",
+     "detail": "Baby blues versus perinatal depression; postpartum psychosis is an emergency",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0415",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Trauma",
+   "subtopic": "Post-traumatic stress disorder",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A client who survived a house fire describes their symptoms. For each symptom, indicate the NIMH PTSD symptom group it belongs to.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Flashbacks of the fire"
+     },
+     {
+      "id": "r2",
+      "text": "Avoiding the street where the house was"
+     },
+     {
+      "id": "r3",
+      "text": "Being easily startled"
+     },
+     {
+      "id": "r4",
+      "text": "Blaming self for what happened"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Re-experiencing"
+     },
+     {
+      "id": "c2",
+      "text": "Avoidance"
+     },
+     {
+      "id": "c3",
+      "text": "Arousal and reactivity"
+     },
+     {
+      "id": "c4",
+      "text": "Cognition and mood"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "NIMH groups PTSD symptoms into re-experiencing (for example flashbacks), avoidance (of places, people or thoughts linked to the event), arousal and reactivity (for example being easily startled) and cognition and mood (for example self-blame).",
+   "rationale_by_option": {
+    "r1": "Re-experiencing. Flashbacks are a way of reliving the event.",
+    "r2": "Avoidance. Staying away from places linked to the event is avoidance.",
+    "r3": "Arousal and reactivity. Being easily startled is an arousal symptom.",
+    "r4": "Cognition and mood. Unhelpful self-blame is a cognition and mood symptom."
+   },
+   "teaching_point": "Know the four PTSD symptom groups.",
+   "references": [
+    {
+     "source": "NIMH, Post-Traumatic Stress Disorder (revised 2023)",
+     "detail": "Symptom groups and the number needed in each for at least 1 month",
+     "url": "https://www.nimh.nih.gov/health/publications/post-traumatic-stress-disorder-ptsd"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0416",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Trauma",
+   "subtopic": "Post-traumatic stress disorder",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "An adult has had flashbacks, avoidance, trouble sleeping, irritability and self-blame since an assault. For PTSD to be diagnosed, how long must symptoms from all four groups be present, according to NIMH?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "At least 1 month"
+     },
+     {
+      "id": "o2",
+      "text": "At least 1 week"
+     },
+     {
+      "id": "o3",
+      "text": "At least 1 year"
+     },
+     {
+      "id": "o4",
+      "text": "There is no time requirement"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIMH says that to be diagnosed with PTSD, an adult must have, for at least 1 month, at least one re-experiencing symptom, at least one avoidance symptom, at least two arousal and reactivity symptoms, and at least two cognition and mood symptoms.",
+   "rationale_by_option": {
+    "o1": "Correct. NIMH says an adult must have the required symptoms for at least 1 month.",
+    "o2": "1 week is shorter than the required duration.",
+    "o3": "1 year is longer than the required duration.",
+    "o4": "NIMH gives a time requirement."
+   },
+   "teaching_point": "PTSD: symptoms from all four groups for at least 1 month.",
+   "references": [
+    {
+     "source": "NIMH, Post-Traumatic Stress Disorder (revised 2023)",
+     "detail": "Symptom groups and the number needed in each for at least 1 month",
+     "url": "https://www.nimh.nih.gov/health/publications/post-traumatic-stress-disorder-ptsd"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 month",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 week",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 year",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0417",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Caring"
+   ],
+   "topic": "Trauma",
+   "subtopic": "Trauma-informed care",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A client who has a history of trauma is about to have a procedure. Which 2 nursing actions reflect SAMHSA's principles of a trauma-informed approach?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Explain each step before doing it so the client knows what to expect."
+     },
+     {
+      "id": "o2",
+      "text": "Offer the client choices where possible, such as which arm to use."
+     },
+     {
+      "id": "o3",
+      "text": "Ask the client to describe the trauma in detail before the procedure."
+     },
+     {
+      "id": "o4",
+      "text": "Make all decisions for the client to save time."
+     },
+     {
+      "id": "o5",
+      "text": "Tell the client that the past should not affect them now."
+     },
+     {
+      "id": "o6",
+      "text": "Leave out what the procedure involves so the client does not get upset."
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "SAMHSA's trauma-informed principles include safety, trustworthiness and transparency, peer support, collaboration and mutuality, and empowerment, voice and choice. A trauma-informed approach also actively resists re-traumatization.",
+   "rationale_by_option": {
+    "o1": "Correct. Explaining what will happen supports trustworthiness and transparency.",
+    "o2": "Correct. Offering choices supports empowerment, voice and choice.",
+    "o3": "Asking for unneeded detail about the trauma risks re-traumatization, which a trauma-informed approach resists.",
+    "o4": "Making all decisions for the client works against collaboration and choice.",
+    "o5": "Dismissing the effects of trauma does not recognize the signs of trauma.",
+    "o6": "Withholding information works against trustworthiness and transparency."
+   },
+   "teaching_point": "Explain, offer choices, and avoid re-traumatizing.",
+   "references": [
+    {
+     "source": "SAMHSA, Trauma-Informed Approaches and Programs",
+     "detail": "Key principles of a trauma-informed approach; resist re-traumatization",
+     "url": "https://www.samhsa.gov/mental-health/trauma-violence/trauma-informed-approaches-programs"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0418",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Psychotic disorders",
+   "subtopic": "Schizophrenia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse is assessing a client with schizophrenia. For each finding, indicate the NIMH symptom category.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Hears voices no one else hears"
+     },
+     {
+      "id": "r2",
+      "text": "Talks in a dull voice with limited facial expression"
+     },
+     {
+      "id": "r3",
+      "text": "Has trouble using information right after learning it"
+     },
+     {
+      "id": "r4",
+      "text": "Holds a strong belief that is not objectively true"
+     },
+     {
+      "id": "r5",
+      "text": "Has lost interest in daily activities"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Psychotic"
+     },
+     {
+      "id": "c2",
+      "text": "Negative"
+     },
+     {
+      "id": "c3",
+      "text": "Cognitive"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "NIMH groups schizophrenia symptoms as psychotic (hallucinations, delusions, thought disorder), negative (loss of motivation or interest, dull voice, limited facial expression, avoiding social interaction) and cognitive (problems with attention, concentration and memory).",
+   "rationale_by_option": {
+    "r1": "Psychotic. Hearing things that are not there is a hallucination.",
+    "r2": "Negative. A dull voice and limited facial expression are negative symptoms.",
+    "r3": "Cognitive. Trouble using information right after learning it is a cognitive symptom.",
+    "r4": "Psychotic. A strong belief that is not objectively true is a delusion.",
+    "r5": "Negative. Loss of interest or enjoyment in daily activities is a negative symptom."
+   },
+   "teaching_point": "Psychotic, negative and cognitive symptoms each need different attention.",
+   "references": [
+    {
+     "source": "NIMH, Schizophrenia (revised 2024)",
+     "detail": "Psychotic, negative and cognitive symptoms; how to help",
+     "url": "https://www.nimh.nih.gov/health/publications/schizophrenia"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0419",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Psychotic disorders",
+   "subtopic": "Schizophrenia",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with schizophrenia tells the nurse that neighbors are spying through the television. Which approach is consistent with NIMH guidance on helping a person with psychosis?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Stay respectful and supportive, keeping in mind that the belief feels very real to the client."
+     },
+     {
+      "id": "o2",
+      "text": "Argue with the client until the client admits the belief is false."
+     },
+     {
+      "id": "o3",
+      "text": "Tell the client to stop taking treatment if it is not helping."
+     },
+     {
+      "id": "o4",
+      "text": "Laugh with the client so the belief seems less serious."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIMH advises helping a person with psychosis get and stay in treatment, remembering that their beliefs or hallucinations feel very real to them, and being respectful, supportive and kind without tolerating dangerous or inappropriate behavior.",
+   "rationale_by_option": {
+    "o1": "Correct. NIMH says to keep in mind that beliefs or hallucinations feel very real to the person and to be respectful, supportive and kind.",
+    "o2": "Arguing does not reflect the respectful, supportive approach NIMH describes.",
+    "o3": "NIMH says to encourage the person to keep going with treatment.",
+    "o4": "Making light of the belief is not respectful or supportive."
+   },
+   "teaching_point": "Psychosis feels real to the client: respond with respect and support.",
+   "references": [
+    {
+     "source": "NIMH, Schizophrenia (revised 2024)",
+     "detail": "Psychotic, negative and cognitive symptoms; how to help",
+     "url": "https://www.nimh.nih.gov/health/publications/schizophrenia"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0420",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Mood disorders",
+   "subtopic": "Bipolar disorder",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which findings in a client with bipolar disorder are symptoms of a manic episode, according to NIMH?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Decreased need for sleep"
+     },
+     {
+      "id": "o2",
+      "text": "Racing thoughts"
+     },
+     {
+      "id": "o3",
+      "text": "Talking fast about many different things"
+     },
+     {
+      "id": "o4",
+      "text": "Feeling unusually important, talented or powerful"
+     },
+     {
+      "id": "o5",
+      "text": "Talking very slowly and unable to find anything to say"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIMH lists decreased need for sleep, racing thoughts, talking fast about a lot of different things and feeling unusually important, talented or powerful among the symptoms of a manic episode. Talking very slowly is a depressive symptom.",
+   "rationale_by_option": {
+    "o1": "Correct. Decreased need for sleep is a manic symptom.",
+    "o2": "Correct. Racing thoughts are a manic symptom.",
+    "o3": "Correct. Talking fast about many things (flight of ideas) is a manic symptom.",
+    "o4": "Correct. Feeling unusually important, talented or powerful is a manic symptom.",
+    "o5": "Talking very slowly is listed as a symptom of a depressive episode."
+   },
+   "teaching_point": "Mania: less sleep, racing thoughts, fast talk, grandiosity.",
+   "references": [
+    {
+     "source": "NIMH, Bipolar Disorder (revised 2025)",
+     "detail": "Symptoms of manic and depressive episodes",
+     "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0421",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Mood disorders",
+   "subtopic": "Bipolar disorder",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with bipolar disorder reports feeling hopeless and worthless and thinking about death. Which action should the nurse take first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Ask the client directly about thoughts of suicide."
+     },
+     {
+      "id": "o2",
+      "text": "Encourage the client to take a long nap."
+     },
+     {
+      "id": "o3",
+      "text": "Tell the client that everyone feels this way sometimes."
+     },
+     {
+      "id": "o4",
+      "text": "Schedule a follow-up visit in a month."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIMH lists feeling hopeless or worthless and thinking about death or suicide as symptoms of a depressive episode, and feeling hopeless or having no reason to live as warning signs of suicide. The first step is to assess safety.",
+   "rationale_by_option": {
+    "o1": "Correct. Feeling hopeless or worthless and thinking about death are depressive episode symptoms and suicide warning signs, so the nurse assesses for suicide risk.",
+    "o2": "Rest does not address the safety concern.",
+    "o3": "Minimizing the feelings does not assess safety.",
+    "o4": "Waiting a month does not address a possible safety risk now."
+   },
+   "teaching_point": "Hopelessness and thoughts of death call for a suicide risk assessment.",
+   "references": [
+    {
+     "source": "NIMH, Bipolar Disorder (revised 2025)",
+     "detail": "Symptoms of manic and depressive episodes",
+     "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder"
+    },
+    {
+     "source": "NIMH, Warning Signs of Suicide (revised 2025)",
+     "detail": "Talking, feeling and behavior warning signs; get help, 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0422",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Cognitive disorders",
+   "subtopic": "Dementia behaviors",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with Alzheimer's disease becomes restless, irritable and confused every evening as daylight fades. Which intervention is consistent with NIA guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Help the client get sunlight during the day and keep a regular schedule."
+     },
+     {
+      "id": "o2",
+      "text": "Offer coffee in the evening to keep the client alert."
+     },
+     {
+      "id": "o3",
+      "text": "Encourage long naps late in the afternoon."
+     },
+     {
+      "id": "o4",
+      "text": "Change the daily routine often to keep the client interested."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA describes sundowning as restlessness, agitation, irritability and confusion as daylight begins to fade. Tips include daily sunlight, sticking to a schedule, avoiding caffeine and alcohol late in the day and discouraging long naps late in the day.",
+   "rationale_by_option": {
+    "o1": "Correct. NIA suggests daily sunlight, such as sitting by a window, and sticking to a schedule.",
+    "o2": "NIA advises avoiding caffeine late in the day.",
+    "o3": "NIA advises discouraging long naps and dozing late in the day.",
+    "o4": "NIA advises sticking to a schedule."
+   },
+   "teaching_point": "Sundowning: daylight, routine, no late caffeine or naps.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease (reviewed July 17, 2024)",
+     "detail": "Sundowning definition; coping tips",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0423",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Cognitive disorders",
+   "subtopic": "Dementia behaviors",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with Alzheimer's disease who is usually calm becomes agitated and pushes the nurse away during morning care. Which action should the nurse take first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Look for a cause, such as pain."
+     },
+     {
+      "id": "o2",
+      "text": "Ask for a restraint order."
+     },
+     {
+      "id": "o3",
+      "text": "Tell the client firmly to stop."
+     },
+     {
+      "id": "o4",
+      "text": "Finish the care quickly."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA says that most of the time agitation and aggression happen for a reason, such as pain, depression or stress. Stay calm, reassure the person they are safe and look for the cause.",
+   "rationale_by_option": {
+    "o1": "Correct. NIA says agitation and aggression usually happen for a reason, such as pain, depression or stress.",
+    "o2": "Looking for and treating the cause comes before any restrictive step.",
+    "o3": "NIA advises speaking calmly and not showing frustration.",
+    "o4": "Rushing does not address the cause and may add stress."
+   },
+   "teaching_point": "New agitation in dementia: look for a cause such as pain.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease (reviewed July 17, 2024)",
+     "detail": "Sundowning definition; coping tips",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0424",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Caring"
+   ],
+   "topic": "Cognitive disorders",
+   "subtopic": "Dementia behaviors",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with Alzheimer's disease is frightened and says there are strangers in the room. No one else is there. Which response is consistent with NIA guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Comfort the client, avoid arguing about what the client sees, and tell the primary health care provider."
+     },
+     {
+      "id": "o2",
+      "text": "Explain firmly that no one is there until the client agrees."
+     },
+     {
+      "id": "o3",
+      "text": "Leave the client alone until the fear passes."
+     },
+     {
+      "id": "o4",
+      "text": "Turn up the television to cover the sounds."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA advises telling the doctor about hallucinations or delusions, not arguing about what the person sees or hears, comforting the person if afraid, distracting them and keeping them safe.",
+   "rationale_by_option": {
+    "o1": "Correct. NIA says not to argue about what the person sees or hears, to comfort a frightened person and to tell the doctor, since an illness or medicine may be the cause.",
+    "o2": "NIA advises not arguing about what the person sees or hears.",
+    "o3": "A frightened person is comforted, not left alone.",
+    "o4": "NIA suggests turning off upsetting TV programs, not turning the volume up."
+   },
+   "teaching_point": "Hallucinations in dementia: comfort, don't argue, report.",
+   "references": [
+    {
+     "source": "NIA, Alzheimer's Caregiving: Coping With Hallucinations, Delusions, and Paranoia (reviewed July 11, 2024)",
+     "detail": "Do not argue; comfort; distract; tell the doctor",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/alzheimers-caregiving-coping-hallucinations"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0425",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Caring"
+   ],
+   "topic": "Grief and loss",
+   "subtopic": "Grief",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Two weeks after her husband died, a client says she feels numb and guilty that she is still alive, and asks whether she is grieving the wrong way. Which response is consistent with NIA guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"There are no rules about how you should feel. Mourning takes time.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"You should be feeling better by now.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Feeling guilty means something is wrong with how you are grieving.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Try to keep busy so you do not think about him.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA lists feeling numb, shocked, fearful and guilty for being the one still alive as common grief reactions. There are no rules about how to feel, and mourning takes time.",
+   "rationale_by_option": {
+    "o1": "Correct. NIA says there are no rules about how you should feel and that mourning takes time.",
+    "o2": "NIA sets no timetable for grief.",
+    "o3": "NIA lists feeling guilty for being the one still alive as a common grief reaction.",
+    "o4": "Avoiding thoughts of the loss is not NIA's advice; it suggests self-care and talking with caring friends."
+   },
+   "teaching_point": "Grief has no set timetable.",
+   "references": [
+    {
+     "source": "NIA, Coping With Grief and Loss (reviewed July 15, 2024)",
+     "detail": "Common grief reactions; complicated grief; coping",
+     "url": "https://www.nia.nih.gov/health/grief-and-mourning/coping-grief-and-loss"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0426",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Grief and loss",
+   "subtopic": "Complicated grief",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client whose wife died says that sadness has made it hard to carry on with daily life. Which action by the nurse is consistent with NIA guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Encourage the client to reach out to a support group or mental health professional."
+     },
+     {
+      "id": "o2",
+      "text": "Tell the client this is expected and needs no help."
+     },
+     {
+      "id": "o3",
+      "text": "Advise the client to avoid talking about his wife."
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client to wait a year before seeking help."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA describes a prolonged and intense reaction to loss as complicated grief. If sadness makes it difficult to carry on in day-to-day life, help is available from a support group, mental health professional or loved ones.",
+   "rationale_by_option": {
+    "o1": "Correct. NIA says that if sadness makes it difficult to carry on in day-to-day life, help is available from a support group, mental health professional or loved ones.",
+    "o2": "When sadness interferes with daily life, NIA says help is available.",
+    "o3": "NIA suggests talking with caring friends.",
+    "o4": "NIA does not set a waiting period before seeking help."
+   },
+   "teaching_point": "Grief that stops daily life: connect to support.",
+   "references": [
+    {
+     "source": "NIA, Coping With Grief and Loss (reviewed July 15, 2024)",
+     "detail": "Common grief reactions; complicated grief; coping",
+     "url": "https://www.nia.nih.gov/health/grief-and-mourning/coping-grief-and-loss"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0427",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Caring"
+   ],
+   "topic": "End-of-life care",
+   "subtopic": "Comfort care",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A family is upset by the noisy breathing of a client who is close to death. Which response by the nurse is consistent with NIA guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"This noisy breathing usually does not upset your loved one. Turning him on his side may help.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"This means he is choking, and we need to start CPR.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Please leave the room until the noise stops.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"This only happens when someone is in severe pain.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA says some people very near death have noisy breathing, sometimes called a death rattle. In most cases it does not upset the dying person, though it may alarm family. Turning the person onto one side or raising the head may help.",
+   "rationale_by_option": {
+    "o1": "Correct. NIA says that in most cases noisy breathing does not upset the dying person, and turning the person onto one side or raising the head may help.",
+    "o2": "Noisy breathing is a common sign near death, not a reason to start CPR.",
+    "o3": "Families can stay; the nurse explains and offers comfort measures.",
+    "o4": "NIA does not link noisy breathing to pain."
+   },
+   "teaching_point": "Noisy breathing near death: reassure the family, reposition.",
+   "references": [
+    {
+     "source": "NIA, Providing Care and Comfort at the End of Life (reviewed November 17, 2022)",
+     "detail": "Signs death may be near; comfort measures; talk to the person",
+     "url": "https://www.nia.nih.gov/health/end-life/providing-care-and-comfort-end-life"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0428",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "End-of-life care",
+   "subtopic": "Signs of approaching death",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse is preparing a family for changes that may happen as their loved one nears death. Which changes does NIA describe?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Breathing that alternates between deep breaths and shallow or no breaths"
+     },
+     {
+      "id": "o2",
+      "text": "Hands, arms, feet or legs that are cool to the touch"
+     },
+     {
+      "id": "o3",
+      "text": "Parts of the body becoming darker or bluish"
+     },
+     {
+      "id": "o4",
+      "text": "Loss of appetite"
+     },
+     {
+      "id": "o5",
+      "text": "A sudden need for much more food"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIA describes Cheyne-Stokes breathing, cool hands, arms, feet or legs, parts of the body becoming darker or bluish and loss of appetite as changes that may happen near death.",
+   "rationale_by_option": {
+    "o1": "Correct. Cheyne-Stokes breathing alternates deep, heavy breaths with shallow or no breaths.",
+    "o2": "Correct. The hands, arms, feet or legs may be cool to the touch.",
+    "o3": "Correct. Some parts of the body may become darker or bluish.",
+    "o4": "Correct. Losing one's appetite is a common and normal part of dying.",
+    "o5": "NIA describes losing appetite, not needing more food."
+   },
+   "teaching_point": "Prepare families for breathing, color and appetite changes.",
+   "references": [
+    {
+     "source": "NIA, Providing Care and Comfort at the End of Life (reviewed November 17, 2022)",
+     "detail": "Signs death may be near; comfort measures; talk to the person",
+     "url": "https://www.nia.nih.gov/health/end-life/providing-care-and-comfort-end-life"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0429",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Caring"
+   ],
+   "topic": "End-of-life care",
+   "subtopic": "Comfort care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who is dying no longer responds. A family member talks about the client's condition at the bedside as if the client were not there. Which suggestion should the nurse make?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Talk to him, not about him. He may still be able to hear you.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"He cannot hear anything now, so it does not matter.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Please do not speak in the room at all.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Only talk to him if he opens his eyes.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA advises always talking to, not about, the person who is dying, noting that some doctors think dying people can still hear even if they are not conscious.",
+   "rationale_by_option": {
+    "o1": "Correct. NIA says some doctors think dying people can still hear even if not conscious, and advises always talking to, not about, the person who is dying.",
+    "o2": "NIA notes that dying people may still hear.",
+    "o3": "Talking to the person is encouraged.",
+    "o4": "Responsiveness is not required to talk to the person."
+   },
+   "teaching_point": "Talk to the dying person, not about them.",
+   "references": [
+    {
+     "source": "NIA, Providing Care and Comfort at the End of Life (reviewed November 17, 2022)",
+     "detail": "Signs death may be near; comfort measures; talk to the person",
+     "url": "https://www.nia.nih.gov/health/end-life/providing-care-and-comfort-end-life"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0430",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "End-of-life care",
+   "subtopic": "Palliative and hospice care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client newly diagnosed with heart failure asks whether accepting palliative care means stopping treatment. Which response is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Palliative care can be given along with treatment and can start at diagnosis.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Palliative care is only for the last few days of life.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"You must stop all other treatment to receive palliative care.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Palliative care and hospice care are the same thing.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA explains that palliative care can be given along with curative treatment and may begin at diagnosis, while hospice is for a person with a terminal illness whose doctor believes they have 6 months or less to live, when attempts to cure the illness are stopped.",
+   "rationale_by_option": {
+    "o1": "Correct. NIA says palliative care can be provided along with curative treatment and may begin at the time of diagnosis.",
+    "o2": "Palliative care can begin at diagnosis.",
+    "o3": "Palliative care can be given alongside curative treatment.",
+    "o4": "Hospice is for a terminal illness when attempts to cure are stopped; palliative care can go along with treatment."
+   },
+   "teaching_point": "Palliative care can go with treatment; hospice replaces curative care.",
+   "references": [
+    {
+     "source": "NIA, What Are Palliative Care and Hospice Care? (reviewed May 14, 2021)",
+     "detail": "Palliative care alongside curative treatment; hospice when cure is no longer sought",
+     "url": "https://www.nia.nih.gov/health/hospice-and-palliative-care/what-are-palliative-care-and-hospice-care"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "6 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0431",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "End-of-life care",
+   "subtopic": "Palliative and hospice care",
+   "difficulty": 4,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A client with advanced cancer asks about the Medicare hospice benefit.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "To elect hospice, the client must be certified as terminally ill with a prognosis of {s1} if the illness runs its normal course. The certification is made by {s2}. Benefit periods are {s3}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "6 months or less"
+      },
+      {
+       "id": "a2",
+       "text": "1 year or less"
+      },
+      {
+       "id": "a3",
+       "text": "30 days or less"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the attending physician (if any) and the hospice physician"
+      },
+      {
+       "id": "b2",
+       "text": "the registered nurse case manager"
+      },
+      {
+       "id": "b3",
+       "text": "a family member"
+      }
+     ],
+     "s3": [
+      {
+       "id": "c1",
+       "text": "two 90-day periods, then unlimited 60-day periods"
+      },
+      {
+       "id": "c2",
+       "text": "one 30-day period only"
+      },
+      {
+       "id": "c3",
+       "text": "one 6-month period only"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1",
+     "s3": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 3,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "CMS says Medicare hospice requires certification by the attending physician (if any) and the hospice physician that the person is terminally ill with a prognosis of 6 months or less if the illness runs its normal course. Benefit periods are two 90-day periods followed by an unlimited number of 60-day periods.",
+   "rationale_by_option": {
+    "a1": "Correct. CMS: a medical prognosis of 6 months or less if the illness runs its normal course.",
+    "a2": "The CMS prognosis is 6 months or less, not 1 year.",
+    "a3": "The CMS prognosis is 6 months or less, not 30 days.",
+    "b1": "Correct. The attending physician (if there is one) and the hospice physician certify the terminal illness.",
+    "b2": "A nurse does not certify terminal illness for the hospice benefit.",
+    "b3": "Family members do not certify terminal illness.",
+    "c1": "Correct. CMS lists two 90-day periods followed by an unlimited number of 60-day periods.",
+    "c2": "Hospice benefit periods are not limited to one 30-day period.",
+    "c3": "Hospice benefit periods are not limited to one 6-month period."
+   },
+   "teaching_point": "Hospice: prognosis of 6 months or less, two physicians certify.",
+   "references": [
+    {
+     "source": "CMS, Hospice (Medicare fee-for-service page, modified September 8, 2026)",
+     "detail": "Eligibility certification, 6-month prognosis, election statement, benefit periods",
+     "url": "https://www.cms.gov/medicare/medicare-fee-for-service-payment/hospice"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "6 months",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 year",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "30 days",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0432",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "End-of-life care",
+   "subtopic": "Advance directives",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse is explaining advance care planning documents. For each description, select the matching document.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Tells doctors which treatments a person would or would not want"
+     },
+     {
+      "id": "r2",
+      "text": "Names a person to make health care decisions when the client cannot communicate"
+     },
+     {
+      "id": "r3",
+      "text": "A medical order that health care professionals can act on immediately"
+     },
+     {
+      "id": "r4",
+      "text": "States that CPR should not be attempted if breathing and heartbeat stop"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Living will"
+     },
+     {
+      "id": "c2",
+      "text": "Durable power of attorney for health care"
+     },
+     {
+      "id": "c3",
+      "text": "POLST form"
+     },
+     {
+      "id": "c4",
+      "text": "DNR order"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "NIA describes a living will as instructions on treatment, a durable power of attorney for health care as naming a health care proxy, a POLST as a medical order professionals can act on immediately, and a DNR order as a chart order that CPR should not be attempted.",
+   "rationale_by_option": {
+    "r1": "Living will. It tells doctors how the person wants to be treated.",
+    "r2": "Durable power of attorney for health care. It names the health care proxy.",
+    "r3": "POLST form. It serves as a medical order that professionals can act on immediately.",
+    "r4": "DNR order. It records that CPR or other life-support measures should not be attempted."
+   },
+   "teaching_point": "Living will says what; proxy says who; POLST and DNR are orders.",
+   "references": [
+    {
+     "source": "NIA, Advance Care Planning: Advance Directives for Health Care (reviewed October 31, 2022)",
+     "detail": "Living will, health care proxy, POLST, DNR",
+     "url": "https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0433",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "End-of-life care",
+   "subtopic": "Advance directives",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who is alert and able to communicate has named her daughter as her health care proxy. The proxy document says the daughter's authority begins only if the client cannot make or communicate her own decisions. The daughter asks the nurse to change the client's treatment plan. Which response is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Your mother makes her own decisions while she can communicate them.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"As proxy, you make all decisions starting now.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"The proxy role only matters after death.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"The proxy can override your mother's wishes at any time.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Under this client's document, the proxy's authority begins only if she cannot make or communicate her own decisions. NIA explains that advance directives go into effect when a person cannot communicate their own wishes. When the proxy's authority starts depends on state law and the document, so the nurse follows what the document says.",
+   "rationale_by_option": {
+    "o1": "Correct. Her document gives the daughter authority only if the client cannot make or communicate decisions; she can now, so she decides.",
+    "o2": "This document starts the proxy's authority only if the client cannot make or communicate decisions.",
+    "o3": "A proxy makes health care decisions while the person is alive but unable to make or communicate them.",
+    "o4": "Under this document the proxy does not decide for a client who can make and communicate her own decisions."
+   },
+   "teaching_point": "Check when the proxy document says authority begins; often it is only when the client cannot speak for themselves.",
+   "references": [
+    {
+     "source": "NIA, Advance Care Planning: Advance Directives for Health Care (reviewed October 31, 2022)",
+     "detail": "Living will, health care proxy, POLST, DNR",
+     "url": "https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0434",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Abuse and neglect",
+   "subtopic": "Intimate partner violence",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which client does the 2025 USPSTF recommendation say clinicians should screen for intimate partner violence?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A 29-year-old woman at her postpartum visit"
+     },
+     {
+      "id": "o2",
+      "text": "A 70-year-old man at a wellness visit"
+     },
+     {
+      "id": "o3",
+      "text": "Only women who have visible injuries"
+     },
+     {
+      "id": "o4",
+      "text": "Only women who ask about abuse"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "In 2025 the USPSTF recommended screening for intimate partner violence in women of reproductive age, including those who are pregnant and postpartum (grade B), with referral of those who screen positive to interventions with ongoing support.",
+   "rationale_by_option": {
+    "o1": "Correct. The USPSTF recommends screening women of reproductive age for IPV, including those who are pregnant and postpartum (grade B).",
+    "o2": "The recommendation is for women of reproductive age.",
+    "o3": "Screening is for all women of reproductive age, not only those with injuries.",
+    "o4": "Screening does not wait for the client to raise the subject."
+   },
+   "teaching_point": "Screen women of reproductive age for IPV, including during and after pregnancy.",
+   "references": [
+    {
+     "source": "USPSTF, Intimate Partner Violence and Caregiver Abuse of Older or Vulnerable Adults: Screening, final recommendation (June 24, 2025)",
+     "detail": "Screen women of reproductive age, including pregnant and postpartum (B); older adults I statement",
+     "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/intimate-partner-violence-and-abuse-of-elderly-and-vulnerable-adults-screening"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0435",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Abuse and neglect",
+   "subtopic": "Elder mistreatment",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A home health nurse is visiting an older adult. Which findings are warning signs of financial abuse listed by the National Center on Elder Abuse?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "An unexplained withdrawal of a large sum from the client's bank account"
+     },
+     {
+      "id": "o2",
+      "text": "A new person suddenly added to the client's bank signature card"
+     },
+     {
+      "id": "o3",
+      "text": "Abrupt changes to the client's will"
+     },
+     {
+      "id": "o4",
+      "text": "Unpaid bills despite enough income"
+     },
+     {
+      "id": "o5",
+      "text": "The client keeps a written budget"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The National Center on Elder Abuse lists sudden banking changes, new signatories on accounts, abrupt changes to a will or financial documents and unpaid bills among the signs of financial abuse.",
+   "rationale_by_option": {
+    "o1": "Correct. Sudden changes in banking, including unexplained withdrawal of large sums, are a sign.",
+    "o2": "Correct. Adding signatories to an older person's bank signature card is a sign.",
+    "o3": "Correct. Abrupt changes to a will or other financial documents are a sign.",
+    "o4": "Correct. Unpaid bills are listed as a sign.",
+    "o5": "Keeping a budget is not a warning sign."
+   },
+   "teaching_point": "Sudden money changes can signal elder financial abuse.",
+   "references": [
+    {
+     "source": "National Center on Elder Abuse (HHS ACL), Types and Signs of Elder Mistreatment (modified February 28, 2024)",
+     "detail": "Warning signs of physical, psychological, sexual and financial abuse and neglect",
+     "url": "https://ncea.acl.gov/typesandsignsofeldermistreatment"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0436",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Abuse and neglect",
+   "subtopic": "Elder mistreatment",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A nurse documents a home visit with an older adult who lives with a caregiver. Highlight the findings that are signs of neglect according to the National Center on Elder Abuse.",
+   "instructions": "Click to highlight the signs of neglect.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Home visit note:"
+     },
+     {
+      "id": "h1",
+      "text": "Client has dry mucous membranes and appears dehydrated."
+     },
+     {
+      "id": "h2",
+      "text": "Untreated pressure injury on the sacrum."
+     },
+     {
+      "id": "h3",
+      "text": "Client enjoys watching the news."
+     },
+     {
+      "id": "h4",
+      "text": "Poor personal hygiene."
+     },
+     {
+      "id": "h5",
+      "text": "Unsanitary living conditions in the kitchen."
+     },
+     {
+      "id": "h6",
+      "text": "Client wears reading glasses."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The National Center on Elder Abuse lists dehydration or malnutrition, untreated bed sores, poor personal hygiene, unattended health problems and unsafe or unsanitary living conditions as signs of neglect.",
+   "rationale_by_option": {
+    "h1": "Correct. Dehydration is a sign of neglect.",
+    "h2": "Correct. Untreated bed sores are a sign of neglect.",
+    "h3": "Enjoying the news is not a sign of neglect.",
+    "h4": "Correct. Poor personal hygiene is a sign of neglect.",
+    "h5": "Correct. Unsanitary living conditions are a sign of neglect.",
+    "h6": "Wearing reading glasses is not a sign of neglect."
+   },
+   "teaching_point": "Dehydration, untreated sores, poor hygiene and unsanitary homes suggest neglect.",
+   "references": [
+    {
+     "source": "National Center on Elder Abuse (HHS ACL), Types and Signs of Elder Mistreatment (modified February 28, 2024)",
+     "detail": "Warning signs of physical, psychological, sexual and financial abuse and neglect",
+     "url": "https://ncea.acl.gov/typesandsignsofeldermistreatment"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0437",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Substance use",
+   "subtopic": "Opioid overdose",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse finds a person unresponsive in a public restroom. Which findings are signs of opioid overdose according to CDC?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Cannot be awakened"
+     },
+     {
+      "id": "o2",
+      "text": "Slow or shallow breathing"
+     },
+     {
+      "id": "o3",
+      "text": "Small, pinpoint pupils that do not react to light"
+     },
+     {
+      "id": "o4",
+      "text": "Bluish or discolored lips or nails"
+     },
+     {
+      "id": "o5",
+      "text": "Large pupils that react quickly to light"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "CDC lists unconsciousness or inability to awaken, slow or shallow breathing, discolored skin (especially nails or lips) and small, pinpoint pupils that do not react to light as signs of opioid overdose.",
+   "rationale_by_option": {
+    "o1": "Correct. Unconsciousness or inability to awaken is a sign.",
+    "o2": "Correct. Slow or shallow breathing, or difficulty breathing, is a sign.",
+    "o3": "Correct. Small, constricted pinpoint pupils that do not react to light are a sign.",
+    "o4": "Correct. Discolored skin, especially in nails or lips, is a sign.",
+    "o5": "CDC describes small, pinpoint pupils, not large ones."
+   },
+   "teaching_point": "Opioid overdose: unresponsive, slow breathing, pinpoint pupils, blue lips.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (2024)",
+     "detail": "Signs of opioid overdose and steps to take",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0438",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Substance use",
+   "subtopic": "Opioid overdose",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A person has signs of opioid overdose. A naloxone nasal spray is available. According to CDC, what should the nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give naloxone and call 911."
+     },
+     {
+      "id": "o2",
+      "text": "Leave the person to find help."
+     },
+     {
+      "id": "o3",
+      "text": "Put the person in a cold shower."
+     },
+     {
+      "id": "o4",
+      "text": "Wait to see whether the person wakes up on their own."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC's steps for a suspected overdose are to give naloxone (if available) and call 911, try to keep the person awake and breathing, lay the person on their side to prevent choking, and stay with them until emergency help arrives.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC's first step is to give an overdose reversal medication like naloxone, if available, and call 911.",
+    "o2": "CDC says to stay with the person until help arrives.",
+    "o3": "A cold shower is not one of CDC's steps.",
+    "o4": "Waiting delays reversal of a life-threatening overdose."
+   },
+   "teaching_point": "Suspected overdose: naloxone and 911, then side-lying and stay.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (2024)",
+     "detail": "Signs of opioid overdose and steps to take",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0439",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Substance use",
+   "subtopic": "Alcohol use disorder",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "During a past-year alcohol history using NIAAA's symptom list, a client reports four of the symptoms. How does NIAAA classify this level?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Moderate alcohol use disorder"
+     },
+     {
+      "id": "o2",
+      "text": "Mild alcohol use disorder"
+     },
+     {
+      "id": "o3",
+      "text": "Severe alcohol use disorder"
+     },
+     {
+      "id": "o4",
+      "text": "No alcohol use disorder"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIAAA explains that AUD is diagnosed when a person has two or more of the listed symptoms: mild with two to three, moderate with four to five and severe with six or more.",
+   "rationale_by_option": {
+    "o1": "Correct. NIAAA: four to five symptoms is moderate AUD.",
+    "o2": "Mild AUD is two to three symptoms.",
+    "o3": "Severe AUD is six or more symptoms.",
+    "o4": "AUD is diagnosed with two or more symptoms."
+   },
+   "teaching_point": "AUD severity: 2-3 mild, 4-5 moderate, 6 or more severe.",
+   "references": [
+    {
+     "source": "NIAAA, Rethinking Drinking: What are the symptoms of alcohol use disorder (AUD)?",
+     "detail": "11 past-year symptoms; mild, moderate and severe AUD",
+     "url": "https://rethinkingdrinking.niaaa.nih.gov/how-much-too-much/what-are-symptoms-alcohol-use-disorder-aud"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0440",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Substance use",
+   "subtopic": "Alcohol use disorder",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A client is being assessed for alcohol use disorder. Which 3 statements match symptoms on NIAAA's past-year list?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"I have tried to cut down more than once but couldn't.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"I need to drink much more than I used to for the same effect.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"When it wears off, I get shaky and sweaty and can't sleep.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"I have one glass of wine with dinner on holidays.\""
+     },
+     {
+      "id": "o5",
+      "text": "\"I prefer beer to wine.\""
+     },
+     {
+      "id": "o6",
+      "text": "\"I drink water with every meal.\""
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "NIAAA's past-year AUD symptoms include being unable to cut down despite trying, needing to drink much more for the same effect and having withdrawal symptoms such as trouble sleeping, shakiness or sweating when the effects wear off.",
+   "rationale_by_option": {
+    "o1": "Correct. Wanting or trying to cut down more than once but being unable to is a symptom.",
+    "o2": "Correct. Needing much more to get the effect (tolerance) is a symptom.",
+    "o3": "Correct. Withdrawal symptoms such as shakiness, sweating and trouble sleeping are a symptom.",
+    "o4": "Occasional drinking with dinner is not one of the listed symptoms.",
+    "o5": "A drink preference is not a symptom.",
+    "o6": "Drinking water is not related to the symptom list."
+   },
+   "teaching_point": "Failed cut-downs, tolerance and withdrawal are AUD symptoms.",
+   "references": [
+    {
+     "source": "NIAAA, Rethinking Drinking: What are the symptoms of alcohol use disorder (AUD)?",
+     "detail": "11 past-year symptoms; mild, moderate and severe AUD",
+     "url": "https://rethinkingdrinking.niaaa.nih.gov/how-much-too-much/what-are-symptoms-alcohol-use-disorder-aud"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0441",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Eating disorders",
+   "subtopic": "Bulimia nervosa",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which findings in a client with bulimia nervosa are health effects listed by NIMH?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Swollen salivary glands in the neck and jaw"
+     },
+     {
+      "id": "o2",
+      "text": "Worn tooth enamel and sensitive teeth"
+     },
+     {
+      "id": "o3",
+      "text": "Electrolyte imbalance"
+     },
+     {
+      "id": "o4",
+      "text": "Chronically inflamed, sore throat"
+     },
+     {
+      "id": "o5",
+      "text": "Excess hair growth on the scalp"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIMH lists swollen salivary glands, worn tooth enamel, electrolyte imbalance, severe dehydration and a chronically inflamed, sore throat among the health effects of bulimia nervosa.",
+   "rationale_by_option": {
+    "o1": "Correct. Swollen salivary glands in the neck and jaw area are listed.",
+    "o2": "Correct. Worn tooth enamel and increasingly sensitive, decaying teeth are listed.",
+    "o3": "Correct. Electrolyte imbalance is listed.",
+    "o4": "Correct. A chronically inflamed and sore throat is listed.",
+    "o5": "Scalp hair growth is not on NIMH's list for bulimia."
+   },
+   "teaching_point": "Bulimia shows in teeth, glands, throat and electrolytes.",
+   "references": [
+    {
+     "source": "NIMH, Eating Disorders: What You Need to Know (revised 2024)",
+     "detail": "Signs and health effects of anorexia nervosa, bulimia nervosa and binge-eating disorder",
+     "url": "https://www.nimh.nih.gov/health/publications/eating-disorders"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0442",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Eating disorders",
+   "subtopic": "Anorexia nervosa",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The nurse is assessing a client with anorexia nervosa. Which vital sign findings are consistent with the health effects NIMH describes?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Slow pulse and low blood pressure"
+     },
+     {
+      "id": "o2",
+      "text": "Fast pulse and high blood pressure"
+     },
+     {
+      "id": "o3",
+      "text": "High fever and fast breathing"
+     },
+     {
+      "id": "o4",
+      "text": "Normal pulse and high blood pressure"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIMH lists slowed breathing and pulse, low blood pressure, damage to the structure and function of the heart and multiple organ failure among the possible effects of anorexia nervosa.",
+   "rationale_by_option": {
+    "o1": "Correct. NIMH lists slowed breathing and pulse and low blood pressure among the effects of anorexia nervosa.",
+    "o2": "NIMH describes a slowed pulse and low blood pressure.",
+    "o3": "Fever is not on NIMH's list; NIMH describes slowed breathing.",
+    "o4": "NIMH describes low, not high, blood pressure."
+   },
+   "teaching_point": "Anorexia: watch for a slow pulse and low blood pressure.",
+   "references": [
+    {
+     "source": "NIMH, Eating Disorders: What You Need to Know (revised 2024)",
+     "detail": "Signs and health effects of anorexia nervosa, bulimia nervosa and binge-eating disorder",
+     "url": "https://www.nimh.nih.gov/health/publications/eating-disorders"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  }
+ ]
+}
