@@ -496,7 +496,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         '</div>'+
       '</div>'+
       '<div data-v="results" hidden><div class="results-layout"><div class="results-main">'+
-        '<div class="card"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl>'+
+        '<div class="card"><div class="score"><div class="ringwrap"><div class="ring" data-r="ring"><div data-r="pct"></div></div><span class="ringkey" aria-hidden="true"><i></i>'+STUDY_TARGET+'% study target</span></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl>'+
           '<details class="secondary results-notes" data-r="rnotes"><summary>About this score</summary><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></details></div></div></div>'+
         '<div class="actions gap results-actions"><button type="button" class="btn" data-act="review-go" data-r="reviewgo"></button><button type="button" class="btn ghost" data-act="retry">Retry missed questions</button>'+
           '<p class="results-links"><button type="button" class="linkbtn" data-act="copyscore">Copy my score</button><button type="button" class="linkbtn" data-act="again">Start over</button></p></div>'+
@@ -982,6 +982,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       var last=run.i===n-1;
       nx.textContent=last?(run.mode==='exam'?'Review and submit':'See results'):'Next';
       nx.disabled=it.pick===null&&run.mode!=='exam'; // exam mode lets you skip and come back, like the real test
+      if(nx.disabled)nx.title='Pick an answer first';else nx.removeAttribute('title'); // #1628: say why Next waits
       if(fb){fb.setAttribute('aria-pressed',it.flag?'true':'false');fb.textContent=it.flag?'Flagged for review':'Flag for review';}
       if(moveFocus)focusQuestion();
     }
@@ -992,11 +993,16 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       saveRun(); render();
       if(moveFocus)focus($('[data-k="'+k+'"]'));
       // Pointer/touch practice reveals the teaching text; keyboard users keep their focus in view.
-      if(run.mode==='practice'&&window.matchMedia('(max-width:600px)').matches&&
+      if(run.mode==='practice'&&window.matchMedia('(max-width:640px)').matches&&
           !document.activeElement.matches(':focus-visible')){
-        var ex=r('explain'),header=document.querySelector('header.top');
-        var inset=adEdge('top')+(header?header.getBoundingClientRect().height:0)+16;
-        window.scrollTo({top:Math.max(0,window.scrollY+ex.getBoundingClientRect().top-inset),
+        // #1628: scroll only as far as it takes to show the whole explanation above the Back/Next bar
+        // (so the marked answers stay in view when they fit), and never past the explanation's top.
+        // 640px matches the phone bar in site.css, so 601-640px no longer falls between the two paths.
+        var ex=r('explain'),header=document.querySelector('header.top'),bar=$('.qnav');
+        var inset=adEdge('top')+(header?header.getBoundingClientRect().height:0)+16,eb=ex.getBoundingClientRect();
+        var barH=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;
+        var toTop=eb.top-inset,toEnd=eb.bottom-(window.innerHeight-adEdge('bottom')-barH)+16;
+        window.scrollTo({top:Math.max(0,window.scrollY+Math.min(toTop,Math.max(0,toEnd))),
           behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
       } else if(run.mode==='practice'&&!document.activeElement.matches(':focus-visible')){
         // Wider screens (audit 2026-12-10): on a 1280x800 laptop Next landed just below the fold after every
@@ -1072,6 +1078,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         res.scope=(full?'Full weighted practice set. ':outlineSection?'Section '+outlineSection+' practice set. ':'General practice set; not a full exam simulation. ')+n+' scored practice questions; no unscored items.';
       }
       var ring=r('ring');ring.style.setProperty('--p',pct);ring.style.setProperty('--c',res.color);
+      ring.style.setProperty('--t',STUDY_TARGET); // #1628: the tick on the ring marks our study target
       r('pct').textContent=pct+'%';
       var seal=r('seal'); if(seal) seal.hidden=!res.seal; // the seal marks the same "strong score on this set" as the headline
       r('rtitle').textContent=res.headline;
