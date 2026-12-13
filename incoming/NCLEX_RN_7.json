@@ -3097,7 +3097,7 @@
    "instructions": "Choose the option that best completes each blank.",
    "exhibit_refs": [],
    "layout": {
-    "text": "The nurse suspects {s1} because {s2}.",
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
     "slots": {
      "s1": [
       {
@@ -3116,15 +3116,15 @@
      "s2": [
       {
        "id": "b1",
-       "text": "ondansetron was given with another serotonergic drug"
+       "text": "agitation, tremor, rigidity and overactive reflexes"
       },
       {
        "id": "b2",
-       "text": "the client had abdominal surgery"
+       "text": "recent abdominal surgery"
       },
       {
        "id": "b3",
-       "text": "headache is a common adverse reaction"
+       "text": "daily sertraline use alone"
       }
      ]
     }
@@ -3149,12 +3149,12 @@
    },
    "rationale_overall": "The ondansetron label warns of serotonin syndrome, mostly with other serotonergic drugs (SSRIs, SNRIs, tramadol), with signs such as agitation, hallucinations, tremor, rigidity and hyperreflexia. After abdominal surgery it may also mask a progressive ileus.",
    "rationale_by_option": {
-    "a1": "Correct. Agitation, tremor, rigidity and hyperreflexia are serotonin syndrome symptoms listed on the label.",
+    "a1": "Correct. Agitation, tremor, rigidity and hyperreflexia are serotonin syndrome symptoms listed on the label, and most cases involved 5-HT3 antagonists with other serotonergic drugs such as SSRIs.",
     "a2": "Ileus causes decreased bowel activity, not these neuromuscular signs.",
     "a3": "These findings are not a headache.",
-    "b1": "Correct. The label says most serotonin syndrome cases involved 5-HT3 antagonists with other serotonergic drugs such as SSRIs.",
+    "b1": "Correct. The label lists agitation, tremor, rigidity and hyperreflexia among serotonin syndrome symptoms.",
     "b2": "Abdominal surgery relates to the risk of a masked ileus, not these signs.",
-    "b3": "A common headache does not explain these signs."
+    "b3": "Taking sertraline is a risk factor, but the evidence of the syndrome is the client's signs."
    },
    "teaching_point": "SSRI + ondansetron + rigidity and tremor = serotonin syndrome.",
    "references": [
