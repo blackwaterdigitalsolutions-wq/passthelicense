@@ -32,7 +32,7 @@
   // Block protocol-relative URLs starting with // or /\ (which browsers normalize to //, leading to open redirect / bypass)
   function safeHref(u){var str=String(u||'').trim();return /^(\/(?![\\\/])|(?:\.\.\/)+|(?:\.\/)+|https?:\/\/|#)/i.test(str)?u:'#';}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-  function plural(n,w){return n+' '+w+(n===1?'':'s');}
+  function plural(n,w){return (+n).toLocaleString('en-US')+' '+w+(n===1?'':'s');}
   /* Card images (#1226): only plain file names from the build, served from /assets/q-img/ like question images. */
   var IMG_OK=/^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|webp)$/;
   function imgSrc(c){return c&&c.m&&IMG_OK.test(c.m)?'/assets/q-img/'+c.m:'';}

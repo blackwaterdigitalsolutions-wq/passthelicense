@@ -26,7 +26,7 @@
     return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
   }
   function dayLabel(d) { return DAY_NAMES[d.getDay()] + ', ' + MONTH_NAMES[d.getMonth()] + ' ' + d.getDate(); }
-  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function plural(n, w) { return (+n).toLocaleString('en-US') + ' ' + w + (n === 1 ? '' : 's'); }
 
   /* ---------------------------------------------------------------- weakness and sizing */
   // Share of a topic's questions that are in the saved missed list (0 to 1).

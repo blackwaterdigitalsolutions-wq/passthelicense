@@ -12,6 +12,7 @@
   var exam=box.getAttribute('data-exam')||'',pass=parseFloat(box.getAttribute('data-pass'))||0,names={};
   try{names=JSON.parse(box.getAttribute('data-topics')||'{}')||{};}catch(e){names={};}
   var quiz=document.querySelector('[data-quiz]');
+  function nf(n){return (+n).toLocaleString('en-US');}  // #1624
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
   function read(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}}
 
@@ -45,9 +46,9 @@
   var top=el('div','prog-top'),main=el('div','prog-main');
   main.appendChild(el('h2','prog-h','Your progress'));
   if(total){
-    var bar=el('div','prog-bar');bar.setAttribute('role','img');bar.setAttribute('aria-label',done+' of '+total+' questions done');
+    var bar=el('div','prog-bar');bar.setAttribute('role','img');bar.setAttribute('aria-label',nf(done)+' of '+nf(total)+' questions done');
     var fill=el('span');fill.style.width=Math.round(100*done/total)+'%';bar.appendChild(fill);
-    var row=el('div','prog-row');row.appendChild(bar);row.appendChild(el('span','muted',done+' of '+total+' done'));main.appendChild(row);
+    var row=el('div','prog-row');row.appendChild(bar);row.appendChild(el('span','muted',nf(done)+' of '+nf(total)+' done'));main.appendChild(row);
   } else {
     main.appendChild(el('p','muted',hist.length+' practice '+(hist.length===1?'test':'tests')+' finished on this device.'));
   }
