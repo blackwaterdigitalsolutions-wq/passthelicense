@@ -1,0 +1,466 @@
+/* NCLEX item screens, set 1 (issue #1565, master plan #1560).
+ *
+ * Draws one item from the NCLEX JSON format (site/ngn_items.py, docs/workflow/nclex.md) and collects the
+ * answer in the response shape the scoring library takes (site/src/ngn-score.js):
+ *   mc                       "id"
+ *   sata, select_n           ["id", ...]
+ *   highlight_text/_table    ["id", ...]
+ *   matrix_mc                {row: col}
+ *   matrix_mr                {col: [row, ...]}
+ *   dropdown_cloze/_table/_rationale   {slot: "choice id"}
+ *
+ * Every control is a native form control (radio, checkbox, select) or a button with aria-pressed, inside a
+ * fieldset with a legend or a table with header cells, so the keyboard and screen reader behaviour is the
+ * browser's own: Tab between groups, arrow keys inside a radio group, Space to tick, and each control's
+ * accessible name says which row and column it belongs to. The answer rule (ui_constraints) comes from
+ * PTL_NGN_SCORE.ready(); select N refuses the pick past N and says why in the live region.
+ *
+ * Usage:
+ *   var view = PTL_NGN_RENDER.mount(el, item, {onChange: function (state) {...}});
+ *   view.response();  view.ready();  view.check();   // check() locks the item and shows the practice feedback
+ *
+ * Text from the item is always set with textContent, never parsed as HTML. ES5, no dependencies besides
+ * ngn-score.js; loads in Node for tests (module.exports) and in the browser as window.PTL_NGN_RENDER.
+ */
+(function (root) {
+  'use strict';
+
+  var TYPES = ['mc', 'sata', 'select_n', 'matrix_mc', 'matrix_mr', 'dropdown_cloze', 'dropdown_table',
+               'dropdown_rationale', 'highlight_text', 'highlight_table'];
+  var SLOT = /\{([a-z][a-z0-9_]*)\}/g;
+
+  function scorer() {
+    var s = root.PTL_NGN_SCORE;
+    if (!s && typeof require === 'function') s = require('./ngn-score.js');
+    return s;
+  }
+  function isArr(v) { return Object.prototype.toString.call(v) === '[object Array]'; }
+  function obj(v) { return v && typeof v === 'object' && !isArr(v) ? v : {}; }
+  function has(list, v) { for (var i = 0; i < (list || []).length; i++) if (String(list[i]) === String(v)) return true; return false; }
+  function safeId(s) { return String(s).replace(/[^A-Za-z0-9_-]/g, '_'); }
+
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) {
+      if (!Object.prototype.hasOwnProperty.call(attrs, k) || attrs[k] == null || attrs[k] === false) continue;
+      if (k === 'className') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+    }
+    if (text != null) n.textContent = String(text);
+    return n;
+  }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+
+  /* Split text with {slot} markers into strings and slot names. */
+  function pieces(text) {
+    var out = [], last = 0, m;
+    SLOT.lastIndex = 0;
+    while ((m = SLOT.exec(text)) !== null) {
+      if (m.index > last) out.push({text: text.slice(last, m.index)});
+      out.push({slot: m[1]});
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) out.push({text: text.slice(last)});
+    return out;
+  }
+
+  function optText(list, id) {
+    for (var i = 0; i < (list || []).length; i++) if (String(list[i].id) === String(id)) return list[i].text;
+    return String(id);
+  }
+
+  function modelNote(item) {
+    switch (item.scoring_model) {
+      case 'plus_minus':
+        var per = {column: ' in each column', group: ' in each group'}[item.scoring_unit] || '';
+        return 'Scoring: +1 for each correct choice and -1 for each wrong one' + per + ', never below 0' + (per ? ' for that part' : '') + '.';
+      case 'rationale': return 'Scoring: 1 point for each pair, only when both parts are correct.';
+      case 'dichotomous': return 'Scoring: 1 point only when the whole answer is correct.';
+      default: return item.item_type === 'mc' ? 'Scoring: 1 point for the correct answer.' :
+        'Scoring: 1 point for each correct ' + ({row: 'row', slot: 'drop-down', option: 'choice'}[item.scoring_unit] || 'answer') + '.';
+    }
+  }
+
+  function mount(host, item, opts) {
+    opts = opts || {};
+    var S = scorer();
+    var t = item.item_type, lay = obj(item.layout), key = obj(item.key);
+    if (!has(TYPES, t)) throw new Error('ngn-render: no screen for ' + t + ' yet');
+    var base = 'ngn-' + safeId(item.item_id || 'item');
+    var state = {checked: false};
+    var controls = [];      // every input / select / button, for locking after Check
+    var marks = [];         // [node, kind, id(s)] to colour after Check
+    var resp;
+
+    var wrap = el('div', {className: 'ngn-item ngn-' + t.replace(/_/g, '-'), 'data-item': item.item_id, 'data-type': t});
+    var stemId = base + '-stem', instrId = base + '-instr';
+    add(wrap, el('p', {className: 'ngn-stem', id: stemId}, item.stem));
+    if (item.instructions) add(wrap, el('p', {className: 'ngn-instr', id: instrId}, item.instructions));
+    var describedBy = stemId + (item.instructions ? ' ' + instrId : '');
+    var live = el('p', {className: 'ngn-live', id: base + '-live', 'aria-live': 'polite'});
+    var body = el('div', {className: 'ngn-body'});
+    add(wrap, body, live);
+
+    function changed() {
+      if (opts.onChange) opts.onChange({response: api.response(), ready: api.ready()});
+    }
+    function say(msg) { live.textContent = msg || ''; }
+
+    /* ---- choice lists: mc, sata, select_n ---- */
+    function choiceList(multi) {
+      var fs = el('fieldset', {className: 'ngn-choices', 'aria-describedby': describedBy});
+      add(fs, el('legend', {className: 'sr-only'}, multi ? (t === 'select_n' ? 'Select ' + lay.select : 'Select all that apply') : 'Select one'));
+      var options = lay.options || [];
+      for (var i = 0; i < options.length; i++) {
+        (function (o, i) {
+          var id = base + '-o-' + safeId(o.id);
+          var lab = el('label', {className: 'ngn-choice', 'for': id, 'data-id': o.id});
+          var inp = el('input', {type: multi ? 'checkbox' : 'radio', id: id, name: base, value: o.id});
+          inp.addEventListener('change', function () {
+            if (t === 'select_n' && inp.checked && picked().length > lay.select) {
+              inp.checked = false;
+              say('You can select only ' + lay.select + '. Clear one first.');
+              return;
+            }
+            say('');
+            sync();
+            changed();
+          });
+          controls.push(inp);
+          marks.push([lab, 'opt', o.id]);
+          add(fs, add(lab, inp, el('span', {className: 'ngn-t'}, o.text)));
+        }(options[i], i));
+      }
+      add(body, fs);
+      function picked() {
+        var out = [];
+        for (var j = 0; j < controls.length; j++) if (controls[j].checked) out.push(controls[j].value);
+        return out;
+      }
+      function sync() {
+        for (var j = 0; j < controls.length; j++) controls[j].parentNode.className = 'ngn-choice' + (controls[j].checked ? ' picked' : '');
+      }
+      resp = function () {
+        var p = picked();
+        return multi ? p : (p.length ? p[0] : null);
+      };
+    }
+
+    /* ---- matrices ---- */
+    function matrix(multi) {
+      var rows = lay.rows || [], cols = lay.columns || [];
+      var tbl = el('table', {className: 'ngn-matrix', 'aria-describedby': describedBy});
+      var head = el('tr');
+      add(head, el('th', {scope: 'col'}, multi ? 'Finding' : 'Item'));
+      for (var c = 0; c < cols.length; c++) add(head, el('th', {scope: 'col'}, cols[c].text));
+      add(tbl, add(el('thead'), head));
+      var tb = el('tbody'), grid = {};
+      for (var r = 0; r < rows.length; r++) {
+        var tr = el('tr', {'data-id': rows[r].id});
+        var rh = el('th', {scope: 'row', id: base + '-r-' + safeId(rows[r].id)}, rows[r].text);
+        add(tr, rh);
+        marks.push([tr, multi ? 'mrow' : 'row', rows[r].id]);
+        grid[rows[r].id] = {};
+        for (c = 0; c < cols.length; c++) {
+          var td = el('td');
+          var inp = el('input', {type: multi ? 'checkbox' : 'radio', name: base + '-' + safeId(rows[r].id) + (multi ? '-' + safeId(cols[c].id) : ''),
+                                 value: cols[c].id, 'aria-label': rows[r].text + ': ' + cols[c].text, 'data-row': rows[r].id});
+          inp.addEventListener('change', function () { say(''); changed(); });
+          controls.push(inp);
+          grid[rows[r].id][cols[c].id] = inp;
+          marks.push([td, 'cell', [rows[r].id, cols[c].id]]);
+          add(tr, add(td, inp));
+        }
+        add(tb, tr);
+      }
+      add(body, add(el('div', {className: 'ngn-scroll', role: 'region', tabindex: '0', 'aria-label': 'Answer grid'}), add(tbl, tb)));
+      resp = function () {
+        var out = {}, rr, cc;
+        if (!multi) {
+          for (rr = 0; rr < rows.length; rr++) for (cc = 0; cc < cols.length; cc++)
+            if (grid[rows[rr].id][cols[cc].id].checked) out[rows[rr].id] = cols[cc].id;
+          return out;
+        }
+        for (cc = 0; cc < cols.length; cc++) {
+          var list = [];
+          for (rr = 0; rr < rows.length; rr++) if (grid[rows[rr].id][cols[cc].id].checked) list.push(rows[rr].id);
+          if (list.length) out[cols[cc].id] = list;
+        }
+        return out;
+      };
+    }
+
+    /* ---- drop-downs ---- */
+    var selects = {};
+    var slotCount = 0, slotTotal = 0;
+    function dropdown(slot) {
+      slotCount++;
+      var choices = obj(lay.slots)[slot] || [];
+      var s = el('select', {className: 'ngn-select', id: base + '-s-' + safeId(slot), 'data-slot': slot,
+                            'aria-label': 'Drop-down ' + slotCount + ' of ' + slotTotal, 'aria-describedby': describedBy});
+      add(s, el('option', {value: ''}, 'Select...'));
+      for (var i = 0; i < choices.length; i++) add(s, el('option', {value: choices[i].id}, choices[i].text));
+      s.addEventListener('change', function () { say(''); changed(); });
+      selects[slot] = s;
+      controls.push(s);
+      marks.push([s, 'slot', slot]);
+      return s;
+    }
+    function countSlots(text) { var p = pieces(text || ''), n = 0; for (var i = 0; i < p.length; i++) if (p[i].slot) n++; return n; }
+    function fillText(node, text) {
+      var p = pieces(text || '');
+      for (var i = 0; i < p.length; i++) add(node, p[i].slot ? dropdown(p[i].slot) : document.createTextNode(p[i].text));
+      return node;
+    }
+    function dropdowns() {
+      if (t === 'dropdown_table') {
+        var tab = obj(lay.table), cols = tab.columns || [], rows = tab.rows || [], r, c;
+        for (r = 0; r < rows.length; r++) for (c = 0; c < rows[r].length; c++) slotTotal += countSlots(String(rows[r][c]));
+        var tbl = el('table', {className: 'ngn-dtable', 'aria-describedby': describedBy});
+        var head = el('tr');
+        for (c = 0; c < cols.length; c++) add(head, el('th', {scope: 'col'}, cols[c]));
+        add(tbl, add(el('thead'), head));
+        var tb = el('tbody');
+        for (r = 0; r < rows.length; r++) {
+          var tr = el('tr');
+          for (c = 0; c < rows[r].length; c++) add(tr, fillText(el(c === 0 ? 'th' : 'td', c === 0 ? {scope: 'row'} : {}), String(rows[r][c])));
+          add(tb, tr);
+        }
+        add(body, add(el('div', {className: 'ngn-scroll', role: 'region', tabindex: '0', 'aria-label': 'Answer table'}), add(tbl, tb)));
+      } else {
+        slotTotal = countSlots(lay.text);
+        add(body, fillText(el('p', {className: 'ngn-cloze'}), lay.text));
+      }
+      resp = function () {
+        var out = {};
+        for (var k in selects) if (selects[k].value) out[k] = selects[k].value;
+        return out;
+      };
+    }
+
+    /* ---- highlight ---- */
+    var toggles = [];
+    function toggle(id, label, children) {
+      var b = el('button', {type: 'button', className: 'ngn-hl', 'aria-pressed': 'false', 'data-id': id});
+      if (label) b.setAttribute('aria-label', label);
+      if (typeof children === 'string') b.textContent = children; else for (var i = 0; i < children.length; i++) add(b, children[i]);
+      b.addEventListener('click', function () {
+        if (state.checked) return;
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        say('');
+        changed();
+      });
+      toggles.push(b);
+      controls.push(b);
+      marks.push([b, 'opt', id]);
+      return b;
+    }
+    function highlight() {
+      var group = el('div', {className: 'ngn-hlwrap', role: 'group', 'aria-describedby': describedBy,
+                             'aria-label': 'Selectable text. Press a highlighted part to select it.'});
+      if (t === 'highlight_text') {
+        var p = el('p', {className: 'ngn-hltext'}), segs = lay.segments || [];
+        for (var i = 0; i < segs.length; i++) {
+          if (i && !/^[.,;:)]/.test(segs[i].text)) add(p, document.createTextNode(' '));
+          add(p, segs[i].id != null ? toggle(segs[i].id, null, segs[i].text) : document.createTextNode(segs[i].text));
+        }
+        add(group, p);
+      } else {
+        var cols = lay.columns || [], rows = lay.rows || [];
+        var tbl = el('table', {className: 'ngn-hltable'});
+        var head = el('tr');
+        for (var c = 0; c < cols.length; c++) add(head, el('th', {scope: 'col'}, cols[c]));
+        add(tbl, add(el('thead'), head));
+        var tb = el('tbody');
+        for (var r = 0; r < rows.length; r++) {
+          var tr = el('tr', {'data-id': rows[r].id}), cells = rows[r].cells || [];
+          for (c = 0; c < cells.length - 1; c++) add(tr, el(c === 0 ? 'th' : 'td', c === 0 ? {scope: 'row'} : {}, cells[c]));
+          var last = el('td');
+          add(last, toggle(rows[r].id, cells.join(', '), String(cells[cells.length - 1])));
+          add(tb, add(tr, last));
+        }
+        add(group, add(el('div', {className: 'ngn-scroll', role: 'region', tabindex: '0', 'aria-label': 'Selectable table'}), add(tbl, tb)));
+      }
+      add(body, group);
+      resp = function () {
+        var out = [];
+        for (var j = 0; j < toggles.length; j++) if (toggles[j].getAttribute('aria-pressed') === 'true') out.push(toggles[j].getAttribute('data-id'));
+        return out;
+      };
+    }
+
+    switch (t) {
+      case 'mc': choiceList(false); break;
+      case 'sata': case 'select_n': choiceList(true); break;
+      case 'matrix_mc': matrix(false); break;
+      case 'matrix_mr': matrix(true); break;
+      case 'dropdown_cloze': case 'dropdown_table': case 'dropdown_rationale': dropdowns(); break;
+      default: highlight();
+    }
+
+    /* ---- practice feedback ---- */
+    function keyHas(kind, id) {
+      switch (t) {
+        case 'mc': return String(key.correct) === String(id);
+        case 'matrix_mc': return String(obj(key.correct)[id[0]]) === String(id[1]);
+        case 'matrix_mr': return has(obj(key.correct)[id[1]], id[0]);
+        case 'dropdown_cloze': case 'dropdown_table': case 'dropdown_rationale':
+          return String(obj(key.correct)[id]) === String(selects[id].value);
+        default: return has(key.correct, id);
+      }
+    }
+    function paint() {
+      for (var i = 0; i < marks.length; i++) {
+        var n = marks[i][0], kind = marks[i][1], id = marks[i][2];
+        var right = kind === 'row' || kind === 'mrow' ? null : keyHas(kind, id);
+        if (kind === 'opt') {
+          var picked = n.tagName === 'BUTTON' ? n.getAttribute('aria-pressed') === 'true' : n.querySelector('input').checked;
+          n.className += right ? ' right' : (picked ? ' wrong' : '');
+          if (right || picked) add(n, el('span', {className: 'ngn-tag'}, right ? (picked ? 'Correct - your pick' : 'Correct answer') : 'Your pick - not correct'));
+        } else if (kind === 'cell') {
+          var on = n.querySelector('input').checked;
+          n.className = right ? 'right' : (on ? 'wrong' : '');
+          if (right || on) add(n, el('span', {className: 'ngn-tag'}, right ? (on ? 'Correct' : 'Correct answer') : 'Not correct'));
+        } else if (kind === 'slot') {
+          n.className += right ? ' right' : ' wrong';
+          var after = el('span', {className: 'ngn-tag'}, right ? 'Correct' : 'Correct answer: ' + optText(obj(lay.slots)[id], obj(key.correct)[id]));
+          n.parentNode.insertBefore(after, n.nextSibling);
+        }
+      }
+    }
+    function rationaleList() {
+      var rb = obj(item.rationale_by_option), list = el('ul', {className: 'ngn-why'}), i, j;
+      function line(label, id, isKey, picked) {
+        if (!rb[id]) return;
+        var li = el('li', {className: isKey ? 'key' : (picked ? 'miss' : '')});
+        add(li, el('b', null, label + (isKey ? ' (correct)' : '') + (picked && !isKey ? ' (your pick)' : '') + ': '), document.createTextNode(rb[id]));
+        add(list, li);
+      }
+      var r = api.response();
+      switch (t) {
+        case 'mc': case 'sata': case 'select_n':
+          for (i = 0; i < (lay.options || []).length; i++) {
+            var o = lay.options[i];
+            line(o.text, o.id, t === 'mc' ? String(key.correct) === String(o.id) : has(key.correct, o.id), t === 'mc' ? String(r) === String(o.id) : has(r, o.id));
+          }
+          break;
+        case 'matrix_mc': case 'matrix_mr':
+          for (i = 0; i < (lay.rows || []).length; i++) {
+            var row = lay.rows[i], ans = [];
+            for (j = 0; j < (lay.columns || []).length; j++) if (keyHas('cell', [row.id, lay.columns[j].id])) ans.push(lay.columns[j].text);
+            line(row.text + ' - ' + ans.join(', '), row.id, false, false);
+          }
+          break;
+        case 'highlight_text': case 'highlight_table':
+          var parts = t === 'highlight_text' ? lay.segments || [] : lay.rows || [];
+          for (i = 0; i < parts.length; i++) if (parts[i].id != null)
+            line(t === 'highlight_text' ? parts[i].text : (parts[i].cells || []).join(', '), parts[i].id, has(key.correct, parts[i].id), has(r, parts[i].id));
+          break;
+        default:
+          var slots = obj(lay.slots);
+          for (var s in slots) {
+            for (i = 0; i < slots[s].length; i++) line(slots[s][i].text, slots[s][i].id, String(obj(key.correct)[s]) === String(slots[s][i].id), String(r[s]) === String(slots[s][i].id));
+          }
+      }
+      return list;
+    }
+
+    var api = {
+      item: item,
+      element: wrap,
+      response: function () { return resp(); },
+      ready: function () { return S.ready(item, resp()); },
+      checked: function () { return state.checked; },
+      check: function () {
+        if (state.checked) return state.result;
+        var res = S.score(item, resp());
+        state.checked = true;
+        state.result = res;
+        for (var i = 0; i < controls.length; i++) {
+          if (controls[i].tagName === 'BUTTON') controls[i].setAttribute('aria-disabled', 'true');
+          else controls[i].disabled = true;
+        }
+        wrap.className += ' checked';
+        paint();
+        var full = res.points === res.max;
+        var fb = el('div', {className: 'ngn-feedback explain ' + (full ? 'ok' : 'no'), role: 'status', tabindex: '-1'});
+        add(fb, el('b', {className: 'ngn-points'}, 'You earned ' + res.points + ' of ' + res.max + ' point' + (res.max === 1 ? '' : 's') + '.'));
+        add(fb, el('p', {className: 'ngn-model'}, modelNote(item) + (res.note ? ' ' + res.note : '')));
+        if (res.units.length > 1) {
+          var ul = el('ul', {className: 'ngn-units'});
+          for (i = 0; i < res.units.length; i++) {
+            var u = res.units[i];
+            add(ul, el('li', null, unitLabel(u.id) + ': ' + u.points + ' of ' + u.max));
+          }
+          add(fb, ul);
+        }
+        if (item.rationale_overall) add(fb, el('p', {className: 'ngn-overall'}, item.rationale_overall));
+        add(fb, rationaleList());
+        if (item.teaching_point) add(fb, add(el('p', {className: 'ngn-teach'}, null), el('b', null, 'Teaching point: '), document.createTextNode(item.teaching_point)));
+        var refs = item.references || [];
+        if (refs.length) {
+          var src = el('span', {className: 'source'}, 'Source: ');
+          for (i = 0; i < refs.length; i++) {
+            if (i) add(src, document.createTextNode('; '));
+            var label = refs[i].source + (refs[i].detail ? ', ' + refs[i].detail : '');
+            add(src, refs[i].url ? el('a', {href: refs[i].url, rel: 'noopener', target: '_blank'}, label) : document.createTextNode(label));
+          }
+          add(fb, src);
+        }
+        add(wrap, fb);
+        return res;
+      }
+    };
+    function unitLabel(id) {
+      var lists = [lay.rows, lay.columns, lay.options];
+      for (var i = 0; i < lists.length; i++) for (var j = 0; j < (lists[i] || []).length; j++) if (String(lists[i][j].id) === String(id)) return lists[i][j].text;
+      if (selects[id]) return selects[id].getAttribute('aria-label');
+      if (String(id).indexOf('+') > 0) return 'Both parts';
+      return String(id);
+    }
+
+    host.appendChild(wrap);
+    return api;
+  }
+
+  var api = {mount: mount, TYPES: TYPES, pieces: pieces};
+  if (typeof module === 'object' && module && module.exports) { module.exports = api; return; }
+  root.PTL_NGN_RENDER = api;
+
+  /* Practice preview page: <div data-ngn data-src="..."> lists sample items, each with Check answer. */
+  function boot() {
+    var hosts = document.querySelectorAll('[data-ngn]');
+    for (var h = 0; h < hosts.length; h++) {
+      var holder = hosts[h], dataEl = document.getElementById(holder.getAttribute('data-ngn'));
+      if (!dataEl) continue;
+      var items = JSON.parse(dataEl.textContent).items || [];
+      for (var i = 0; i < items.length; i++) practice(holder, items[i], i, items.length);
+    }
+  }
+  function practice(holder, item, i, n) {
+    var card = el('section', {className: 'ngn-card', 'aria-labelledby': 'ngn-h-' + safeId(item.item_id)});
+    add(card, el('h2', {className: 'ngn-h', id: 'ngn-h-' + safeId(item.item_id)}, 'Item ' + (i + 1) + ' of ' + n + ': ' + item.item_type.replace(/_/g, ' ')));
+    add(holder, card);
+    var btn = el('button', {type: 'button', className: 'btn ngn-check', 'aria-disabled': 'true'}, 'Check answer');
+    var hint = el('p', {className: 'ngn-need'});
+    var view = mount(card, item, {onChange: function (s) { gate(s.ready); }});
+    function gate(r) {
+      btn.setAttribute('aria-disabled', r.ok && !view.checked() ? 'false' : 'true');
+      hint.textContent = view.checked() ? '' : r.message;
+    }
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-disabled') === 'true') {
+        var r = view.ready();
+        hint.textContent = r.message;
+        return;
+      }
+      view.check();
+      gate(view.ready());
+      var fb = card.querySelector('.ngn-feedback');
+      if (fb) fb.focus();
+    });
+    add(card, add(el('div', {className: 'ngn-actions'}), btn, hint));
+    gate(view.ready());
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+}(typeof window !== 'undefined' ? window : this));
