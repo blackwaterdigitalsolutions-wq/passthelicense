@@ -58,7 +58,7 @@ _AD_SLOT_RE = re.compile(r'<div class="ad-slot" data-ad="([a-z0-9-]+)"></div>')
 AD_FREE = {'contact.html', 'privacy.html', 'terms.html', 'disclaimer.html', 'progress.html', 'resources.html',
            '404.html', 'offline.html', 'ngn-preview.html', 'ngn-practice-preview.html'}
 AD_TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'data-sample', 'data-plan-form',
-            'data-state-pick', 'data-ngn')  # any <form> also counts as a tool (_tool_end), so new tools are covered without a listing
+            'data-state-pick', 'data-ngn', 'data-ngn-sim')  # any <form> also counts as a tool (_tool_end), so new tools are covered without a listing
 AD_GAP = 3000     # visible characters between slots: about one 280px unit per 1.5 phone screens keeps mobile ad
                   # density well under the Better Ads 30% line (Chrome filters every ad on sites over it)
 AD_END_GAP = 700  # text after the last slot that earns one more above the footer
