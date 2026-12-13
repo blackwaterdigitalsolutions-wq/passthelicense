@@ -11635,6 +11635,4750 @@
       ]
     },
     {
+      "item_id": "RN-0201",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Hand hygiene",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The nurse is about to touch a client. The nurse's hands are not visibly soiled. Which hand hygiene method does CDC prefer?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "An alcohol-based hand sanitizer"
+          },
+          {
+            "id": "o2",
+            "text": "Washing with soap and water"
+          },
+          {
+            "id": "o3",
+            "text": "Putting on gloves without hand hygiene"
+          },
+          {
+            "id": "o4",
+            "text": "Rinsing with water only"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "CDC prefers alcohol-based hand sanitizer in most clinical situations unless hands are visibly soiled.",
+      "rationale_by_option": {
+        "o1": "Correct. Unless hands are visibly soiled, CDC prefers alcohol-based hand sanitizer: it kills germs more effectively and is gentler on skin.",
+        "o2": "Soap and water is for visibly soiled hands and some other situations; it is not the routine preference.",
+        "o3": "Gloves do not replace hand hygiene.",
+        "o4": "Water alone is not hand hygiene."
+      },
+      "teaching_point": "Sanitizer is the default; soap and water when visibly soiled.",
+      "references": [
+        {
+          "source": "CDC, Clean Hands Count for Healthcare Providers",
+          "detail": "Alcohol-based hand sanitizer vs soap and water; C. difficile",
+          "url": "https://www.cdc.gov/handhygiene/providers/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0202",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Hand hygiene",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "When should the nurse wash with soap and water instead of using alcohol-based hand sanitizer?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Before entering every client room"
+          },
+          {
+            "id": "o2",
+            "text": "When hands are visibly soiled"
+          },
+          {
+            "id": "o3",
+            "text": "After touching a clean surface"
+          },
+          {
+            "id": "o4",
+            "text": "Before putting on gloves for a routine task"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Soap and water is used when hands are visibly soiled, before eating and after using the restroom.",
+      "rationale_by_option": {
+        "o1": "Sanitizer is preferred for routine entry.",
+        "o2": "Correct. Visibly soiled hands need soap and water.",
+        "o3": "Sanitizer is appropriate.",
+        "o4": "Sanitizer is appropriate."
+      },
+      "teaching_point": "Visibly soiled means soap and water.",
+      "references": [
+        {
+          "source": "CDC, Clean Hands Count for Healthcare Providers",
+          "detail": "Alcohol-based hand sanitizer vs soap and water; C. difficile",
+          "url": "https://www.cdc.gov/handhygiene/providers/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0203",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "C. difficile",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The nurse is caring for a client with Clostridioides difficile (C. diff) infection. There is no outbreak on the unit. Which statement about hand hygiene is accurate?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Alcohol-based sanitizer is never allowed for this client"
+          },
+          {
+            "id": "o2",
+            "text": "Hand hygiene is not needed if gloves are worn"
+          },
+          {
+            "id": "o3",
+            "text": "Gloves are always worn for this client's care, and soap and water is encouraged after glove removal during C. diff outbreaks"
+          },
+          {
+            "id": "o4",
+            "text": "Only the client needs to wash hands"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Alcohol does not kill C. diff spores in the lab, so CDC calls for gloves on every encounter and soap and water after glove removal during outbreaks. Outside outbreaks, its general preference for sanitizer when hands are not soiled does not change.",
+      "rationale_by_option": {
+        "o1": "CDC does not forbid sanitizer; its preference does not change for C. diff when hands are not soiled and there is no outbreak.",
+        "o2": "Hand hygiene is still required.",
+        "o3": "Correct. CDC says to always wear gloves for clients with C. diff and encourages soap and water after removing gloves during outbreaks.",
+        "o4": "Staff hand hygiene is essential."
+      },
+      "teaching_point": "C. diff: always gloves; soap and water during outbreaks.",
+      "references": [
+        {
+          "source": "CDC, Clean Hands Count for Healthcare Providers",
+          "detail": "Alcohol-based hand sanitizer vs soap and water; C. difficile",
+          "url": "https://www.cdc.gov/handhygiene/providers/"
+        },
+        {
+          "source": "CDC, What You Should Know about Hand Hygiene",
+          "detail": "C. difficile: gloves always; soap and water after glove removal during outbreaks",
+          "url": "https://cdc.gov/patient-safety/stories/what-you-should-know-about-hand-hygiene.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0204",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Standard Precautions",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which practices are part of Standard Precautions for every client?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Hand hygiene"
+          },
+          {
+            "id": "o2",
+            "text": "PPE whenever exposure to infectious material is expected"
+          },
+          {
+            "id": "o3",
+            "text": "Respiratory hygiene and cough etiquette"
+          },
+          {
+            "id": "o4",
+            "text": "Safe injection practices"
+          },
+          {
+            "id": "o5",
+            "text": "An N95 respirator for every client"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "CDC uses Standard Precautions for all patient care. Elements include hand hygiene, PPE when exposure is expected, respiratory hygiene, patient placement, equipment and environmental cleaning, careful laundry handling and safe injection practices.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "Correct.",
+        "o5": "An N95 is for Airborne Precautions, not every client."
+      },
+      "teaching_point": "Standard Precautions are for everyone.",
+      "references": [
+        {
+          "source": "CDC, Standard Precautions for All Patient Care",
+          "detail": "Elements of Standard Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0205",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Airborne Precautions",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client is admitted with suspected pulmonary tuberculosis. Which room placement is required?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A semi-private room with the curtain drawn"
+          },
+          {
+            "id": "o2",
+            "text": "Any private room with the door open"
+          },
+          {
+            "id": "o3",
+            "text": "A room near the nurses' station for monitoring"
+          },
+          {
+            "id": "o4",
+            "text": "An airborne infection isolation room"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Tuberculosis of the lungs needs Airborne Precautions, which call for an airborne infection isolation room.",
+      "rationale_by_option": {
+        "o1": "Not adequate for an airborne disease.",
+        "o2": "The door must stay closed and an AIIR is required.",
+        "o3": "Location does not provide airborne isolation.",
+        "o4": "Correct. Airborne Precautions call for an airborne infection isolation room."
+      },
+      "teaching_point": "TB means an AIIR.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        },
+        {
+          "source": "MedlinePlus (NIH), Isolation precautions",
+          "detail": "Which germs need airborne, droplet and contact precautions",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000446.htm"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0206",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Airborne Precautions",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which personal protective equipment must the nurse wear to enter the room of a client on Airborne Precautions for tuberculosis?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A fit-tested, NIOSH-approved N95 or higher respirator"
+          },
+          {
+            "id": "o2",
+            "text": "A surgical mask"
+          },
+          {
+            "id": "o3",
+            "text": "Gloves only"
+          },
+          {
+            "id": "o4",
+            "text": "A face shield only"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Staff entering an airborne isolation room wear a fit-tested NIOSH-approved N95 or higher respirator.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "A surgical mask is used for droplet precautions; airborne requires a respirator.",
+        "o3": "Gloves do not protect against airborne spread.",
+        "o4": "Not adequate for airborne spread."
+      },
+      "teaching_point": "Airborne: fit-tested N95.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0207",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Airborne Precautions",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The hospital has no airborne infection isolation room available for a client with suspected measles. What should the nurse do until the client can be transferred?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Place the client in a semi-private room"
+          },
+          {
+            "id": "o2",
+            "text": "Mask the client and place them in a private room with the door closed"
+          },
+          {
+            "id": "o3",
+            "text": "Leave the client in the waiting room"
+          },
+          {
+            "id": "o4",
+            "text": "Remove the client's mask once in a room with an open door"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "If no AIIR is available, mask the client and place them in a private room with the door closed until transfer or discharge.",
+      "rationale_by_option": {
+        "o1": "A shared room exposes others.",
+        "o2": "Correct. CDC says to mask the client and use a private room with the door closed until transfer.",
+        "o3": "This exposes others.",
+        "o4": "The door should be closed."
+      },
+      "teaching_point": "No AIIR: mask, private room, door closed.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0208",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Airborne Precautions",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client on Airborne Precautions has known measles. Which staff member should not enter the room if immune staff are available?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A nurse with documented measles immunity"
+          },
+          {
+            "id": "o2",
+            "text": "The charge nurse who had measles as a child and is immune"
+          },
+          {
+            "id": "o3",
+            "text": "A nurse who is not immune to measles"
+          },
+          {
+            "id": "o4",
+            "text": "A respiratory therapist with two documented doses of vaccine"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Susceptible staff should not enter rooms of clients with known or suspected measles, chickenpox or disseminated zoster if immune staff are available.",
+      "rationale_by_option": {
+        "o1": "Immune staff can care for the client.",
+        "o2": "Immune.",
+        "o3": "Correct. Susceptible staff should not enter rooms of clients with measles when immune staff are available.",
+        "o4": "Immune."
+      },
+      "teaching_point": "Only immune staff for measles and chickenpox when possible.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0209",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Transport",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client on Airborne Precautions needs to go to radiology. What is the correct action?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Cancel the test permanently"
+          },
+          {
+            "id": "o2",
+            "text": "Have transport staff wear an N95 and the client wear nothing"
+          },
+          {
+            "id": "o3",
+            "text": "Transport the client through the cafeteria to save time"
+          },
+          {
+            "id": "o4",
+            "text": "Have the client wear a surgical mask during transport if possible"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Transport is limited to medically necessary trips, with the client masked and following cough etiquette.",
+      "rationale_by_option": {
+        "o1": "Medically necessary transport is allowed.",
+        "o2": "Masking the client is the key step.",
+        "o3": "Movement should be limited.",
+        "o4": "Correct. The client wears a mask during transport."
+      },
+      "teaching_point": "Mask the client for transport.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0210",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Droplet Precautions",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client is admitted with influenza. Which precautions should the nurse use?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Droplet"
+          },
+          {
+            "id": "o2",
+            "text": "Airborne"
+          },
+          {
+            "id": "o3",
+            "text": "Contact only"
+          },
+          {
+            "id": "o4",
+            "text": "No precautions beyond hand hygiene"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Droplet precautions are used for influenza, pertussis and mumps.",
+      "rationale_by_option": {
+        "o1": "Correct. Influenza is listed among illnesses needing droplet precautions.",
+        "o2": "Influenza needs droplet precautions.",
+        "o3": "Influenza is spread by droplets.",
+        "o4": "Droplet precautions are needed."
+      },
+      "teaching_point": "Flu means droplet.",
+      "references": [
+        {
+          "source": "MedlinePlus (NIH), Isolation precautions",
+          "detail": "Which germs need airborne, droplet and contact precautions",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000446.htm"
+        },
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0211",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Droplet Precautions",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "What should the nurse put on when entering the room of a client on Droplet Precautions?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "An N95 respirator"
+          },
+          {
+            "id": "o2",
+            "text": "A mask"
+          },
+          {
+            "id": "o3",
+            "text": "A gown only"
+          },
+          {
+            "id": "o4",
+            "text": "Nothing, if the client is asleep"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Droplet Precautions: staff put on a mask on room entry; the client wears a mask outside the room.",
+      "rationale_by_option": {
+        "o1": "An N95 is for airborne precautions.",
+        "o2": "Correct. Staff put on a mask on entering the room.",
+        "o3": "A gown alone does not protect against droplets.",
+        "o4": "Precautions still apply."
+      },
+      "teaching_point": "Droplet: mask on entry.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0212",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Contact Precautions",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client has a draining wound infected with MRSA that cannot be covered. Which PPE does the nurse wear for care in the room?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A mask only"
+          },
+          {
+            "id": "o2",
+            "text": "An N95 respirator"
+          },
+          {
+            "id": "o3",
+            "text": "A gown and gloves, put on at room entry"
+          },
+          {
+            "id": "o4",
+            "text": "Gloves only when touching the wound"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Contact Precautions: gown and gloves at room entry, removed before leaving.",
+      "rationale_by_option": {
+        "o1": "A mask does not protect against contact spread.",
+        "o2": "Not needed for contact spread.",
+        "o3": "Correct. Contact Precautions call for a gown and gloves for interactions with the client or the environment.",
+        "o4": "A gown is also needed and both go on at entry."
+      },
+      "teaching_point": "Contact: gown and gloves at entry.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0213",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Contact Precautions",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client on Contact Precautions needs a blood pressure check. What equipment should the nurse use?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A shared cuff from the hallway, without cleaning"
+          },
+          {
+            "id": "o2",
+            "text": "The nurse's personal cuff"
+          },
+          {
+            "id": "o3",
+            "text": "No blood pressure check, to avoid contact"
+          },
+          {
+            "id": "o4",
+            "text": "A disposable or dedicated blood pressure cuff that stays with this client"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Contact Precautions use disposable or dedicated equipment; shared items are cleaned and disinfected before use on another client.",
+      "rationale_by_option": {
+        "o1": "Shared equipment must be cleaned and disinfected between clients.",
+        "o2": "Personal equipment moving between clients spreads germs.",
+        "o3": "The check is needed.",
+        "o4": "Correct."
+      },
+      "teaching_point": "Dedicated equipment for contact precautions.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0214",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Precaution types",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each infection, specify the type of transmission-based precaution.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Pulmonary tuberculosis"
+          },
+          {
+            "id": "r2",
+            "text": "Pertussis (whooping cough)"
+          },
+          {
+            "id": "r3",
+            "text": "C. difficile"
+          },
+          {
+            "id": "r4",
+            "text": "Measles"
+          },
+          {
+            "id": "r5",
+            "text": "Norovirus"
+          },
+          {
+            "id": "r6",
+            "text": "Mumps"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Airborne"
+          },
+          {
+            "id": "c2",
+            "text": "Droplet"
+          },
+          {
+            "id": "c3",
+            "text": "Contact"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c3",
+          "r4": "c1",
+          "r5": "c3",
+          "r6": "c2"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 6,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Airborne: chickenpox, measles, pulmonary TB. Droplet: influenza, pertussis, mumps. Contact: C. diff, norovirus.",
+      "rationale_by_option": {
+        "r1": "Airborne.",
+        "r2": "Droplet.",
+        "r3": "Contact.",
+        "r4": "Airborne.",
+        "r5": "Contact.",
+        "r6": "Droplet."
+      },
+      "teaching_point": "Match the germ to the precaution.",
+      "references": [
+        {
+          "source": "MedlinePlus (NIH), Isolation precautions",
+          "detail": "Which germs need airborne, droplet and contact precautions",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000446.htm"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0215",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Precaution types",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each precaution type, specify the required staff respiratory or face protection on entry.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Airborne"
+          },
+          {
+            "id": "r2",
+            "text": "Droplet"
+          },
+          {
+            "id": "r3",
+            "text": "Contact"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Fit-tested N95 respirator"
+          },
+          {
+            "id": "c2",
+            "text": "Mask"
+          },
+          {
+            "id": "c3",
+            "text": "No respiratory protection required by the precaution"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c3"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Airborne needs a fit-tested respirator; droplet needs a mask; contact needs gown and gloves.",
+      "rationale_by_option": {
+        "r1": "Fit-tested N95 or higher.",
+        "r2": "A mask on entry.",
+        "r3": "Contact precautions require gown and gloves; face protection follows Standard Precautions if splashes are expected."
+      },
+      "teaching_point": "Know the PPE for each precaution.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0216",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Contact Precautions",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "How often should the room of a client on Contact Precautions be cleaned and disinfected?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Frequently, at least daily, focusing on high-touch surfaces near the client"
+          },
+          {
+            "id": "o2",
+            "text": "Only at discharge"
+          },
+          {
+            "id": "o3",
+            "text": "Only when visibly dirty"
+          },
+          {
+            "id": "o4",
+            "text": "Once a week"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "CDC says to clean and disinfect contact precaution rooms frequently, at least daily, focusing on high-touch surfaces.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Cleaning is needed during the stay.",
+        "o3": "Germs can be present without visible dirt.",
+        "o4": "Not often enough."
+      },
+      "teaching_point": "Daily cleaning of high-touch surfaces.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0217",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Airborne Precautions",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which clients need Airborne Precautions?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A client with chickenpox"
+          },
+          {
+            "id": "o2",
+            "text": "A client with measles"
+          },
+          {
+            "id": "o3",
+            "text": "A client with pulmonary tuberculosis"
+          },
+          {
+            "id": "o4",
+            "text": "A client with influenza"
+          },
+          {
+            "id": "o5",
+            "text": "A client with C. diff"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Chickenpox, measles and TB of the lungs need airborne precautions.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "Droplet.",
+        "o5": "Contact."
+      },
+      "teaching_point": "Airborne: chickenpox, measles, TB.",
+      "references": [
+        {
+          "source": "MedlinePlus (NIH), Isolation precautions",
+          "detail": "Which germs need airborne, droplet and contact precautions",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000446.htm"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0218",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "PPE sequence",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "dropdown_cloze",
+      "is_trend": false,
+      "stem": "Complete the CDC sequence for putting on PPE.",
+      "instructions": "Choose the option that completes each blank.",
+      "exhibit_refs": [],
+      "layout": {
+        "text": "Put on the {s1} first, then the mask or respirator, then the {s2}, and the {s3} last.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "gown"
+            },
+            {
+              "id": "a2",
+              "text": "gloves"
+            },
+            {
+              "id": "a3",
+              "text": "goggles"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "goggles or face shield"
+            },
+            {
+              "id": "b2",
+              "text": "gown"
+            },
+            {
+              "id": "b3",
+              "text": "gloves"
+            }
+          ],
+          "s3": [
+            {
+              "id": "c1",
+              "text": "gloves"
+            },
+            {
+              "id": "c2",
+              "text": "gown"
+            },
+            {
+              "id": "c3",
+              "text": "mask"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1",
+          "s3": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "slot",
+      "max_points": 3,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "CDC donning sequence: gown, mask or respirator, goggles or face shield, gloves.",
+      "rationale_by_option": {
+        "a1": "Correct. The gown goes on first.",
+        "a2": "Gloves go on last.",
+        "a3": "Goggles come after the mask.",
+        "b1": "Correct.",
+        "b2": "The gown is first.",
+        "b3": "Gloves are last.",
+        "c1": "Correct. Gloves go on last so they cover the gown cuffs.",
+        "c2": "The gown is first.",
+        "c3": "The mask is second."
+      },
+      "teaching_point": "Gown, mask, eyes, gloves.",
+      "references": [
+        {
+          "source": "CDC, Sequence for Putting On and Removing PPE (CS250672-E)",
+          "detail": "Donning and doffing sequence",
+          "url": "https://www.cdc.gov/infection-control/media/pdfs/Toolkits-PPE-Sequence-P.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0219",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "PPE sequence",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which item of PPE does CDC's removal sequence take off first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The mask"
+          },
+          {
+            "id": "o2",
+            "text": "The gloves (or the gown and gloves together)"
+          },
+          {
+            "id": "o3",
+            "text": "The goggles"
+          },
+          {
+            "id": "o4",
+            "text": "The respirator, before leaving the room"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "CDC removal sequence: gloves (or gown and gloves together), goggles or face shield, gown, then mask or respirator; hand hygiene right after removing all PPE.",
+      "rationale_by_option": {
+        "o1": "The mask or respirator is removed last.",
+        "o2": "Correct. CDC shows gloves first, or gown and gloves together.",
+        "o3": "Goggles come after gloves.",
+        "o4": "A respirator is removed after leaving the room."
+      },
+      "teaching_point": "Gloves come off first.",
+      "references": [
+        {
+          "source": "CDC, Sequence for Putting On and Removing PPE (CS250672-E)",
+          "detail": "Donning and doffing sequence",
+          "url": "https://www.cdc.gov/infection-control/media/pdfs/Toolkits-PPE-Sequence-P.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0220",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "PPE sequence",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The nurse is leaving the room of a client on Airborne Precautions. When should the nurse remove the respirator?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Before removing the gown"
+          },
+          {
+            "id": "o2",
+            "text": "At the end of the shift"
+          },
+          {
+            "id": "o3",
+            "text": "After leaving the room and closing the door"
+          },
+          {
+            "id": "o4",
+            "text": "While still standing at the bedside"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Remove all PPE before exiting the room except a respirator, which is removed after leaving the room and closing the door.",
+      "rationale_by_option": {
+        "o1": "Not the correct order.",
+        "o2": "Not appropriate.",
+        "o3": "Correct. CDC says to remove all PPE before exiting except a respirator, which comes off after leaving and closing the door.",
+        "o4": "The respirator stays on until after leaving the room."
+      },
+      "teaching_point": "Respirator off outside the room.",
+      "references": [
+        {
+          "source": "CDC, Sequence for Putting On and Removing PPE (CS250672-E)",
+          "detail": "Donning and doffing sequence",
+          "url": "https://www.cdc.gov/infection-control/media/pdfs/Toolkits-PPE-Sequence-P.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0221",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "PPE sequence",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which part of used gloves does CDC consider contaminated?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The inside only"
+          },
+          {
+            "id": "o2",
+            "text": "Neither, if no blood was seen"
+          },
+          {
+            "id": "o3",
+            "text": "Only the fingertips"
+          },
+          {
+            "id": "o4",
+            "text": "The outside"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "CDC's sequence warns that the outside of gloves is contaminated; grasp the outside with the opposite gloved hand to peel off.",
+      "rationale_by_option": {
+        "o1": "The outside is contaminated.",
+        "o2": "Assume the outside is contaminated.",
+        "o3": "The whole outside is contaminated.",
+        "o4": "Correct."
+      },
+      "teaching_point": "The outside of gloves is contaminated.",
+      "references": [
+        {
+          "source": "CDC, Sequence for Putting On and Removing PPE (CS250672-E)",
+          "detail": "Donning and doffing sequence",
+          "url": "https://www.cdc.gov/infection-control/media/pdfs/Toolkits-PPE-Sequence-P.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0222",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "PPE sequence",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "When should the nurse perform hand hygiene during PPE removal?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Immediately after removing all PPE, and between steps if hands become contaminated"
+          },
+          {
+            "id": "o2",
+            "text": "Only before putting PPE on"
+          },
+          {
+            "id": "o3",
+            "text": "Only if the nurse feels something on the hands"
+          },
+          {
+            "id": "o4",
+            "text": "Only at the end of the shift"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "CDC: perform hand hygiene between steps if hands become contaminated and immediately after removing all PPE.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Hand hygiene is also needed after removal.",
+        "o3": "Hand hygiene is always needed after removal.",
+        "o4": "Not often enough."
+      },
+      "teaching_point": "Clean hands after PPE removal.",
+      "references": [
+        {
+          "source": "CDC, Sequence for Putting On and Removing PPE (CS250672-E)",
+          "detail": "Donning and doffing sequence",
+          "url": "https://www.cdc.gov/infection-control/media/pdfs/Toolkits-PPE-Sequence-P.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0223",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Enhanced Barrier Precautions",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "What are Enhanced Barrier Precautions?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Gown and glove use for every entry into a resident's room"
+          },
+          {
+            "id": "o2",
+            "text": "Gown and glove use during high-contact resident care activities"
+          },
+          {
+            "id": "o3",
+            "text": "An N95 respirator for all residents"
+          },
+          {
+            "id": "o4",
+            "text": "Keeping residents in their rooms at all times"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Enhanced Barrier Precautions use gowns and gloves during high-contact resident care activities to reduce the spread of multidrug-resistant organisms in nursing homes.",
+      "rationale_by_option": {
+        "o1": "That describes Contact Precautions.",
+        "o2": "Correct. EBP targets gown and glove use during high-contact care.",
+        "o3": "Not part of EBP.",
+        "o4": "EBP does not require room restriction."
+      },
+      "teaching_point": "EBP: gown and gloves for high-contact care.",
+      "references": [
+        {
+          "source": "CDC, FAQs about Enhanced Barrier Precautions in Nursing Homes",
+          "detail": "Definition; differences from Contact Precautions; high-contact activities",
+          "url": "https://www.cdc.gov/long-term-care-facilities/hcp/prevent-mdro/faqs.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0224",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Enhanced Barrier Precautions",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "A nursing home resident needs Enhanced Barrier Precautions. During which activities should staff wear a gown and gloves?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Dressing"
+          },
+          {
+            "id": "o2",
+            "text": "Bathing or showering"
+          },
+          {
+            "id": "o3",
+            "text": "Transferring"
+          },
+          {
+            "id": "o4",
+            "text": "Wound care"
+          },
+          {
+            "id": "o5",
+            "text": "Changing linens"
+          },
+          {
+            "id": "o6",
+            "text": "Handing the resident a newspaper"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 5,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "High-contact activities under EBP include dressing, bathing, transferring, providing hygiene, changing linens, changing briefs, device care and wound care.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "Correct.",
+        "o5": "Correct.",
+        "o6": "Not a high-contact activity."
+      },
+      "teaching_point": "Know the high-contact activities.",
+      "references": [
+        {
+          "source": "CDC, Summary of PPE Use and Room Restriction in Nursing Homes (table)",
+          "detail": "Enhanced Barrier Precautions: residents and high-contact activities",
+          "url": "https://www.cdc.gov/hai/pdfs/containment/PPE-Nursing-Homes-Table-H.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0225",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Enhanced Barrier Precautions",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each statement, specify whether it describes Contact Precautions or Enhanced Barrier Precautions.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Gown and gloves on every room entry"
+          },
+          {
+            "id": "r2",
+            "text": "Gown and gloves only during high-contact care"
+          },
+          {
+            "id": "r3",
+            "text": "Used for nursing home residents with wounds or indwelling devices when contact precautions do not otherwise apply"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Contact Precautions"
+          },
+          {
+            "id": "c2",
+            "text": "Enhanced Barrier Precautions"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c2"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Contact Precautions need gown and gloves on every entry; EBP needs them only during high-contact care.",
+      "rationale_by_option": {
+        "r1": "Contact Precautions.",
+        "r2": "Enhanced Barrier Precautions.",
+        "r3": "Enhanced Barrier Precautions."
+      },
+      "teaching_point": "Contact = every entry; EBP = high-contact care.",
+      "references": [
+        {
+          "source": "CDC, FAQs about Enhanced Barrier Precautions in Nursing Homes",
+          "detail": "Definition; differences from Contact Precautions; high-contact activities",
+          "url": "https://www.cdc.gov/long-term-care-facilities/hcp/prevent-mdro/faqs.html"
+        },
+        {
+          "source": "CDC, Summary of PPE Use and Room Restriction in Nursing Homes (table)",
+          "detail": "Enhanced Barrier Precautions: residents and high-contact activities",
+          "url": "https://www.cdc.gov/hai/pdfs/containment/PPE-Nursing-Homes-Table-H.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0226",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Enhanced Barrier Precautions",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A resident on Enhanced Barrier Precautions wants to join a group activity. What should the nurse do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Keep the resident in the room"
+          },
+          {
+            "id": "o2",
+            "text": "Require the resident to wear a gown"
+          },
+          {
+            "id": "o3",
+            "text": "Allow the resident to attend"
+          },
+          {
+            "id": "o4",
+            "text": "Cancel the activity for everyone"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Unlike Contact Precautions, Enhanced Barrier Precautions do not restrict residents to their rooms.",
+      "rationale_by_option": {
+        "o1": "EBP is designed so residents can still take part in activities outside their rooms; room restriction applies to Contact Precautions.",
+        "o2": "Not part of EBP.",
+        "o3": "Correct.",
+        "o4": "Not needed."
+      },
+      "teaching_point": "EBP does not mean room restriction.",
+      "references": [
+        {
+          "source": "CDC, FAQs about Enhanced Barrier Precautions in Nursing Homes",
+          "detail": "Definition; differences from Contact Precautions; high-contact activities",
+          "url": "https://www.cdc.gov/long-term-care-facilities/hcp/prevent-mdro/faqs.html"
+        },
+        {
+          "source": "CDC, Summary of PPE Use and Room Restriction in Nursing Homes (table)",
+          "detail": "Enhanced Barrier Precautions: residents and high-contact activities",
+          "url": "https://www.cdc.gov/hai/pdfs/containment/PPE-Nursing-Homes-Table-H.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0227",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Sharps safety",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "After giving an injection, what should the nurse do with the used needle?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Recap it with both hands"
+          },
+          {
+            "id": "o2",
+            "text": "Bend it so it cannot be reused"
+          },
+          {
+            "id": "o3",
+            "text": "Place it on the bedside table to dispose of later"
+          },
+          {
+            "id": "o4",
+            "text": "Dispose of it immediately in a puncture-resistant sharps container"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "OSHA requires not recapping, bending or breaking contaminated needles, and immediate disposal in a puncture-resistant, labeled sharps container.",
+      "rationale_by_option": {
+        "o1": "Contaminated needles must not be recapped.",
+        "o2": "Bending is not allowed.",
+        "o3": "Dispose of it immediately.",
+        "o4": "Correct."
+      },
+      "teaching_point": "Never recap; dispose immediately.",
+      "references": [
+        {
+          "source": "OSHA, Bloodborne Pathogens and Needlestick Prevention (29 CFR 1910.1030)",
+          "detail": "Work practice and engineering controls for sharps",
+          "url": "https://www.osha.gov/bloodborne-pathogens/general"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0228",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Sharps safety",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Where should sharps containers be placed?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "As close as feasible to where sharps are used"
+          },
+          {
+            "id": "o2",
+            "text": "In the supply room only"
+          },
+          {
+            "id": "o3",
+            "text": "Under the client's bed"
+          },
+          {
+            "id": "o4",
+            "text": "At the nurses' station only"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Sharps containers must be easily accessible and as close as feasible to the immediate area where sharps are used.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Containers must be close to where sharps are used.",
+        "o3": "Not a safe location.",
+        "o4": "Too far from the point of use."
+      },
+      "teaching_point": "Containers near the point of use.",
+      "references": [
+        {
+          "source": "OSHA Hospitals eTool, Needlestick/Sharps Injuries",
+          "detail": "Sharps containers and disposal requirements",
+          "url": "https://www.osha.gov/etools/hospitals/patient-care-unit/needlestick-sharps-injuries"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0229",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Sharps safety",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which are engineering controls under OSHA's Bloodborne Pathogens Standard?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Sharps disposal containers"
+          },
+          {
+            "id": "o2",
+            "text": "Self-sheathing needles"
+          },
+          {
+            "id": "o3",
+            "text": "Needleless IV connectors"
+          },
+          {
+            "id": "o4",
+            "text": "A policy against recapping"
+          },
+          {
+            "id": "o5",
+            "text": "Wearing gloves"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Engineering controls isolate or remove the hazard, such as sharps containers, self-sheathing needles and needleless systems.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "A work practice control, not an engineering control.",
+        "o5": "PPE, not an engineering control."
+      },
+      "teaching_point": "Engineering controls change the device or environment.",
+      "references": [
+        {
+          "source": "OSHA, Bloodborne Pathogens and Needlestick Prevention (29 CFR 1910.1030)",
+          "detail": "Work practice and engineering controls for sharps",
+          "url": "https://www.osha.gov/bloodborne-pathogens/general"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0230",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Sharps safety",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A sharps container is three-quarters full and the nurse notices needles sticking out of the top. What should the nurse do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Push the needles down with a gloved hand"
+          },
+          {
+            "id": "o2",
+            "text": "Replace the container according to facility policy without pushing the protruding needles down by hand"
+          },
+          {
+            "id": "o3",
+            "text": "Keep using it until it is completely full"
+          },
+          {
+            "id": "o4",
+            "text": "Shake it to settle the contents"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "OSHA requires work practices that prevent sharps injuries and puncture-resistant, labeled containers for disposal. Never handle exposed contaminated needles by hand.",
+      "rationale_by_option": {
+        "o1": "Never reach into or press on sharps by hand.",
+        "o2": "Correct. Handling exposed contaminated needles by hand risks a needlestick injury.",
+        "o3": "Overfilling causes injuries.",
+        "o4": "Not safe."
+      },
+      "teaching_point": "Never push sharps down by hand.",
+      "references": [
+        {
+          "source": "OSHA, Bloodborne Pathogens and Needlestick Prevention (29 CFR 1910.1030)",
+          "detail": "Work practice and engineering controls for sharps",
+          "url": "https://www.osha.gov/bloodborne-pathogens/general"
+        },
+        {
+          "source": "OSHA Hospitals eTool, Needlestick/Sharps Injuries",
+          "detail": "Sharps containers and disposal requirements",
+          "url": "https://www.osha.gov/etools/hospitals/patient-care-unit/needlestick-sharps-injuries"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0231",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client is pulling at an IV catheter. What should the nurse try first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Apply soft wrist restraints"
+          },
+          {
+            "id": "o2",
+            "text": "Ask the provider for a PRN restraint order"
+          },
+          {
+            "id": "o3",
+            "text": "Use less restrictive measures, such as diversion, moving the client closer to the nurses' station or a sitter"
+          },
+          {
+            "id": "o4",
+            "text": "Sedate the client without an order"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Restraints are used only after less restrictive interventions prove ineffective.",
+      "rationale_by_option": {
+        "o1": "Restraints are a last resort after less restrictive measures fail.",
+        "o2": "PRN restraint orders are never allowed.",
+        "o3": "Correct.",
+        "o4": "Not appropriate."
+      },
+      "teaching_point": "Least restrictive first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.7 Restraints",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-7-restraints/"
+        },
+        {
+          "source": "42 CFR 482.13(e), CMS Conditions of Participation: restraint or seclusion",
+          "detail": "Purpose, orders, time limits, face-to-face evaluation",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-B/section-482.13"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0232",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which restraint order is acceptable under CMS rules?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A standing order for restraints as needed"
+          },
+          {
+            "id": "o2",
+            "text": "A PRN order for restraints"
+          },
+          {
+            "id": "o3",
+            "text": "A verbal suggestion from a family member"
+          },
+          {
+            "id": "o4",
+            "text": "An order from a physician or licensed practitioner authorized by hospital policy, for a specific episode"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Restraint orders come from a physician or authorized licensed practitioner and are never standing or PRN orders.",
+      "rationale_by_option": {
+        "o1": "Restraint orders can never be standing orders.",
+        "o2": "Restraint orders can never be PRN.",
+        "o3": "Family cannot order restraints.",
+        "o4": "Correct."
+      },
+      "teaching_point": "Never PRN, never standing.",
+      "references": [
+        {
+          "source": "42 CFR 482.13(e), CMS Conditions of Participation: restraint or seclusion",
+          "detail": "Purpose, orders, time limits, face-to-face evaluation",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-B/section-482.13"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0233",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Restraints are being used for an adult client's violent behavior. Under CMS rules, what is the longest each order can last before renewal?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "4 hours"
+          },
+          {
+            "id": "o2",
+            "text": "1 hour"
+          },
+          {
+            "id": "o3",
+            "text": "2 hours"
+          },
+          {
+            "id": "o4",
+            "text": "8 hours"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "For violent or self-destructive behavior, orders last up to 4 hours for adults, 2 hours for ages 9 to 17, and 1 hour for children under 9, renewed up to 24 hours total.",
+      "rationale_by_option": {
+        "o1": "Correct. Each order for an adult is limited to 4 hours, renewable up to a total of 24 hours.",
+        "o2": "That is the limit for children under 9.",
+        "o3": "That is the limit for ages 9 to 17.",
+        "o4": "Too long."
+      },
+      "teaching_point": "Adults 4, ages 9-17 2, under 9 1.",
+      "references": [
+        {
+          "source": "42 CFR 482.13(e), CMS Conditions of Participation: restraint or seclusion",
+          "detail": "Purpose, orders, time limits, face-to-face evaluation",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-B/section-482.13"
+        }
+      ],
+      "number_sources": [
+        {
+          "value": "4 hours",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "value": "2 hours",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "value": "1 hour",
+          "refs": [
+            0
+          ]
+        },
+        {
+          "value": "24 hours",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0234",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client is placed in restraints for violent behavior. Within what time must a face-to-face evaluation occur?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Within 4 hours"
+          },
+          {
+            "id": "o2",
+            "text": "Within 1 hour of starting the restraint"
+          },
+          {
+            "id": "o3",
+            "text": "By the end of the shift"
+          },
+          {
+            "id": "o4",
+            "text": "Within 24 hours"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "CMS requires a face-to-face evaluation within 1 hour by a physician, licensed practitioner or trained registered nurse.",
+      "rationale_by_option": {
+        "o1": "Too late.",
+        "o2": "Correct.",
+        "o3": "Too late.",
+        "o4": "Too late."
+      },
+      "teaching_point": "Face-to-face within 1 hour.",
+      "references": [
+        {
+          "source": "42 CFR 482.13(e), CMS Conditions of Participation: restraint or seclusion",
+          "detail": "Purpose, orders, time limits, face-to-face evaluation",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-B/section-482.13"
+        }
+      ],
+      "number_sources": [
+        {
+          "value": "1 hour",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0235",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which nursing actions are appropriate for a client in restraints?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Monitor the client often, following agency policy"
+          },
+          {
+            "id": "o2",
+            "text": "Change the client's position regularly"
+          },
+          {
+            "id": "o3",
+            "text": "Meet hydration, nutrition and toileting needs"
+          },
+          {
+            "id": "o4",
+            "text": "Remove the restraint at the earliest possible time"
+          },
+          {
+            "id": "o5",
+            "text": "Keep the restraint on for staff convenience"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Care includes frequent monitoring, repositioning, meeting basic needs and ending restraint as soon as possible.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "Correct.",
+        "o5": "Restraints may never be used for convenience."
+      },
+      "teaching_point": "Restrained clients still need all basic care.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.7 Restraints",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-7-restraints/"
+        },
+        {
+          "source": "42 CFR 482.13(e), CMS Conditions of Participation: restraint or seclusion",
+          "detail": "Purpose, orders, time limits, face-to-face evaluation",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-B/section-482.13"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0236",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "When is a raised side rail considered a restraint?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Whenever it is raised"
+          },
+          {
+            "id": "o2",
+            "text": "When it is raised to help a client reposition"
+          },
+          {
+            "id": "o3",
+            "text": "When it is raised to keep a client from voluntarily getting out of bed"
+          },
+          {
+            "id": "o4",
+            "text": "When the client cannot physically get out of bed"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Side rails are a restraint when raised to stop a client from voluntarily getting out of bed, not when used to prevent accidental falls or help repositioning.",
+      "rationale_by_option": {
+        "o1": "Not always.",
+        "o2": "Not a restraint.",
+        "o3": "Correct.",
+        "o4": "Not a restraint in that case."
+      },
+      "teaching_point": "Purpose decides whether a side rail is a restraint.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.7 Restraints",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-7-restraints/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0237",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each reason, specify whether restraint use is allowed.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "To keep a client from immediately harming others"
+          },
+          {
+            "id": "r2",
+            "text": "Because the unit is short-staffed"
+          },
+          {
+            "id": "r3",
+            "text": "To punish a client for not following rules"
+          },
+          {
+            "id": "r4",
+            "text": "To prevent a client from pulling out a breathing tube after less restrictive measures failed"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Allowed"
+          },
+          {
+            "id": "c2",
+            "text": "Not allowed"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c2",
+          "r4": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Restraint is used only to ensure immediate physical safety, never as coercion, discipline, convenience or retaliation.",
+      "rationale_by_option": {
+        "r1": "Allowed: immediate physical safety.",
+        "r2": "Not allowed: convenience.",
+        "r3": "Not allowed: discipline or retaliation.",
+        "r4": "Allowed: safety after alternatives failed."
+      },
+      "teaching_point": "Safety only, never convenience or punishment.",
+      "references": [
+        {
+          "source": "42 CFR 482.13(e), CMS Conditions of Participation: restraint or seclusion",
+          "detail": "Purpose, orders, time limits, face-to-face evaluation",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-B/section-482.13"
+        },
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.7 Restraints",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-7-restraints/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0238",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Communication and Documentation"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "What should the nurse document when a restraint is applied?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The behavior that made restraint necessary"
+          },
+          {
+            "id": "o2",
+            "text": "Alternatives tried first"
+          },
+          {
+            "id": "o3",
+            "text": "The type of restraint and time applied"
+          },
+          {
+            "id": "o4",
+            "text": "Client education"
+          },
+          {
+            "id": "o5",
+            "text": "The nurse's opinion of the client's personality"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Documentation includes the behavior, alternatives tried, restraint type, time and location, and client education.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "Correct.",
+        "o5": "Not appropriate documentation."
+      },
+      "teaching_point": "Document why, what was tried, what, and when.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.7 Restraints",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-7-restraints/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0239",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each situation, specify the type of restraint.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "A client hitting staff and other clients"
+          },
+          {
+            "id": "r2",
+            "text": "A confused client trying to pull out a urinary catheter"
+          },
+          {
+            "id": "r3",
+            "text": "A client threatening to harm themselves"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Behavioral"
+          },
+          {
+            "id": "c2",
+            "text": "Medical"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Behavioral restraints manage violent or self-destructive behavior; medical restraints manage nonviolent behavior such as removing tubes.",
+      "rationale_by_option": {
+        "r1": "Behavioral: violent behavior.",
+        "r2": "Medical: nonviolent behavior that interferes with treatment.",
+        "r3": "Behavioral: self-destructive behavior."
+      },
+      "teaching_point": "Violent = behavioral; pulling tubes = medical.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.7 Restraints",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-7-restraints/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0240",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fall prevention",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which interventions help prevent falls for a hospitalized client?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Keep the bed in the low position when the client is resting"
+          },
+          {
+            "id": "o2",
+            "text": "Keep the bed brakes locked"
+          },
+          {
+            "id": "o3",
+            "text": "Keep the call light within reach and have the client show how to use it"
+          },
+          {
+            "id": "o4",
+            "text": "Use non-slip, well-fitting footwear"
+          },
+          {
+            "id": "o5",
+            "text": "Keep the room dark at night"
+          },
+          {
+            "id": "o6",
+            "text": "Leave equipment in the walkway"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Universal fall precautions include low bed, locked brakes, call light within reach, non-slip footwear, lighting and clutter-free areas.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "Correct.",
+        "o5": "Night lights or supplemental lighting are recommended.",
+        "o6": "Clutter is a hazard."
+      },
+      "teaching_point": "Low bed, locked brakes, light, call light, shoes.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0241",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fall prevention",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which client is at highest risk for falls?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "A client with no history of falls who walks independently"
+          },
+          {
+            "id": "o2",
+            "text": "A client admitted for an elective procedure with steady gait"
+          },
+          {
+            "id": "o3",
+            "text": "A young client with a broken wrist who walks steadily"
+          },
+          {
+            "id": "o4",
+            "text": "A client who fell at home two months ago and becomes dizzy when standing"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "A recent history of falls and orthostatic hypotension are key fall risk factors.",
+      "rationale_by_option": {
+        "o1": "Lower risk.",
+        "o2": "Lower risk.",
+        "o3": "Lower risk.",
+        "o4": "Correct. A recent fall history and orthostatic hypotension are key risk factors."
+      },
+      "teaching_point": "Recent falls and dizziness on standing raise risk.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0242",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fall prevention",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client at risk for falls needs to transfer out of bed. How should the nurse set the bed height?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Raise the bed to a comfortable height for the transfer, then return it to the low position when the client is resting"
+          },
+          {
+            "id": "o2",
+            "text": "Leave the bed at its highest position"
+          },
+          {
+            "id": "o3",
+            "text": "Remove the bed brakes"
+          },
+          {
+            "id": "o4",
+            "text": "Keep the bed low during the transfer even if the client cannot stand from it"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Keep the bed low when the client is resting and raise it to a comfortable height for transfers.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "A high bed increases fall risk.",
+        "o3": "Brakes must stay locked.",
+        "o4": "Height should suit the transfer."
+      },
+      "teaching_point": "Low to rest, comfortable height to transfer.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0243",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fall prevention",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which screening question helps identify a client at risk for falls?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "What is your favorite food?"
+          },
+          {
+            "id": "o2",
+            "text": "Have you fallen in the past year?"
+          },
+          {
+            "id": "o3",
+            "text": "Do you prefer a window bed?"
+          },
+          {
+            "id": "o4",
+            "text": "How many children do you have?"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Screening questions ask whether the client feels unsteady when standing or walking, worries about falling, or has fallen in the past year.",
+      "rationale_by_option": {
+        "o1": "Not related to fall risk.",
+        "o2": "Correct. Open RN lists this among three fall-risk screening questions.",
+        "o3": "Not related to fall risk.",
+        "o4": "Not related to fall risk."
+      },
+      "teaching_point": "Ask about unsteadiness, worry and past falls.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0244",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fall prevention",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each intervention, specify whether it is indicated, non-essential or contraindicated for a client at high risk for falls.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Bed in low position while resting"
+          },
+          {
+            "id": "r2",
+            "text": "Call light within reach"
+          },
+          {
+            "id": "r3",
+            "text": "Throw rugs beside the bed"
+          },
+          {
+            "id": "r4",
+            "text": "Night light"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Indicated"
+          },
+          {
+            "id": "c2",
+            "text": "Non-essential"
+          },
+          {
+            "id": "c3",
+            "text": "Contraindicated"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c1",
+          "r3": "c3",
+          "r4": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Universal fall precautions remove environmental hazards and keep help within reach.",
+      "rationale_by_option": {
+        "r1": "Indicated.",
+        "r2": "Indicated.",
+        "r3": "Contraindicated: throw rugs are a tripping hazard.",
+        "r4": "Indicated."
+      },
+      "teaching_point": "Remove hazards; keep help close.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0245",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fall prevention",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The nurse finds a client at high fall risk walking to the bathroom alone, saying there was no time to ring. What is the best plan going forward?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Apply restraints at night"
+          },
+          {
+            "id": "o2",
+            "text": "Tell the client to hold it until staff arrive"
+          },
+          {
+            "id": "o3",
+            "text": "Set a regular toileting schedule and round on the client frequently"
+          },
+          {
+            "id": "o4",
+            "text": "Remove the call light"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Anticipating needs with routine toileting and rounding prevents unassisted trips.",
+      "rationale_by_option": {
+        "o1": "Restraints are a last resort.",
+        "o2": "Not realistic or safe.",
+        "o3": "Correct. Frequent toileting and intentional rounding anticipate needs.",
+        "o4": "Removes access to help."
+      },
+      "teaching_point": "Anticipate toileting needs.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        },
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.7 Restraints",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-7-restraints/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0246",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fall prevention",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which tool is commonly used to identify clients at high risk for falls?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "The Glasgow Coma Scale"
+          },
+          {
+            "id": "o2",
+            "text": "The Braden Scale"
+          },
+          {
+            "id": "o3",
+            "text": "The APGAR score"
+          },
+          {
+            "id": "o4",
+            "text": "The Morse Fall Scale"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Common fall assessment tools include the Morse Fall Scale, the Hendrich II Fall Risk Model and the Hester Davis Scale.",
+      "rationale_by_option": {
+        "o1": "Measures level of consciousness.",
+        "o2": "Measures pressure injury risk.",
+        "o3": "Used for newborns.",
+        "o4": "Correct."
+      },
+      "teaching_point": "Know the fall risk tools.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0247",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fall prevention",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "Which statement about fall risk in hospitals is accurate?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "All hospitalized clients are at risk for falls, some more than others"
+          },
+          {
+            "id": "o2",
+            "text": "Only older clients are at risk"
+          },
+          {
+            "id": "o3",
+            "text": "Clients with call lights never fall"
+          },
+          {
+            "id": "o4",
+            "text": "Falls are rarely serious"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "All hospitalized clients are at risk for falls, so universal precautions apply to everyone.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "All hospitalized clients are at some risk.",
+        "o3": "Not true.",
+        "o4": "Falls can cause serious injury and death."
+      },
+      "teaching_point": "Universal precautions for everyone.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0248",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fire safety",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The nurse discovers a small fire in a client's room. The client is in bed in the room. What should the nurse do first?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Pull the alarm before anything else"
+          },
+          {
+            "id": "o2",
+            "text": "Rescue the client from immediate danger"
+          },
+          {
+            "id": "o3",
+            "text": "Try to put out the fire with an extinguisher"
+          },
+          {
+            "id": "o4",
+            "text": "Close the door with the client inside"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "R.A.C.E.: Rescue, Alarm, Contain, Extinguish. The order can vary, but people in immediate danger are rescued.",
+      "rationale_by_option": {
+        "o1": "Rescue of people in immediate danger comes first when they are in danger.",
+        "o2": "Correct. In R.A.C.E., rescue persons in immediate danger.",
+        "o3": "Extinguish only after rescue, alarm and containment.",
+        "o4": "Never leave the client in danger."
+      },
+      "teaching_point": "Rescue people in immediate danger.",
+      "references": [
+        {
+          "source": "Ohio Department of Commerce, Fire Safety for Healthcare Employees (R.A.C.E.)",
+          "detail": "Rescue, Alarm, Contain, Extinguish",
+          "url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/documents/fire_RACE.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0249",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fire safety",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "After moving everyone out of a room where a fire started, what should the nurse do to contain the fire?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Open the windows"
+          },
+          {
+            "id": "o2",
+            "text": "Prop the door open for firefighters"
+          },
+          {
+            "id": "o3",
+            "text": "Close the door to the room"
+          },
+          {
+            "id": "o4",
+            "text": "Turn on fans"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Contain means closing all doors in the fire area once everyone is out.",
+      "rationale_by_option": {
+        "o1": "Not the containment step.",
+        "o2": "Doors should be closed.",
+        "o3": "Correct. Closing doors contains fire and smoke.",
+        "o4": "Spreads smoke."
+      },
+      "teaching_point": "Contain = close doors.",
+      "references": [
+        {
+          "source": "Ohio Department of Commerce, Fire Safety for Healthcare Employees (R.A.C.E.)",
+          "detail": "Rescue, Alarm, Contain, Extinguish",
+          "url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/documents/fire_RACE.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0250",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fire safety",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "dropdown_cloze",
+      "is_trend": false,
+      "stem": "Complete the fire response acronym.",
+      "instructions": "Choose the option that completes each blank.",
+      "exhibit_refs": [],
+      "layout": {
+        "text": "R.A.C.E. stands for Rescue, {s1}, {s2}, and Extinguish.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "Alarm"
+            },
+            {
+              "id": "a2",
+              "text": "Assess"
+            },
+            {
+              "id": "a3",
+              "text": "Avoid"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "Contain"
+            },
+            {
+              "id": "b2",
+              "text": "Call"
+            },
+            {
+              "id": "b3",
+              "text": "Clear"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "slot",
+      "max_points": 2,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "R.A.C.E.: Rescue, Alarm, Contain, Extinguish.",
+      "rationale_by_option": {
+        "a1": "Correct.",
+        "a2": "Not part of RACE.",
+        "a3": "Not part of RACE.",
+        "b1": "Correct.",
+        "b2": "Calling is part of Alarm.",
+        "b3": "Not part of RACE."
+      },
+      "teaching_point": "Know RACE.",
+      "references": [
+        {
+          "source": "Ohio Department of Commerce, Fire Safety for Healthcare Employees (R.A.C.E.)",
+          "detail": "Rescue, Alarm, Contain, Extinguish",
+          "url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/documents/fire_RACE.pdf"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0251",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Transport",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client on Contact Precautions must go to physical therapy. What should the nurse do before transport?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Leave infected areas uncovered so staff can see them"
+          },
+          {
+            "id": "o2",
+            "text": "Wear the same contaminated gown through the hallways"
+          },
+          {
+            "id": "o3",
+            "text": "Cancel all transport"
+          },
+          {
+            "id": "o4",
+            "text": "Cover infected areas, remove contaminated PPE and perform hand hygiene, then put on clean PPE at the destination"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "For Contact Precautions transport: cover infected areas, remove contaminated PPE, perform hand hygiene and put on clean PPE at the destination.",
+      "rationale_by_option": {
+        "o1": "Infected or colonized areas should be covered.",
+        "o2": "Contaminated PPE is removed before transport.",
+        "o3": "Medically necessary transport is allowed.",
+        "o4": "Correct."
+      },
+      "teaching_point": "Cover, clean hands, fresh PPE.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0252",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Droplet Precautions",
+      "difficulty": 2,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client on Droplet Precautions needs to leave the room for a test. What should the client do?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Wear a mask and follow cough etiquette"
+          },
+          {
+            "id": "o2",
+            "text": "Wear an N95 respirator"
+          },
+          {
+            "id": "o3",
+            "text": "Nothing, since staff wear masks"
+          },
+          {
+            "id": "o4",
+            "text": "Wear gloves"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "When a client on droplet precautions leaves the room, the client wears a mask and follows respiratory hygiene and cough etiquette.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Not required for the client.",
+        "o3": "The client should be masked.",
+        "o4": "Gloves do not contain droplets."
+      },
+      "teaching_point": "Mask the client outside the room.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0253",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Airborne Precautions",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A susceptible staff member had unprotected exposure to a client with measles. What does CDC recommend?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "No action is needed"
+          },
+          {
+            "id": "o2",
+            "text": "Immunize susceptible contacts as soon as possible after the exposure, following facility policy"
+          },
+          {
+            "id": "o3",
+            "text": "Wait to see if a rash appears before any action"
+          },
+          {
+            "id": "o4",
+            "text": "Have the staff member care only for measles clients"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "CDC says to immunize susceptible people as soon as possible after unprotected contact with measles, varicella or smallpox.",
+      "rationale_by_option": {
+        "o1": "Exposure needs follow-up.",
+        "o2": "Correct.",
+        "o3": "Delay reduces protection.",
+        "o4": "Not appropriate for a susceptible person."
+      },
+      "teaching_point": "Immunize contacts soon after exposure.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0254",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Contact Precautions",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "In a long-term care facility, how is room placement decided for a resident on Contact Precautions?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Always a private room, no exceptions"
+          },
+          {
+            "id": "o2",
+            "text": "Always the same room as another resident with the same infection, regardless of other risks"
+          },
+          {
+            "id": "o3",
+            "text": "By balancing the infection risk to other residents in the room"
+          },
+          {
+            "id": "o4",
+            "text": "Placement does not matter"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o3"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "In long-term and residential settings, room placement for Contact Precautions balances the risks to other residents.",
+      "rationale_by_option": {
+        "o1": "Long-term care balances risks.",
+        "o2": "Decisions weigh risks case by case.",
+        "o3": "Correct.",
+        "o4": "Placement matters."
+      },
+      "teaching_point": "Long-term care weighs placement risks.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0255",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 4,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "When are hand mitts considered a restraint?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Whenever they are used"
+          },
+          {
+            "id": "o2",
+            "text": "Only when the client asks for them"
+          },
+          {
+            "id": "o3",
+            "text": "Never"
+          },
+          {
+            "id": "o4",
+            "text": "When they are pinned to the bed or so tight or bulky that hand use is greatly reduced"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o4"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Hand mitts are a restraint if pinned to the bed, so tight the hand is immobilized, so bulky that hand use is greatly reduced, or not easily removable by the client.",
+      "rationale_by_option": {
+        "o1": "Not always.",
+        "o2": "Not the rule.",
+        "o3": "They can be a restraint.",
+        "o4": "Correct."
+      },
+      "teaching_point": "How a device is used decides if it is a restraint.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.7 Restraints",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-7-restraints/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0256",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fall prevention",
+      "difficulty": 1,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client in a wheelchair is waiting in the hall for a test. Which action prevents a fall?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Lock the wheelchair wheels while it is stationary"
+          },
+          {
+            "id": "o2",
+            "text": "Leave the wheels unlocked so the client can move freely"
+          },
+          {
+            "id": "o3",
+            "text": "Remove the footrests and leave the client"
+          },
+          {
+            "id": "o4",
+            "text": "Tilt the chair backward"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Keep wheelchair wheels locked when stationary.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Unlocked wheels can roll during standing.",
+        "o3": "Not a fall-prevention step on its own.",
+        "o4": "Not appropriate."
+      },
+      "teaching_point": "Lock the wheels.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0257",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Restraints",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "A client has a medical (nonviolent) restraint. How often is a new order needed according to Open RN?",
+      "instructions": "",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Once per admission"
+          },
+          {
+            "id": "o2",
+            "text": "Every 24 hours"
+          },
+          {
+            "id": "o3",
+            "text": "Every week"
+          },
+          {
+            "id": "o4",
+            "text": "Never, once ordered"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Medical restraints need a new order every 24 hours and can never be PRN orders.",
+      "rationale_by_option": {
+        "o1": "Not often enough.",
+        "o2": "Correct. Medical restraints need a new order every 24 hours and can never be PRN.",
+        "o3": "Not often enough.",
+        "o4": "Orders must be renewed."
+      },
+      "teaching_point": "Medical restraint: new order every 24 hours.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.7 Restraints",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-7-restraints/"
+        }
+      ],
+      "number_sources": [
+        {
+          "value": "24 hours",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0258",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Safety",
+      "subtopic": "Fall prevention",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "Highlight the findings that the nurse should recognize as answers to fall-risk screening questions.",
+      "instructions": "Click to highlight the findings.",
+      "exhibit_refs": [],
+      "layout": {
+        "segments": [
+          {
+            "text": "Admission note:"
+          },
+          {
+            "id": "h1",
+            "text": "Fell at home last month."
+          },
+          {
+            "id": "h2",
+            "text": "Says she feels unsteady when walking."
+          },
+          {
+            "id": "h3",
+            "text": "Prefers tea with breakfast."
+          },
+          {
+            "id": "h4",
+            "text": "Worries about falling again."
+          },
+          {
+            "id": "h5",
+            "text": "Enjoys reading."
+          },
+          {
+            "id": "h6",
+            "text": "Has two grandchildren."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h1",
+          "h2",
+          "h4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Open RN lists three screening questions: feeling unsteady when standing or walking, worries about falling, and a fall in the past year.",
+      "rationale_by_option": {
+        "h1": "Correct. A fall in the past year.",
+        "h2": "Correct. Feeling unsteady when standing or walking.",
+        "h3": "Not relevant.",
+        "h4": "Correct. Worry about falling.",
+        "h5": "Not relevant.",
+        "h6": "Not relevant."
+      },
+      "teaching_point": "A yes to any screening question means further fall assessment.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-0259",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Infection prevention",
+      "subtopic": "Precaution types",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "select_n",
+      "is_trend": false,
+      "stem": "Which 2 actions are correct?",
+      "instructions": "Select 2.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Put on a gown and gloves at room entry for a client with norovirus"
+          },
+          {
+            "id": "o2",
+            "text": "Put on an N95 respirator for a client with influenza"
+          },
+          {
+            "id": "o3",
+            "text": "Put on a mask at room entry for a client with pertussis"
+          },
+          {
+            "id": "o4",
+            "text": "Wear a surgical mask for a client with TB"
+          },
+          {
+            "id": "o5",
+            "text": "Skip gloves for a client with C. diff when hands are clean"
+          },
+          {
+            "id": "o6",
+            "text": "Share an uncleaned stethoscope between two contact-precaution rooms"
+          }
+        ],
+        "select": 2
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o3"
+        ]
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "option",
+      "max_points": 2,
+      "ui_constraints": {
+        "select": 2
+      },
+      "rationale_overall": "Match PPE to the precaution: contact needs gown and gloves, droplet needs a mask, airborne needs a fit-tested N95.",
+      "rationale_by_option": {
+        "o1": "Correct. Contact precautions.",
+        "o2": "Influenza needs droplet precautions, a mask.",
+        "o3": "Correct. Droplet precautions.",
+        "o4": "TB needs a fit-tested N95.",
+        "o5": "Gloves are always worn for C. diff.",
+        "o6": "Shared equipment must be cleaned and disinfected."
+      },
+      "teaching_point": "Match PPE to the precaution.",
+      "references": [
+        {
+          "source": "CDC, Transmission-Based Precautions (Guideline for Isolation Precautions, 2007)",
+          "detail": "Contact, Droplet and Airborne Precautions",
+          "url": "https://www.cdc.gov/infection-control/hcp/basics/transmission-based-precautions.html"
+        },
+        {
+          "source": "MedlinePlus (NIH), Isolation precautions",
+          "detail": "Which germs need airborne, droplet and contact precautions",
+          "url": "https://medlineplus.gov/ency/patientinstructions/000446.htm"
+        },
+        {
+          "source": "CDC, What You Should Know about Hand Hygiene",
+          "detail": "C. difficile: gloves always; soap and water after glove removal during outbreaks",
+          "url": "https://cdc.gov/patient-safety/stories/what-you-should-know-about-hand-hygiene.html"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
+      "item_id": "RN-0260",
+      "exam": "RN",
+      "case_id": null,
+      "case_step": null,
+      "ncjmm_function": null,
+      "client_need": "SIPC",
+      "integrated_process": [
+        "Nursing Process"
+      ],
+      "topic": "Safety",
+      "subtopic": "Safety review",
+      "difficulty": 3,
+      "bloom_level": "apply",
+      "item_type": "select_n",
+      "is_trend": false,
+      "stem": "Which 2 actions follow safety and infection prevention rules?",
+      "instructions": "Select 2.",
+      "exhibit_refs": [],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Recap the needle after giving an injection"
+          },
+          {
+            "id": "o2",
+            "text": "Place the sharps container near the point of use"
+          },
+          {
+            "id": "o3",
+            "text": "Use alcohol-based sanitizer when hands are visibly soiled"
+          },
+          {
+            "id": "o4",
+            "text": "Remove the respirator after leaving an airborne isolation room"
+          },
+          {
+            "id": "o5",
+            "text": "Use a PRN restraint order"
+          },
+          {
+            "id": "o6",
+            "text": "Keep throw rugs by the bed"
+          }
+        ],
+        "select": 2
+      },
+      "key": {
+        "correct": [
+          "o2",
+          "o4"
+        ]
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "option",
+      "max_points": 2,
+      "ui_constraints": {
+        "select": 2
+      },
+      "rationale_overall": "Sharps containers near the point of use and removing a respirator outside the room are correct practices.",
+      "rationale_by_option": {
+        "o1": "Never recap.",
+        "o2": "Correct.",
+        "o3": "Visibly soiled hands need soap and water.",
+        "o4": "Correct.",
+        "o5": "Restraint orders are never PRN.",
+        "o6": "Throw rugs are a hazard."
+      },
+      "teaching_point": "Know the core safety rules.",
+      "references": [
+        {
+          "source": "OSHA Hospitals eTool, Needlestick/Sharps Injuries",
+          "detail": "Sharps containers and disposal requirements",
+          "url": "https://www.osha.gov/etools/hospitals/patient-care-unit/needlestick-sharps-injuries"
+        },
+        {
+          "source": "CDC, Sequence for Putting On and Removing PPE (CS250672-E)",
+          "detail": "Donning and doffing sequence",
+          "url": "https://www.cdc.gov/infection-control/media/pdfs/Toolkits-PPE-Sequence-P.pdf"
+        },
+        {
+          "source": "CDC, Clean Hands Count for Healthcare Providers",
+          "detail": "Alcohol-based hand sanitizer vs soap and water; C. difficile",
+          "url": "https://www.cdc.gov/handhygiene/providers/"
+        },
+        {
+          "source": "42 CFR 482.13(e), CMS Conditions of Participation: restraint or seclusion",
+          "detail": "Purpose, orders, time limits, face-to-face evaluation",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-B/section-482.13"
+        },
+        {
+          "source": "Open RN, Nursing Fundamentals 2e (WisTech Open)",
+          "detail": "5.6 Preventing Falls",
+          "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/5-6-preventing-falls/"
+        }
+      ],
+      "number_sources": [],
+      "status": "fact_checked",
+      "author_id": "claude",
+      "checked_by": "Muse",
+      "checked_date": "2026-12-13",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "CDC_ISOLATION"
+      ]
+    },
+    {
       "item_id": "RN-CS-001-1",
       "exam": "RN",
       "case_id": "RN-CS-001",
