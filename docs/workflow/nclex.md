@@ -373,6 +373,24 @@ every option, the teaching point and the sources). Set 1 covers `mc`, `sata`, `s
 - Tests: `scripts/test_ngn_preview_browser.cjs` (browser regressions) answers every sample by mouse and
   keyboard and checks the answer rules, scores, rationales, locking, control names and a 360px phone width.
 
+#### Case study player (#1568)
+
+`site/src/ngn-case.js` plays one case: `PTL_NGN_CASE.mount(el, caseStudy, items, {onDone})`.
+
+- Layout: the client record on the left and the item on the right, each scrolling on its own from 900px up;
+  stacked (record first) on smaller screens. A progress row names the six clinical judgment steps.
+- The record shows only the tabs the current item's `exhibit_refs` names, at the version it names, in the
+  order the tabs first appear in the case. A tab that is new since the step before, or at a later version,
+  gets a visible New marker, opens first and is announced ("New information in the client record: ...").
+  When nothing is new, the tab the user had open stays open.
+- Keyboard: the tab bar is one Tab stop; arrow keys, Home and End move between tabs and show them. The panel
+  is focusable for scrolling. After Next item, focus moves to the new step's heading.
+- Practice mode: Check answer (gated by the item's answer rule), then Next item; after step 6, See results
+  shows a table of points per step and the total.
+- Pages load it with `data-ngn-case` in the body (it needs `data-ngn` too, which loads the item screens).
+- Preview: the sample case `RN-CS-901` in `site/content/ngn_preview.json` (`case` and `case_items`), checked
+  at build with the case and link checks. Test: `scripts/test_ngn_case_browser.cjs` plays all six steps.
+
 #### Case studies
 
 `case_id`, `exam`, `title`, `setting`, `client_summary`, `client_need_tags`, `references`, `status`,

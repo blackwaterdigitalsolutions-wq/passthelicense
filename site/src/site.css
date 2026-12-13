@@ -1813,3 +1813,41 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .ngn-feedback .ngn-why li.key b{color:var(--ok)}
 .ngn-feedback .ngn-why li.miss b{color:var(--bad)}
 .ngn-matrix td .ngn-tag{display:block;padding:0;margin-top:2px;font-size:12px}
+/* NCLEX case study player (#1568): client record left, item right, each scrolling on its own; stacked on phones. */
+.ngn-case-intro{margin:34px 0 12px}
+.ngn-case{border:2px solid var(--line);border-radius:14px;padding:18px;background:var(--paper);margin-bottom:28px}
+.ngn-case-title{font-size:20px;margin:0 0 4px}
+.ngn-case-meta{color:var(--muted);margin:0 0 12px}
+.ngn-steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 14px;padding:0;counter-reset:ngnstep}
+.ngn-steps li{counter-increment:ngnstep;font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted)}
+.ngn-steps li::before{content:counter(ngnstep) ". "}
+.ngn-steps li.done{background:var(--wash);color:var(--ink)}
+.ngn-steps li.current{background:var(--navy);border-color:var(--navy);color:var(--on-navy);font-weight:700}
+.ngn-split{display:grid;gap:18px}
+.ngn-record,.ngn-pane{min-width:0}
+.ngn-record{border:1px solid var(--line-strong);border-radius:10px;background:var(--wash);padding:10px}
+.ngn-record-h{font-size:15px;margin:2px 4px 8px}
+.ngn-tabs{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;padding-top:2px;border-bottom:2px solid var(--line-strong)}
+.ngn-tab{flex:none;white-space:nowrap}
+.ngn-tab{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:transparent;border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0;padding:7px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ngn-tab[aria-selected="true"]{background:var(--paper);border-color:var(--line-strong);margin-bottom:-2px;border-bottom:2px solid var(--paper)}
+.ngn-tab:focus-visible{outline:3px solid var(--link);outline-offset:1px}
+.ngn-new{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--hl);color:#141b3d;border:1px solid #141b3d;border-radius:4px;padding:0 5px}
+.ngn-panel{background:var(--paper);padding:12px;border:1px solid var(--line-strong);border-top:0;border-radius:0 0 8px 8px}
+.ngn-panel:focus-visible{outline:3px solid var(--link)}
+.ngn-entry{margin:0 0 12px}
+.ngn-entry:last-child{margin-bottom:0}
+.ngn-time{font-weight:700;margin:0 0 2px;font-size:14px}
+.ngn-etext{margin:0;font-size:15px;line-height:1.5}
+.ngn-rtable{border-collapse:collapse;width:100%;font-size:14px}
+.ngn-rtable th,.ngn-rtable td{border:1px solid var(--line-strong);padding:6px 8px;text-align:left;white-space:nowrap}
+.ngn-rtable thead th{background:var(--wash)}
+.ngn-stephead{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
+.ngn-stephead:focus{outline:none}
+.ngn-results{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}
+.ngn-results:focus{outline:none}
+.ngn-total{font-weight:700}
+@media (min-width:900px){
+  .ngn-split{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+  .ngn-record,.ngn-pane{max-height:78vh;overflow:auto;position:sticky;top:90px}
+}

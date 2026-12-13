@@ -839,6 +839,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/glossary.js"></script>\n'
     if 'data-ngn' in body:  # NCLEX item screens (#1565): the scoring library, then the renderer
         qjs += f'<script defer src="{p}assets/ngn-score.js"></script>\n<script defer src="{p}assets/ngn-render.js"></script>\n'
+        if 'data-ngn-case' in body:  # case study player (#1568)
+            qjs += f'<script defer src="{p}assets/ngn-case.js"></script>\n'
     if 'data-flashcards' in body:  # study tool (issue #466); its card data loads from the tool itself
         qjs += f'<script defer src="{p}assets/flashcards.js"></script>\n'
     if 'data-quiz' in body:  # flashcard terms in explanations and a flashcards line on the results (issue #468), live exams only
@@ -3498,7 +3500,8 @@ FILES['resources.html'] = page('resources.html', 'Recommended Licensing Exam Cou
     'Courses we recommend for insurance and securities licensing exams, with a plain-language affiliate disclosure.',
     _res_body, '', [crumb_schema([('resources.html', 'Recommended courses')])], noindex='resources.html' in HIDDEN_PAGES)
 
-# NCLEX item screen preview (#1565): the sample items in site/content/ngn_preview.json, one practice card each.
+# NCLEX item screen preview (#1565, #1568): the sample items in site/content/ngn_preview.json, one practice card
+# each, then the sample case study in the case player.
 # Hidden (noindex, out of the sitemap, unlinked, no ads) until the NCLEX section (#1604) replaces it.
 NGN_PREVIEW = 'ngn-preview.html'
 HIDDEN_PAGES.add(NGN_PREVIEW)
@@ -3507,15 +3510,21 @@ with open(os.path.join(CONTENT, 'ngn_preview.json'), encoding='utf-8') as _fh:
 for _it in _ngn_prev['items']:
     _errs = ngn_items.check_item(_it)[0] + ngn_items.check_numbers(_it)
     if _errs: raise SystemExit('ngn_preview.json: ' + '; '.join(_errs))
-_ngn_json = json.dumps({'items': _ngn_prev['items']}, ensure_ascii=True, separators=(',', ':')).replace('</', '<\\/')
-_ngn_body = ('<div class="wrap single-column"><div class="page-head">' + crumbs('', [(None, 'NCLEX item preview')]) +
+_errs = ngn_items.check_case(_ngn_prev['case']) + ngn_items.check_links(_ngn_prev['case_items'], [_ngn_prev['case']])
+for _it in _ngn_prev['case_items']: _errs += ngn_items.check_item(_it)[0]
+if _errs: raise SystemExit('ngn_preview.json case: ' + '; '.join(_errs))
+_ngn_json = json.dumps({k: _ngn_prev[k] for k in ('items', 'case', 'case_items')}, ensure_ascii=True,
+                       separators=(',', ':')).replace('</', '<\\/')
+_ngn_body = ('<div class="wrap"><div class="single-column"><div class="page-head">' + crumbs('', [(None, 'NCLEX item preview')]) +
     '<h1>NCLEX item screen preview</h1>'
     '<p class="lede">Sample items for checking the NCLEX item screens. They are not exam content and are not in '
     'the question bank. Answer an item, then choose Check answer to see the score and rationales.</p></div>'
-    '<div class="ngn-list" data-ngn="ngn-preview-data"></div>'
+    '<div class="ngn-list" data-ngn="ngn-preview-data"></div></div>'
+    '<h2 class="ngn-case-intro">Case study player</h2>'
+    '<div class="ngn-case-host" data-ngn-case="ngn-preview-data"></div>'
     f'<script type="application/json" id="ngn-preview-data">{_ngn_json}</script></div>')
 FILES[NGN_PREVIEW] = page(NGN_PREVIEW, 'NCLEX Item Screen Preview | Pass the License',
-    'Sample items for checking the NCLEX item screens: multiple choice, SATA, matrix, drop-down and highlight items.',
+    'Sample items for checking the NCLEX item screens and the case study player: SATA, matrix, drop-down and more.',
     _ngn_body, '', None, noindex=True)
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
@@ -3572,7 +3581,7 @@ with open(os.path.join(SRC, 'guides-hub.js'), encoding='utf-8') as _fh:  # guide
     _gh_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'guides-hub.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_gh_src))
-for _ngn_js in ('ngn-score.js', 'ngn-render.js'):  # NCLEX scoring library (#1564) and item screens (#1565)
+for _ngn_js in ('ngn-score.js', 'ngn-render.js', 'ngn-case.js'):  # NCLEX scoring (#1564), screens (#1565), cases (#1568)
     with open(os.path.join(SRC, _ngn_js), encoding='utf-8') as _fh:
         _ngn_src = _fh.read()
     with open(os.path.join(DIST, 'assets', _ngn_js), 'w', encoding='utf-8') as _fh:

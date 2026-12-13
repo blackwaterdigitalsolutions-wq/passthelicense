@@ -1,5 +1,5 @@
 {
- "note": "Sample items for the hidden NCLEX screen preview page (#1565). Not exam content, not in the bank.",
+ "note": "Sample items and one sample case study for the hidden NCLEX screen preview page (#1565, #1568). Not exam content, not in the bank.",
  "items": [
   {
    "item_id": "RN-9901",
@@ -885,6 +885,970 @@
      "source": "OpenStax, Fundamentals of Nursing",
      "detail": "safety and oxygenation chapters",
      "url": "https://openstax.org/details/books/fundamentals-nursing"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  }
+ ],
+ "case": {
+  "case_id": "RN-CS-901",
+  "exam": "RN",
+  "title": "Sample case: low blood glucose during pneumonia care",
+  "setting": "Medical-surgical unit",
+  "client_summary": "A 68-year-old client with type 1 diabetes, admitted yesterday with pneumonia.",
+  "client_need_tags": [
+   "PPT",
+   "PA"
+  ],
+  "tabs": [
+   {
+    "tab": "Nurses' Notes",
+    "version": 1,
+    "entries": [
+     {
+      "time": "0800",
+      "text": "Admitted yesterday with right lower lobe pneumonia. History of type 1 diabetes. Alert and oriented. Crackles in the right lower lobe. IV antibiotic infusing. Insulin lispro given at 0730 per orders."
+     }
+    ]
+   },
+   {
+    "tab": "Nurses' Notes",
+    "version": 2,
+    "entries": [
+     {
+      "time": "0800",
+      "text": "Admitted yesterday with right lower lobe pneumonia. History of type 1 diabetes. Alert and oriented. Crackles in the right lower lobe. IV antibiotic infusing. Insulin lispro given at 0730 per orders."
+     },
+     {
+      "time": "1100",
+      "text": "Client reports feeling shaky. Skin cool and sweaty. Answers questions slowly and is unsure of the date. Ate a few bites of breakfast. Crackles in the right lower lobe, unchanged. Pain 2 of 10. IV site clean and dry."
+     }
+    ]
+   },
+   {
+    "tab": "Nurses' Notes",
+    "version": 3,
+    "entries": [
+     {
+      "time": "0800",
+      "text": "Admitted yesterday with right lower lobe pneumonia. History of type 1 diabetes. Alert and oriented. Crackles in the right lower lobe. IV antibiotic infusing. Insulin lispro given at 0730 per orders."
+     },
+     {
+      "time": "1100",
+      "text": "Client reports feeling shaky. Skin cool and sweaty. Answers questions slowly and is unsure of the date. Ate a few bites of breakfast. Crackles in the right lower lobe, unchanged. Pain 2 of 10. IV site clean and dry."
+     },
+     {
+      "time": "1130",
+      "text": "Drank juice per protocol at 1105. Now alert and oriented. Skin dry. Says the shakiness is gone. Crackles in the right lower lobe, unchanged."
+     }
+    ]
+   },
+   {
+    "tab": "Vital Signs",
+    "version": 1,
+    "entries": [
+     {
+      "table": {
+       "columns": [
+        "Time",
+        "Temp",
+        "Pulse",
+        "Resp",
+        "BP",
+        "SpO2"
+       ],
+       "rows": [
+        [
+         "0800",
+         "100.6 F",
+         "92/min",
+         "20/min",
+         "128/76 mm Hg",
+         "95% on 2 L/min"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "tab": "Vital Signs",
+    "version": 2,
+    "entries": [
+     {
+      "table": {
+       "columns": [
+        "Time",
+        "Temp",
+        "Pulse",
+        "Resp",
+        "BP",
+        "SpO2"
+       ],
+       "rows": [
+        [
+         "0800",
+         "100.6 F",
+         "92/min",
+         "20/min",
+         "128/76 mm Hg",
+         "95% on 2 L/min"
+        ],
+        [
+         "1100",
+         "100.2 F",
+         "112/min",
+         "22/min",
+         "134/80 mm Hg",
+         "95% on 2 L/min"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "tab": "Vital Signs",
+    "version": 3,
+    "entries": [
+     {
+      "table": {
+       "columns": [
+        "Time",
+        "Temp",
+        "Pulse",
+        "Resp",
+        "BP",
+        "SpO2"
+       ],
+       "rows": [
+        [
+         "0800",
+         "100.6 F",
+         "92/min",
+         "20/min",
+         "128/76 mm Hg",
+         "95% on 2 L/min"
+        ],
+        [
+         "1100",
+         "100.2 F",
+         "112/min",
+         "22/min",
+         "134/80 mm Hg",
+         "95% on 2 L/min"
+        ],
+        [
+         "1130",
+         "100.0 F",
+         "90/min",
+         "20/min",
+         "126/76 mm Hg",
+         "96% on 2 L/min"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "tab": "Laboratory Results",
+    "version": 1,
+    "entries": [
+     {
+      "table": {
+       "columns": [
+        "Time",
+        "Test",
+        "Result"
+       ],
+       "rows": [
+        [
+         "0600",
+         "WBC",
+         "14,000/microL"
+        ],
+        [
+         "0600",
+         "Glucose (serum)",
+         "138 mg/dL"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "tab": "Laboratory Results",
+    "version": 2,
+    "entries": [
+     {
+      "table": {
+       "columns": [
+        "Time",
+        "Test",
+        "Result"
+       ],
+       "rows": [
+        [
+         "0600",
+         "WBC",
+         "14,000/microL"
+        ],
+        [
+         "0600",
+         "Glucose (serum)",
+         "138 mg/dL"
+        ],
+        [
+         "1100",
+         "Glucose (fingerstick)",
+         "52 mg/dL"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "tab": "Laboratory Results",
+    "version": 3,
+    "entries": [
+     {
+      "table": {
+       "columns": [
+        "Time",
+        "Test",
+        "Result"
+       ],
+       "rows": [
+        [
+         "0600",
+         "WBC",
+         "14,000/microL"
+        ],
+        [
+         "0600",
+         "Glucose (serum)",
+         "138 mg/dL"
+        ],
+        [
+         "1100",
+         "Glucose (fingerstick)",
+         "52 mg/dL"
+        ],
+        [
+         "1125",
+         "Glucose (fingerstick)",
+         "112 mg/dL"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "tab": "Orders",
+    "version": 1,
+    "entries": [
+     {
+      "text": "Insulin lispro before meals per sliding scale. Ceftriaxone IV daily. Oxygen by nasal cannula to keep SpO2 at 92% or above. Hypoglycemia protocol: if glucose is below 70 mg/dL and the client can swallow, give 15 g of fast-acting carbohydrate and recheck glucose in 15 minutes; repeat until glucose is 70 mg/dL or above, then give a snack or meal."
+     }
+    ]
+   }
+  ],
+  "item_ids": [
+   "RN-CS-901-1",
+   "RN-CS-901-2",
+   "RN-CS-901-3",
+   "RN-CS-901-4",
+   "RN-CS-901-5",
+   "RN-CS-901-6"
+  ],
+  "references": [
+   {
+    "source": "OpenStax, Medical-Surgical Nursing",
+    "detail": "endocrine chapter: hypoglycemia",
+    "url": "https://openstax.org/details/books/medical-surgical-nursing"
+   },
+   {
+    "source": "American Diabetes Association, Standards of Care in Diabetes",
+    "detail": "Section 16, Diabetes Care in the Hospital (2026)",
+    "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+   }
+  ],
+  "status": "draft",
+  "author_id": "claude",
+  "checked_by": "",
+  "checked_date": "",
+  "guideline_flags": []
+ },
+ "case_items": [
+  {
+   "item_id": "RN-CS-901-1",
+   "exam": "RN",
+   "case_id": "RN-CS-901",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetes",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "Review the 1100 nurses' note. Highlight the findings that require follow-up.",
+   "instructions": "Click or tap the findings to highlight them.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "1100:"
+     },
+     {
+      "id": "h1",
+      "text": "Client reports feeling shaky."
+     },
+     {
+      "id": "h2",
+      "text": "Skin cool and sweaty."
+     },
+     {
+      "id": "h3",
+      "text": "Answers questions slowly and is unsure of the date."
+     },
+     {
+      "id": "h4",
+      "text": "Ate a few bites of breakfast."
+     },
+     {
+      "id": "h5",
+      "text": "Crackles in the right lower lobe, unchanged."
+     },
+     {
+      "id": "h6",
+      "text": "Pain 2 of 10."
+     },
+     {
+      "id": "h7",
+      "text": "IV site clean and dry."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The new findings are shakiness, sweating and confusion after mealtime insulin with little food.",
+   "rationale_by_option": {
+    "h1": "Shakiness is a new adrenergic sign.",
+    "h2": "Cool, sweaty skin is a new adrenergic sign.",
+    "h3": "New confusion is a change in mental status.",
+    "h4": "Eating little after a mealtime insulin dose leaves the insulin without food to cover it.",
+    "h5": "Crackles are expected with this pneumonia and have not changed.",
+    "h6": "Mild pain is not a new problem.",
+    "h7": "A clean, dry IV site is expected."
+   },
+   "teaching_point": "Compare each finding with the last note: what is new is what needs follow-up.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "endocrine chapter: hypoglycemia",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    },
+    {
+     "source": "American Diabetes Association, Standards of Care in Diabetes",
+     "detail": "Section 16, Diabetes Care in the Hospital (2026)",
+     "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-CS-901-2",
+   "exam": "RN",
+   "case_id": "RN-CS-901",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetes",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mr",
+   "is_trend": false,
+   "stem": "For each condition, mark the findings that are consistent with it.",
+   "instructions": "Each column has at least one answer. A finding may fit both.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Shakiness"
+     },
+     {
+      "id": "r2",
+      "text": "Cool, sweaty skin"
+     },
+     {
+      "id": "r3",
+      "text": "Confusion"
+     },
+     {
+      "id": "r4",
+      "text": "Crackles in the right lower lobe"
+     },
+     {
+      "id": "r5",
+      "text": "Temperature above normal"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Hypoglycemia"
+     },
+     {
+      "id": "c2",
+      "text": "Pneumonia"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "c1": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "c2": [
+      "r3",
+      "r4",
+      "r5"
+     ]
+    }
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "column",
+   "max_points": 6,
+   "ui_constraints": {
+    "min_per_column": 1
+   },
+   "rationale_overall": "Some findings fit more than one cause; the timing after insulin points to hypoglycemia.",
+   "rationale_by_option": {
+    "r1": "Shakiness is an adrenergic sign of hypoglycemia.",
+    "r2": "Cool, sweaty skin is an adrenergic sign of hypoglycemia.",
+    "r3": "Confusion fits both: the brain lacks glucose in hypoglycemia, and older adults with pneumonia often become confused.",
+    "r4": "Crackles come from fluid in the alveoli in pneumonia.",
+    "r5": "Fever is a response to the infection."
+   },
+   "teaching_point": "Confusion in an older adult has several causes; check glucose and oxygenation.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "endocrine chapter: hypoglycemia",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    },
+    {
+     "source": "American Diabetes Association, Standards of Care in Diabetes",
+     "detail": "Section 16, Diabetes Care in the Hospital (2026)",
+     "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-CS-901-3",
+   "exam": "RN",
+   "case_id": "RN-CS-901",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetes",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose from the drop-down lists.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is at highest risk for harm from {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "hypoglycemia"
+      },
+      {
+       "id": "a2",
+       "text": "fluid volume excess"
+      },
+      {
+       "id": "a3",
+       "text": "a pressure injury"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the low fingerstick glucose with new confusion"
+      },
+      {
+       "id": "b2",
+       "text": "the crackles in the right lower lobe"
+      },
+      {
+       "id": "b3",
+       "text": "the time spent in bed"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "The most urgent problem is the one that can cause harm soonest.",
+   "rationale_by_option": {
+    "a1": "A low glucose with confusion can progress to seizures and loss of consciousness.",
+    "a2": "Nothing in the record shows fluid overload.",
+    "a3": "Pressure injury is a slower risk than an acute low glucose.",
+    "b1": "The fingerstick result and the new confusion show the problem now.",
+    "b2": "The crackles are unchanged and come from the pneumonia.",
+    "b3": "Time in bed is not the urgent finding."
+   },
+   "teaching_point": "An acute low glucose with mental status change comes first.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "endocrine chapter: hypoglycemia",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    },
+    {
+     "source": "American Diabetes Association, Standards of Care in Diabetes",
+     "detail": "Section 16, Diabetes Care in the Hospital (2026)",
+     "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-CS-901-4",
+   "exam": "RN",
+   "case_id": "RN-CS-901",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetes",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, choose whether it is indicated for the client now.",
+   "instructions": "Choose one option in each row.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Give fast-acting carbohydrate by mouth"
+     },
+     {
+      "id": "r2",
+      "text": "Recheck the fingerstick glucose after the protocol interval"
+     },
+     {
+      "id": "r3",
+      "text": "Give the next sliding scale insulin dose now"
+     },
+     {
+      "id": "r4",
+      "text": "Have the client walk to the bathroom alone"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Not indicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Follow the hypoglycemia protocol and keep the client safe.",
+   "rationale_by_option": {
+    "r1": "The client can swallow, so the protocol calls for fast-acting carbohydrate by mouth.",
+    "r2": "The protocol requires a recheck to see whether the treatment worked.",
+    "r3": "More insulin would lower the glucose further.",
+    "r4": "A confused, shaky client is at risk for falls."
+   },
+   "teaching_point": "Treat, recheck, and keep a confused client from falling.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "endocrine chapter: hypoglycemia",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    },
+    {
+     "source": "American Diabetes Association, Standards of Care in Diabetes",
+     "detail": "Section 16, Diabetes Care in the Hospital (2026)",
+     "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-CS-901-5",
+   "exam": "RN",
+   "case_id": "RN-CS-901",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetes",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose from the drop-down lists.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The nurse should first {s1} and then {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "give juice or another fast-acting carbohydrate"
+      },
+      {
+       "id": "a2",
+       "text": "give the sliding scale insulin"
+      },
+      {
+       "id": "a3",
+       "text": "give a high-fat snack"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "recheck the glucose"
+      },
+      {
+       "id": "b2",
+       "text": "wait for the lunch tray"
+      },
+      {
+       "id": "b3",
+       "text": "start an IV fluid bolus"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Treat first, then recheck, as the protocol orders.",
+   "rationale_by_option": {
+    "a1": "Fast-acting carbohydrate raises the glucose quickly, as the protocol orders.",
+    "a2": "Insulin would lower the glucose further.",
+    "a3": "Fat slows absorption, so a high-fat snack is not the first treatment.",
+    "b1": "A recheck shows whether the glucose has come up or needs another treatment.",
+    "b2": "Waiting leaves the low glucose untreated.",
+    "b3": "The client can swallow; an IV bolus is not part of this protocol."
+   },
+   "teaching_point": "Fast sugar first; save fat and protein for after the glucose is up.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "endocrine chapter: hypoglycemia",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    },
+    {
+     "source": "American Diabetes Association, Standards of Care in Diabetes",
+     "detail": "Section 16, Diabetes Care in the Hospital (2026)",
+     "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": []
+  },
+  {
+   "item_id": "RN-CS-901-6",
+   "exam": "RN",
+   "case_id": "RN-CS-901",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetes",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which findings show that the treatment for hypoglycemia was effective?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 3
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 3
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Alert and oriented"
+     },
+     {
+      "id": "o2",
+      "text": "Skin dry"
+     },
+     {
+      "id": "o3",
+      "text": "Fingerstick glucose above the protocol threshold"
+     },
+     {
+      "id": "o4",
+      "text": "Crackles in the right lower lobe, unchanged"
+     },
+     {
+      "id": "o5",
+      "text": "Pulse lower than at 1100"
+     },
+     {
+      "id": "o6",
+      "text": "Temperature still above normal"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The low-glucose signs have resolved and the glucose is back above the threshold.",
+   "rationale_by_option": {
+    "o1": "Mental status has returned to how it was before the low glucose.",
+    "o2": "The sweating has stopped.",
+    "o3": "The repeat glucose is above the protocol threshold.",
+    "o4": "Crackles come from the pneumonia, not the glucose.",
+    "o5": "The fast pulse was part of the adrenergic response and has settled.",
+    "o6": "The fever comes from the infection."
+   },
+   "teaching_point": "Evaluate against the signs you treated, not the other problems.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing",
+     "detail": "endocrine chapter: hypoglycemia",
+     "url": "https://openstax.org/details/books/medical-surgical-nursing"
+    },
+    {
+     "source": "American Diabetes Association, Standards of Care in Diabetes",
+     "detail": "Section 16, Diabetes Care in the Hospital (2026)",
+     "url": "https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of-Care"
     }
    ],
    "number_sources": [],
