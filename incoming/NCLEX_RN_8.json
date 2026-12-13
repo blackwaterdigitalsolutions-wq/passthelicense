@@ -1,0 +1,3334 @@
+{
+ "items": [
+  {
+   "item_id": "RN-0701",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Parenteral therapy",
+   "subtopic": "Peripheral IV catheters",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is choosing a site to insert a peripheral IV catheter in an adult client. Which site follows the CDC recommendation?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A vein on the forearm"
+     },
+     {
+      "id": "o2",
+      "text": "A vein on the foot"
+     },
+     {
+      "id": "o3",
+      "text": "A vein on the lower leg"
+     },
+     {
+      "id": "o4",
+      "text": "A vein at the ankle"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "In adults, the CDC recommends using an upper-extremity site for catheter insertion.",
+   "rationale_by_option": {
+    "o1": "Correct. The CDC recommends an upper-extremity site for catheter insertion in adults.",
+    "o2": "The foot is a lower-extremity site; the CDC recommends an upper-extremity site in adults.",
+    "o3": "The lower leg is a lower-extremity site; the CDC recommends an upper-extremity site in adults.",
+    "o4": "The ankle is a lower-extremity site; the CDC recommends an upper-extremity site in adults."
+   },
+   "teaching_point": "Adults: upper-extremity site for a peripheral IV.",
+   "references": [
+    {
+     "source": "CDC, Summary of Recommendations: Guidelines for the Prevention of Intravascular Catheter-Related Infections (web page published May 15, 2024; reviewed December 4, 2026)",
+     "detail": "Hand hygiene and aseptic technique; peripheral catheters (site selection, replacement, phlebitis); skin preparation; catheter site dressings; replacement of administration sets; needleless intravascular devices; removal of unneeded catheters",
+     "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0702",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Parenteral therapy",
+   "subtopic": "Peripheral IV catheters",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's peripheral IV site is warm and tender, with redness along the vein and a cord that the nurse can feel. The IV fluid is still running. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Flush the catheter to confirm it is patent."
+     },
+     {
+      "id": "o2",
+      "text": "Remove the peripheral catheter."
+     },
+     {
+      "id": "o3",
+      "text": "Apply a fresh dressing."
+     },
+     {
+      "id": "o4",
+      "text": "Slow the infusion rate and recheck later."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The CDC recommends removing a peripheral venous catheter when the client develops signs of phlebitis: warmth, tenderness, erythema or a palpable venous cord.",
+   "rationale_by_option": {
+    "o1": "A patent catheter still needs removal; the CDC says to remove it when signs of phlebitis develop.",
+    "o2": "Correct. The CDC says to remove a peripheral venous catheter if the client develops signs of phlebitis, such as warmth, tenderness, erythema or a palpable venous cord.",
+    "o3": "A new dressing leaves the catheter in place; the CDC says to remove it when signs of phlebitis develop.",
+    "o4": "Slowing the rate leaves the catheter in place; the CDC says to remove it when signs of phlebitis develop."
+   },
+   "teaching_point": "Signs of phlebitis: remove the peripheral catheter.",
+   "references": [
+    {
+     "source": "CDC, Summary of Recommendations: Guidelines for the Prevention of Intravascular Catheter-Related Infections (web page published May 15, 2024; reviewed December 4, 2026)",
+     "detail": "Hand hygiene and aseptic technique; peripheral catheters (site selection, replacement, phlebitis); skin preparation; catheter site dressings; replacement of administration sets; needleless intravascular devices; removal of unneeded catheters",
+     "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0703",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Parenteral therapy",
+   "subtopic": "Peripheral IV catheters",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is checking a client's peripheral IV site. Which findings are signs of phlebitis listed by the CDC?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Warmth at the site"
+     },
+     {
+      "id": "o2",
+      "text": "Erythema along the vein"
+     },
+     {
+      "id": "o3",
+      "text": "Brisk blood return when the line is checked"
+     },
+     {
+      "id": "o4",
+      "text": "A palpable venous cord"
+     },
+     {
+      "id": "o5",
+      "text": "Cool, pale skin around the site"
+     },
+     {
+      "id": "o6",
+      "text": "Tenderness at the site"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The CDC lists warmth, tenderness, erythema or a palpable venous cord as signs of phlebitis, and recommends removing the peripheral catheter when they develop.",
+   "rationale_by_option": {
+    "o1": "Correct. Warmth is one of the phlebitis signs the CDC lists.",
+    "o2": "Correct. Erythema is one of the phlebitis signs the CDC lists.",
+    "o3": "Blood return is not one of the phlebitis signs the CDC lists.",
+    "o4": "Correct. A palpable venous cord is one of the phlebitis signs the CDC lists.",
+    "o5": "Cool, pale skin is not one of the phlebitis signs the CDC lists.",
+    "o6": "Correct. Tenderness is one of the phlebitis signs the CDC lists."
+   },
+   "teaching_point": "Phlebitis: warm, tender, red, palpable cord.",
+   "references": [
+    {
+     "source": "CDC, Summary of Recommendations: Guidelines for the Prevention of Intravascular Catheter-Related Infections (web page published May 15, 2024; reviewed December 4, 2026)",
+     "detail": "Hand hygiene and aseptic technique; peripheral catheters (site selection, replacement, phlebitis); skin preparation; catheter site dressings; replacement of administration sets; needleless intravascular devices; removal of unneeded catheters",
+     "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0704",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Parenteral therapy",
+   "subtopic": "Catheter site care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The transparent dressing over a client's peripheral IV catheter has come loose at one edge. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Leave it until the catheter is replaced."
+     },
+     {
+      "id": "o2",
+      "text": "Leave it until the next scheduled change."
+     },
+     {
+      "id": "o3",
+      "text": "Tape down the loose edge."
+     },
+     {
+      "id": "o4",
+      "text": "Replace the dressing now."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The CDC recommends replacing a catheter site dressing if it becomes damp, loosened or visibly soiled.",
+   "rationale_by_option": {
+    "o1": "Waiting leaves a loosened dressing in place; the CDC says to replace it.",
+    "o2": "Waiting leaves a loosened dressing in place; the CDC says to replace it.",
+    "o3": "Taping over a loose edge does not replace the dressing, which the CDC says to do once it is loosened.",
+    "o4": "Correct. The CDC says to replace the catheter site dressing if it becomes damp, loosened or visibly soiled."
+   },
+   "teaching_point": "Damp, loose or soiled dressing: replace it.",
+   "references": [
+    {
+     "source": "CDC, Summary of Recommendations: Guidelines for the Prevention of Intravascular Catheter-Related Infections (web page published May 15, 2024; reviewed December 4, 2026)",
+     "detail": "Hand hygiene and aseptic technique; peripheral catheters (site selection, replacement, phlebitis); skin preparation; catheter site dressings; replacement of administration sets; needleless intravascular devices; removal of unneeded catheters",
+     "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0705",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Parenteral therapy",
+   "subtopic": "Peripheral IV catheters",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse precepts a new graduate who is starting a peripheral IV in an adult client. For each action, indicate whether it follows the CDC recommendations.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Performs hand hygiene before palpating the insertion site."
+     },
+     {
+      "id": "r2",
+      "text": "Palpates the vein again after the antiseptic is applied."
+     },
+     {
+      "id": "r3",
+      "text": "Lets the antiseptic dry as the manufacturer directs before insertion."
+     },
+     {
+      "id": "r4",
+      "text": "Plans to replace the peripheral catheter every 24 hours as routine."
+     },
+     {
+      "id": "r5",
+      "text": "Uses a gauze dressing because the site is oozing blood."
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Follows the CDC"
+     },
+     {
+      "id": "c2",
+      "text": "Does not follow the CDC"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The CDC calls for hand hygiene before and after palpating insertion sites, no palpation after the antiseptic is applied, letting the antiseptic dry as the manufacturer directs, no routine replacement of adult peripheral catheters more often than every 72-96 hours, and a gauze dressing while a site is bleeding or oozing.",
+   "rationale_by_option": {
+    "r1": "Follows. Hand hygiene should be performed before and after palpating catheter insertion sites.",
+    "r2": "Does not follow. The insertion site should not be palpated after the antiseptic is applied.",
+    "r3": "Follows. Antiseptics should be allowed to dry according to the manufacturer's recommendation before the catheter is placed.",
+    "r4": "Does not follow. In adults there is no need to replace peripheral catheters more often than every 72-96 hours.",
+    "r5": "Follows. If the site is bleeding or oozing, the CDC says to use a gauze dressing until this is resolved."
+   },
+   "teaching_point": "Clean hands, no touching after antiseptic, let it dry.",
+   "references": [
+    {
+     "source": "CDC, Summary of Recommendations: Guidelines for the Prevention of Intravascular Catheter-Related Infections (web page published May 15, 2024; reviewed December 4, 2026)",
+     "detail": "Hand hygiene and aseptic technique; peripheral catheters (site selection, replacement, phlebitis); skin preparation; catheter site dressings; replacement of administration sets; needleless intravascular devices; removal of unneeded catheters",
+     "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "72-96 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0706",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Parenteral therapy",
+   "subtopic": "Administration sets",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client has a continuous IV infusion of 0.9% sodium chloride and is not receiving blood, blood products or fat emulsions. How often should the administration set be replaced?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "No more often than every 96 hours, but at least every 7 days"
+     },
+     {
+      "id": "o2",
+      "text": "Every 24 hours from the start of the infusion, as for all tubing"
+     },
+     {
+      "id": "o3",
+      "text": "Every 48 hours from the time the set was first hung"
+     },
+     {
+      "id": "o4",
+      "text": "Only when the peripheral catheter itself is replaced at the site"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Continuously used administration sets for clients not receiving blood, blood products or fat emulsions are replaced no more often than every 96 hours but at least every 7 days. Tubing for blood, blood products or fat emulsions is replaced within 24 hours of starting the infusion.",
+   "rationale_by_option": {
+    "o1": "Correct. For clients not receiving blood, blood products or fat emulsions, the CDC says to replace continuously used administration sets no more frequently than at 96-hour intervals, but at least every 7 days.",
+    "o2": "A 24-hour change applies to tubing used for blood, blood products or fat emulsions, not this infusion.",
+    "o3": "The CDC says not to replace these sets more often than every 96 hours.",
+    "o4": "The CDC gives a time-based interval for these sets, at least every 7 days."
+   },
+   "teaching_point": "Plain IV fluids: change sets every 96 hours to 7 days.",
+   "references": [
+    {
+     "source": "CDC, Summary of Recommendations: Guidelines for the Prevention of Intravascular Catheter-Related Infections (web page published May 15, 2024; reviewed December 4, 2026)",
+     "detail": "Hand hygiene and aseptic technique; peripheral catheters (site selection, replacement, phlebitis); skin preparation; catheter site dressings; replacement of administration sets; needleless intravascular devices; removal of unneeded catheters",
+     "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "96 hours",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "24 hours",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "7 days",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "96-hour",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "24-hour",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0707",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Parenteral therapy",
+   "subtopic": "Needleless connectors",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is about to give an IV push medication through a needleless access port on a client's IV line. What should the nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Wipe the port once with a dry sterile gauze pad."
+     },
+     {
+      "id": "o2",
+      "text": "Rinse it with sterile water."
+     },
+     {
+      "id": "o3",
+      "text": "Scrub the access port with an antiseptic."
+     },
+     {
+      "id": "o4",
+      "text": "Flush the port with saline before cleaning it."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "To minimize contamination, the CDC recommends scrubbing the access port with an appropriate antiseptic and accessing the port only with sterile devices.",
+   "rationale_by_option": {
+    "o1": "Dry gauze is not an antiseptic; the CDC calls for scrubbing with an antiseptic.",
+    "o2": "Sterile water is not an antiseptic; the CDC calls for scrubbing with an antiseptic.",
+    "o3": "Correct. The CDC says to minimize contamination risk by scrubbing the access port with an appropriate antiseptic and accessing it only with sterile devices.",
+    "o4": "Accessing an uncleaned port adds contamination risk; the CDC says to scrub it with an antiseptic."
+   },
+   "teaching_point": "Scrub the hub before every access.",
+   "references": [
+    {
+     "source": "CDC, Summary of Recommendations: Guidelines for the Prevention of Intravascular Catheter-Related Infections (web page published May 15, 2024; reviewed December 4, 2026)",
+     "detail": "Hand hygiene and aseptic technique; peripheral catheters (site selection, replacement, phlebitis); skin preparation; catheter site dressings; replacement of administration sets; needleless intravascular devices; removal of unneeded catheters",
+     "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0708",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Parenteral therapy",
+   "subtopic": "Peripheral IV catheters",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's IV antibiotic has been changed to tablets, and no other IV therapy is prescribed. The peripheral catheter was placed 2 days ago and the site looks normal. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep it in place in case it is needed later."
+     },
+     {
+      "id": "o2",
+      "text": "Ask for an order to remove the catheter."
+     },
+     {
+      "id": "o3",
+      "text": "Keep it in place until it reaches 96 hours."
+     },
+     {
+      "id": "o4",
+      "text": "Flush it each shift until the client goes home."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The CDC recommends promptly removing any intravascular catheter that is no longer essential.",
+   "rationale_by_option": {
+    "o1": "Keeping a catheter that is no longer essential goes against the CDC advice to remove it promptly.",
+    "o2": "Correct. The CDC says to promptly remove any intravascular catheter that is no longer essential.",
+    "o3": "The 72-96 hour figure is about how often to replace a catheter, not a reason to keep one that is not needed.",
+    "o4": "Flushing keeps an unneeded catheter in place; the CDC says to remove it promptly."
+   },
+   "teaching_point": "Not needed? Take it out.",
+   "references": [
+    {
+     "source": "CDC, Summary of Recommendations: Guidelines for the Prevention of Intravascular Catheter-Related Infections (web page published May 15, 2024; reviewed December 4, 2026)",
+     "detail": "Hand hygiene and aseptic technique; peripheral catheters (site selection, replacement, phlebitis); skin preparation; catheter site dressings; replacement of administration sets; needleless intravascular devices; removal of unneeded catheters",
+     "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "72-96 hour",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0709",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Parenteral therapy",
+   "subtopic": "Catheter site care",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A nurse checks peripheral IV dressings on several clients. Which 2 dressings need to be replaced now?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A dry, intact dressing on a client starting a new antibiotic"
+     },
+     {
+      "id": "o2",
+      "text": "A transparent dressing that is dry and intact on day 2"
+     },
+     {
+      "id": "o3",
+      "text": "A dry, intact dressing on a site with no redness"
+     },
+     {
+      "id": "o4",
+      "text": "A transparent dressing lifting at the edges"
+     },
+     {
+      "id": "o5",
+      "text": "A transparent dressing that is damp underneath"
+     },
+     {
+      "id": "o6",
+      "text": "A dry, intact dressing on a client going for an x-ray"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "The CDC recommends replacing a catheter site dressing if it becomes damp, loosened or visibly soiled.",
+   "rationale_by_option": {
+    "o1": "A new drug does not meet the CDC reasons for replacement.",
+    "o2": "A dry, intact dressing does not meet the CDC reasons for replacement.",
+    "o3": "A dry, intact dressing does not meet the CDC reasons for replacement.",
+    "o4": "Correct. The CDC says to replace the dressing if it becomes loosened.",
+    "o5": "Correct. The CDC says to replace the dressing if it becomes damp.",
+    "o6": "Leaving the unit does not meet the CDC reasons for replacement."
+   },
+   "teaching_point": "Replace when damp, loosened or soiled.",
+   "references": [
+    {
+     "source": "CDC, Summary of Recommendations: Guidelines for the Prevention of Intravascular Catheter-Related Infections (web page published May 15, 2024; reviewed December 4, 2026)",
+     "detail": "Hand hygiene and aseptic technique; peripheral catheters (site selection, replacement, phlebitis); skin preparation; catheter site dressings; replacement of administration sets; needleless intravascular devices; removal of unneeded catheters",
+     "url": "https://www.cdc.gov/infection-control/hcp/intravascular-catheter-related-infections/summary-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0710",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Blood products",
+   "subtopic": "Administration",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is preparing to transfuse a unit of red blood cells. Which IV solution may be infused through the same tubing?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Lactated Ringer's solution"
+     },
+     {
+      "id": "o2",
+      "text": "0.9% sodium chloride"
+     },
+     {
+      "id": "o3",
+      "text": "Dextrose 5% in 0.45% sodium chloride"
+     },
+     {
+      "id": "o4",
+      "text": "Dextrose 5% in water"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The Circular says no medications or solutions may be added to or infused through the same tubing with blood components, with the exception of 0.9% Sodium Chloride Injection USP. Lactated Ringer's and other calcium-containing solutions should never be added to or infused through the same tubing with blood components containing citrate.",
+   "rationale_by_option": {
+    "o1": "The Circular says Lactated Ringer's or other calcium-containing solutions should never be infused through the same tubing with blood components containing citrate.",
+    "o2": "Correct. The Circular names 0.9% Sodium Chloride Injection USP as the exception to the rule that no solutions may be infused through the same tubing with blood components.",
+    "o3": "This dextrose solution is not the exception the Circular names; only 0.9% sodium chloride is.",
+    "o4": "Dextrose 5% in water is not the exception the Circular names; only 0.9% sodium chloride is."
+   },
+   "teaching_point": "Blood runs with 0.9% sodium chloride only.",
+   "references": [
+    {
+     "source": "AABB, Circular of Information for the Use of Human Blood and Blood Components (dated June 2024)",
+     "detail": "General information for whole blood and all blood components: administration (identification, filters, compatible solutions, warming, 4-hour limit, observation and vital signs) and side effects and hazards (hemolytic, febrile nonhemolytic, allergic and anaphylactic reactions, TRALI, TACO)",
+     "url": "https://www.aabb.org/news-resources/resources/circular-of-information"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "0.9%",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "5%",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0711",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Blood products",
+   "subtopic": "Administration",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is about to start a transfusion of red blood cells. Which actions are correct?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Prime the tubing with lactated Ringer's solution."
+     },
+     {
+      "id": "o2",
+      "text": "Add the client's IV antibiotic to the blood bag."
+     },
+     {
+      "id": "o3",
+      "text": "Use a set with a filter designed to remove clots and aggregates."
+     },
+     {
+      "id": "o4",
+      "text": "Identify the client and the blood container."
+     },
+     {
+      "id": "o5",
+      "text": "Record baseline vital signs."
+     },
+     {
+      "id": "o6",
+      "text": "Warm the unit in hot tap water first."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Before a transfusion, the recipient and the container must be identified, and vital signs are recorded before, during and after it. Components go through a filter designed to remove clots and aggregates. No medications are added, calcium-containing solutions never share the tubing with citrated components, and warming is done only when indicated, with an FDA-cleared device.",
+   "rationale_by_option": {
+    "o1": "Calcium-containing solutions such as lactated Ringer's should never be infused through the same tubing with blood components containing citrate.",
+    "o2": "No medications may be added to or infused through the same tubing with blood components, except 0.9% sodium chloride.",
+    "o3": "Correct. Blood components must be transfused through a sterile, pyrogen-free filter designed to remove clots and aggregates.",
+    "o4": "Correct. The intended recipient and the blood container must be properly identified before the transfusion is started.",
+    "o5": "Correct. Vital signs should be observed and recorded before, during and after the transfusion.",
+    "o6": "Blood is warmed only if clinically indicated, and only with an FDA-cleared warming device."
+   },
+   "teaching_point": "Check identity, take vital signs, use a filter.",
+   "references": [
+    {
+     "source": "AABB, Circular of Information for the Use of Human Blood and Blood Components (dated June 2024)",
+     "detail": "General information for whole blood and all blood components: administration (identification, filters, compatible solutions, warming, 4-hour limit, observation and vital signs) and side effects and hazards (hemolytic, febrile nonhemolytic, allergic and anaphylactic reactions, TRALI, TACO)",
+     "url": "https://www.aabb.org/news-resources/resources/circular-of-information"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "0.9%",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0712",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Blood products",
+   "subtopic": "Administration",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse spikes a unit of red blood cells at 1000. By what time must the transfusion be finished?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "1100"
+     },
+     {
+      "id": "o2",
+      "text": "1600"
+     },
+     {
+      "id": "o3",
+      "text": "1400"
+     },
+     {
+      "id": "o4",
+      "text": "1200"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The Circular says the transfusion should start before the component expires and finish within 4 hours after the container is entered.",
+   "rationale_by_option": {
+    "o1": "1100 is earlier than required; the Circular allows up to 4 hours after the container is entered.",
+    "o2": "1600 is past the limit of 4 hours after the container is entered.",
+    "o3": "Correct. The Circular says a transfusion should finish within 4 hours after the container is entered.",
+    "o4": "1200 is earlier than required; the Circular allows up to 4 hours after the container is entered."
+   },
+   "teaching_point": "Finish within 4 hours of spiking the bag.",
+   "references": [
+    {
+     "source": "AABB, Circular of Information for the Use of Human Blood and Blood Components (dated June 2024)",
+     "detail": "General information for whole blood and all blood components: administration (identification, filters, compatible solutions, warming, 4-hour limit, observation and vital signs) and side effects and hazards (hemolytic, febrile nonhemolytic, allergic and anaphylactic reactions, TRALI, TACO)",
+     "url": "https://www.aabb.org/news-resources/resources/circular-of-information"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "4 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0713",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Blood products",
+   "subtopic": "Transfusion reactions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Fifteen minutes into a red blood cell transfusion, a client's temperature and pulse rise, and the client reports chills and back pain. What should the nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Slow the rate."
+     },
+     {
+      "id": "o2",
+      "text": "Give the prescribed acetaminophen and continue."
+     },
+     {
+      "id": "o3",
+      "text": "Recheck vital signs in 15 minutes."
+     },
+     {
+      "id": "o4",
+      "text": "Stop the transfusion."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Acute hemolytic reactions characteristically begin with an increase in temperature and pulse rate, and symptoms may include chills, dyspnea, chest or back pain, abnormal bleeding or shock. When a transfusion reaction occurs, the transfusion is discontinued immediately and the reaction is reported to the transfusion service.",
+   "rationale_by_option": {
+    "o1": "A slower rate keeps the component running; the Circular says to discontinue it immediately.",
+    "o2": "Continuing the transfusion goes against the Circular, which says to discontinue it immediately.",
+    "o3": "Waiting keeps the component running; the Circular says to discontinue it immediately.",
+    "o4": "Correct. If a transfusion reaction occurs, the Circular says the transfusion must be discontinued immediately and appropriate therapy started."
+   },
+   "teaching_point": "Reaction suspected: stop the transfusion first.",
+   "references": [
+    {
+     "source": "AABB, Circular of Information for the Use of Human Blood and Blood Components (dated June 2024)",
+     "detail": "General information for whole blood and all blood components: administration (identification, filters, compatible solutions, warming, 4-hour limit, observation and vital signs) and side effects and hazards (hemolytic, febrile nonhemolytic, allergic and anaphylactic reactions, TRALI, TACO)",
+     "url": "https://www.aabb.org/news-resources/resources/circular-of-information"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0714",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Blood products",
+   "subtopic": "Transfusion reactions",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A nurse is teaching a new nurse about acute hemolytic transfusion reactions. Which 3 findings does the Circular list as possible symptoms?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Dyspnea"
+     },
+     {
+      "id": "o2",
+      "text": "Chills"
+     },
+     {
+      "id": "o3",
+      "text": "Chest or back pain"
+     },
+     {
+      "id": "o4",
+      "text": "A slowing pulse rate"
+     },
+     {
+      "id": "o5",
+      "text": "Itching limited to the hands"
+     },
+     {
+      "id": "o6",
+      "text": "A drop in body temperature"
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "Acute hemolytic reactions characteristically begin with an increase in temperature and pulse rate; symptoms may include chills, dyspnea, chest or back pain, abnormal bleeding or shock.",
+   "rationale_by_option": {
+    "o1": "Correct. Dyspnea is a possible symptom of an acute hemolytic reaction.",
+    "o2": "Correct. Chills are a possible symptom of an acute hemolytic reaction.",
+    "o3": "Correct. Chest or back pain is a possible symptom of an acute hemolytic reaction.",
+    "o4": "Acute hemolytic reactions characteristically begin with an increase in pulse rate, not a slowing.",
+    "o5": "Localized itching is not among the acute hemolytic symptoms the Circular lists.",
+    "o6": "Acute hemolytic reactions characteristically begin with an increase in temperature, not a drop."
+   },
+   "teaching_point": "Hemolytic reaction: fever, fast pulse, chills, back pain.",
+   "references": [
+    {
+     "source": "AABB, Circular of Information for the Use of Human Blood and Blood Components (dated June 2024)",
+     "detail": "General information for whole blood and all blood components: administration (identification, filters, compatible solutions, warming, 4-hour limit, observation and vital signs) and side effects and hazards (hemolytic, febrile nonhemolytic, allergic and anaphylactic reactions, TRALI, TACO)",
+     "url": "https://www.aabb.org/news-resources/resources/circular-of-information"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0715",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Blood products",
+   "subtopic": "Transfusion reactions",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse reviews findings in clients during or after transfusions. For each finding, indicate the reaction it best matches.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Mild hives with no other findings"
+     },
+     {
+      "id": "r2",
+      "text": "Hypotension, severe dyspnea and laryngeal edema"
+     },
+     {
+      "id": "r3",
+      "text": "New respiratory distress with signs of volume overload"
+     },
+     {
+      "id": "r4",
+      "text": "Acute hypoxemia with noncardiogenic pulmonary edema within 6 hours"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Allergic reaction"
+     },
+     {
+      "id": "c2",
+      "text": "Anaphylactic reaction"
+     },
+     {
+      "id": "c3",
+      "text": "Circulatory overload (TACO)"
+     },
+     {
+      "id": "c4",
+      "text": "Lung injury (TRALI)"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Allergic reactions are usually mild urticaria or wheezing. Anaphylactic reactions bring hypotension, tachycardia, severe dyspnea, laryngeal edema and bronchospasm. TACO is respiratory distress with evidence of volume overload (cardiogenic pulmonary edema). TRALI is acute hypoxemia with noncardiogenic pulmonary edema within 6 hours.",
+   "rationale_by_option": {
+    "r1": "Allergic. The Circular describes allergic reactions as mild or self-limiting urticaria or wheezing that usually responds to antihistamines.",
+    "r2": "Anaphylactic. The Circular describes hypotension, tachycardia, severe dyspnea, laryngeal edema and bronchospasm, needing immediate treatment with epinephrine.",
+    "r3": "TACO. Signs and symptoms include new or worsening respiratory distress with radiographic or clinical evidence of volume overload.",
+    "r4": "TRALI. It is characterized by the acute onset of hypoxemia and noncardiogenic pulmonary edema within 6 hours of transfusion."
+   },
+   "teaching_point": "Overload points to TACO; noncardiogenic edema points to TRALI.",
+   "references": [
+    {
+     "source": "AABB, Circular of Information for the Use of Human Blood and Blood Components (dated June 2024)",
+     "detail": "General information for whole blood and all blood components: administration (identification, filters, compatible solutions, warming, 4-hour limit, observation and vital signs) and side effects and hazards (hemolytic, febrile nonhemolytic, allergic and anaphylactic reactions, TRALI, TACO)",
+     "url": "https://www.aabb.org/news-resources/resources/circular-of-information"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "6 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0716",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Blood products",
+   "subtopic": "Transfusion reactions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Minutes after a plasma transfusion starts, a client becomes hypotensive and tachycardic with severe dyspnea and wheezing from bronchospasm. The nurse stops the transfusion. Which prescription should the nurse expect first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "An oral antihistamine"
+     },
+     {
+      "id": "o2",
+      "text": "Acetaminophen"
+     },
+     {
+      "id": "o3",
+      "text": "Furosemide"
+     },
+     {
+      "id": "o4",
+      "text": "Epinephrine"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Anaphylactic transfusion reactions are characterized by hypotension, tachycardia, severe dyspnea, laryngeal edema and bronchospasm or laryngospasm, and require immediate treatment with epinephrine and supportive care.",
+   "rationale_by_option": {
+    "o1": "Antihistamines are the usual treatment for mild urticaria, not for anaphylaxis, which needs epinephrine.",
+    "o2": "Acetaminophen does not treat anaphylaxis; the Circular calls for immediate epinephrine.",
+    "o3": "A diuretic does not treat anaphylaxis; the Circular calls for immediate epinephrine.",
+    "o4": "Correct. The Circular says anaphylactic reactions require immediate treatment with epinephrine and supportive care."
+   },
+   "teaching_point": "Transfusion anaphylaxis: epinephrine.",
+   "references": [
+    {
+     "source": "AABB, Circular of Information for the Use of Human Blood and Blood Components (dated June 2024)",
+     "detail": "General information for whole blood and all blood components: administration (identification, filters, compatible solutions, warming, 4-hour limit, observation and vital signs) and side effects and hazards (hemolytic, febrile nonhemolytic, allergic and anaphylactic reactions, TRALI, TACO)",
+     "url": "https://www.aabb.org/news-resources/resources/circular-of-information"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0717",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Blood products",
+   "subtopic": "Transfusion reactions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Thirty minutes into a red blood cell transfusion, a client's temperature rises from 37 C to 38.2 C and the client has chills.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The nurse should {s1} because {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "stop the transfusion"
+      },
+      {
+       "id": "a2",
+       "text": "slow the transfusion by half"
+      },
+      {
+       "id": "a3",
+       "text": "continue and recheck in 1 hour"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "a temperature rise of 1 C or more with chills can signal a transfusion reaction"
+      },
+      {
+       "id": "b2",
+       "text": "a fever during a transfusion is expected"
+      },
+      {
+       "id": "b3",
+       "text": "chills are a sign of fluid overload"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "A temperature rise of 1 C or more, or chills or rigors, during or within 4 hours after a transfusion fits a febrile nonhemolytic reaction, and acute hemolytic reactions also begin with a rise in temperature and pulse. Any suspected reaction means the transfusion is discontinued immediately and reported to the transfusion service.",
+   "rationale_by_option": {
+    "a1": "Correct. When a transfusion reaction occurs, the transfusion must be discontinued immediately.",
+    "a2": "Slowing keeps the component running; the Circular says to discontinue it immediately.",
+    "a3": "Waiting keeps the component running; the Circular says to discontinue it immediately.",
+    "b1": "Correct. A febrile nonhemolytic reaction is a temperature elevation of 1 C or more, or chills or rigors, during or within 4 hours after a transfusion, and acute hemolytic reactions also begin with a rise in temperature.",
+    "b2": "The Circular treats a temperature rise during transfusion as a possible reaction, not an expected finding.",
+    "b3": "Fluid overload (TACO) shows as respiratory distress with evidence of volume overload, not chills."
+   },
+   "teaching_point": "Fever of 1 C or more during a transfusion: stop it.",
+   "references": [
+    {
+     "source": "AABB, Circular of Information for the Use of Human Blood and Blood Components (dated June 2024)",
+     "detail": "General information for whole blood and all blood components: administration (identification, filters, compatible solutions, warming, 4-hour limit, observation and vital signs) and side effects and hazards (hemolytic, febrile nonhemolytic, allergic and anaphylactic reactions, TRALI, TACO)",
+     "url": "https://www.aabb.org/news-resources/resources/circular-of-information"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 C",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "4 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0718",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Blood products",
+   "subtopic": "Administration",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client in the emergency department needs a massive transfusion, and the primary health care provider asks for the blood to be warmed. How should the nurse warm it?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Use an FDA-cleared blood warming device."
+     },
+     {
+      "id": "o2",
+      "text": "Wrap the bags in a heated blanket."
+     },
+     {
+      "id": "o3",
+      "text": "Heat each bag briefly in the unit's microwave."
+     },
+     {
+      "id": "o4",
+      "text": "Place the bags in a sink filled with warm water."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Blood components should be warmed if clinically indicated, as in exchange or massive transfusion, and warming must be done with an FDA-cleared warming device.",
+   "rationale_by_option": {
+    "o1": "Correct. The Circular says warming, when clinically indicated as in massive transfusion, must be done with an FDA-cleared warming device.",
+    "o2": "A heated blanket is not an FDA-cleared warming device.",
+    "o3": "A microwave is not an FDA-cleared warming device.",
+    "o4": "A sink of water is not an FDA-cleared warming device."
+   },
+   "teaching_point": "Warm blood only with an FDA-cleared warmer.",
+   "references": [
+    {
+     "source": "AABB, Circular of Information for the Use of Human Blood and Blood Components (dated June 2024)",
+     "detail": "General information for whole blood and all blood components: administration (identification, filters, compatible solutions, warming, 4-hour limit, observation and vital signs) and side effects and hazards (hemolytic, febrile nonhemolytic, allergic and anaphylactic reactions, TRALI, TACO)",
+     "url": "https://www.aabb.org/news-resources/resources/circular-of-information"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0719",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Heparin",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client on a heparin infusion had a platelet count of 230,000/mm3 at baseline. Today it is 90,000/mm3. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Report the count to the primary health care provider now."
+     },
+     {
+      "id": "o2",
+      "text": "Increase the heparin rate to prevent new clots forming."
+     },
+     {
+      "id": "o3",
+      "text": "Recheck the platelet count with tomorrow's morning labs."
+     },
+     {
+      "id": "o4",
+      "text": "Give protamine sulfate from the unit's emergency supply."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The heparin label calls for platelet counts before and periodically during therapy. If the count falls below 100,000/mm3, heparin is promptly discontinued, the client is evaluated for HIT and HITT, and an alternative anticoagulant is used if anticoagulation is still needed.",
+   "rationale_by_option": {
+    "o1": "Correct. The label says that if the platelet count falls below 100,000/mm3, heparin should be promptly discontinued and the client evaluated for HIT and HITT, so the provider needs this result at once.",
+    "o2": "Raising the dose goes against the label, which says to discontinue heparin when platelets fall below 100,000/mm3.",
+    "o3": "Waiting delays the prompt discontinuation and HIT evaluation the label calls for.",
+    "o4": "Protamine neutralizes heparin for overdose; the label's step for a falling platelet count is to discontinue heparin and evaluate for HIT."
+   },
+   "teaching_point": "Platelets below 100,000 on heparin: think HIT, report now.",
+   "references": [
+    {
+     "source": "DailyMed label, heparin sodium injection (Sagent Pharmaceuticals; revised January 2025)",
+     "detail": "Warnings: fatal medication errors, hemorrhage, heparin-induced thrombocytopenia; dosage: laboratory monitoring (aPTT), deep subcutaneous (intrafat) administration; overdosage: protamine sulfate",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=feec2820-502f-4a97-84c9-f173729c51d3"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "100,000/mm3",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:heparin"
+   ]
+  },
+  {
+   "item_id": "RN-0720",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Heparin",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A client is receiving a continuous heparin infusion. The laboratory's normal (control) aPTT is 30 seconds, and the client's aPTT is 52 seconds.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The client's aPTT is {s1} the range the heparin label calls adequate, which is {s2} times normal.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "within"
+      },
+      {
+       "id": "a2",
+       "text": "below"
+      },
+      {
+       "id": "a3",
+       "text": "above"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "1.5 to 2"
+      },
+      {
+       "id": "b2",
+       "text": "1 to 1.5"
+      },
+      {
+       "id": "b3",
+       "text": "2.5 to 3"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "The heparin label says dosage is considered adequate when the activated partial thromboplastin time (aPTT) is 1.5 to 2 times normal.",
+   "rationale_by_option": {
+    "a1": "Correct. 52 seconds is between 1.5 and 2 times the 30-second control.",
+    "a2": "52 seconds is more than 1.5 times the 30-second control, so it is not below the range.",
+    "a3": "52 seconds is less than 2 times the 30-second control, so it is not above the range.",
+    "b1": "Correct. The label says dosage is considered adequate when the aPTT is 1.5 to 2 times normal.",
+    "b2": "1 to 1.5 times normal is below the range the label gives.",
+    "b3": "The label gives 1.5 to 2 times normal for the aPTT."
+   },
+   "teaching_point": "Heparin aPTT goal: 1.5 to 2 times normal.",
+   "references": [
+    {
+     "source": "DailyMed label, heparin sodium injection (Sagent Pharmaceuticals; revised January 2025)",
+     "detail": "Warnings: fatal medication errors, hemorrhage, heparin-induced thrombocytopenia; dosage: laboratory monitoring (aPTT), deep subcutaneous (intrafat) administration; overdosage: protamine sulfate",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=feec2820-502f-4a97-84c9-f173729c51d3"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1.5 to 2 times",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "30-second",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 to 1.5 times",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:heparin"
+   ]
+  },
+  {
+   "item_id": "RN-0721",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Heparin",
+   "difficulty": 4,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client on heparin is bleeding after an overdose, and protamine sulfate is prescribed. How should the nurse give it?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "By slow IV infusion"
+     },
+     {
+      "id": "o2",
+      "text": "By intramuscular injection"
+     },
+     {
+      "id": "o3",
+      "text": "By rapid IV push"
+     },
+     {
+      "id": "o4",
+      "text": "By mouth with water"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Protamine sulfate neutralizes heparin when given by slow infusion. Each mg neutralizes about 100 USP heparin units, and no more than 50 mg should be given, very slowly, in any 10-minute period.",
+   "rationale_by_option": {
+    "o1": "Correct. The heparin label says protamine neutralizes heparin when given by slow infusion, and no more than 50 mg should be given, very slowly, in any 10-minute period.",
+    "o2": "The label describes protamine given by slow infusion, not intramuscularly.",
+    "o3": "The label says protamine is given very slowly, not by rapid push.",
+    "o4": "The label describes protamine given by slow infusion, not by mouth."
+   },
+   "teaching_point": "Protamine reverses heparin: give it slowly.",
+   "references": [
+    {
+     "source": "DailyMed label, heparin sodium injection (Sagent Pharmaceuticals; revised January 2025)",
+     "detail": "Warnings: fatal medication errors, hemorrhage, heparin-induced thrombocytopenia; dosage: laboratory monitoring (aPTT), deep subcutaneous (intrafat) administration; overdosage: protamine sulfate",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=feec2820-502f-4a97-84c9-f173729c51d3"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "100 USP heparin units",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "50 mg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "10-minute",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:heparin"
+   ]
+  },
+  {
+   "item_id": "RN-0722",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Heparin",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is preparing to give heparin by subcutaneous injection. Which actions follow the heparin label?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give it intramuscularly if fat tissue is thin."
+     },
+     {
+      "id": "o2",
+      "text": "Examine the vial to confirm it is the correct one."
+     },
+     {
+      "id": "o3",
+      "text": "Use a different site for each injection."
+     },
+     {
+      "id": "o4",
+      "text": "Inject deep into the abdominal fat layer."
+     },
+     {
+      "id": "o5",
+      "text": "Use the same vial as a catheter lock flush."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The heparin label warns of fatal medication errors: examine every vial to confirm the correct choice and never use heparin as a catheter lock flush. Subcutaneous doses go deep into fat (above the iliac crest or abdominal fat layer), at a different site each time, and the intramuscular route is avoided.",
+   "rationale_by_option": {
+    "o1": "The label says the intramuscular route should be avoided because of hematoma risk.",
+    "o2": "Correct. The label says to carefully examine all heparin vials to confirm the correct vial choice before giving it, because fatal medication errors have occurred.",
+    "o3": "Correct. The label says to use a different site for each injection to prevent the development of hematoma.",
+    "o4": "Correct. The label describes deep subcutaneous (intrafat) injection above the iliac crest or into the abdominal fat layer.",
+    "o5": "The label says not to use heparin as a catheter lock flush product."
+   },
+   "teaching_point": "Heparin: check the vial, deep fat, rotate sites, no IM.",
+   "references": [
+    {
+     "source": "DailyMed label, heparin sodium injection (Sagent Pharmaceuticals; revised January 2025)",
+     "detail": "Warnings: fatal medication errors, hemorrhage, heparin-induced thrombocytopenia; dosage: laboratory monitoring (aPTT), deep subcutaneous (intrafat) administration; overdosage: protamine sulfate",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=feec2820-502f-4a97-84c9-f173729c51d3"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:heparin"
+   ]
+  },
+  {
+   "item_id": "RN-0723",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Potassium chloride",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with hypokalemia has a prescription for potassium chloride 20 mEq IV. The nurse obtains a vial of potassium chloride concentrate. How should the nurse give it?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Inject it directly into the vein without diluting it."
+     },
+     {
+      "id": "o2",
+      "text": "Give it by deep intramuscular injection in the thigh."
+     },
+     {
+      "id": "o3",
+      "text": "Add it to a large-volume IV fluid and mix completely."
+     },
+     {
+      "id": "o4",
+      "text": "Inject it slowly into the IV port over about 5 minutes."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Potassium chloride for injection concentrate must be diluted before use. Direct injection at this concentration may be instantaneously fatal, and fatal cardiac arrhythmia and cardiac arrest have occurred with undiluted administration. Ensure complete mixing with the large-volume fluid.",
+   "rationale_by_option": {
+    "o1": "The label warns that undiluted potassium chloride has caused fatal arrhythmias and cardiac arrest.",
+    "o2": "The label says it is for intravenous infusion only, after dilution.",
+    "o3": "Correct. The label says the concentrate must be diluted before use and that complete mixing with the large-volume fluid must be ensured.",
+    "o4": "The label warns that direct injection of the concentrate may be instantaneously fatal; it must be diluted first."
+   },
+   "teaching_point": "Never give potassium chloride concentrate undiluted.",
+   "references": [
+    {
+     "source": "DailyMed label, potassium chloride for injection concentrate, 2 mEq/mL (Hospira; revised 01/2026)",
+     "detail": "Boxed and carton statements (must be diluted before use); warnings (undiluted administration); dosage and administration (rate, concentration, 24-hour limit, mixing); precautions (ECG monitoring); adverse reactions (potassium intoxication)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:potassium chloride"
+   ]
+  },
+  {
+   "item_id": "RN-0724",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Potassium chloride",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client is receiving IV potassium chloride. Which findings may signal potassium intoxication, according to the label?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Brisk, overactive reflexes"
+     },
+     {
+      "id": "o2",
+      "text": "Hypotension"
+     },
+     {
+      "id": "o3",
+      "text": "Mental confusion"
+     },
+     {
+      "id": "o4",
+      "text": "Paresthesias of the hands and feet"
+     },
+     {
+      "id": "o5",
+      "text": "Areflexia"
+     },
+     {
+      "id": "o6",
+      "text": "Increased urine output"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The potassium chloride label lists signs of potassium intoxication such as paresthesias of the extremities, areflexia, muscular or respiratory paralysis, mental confusion, weakness, hypotension, cardiac arrhythmias, heart block, electrocardiographic abnormalities and cardiac arrest. Therapy is guided mainly by serial ECGs.",
+   "rationale_by_option": {
+    "o1": "The label lists areflexia, the loss of reflexes, not overactive reflexes.",
+    "o2": "Correct. Hypotension is a sign of potassium intoxication on the label.",
+    "o3": "Correct. Mental confusion is a sign of potassium intoxication on the label.",
+    "o4": "Correct. Paresthesias of the extremities are a sign of potassium intoxication on the label.",
+    "o5": "Correct. Areflexia is a sign of potassium intoxication on the label.",
+    "o6": "Increased urine output is not among the signs the label lists."
+   },
+   "teaching_point": "High potassium: tingling, lost reflexes, weakness, arrhythmias.",
+   "references": [
+    {
+     "source": "DailyMed label, potassium chloride for injection concentrate, 2 mEq/mL (Hospira; revised 01/2026)",
+     "detail": "Boxed and carton statements (must be diluted before use); warnings (undiluted administration); dosage and administration (rate, concentration, 24-hour limit, mixing); precautions (ECG monitoring); adverse reactions (potassium intoxication)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:potassium chloride"
+   ]
+  },
+  {
+   "item_id": "RN-0725",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Potassium chloride",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A client with a serum potassium above 2.5 mEq/L is receiving diluted potassium chloride IV. For each statement, indicate whether it matches the potassium chloride label.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "The rate should not exceed 10 mEq/hour."
+     },
+     {
+      "id": "r2",
+      "text": "The 24-hour total should not exceed 200 mEq."
+     },
+     {
+      "id": "r3",
+      "text": "A normal serum potassium means tissue potassium is normal too."
+     },
+     {
+      "id": "r4",
+      "text": "Therapy is guided mainly by serial electrocardiograms."
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Matches the label"
+     },
+     {
+      "id": "c2",
+      "text": "Does not match"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "With serum potassium above 2.5 mEq/L, the label gives a rate not to exceed 10 mEq/hour in a concentration of up to 40 mEq/liter and a 24-hour total of no more than 200 mEq. Therapy is guided primarily by serial ECGs, because serum levels are not necessarily indicative of tissue levels.",
+   "rationale_by_option": {
+    "r1": "Matches. With serum potassium above 2.5 mEq/L, the label says potassium can be given at a rate not to exceed 10 mEq/hour in a concentration of up to 40 mEq/liter.",
+    "r2": "Matches. The label says the 24-hour total dose should not exceed 200 mEq.",
+    "r3": "Does not match. The label says serum potassium levels are not necessarily indicative of tissue potassium levels.",
+    "r4": "Matches. The label says potassium therapy should be guided primarily by serial electrocardiograms."
+   },
+   "teaching_point": "Potassium IV: 10 mEq/hour usual limit, ECG guides therapy.",
+   "references": [
+    {
+     "source": "DailyMed label, potassium chloride for injection concentrate, 2 mEq/mL (Hospira; revised 01/2026)",
+     "detail": "Boxed and carton statements (must be diluted before use); warnings (undiluted administration); dosage and administration (rate, concentration, 24-hour limit, mixing); precautions (ECG monitoring); adverse reactions (potassium intoxication)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "10 mEq",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "40 mEq",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "24-hour",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "200 mEq",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:potassium chloride"
+   ]
+  },
+  {
+   "item_id": "RN-0726",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Insulin",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client is receiving an IV infusion of regular insulin. Besides blood glucose, which laboratory value is most important for the nurse to monitor?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Serum magnesium"
+     },
+     {
+      "id": "o2",
+      "text": "Serum phosphorus"
+     },
+     {
+      "id": "o3",
+      "text": "Serum sodium"
+     },
+     {
+      "id": "o4",
+      "text": "Serum potassium"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Regular insulin is given intravenously only under medical supervision, with close monitoring of blood glucose and potassium. Untreated hypokalemia may cause respiratory paralysis, ventricular arrhythmia and death.",
+   "rationale_by_option": {
+    "o1": "Magnesium is not the value the label names for IV insulin monitoring.",
+    "o2": "Phosphorus is not the value the label names for IV insulin monitoring.",
+    "o3": "Sodium is not the value the label names for IV insulin monitoring.",
+    "o4": "Correct. The label says IV regular insulin is given only under medical supervision with close monitoring of blood glucose and potassium, because insulin can cause hypokalemia."
+   },
+   "teaching_point": "IV insulin: watch glucose and potassium.",
+   "references": [
+    {
+     "source": "FDA-approved labeling, HUMULIN R U-100 (insulin human injection), Eli Lilly and Company (revised 6/2023)",
+     "detail": "Dosage and administration (subcutaneous timing, intravenous administration and concentration); warnings (never share needles or syringes, hypokalemia, changes to insulin regimen); patient information (low blood sugar signs; appearance)",
+     "url": "https://uspl.lilly.com/humulinru100/humulinru100.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:insulin human regular"
+   ]
+  },
+  {
+   "item_id": "RN-0727",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Insulin",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse teaches a client who uses regular insulin about low blood sugar. Which signs should the nurse include?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Excessive thirst"
+     },
+     {
+      "id": "o2",
+      "text": "Confusion"
+     },
+     {
+      "id": "o3",
+      "text": "Sweating"
+     },
+     {
+      "id": "o4",
+      "text": "Fruity-smelling breath"
+     },
+     {
+      "id": "o5",
+      "text": "Frequent urination"
+     },
+     {
+      "id": "o6",
+      "text": "Shakiness"
+     },
+     {
+      "id": "o7",
+      "text": "Blurred vision"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o6",
+     "o7"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The patient information for regular insulin lists signs of low blood sugar such as dizziness or lightheadedness, sweating, confusion, headache, blurred vision, slurred speech and shakiness.",
+   "rationale_by_option": {
+    "o1": "Excessive thirst is not among the low blood sugar signs listed.",
+    "o2": "Correct. Confusion is a sign of low blood sugar listed in the patient information.",
+    "o3": "Correct. Sweating is a sign of low blood sugar listed in the patient information.",
+    "o4": "Fruity breath is not among the low blood sugar signs listed.",
+    "o5": "Frequent urination is not among the low blood sugar signs listed.",
+    "o6": "Correct. Shakiness is a sign of low blood sugar listed in the patient information.",
+    "o7": "Correct. Blurred vision is a sign of low blood sugar listed in the patient information."
+   },
+   "teaching_point": "Low sugar: sweaty, shaky, confused, blurry vision.",
+   "references": [
+    {
+     "source": "FDA-approved labeling, HUMULIN R U-100 (insulin human injection), Eli Lilly and Company (revised 6/2023)",
+     "detail": "Dosage and administration (subcutaneous timing, intravenous administration and concentration); warnings (never share needles or syringes, hypokalemia, changes to insulin regimen); patient information (low blood sugar signs; appearance)",
+     "url": "https://uspl.lilly.com/humulinru100/humulinru100.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:insulin human regular"
+   ]
+  },
+  {
+   "item_id": "RN-0728",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Insulin",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's breakfast tray arrives at 0800. When should the nurse give the client's prescribed subcutaneous regular insulin?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "About 0600"
+     },
+     {
+      "id": "o2",
+      "text": "About 0730"
+     },
+     {
+      "id": "o3",
+      "text": "About 0900, after the meal"
+     },
+     {
+      "id": "o4",
+      "text": "About 0800, right as the tray arrives"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Regular insulin is injected subcutaneously approximately 30 minutes before meals.",
+   "rationale_by_option": {
+    "o1": "0600 is too early; the label says about 30 minutes before meals.",
+    "o2": "Correct. The label says to inject regular insulin subcutaneously approximately 30 minutes before meals.",
+    "o3": "The label says before meals, not after.",
+    "o4": "The label says about 30 minutes before meals, not at the start of the meal."
+   },
+   "teaching_point": "Regular insulin: about 30 minutes before meals.",
+   "references": [
+    {
+     "source": "FDA-approved labeling, HUMULIN R U-100 (insulin human injection), Eli Lilly and Company (revised 6/2023)",
+     "detail": "Dosage and administration (subcutaneous timing, intravenous administration and concentration); warnings (never share needles or syringes, hypokalemia, changes to insulin regimen); patient information (low blood sugar signs; appearance)",
+     "url": "https://uspl.lilly.com/humulinru100/humulinru100.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "30 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:insulin human regular"
+   ]
+  },
+  {
+   "item_id": "RN-0729",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Insulin",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse inspects a vial of regular insulin before drawing up a dose. Which finding means the nurse should not use the vial?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The vial stopper is intact."
+     },
+     {
+      "id": "o2",
+      "text": "The solution is clear."
+     },
+     {
+      "id": "o3",
+      "text": "The solution is cloudy."
+     },
+     {
+      "id": "o4",
+      "text": "The solution is colorless."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The regular insulin label says the solution should appear clear and colorless.",
+   "rationale_by_option": {
+    "o1": "An intact stopper is not a reason to discard the vial.",
+    "o2": "Clear is how regular insulin should appear.",
+    "o3": "Correct. The label says regular insulin should appear clear and colorless, so a cloudy solution does not match.",
+    "o4": "Colorless is how regular insulin should appear."
+   },
+   "teaching_point": "Regular insulin is clear and colorless.",
+   "references": [
+    {
+     "source": "FDA-approved labeling, HUMULIN R U-100 (insulin human injection), Eli Lilly and Company (revised 6/2023)",
+     "detail": "Dosage and administration (subcutaneous timing, intravenous administration and concentration); warnings (never share needles or syringes, hypokalemia, changes to insulin regimen); patient information (low blood sugar signs; appearance)",
+     "url": "https://uspl.lilly.com/humulinru100/humulinru100.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:insulin human regular"
+   ]
+  },
+  {
+   "item_id": "RN-0730",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Opioids",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is about to give IV morphine sulfate to a client for the first time. Which actions follow the label?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Inject the dose slowly."
+     },
+     {
+      "id": "o2",
+      "text": "Have naloxone and resuscitative equipment ready."
+     },
+     {
+      "id": "o3",
+      "text": "Push the dose rapidly for faster relief."
+     },
+     {
+      "id": "o4",
+      "text": "Watch the client's breathing closely after the dose."
+     },
+     {
+      "id": "o5",
+      "text": "Give it with lorazepam to ease anxiety."
+     },
+     {
+      "id": "o6",
+      "text": "Check the client's blood pressure after the dose."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The morphine sulfate injection label calls for naloxone and resuscitative equipment to be immediately available, and slow injection. It warns that life-threatening respiratory depression may occur, especially during initiation or after a dosage increase, and that severe hypotension may occur, with monitoring for signs of hypotension after initiating or titrating the dose. Use with benzodiazepines or other CNS depressants may cause profound sedation, respiratory depression, coma and death.",
+   "rationale_by_option": {
+    "o1": "Correct. The label says morphine must be injected slowly; rapid IV administration may cause chest wall rigidity.",
+    "o2": "Correct. The label says to have naloxone injection and resuscitative equipment immediately available.",
+    "o3": "The label says to inject slowly; rapid IV administration may result in chest wall rigidity.",
+    "o4": "Correct. The boxed warning says serious, life-threatening or fatal respiratory depression may occur, especially during initiation or following a dosage increase.",
+    "o5": "The boxed warning lists risks from use with benzodiazepines or other CNS depressants.",
+    "o6": "Correct. The label warns of severe hypotension and says to monitor for signs of hypotension after initiating or titrating the dosage."
+   },
+   "teaching_point": "IV morphine: naloxone ready, inject slowly, watch breathing.",
+   "references": [
+    {
+     "source": "DailyMed label, morphine sulfate injection (Hospira; revised 12/2025)",
+     "detail": "Boxed warning (life-threatening respiratory depression; benzodiazepines and other CNS depressants); 2.1 administration (inject slowly); 5.5 naloxone and resuscitative equipment; 5.10 severe hypotension",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be420e8b-bcb0-49b5-bb4d-1df8b9959809"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:morphine"
+   ]
+  },
+  {
+   "item_id": "RN-0731",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Opioids",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who was given naloxone for opioid-induced respiratory depression is now awake and breathing well. What should the nurse do next?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Discharge the client from close observation."
+     },
+     {
+      "id": "o2",
+      "text": "Stop pulse oximetry now that breathing is normal."
+     },
+     {
+      "id": "o3",
+      "text": "Give the next scheduled opioid dose early."
+     },
+     {
+      "id": "o4",
+      "text": "Keep the client under continued observation."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The naloxone label warns that the duration of action of some opioids may exceed that of naloxone. The client should be kept under continued surveillance, and repeated doses of naloxone given as needed.",
+   "rationale_by_option": {
+    "o1": "The label calls for continued surveillance, not ending observation.",
+    "o2": "Monitoring is still needed because the opioid may outlast naloxone.",
+    "o3": "More opioid could bring back respiratory depression as naloxone wears off.",
+    "o4": "Correct. The label warns that the duration of action of some opioids may exceed that of naloxone, so the client should be kept under continued surveillance, with repeat doses as needed."
+   },
+   "teaching_point": "Naloxone can wear off before the opioid does.",
+   "references": [
+    {
+     "source": "FDA-approved labeling, naloxone hydrochloride injection, USP 0.4 mg/mL (Hospira, a Pfizer company; revised 03/2023)",
+     "detail": "Indications; dosage and administration (routes, repeat intervals); warnings (duration of action of opioids, continued surveillance, abrupt reversal and withdrawal signs, postoperative cardiovascular effects)",
+     "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=4543"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:naloxone"
+   ]
+  },
+  {
+   "item_id": "RN-0732",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "Opioids",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A client with long-term opioid use received naloxone. Highlight the findings that match the signs of acute opioid withdrawal listed on the naloxone label.",
+   "instructions": "Click to highlight the findings of withdrawal.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nursing note:"
+     },
+     {
+      "id": "h1",
+      "text": "Client reports body aches."
+     },
+     {
+      "id": "h2",
+      "text": "Skin is sweaty."
+     },
+     {
+      "id": "h3",
+      "text": "Has a runny nose and keeps yawning."
+     },
+     {
+      "id": "h4",
+      "text": "Pupils are pinpoint."
+     },
+     {
+      "id": "h5",
+      "text": "Heart rate has risen from baseline."
+     },
+     {
+      "id": "h6",
+      "text": "Is drowsy and hard to wake."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The naloxone label lists signs of acute opioid withdrawal after abrupt reversal, including body aches, fever, sweating, runny nose, sneezing, piloerection, yawning, weakness, shivering or trembling, nervousness, restlessness or irritability, diarrhea, nausea or vomiting, abdominal cramps, increased blood pressure and tachycardia.",
+   "rationale_by_option": {
+    "h1": "Correct. Body aches are a listed withdrawal sign.",
+    "h2": "Correct. Sweating is a listed withdrawal sign.",
+    "h3": "Correct. Runny nose and yawning are listed withdrawal signs.",
+    "h4": "Pinpoint pupils are not among the withdrawal signs listed.",
+    "h5": "Correct. Tachycardia is a listed withdrawal sign.",
+    "h6": "Drowsiness is not among the withdrawal signs listed."
+   },
+   "teaching_point": "Abrupt reversal can bring on acute withdrawal.",
+   "references": [
+    {
+     "source": "FDA-approved labeling, naloxone hydrochloride injection, USP 0.4 mg/mL (Hospira, a Pfizer company; revised 03/2023)",
+     "detail": "Indications; dosage and administration (routes, repeat intervals); warnings (duration of action of opioids, continued surveillance, abrupt reversal and withdrawal signs, postoperative cardiovascular effects)",
+     "url": "https://labeling.pfizer.com/ShowLabeling.aspx?id=4543"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:naloxone"
+   ]
+  },
+  {
+   "item_id": "RN-0733",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "High-alert medications",
+   "subtopic": "IV antibiotics",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "During an IV vancomycin infusion, a client's face, neck and upper chest become flushed. What should the nurse check first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Whether the client ate a full meal before the infusion"
+     },
+     {
+      "id": "o2",
+      "text": "Whether the dose is running over at least 60 minutes"
+     },
+     {
+      "id": "o3",
+      "text": "Whether the client took an oral antibiotic earlier today"
+     },
+     {
+      "id": "o4",
+      "text": "Whether the IV site dressing is dry and fully intact"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Vancomycin is given in a diluted solution over a period of not less than 60 minutes. Rapid infusion may cause flushing of the upper body and anaphylactoid reactions, including hypotension.",
+   "rationale_by_option": {
+    "o1": "Food intake is not linked to this reaction on the label.",
+    "o2": "Correct. The label says rapid infusion may cause flushing of the upper body, and vancomycin should be given in a diluted solution over not less than 60 minutes.",
+    "o3": "Another antibiotic is not linked to this reaction on the label.",
+    "o4": "The dressing does not explain flushing of the upper body."
+   },
+   "teaching_point": "Vancomycin: at least 60 minutes, or expect upper-body flushing.",
+   "references": [
+    {
+     "source": "DailyMed label, vancomycin hydrochloride for injection (Hospira, repackaged by Henry Schein; revised 10/2021)",
+     "detail": "Dosage and administration (dilution, rate of at least 60 minutes, concentration and rate limits); warnings (infusion reactions, nephrotoxicity, ototoxicity); precautions (thrombophlebitis, rotation of venous access sites)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bda7fa4-fdee-410a-a216-02cfbf91632f"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "60 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:vancomycin"
+   ]
+  },
+  {
+   "item_id": "RN-0734",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Injectable doses",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Heparin 5,000 units subcutaneously is prescribed. The vial is labeled 20,000 units/mL. How many mL should the nurse give? Round to the nearest hundredth.",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "mL",
+    "rounding": "hundredth"
+   },
+   "key": {
+    "answer": 0.25,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Desired over have times quantity: 5,000 units divided by 20,000 units, times 1 mL, equals 0.25 mL.",
+   "rationale_by_option": {},
+   "teaching_point": "Write a leading zero: 0.25 mL.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "DailyMed label, heparin sodium injection (Sagent Pharmaceuticals; revised January 2025)",
+     "detail": "Warnings: fatal medication errors, hemorrhage, heparin-induced thrombocytopenia; dosage: laboratory monitoring (aPTT), deep subcutaneous (intrafat) administration; overdosage: protamine sulfate",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=feec2820-502f-4a97-84c9-f173729c51d3"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 mL",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "0.25 mL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:heparin"
+   ]
+  },
+  {
+   "item_id": "RN-0735",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Injectable doses",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Potassium chloride 20 mEq is prescribed, to be added to a liter of IV fluid. The concentrate is labeled 2 mEq/mL. How many mL of concentrate should be added?",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "mL",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 10,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Desired over have times quantity: 20 mEq divided by 2 mEq, times 1 mL, equals 10 mL.",
+   "rationale_by_option": {},
+   "teaching_point": "Potassium chloride concentrate is always diluted before use.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "DailyMed label, potassium chloride for injection concentrate, 2 mEq/mL (Hospira; revised 01/2026)",
+     "detail": "Boxed and carton statements (must be diluted before use); warnings (undiluted administration); dosage and administration (rate, concentration, 24-hour limit, mixing); precautions (ECG monitoring); adverse reactions (potassium intoxication)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 mL",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "10 mL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:potassium chloride"
+   ]
+  },
+  {
+   "item_id": "RN-0736",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Infusion rates",
+   "difficulty": 4,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Heparin is prescribed at 1,000 units/hour. The bag contains heparin 25,000 units in 250 mL. At how many mL/hour should the nurse set the pump?",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "mL/hour",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 10,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "The bag holds 25,000 units in 250 mL, which is 100 units per mL. Desired over have times quantity: 1,000 units divided by 100 units, times 1 mL, equals 10 mL each hour.",
+   "rationale_by_option": {},
+   "teaching_point": "Find the units per mL first, then the mL per hour.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "DailyMed label, heparin sodium injection (Sagent Pharmaceuticals; revised January 2025)",
+     "detail": "Warnings: fatal medication errors, hemorrhage, heparin-induced thrombocytopenia; dosage: laboratory monitoring (aPTT), deep subcutaneous (intrafat) administration; overdosage: protamine sulfate",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=feec2820-502f-4a97-84c9-f173729c51d3"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "100 units",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 mL",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "10 mL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:heparin"
+   ]
+  },
+  {
+   "item_id": "RN-0737",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Injectable doses",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Morphine sulfate 6 mg IV is prescribed. The cartridge is labeled 10 mg/mL. How many mL should the nurse give? Round to the nearest tenth.",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "mL",
+    "rounding": "tenth"
+   },
+   "key": {
+    "answer": 0.6,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Desired over have times quantity: 6 mg divided by 10 mg, times 1 mL, equals 0.6 mL.",
+   "rationale_by_option": {},
+   "teaching_point": "Write a leading zero: 0.6 mL.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "DailyMed label, morphine sulfate injection (Hospira; revised 12/2025)",
+     "detail": "Boxed warning (life-threatening respiratory depression; benzodiazepines and other CNS depressants); 2.1 administration (inject slowly); 5.5 naloxone and resuscitative equipment; 5.10 severe hypotension",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be420e8b-bcb0-49b5-bb4d-1df8b9959809"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 mL",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "0.6 mL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:morphine"
+   ]
+  },
+  {
+   "item_id": "RN-0738",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Infusion rates",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "1,000 mL of 0.9% sodium chloride is prescribed over 8 hours by gravity. The tubing drop factor is 15 gtt/mL. How many drops per minute should the nurse count? Round to the nearest whole number.",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "gtt/min",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 31,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Drop factor times volume over time: 15 gtt/mL times 1,000 mL divided by 8 hours, times 1 hour per 60 minutes, equals 31.25, which rounds to 31 drops per minute.",
+   "rationale_by_option": {},
+   "teaching_point": "Round drops to the nearest whole number.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, August 28, 2023), section 5.14 IV Infusion by Gravity",
+     "detail": "Gravity drip rate by dimensional analysis; macrodrip and microdrip drop factors; rounding drops to the nearest whole number",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/5-14-iv-infusion-by-gravity/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 hour",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "60 minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "31.25",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "31 drops",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0739",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Infusion rates",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Regular insulin is prescribed IV at 6 units/hour. The bag contains 100 units of regular insulin in 100 mL of 0.9% sodium chloride. At how many mL/hour should the nurse set the pump?",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "mL/hour",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 6,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "The bag holds 100 units in 100 mL, which is 1 unit per mL. Desired over have times quantity: 6 units divided by 1 unit, times 1 mL, equals 6 mL each hour.",
+   "rationale_by_option": {},
+   "teaching_point": "Check the units per mL before setting the rate.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "FDA-approved labeling, HUMULIN R U-100 (insulin human injection), Eli Lilly and Company (revised 6/2023)",
+     "detail": "Dosage and administration (subcutaneous timing, intravenous administration and concentration); warnings (never share needles or syringes, hypokalemia, changes to insulin regimen); patient information (low blood sugar signs; appearance)",
+     "url": "https://uspl.lilly.com/humulinru100/humulinru100.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 unit",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 mL",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "6 mL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:insulin human regular"
+   ]
+  },
+  {
+   "item_id": "RN-0740",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Weight-based doses",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Vancomycin 15 mg/kg IV is prescribed for a client who weighs 176 lb. How many mg is the dose?",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "mg",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 1200,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Convert pounds to kilograms with 2.2 lb = 1 kg: 176 lb divided by 2.2 is 80 kg. Then 15 mg/kg times 80 kg equals 1,200 mg.",
+   "rationale_by_option": {},
+   "teaching_point": "Convert pounds to kilograms before using a per-kg dose.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "DailyMed label, vancomycin hydrochloride for injection (Hospira, repackaged by Henry Schein; revised 10/2021)",
+     "detail": "Dosage and administration (dilution, rate of at least 60 minutes, concentration and rate limits); warnings (infusion reactions, nephrotoxicity, ototoxicity); precautions (thrombophlebitis, rotation of venous access sites)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bda7fa4-fdee-410a-a216-02cfbf91632f"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2.2 lb",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 kg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "80 kg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1,200 mg",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:vancomycin"
+   ]
+  }
+ ]
+}
