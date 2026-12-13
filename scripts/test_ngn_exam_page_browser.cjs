@@ -27,6 +27,7 @@ const sample = {exam: 'RN', slug: 'nclex-rn', needs: NEEDS, items: prev.items.co
   const errors = [];
   const ctx = await browser.newContext({viewport: {width: 1280, height: 900}});
   await ctx.route('**/*', r => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
+  await ctx.addInitScript(() => { try { localStorage.setItem('ptl-nclex-ack', '1'); } catch (e) {} });  // past the one-time notice (#1571)
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
@@ -37,7 +38,9 @@ const sample = {exam: 'RN', slug: 'nclex-rn', needs: NEEDS, items: prev.items.co
     await page.locator('.ngn-sim-start').waitFor();
     assert.strictEqual(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex', `${slug} hidden until launch`);
     const srcs = await page.locator('script[src*="assets/ngn-"]').evaluateAll(ns => ns.map(n => n.getAttribute('src').replace(/\?.*/, '').replace(/^.*assets\//, '')));
-    assert.deepStrictEqual(srcs, ['ngn-score.js', 'ngn-render.js', 'ngn-case.js', `ngn-${slug}.js`, 'ngn-sim.js'], `${slug} script order`);
+    assert.deepStrictEqual(srcs, ['ngn-legal.js', 'ngn-score.js', 'ngn-render.js', 'ngn-case.js', `ngn-${slug}.js`, 'ngn-sim.js'], `${slug} script order`);
+    assert.strictEqual(await page.locator('.nclex-banner').count(), 1, `${slug} disclaimer banner (#1571)`);
+    assert.strictEqual(await page.locator('.nclex-tm').count(), 1, `${slug} trademark footer (#1571)`);
     assert.strictEqual(await page.locator('h1').innerText(), `${name} practice test`);
     assert.strictEqual(await page.locator('.quiz-loading').count(), 0, 'loading note replaced');
     const facts = await page.locator('#exam-facts').innerText();
