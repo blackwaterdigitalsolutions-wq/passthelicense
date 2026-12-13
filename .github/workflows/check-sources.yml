@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Source checker unit tests (offline)
+        run: python3 scripts/test_check_sources.py
       - name: Check every Source URL
         id: run
         run: |
@@ -24,15 +26,28 @@ jobs:
           python3 scripts/check_sources.py
           echo "status=$?" >> "$GITHUB_OUTPUT"
           cat source-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the full report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-report
+          path: source-report.md
+          if-no-files-found: ignore
       - name: Open or update the source-check issue
         if: steps.run.outputs.status == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # The issue gets source-summary.md (broken rows + blocked counts by site). The full report
+          # runs past GitHub's 65,536-character body cap, which silently stopped this step on
+          # 2026-12-01 and 2026-12-08. Full report: run summary and the source-report artifact.
+          echo "" >> source-summary.md
+          echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> source-summary.md
           gh label create source-check --color FBCA04 --description "Broken source links" 2>/dev/null || true
-          n=$(gh issue list --label source-check --state open --json number --jq '.[0].number')
+          n=$(gh issue list --label source-check --state open --json number,title \
+                --jq '[.[] | select(.title == "Broken source links")][0].number // empty')
           if [ -n "$n" ]; then
-            gh issue comment "$n" --body-file source-report.md
+            gh issue comment "$n" --body-file source-summary.md
           else
-            gh issue create --title "Broken source links" --label source-check --label for-claude --body-file source-report.md
+            gh issue create --title "Broken source links" --label source-check --label for-claude --body-file source-summary.md
           fi

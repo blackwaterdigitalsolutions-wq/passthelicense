@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Check every Source URL in the question banks.
 
-Writes a Markdown report to source-report.md and prints a summary.
+Writes the full Markdown report to source-report.md and a short one to
+source-summary.md (summary line, broken table, blocked counts by site), and
+prints the full report. The short one is the GitHub issue body: GitHub caps
+issue and comment bodies at 65,536 characters and the full report (every
+blocked URL with the rows that use it) runs past that.
 
   - BROKEN: 404/410 or a domain that no longer exists. These need fixing.
   - BLOCKED: 401/403/429/503, or the site refused/dropped the connection or
@@ -16,6 +20,7 @@ Run from the repo root: python3 scripts/check_sources.py
 """
 import csv
 import glob
+import http.cookiejar
 import json
 import os
 import socket
@@ -93,8 +98,11 @@ def collect():
 
 def check(url):
     req = urllib.request.Request(url, headers={'User-Agent': UA})
+    # Fresh cookie jar per URL: some sites (arec.alabama.gov, ASP.NET) set a cookie and redirect to
+    # the same page to test cookie support. Without a jar that loops and urllib reports a false 302.
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
+        with opener.open(req, timeout=25) as resp:
             return url, 'OK', resp.status
     except urllib.error.HTTPError as e:
         if e.code in BLOCKED_CODES:
@@ -117,36 +125,67 @@ def main():
     broken = [r for r in results if r[1] == 'BROKEN' and r[0] not in known]
     blocked = [r for r in results if r[1] == 'BLOCKED' and r[0] not in known]
 
-    lines = [f'Checked {len(results)} unique source URLs: '
-             f'{len(results) - len(broken) - len(blocked) - len(hand)} OK, '
-             f'{len(broken)} broken, {len(blocked)} blocked by the site, '
-             f'{len(hand)} verified by hand.', '']
+    head = [f'Checked {len(results)} unique source URLs: '
+            f'{len(results) - len(broken) - len(blocked) - len(hand)} OK, '
+            f'{len(broken)} broken, {len(blocked)} blocked by the site, '
+            f'{len(hand)} verified by hand.', '']
+    broken_rows = [f'| {u} | {c} | {", ".join(urls[u])} |' for u, _, c in broken]
+    by_site = defaultdict(int)  # most blocks are whole sites refusing cloud runners (issue #996)
+    for u, _, _ in blocked:
+        by_site[urllib.parse.urlsplit(u).hostname or u] += 1
+    site_rows = [f'| {s} | {n} |' for s, n in sorted(by_site.items(), key=lambda x: (-x[1], x[0]))]
+    broken_head = ['## Broken (fix these)', '', '| URL | Result | Used by |', '|---|---|---|']
+    site_head = ['## Blocked automated check, by site (usually bot-blocks; spot-check one URL per site)', '',
+                 '| Site | URLs |', '|---|---|']
+
+    lines = list(head)
     if broken:
-        lines += ['## Broken (fix these)', '', '| URL | Result | Used by |', '|---|---|---|']
-        lines += [f'| {u} | {c} | {", ".join(urls[u])} |' for u, _, c in broken]
-        lines.append('')
+        lines += broken_head + broken_rows + ['']
     if hand:
         lines += ['## Error or blocked to the checker, verified live by hand (scripts/source_known_ok.txt)', '',
                   '| URL | Result | Checked | Used by |', '|---|---|---|---|']
         lines += [f'| {u} | {c} | {known[u]} | {", ".join(urls[u])} |' for u, _, c in hand]
         lines.append('')
     if blocked:
-        # Most blocks are whole sites refusing cloud runners (issue #996), so lead with a per-site count.
-        by_site = defaultdict(int)
-        for u, _, _ in blocked:
-            by_site[urllib.parse.urlsplit(u).hostname or u] += 1
-        lines += ['## Blocked automated check, by site (usually bot-blocks; spot-check one URL per site)', '',
-                  '| Site | URLs |', '|---|---|']
-        lines += [f'| {s} | {n} |' for s, n in sorted(by_site.items(), key=lambda x: (-x[1], x[0]))]
-        lines.append('')
+        lines += site_head + site_rows + ['']
         lines += ['## Blocked automated check (spot-check by hand)', '',
                   '| URL | Result | Used by |', '|---|---|---|']
         lines += [f'| {u} | {c} | {", ".join(urls[u])} |' for u, _, c in blocked]
     report = '\n'.join(lines) + '\n'
     with open('source-report.md', 'w') as f:
         f.write(report)
+    with open('source-summary.md', 'w') as f:
+        f.write(short_report(head, broken_head, broken_rows, site_head if blocked else [], site_rows))
     print(report)
     return 1 if broken else 0
+
+
+SUMMARY_LIMIT = 60000  # GitHub's issue/comment body cap is 65,536; leave room for the run link
+
+
+def short_report(head, broken_head, broken_rows, site_head, site_rows, limit=SUMMARY_LIMIT):
+    """Summary line, every broken row, blocked counts by site, and a pointer to the full report.
+    Broken rows come first; if even they overflow the limit, the rest are cut with a count."""
+    tail = ['', 'Full report (every blocked URL and the rows that use it, plus the hand-verified list): '
+            'the run summary and the `source-report` artifact of this workflow run.']
+    out = list(head)
+
+    def size(extra):
+        return len('\n'.join(out + extra + tail)) + 1
+
+    if broken_rows:
+        out += broken_head
+        for i, row in enumerate(broken_rows):
+            left = len(broken_rows) - i
+            more = f'| ... {left} more broken URLs, see the full report | | |'
+            if size([row] + ([more] if left > 1 else [])) > limit:
+                out.append(more)
+                break
+            out.append(row)
+        out.append('')
+    if site_rows and size(site_head + site_rows) <= limit:
+        out += site_head + site_rows
+    return '\n'.join(out + tail) + '\n'
 
 
 if __name__ == '__main__':
