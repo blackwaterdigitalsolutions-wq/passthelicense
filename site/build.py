@@ -751,7 +751,10 @@ def _quiz_scripts(body, p):
             if x['live']:
                 bank.update({q['id']: dict(q, tag=f"{x['name']} / {x['functions'][q['sec']]['name']}") for q in x['qs']
                              if q['id'] not in bank})
-        sq = {i: {k: bank[i][k] for k in ('id', 'q', 'c', 'a', 'e', 'tag')} for i in sids if i in bank}
+        # src/url ride along only when the row has an https source, so the sample shows it like the quiz (#1627)
+        sq = {i: {k: bank[i][k] for k in ('id', 'q', 'c', 'a', 'e', 'tag', 'src', 'url')
+                  if k in bank[i] and (k not in ('src', 'url') or bank[i].get('url', '').startswith('https://'))}
+              for i in sids if i in bank}
         if sq:
             return '<script>window.SAMPLE_QUESTIONS=' + json.dumps(sq, ensure_ascii=True).replace('</', '<\\/') + ';</script>\n'
         return ''
@@ -1390,12 +1393,13 @@ def _short_desc(d):
     d = re.sub(r'^(Independent practice for|Practice for)( the)? ', '', d.strip())
     return d[:1].upper() + d[1:]
 
-def study_list(qs, show_source=False):
+def study_list(qs):
+    """Answer-key list; every row with an https source gets its Source line, on every exam (#1627)."""
     out = ''
     for i, q in enumerate(qs, 1):
         choices = ''.join(f'<li>{e(c)}</li>' for c in q['c'])
-        cite = (f'<div class="cite">Source: <a href="{e(q["url"])}" target="_blank" rel="nofollow noopener">{e(q["src"])}</a></div>'
-                if show_source and q.get('url') else '')
+        cite = (f'<div class="cite">Source: <a href="{e(q["url"])}" target="_blank" rel="nofollow noopener">{e(q.get("src") or "Official source")}</a></div>'
+                if q.get('url', '').startswith('https://') else '')
         out += (f'<div class="sq"><p class="qt">{i}. {e(q["q"])}</p><ol>{choices}</ol>'
                 f'<details><summary>Show answer</summary><div><b>{"ABCD"[q["a"]]}. {e(q["c"][q["a"]])}</b><br>{e(q["e"])}{cite}</div></details></div>')
     return out
@@ -2015,7 +2019,7 @@ for d in LIVE_SECURITIES:
             name=e(d['name']), section_prefix=' section' if d.get('section_label') == 'section' else '',
             section_label=e(d.get('section_label', 'function')), key=e(k), fname=e(f['name']), fname_lower=e(f['name'].lower()), blurb=e(f.get('blurb', '')), slug=d['slug'],
             spec=e(json.dumps(spec, separators=(',', ':'))), count=len(qs), scored=f['count'], total=d['questions'],
-            study_list=study_list(qs, show_source=True), next_link=next_link,
+            study_list=study_list(qs), next_link=next_link,
             hub=d['page'], study_links=securities_study_links(d, '../', k), rail=securities_rail(d, '../'))
         _short = f.get('short', f['name'])  # issue #970: a shorter outline label for the title and description
         _desc = f"{len(qs)} free {d['name']} practice questions on {f['name'].lower()}, with answers, explanations and official sources."
@@ -2176,7 +2180,7 @@ if RE_BUILD and RE_NAT:
         for tp in topics:
             tq = [q for q in qs if q['sec'] == tp]
             sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
-                         f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
+                         f'<div class="study">{study_list(tq)}</div></details>')
         facts = [('Entry-level license', lic), ('Exam', _re_exam_line(d))]
         if not single:
             facts.append(('National portion', f"{d['national_scored']} scored questions" if d.get('national_scored') else 'Count not stated in the bulletin'))
@@ -2368,7 +2372,7 @@ for s in STATES:
     for tp in topics:
         tq = [q for q in s['qs'] if q['sec'] == tp]
         sections += (f'<details class="sect"{" open" if not sections else ""}><summary><h3>{e(tp)}</h3><span>{plural(len(tq), "question")}</span></summary>'
-                     f'<div class="study">{study_list(tq, show_source=True)}</div></details>')
+                     f'<div class="study">{study_list(tq)}</div></details>')
     fk = dict(state=nm, exam_name_lower=x['name'].lower(), state_areas=x['state_areas'], topics=', '.join(topics),
               general_count=plural(x['n'], 'general question'))
     sf = FAQS['state']
@@ -2801,7 +2805,7 @@ for _f in REGISTRY_FIELDS:
             for _tp in dict.fromkeys(q['sec'] for q in _sq):
                 _tq = [q for q in _sq if q['sec'] == _tp]
                 _secs += (f'<details class="sect"{" open" if not _secs else ""}><summary><h3>{e(_tp)}</h3><span>{plural(len(_tq), "question")}</span></summary>'
-                          f'<div class="study">{study_list(_tq, show_source=True)}</div></details>')
+                          f'<div class="study">{study_list(_tq)}</div></details>')
             _sblock = f'<section class="block narrow" id="state-law"><h2>{e(_nm)} state law questions</h2><p class="sub">Every {e(_nm)} question with its answer, explanation and source.</p>{_secs}</section>'
             _sblock += state_cards_block({'exam': {'slug': _x['slug']}, 'name': _nm, 'code': c}, subject='driving rules' if _f['slug'] == 'transportation' else 'state law',
                                          preview=not _x['live'])  # #1204
