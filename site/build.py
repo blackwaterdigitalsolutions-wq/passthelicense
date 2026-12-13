@@ -1288,7 +1288,7 @@ def field_byline(field_slug, p=''):
 
 
 def exam_shell(p, crumb_items, icon, h1, lede, byline, exam_key, passing, topics, quiz, blocks, rail='', pre_quiz='', ad='test-below',
-               layout='test', empty_rail=False):
+               layout='test', empty_rail=False, hero_side=''):
     """The shared exam page (templates/exam.html, issues #1132 and #1138): head with the field icon and byline, Your
     progress and Your weak spots (assets/progress.js), the quiz, an ad slot, then the page's own sections and an
     optional side column. Registry exams and the fields that have moved onto it all build through here."""
@@ -1298,7 +1298,18 @@ def exam_shell(p, crumb_items, icon, h1, lede, byline, exam_key, passing, topics
             f'<div class="study-rail-inner">{rail}</div></aside>') if rail or empty_rail else ''
     return body_template('exam.html', crumbs=crumbs(p, crumb_items), icon=icon, h1=e(h1), lede=e(lede), byline=byline,
         exam=e(exam_key), passing=e(passing), topics=e(json.dumps(topics, separators=(',', ':'))),
-        pre_quiz=pre_quiz, quiz=quiz, ad=ad, blocks=blocks, rail=rail, rail_skip=rail_skip, layout=layout)
+        pre_quiz=pre_quiz, quiz=quiz, ad=ad, blocks=blocks, rail=rail, rail_skip=rail_skip, layout=layout,
+        hero_side=hero_side if rail else '')
+
+def hero_side(stats):
+    """Issue #1625: a small key-numbers card in the empty right half of the exam title band. It sits above the side
+    column, so it shows only on wide screens with that column (CSS and study-layout.js); the same facts are on the
+    page in words, so screen readers skip it. stats is a list of (number, label); empty numbers drop out and
+    'Free, no sign-up' fills the third spot."""
+    stats = [(v, l) for v, l in stats if v not in ('', None, 0)][:3]
+    if len(stats) < 3: stats.append(('Free', 'no sign-up'))
+    lis = ''.join(f'<li><b>{e(f"{v:,}" if isinstance(v, int) else str(v))}</b>{e(l)}</li>' for v, l in stats)
+    return f'<div class="hero-side" aria-hidden="true"><ul class="hero-stats">{lis}</ul></div>'
 
 # Homepage Top exams (issue #1134): ranked by outside numbers in content/top_exams.json, live exams only.
 TOP_EXAMS = field_registry.load_top(CONTENT, {
@@ -1835,7 +1846,8 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
                f'answer, plus a quiz for just that section.</p>{tlinks}{fc_note}{compare_note(x["slug"])}</section>'
                f'<section class="block narrow"><h2>About this practice test</h2>{faq_html(base_faqs)}</section>')
     body = exam_shell('', field_crumb('insurance') + [(None, label)], INS_ICON, h1, intro, field_byline('insurance'), x['slug'], '',
-        ins_topics(lines), _quiz, _blocks, rail=study_rail('', x, lines) + fc_rail + tax_rail(x['slug'] if 'Life' in lines else ''))
+        ins_topics(lines), _quiz, _blocks, rail=study_rail('', x, lines) + fc_rail + tax_rail(x['slug'] if 'Life' in lines else ''),
+        hero_side=hero_side([(sum(t['n'] for t in tops), 'general questions'), (len(x['states']), 'state exams')]))
     FILES[fname] = page(fname, title, desc, body, '', [crumb_schema(field_crumb('insurance') + [(fname, label)]), faq_schema(base_faqs)])
 
 for x in EXAMS:
@@ -1948,7 +1960,8 @@ for d in LIVE_SECURITIES:
     body = exam_shell('', field_crumb('securities') + [(None, d['name'])],
         field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'securities')), f"{d['name']} practice test",
         f"{len(d['qs'])} independent practice questions with explanations and sources. Take a full exam weighted like the real one, or a short set to warm up.",
-        field_byline('securities'), d['slug'], _pass, _topics, _quiz, _blocks, rail=securities_rail(d))
+        field_byline('securities'), d['slug'], _pass, _topics, _quiz, _blocks, rail=securities_rail(d),
+        hero_side=hero_side([(d['questions'], 'questions on the exam'), (d['minutes'], 'minutes'), (len(d['qs']), 'practice questions')]))
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
         f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
         f"scores by {d.get('section_label', 'function')} and an explanation for every answer.",
@@ -2424,7 +2437,8 @@ for s in STATES:
     body = exam_shell(p, field_crumb('insurance') + [(x['page'], x['name']), (None, nm)], INS_ICON, f"{nm} {x['name'].lower()} practice exam",
         f"Free {x['name'].lower()} practice for the {nm} producer exam: {plural(x['n'], 'general question')} plus {plural(s['n'], nm + ' state law question')}, each with an explanation.",
         field_byline('insurance') + dateline + onpage_html, x['slug'], _ps[0] if _ps else '', ins_topics(x['lines']),
-        _quiz, _blocks, ad='state-mid', layout='state', empty_rail=True)
+        _quiz, _blocks, ad='state-mid', layout='state', empty_rail=True,
+        hero_side=hero_side([(x['n'] + s['n'], 'practice questions'), (f'{_ps[0]:g}%' if _ps and isinstance(_ps[0], (int, float)) else None, 'to pass')]))
     title = ttl(f"{nm} {x['name']} Practice Exam")
     desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {plural(x['n'] + s['n'], 'question')} including {plural(s['n'], nm + ' state law question')} with explanations and sources."
     if len(desc) > DESC_MAX:  # issue #970: long state names (District of Columbia) say the name once
@@ -2679,6 +2693,40 @@ def _reg_spec(x, state=None):
             'passing_score': passing, 'functions': fns, 'source_url': (sf or {}).get('official_page') or x['source_url'], 'section_label': 'section',
             'official_note': (x.get('result_note', '') + ' ' if x.get('result_note') else '') +   # #1534: e.g. a scaled-score exam
                              'This practice result is not an official result or a guarantee of passing.'}
+def _reg_key_facts(x, c=None):
+    """(questions, time, passing score, given by) for one registry exam page, each None when the page has no single
+    value for it (a per-state hub, or a state that does not publish it). Feeds the FAQs and title-band card (#1625)."""
+    sf = _reg_state_facts(x, c)
+    if x.get('state_facts') and not c:
+        return None, None, None, str(x['facts']['vendor'])
+    if sf:
+        return sf['questions'] or None, sf['time_limit'] or None, sf['passing'] or None, sf['agency'] or str(x['facts']['vendor'])
+    fa = x['facts']
+    mins = _reg_minutes(fa['minutes']) if isinstance(fa['minutes'], int) else str(fa['minutes'])
+    ps = f"{fa['passing_score']:g}%" if isinstance(fa['passing_score'], (int, float)) else str(fa['passing_score'])
+    keep = lambda v: None if not v or v.startswith(('Set by', 'Not ')) else v
+    return fa['questions'] or None, keep(mins), keep(ps), str(fa['vendor'])
+
+def _reg_faqs(x, name, spec, c=None):
+    """Issue #1625: registry exam pages get the FAQ block the older exam pages have. Exam facts cite the official
+    exam page the at-a-glance table is checked against; the two about this site carry no source."""
+    qn, mins, ps, by = _reg_key_facts(x, c)
+    src = ('Official exam page', spec['source_url'])
+    out = []
+    if isinstance(qn, int):
+        out.append((f'How many questions are on the {name} exam?', f'The exam has {qn} scored questions' +
+                    (f", including {x['facts']['state_questions']} on state law" if x['kind'] == 'state-run' and not c else '') + '.') + src)
+    if mins:
+        out.append((f'How long is the {name} exam?', f'You get {mins}.' if mins[0].isdigit() else f'{mins}.') + src)
+    if ps:
+        out.append((f'What score do I need to pass the {name} exam?', f'You need {ps} to pass.' if ps[0].isdigit() else f'{ps}.') + src)
+    if by and not by.startswith('Set by'):
+        out.append((f'Who gives the {name} exam?', by.rstrip('.') + '.') + src)
+    out.append((f'Is this {name} practice test free?', 'Yes. Every question, explanation and practice exam here is free, and you do not need an account.'))
+    out.append(('Are these the real exam questions?', 'No. They are independent practice questions written from official sources, each with an '
+                'explanation. Real exam questions are confidential. Pass the License is not affiliated with the exam provider.'))
+    return out
+
 def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, state_block, title, desc, state=None):
     p = '../' * path.count('/')
     topics = {k: v['name'] for k, v in x['functions'].items()}
@@ -2694,6 +2742,7 @@ def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, s
                  f'{plural(sum(q["sec"] == k for q in x["qs"]), "practice question")}</span></div>'
                  for k, v in x['functions'].items())
     name = e(x['name'] if not state else f'{STATE_NAMES[state]} {x["name"]}')
+    faqs = _reg_faqs(x, x['name'] if not state else f'{STATE_NAMES[state]} {x["name"]}', spec, state)
     blocks = (f'<section class="block narrow" id="exam-facts"><h2>{name} at a glance</h2><dl class="facts glance">{_reg_facts(x, STATE_NAMES.get(state, ""), state)}</dl>'
               f'<p class="note">Exam facts from the <a href="{e(spec["source_url"])}" target="_blank" rel="noopener">official exam page</a>. '
               'Always confirm with the exam provider before you test.</p>' + _reg_study(x, p)[0] + '</section>'
@@ -2702,12 +2751,22 @@ def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, s
               + (f'<p class="note outline-note">{e(x["outline_note"])}' +   # #1534: the outline this exam is built to
                  (f' <a href="{e(x["outline_url"])}" target="_blank" rel="noopener">See the outline</a>.' if x.get('outline_url') else '') + '</p>'
                  if x.get('outline_note') else '') +
-              f'<div class="tlist fnlist">{fn}</div></section>' + state_block)
+              f'<div class="tlist fnlist">{fn}</div></section>' + state_block +
+              # #1625: the same How to use and FAQ blocks as the older exam pages
+              '<section class="block narrow prose" id="how-to-use"><h2>How to use this practice</h2><p>Start with short sets in practice mode to '
+              'learn the material. Every question has an explanation. When you are scoring well, take a full practice exam with the timer on. Your results break down by section so you can see where '
+              'to study next.</p><p>A practice score is not an official result. Independent study material, not affiliated with the exam '
+              'provider.</p></section>'
+              f'<section class="block narrow" id="faqs"><h2>{name} FAQs</h2>{faq_html(faqs)}</section>')
+    qn, _m, _ps, _by = _reg_key_facts(x, state)
+    _pct = spec['passing_score'] if isinstance(spec['passing_score'], (int, float)) and spec['passing_score'] else None
+    side = hero_side([(qn if isinstance(qn, int) else None, 'questions on the exam'), (f'{_pct:g}%' if _pct else None, 'to pass'),
+                      (len(x['qs']) + (len(x['states'][state]) if state else 0), 'practice questions')])
     body = exam_shell(p, crumb_items, field_icon(f['icon']), h1, lede,
         _reg_byline(f) + (f'<p class="note">Not testing in {e(STATE_NAMES[state])}? <a href="{p}{x["page"]}#states">Change state</a></p>' if state else ''),
-        exam_key, spec['passing_score'], topics, quiz, blocks, rail=_reg_study(x, p)[1] + _reg_rail(x, f, p))
+        exam_key, spec['passing_score'], topics, quiz, blocks, rail=_reg_study(x, p)[1] + _reg_rail(x, f, p), hero_side=side)
     hide = not x['live']
-    FILES[path] = page(path, title, desc, body, 'exams.html', [crumb_schema(crumb_items[:-1] + [(path, crumb_items[-1][1])])], noindex=hide)
+    FILES[path] = page(path, title, desc, body, 'exams.html', [crumb_schema(crumb_items[:-1] + [(path, crumb_items[-1][1])]), faq_schema(faqs)], noindex=hide)
     REG_PAGES.add(path)
     if hide: HIDDEN_PAGES.add(path)
 

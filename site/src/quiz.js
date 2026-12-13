@@ -20,6 +20,36 @@
   var STATE_SHARE=0.25; // share of a mixed exam that comes from state law (real exams run about 20-30%)
   var STATES=window.STATES||{};
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  // Numeric answer choices list smallest to largest, the way real exams do it (issue #144).
+  // Units convert to a common base; mixed or unparseable sets keep the order they came in (shuffled in a test).
+  function numVal(c){
+    var t=String(c).replace(/,/g,'');
+    var m=t.match(/\$?\s*(\d+(?:\.\d+)?)/);
+    if(!m) return null;
+    var v=parseFloat(m[1]), rest=t.slice(m.index+m[0].length).toLowerCase();
+    var mag=rest.match(/^\s*(thousand|million|billion)\b/);
+    if(mag) v*= {thousand:1e3,million:1e6,billion:1e9}[mag[1]];
+    if(/^\s*\$/.test(c)) return {v:v,k:'$'};
+    if(/%|percent/.test(rest)) return {v:v,k:'%'};
+    var um=rest.match(/^\s*(?:calendar\s+)?(second|minute|hour|day|week|month|year)/);
+    if(um) return {v:v*{second:1/86400,minute:1/1440,hour:1/24,day:1,week:7,month:30,year:365}[um[1]],k:'t'};
+    return {v:v,k:'#'};
+  }
+  function numericOrder(idx,choices){
+    var vals=choices.map(numVal);
+    if(vals.some(function(x){return !x;})) return idx;
+    var k=vals[0].k;
+    if(!vals.every(function(x){return x.k===k;})) return idx;
+    return idx.slice().sort(function(a,b){return vals[a].v-vals[b].v;});
+  }
+  // #1625: also choices that read the same apart from one number ("Within 30 days", "Within 60 days")
+  function numericSet(cs){
+    if(cs.every(function(c){return /^[\$\d]/.test(c);})) return true;
+    var t=cs.map(function(c){return String(c).replace(/\$?\d[\d,]*(?:\.\d+)?/,'#');});
+    return t[0].indexOf('#')>=0&&t.every(function(x){return x===t[0];});
+  }
+  // a question's choices in display order: numbers low to high when they allow it, else shuffled (or kept, for the home sample)
+  function choiceOrder(c,keep){var idx=c.map(function(_,i){return i;});if(!keep)idx=shuffle(idx);return numericSet(c)?numericOrder(idx,c):idx;}
   // Question images (#1164): a sign or figure shown above the question. File names are checked at build time
 // (lower-case letters, digits and dashes); the pattern here keeps a bad value from ever reaching src.
 var IMG_OK=/^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:svg|png|webp)$/;
@@ -845,32 +875,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     function build(){
       return shuffle(selectedPool(shuffle(genPool()),shuffle(statePool())));
     }
-    // Numeric answer choices list smallest to largest, the way real exams do it (issue #144).
-    // Units convert to a common base; mixed or unparseable sets fall back to a shuffle.
-    function numVal(c){
-      var t=String(c).replace(/,/g,'');
-      var m=t.match(/\$?\s*(\d+(?:\.\d+)?)/);
-      if(!m) return null;
-      var v=parseFloat(m[1]), rest=t.slice(m.index+m[0].length).toLowerCase();
-      var mag=rest.match(/^\s*(thousand|million|billion)\b/);
-      if(mag) v*= {thousand:1e3,million:1e6,billion:1e9}[mag[1]];
-      if(/^\s*\$/.test(c)) return {v:v,k:'$'};
-      if(/%|percent/.test(rest)) return {v:v,k:'%'};
-      var um=rest.match(/^\s*(?:calendar\s+)?(second|minute|hour|day|week|month|year)/);
-      if(um) return {v:v*{second:1/86400,minute:1/1440,hour:1/24,day:1,week:7,month:30,year:365}[um[1]],k:'t'};
-      return {v:v,k:'#'};
-    }
-    function numericOrder(idx,choices){
-      var vals=choices.map(numVal);
-      if(vals.some(function(x){return !x;})) return shuffle(idx);
-      var k=vals[0].k;
-      if(!vals.every(function(x){return x.k===k;})) return shuffle(idx);
-      return shuffle(idx).sort(function(a,b){return vals[a].v-vals[b].v;});
-    }
     function prep(q){
-      var idx=[0,1,2,3];
-      var numeric=q.c.every(function(c){return /^[\$\d]/.test(c);});
-      var order=numeric?numericOrder(idx,q.c):shuffle(idx);
+      var order=choiceOrder(q.c);
       return {src:q,order:order,choices:order.map(function(i){return q.c[i];}),answer:order.indexOf(q.a),pick:null,flag:false};
     }
     // kind says how the set came about (built on the setup screen, a topic drill, a retry of misses, or saved
@@ -1252,6 +1258,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
   document.querySelectorAll('[data-sample]').forEach(function(box){
     var q=(window.SAMPLE_QUESTIONS||{})[box.getAttribute('data-sample')]; if(!q) return;
     var next=box.getAttribute('data-next')||'#';
+    var ord=choiceOrder(q.c,true);  // #1625: number answers low to high here too
+    q={id:q.id,tag:q.tag,q:q.q,e:q.e,src:q.src,url:q.url,c:ord.map(function(i){return q.c[i];}),a:ord.indexOf(q.a)};
     box.innerHTML='<p class="tag">'+esc(q.tag)+'</p><p class="qtext">'+esc(q.q)+'</p><div class="choices">'+
       q.c.map(function(c,k){return '<button type="button" class="choice" data-k="'+k+'"><span class="k">'+L[k]+'</span><span>'+esc(c)+'</span></button>';}).join('')+
       '</div><div class="explain" role="status" hidden></div>';
