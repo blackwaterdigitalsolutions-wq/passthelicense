@@ -1,0 +1,5569 @@
+{
+  "cases": [
+    {
+      "case_id": "RN-CS-001",
+      "exam": "RN",
+      "title": "Acute decompensated heart failure",
+      "setting": "Medical-surgical unit",
+      "client_summary": "A 72-year-old client with a history of heart failure is admitted with worsening shortness of breath.",
+      "client_need_tags": [
+        "PA",
+        "PPT"
+      ],
+      "tabs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0800",
+              "text": "Client reports being unable to lie flat to sleep for three nights and has been sleeping in a recliner. States shoes feel tight. Fine crackles in both lung bases. Pitting edema in both ankles. Client is alert and oriented."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0800",
+              "table": {
+                "columns": [
+                  "Time",
+                  "BP",
+                  "Pulse",
+                  "Resp",
+                  "SpO2 (room air)",
+                  "Weight"
+                ],
+                "rows": [
+                  [
+                    "0800",
+                    "150/92",
+                    "98",
+                    "26",
+                    "89%",
+                    "Up 5 lb from clinic visit 6 days ago"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Orders",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0815",
+              "text": "Oxygen to keep SpO2 above 92%. Furosemide IV as prescribed. Strict intake and output. Daily weight. Basic metabolic panel in the morning. Sodium-restricted diet."
+            }
+          ]
+        },
+        {
+          "tab": "Nurses' Notes",
+          "version": 2,
+          "entries": [
+            {
+              "time": "0800",
+              "text": "Client reports being unable to lie flat to sleep for three nights and has been sleeping in a recliner. States shoes feel tight. Fine crackles in both lung bases. Pitting edema in both ankles. Client is alert and oriented."
+            },
+            {
+              "time": "1600",
+              "text": "Head of bed elevated. Urine output since 0900 is large. Client says breathing is easier. Crackles heard only at the right base. Ankle edema slightly less."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 2,
+          "entries": [
+            {
+              "time": "0800",
+              "table": {
+                "columns": [
+                  "Time",
+                  "BP",
+                  "Pulse",
+                  "Resp",
+                  "SpO2",
+                  "Weight"
+                ],
+                "rows": [
+                  [
+                    "0800",
+                    "150/92",
+                    "98",
+                    "26",
+                    "89% room air",
+                    "Up 5 lb"
+                  ],
+                  [
+                    "1600",
+                    "134/84",
+                    "86",
+                    "20",
+                    "94% on oxygen",
+                    "--"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Laboratory Results",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0600",
+              "table": {
+                "columns": [
+                  "Test",
+                  "Result",
+                  "Reference range"
+                ],
+                "rows": [
+                  [
+                    "Potassium",
+                    "3.2 mEq/L",
+                    "3.5-5.0 mEq/L"
+                  ],
+                  [
+                    "Sodium",
+                    "138 mEq/L",
+                    "136-145 mEq/L"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "item_ids": [
+        "RN-CS-001-1",
+        "RN-CS-001-2",
+        "RN-CS-001-3",
+        "RN-CS-001-4",
+        "RN-CS-001-5",
+        "RN-CS-001-6"
+      ],
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.8 Heart Failure",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
+        },
+        {
+          "source": "DailyMed, Furosemide Tablets (FDA label)",
+          "detail": "Warnings and Precautions (fluid and electrolyte depletion, hypokalemia)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f56d6f6-a5ea-4171-9e24-d2fdb11a65f8"
+        }
+      ],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:furosemide"
+      ]
+    },
+    {
+      "case_id": "RN-CS-002",
+      "exam": "RN",
+      "title": "COPD exacerbation",
+      "setting": "Medical-surgical unit",
+      "client_summary": "A 68-year-old client with COPD is admitted with increasing shortness of breath and a productive cough.",
+      "client_need_tags": [
+        "PA"
+      ],
+      "tabs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1,
+          "entries": [
+            {
+              "time": "1000",
+              "text": "Client reports more shortness of breath for two days and a cough with thick yellow sputum. Uses pursed-lip breathing. Wheezes heard in all lung fields. Temperature elevated. Client is alert."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1,
+          "entries": [
+            {
+              "time": "1000",
+              "table": {
+                "columns": [
+                  "Time",
+                  "Temp",
+                  "Pulse",
+                  "Resp",
+                  "SpO2"
+                ],
+                "rows": [
+                  [
+                    "1000",
+                    "100.8 F",
+                    "104",
+                    "26",
+                    "85% room air"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Orders",
+          "version": 1,
+          "entries": [
+            {
+              "time": "1015",
+              "text": "Oxygen by nasal cannula, titrate to SpO2 88-92%. Bronchodilator nebulizer as prescribed. Corticosteroid as prescribed. Sputum culture. Antibiotic as prescribed after culture."
+            }
+          ]
+        },
+        {
+          "tab": "Nurses' Notes",
+          "version": 2,
+          "entries": [
+            {
+              "time": "1000",
+              "text": "Client reports more shortness of breath for two days and a cough with thick yellow sputum. Uses pursed-lip breathing. Wheezes heard in all lung fields. Temperature elevated. Client is alert."
+            },
+            {
+              "time": "1400",
+              "text": "Oxygen running at a high flow rate after a visitor adjusted it. Client is drowsy and hard to keep awake."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 2,
+          "entries": [
+            {
+              "time": "1000",
+              "table": {
+                "columns": [
+                  "Time",
+                  "Pulse",
+                  "Resp",
+                  "SpO2"
+                ],
+                "rows": [
+                  [
+                    "1000",
+                    "104",
+                    "26",
+                    "85% room air"
+                  ],
+                  [
+                    "1400",
+                    "96",
+                    "10",
+                    "99% on oxygen"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "item_ids": [
+        "RN-CS-002-1",
+        "RN-CS-002-2",
+        "RN-CS-002-3",
+        "RN-CS-002-4",
+        "RN-CS-002-5",
+        "RN-CS-002-6"
+      ],
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.6 COPD",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+        }
+      ],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "case_id": "RN-CS-003",
+      "exam": "RN",
+      "title": "Community-acquired pneumonia",
+      "setting": "Medical-surgical unit",
+      "client_summary": "A 70-year-old client is admitted with fever, cough and new confusion.",
+      "client_need_tags": [
+        "PA",
+        "RRP"
+      ],
+      "tabs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0900",
+              "text": "Daughter says the client has been confused since yesterday. Cough with rust-colored sputum. Pain on the right side of the chest when breathing deeply. Crackles in the right lower lobe."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0900",
+              "table": {
+                "columns": [
+                  "Time",
+                  "Temp",
+                  "Pulse",
+                  "Resp",
+                  "BP",
+                  "SpO2"
+                ],
+                "rows": [
+                  [
+                    "0900",
+                    "102.2 F",
+                    "110",
+                    "24",
+                    "128/76",
+                    "90% room air"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Laboratory Results",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0930",
+              "table": {
+                "columns": [
+                  "Test",
+                  "Result",
+                  "Reference range"
+                ],
+                "rows": [
+                  [
+                    "WBC",
+                    "16,500 /microL",
+                    "4,500-11,000 /microL"
+                  ],
+                  [
+                    "Chest x-ray",
+                    "Right lower lobe consolidation",
+                    "--"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Orders",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0945",
+              "text": "Oxygen to keep SpO2 above 92%. Sputum and blood cultures. Antibiotic as prescribed. Incentive spirometer every hour while awake."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 2,
+          "entries": [
+            {
+              "time": "0900",
+              "table": {
+                "columns": [
+                  "Time",
+                  "Temp",
+                  "Pulse",
+                  "Resp",
+                  "SpO2"
+                ],
+                "rows": [
+                  [
+                    "0900",
+                    "102.2 F",
+                    "110",
+                    "24",
+                    "90% room air"
+                  ],
+                  [
+                    "Day 3 0800",
+                    "99.1 F",
+                    "88",
+                    "18",
+                    "95% on 2 L"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Nurses' Notes",
+          "version": 2,
+          "entries": [
+            {
+              "time": "0900",
+              "text": "Daughter says the client has been confused since yesterday. Cough with rust-colored sputum. Right-sided chest pain with deep breaths. Crackles in the right lower lobe."
+            },
+            {
+              "time": "0800",
+              "text": "Day 3: client is oriented and asking about going home. Using incentive spirometer. Cough less frequent."
+            }
+          ]
+        }
+      ],
+      "item_ids": [
+        "RN-CS-003-1",
+        "RN-CS-003-2",
+        "RN-CS-003-3",
+        "RN-CS-003-4",
+        "RN-CS-003-5",
+        "RN-CS-003-6"
+      ],
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.7 Pneumonia",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+        }
+      ],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "case_id": "RN-CS-004",
+      "exam": "RN",
+      "title": "Chest pain on a telemetry unit",
+      "setting": "Telemetry unit",
+      "client_summary": "A 61-year-old client admitted for observation reports chest pressure.",
+      "client_need_tags": [
+        "PA",
+        "PPT"
+      ],
+      "tabs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1,
+          "entries": [
+            {
+              "time": "2100",
+              "text": "Client reports pressure in the center of the chest that spreads to the left arm, started while walking to the bathroom. Diaphoretic and nauseated. States, \"It feels like something heavy is sitting on my chest.\" Client took sildenafil yesterday afternoon."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1,
+          "entries": [
+            {
+              "time": "2100",
+              "table": {
+                "columns": [
+                  "Time",
+                  "BP",
+                  "Pulse",
+                  "Resp",
+                  "SpO2"
+                ],
+                "rows": [
+                  [
+                    "2100",
+                    "138/86",
+                    "102",
+                    "22",
+                    "93% room air"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Orders",
+          "version": 1,
+          "entries": [
+            {
+              "time": "2105",
+              "text": "12-lead ECG stat. Troponin stat. Aspirin as prescribed. Nitroglycerin sublingual as prescribed for chest pain. Oxygen if SpO2 below 92%."
+            }
+          ]
+        },
+        {
+          "tab": "Nurses' Notes",
+          "version": 2,
+          "entries": [
+            {
+              "time": "2100",
+              "text": "Chest pressure spreading to the left arm, diaphoretic, nauseated."
+            },
+            {
+              "time": "2130",
+              "text": "Provider at bedside. ECG done. Aspirin given. Pain 2 out of 10, from 8 out of 10. Skin warm and dry. Client says, \"I feel calmer now.\""
+            }
+          ]
+        }
+      ],
+      "item_ids": [
+        "RN-CS-004-1",
+        "RN-CS-004-2",
+        "RN-CS-004-3",
+        "RN-CS-004-4",
+        "RN-CS-004-5",
+        "RN-CS-004-6"
+      ],
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.7 Coronary Artery Disease",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+        },
+        {
+          "source": "DailyMed, Nitroglycerin Sublingual Tablets (FDA label)",
+          "detail": "Dosage and Administration; Contraindications (PDE-5 inhibitors); Warnings (hypotension)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+        }
+      ],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:nitroglycerin"
+      ]
+    },
+    {
+      "case_id": "RN-CS-005",
+      "exam": "RN",
+      "title": "Postoperative leg swelling",
+      "setting": "Surgical unit",
+      "client_summary": "A 58-year-old client is on day 3 after abdominal surgery.",
+      "client_need_tags": [
+        "PA",
+        "RRP"
+      ],
+      "tabs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0700",
+              "text": "Client reports pain in the left calf. Left lower leg red, warm and more swollen than the right. Client has stayed in bed most of the time since surgery."
+            }
+          ]
+        },
+        {
+          "tab": "Orders",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0730",
+              "text": "Venous ultrasound of the left leg. Anticoagulant as prescribed. Bleeding precautions."
+            }
+          ]
+        },
+        {
+          "tab": "Nurses' Notes",
+          "version": 2,
+          "entries": [
+            {
+              "time": "0700",
+              "text": "Left calf pain; left leg red, warm, swollen."
+            },
+            {
+              "time": "1100",
+              "text": "Client suddenly reports trouble breathing and chest pain that is worse with a deep breath. Client is anxious."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1,
+          "entries": [
+            {
+              "time": "1100",
+              "table": {
+                "columns": [
+                  "Time",
+                  "Pulse",
+                  "Resp",
+                  "SpO2",
+                  "BP"
+                ],
+                "rows": [
+                  [
+                    "0700",
+                    "84",
+                    "16",
+                    "97%",
+                    "126/78"
+                  ],
+                  [
+                    "1100",
+                    "122",
+                    "28",
+                    "88%",
+                    "104/66"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "item_ids": [
+        "RN-CS-005-1",
+        "RN-CS-005-2",
+        "RN-CS-005-3",
+        "RN-CS-005-4",
+        "RN-CS-005-5",
+        "RN-CS-005-6"
+      ],
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.11 Deep Vein Thrombosis",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
+        }
+      ],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "case_id": "RN-CS-006",
+      "exam": "RN",
+      "title": "Asthma attack",
+      "setting": "Emergency department",
+      "client_summary": "A 24-year-old client with asthma arrives with wheezing and shortness of breath.",
+      "client_need_tags": [
+        "PA",
+        "PPT"
+      ],
+      "tabs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1,
+          "entries": [
+            {
+              "time": "1500",
+              "text": "Client is sitting upright, wheezing, and speaking in short phrases. Used rescue inhaler twice at home without relief. Chest tightness. Anxious."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1,
+          "entries": [
+            {
+              "time": "1500",
+              "table": {
+                "columns": [
+                  "Time",
+                  "Pulse",
+                  "Resp",
+                  "SpO2"
+                ],
+                "rows": [
+                  [
+                    "1500",
+                    "118",
+                    "30",
+                    "90% room air"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Orders",
+          "version": 1,
+          "entries": [
+            {
+              "time": "1505",
+              "text": "Oxygen. Albuterol nebulizer as prescribed. Corticosteroid as prescribed."
+            }
+          ]
+        },
+        {
+          "tab": "Nurses' Notes",
+          "version": 2,
+          "entries": [
+            {
+              "time": "1500",
+              "text": "Upright, wheezing, short phrases, anxious."
+            },
+            {
+              "time": "1545",
+              "text": "Client is drowsy. Breath sounds are now very faint in all fields, with no wheezing heard. Lips look blue."
+            }
+          ]
+        }
+      ],
+      "item_ids": [
+        "RN-CS-006-1",
+        "RN-CS-006-2",
+        "RN-CS-006-3",
+        "RN-CS-006-4",
+        "RN-CS-006-5",
+        "RN-CS-006-6"
+      ],
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.5 Asthma",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
+        }
+      ],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "case_id": "RN-CS-007",
+      "exam": "RN",
+      "title": "Pneumonia with sepsis",
+      "setting": "Medical-surgical unit",
+      "client_summary": "A 66-year-old client admitted with pneumonia becomes more unwell overnight.",
+      "client_need_tags": [
+        "PA"
+      ],
+      "tabs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0300",
+              "text": "Client is restless and confused. Skin is cool and mottled on the knees. Urine output low over the last few hours."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0300",
+              "table": {
+                "columns": [
+                  "Time",
+                  "Temp",
+                  "Pulse",
+                  "Resp",
+                  "BP",
+                  "MAP"
+                ],
+                "rows": [
+                  [
+                    "2300",
+                    "100.6 F",
+                    "98",
+                    "20",
+                    "118/72",
+                    "87"
+                  ],
+                  [
+                    "0300",
+                    "103.1 F",
+                    "124",
+                    "28",
+                    "86/48",
+                    "61"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Laboratory Results",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0330",
+              "table": {
+                "columns": [
+                  "Test",
+                  "Result",
+                  "Reference range"
+                ],
+                "rows": [
+                  [
+                    "Lactate",
+                    "4.1 mmol/L",
+                    "0.7-2.1 mmol/L"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Orders",
+          "version": 1,
+          "entries": [
+            {
+              "time": "0340",
+              "text": "Blood cultures. Broad-spectrum antibiotics now. IV crystalloid bolus as prescribed. Norepinephrine per protocol if MAP stays below 65. Serial lactate."
+            }
+          ]
+        }
+      ],
+      "item_ids": [
+        "RN-CS-007-1",
+        "RN-CS-007-2",
+        "RN-CS-007-3",
+        "RN-CS-007-4",
+        "RN-CS-007-5",
+        "RN-CS-007-6"
+      ],
+      "references": [
+        {
+          "source": "Surviving Sepsis Campaign, International Guidelines for Management of Sepsis and Septic Shock 2026 (SCCM)",
+          "detail": "Adult guideline summary, published 2026-03-23",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+        },
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.7 Pneumonia",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+        }
+      ],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "SSC2026"
+      ]
+    },
+    {
+      "case_id": "RN-CS-008",
+      "exam": "RN",
+      "title": "Very high blood pressure",
+      "setting": "Medical-surgical unit",
+      "client_summary": "A 55-year-old client admitted for a foot infection has a very high blood pressure reading.",
+      "client_need_tags": [
+        "PA",
+        "RRP"
+      ],
+      "tabs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1,
+          "entries": [
+            {
+              "time": "1000",
+              "text": "Client missed home blood pressure medicines for three days. Denies chest pain, shortness of breath, back pain, numbness, weakness, vision changes or difficulty speaking."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1,
+          "entries": [
+            {
+              "time": "1000",
+              "table": {
+                "columns": [
+                  "Time",
+                  "BP",
+                  "Pulse",
+                  "Resp"
+                ],
+                "rows": [
+                  [
+                    "1000",
+                    "186/114",
+                    "84",
+                    "16"
+                  ],
+                  [
+                    "1010 recheck",
+                    "184/112",
+                    "82",
+                    "16"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "tab": "Nurses' Notes",
+          "version": 2,
+          "entries": [
+            {
+              "time": "1000",
+              "text": "No symptoms of organ damage."
+            },
+            {
+              "time": "1400",
+              "text": "Client now reports blurred vision and weakness in the right arm and is having difficulty speaking."
+            }
+          ]
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 2,
+          "entries": [
+            {
+              "time": "1400",
+              "table": {
+                "columns": [
+                  "Time",
+                  "BP",
+                  "Pulse"
+                ],
+                "rows": [
+                  [
+                    "1000",
+                    "186/114",
+                    "84"
+                  ],
+                  [
+                    "1400",
+                    "212/128",
+                    "96"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "item_ids": [
+        "RN-CS-008-1",
+        "RN-CS-008-2",
+        "RN-CS-008-3",
+        "RN-CS-008-4",
+        "RN-CS-008-5",
+        "RN-CS-008-6"
+      ],
+      "references": [
+        {
+          "source": "AHA, What Is High Blood Pressure (2025 guideline patient sheet)",
+          "detail": "Severe hypertension and hypertensive emergency definitions",
+          "url": "https://cpr.heart.org/-/media/files/health-topics/answers-by-heart/what-is-high-blood-pressure.pdf?la=en"
+        },
+        {
+          "source": "2025 AHA/ACC High Blood Pressure Guideline, section 6.2 (Guideline Central)",
+          "detail": "Hypertensive emergencies and severe hypertension",
+          "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
+        }
+      ],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "AHA_BP2025"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "item_id": "RN-CS-001-1",
+      "exam": "RN",
+      "case_id": "RN-CS-001",
+      "case_step": 1,
+      "ncjmm_function": "recognize_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Acute decompensated heart failure",
+      "subtopic": "recognize cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "The nurse reviews the admission note. Highlight the findings that are consistent with fluid overload from heart failure.",
+      "instructions": "Click to highlight the findings.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "segments": [
+          {
+            "text": "Admission note at 0800:"
+          },
+          {
+            "id": "h1",
+            "text": "Unable to lie flat to sleep for three nights."
+          },
+          {
+            "id": "h2",
+            "text": "Shoes feel tight."
+          },
+          {
+            "id": "h3",
+            "text": "Fine crackles in both lung bases."
+          },
+          {
+            "id": "h4",
+            "text": "Pitting edema in both ankles."
+          },
+          {
+            "id": "h5",
+            "text": "Alert and oriented."
+          },
+          {
+            "id": "h6",
+            "text": "Weight up from the last clinic visit."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h6"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 5,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Orthopnea and crackles reflect left-sided failure; peripheral edema and weight gain reflect fluid retention and right-sided failure.",
+      "rationale_by_option": {
+        "h1": "Correct. Orthopnea is a sign of left-sided heart failure.",
+        "h2": "Correct. Tight shoes suggest peripheral edema.",
+        "h3": "Correct. Crackles are a sign of left-sided heart failure.",
+        "h4": "Correct. Peripheral edema is a sign of right-sided heart failure.",
+        "h5": "Being alert and oriented is an expected finding; new confusion would be a concern.",
+        "h6": "Correct. Rapid weight gain reflects fluid retention."
+      },
+      "teaching_point": "Group findings: lungs for left-sided, legs and weight for right-sided failure.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.8 Heart Failure",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:furosemide"
+      ]
+    },
+    {
+      "item_id": "RN-CS-001-2",
+      "exam": "RN",
+      "case_id": "RN-CS-001",
+      "case_step": 2,
+      "ncjmm_function": "analyze_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Acute decompensated heart failure",
+      "subtopic": "analyze cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each finding, specify whether it is more consistent with left-sided or right-sided heart failure.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Orthopnea"
+          },
+          {
+            "id": "r2",
+            "text": "Pitting ankle edema"
+          },
+          {
+            "id": "r3",
+            "text": "Fine crackles in the lungs"
+          },
+          {
+            "id": "r4",
+            "text": "Jugular venous distension"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Left-sided"
+          },
+          {
+            "id": "c2",
+            "text": "Right-sided"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c1",
+          "r4": "c2"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Left-sided failure backs fluid into the lungs; right-sided failure backs fluid into the body.",
+      "rationale_by_option": {
+        "r1": "Left-sided: orthopnea comes from fluid backing up into the lungs.",
+        "r2": "Right-sided: peripheral edema comes from venous congestion.",
+        "r3": "Left-sided: crackles reflect pulmonary congestion.",
+        "r4": "Right-sided: jugular venous distension reflects venous congestion."
+      },
+      "teaching_point": "Lungs: left. Body: right.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.8 Heart Failure",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:furosemide"
+      ]
+    },
+    {
+      "item_id": "RN-CS-001-3",
+      "exam": "RN",
+      "case_id": "RN-CS-001",
+      "case_step": 3,
+      "ncjmm_function": "prioritize_hypotheses",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Acute decompensated heart failure",
+      "subtopic": "prioritize hypotheses",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "dropdown_rationale",
+      "is_trend": false,
+      "stem": "Complete the sentence.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "impaired gas exchange"
+            },
+            {
+              "id": "a2",
+              "text": "hypoglycemia"
+            },
+            {
+              "id": "a3",
+              "text": "urinary retention"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "the oxygen saturation on room air and crackles"
+            },
+            {
+              "id": "b2",
+              "text": "the ankle edema alone"
+            },
+            {
+              "id": "b3",
+              "text": "the client being alert and oriented"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        },
+        "pairs": [
+          [
+            "s1",
+            "s2"
+          ]
+        ]
+      },
+      "scoring_model": "rationale",
+      "scoring_unit": "pair",
+      "max_points": 1,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "The low oxygen saturation and crackles show fluid in the lungs affecting oxygenation, the priority under the ABCs.",
+      "rationale_by_option": {
+        "a1": "Correct. Fluid in the lungs interferes with oxygenation.",
+        "a2": "Nothing in the data suggests low glucose.",
+        "a3": "Nothing in the data suggests retention.",
+        "b1": "Correct. Low oxygen saturation with crackles shows the gas exchange problem.",
+        "b2": "Ankle edema shows fluid retention, not a breathing problem.",
+        "b3": "Normal mental status does not show a risk."
+      },
+      "teaching_point": "Breathing problems come first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.8 Heart Failure",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
+        },
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:furosemide"
+      ]
+    },
+    {
+      "item_id": "RN-CS-001-4",
+      "exam": "RN",
+      "case_id": "RN-CS-001",
+      "case_step": 4,
+      "ncjmm_function": "generate_solutions",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Acute decompensated heart failure",
+      "subtopic": "generate solutions",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each action, specify whether it is indicated, non-essential or contraindicated for this client.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Raise the head of the bed"
+          },
+          {
+            "id": "r2",
+            "text": "Give oxygen to keep the saturation in the prescribed range"
+          },
+          {
+            "id": "r3",
+            "text": "Encourage the client to drink extra fluids"
+          },
+          {
+            "id": "r4",
+            "text": "Weigh the client daily on the same scale"
+          },
+          {
+            "id": "r5",
+            "text": "Measure intake and output"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Indicated"
+          },
+          {
+            "id": "c2",
+            "text": "Non-essential"
+          },
+          {
+            "id": "c3",
+            "text": "Contraindicated"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c1",
+          "r3": "c3",
+          "r4": "c1",
+          "r5": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 5,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Care for fluid overload includes positioning, oxygen, monitoring weight and intake and output, and fluid and sodium restriction.",
+      "rationale_by_option": {
+        "r1": "Indicated: elevating the head eases orthopnea.",
+        "r2": "Indicated: oxygen is part of treatment for decompensated heart failure.",
+        "r3": "Contraindicated: fluids are often restricted in acute heart failure with fluid overload.",
+        "r4": "Indicated: weight tracks fluid status.",
+        "r5": "Indicated: intake and output are ordered and show the diuretic response."
+      },
+      "teaching_point": "Do not push fluids in fluid overload.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.8 Heart Failure",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:furosemide"
+      ]
+    },
+    {
+      "item_id": "RN-CS-001-5",
+      "exam": "RN",
+      "case_id": "RN-CS-001",
+      "case_step": 5,
+      "ncjmm_function": "take_action",
+      "client_need": "PPT",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Acute decompensated heart failure",
+      "subtopic": "take action",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "The nurse gives IV furosemide. Which actions should the nurse take?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Monitor urine output"
+          },
+          {
+            "id": "o2",
+            "text": "Check the potassium result and report a low value"
+          },
+          {
+            "id": "o3",
+            "text": "Monitor for signs of dehydration"
+          },
+          {
+            "id": "o4",
+            "text": "Give the dose only if the client is thirsty"
+          },
+          {
+            "id": "o5",
+            "text": "Encourage a high-sodium diet"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Furosemide can cause fluid and electrolyte depletion, including hypokalemia, so output, electrolytes and fluid status are monitored.",
+      "rationale_by_option": {
+        "o1": "Correct. Furosemide is a diuretic, so output shows its effect.",
+        "o2": "Correct. Loop diuretics can cause hypokalemia; the FDA label calls for monitoring electrolytes.",
+        "o3": "Correct. The label warns that excessive diuresis can cause dehydration.",
+        "o4": "Thirst is not the indication for the drug.",
+        "o5": "The client has a sodium-restricted diet."
+      },
+      "teaching_point": "Diuretic: watch output, potassium and fluid status.",
+      "references": [
+        {
+          "source": "DailyMed, Furosemide Tablets (FDA label)",
+          "detail": "Warnings and Precautions (fluid and electrolyte depletion, hypokalemia)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f56d6f6-a5ea-4171-9e24-d2fdb11a65f8"
+        },
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.8 Heart Failure",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:furosemide"
+      ]
+    },
+    {
+      "item_id": "RN-CS-001-6",
+      "exam": "RN",
+      "case_id": "RN-CS-001",
+      "case_step": 6,
+      "ncjmm_function": "evaluate_outcomes",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Acute decompensated heart failure",
+      "subtopic": "evaluate outcomes",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "At 1600 and the next morning, the nurse evaluates the client. For each finding, specify whether it shows improvement, no change or decline.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 2
+        },
+        {
+          "tab": "Laboratory Results",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Breathing easier and respiratory rate lower"
+          },
+          {
+            "id": "r2",
+            "text": "Crackles now only at the right base"
+          },
+          {
+            "id": "r3",
+            "text": "Oxygen saturation in the prescribed range on oxygen"
+          },
+          {
+            "id": "r4",
+            "text": "Morning potassium below the reference range"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Improved"
+          },
+          {
+            "id": "c2",
+            "text": "No change"
+          },
+          {
+            "id": "c3",
+            "text": "Declined"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c1",
+          "r3": "c1",
+          "r4": "c3"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "The fluid overload is improving, but the low potassium is a new problem caused by the diuretic.",
+      "rationale_by_option": {
+        "r1": "Improved from the admission findings.",
+        "r2": "Improved: fewer crackles than at admission.",
+        "r3": "Improved: now within the prescribed range.",
+        "r4": "Declined: potassium is now low, a known effect of loop diuretics that needs reporting."
+      },
+      "teaching_point": "Evaluate both the condition and the treatment's side effects.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.8 Heart Failure",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
+        },
+        {
+          "source": "DailyMed, Furosemide Tablets (FDA label)",
+          "detail": "Warnings and Precautions (fluid and electrolyte depletion, hypokalemia)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f56d6f6-a5ea-4171-9e24-d2fdb11a65f8"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:furosemide"
+      ]
+    },
+    {
+      "item_id": "RN-CS-002-1",
+      "exam": "RN",
+      "case_id": "RN-CS-002",
+      "case_step": 1,
+      "ncjmm_function": "recognize_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "COPD exacerbation",
+      "subtopic": "recognize cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "Highlight the findings that suggest a COPD exacerbation with infection.",
+      "instructions": "Click to highlight the findings.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "segments": [
+          {
+            "text": "Admission note:"
+          },
+          {
+            "id": "h1",
+            "text": "More shortness of breath for two days."
+          },
+          {
+            "id": "h2",
+            "text": "Cough with thick yellow sputum."
+          },
+          {
+            "id": "h3",
+            "text": "Uses pursed-lip breathing."
+          },
+          {
+            "id": "h4",
+            "text": "Temperature elevated."
+          },
+          {
+            "id": "h5",
+            "text": "Client is alert."
+          },
+          {
+            "id": "h6",
+            "text": "Oxygen saturation lower than expected."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h1",
+          "h2",
+          "h4",
+          "h6"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Worsening dyspnea, low saturation, fever and purulent sputum point to an exacerbation with infection.",
+      "rationale_by_option": {
+        "h1": "Correct. Worsening dyspnea signals an exacerbation.",
+        "h2": "Correct. Purulent sputum suggests infection.",
+        "h3": "Pursed-lip breathing is a technique the client uses; it is not a sign of the exacerbation.",
+        "h4": "Correct. Fever suggests infection.",
+        "h5": "Being alert is expected.",
+        "h6": "Correct. Saturation below baseline signals an exacerbation."
+      },
+      "teaching_point": "Know the signs of an exacerbation.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.6 COPD",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-002-2",
+      "exam": "RN",
+      "case_id": "RN-CS-002",
+      "case_step": 2,
+      "ncjmm_function": "analyze_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "COPD exacerbation",
+      "subtopic": "analyze cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each finding, specify whether it is expected in stable COPD or a sign of an exacerbation.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Barrel chest"
+          },
+          {
+            "id": "r2",
+            "text": "Fever with purulent sputum"
+          },
+          {
+            "id": "r3",
+            "text": "Oxygen saturation below the client's usual level"
+          },
+          {
+            "id": "r4",
+            "text": "Nail clubbing"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Expected in stable COPD"
+          },
+          {
+            "id": "c2",
+            "text": "Sign of exacerbation"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c2",
+          "r4": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Chronic findings such as barrel chest and clubbing are expected; new fever, purulent sputum and lower saturation signal an exacerbation.",
+      "rationale_by_option": {
+        "r1": "Expected: a chronic finding.",
+        "r2": "Exacerbation: signs of infection.",
+        "r3": "Exacerbation: lower than baseline.",
+        "r4": "Expected: a chronic finding."
+      },
+      "teaching_point": "Separate chronic findings from new changes.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.6 COPD",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-002-3",
+      "exam": "RN",
+      "case_id": "RN-CS-002",
+      "case_step": 3,
+      "ncjmm_function": "prioritize_hypotheses",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "COPD exacerbation",
+      "subtopic": "prioritize hypotheses",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "dropdown_rationale",
+      "is_trend": false,
+      "stem": "Complete the sentence.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "carbon dioxide retention if oxygen is given at high flow"
+            },
+            {
+              "id": "a2",
+              "text": "fluid volume excess"
+            },
+            {
+              "id": "a3",
+              "text": "hypoglycemia"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "the client relying on a hypoxic drive to breathe"
+            },
+            {
+              "id": "b2",
+              "text": "the client's cough"
+            },
+            {
+              "id": "b3",
+              "text": "the client's age"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        },
+        "pairs": [
+          [
+            "s1",
+            "s2"
+          ]
+        ]
+      },
+      "scoring_model": "rationale",
+      "scoring_unit": "pair",
+      "max_points": 1,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "Clients with COPD rely on a hypoxic drive, so high-flow oxygen can cause carbon dioxide retention. Oxygen is titrated to the prescribed target.",
+      "rationale_by_option": {
+        "a1": "Correct. High-flow oxygen can lower the respiratory rate and raise carbon dioxide in clients with COPD.",
+        "a2": "No data suggest fluid overload.",
+        "a3": "No data suggest low glucose.",
+        "b1": "Correct. Clients with COPD rely on a hypoxic drive.",
+        "b2": "Cough does not explain the oxygen risk.",
+        "b3": "Age alone does not explain the risk."
+      },
+      "teaching_point": "Titrate oxygen to the target; do not overshoot.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.6 COPD",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-002-4",
+      "exam": "RN",
+      "case_id": "RN-CS-002",
+      "case_step": 4,
+      "ncjmm_function": "generate_solutions",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "COPD exacerbation",
+      "subtopic": "generate solutions",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which interventions should the nurse plan?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Titrate oxygen to the prescribed saturation range"
+          },
+          {
+            "id": "o2",
+            "text": "Encourage pursed-lip breathing"
+          },
+          {
+            "id": "o3",
+            "text": "Collect the sputum culture before the first antibiotic dose as ordered"
+          },
+          {
+            "id": "o4",
+            "text": "Encourage fluids unless restricted, to thin secretions"
+          },
+          {
+            "id": "o5",
+            "text": "Set oxygen to the highest flow available"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Care includes titrated oxygen, breathing techniques, cultures as ordered and hydration.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct. It helps with dyspnea.",
+        "o3": "Correct. The order says to give the antibiotic after the culture.",
+        "o4": "Correct. Hydration keeps secretions thin.",
+        "o5": "High-flow oxygen can cause carbon dioxide retention."
+      },
+      "teaching_point": "Titrate oxygen; support breathing.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.6 COPD",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-002-5",
+      "exam": "RN",
+      "case_id": "RN-CS-002",
+      "case_step": 5,
+      "ncjmm_function": "take_action",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "COPD exacerbation",
+      "subtopic": "take action",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "At 1400 the client is drowsy, the respiratory rate is low and the oxygen is at a high flow. What should the nurse do first?",
+      "instructions": "",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 2
+        },
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Turn the oxygen back down to the prescribed titration and stay with the client"
+          },
+          {
+            "id": "o2",
+            "text": "Let the client sleep because the saturation is high"
+          },
+          {
+            "id": "o3",
+            "text": "Give the next nebulizer treatment"
+          },
+          {
+            "id": "o4",
+            "text": "Document the finding and recheck in an hour"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o1"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "High-flow oxygen in COPD can cause decreased respiratory rate and carbon dioxide retention, and new drowsiness must be reported.",
+      "rationale_by_option": {
+        "o1": "Correct. Excess oxygen can lower the respiratory drive and raise carbon dioxide; return to the prescribed range and monitor closely, then report.",
+        "o2": "A high saturation with drowsiness and slow breathing is a warning sign, not reassurance.",
+        "o3": "The nebulizer does not fix the oxygen problem.",
+        "o4": "Waiting is unsafe with a falling level of consciousness."
+      },
+      "teaching_point": "Fix the oxygen first, then report the change.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.6 COPD",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-002-6",
+      "exam": "RN",
+      "case_id": "RN-CS-002",
+      "case_step": 6,
+      "ncjmm_function": "evaluate_outcomes",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "COPD exacerbation",
+      "subtopic": "evaluate outcomes",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each finding at 1400, specify whether it shows improvement, no change or decline compared with admission.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 2
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Level of consciousness"
+          },
+          {
+            "id": "r2",
+            "text": "Respiratory rate"
+          },
+          {
+            "id": "r3",
+            "text": "Wheezes"
+          },
+          {
+            "id": "r4",
+            "text": "Oxygen flow compared with the order"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Improved"
+          },
+          {
+            "id": "c2",
+            "text": "No change"
+          },
+          {
+            "id": "c3",
+            "text": "Declined"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c3",
+          "r2": "c3",
+          "r3": "c2",
+          "r4": "c3"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "The high saturation masks a decline: drowsiness and slow breathing after high-flow oxygen need action and reporting.",
+      "rationale_by_option": {
+        "r1": "Declined: new drowsiness can mean carbon dioxide retention.",
+        "r2": "Declined: the rate is now slow.",
+        "r3": "No change: no new lung data were documented at 1400.",
+        "r4": "Declined: the flow is above the prescribed titration."
+      },
+      "teaching_point": "A high saturation is not always good news in COPD.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.6 COPD",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-003-1",
+      "exam": "RN",
+      "case_id": "RN-CS-003",
+      "case_step": 1,
+      "ncjmm_function": "recognize_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Community-acquired pneumonia",
+      "subtopic": "recognize cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "Highlight the findings consistent with pneumonia.",
+      "instructions": "Click to highlight the findings.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "segments": [
+          {
+            "text": "Admission findings:"
+          },
+          {
+            "id": "h1",
+            "text": "New confusion since yesterday."
+          },
+          {
+            "id": "h2",
+            "text": "Cough with rust-colored sputum."
+          },
+          {
+            "id": "h3",
+            "text": "Right-sided chest pain with deep breaths."
+          },
+          {
+            "id": "h4",
+            "text": "Crackles in the right lower lobe."
+          },
+          {
+            "id": "h5",
+            "text": "Daughter is at the bedside."
+          },
+          {
+            "id": "h6",
+            "text": "Lives in her own home."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Pneumonia causes cough, pleuritic chest pain, crackles and can cause new confusion.",
+      "rationale_by_option": {
+        "h1": "Correct. New confusion can be a manifestation of pneumonia.",
+        "h2": "Correct. A productive cough is a manifestation.",
+        "h3": "Correct. Pleuritic chest pain is a manifestation.",
+        "h4": "Correct. Crackles are a manifestation.",
+        "h5": "Not a clinical finding.",
+        "h6": "Not a clinical finding."
+      },
+      "teaching_point": "New confusion can be a sign of pneumonia.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.7 Pneumonia",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-003-2",
+      "exam": "RN",
+      "case_id": "RN-CS-003",
+      "case_step": 2,
+      "ncjmm_function": "analyze_cues",
+      "client_need": "RRP",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Community-acquired pneumonia",
+      "subtopic": "analyze cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "dropdown_cloze",
+      "is_trend": false,
+      "stem": "Complete the sentence.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [
+        {
+          "tab": "Laboratory Results",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "text": "The elevated {s1} and the chest x-ray showing {s2} support a diagnosis of pneumonia.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "white blood cell count"
+            },
+            {
+              "id": "a2",
+              "text": "sodium"
+            },
+            {
+              "id": "a3",
+              "text": "hemoglobin"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "consolidation"
+            },
+            {
+              "id": "b2",
+              "text": "a normal heart size"
+            },
+            {
+              "id": "b3",
+              "text": "clear lungs"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "slot",
+      "max_points": 2,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "An elevated WBC and consolidation on chest x-ray support pneumonia.",
+      "rationale_by_option": {
+        "a1": "Correct. An elevated WBC often indicates infection.",
+        "a2": "Sodium was not reported as abnormal.",
+        "a3": "Hemoglobin was not reported.",
+        "b1": "Correct. Consolidation confirms the infection.",
+        "b2": "Heart size does not confirm pneumonia.",
+        "b3": "Clear lungs would not support pneumonia."
+      },
+      "teaching_point": "Labs and imaging confirm what the assessment suggests.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.7 Pneumonia",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-003-3",
+      "exam": "RN",
+      "case_id": "RN-CS-003",
+      "case_step": 3,
+      "ncjmm_function": "prioritize_hypotheses",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Community-acquired pneumonia",
+      "subtopic": "prioritize hypotheses",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "dropdown_rationale",
+      "is_trend": false,
+      "stem": "Complete the sentence.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "impaired gas exchange"
+            },
+            {
+              "id": "a2",
+              "text": "fluid volume excess"
+            },
+            {
+              "id": "a3",
+              "text": "constipation"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "the oxygen saturation and crackles"
+            },
+            {
+              "id": "b2",
+              "text": "the daughter's presence"
+            },
+            {
+              "id": "b3",
+              "text": "the client's age alone"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        },
+        "pairs": [
+          [
+            "s1",
+            "s2"
+          ]
+        ]
+      },
+      "scoring_model": "rationale",
+      "scoring_unit": "pair",
+      "max_points": 1,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "Nursing priorities in pneumonia focus on improving respiratory function.",
+      "rationale_by_option": {
+        "a1": "Correct.",
+        "a2": "No data suggest fluid overload.",
+        "a3": "No data.",
+        "b1": "Correct. Low saturation with crackles shows impaired gas exchange.",
+        "b2": "Not clinical evidence.",
+        "b3": "Age alone is not evidence."
+      },
+      "teaching_point": "Breathing first.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.7 Pneumonia",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+        },
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-003-4",
+      "exam": "RN",
+      "case_id": "RN-CS-003",
+      "case_step": 4,
+      "ncjmm_function": "generate_solutions",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Community-acquired pneumonia",
+      "subtopic": "generate solutions",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which interventions should the nurse plan?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Give oxygen to keep the saturation in the prescribed range"
+          },
+          {
+            "id": "o2",
+            "text": "Coach use of the incentive spirometer"
+          },
+          {
+            "id": "o3",
+            "text": "Encourage oral fluids unless restricted"
+          },
+          {
+            "id": "o4",
+            "text": "Collect cultures as ordered"
+          },
+          {
+            "id": "o5",
+            "text": "Keep the client flat in bed"
+          },
+          {
+            "id": "o6",
+            "text": "Discourage coughing"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Care includes oxygen, coughing and deep breathing with incentive spirometry, fluids and cultures.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct. It helps prevent or treat atelectasis.",
+        "o3": "Correct. Fluids are encouraged unless the client is on a restriction.",
+        "o4": "Correct. Cultures guide antibiotic choice.",
+        "o5": "Flat positioning does not help breathing.",
+        "o6": "Coughing helps clear secretions."
+      },
+      "teaching_point": "Oxygen, lung expansion, fluids, cultures.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.7 Pneumonia",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-003-5",
+      "exam": "RN",
+      "case_id": "RN-CS-003",
+      "case_step": 5,
+      "ncjmm_function": "take_action",
+      "client_need": "PA",
+      "integrated_process": [
+        "Communication and Documentation",
+        "Caring"
+      ],
+      "topic": "Community-acquired pneumonia",
+      "subtopic": "take action",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "The client's daughter asks why her mother is confused. What is the nurse's best response?",
+      "instructions": "",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "\"Confusion is a normal part of aging.\""
+          },
+          {
+            "id": "o2",
+            "text": "\"Pneumonia can cause new confusion. We are monitoring it and treating the infection.\""
+          },
+          {
+            "id": "o3",
+            "text": "\"She probably has dementia.\""
+          },
+          {
+            "id": "o4",
+            "text": "\"It is from the hospital food.\""
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "New-onset confusion or altered mental status can be a manifestation of pneumonia.",
+      "rationale_by_option": {
+        "o1": "New confusion is not normal and should be treated as a change.",
+        "o2": "Correct. New-onset confusion is a manifestation of pneumonia.",
+        "o3": "Labeling it as dementia ignores an acute cause.",
+        "o4": "Not supported."
+      },
+      "teaching_point": "Treat new confusion as a symptom, not as aging.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.7 Pneumonia",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-003-6",
+      "exam": "RN",
+      "case_id": "RN-CS-003",
+      "case_step": 6,
+      "ncjmm_function": "evaluate_outcomes",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Community-acquired pneumonia",
+      "subtopic": "evaluate outcomes",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "On day 3, for each finding, specify whether it shows improvement, no change or decline.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Vital Signs",
+          "version": 2
+        },
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Temperature"
+          },
+          {
+            "id": "r2",
+            "text": "Orientation"
+          },
+          {
+            "id": "r3",
+            "text": "Oxygen saturation"
+          },
+          {
+            "id": "r4",
+            "text": "Cough"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Improved"
+          },
+          {
+            "id": "c2",
+            "text": "No change"
+          },
+          {
+            "id": "c3",
+            "text": "Declined"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c1",
+          "r3": "c1",
+          "r4": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Fever, mental status, oxygenation and cough have all improved, showing response to treatment.",
+      "rationale_by_option": {
+        "r1": "Improved: fever has resolved.",
+        "r2": "Improved: oriented now.",
+        "r3": "Improved: in the prescribed range.",
+        "r4": "Improved: less frequent."
+      },
+      "teaching_point": "Compare each finding with admission.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.7 Pneumonia",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-004-1",
+      "exam": "RN",
+      "case_id": "RN-CS-004",
+      "case_step": 1,
+      "ncjmm_function": "recognize_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Chest pain on a telemetry unit",
+      "subtopic": "recognize cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "Highlight the findings that suggest acute coronary syndrome.",
+      "instructions": "Click to highlight the findings.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "segments": [
+          {
+            "text": "Note at 2100:"
+          },
+          {
+            "id": "h1",
+            "text": "Pressure in the center of the chest."
+          },
+          {
+            "id": "h2",
+            "text": "Pain spreads to the left arm."
+          },
+          {
+            "id": "h3",
+            "text": "Started while walking."
+          },
+          {
+            "id": "h4",
+            "text": "Diaphoretic."
+          },
+          {
+            "id": "h5",
+            "text": "Nauseated."
+          },
+          {
+            "id": "h6",
+            "text": "Client is watching television."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h1",
+          "h2",
+          "h3",
+          "h4",
+          "h5"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 5,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Chest pressure, radiation to the arm, diaphoresis and nausea are symptoms of MI.",
+      "rationale_by_option": {
+        "h1": "Correct.",
+        "h2": "Correct. Radiating pain is typical.",
+        "h3": "Correct. Angina is often brought on by activity.",
+        "h4": "Correct. Diaphoresis is a symptom of MI.",
+        "h5": "Correct. Nausea can occur.",
+        "h6": "Not a clinical finding."
+      },
+      "teaching_point": "Know the symptoms, including nausea and sweating.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.7 Coronary Artery Disease",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:nitroglycerin"
+      ]
+    },
+    {
+      "item_id": "RN-CS-004-2",
+      "exam": "RN",
+      "case_id": "RN-CS-004",
+      "case_step": 2,
+      "ncjmm_function": "analyze_cues",
+      "client_need": "PPT",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Chest pain on a telemetry unit",
+      "subtopic": "analyze cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each finding, specify whether it affects giving sublingual nitroglycerin.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Took sildenafil yesterday"
+          },
+          {
+            "id": "r2",
+            "text": "Blood pressure 138/86"
+          },
+          {
+            "id": "r3",
+            "text": "Heart rate 102"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Concern before giving nitroglycerin"
+          },
+          {
+            "id": "c2",
+            "text": "Not a concern"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c2"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "The FDA label contraindicates nitroglycerin with PDE-5 inhibitors such as sildenafil.",
+      "rationale_by_option": {
+        "r1": "Concern: nitroglycerin is contraindicated with PDE-5 inhibitors such as sildenafil because of severe hypotension.",
+        "r2": "Not a concern: the blood pressure is not low.",
+        "r3": "Not a nitroglycerin contraindication on the label."
+      },
+      "teaching_point": "Ask about PDE-5 inhibitors before nitroglycerin.",
+      "references": [
+        {
+          "source": "DailyMed, Nitroglycerin Sublingual Tablets (FDA label)",
+          "detail": "Dosage and Administration; Contraindications (PDE-5 inhibitors); Warnings (hypotension)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:nitroglycerin"
+      ]
+    },
+    {
+      "item_id": "RN-CS-004-3",
+      "exam": "RN",
+      "case_id": "RN-CS-004",
+      "case_step": 3,
+      "ncjmm_function": "prioritize_hypotheses",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Chest pain on a telemetry unit",
+      "subtopic": "prioritize hypotheses",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "dropdown_rationale",
+      "is_trend": false,
+      "stem": "Complete the sentence.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "severe hypotension if nitroglycerin is given"
+            },
+            {
+              "id": "a2",
+              "text": "hypoglycemia"
+            },
+            {
+              "id": "a3",
+              "text": "fluid volume excess"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "recent sildenafil use"
+            },
+            {
+              "id": "b2",
+              "text": "the client's nausea"
+            },
+            {
+              "id": "b3",
+              "text": "the client watching television"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        },
+        "pairs": [
+          [
+            "s1",
+            "s2"
+          ]
+        ]
+      },
+      "scoring_model": "rationale",
+      "scoring_unit": "pair",
+      "max_points": 1,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "Concomitant use of nitroglycerin and PDE-5 inhibitors can cause severe hypotension, syncope or myocardial ischemia.",
+      "rationale_by_option": {
+        "a1": "Correct.",
+        "a2": "No data.",
+        "a3": "No data.",
+        "b1": "Correct. PDE-5 inhibitors plus nitroglycerin can cause severe hypotension.",
+        "b2": "Nausea does not create this risk.",
+        "b3": "Not clinical."
+      },
+      "teaching_point": "Check for PDE-5 inhibitors.",
+      "references": [
+        {
+          "source": "DailyMed, Nitroglycerin Sublingual Tablets (FDA label)",
+          "detail": "Dosage and Administration; Contraindications (PDE-5 inhibitors); Warnings (hypotension)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:nitroglycerin"
+      ]
+    },
+    {
+      "item_id": "RN-CS-004-4",
+      "exam": "RN",
+      "case_id": "RN-CS-004",
+      "case_step": 4,
+      "ncjmm_function": "generate_solutions",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Chest pain on a telemetry unit",
+      "subtopic": "generate solutions",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which actions should the nurse plan right now?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Obtain the stat 12-lead ECG"
+          },
+          {
+            "id": "o2",
+            "text": "Notify the provider"
+          },
+          {
+            "id": "o3",
+            "text": "Give aspirin as prescribed"
+          },
+          {
+            "id": "o4",
+            "text": "Report the sildenafil use before any nitroglycerin is given"
+          },
+          {
+            "id": "o5",
+            "text": "Walk the client back to bed slowly to keep active"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Immediate care includes a stat ECG, notifying the provider, aspirin and reporting the PDE-5 inhibitor before nitroglycerin.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct. Aspirin reduces clot formation.",
+        "o4": "Correct.",
+        "o5": "Activity brought on the pain; the client should rest."
+      },
+      "teaching_point": "ECG, provider, aspirin; flag sildenafil.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.7 Coronary Artery Disease",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+        },
+        {
+          "source": "DailyMed, Nitroglycerin Sublingual Tablets (FDA label)",
+          "detail": "Dosage and Administration; Contraindications (PDE-5 inhibitors); Warnings (hypotension)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:nitroglycerin"
+      ]
+    },
+    {
+      "item_id": "RN-CS-004-5",
+      "exam": "RN",
+      "case_id": "RN-CS-004",
+      "case_step": 5,
+      "ncjmm_function": "take_action",
+      "client_need": "PPT",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Chest pain on a telemetry unit",
+      "subtopic": "take action",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "select_n",
+      "is_trend": false,
+      "stem": "The provider decides not to give nitroglycerin because of the sildenafil. Which 2 actions should the nurse take next?",
+      "instructions": "Select 2.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Obtain the stat troponin"
+          },
+          {
+            "id": "o2",
+            "text": "Monitor the pain level and vital signs closely"
+          },
+          {
+            "id": "o3",
+            "text": "Give the nitroglycerin anyway"
+          },
+          {
+            "id": "o4",
+            "text": "Leave the client to finish charting"
+          },
+          {
+            "id": "o5",
+            "text": "Offer a large meal"
+          },
+          {
+            "id": "o6",
+            "text": "Turn off the cardiac monitor alarms"
+          }
+        ],
+        "select": 2
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2"
+        ]
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "option",
+      "max_points": 2,
+      "ui_constraints": {
+        "select": 2
+      },
+      "rationale_overall": "The nurse completes diagnostics and monitors closely.",
+      "rationale_by_option": {
+        "o1": "Correct. Troponin helps diagnose MI.",
+        "o2": "Correct.",
+        "o3": "Contradicts the provider and the label.",
+        "o4": "The client needs close monitoring.",
+        "o5": "Not indicated during chest pain.",
+        "o6": "Alarms must stay on during an acute event."
+      },
+      "teaching_point": "Diagnose and monitor.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.7 Coronary Artery Disease",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:nitroglycerin"
+      ]
+    },
+    {
+      "item_id": "RN-CS-004-6",
+      "exam": "RN",
+      "case_id": "RN-CS-004",
+      "case_step": 6,
+      "ncjmm_function": "evaluate_outcomes",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Chest pain on a telemetry unit",
+      "subtopic": "evaluate outcomes",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "At 2130, for each finding, specify whether it shows improvement, no change or decline.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Chest pain"
+          },
+          {
+            "id": "r2",
+            "text": "Skin"
+          },
+          {
+            "id": "r3",
+            "text": "Anxiety"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Improved"
+          },
+          {
+            "id": "c2",
+            "text": "No change"
+          },
+          {
+            "id": "c3",
+            "text": "Declined"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c1",
+          "r3": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Pain, diaphoresis and anxiety have improved.",
+      "rationale_by_option": {
+        "r1": "Improved: pain is much lower.",
+        "r2": "Improved: no longer diaphoretic.",
+        "r3": "Improved: the client reports feeling calmer."
+      },
+      "teaching_point": "Evaluate pain, skin and anxiety.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.7 Coronary Artery Disease",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "DAILYMED:nitroglycerin"
+      ]
+    },
+    {
+      "item_id": "RN-CS-005-1",
+      "exam": "RN",
+      "case_id": "RN-CS-005",
+      "case_step": 1,
+      "ncjmm_function": "recognize_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Postoperative leg swelling",
+      "subtopic": "recognize cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "Highlight the findings consistent with deep vein thrombosis.",
+      "instructions": "Click to highlight the findings.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "segments": [
+          {
+            "text": "Note at 0700:"
+          },
+          {
+            "id": "h1",
+            "text": "Pain in the left calf."
+          },
+          {
+            "id": "h2",
+            "text": "Left lower leg red."
+          },
+          {
+            "id": "h3",
+            "text": "Left lower leg warm."
+          },
+          {
+            "id": "h4",
+            "text": "Left leg more swollen than the right."
+          },
+          {
+            "id": "h5",
+            "text": "Client has stayed in bed."
+          },
+          {
+            "id": "h6",
+            "text": "Client asks for the newspaper."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "DVT signs include unilateral edema, redness, warmth and calf pain; compare both legs.",
+      "rationale_by_option": {
+        "h1": "Correct.",
+        "h2": "Correct.",
+        "h3": "Correct.",
+        "h4": "Correct. Unilateral edema.",
+        "h5": "Immobility is a risk factor, not a sign.",
+        "h6": "Not clinical."
+      },
+      "teaching_point": "Look at both legs side by side.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.11 Deep Vein Thrombosis",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-005-2",
+      "exam": "RN",
+      "case_id": "RN-CS-005",
+      "case_step": 2,
+      "ncjmm_function": "analyze_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Postoperative leg swelling",
+      "subtopic": "analyze cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each item, specify whether it is a sign of DVT or a risk factor for DVT.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Unilateral calf swelling"
+          },
+          {
+            "id": "r2",
+            "text": "Staying in bed after surgery"
+          },
+          {
+            "id": "r3",
+            "text": "Warmth of the leg"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Sign"
+          },
+          {
+            "id": "c2",
+            "text": "Risk factor"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Immobility causes venous stasis; swelling, warmth, redness and pain are signs.",
+      "rationale_by_option": {
+        "r1": "Sign.",
+        "r2": "Risk factor: immobility leads to venous stasis.",
+        "r3": "Sign."
+      },
+      "teaching_point": "Separate risk factors from signs.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.11 Deep Vein Thrombosis",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-005-3",
+      "exam": "RN",
+      "case_id": "RN-CS-005",
+      "case_step": 3,
+      "ncjmm_function": "prioritize_hypotheses",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Postoperative leg swelling",
+      "subtopic": "prioritize hypotheses",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "dropdown_rationale",
+      "is_trend": false,
+      "stem": "At 1100, complete the sentence.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "pulmonary embolism"
+            },
+            {
+              "id": "a2",
+              "text": "hypoglycemia"
+            },
+            {
+              "id": "a3",
+              "text": "urinary tract infection"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "sudden dyspnea, chest pain worse with breathing and tachycardia"
+            },
+            {
+              "id": "b2",
+              "text": "the client's request for the newspaper"
+            },
+            {
+              "id": "b3",
+              "text": "calf pain at 0700 alone"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        },
+        "pairs": [
+          [
+            "s1",
+            "s2"
+          ]
+        ]
+      },
+      "scoring_model": "rationale",
+      "scoring_unit": "pair",
+      "max_points": 1,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "Sudden dyspnea, pleuritic chest pain, tachycardia and anxiety are signs of PE.",
+      "rationale_by_option": {
+        "a1": "Correct.",
+        "a2": "No data.",
+        "a3": "No data.",
+        "b1": "Correct. These are signs of pulmonary embolism.",
+        "b2": "Not clinical.",
+        "b3": "Calf pain was the DVT sign; the new findings point to PE."
+      },
+      "teaching_point": "Know the PE signs that follow DVT.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.11 Deep Vein Thrombosis",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-005-4",
+      "exam": "RN",
+      "case_id": "RN-CS-005",
+      "case_step": 4,
+      "ncjmm_function": "generate_solutions",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Postoperative leg swelling",
+      "subtopic": "generate solutions",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "At 1100, which actions should the nurse plan?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        },
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Communicate the findings to the provider immediately"
+          },
+          {
+            "id": "o2",
+            "text": "Stay with the client and monitor vital signs and oxygenation"
+          },
+          {
+            "id": "o3",
+            "text": "Finish the scheduled care first and recheck in an hour"
+          },
+          {
+            "id": "o4",
+            "text": "Have the client walk in the hall"
+          },
+          {
+            "id": "o5",
+            "text": "Continue bleeding precautions with the anticoagulant"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o5"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Suspected PE is reported immediately with close monitoring; bleeding precautions continue with anticoagulants.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Suspicious signs must be communicated immediately, not after routine care.",
+        "o4": "Not appropriate during an acute change.",
+        "o5": "Correct."
+      },
+      "teaching_point": "Report PE signs immediately.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.11 Deep Vein Thrombosis",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-005-5",
+      "exam": "RN",
+      "case_id": "RN-CS-005",
+      "case_step": 5,
+      "ncjmm_function": "take_action",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Postoperative leg swelling",
+      "subtopic": "take action",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "What should the nurse do first at 1100?",
+      "instructions": "",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Finish the morning bath"
+          },
+          {
+            "id": "o2",
+            "text": "Notify the provider immediately of the new findings"
+          },
+          {
+            "id": "o3",
+            "text": "Document and recheck in an hour"
+          },
+          {
+            "id": "o4",
+            "text": "Ask assistive personnel to sit with the client"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "Any suspicious signs of PE should be immediately communicated to the health care provider.",
+      "rationale_by_option": {
+        "o1": "Routine care can wait.",
+        "o2": "Correct. Suspicious signs of PE are communicated immediately.",
+        "o3": "Delay is unsafe.",
+        "o4": "Assistive personnel cannot assess or act on this change."
+      },
+      "teaching_point": "PE signs: call now.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.11 Deep Vein Thrombosis",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-005-6",
+      "exam": "RN",
+      "case_id": "RN-CS-005",
+      "case_step": 6,
+      "ncjmm_function": "evaluate_outcomes",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Postoperative leg swelling",
+      "subtopic": "evaluate outcomes",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each finding at 1100 compared with 0700, specify improvement, no change or decline.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Heart rate"
+          },
+          {
+            "id": "r2",
+            "text": "Oxygen saturation"
+          },
+          {
+            "id": "r3",
+            "text": "Blood pressure"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Improved"
+          },
+          {
+            "id": "c2",
+            "text": "No change"
+          },
+          {
+            "id": "c3",
+            "text": "Declined"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c3",
+          "r2": "c3",
+          "r3": "c3"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Every vital sign has worsened, consistent with a possible PE.",
+      "rationale_by_option": {
+        "r1": "Declined: tachycardia.",
+        "r2": "Declined.",
+        "r3": "Declined: lower than earlier."
+      },
+      "teaching_point": "Trend the vital signs.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "5.11 Deep Vein Thrombosis",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-006-1",
+      "exam": "RN",
+      "case_id": "RN-CS-006",
+      "case_step": 1,
+      "ncjmm_function": "recognize_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Asthma attack",
+      "subtopic": "recognize cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "Highlight the findings that show an asthma attack.",
+      "instructions": "Click to highlight the findings.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "segments": [
+          {
+            "text": "Note at 1500:"
+          },
+          {
+            "id": "h1",
+            "text": "Wheezing."
+          },
+          {
+            "id": "h2",
+            "text": "Speaking in short phrases."
+          },
+          {
+            "id": "h3",
+            "text": "Chest tightness."
+          },
+          {
+            "id": "h4",
+            "text": "Used rescue inhaler twice without relief."
+          },
+          {
+            "id": "h5",
+            "text": "Has a roommate at home."
+          },
+          {
+            "id": "h6",
+            "text": "Likes to run."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Wheezing, chest tightness, trouble talking and failed quick relief show a significant attack.",
+      "rationale_by_option": {
+        "h1": "Correct.",
+        "h2": "Correct. Trouble talking from shortness of breath.",
+        "h3": "Correct.",
+        "h4": "Correct. Quick-relief medicine is not working.",
+        "h5": "Not clinical.",
+        "h6": "Exercise can be a trigger, but liking to run is not a finding of the attack."
+      },
+      "teaching_point": "Failed rescue medicine is a red flag.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.5 Asthma",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-006-2",
+      "exam": "RN",
+      "case_id": "RN-CS-006",
+      "case_step": 2,
+      "ncjmm_function": "analyze_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Asthma attack",
+      "subtopic": "analyze cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each finding at 1545, specify whether it suggests improvement or worsening.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Wheezing no longer heard with very faint breath sounds"
+          },
+          {
+            "id": "r2",
+            "text": "Drowsiness"
+          },
+          {
+            "id": "r3",
+            "text": "Blue lips"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Improvement"
+          },
+          {
+            "id": "c2",
+            "text": "Worsening"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c2",
+          "r2": "c2",
+          "r3": "c2"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "In status asthmaticus, a silent chest, decreased alertness and cyanosis mean severe obstruction, not improvement.",
+      "rationale_by_option": {
+        "r1": "Worsening: a silent chest means minimal air movement.",
+        "r2": "Worsening: decreased alertness.",
+        "r3": "Worsening: cyanosis."
+      },
+      "teaching_point": "No wheeze can be the worst sign.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.5 Asthma",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-006-3",
+      "exam": "RN",
+      "case_id": "RN-CS-006",
+      "case_step": 3,
+      "ncjmm_function": "prioritize_hypotheses",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Asthma attack",
+      "subtopic": "prioritize hypotheses",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "dropdown_rationale",
+      "is_trend": false,
+      "stem": "At 1545, complete the sentence.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        }
+      ],
+      "layout": {
+        "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "respiratory failure from status asthmaticus"
+            },
+            {
+              "id": "a2",
+              "text": "hypoglycemia"
+            },
+            {
+              "id": "a3",
+              "text": "dehydration"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "a silent chest, drowsiness and cyanosis"
+            },
+            {
+              "id": "b2",
+              "text": "the client's age"
+            },
+            {
+              "id": "b3",
+              "text": "the client's love of running"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        },
+        "pairs": [
+          [
+            "s1",
+            "s2"
+          ]
+        ]
+      },
+      "scoring_model": "rationale",
+      "scoring_unit": "pair",
+      "max_points": 1,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "Status asthmaticus causes severe obstruction, worsening hypoxemia, decreased alertness, cyanosis and a silent chest.",
+      "rationale_by_option": {
+        "a1": "Correct.",
+        "a2": "No data.",
+        "a3": "No data.",
+        "b1": "Correct.",
+        "b2": "Not evidence.",
+        "b3": "Not evidence."
+      },
+      "teaching_point": "Recognize status asthmaticus.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.5 Asthma",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-006-4",
+      "exam": "RN",
+      "case_id": "RN-CS-006",
+      "case_step": 4,
+      "ncjmm_function": "generate_solutions",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Asthma attack",
+      "subtopic": "generate solutions",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "At 1500, which interventions are appropriate?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Keep the client sitting upright"
+          },
+          {
+            "id": "o2",
+            "text": "Give oxygen"
+          },
+          {
+            "id": "o3",
+            "text": "Give the quick-relief bronchodilator as prescribed"
+          },
+          {
+            "id": "o4",
+            "text": "Give the corticosteroid as prescribed"
+          },
+          {
+            "id": "o5",
+            "text": "Have the client lie flat to rest"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Upright or tripod positioning, oxygen, quick-relief bronchodilators and corticosteroids are priority interventions.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct.",
+        "o3": "Correct.",
+        "o4": "Correct.",
+        "o5": "Upright positioning eases breathing."
+      },
+      "teaching_point": "Upright, oxygen, bronchodilator, steroid.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.5 Asthma",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-006-5",
+      "exam": "RN",
+      "case_id": "RN-CS-006",
+      "case_step": 5,
+      "ncjmm_function": "take_action",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Asthma attack",
+      "subtopic": "take action",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "At 1545, what should the nurse do first?",
+      "instructions": "",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Tell the client to rest because the wheezing stopped"
+          },
+          {
+            "id": "o2",
+            "text": "Call for immediate help from the provider and rapid response team per policy"
+          },
+          {
+            "id": "o3",
+            "text": "Teach the client about triggers"
+          },
+          {
+            "id": "o4",
+            "text": "Give the client a drink of water"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "A silent chest with drowsiness and cyanosis is an emergency.",
+      "rationale_by_option": {
+        "o1": "A silent chest is not improvement.",
+        "o2": "Correct. This is a life-threatening change needing immediate escalation.",
+        "o3": "Teaching waits.",
+        "o4": "Not a priority."
+      },
+      "teaching_point": "Escalate immediately.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.5 Asthma",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
+        },
+        {
+          "source": "Open RN, Nursing Management and Professional Concepts, 2nd ed. (WisTech Open, 2024)",
+          "detail": "2.3 Tools for Prioritizing",
+          "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/2-3-tools-for-prioritizing/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-006-6",
+      "exam": "RN",
+      "case_id": "RN-CS-006",
+      "case_step": 6,
+      "ncjmm_function": "evaluate_outcomes",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Asthma attack",
+      "subtopic": "evaluate outcomes",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each finding at 1545 compared with 1500, specify improvement, no change or decline.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Mental status"
+          },
+          {
+            "id": "r2",
+            "text": "Breath sounds"
+          },
+          {
+            "id": "r3",
+            "text": "Skin color"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Improved"
+          },
+          {
+            "id": "c2",
+            "text": "No change"
+          },
+          {
+            "id": "c3",
+            "text": "Declined"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c3",
+          "r2": "c3",
+          "r3": "c3"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "All findings have declined despite the absence of wheezing.",
+      "rationale_by_option": {
+        "r1": "Declined: drowsy.",
+        "r2": "Declined: very faint.",
+        "r3": "Declined: cyanosis."
+      },
+      "teaching_point": "Do not mistake silence for improvement.",
+      "references": [
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.5 Asthma",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN"
+      ]
+    },
+    {
+      "item_id": "RN-CS-007-1",
+      "exam": "RN",
+      "case_id": "RN-CS-007",
+      "case_step": 1,
+      "ncjmm_function": "recognize_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Pneumonia with sepsis",
+      "subtopic": "recognize cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "Highlight the findings that suggest the client is developing septic shock.",
+      "instructions": "Click to highlight the findings.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "segments": [
+          {
+            "text": "Note at 0300:"
+          },
+          {
+            "id": "h1",
+            "text": "Restless and confused."
+          },
+          {
+            "id": "h2",
+            "text": "Skin cool and mottled."
+          },
+          {
+            "id": "h3",
+            "text": "Urine output low."
+          },
+          {
+            "id": "h4",
+            "text": "Has pneumonia."
+          },
+          {
+            "id": "h5",
+            "text": "Daughter visited earlier."
+          },
+          {
+            "id": "h6",
+            "text": "Likes the window open."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h1",
+          "h2",
+          "h3"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 3,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "Confusion, mottled skin and low urine output show poor perfusion in a client with an infection.",
+      "rationale_by_option": {
+        "h1": "Correct. Altered mental status.",
+        "h2": "Correct. Poor perfusion.",
+        "h3": "Correct. Poor perfusion to the kidneys.",
+        "h4": "The source of infection, not a sign of shock itself.",
+        "h5": "Not clinical.",
+        "h6": "Not clinical."
+      },
+      "teaching_point": "Look for poor perfusion.",
+      "references": [
+        {
+          "source": "Surviving Sepsis Campaign, International Guidelines for Management of Sepsis and Septic Shock 2026 (SCCM)",
+          "detail": "Adult guideline summary, published 2026-03-23",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+        },
+        {
+          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+          "detail": "6.7 Pneumonia",
+          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "SSC2026"
+      ]
+    },
+    {
+      "item_id": "RN-CS-007-2",
+      "exam": "RN",
+      "case_id": "RN-CS-007",
+      "case_step": 2,
+      "ncjmm_function": "analyze_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Pneumonia with sepsis",
+      "subtopic": "analyze cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each finding, specify whether it is a concern for sepsis-induced hypoperfusion.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        },
+        {
+          "tab": "Laboratory Results",
+          "version": 1
+        },
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Lactate above the reference range"
+          },
+          {
+            "id": "r2",
+            "text": "MAP below the target in the orders"
+          },
+          {
+            "id": "r3",
+            "text": "Temperature trend"
+          },
+          {
+            "id": "r4",
+            "text": "Daughter's visit"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Concern"
+          },
+          {
+            "id": "c2",
+            "text": "Not a concern"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c1",
+          "r3": "c1",
+          "r4": "c2"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Elevated lactate, low MAP and fever with infection signal possible septic shock.",
+      "rationale_by_option": {
+        "r1": "Concern: the guideline uses lactate to assess hypoperfusion.",
+        "r2": "Concern: the order targets a MAP of at least 65.",
+        "r3": "Concern: rising fever with infection.",
+        "r4": "Not clinical."
+      },
+      "teaching_point": "Lactate and MAP guide sepsis care.",
+      "references": [
+        {
+          "source": "Surviving Sepsis Campaign, International Guidelines for Management of Sepsis and Septic Shock 2026 (SCCM)",
+          "detail": "Adult guideline summary, published 2026-03-23",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "SSC2026"
+      ]
+    },
+    {
+      "item_id": "RN-CS-007-3",
+      "exam": "RN",
+      "case_id": "RN-CS-007",
+      "case_step": 3,
+      "ncjmm_function": "prioritize_hypotheses",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Pneumonia with sepsis",
+      "subtopic": "prioritize hypotheses",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "dropdown_rationale",
+      "is_trend": false,
+      "stem": "Complete the sentence.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        },
+        {
+          "tab": "Laboratory Results",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "septic shock"
+            },
+            {
+              "id": "a2",
+              "text": "fluid volume excess"
+            },
+            {
+              "id": "a3",
+              "text": "hypoglycemia"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "low blood pressure with an elevated lactate in a client with infection"
+            },
+            {
+              "id": "b2",
+              "text": "the client's age"
+            },
+            {
+              "id": "b3",
+              "text": "the open window"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        },
+        "pairs": [
+          [
+            "s1",
+            "s2"
+          ]
+        ]
+      },
+      "scoring_model": "rationale",
+      "scoring_unit": "pair",
+      "max_points": 1,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "Hypotension and elevated lactate with infection point to septic shock.",
+      "rationale_by_option": {
+        "a1": "Correct.",
+        "a2": "No data.",
+        "a3": "No data.",
+        "b1": "Correct.",
+        "b2": "Not evidence.",
+        "b3": "Not evidence."
+      },
+      "teaching_point": "Infection + hypotension + high lactate = think septic shock.",
+      "references": [
+        {
+          "source": "Surviving Sepsis Campaign, International Guidelines for Management of Sepsis and Septic Shock 2026 (SCCM)",
+          "detail": "Adult guideline summary, published 2026-03-23",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "SSC2026"
+      ]
+    },
+    {
+      "item_id": "RN-CS-007-4",
+      "exam": "RN",
+      "case_id": "RN-CS-007",
+      "case_step": 4,
+      "ncjmm_function": "generate_solutions",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Pneumonia with sepsis",
+      "subtopic": "generate solutions",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "sata",
+      "is_trend": false,
+      "stem": "Which interventions are indicated now?",
+      "instructions": "Select all that apply.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Draw blood cultures as ordered"
+          },
+          {
+            "id": "o2",
+            "text": "Start antibiotics immediately as ordered"
+          },
+          {
+            "id": "o3",
+            "text": "Give the IV crystalloid bolus as prescribed"
+          },
+          {
+            "id": "o4",
+            "text": "Repeat lactate as ordered"
+          },
+          {
+            "id": "o5",
+            "text": "Wait for the morning lab draw to recheck"
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2",
+          "o3",
+          "o4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "The 2026 Surviving Sepsis guideline calls for immediate antimicrobials in septic shock, crystalloid for hypoperfusion and lactate measurement.",
+      "rationale_by_option": {
+        "o1": "Correct.",
+        "o2": "Correct. The 2026 guideline calls for antimicrobials immediately, ideally within 1 hour, for septic shock.",
+        "o3": "Correct. The guideline suggests crystalloid for sepsis-induced hypoperfusion.",
+        "o4": "Correct. Serial lactate is suggested.",
+        "o5": "Delay is unsafe."
+      },
+      "teaching_point": "Cultures, antibiotics now, fluids, lactate.",
+      "references": [
+        {
+          "source": "Surviving Sepsis Campaign, International Guidelines for Management of Sepsis and Septic Shock 2026 (SCCM)",
+          "detail": "Adult guideline summary, published 2026-03-23",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+        }
+      ],
+      "number_sources": [
+        {
+          "value": "within 1 hour",
+          "refs": [
+            0
+          ]
+        }
+      ],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "SSC2026"
+      ]
+    },
+    {
+      "item_id": "RN-CS-007-5",
+      "exam": "RN",
+      "case_id": "RN-CS-007",
+      "case_step": 5,
+      "ncjmm_function": "take_action",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Pneumonia with sepsis",
+      "subtopic": "take action",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "select_n",
+      "is_trend": false,
+      "stem": "After the fluid bolus, the MAP is still below the ordered target. Which 2 actions should the nurse take?",
+      "instructions": "Select 2.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Start norepinephrine per the protocol in the orders"
+          },
+          {
+            "id": "o2",
+            "text": "Notify the provider of the response to fluids"
+          },
+          {
+            "id": "o3",
+            "text": "Stop all monitoring"
+          },
+          {
+            "id": "o4",
+            "text": "Hold the antibiotics"
+          },
+          {
+            "id": "o5",
+            "text": "Lower the head of the bed and leave the room"
+          },
+          {
+            "id": "o6",
+            "text": "Stop the IV fluids"
+          }
+        ],
+        "select": 2
+      },
+      "key": {
+        "correct": [
+          "o1",
+          "o2"
+        ]
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "option",
+      "max_points": 2,
+      "ui_constraints": {
+        "select": 2
+      },
+      "rationale_overall": "Norepinephrine is the first-line vasopressor; the provider is told about the response to fluids.",
+      "rationale_by_option": {
+        "o1": "Correct. Norepinephrine is the first-line vasopressor in the guideline.",
+        "o2": "Correct.",
+        "o3": "Unsafe.",
+        "o4": "Antibiotics must not be delayed.",
+        "o5": "Not appropriate.",
+        "o6": "Not indicated by the data."
+      },
+      "teaching_point": "Persistent low MAP: vasopressor per protocol and report.",
+      "references": [
+        {
+          "source": "Surviving Sepsis Campaign, International Guidelines for Management of Sepsis and Septic Shock 2026 (SCCM)",
+          "detail": "Adult guideline summary, published 2026-03-23",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "SSC2026"
+      ]
+    },
+    {
+      "item_id": "RN-CS-007-6",
+      "exam": "RN",
+      "case_id": "RN-CS-007",
+      "case_step": 6,
+      "ncjmm_function": "evaluate_outcomes",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Pneumonia with sepsis",
+      "subtopic": "evaluate outcomes",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "After treatment, the MAP is 68, lactate is lower, and the client is less confused. For each finding, specify improvement, no change or decline.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Orders",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "MAP"
+          },
+          {
+            "id": "r2",
+            "text": "Lactate"
+          },
+          {
+            "id": "r3",
+            "text": "Mental status"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Improved"
+          },
+          {
+            "id": "c2",
+            "text": "No change"
+          },
+          {
+            "id": "c3",
+            "text": "Declined"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c1",
+          "r3": "c1"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "MAP at target, falling lactate and better mental status show improving perfusion.",
+      "rationale_by_option": {
+        "r1": "Improved: now at the ordered target.",
+        "r2": "Improved: trending down.",
+        "r3": "Improved."
+      },
+      "teaching_point": "Trend MAP, lactate and mental status.",
+      "references": [
+        {
+          "source": "Surviving Sepsis Campaign, International Guidelines for Management of Sepsis and Septic Shock 2026 (SCCM)",
+          "detail": "Adult guideline summary, published 2026-03-23",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "SSC2026"
+      ]
+    },
+    {
+      "item_id": "RN-CS-008-1",
+      "exam": "RN",
+      "case_id": "RN-CS-008",
+      "case_step": 1,
+      "ncjmm_function": "recognize_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Very high blood pressure",
+      "subtopic": "recognize cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "highlight_text",
+      "is_trend": false,
+      "stem": "Highlight the findings that help decide whether this is severe hypertension or a hypertensive emergency.",
+      "instructions": "Click to highlight the findings.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "segments": [
+          {
+            "text": "Note at 1000:"
+          },
+          {
+            "id": "h1",
+            "text": "No difficulty speaking."
+          },
+          {
+            "id": "h2",
+            "text": "No chest pain."
+          },
+          {
+            "id": "h3",
+            "text": "No vision changes."
+          },
+          {
+            "id": "h4",
+            "text": "No weakness."
+          },
+          {
+            "id": "h5",
+            "text": "Missed home medicines for three days."
+          },
+          {
+            "id": "h6",
+            "text": "Has a foot infection."
+          }
+        ]
+      },
+      "key": {
+        "correct": [
+          "h1",
+          "h2",
+          "h3",
+          "h4"
+        ]
+      },
+      "scoring_model": "plus_minus",
+      "scoring_unit": "item",
+      "max_points": 4,
+      "ui_constraints": {
+        "min_select": 1
+      },
+      "rationale_overall": "The difference between severe hypertension and a hypertensive emergency is acute target organ damage.",
+      "rationale_by_option": {
+        "h1": "Correct. Absence of a symptom of organ damage.",
+        "h2": "Correct.",
+        "h3": "Correct.",
+        "h4": "Correct.",
+        "h5": "A likely cause, not a sign of organ damage.",
+        "h6": "Not relevant to this decision."
+      },
+      "teaching_point": "Look for organ damage.",
+      "references": [
+        {
+          "source": "AHA, What Is High Blood Pressure (2025 guideline patient sheet)",
+          "detail": "Severe hypertension and hypertensive emergency definitions",
+          "url": "https://cpr.heart.org/-/media/files/health-topics/answers-by-heart/what-is-high-blood-pressure.pdf?la=en"
+        },
+        {
+          "source": "2025 AHA/ACC High Blood Pressure Guideline, section 6.2 (Guideline Central)",
+          "detail": "Hypertensive emergencies and severe hypertension",
+          "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "AHA_BP2025"
+      ]
+    },
+    {
+      "item_id": "RN-CS-008-2",
+      "exam": "RN",
+      "case_id": "RN-CS-008",
+      "case_step": 2,
+      "ncjmm_function": "analyze_cues",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Very high blood pressure",
+      "subtopic": "analyze cues",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each time point, specify the category under the 2025 guideline.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "1000: very high BP, no organ damage symptoms"
+          },
+          {
+            "id": "r2",
+            "text": "1400: higher BP with blurred vision, arm weakness and difficulty speaking"
+          },
+          {
+            "id": "r3",
+            "text": "A very high BP with new chest pain and shortness of breath"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Severe hypertension"
+          },
+          {
+            "id": "c2",
+            "text": "Hypertensive emergency"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c2",
+          "r3": "c2"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Under the 2025 AHA/ACC guideline, very high readings without symptoms or acute target organ damage are severe hypertension; with symptoms such as chest pain, shortness of breath, back pain, numbness, weakness, vision change or difficulty speaking, it is a hypertensive emergency.",
+      "rationale_by_option": {
+        "r1": "Severe hypertension: very high without acute organ damage.",
+        "r2": "Hypertensive emergency: very high with signs of acute organ damage.",
+        "r3": "Hypertensive emergency: AHA lists chest pain and shortness of breath among the symptoms that, with a very high reading, call for emergency care."
+      },
+      "teaching_point": "Organ damage changes the category.",
+      "references": [
+        {
+          "source": "AHA, What Is High Blood Pressure (2025 guideline patient sheet)",
+          "detail": "Severe hypertension and hypertensive emergency definitions",
+          "url": "https://cpr.heart.org/-/media/files/health-topics/answers-by-heart/what-is-high-blood-pressure.pdf?la=en"
+        },
+        {
+          "source": "2025 AHA/ACC High Blood Pressure Guideline, section 6.2 (Guideline Central)",
+          "detail": "Hypertensive emergencies and severe hypertension",
+          "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "AHA_BP2025"
+      ]
+    },
+    {
+      "item_id": "RN-CS-008-3",
+      "exam": "RN",
+      "case_id": "RN-CS-008",
+      "case_step": 3,
+      "ncjmm_function": "prioritize_hypotheses",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Very high blood pressure",
+      "subtopic": "prioritize hypotheses",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "dropdown_rationale",
+      "is_trend": false,
+      "stem": "At 1000, complete the sentence.",
+      "instructions": "Choose the option that best completes each blank.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 1
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+        "slots": {
+          "s1": [
+            {
+              "id": "a1",
+              "text": "progression to a hypertensive emergency"
+            },
+            {
+              "id": "a2",
+              "text": "hypoglycemia"
+            },
+            {
+              "id": "a3",
+              "text": "dehydration"
+            }
+          ],
+          "s2": [
+            {
+              "id": "b1",
+              "text": "a confirmed very high blood pressure after stopping home medicines"
+            },
+            {
+              "id": "b2",
+              "text": "the foot infection"
+            },
+            {
+              "id": "b3",
+              "text": "the client denying chest pain"
+            }
+          ]
+        }
+      },
+      "key": {
+        "correct": {
+          "s1": "a1",
+          "s2": "b1"
+        },
+        "pairs": [
+          [
+            "s1",
+            "s2"
+          ]
+        ]
+      },
+      "scoring_model": "rationale",
+      "scoring_unit": "pair",
+      "max_points": 1,
+      "ui_constraints": {
+        "fill_all": true
+      },
+      "rationale_overall": "Severe hypertension can progress to a hypertensive emergency, which is defined by acute target organ damage, so the nurse monitors for symptoms of damage.",
+      "rationale_by_option": {
+        "a1": "Correct. A very high reading can progress to acute target organ damage, so the nurse watches for it.",
+        "a2": "No data.",
+        "a3": "No data.",
+        "b1": "Correct. The repeated very high reading after missed medicines is the evidence.",
+        "b2": "Not evidence of a blood pressure risk.",
+        "b3": "The absence of chest pain shows no damage yet; it is not the evidence of risk."
+      },
+      "teaching_point": "Very high BP: watch for organ damage.",
+      "references": [
+        {
+          "source": "AHA, What Is High Blood Pressure (2025 guideline patient sheet)",
+          "detail": "Severe hypertension and hypertensive emergency definitions",
+          "url": "https://cpr.heart.org/-/media/files/health-topics/answers-by-heart/what-is-high-blood-pressure.pdf?la=en"
+        },
+        {
+          "source": "2025 AHA/ACC High Blood Pressure Guideline, section 6.2 (Guideline Central)",
+          "detail": "Hypertensive emergencies and severe hypertension",
+          "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "AHA_BP2025"
+      ]
+    },
+    {
+      "item_id": "RN-CS-008-4",
+      "exam": "RN",
+      "case_id": "RN-CS-008",
+      "case_step": 4,
+      "ncjmm_function": "generate_solutions",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Very high blood pressure",
+      "subtopic": "generate solutions",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "At 1000 (no symptoms of organ damage), specify whether each action is indicated, non-essential or contraindicated.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Vital Signs",
+          "version": 1
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Recheck the blood pressure"
+          },
+          {
+            "id": "r2",
+            "text": "Notify the provider of the readings and missed medicines"
+          },
+          {
+            "id": "r3",
+            "text": "Ask about symptoms such as chest pain, weakness or vision change"
+          },
+          {
+            "id": "r4",
+            "text": "Offer the client the television remote"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Indicated"
+          },
+          {
+            "id": "c2",
+            "text": "Non-essential"
+          },
+          {
+            "id": "c3",
+            "text": "Contraindicated"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c1",
+          "r2": "c1",
+          "r3": "c1",
+          "r4": "c2"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 4,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "Confirm the reading, check for organ damage and report.",
+      "rationale_by_option": {
+        "r1": "Indicated.",
+        "r2": "Indicated.",
+        "r3": "Indicated: symptoms decide the category.",
+        "r4": "Non-essential: it makes no difference to the problem."
+      },
+      "teaching_point": "Confirm, check symptoms, report.",
+      "references": [
+        {
+          "source": "2025 AHA/ACC High Blood Pressure Guideline, section 6.2 (Guideline Central)",
+          "detail": "Hypertensive emergencies and severe hypertension",
+          "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "AHA_BP2025"
+      ]
+    },
+    {
+      "item_id": "RN-CS-008-5",
+      "exam": "RN",
+      "case_id": "RN-CS-008",
+      "case_step": 5,
+      "ncjmm_function": "take_action",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Very high blood pressure",
+      "subtopic": "take action",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "mc",
+      "is_trend": false,
+      "stem": "At 1400, what should the nurse do first?",
+      "instructions": "",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 2
+        }
+      ],
+      "layout": {
+        "options": [
+          {
+            "id": "o1",
+            "text": "Recheck in 4 hours"
+          },
+          {
+            "id": "o2",
+            "text": "Notify the provider immediately and stay with the client"
+          },
+          {
+            "id": "o3",
+            "text": "Give an extra oral dose of the home medicine without an order"
+          },
+          {
+            "id": "o4",
+            "text": "Teach about adherence"
+          }
+        ]
+      },
+      "key": {
+        "correct": "o2"
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "item",
+      "max_points": 1,
+      "ui_constraints": {
+        "select": 1
+      },
+      "rationale_overall": "A hypertensive emergency needs urgent escalation; the 2025 guideline recommends ICU-level monitoring and IV therapy.",
+      "rationale_by_option": {
+        "o1": "Delay is unsafe.",
+        "o2": "Correct. A hypertensive emergency needs urgent escalation; the guideline recommends ICU admission for monitoring and IV therapy as needed.",
+        "o3": "No medication without an order.",
+        "o4": "Teaching waits."
+      },
+      "teaching_point": "Emergency: escalate now.",
+      "references": [
+        {
+          "source": "2025 AHA/ACC High Blood Pressure Guideline, section 6.2 (Guideline Central)",
+          "detail": "Hypertensive emergencies and severe hypertension",
+          "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "AHA_BP2025"
+      ]
+    },
+    {
+      "item_id": "RN-CS-008-6",
+      "exam": "RN",
+      "case_id": "RN-CS-008",
+      "case_step": 6,
+      "ncjmm_function": "evaluate_outcomes",
+      "client_need": "PA",
+      "integrated_process": [
+        "Clinical Judgment"
+      ],
+      "topic": "Very high blood pressure",
+      "subtopic": "evaluate outcomes",
+      "difficulty": 3,
+      "bloom_level": "analyze",
+      "item_type": "matrix_mc",
+      "is_trend": false,
+      "stem": "For each finding at 1400 compared with 1000, specify improvement, no change or decline.",
+      "instructions": "For each row, select one.",
+      "exhibit_refs": [
+        {
+          "tab": "Nurses' Notes",
+          "version": 2
+        },
+        {
+          "tab": "Vital Signs",
+          "version": 2
+        }
+      ],
+      "layout": {
+        "rows": [
+          {
+            "id": "r1",
+            "text": "Blood pressure"
+          },
+          {
+            "id": "r2",
+            "text": "Arm strength and speech"
+          },
+          {
+            "id": "r3",
+            "text": "Vision"
+          }
+        ],
+        "columns": [
+          {
+            "id": "c1",
+            "text": "Improved"
+          },
+          {
+            "id": "c2",
+            "text": "No change"
+          },
+          {
+            "id": "c3",
+            "text": "Declined"
+          }
+        ]
+      },
+      "key": {
+        "correct": {
+          "r1": "c3",
+          "r2": "c3",
+          "r3": "c3"
+        }
+      },
+      "scoring_model": "zero_one",
+      "scoring_unit": "row",
+      "max_points": 3,
+      "ui_constraints": {
+        "one_per_row": true
+      },
+      "rationale_overall": "The client has moved from severe hypertension to a hypertensive emergency.",
+      "rationale_by_option": {
+        "r1": "Declined: higher.",
+        "r2": "Declined: new weakness and difficulty speaking.",
+        "r3": "Declined: blurred."
+      },
+      "teaching_point": "Track the change in category.",
+      "references": [
+        {
+          "source": "2025 AHA/ACC High Blood Pressure Guideline, section 6.2 (Guideline Central)",
+          "detail": "Hypertensive emergencies and severe hypertension",
+          "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
+        }
+      ],
+      "number_sources": [],
+      "status": "draft",
+      "author_id": "claude",
+      "checked_by": "",
+      "checked_date": "",
+      "guideline_flags": [
+        "NCSBN_2026_PLAN",
+        "AHA_BP2025"
+      ]
+    }
+  ]
+}
