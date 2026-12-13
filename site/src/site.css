@@ -1845,6 +1845,25 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .ngn-why li.key b{color:var(--ok)}
 .ngn-teach{margin:8px 0 0}
 .ngn-feedback .ngn-why b,.ngn-feedback .ngn-teach b{color:var(--ink)}
+.nclex-banner{border:2px solid var(--line-strong);border-left-width:6px;border-radius:12px;padding:12px 16px;margin:0 0 20px;background:var(--wash);font-size:15px}
+.nclex-banner p{margin:0 0 6px}
+.nclex-banner details summary{cursor:pointer;color:var(--link)}
+.nclex-banner details p{margin:8px 0 0}
+.nclex-ack{border:2px solid var(--line-strong);border-radius:14px;padding:18px;margin:0 0 22px;background:var(--paper)}
+.nclex-ack h2{margin:0 0 8px;font-size:20px}
+.nclex-ack p{margin:0 0 14px}
+.nclex-tm{margin-top:28px;color:var(--muted)}
+.ngn-legal{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.ngn-legal-line{margin:0;font-size:14px;color:var(--muted)}
+.ngn-report{margin-top:8px}
+.ngn-report label{display:block;font-size:14px;margin:0 0 4px}
+.ngn-report-note{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--line-strong);border-radius:8px;padding:6px 8px}
+.ngn-report-note:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.ngn-report .fine{font-size:14px;margin:6px 0 0}
+.ngn-report-status{min-height:1.2em;margin:6px 0 0;font-size:14px}
+.nclex-corrections{border-collapse:collapse;width:100%;font-size:16px}
+.nclex-corrections th,.nclex-corrections td{border:1px solid var(--line-strong);padding:8px 10px;text-align:left;vertical-align:top}
+.nclex-corrections thead th{background:var(--wash)}
 .ngn-feedback .ngn-why li.key b{color:var(--ok)}
 .ngn-feedback .ngn-why li.miss b{color:var(--bad)}
 .ngn-matrix td .ngn-tag{display:block;padding:0;margin-top:2px;font-size:12px}

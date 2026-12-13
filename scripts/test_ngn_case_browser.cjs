@@ -18,6 +18,7 @@ if (!['127.0.0.1', 'localhost'].includes(new URL(origin).hostname)) throw new Er
   const errors = [];
   const ctx = await browser.newContext({viewport: {width: 1280, height: 900}});
   await ctx.route('**/*', r => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
+  await ctx.addInitScript(() => { try { localStorage.setItem('ptl-nclex-ack', '1'); } catch (e) {} });  // past the one-time notice (#1571)
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
