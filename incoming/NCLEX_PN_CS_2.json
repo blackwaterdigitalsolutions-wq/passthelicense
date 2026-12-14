@@ -1,0 +1,5361 @@
+{
+ "cases": [
+  {
+   "case_id": "PN-CS-021",
+   "exam": "PN",
+   "title": "Dehydration in a toddler with diarrhea and vomiting",
+   "setting": "Pediatric clinic",
+   "client_summary": "A 2-year-old is brought to the clinic by a parent after 2 days of vomiting and diarrhea.",
+   "client_need_tags": [
+    "PA",
+    "BCC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1300",
+       "text": "Parent reports vomiting and diarrhea for 2 days. No wet diaper since 0700. Child has less energy than usual. Mouth dry. No tears when crying. Eyes look sunken. Child holds a favorite toy. Immunizations up to date."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1300",
+          "138",
+          "28",
+          "99.8 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1320",
+       "text": "Oral rehydration solution by mouth in small, frequent amounts as directed. Provider to reevaluate before discharge."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1300",
+       "text": "Parent reports vomiting and diarrhea for 2 days. No wet diaper since 0700. Child has less energy than usual. Mouth dry. No tears when crying. Eyes look sunken. Child holds a favorite toy. Immunizations up to date."
+      },
+      {
+       "time": "1445",
+       "text": "Child drank oral rehydration solution in small sips as directed. One wet diaper at 1430. Tears present when crying. More active and playing. One loose stool at 1400."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-021-1",
+    "PN-CS-021-2",
+    "PN-CS-021-3",
+    "PN-CS-021-4",
+    "PN-CS-021-5",
+    "PN-CS-021-6"
+   ],
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    },
+    {
+     "source": "NIDDK, Treatment of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Oral rehydration solutions for children as directed; antidiarrheal medicines can be unsafe for infants and children; severe dehydration treated in a hospital",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-022",
+   "exam": "PN",
+   "title": "RSV in a young infant",
+   "setting": "Pediatric clinic",
+   "client_summary": "A 3-month-old infant is brought to the clinic with a cough and poor feeding.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Parent reports a runny nose for 3 days, now with a cough. Infant is eating less than usual, is more fussy and is less active. Parent says the infant 'stops breathing for a few seconds' at times. Nasal flaring noted. No fever reported. Born at full term."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1000",
+          "164",
+          "64",
+          "92% room air",
+          "99.1 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Parent reports a runny nose for 3 days, now with a cough. Infant is eating less than usual, is more fussy and is less active. Parent says the infant 'stops breathing for a few seconds' at times. Nasal flaring noted. No fever reported. Born at full term."
+      },
+      {
+       "time": "1040",
+       "text": "Provider evaluated the infant and arranged hospital admission for oxygen and supportive care. Parent asks what to watch for in the future."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-022-1",
+    "PN-CS-022-2",
+    "PN-CS-022-3",
+    "PN-CS-022-4",
+    "PN-CS-022-5",
+    "PN-CS-022-6"
+   ],
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "CDC, Clinical Overview of RSV (August 18, 2025)",
+     "detail": "Clinical features in infants (rhinorrhea and decreased appetite, then cough, then sneezing, fever and wheezing); hospital care (oxygen, rehydration, supportive care)",
+     "url": "https://www.cdc.gov/rsv/hcp/clinical-overview/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-023",
+   "exam": "PN",
+   "title": "Preeclampsia signs at a prenatal visit",
+   "setting": "Prenatal clinic",
+   "client_summary": "A client at 32 weeks' gestation comes to the clinic for a routine prenatal visit.",
+   "client_need_tags": [
+    "RRP",
+    "HPM"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0930",
+       "text": "32 weeks' gestation, routine prenatal visit. Client reports a headache since yesterday that is not relieved by rest. Reports 'seeing spots.' Reports pain in the upper middle abdomen below the breastbone. Face and hands look swollen. Reports active fetal movement. Eating a balanced diet."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0930",
+          "152/98",
+          "88",
+          "18",
+          "98.4 F"
+         ],
+         [
+          "0945",
+          "150/96",
+          "86",
+          "18",
+          "98.4 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Urine Dipstick",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Test",
+         "Result"
+        ],
+        "rows": [
+         [
+          "0935",
+          "Urine protein",
+          "Positive"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0930",
+       "text": "32 weeks' gestation, routine prenatal visit. Client reports a headache since yesterday that is not relieved by rest. Reports 'seeing spots.' Reports pain in the upper middle abdomen below the breastbone. Face and hands look swollen. Reports active fetal movement. Eating a balanced diet."
+      },
+      {
+       "time": "1015",
+       "text": "Provider evaluated the client and arranged further evaluation at the hospital today. Client asks what symptoms to watch for."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-023-1",
+    "PN-CS-023-2",
+    "PN-CS-023-3",
+    "PN-CS-023-4",
+    "PN-CS-023-5",
+    "PN-CS-023-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-024",
+   "exam": "PN",
+   "title": "Bleeding risk with warfarin",
+   "setting": "Home health",
+   "client_summary": "A 76-year-old client who takes warfarin receives a home health visit.",
+   "client_need_tags": [
+    "PT",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit. Client takes warfarin as prescribed. Reports gums bleed when brushing teeth this week. Bruises on both forearms that the client cannot explain. Says the stool was black and tar-like yesterday. Started taking aspirin for knee pain 4 days ago. Began eating a large salad of leafy greens every day this week. Lives with spouse."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1000",
+          "118/70",
+          "96",
+          "18",
+          "98.0 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Medication List",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Medication",
+         "Directions"
+        ],
+        "rows": [
+         [
+          "Warfarin",
+          "By mouth once daily as prescribed"
+         ],
+         [
+          "Aspirin (over the counter)",
+          "Client started on own for knee pain"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit. Client takes warfarin as prescribed. Reports gums bleed when brushing teeth this week. Bruises on both forearms that the client cannot explain. Says the stool was black and tar-like yesterday. Started taking aspirin for knee pain 4 days ago. Began eating a large salad of leafy greens every day this week. Lives with spouse."
+      },
+      {
+       "time": "1100",
+       "text": "RN and provider notified at 1015. Provider arranged an evaluation and lab work today. Client asks what to do differently."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-024-1",
+    "PN-CS-024-2",
+    "PN-CS-024-3",
+    "PN-CS-024-4",
+    "PN-CS-024-5",
+    "PN-CS-024-6"
+   ],
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "case_id": "PN-CS-025",
+   "exam": "PN",
+   "title": "Foot care and a sick day with diabetes",
+   "setting": "Home health",
+   "client_summary": "A 64-year-old client with type 2 diabetes receives a home health visit.",
+   "client_need_tags": [
+    "RRP",
+    "HPM"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Home visit. Client with type 2 diabetes walks barefoot around the house. Small cut on the bottom of the right foot that has not healed for a week. Client says, 'I don't look at my feet much.' Has a stomach virus: vomited 4 times since yesterday. Drinking very little. Wears clean socks. Uses a cane."
+      }
+     ]
+    },
+    {
+     "tab": "Home Glucose Log",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Fingerstick glucose"
+        ],
+        "rows": [
+         [
+          "0800",
+          "268 mg/dL"
+         ],
+         [
+          "1200",
+          "274 mg/dL"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Home visit. Client with type 2 diabetes walks barefoot around the house. Small cut on the bottom of the right foot that has not healed for a week. Client says, 'I don't look at my feet much.' Has a stomach virus: vomited 4 times since yesterday. Drinking very little. Wears clean socks. Uses a cane."
+      },
+      {
+       "time": "1500",
+       "text": "RN and provider notified at 1415. Provider arranged a same-day visit for the foot and gave sick-day instructions. Client asks what to do differently."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-025-1",
+    "PN-CS-025-2",
+    "PN-CS-025-3",
+    "PN-CS-025-4",
+    "PN-CS-025-5",
+    "PN-CS-025-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-026",
+   "exam": "PN",
+   "title": "Possible neglect of an older adult",
+   "setting": "Home health",
+   "client_summary": "An 84-year-old client receives a first home health visit after a hospital stay.",
+   "client_need_tags": [
+    "PSY",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit. Client lives with an adult grandchild who is the caregiver. Client's hair and clothes are soiled, and there is a strong odor of urine. Mouth dry. Open pressure injury on the left heel with no dressing. Prescription bottles empty since last month. Client looks at the grandchild before answering and seems afraid when the grandchild enters the room. Grandchild answers questions for the client. Client wears glasses."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit. Client lives with an adult grandchild who is the caregiver. Client's hair and clothes are soiled, and there is a strong odor of urine. Mouth dry. Open pressure injury on the left heel with no dressing. Prescription bottles empty since last month. Client looks at the grandchild before answering and seems afraid when the grandchild enters the room. Grandchild answers questions for the client. Client wears glasses."
+      },
+      {
+       "time": "1100",
+       "text": "Spoke with the client alone in the bedroom. Client states, 'I haven't had a bath in weeks.' RN notified at 1045."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-026-1",
+    "PN-CS-026-2",
+    "PN-CS-026-3",
+    "PN-CS-026-4",
+    "PN-CS-026-5",
+    "PN-CS-026-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-027",
+   "exam": "PN",
+   "title": "Boggy fundus after birth",
+   "setting": "Postpartum unit",
+   "client_summary": "A client who gave birth vaginally 2 hours ago has heavy bleeding.",
+   "client_need_tags": [
+    "RRP",
+    "PA"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1100",
+       "text": "Two hours after a vaginal birth. Fundus soft and boggy, above the umbilicus and deviated to the right. Client has not voided since the birth. Pad soaked in less than an hour with large clots. Infant breastfeeding well. Client is talking with family."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0900",
+          "122/74",
+          "80",
+          "16",
+          "98.6 F"
+         ],
+         [
+          "1100",
+          "110/68",
+          "102",
+          "20",
+          "98.8 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1100",
+       "text": "Two hours after a vaginal birth. Fundus soft and boggy, above the umbilicus and deviated to the right. Client has not voided since the birth. Pad soaked in less than an hour with large clots. Infant breastfeeding well. Client is talking with family."
+      },
+      {
+       "time": "1130",
+       "text": "Fundal massage done. Client voided with help. Fundus now firm, midline and at the level of the umbilicus. Bleeding decreased. Provider at the bedside."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0900",
+          "122/74",
+          "80",
+          "16",
+          "98.6 F"
+         ],
+         [
+          "1100",
+          "110/68",
+          "102",
+          "20",
+          "98.8 F"
+         ],
+         [
+          "1130",
+          "116/70",
+          "92",
+          "18",
+          "98.8 F"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-027-1",
+    "PN-CS-027-2",
+    "PN-CS-027-3",
+    "PN-CS-027-4",
+    "PN-CS-027-5",
+    "PN-CS-027-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-028",
+   "exam": "PN",
+   "title": "Newborn jaundice at a home visit",
+   "setting": "Home health (newborn visit)",
+   "client_summary": "A 3-day-old breastfed infant is seen at a home visit after discharge.",
+   "client_need_tags": [
+    "RRP",
+    "HPM"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit, day 3 of life. Breastfed infant. Parent reports 5 breastfeedings in the last 24 hours. Yellow color on the face and chest. Fewer wet diapers than yesterday. Infant is sleepy and hard to wake for feedings. Parent says the infant 'seems fussy when awake.' Cord is dry. Infant sleeps on the back."
+      }
+     ]
+    },
+    {
+     "tab": "Discharge Teaching Sheet",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Breastfeed at least 8 to 12 times per day. Call the provider for a sudden increase in yellow color, fewer wet diapers, a very sleepy infant who is hard to wake for feedings, or a weak or high-pitched cry."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit, day 3 of life. Breastfed infant. Parent reports 5 breastfeedings in the last 24 hours. Yellow color on the face and chest. Fewer wet diapers than yesterday. Infant is sleepy and hard to wake for feedings. Parent says the infant 'seems fussy when awake.' Cord is dry. Infant sleeps on the back."
+      },
+      {
+       "time": "1100",
+       "text": "RN and provider notified at 1015. Provider arranged a same-day bilirubin check. Parent asks what to watch for at home."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-028-1",
+    "PN-CS-028-2",
+    "PN-CS-028-3",
+    "PN-CS-028-4",
+    "PN-CS-028-5",
+    "PN-CS-028-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "item_id": "PN-CS-021-1",
+   "exam": "PN",
+   "case_id": "PN-CS-021",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration in a toddler with diarrhea and vomiting",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1300. Highlight the findings that are signs of dehydration.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1300:"
+     },
+     {
+      "id": "h1",
+      "text": "No wet diaper since 0700."
+     },
+     {
+      "id": "h2",
+      "text": "Less energy than usual."
+     },
+     {
+      "id": "h3",
+      "text": "Mouth dry."
+     },
+     {
+      "id": "h4",
+      "text": "No tears when crying."
+     },
+     {
+      "id": "h5",
+      "text": "Eyes look sunken."
+     },
+     {
+      "id": "h6",
+      "text": "Holds a favorite toy."
+     },
+     {
+      "id": "h7",
+      "text": "Immunizations up to date."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIDDK lists urinating less or no wet diapers for hours, lack of energy, dry mouth, no tears when crying and sunken eyes as signs of dehydration in infants and young children.",
+   "rationale_by_option": {
+    "h1": "Correct. Fewer or no wet diapers is a sign of dehydration.",
+    "h2": "Correct. Lack of energy is a sign of dehydration.",
+    "h3": "Correct. A dry mouth is a sign of dehydration.",
+    "h4": "Correct. No tears when crying is a sign of dehydration.",
+    "h5": "Correct. Sunken eyes or cheeks are a sign of dehydration.",
+    "h6": "Holding a toy is not a sign of dehydration.",
+    "h7": "Immunization status is not a sign of dehydration."
+   },
+   "teaching_point": "Dehydration in young children: fewer wet diapers, lack of energy, dry mouth, no tears, sunken eyes or cheeks, decreased skin turgor.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-021-2",
+   "exam": "PN",
+   "case_id": "PN-CS-021",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration in a toddler with diarrhea and vomiting",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is a sign of dehydration in a young child.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Decreased skin turgor"
+     },
+     {
+      "id": "r2",
+      "text": "Thirst"
+     },
+     {
+      "id": "r3",
+      "text": "Immunizations up to date"
+     },
+     {
+      "id": "r4",
+      "text": "Sunken cheeks"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of dehydration"
+     },
+     {
+      "id": "c2",
+      "text": "Not a sign of dehydration"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Thirst, decreased skin turgor and sunken eyes or cheeks are signs of dehydration in young children.",
+   "rationale_by_option": {
+    "r1": "Decreased skin turgor is a sign of dehydration.",
+    "r2": "Thirst is a sign of dehydration.",
+    "r3": "Immunization status is not a sign of dehydration.",
+    "r4": "Sunken eyes or cheeks are a sign of dehydration."
+   },
+   "teaching_point": "Know the dehydration signs in young children.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-021-3",
+   "exam": "PN",
+   "case_id": "PN-CS-021",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration in a toddler with diarrhea and vomiting",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The child is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "dehydration"
+      },
+      {
+       "id": "a2",
+       "text": "an ear infection"
+      },
+      {
+       "id": "a3",
+       "text": "constipation"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "no wet diaper since morning, a dry mouth and no tears"
+      },
+      {
+       "id": "b2",
+       "text": "holding a favorite toy"
+      },
+      {
+       "id": "b3",
+       "text": "immunizations up to date"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Vomiting and diarrhea with fewer wet diapers, dry mouth and no tears point to dehydration.",
+   "rationale_by_option": {
+    "a1": "Correct. Fewer wet diapers, dry mouth and no tears are signs of dehydration.",
+    "a2": "No ear findings are described.",
+    "a3": "The child has diarrhea, not constipation.",
+    "b1": "Correct. These are signs of dehydration in a young child.",
+    "b2": "Holding a toy is not a sign of illness.",
+    "b3": "Immunization status does not point to a diagnosis."
+   },
+   "teaching_point": "Fewer diapers, dry mouth, no tears: dehydration.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-021-4",
+   "exam": "PN",
+   "case_id": "PN-CS-021",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Dehydration in a toddler with diarrhea and vomiting",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN plans teaching with the parent. For each instruction, select whether it is appropriate or not appropriate.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Give oral rehydration solution as directed"
+     },
+     {
+      "id": "r2",
+      "text": "Give the child the adult antidiarrheal medicine at home"
+     },
+     {
+      "id": "r3",
+      "text": "Keep the child on a restricted diet until the stools are normal"
+     },
+     {
+      "id": "r4",
+      "text": "See the provider right away for bloody stools or less energy"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Appropriate"
+     },
+     {
+      "id": "c2",
+      "text": "Not appropriate"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Teach oral rehydration as directed, no adult antidiarrheals, no restricted diet, and when to seek care right away.",
+   "rationale_by_option": {
+    "r1": "Appropriate. NIDDK advises an oral rehydration solution to replace lost fluids and electrolytes in children.",
+    "r2": "Not appropriate. NIDDK says over-the-counter antidiarrheals such as loperamide can be unsafe for infants and children.",
+    "r3": "Not appropriate. NIDDK says a restricted diet does not help treat viral gastroenteritis.",
+    "r4": "Appropriate. Stools with blood and a change in mental state such as lack of energy are reasons to see a doctor right away."
+   },
+   "teaching_point": "Fluids and electrolytes; no adult antidiarrheals.",
+   "references": [
+    {
+     "source": "NIDDK, Treatment of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Oral rehydration solutions for children as directed; antidiarrheal medicines can be unsafe for infants and children; severe dehydration treated in a hospital",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
+    },
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-021-5",
+   "exam": "PN",
+   "case_id": "PN-CS-021",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Dehydration in a toddler with diarrhea and vomiting",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which action should the LPN/VN take before the child leaves the exam room?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Advise the parent to give an antidiarrheal tonight"
+     },
+     {
+      "id": "o2",
+      "text": "Report the signs of dehydration to the provider now"
+     },
+     {
+      "id": "o3",
+      "text": "Give the child a full cup of juice to drink quickly"
+     },
+     {
+      "id": "o4",
+      "text": "Tell the parent the child is fine to go home now"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Signs of dehydration in a child are reported to the provider right away.",
+   "rationale_by_option": {
+    "o1": "Over-the-counter antidiarrheals can be unsafe for children.",
+    "o2": "Correct. NIDDK says a child with signs of dehydration should see a doctor right away, so the LPN/VN reports the findings to the provider.",
+    "o3": "The order calls for oral rehydration solution in small, frequent amounts.",
+    "o4": "The child has several signs of dehydration that need the provider's evaluation."
+   },
+   "teaching_point": "Dehydration signs in a child: report now.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    },
+    {
+     "source": "NIDDK, Treatment of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Oral rehydration solutions for children as directed; antidiarrheal medicines can be unsafe for infants and children; severe dehydration treated in a hospital",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-021-6",
+   "exam": "PN",
+   "case_id": "PN-CS-021",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration in a toddler with diarrhea and vomiting",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1445. Which 2 findings show the child is responding to treatment?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "One wet diaper at 1430"
+     },
+     {
+      "id": "o2",
+      "text": "Mouth dry at 1300"
+     },
+     {
+      "id": "o3",
+      "text": "One loose stool at 1400"
+     },
+     {
+      "id": "o4",
+      "text": "Vomiting for 2 days before the visit"
+     },
+     {
+      "id": "o5",
+      "text": "Tears present when crying"
+     },
+     {
+      "id": "o6",
+      "text": "Eyes looked sunken at 1300"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "A wet diaper and tears when crying show the child's hydration is improving.",
+   "rationale_by_option": {
+    "o1": "Correct. Producing urine again shows improved hydration.",
+    "o2": "This is an earlier finding.",
+    "o3": "A loose stool shows the illness is still present, not improvement.",
+    "o4": "This is history, not a response to treatment.",
+    "o5": "Correct. Tears when crying show improved hydration.",
+    "o6": "This is an earlier finding."
+   },
+   "teaching_point": "Look for urine and tears returning.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-022-1",
+   "exam": "PN",
+   "case_id": "PN-CS-022",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "RSV in a young infant",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1000. Highlight the findings that require follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1000:"
+     },
+     {
+      "id": "h1",
+      "text": "Eating less than usual."
+     },
+     {
+      "id": "h2",
+      "text": "More fussy."
+     },
+     {
+      "id": "h3",
+      "text": "Less active."
+     },
+     {
+      "id": "h4",
+      "text": "Stops breathing for a few seconds at times."
+     },
+     {
+      "id": "h5",
+      "text": "Nasal flaring noted."
+     },
+     {
+      "id": "h6",
+      "text": "No fever reported."
+     },
+     {
+      "id": "h7",
+      "text": "Born at full term."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "In very young infants, RSV can show as irritability, decreased activity, eating less and apnea. Nasal flaring is accessory muscle use, a sign of respiratory distress.",
+   "rationale_by_option": {
+    "h1": "Correct. Eating or drinking less is an RSV symptom in young infants.",
+    "h2": "Correct. Irritability is an RSV symptom in young infants.",
+    "h3": "Correct. Decreased activity is an RSV symptom in young infants.",
+    "h4": "Correct. Pauses in breathing (apnea) are an RSV symptom in young infants.",
+    "h5": "Correct. Nasal flaring is accessory muscle use, a sign of respiratory distress.",
+    "h6": "Many infants with RSV do not have a fever, so its absence does not rule out illness.",
+    "h7": "Full-term birth is not a finding that needs follow-up."
+   },
+   "teaching_point": "RSV in young infants: irritability, less activity, eating less, apnea. Nasal flaring means respiratory distress.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-022-2",
+   "exam": "PN",
+   "case_id": "PN-CS-022",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "RSV in a young infant",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is best described as an RSV symptom seen in young infants or as a sign of respiratory distress.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Eating less than usual"
+     },
+     {
+      "id": "r2",
+      "text": "Nasal flaring"
+     },
+     {
+      "id": "r3",
+      "text": "Less active than usual"
+     },
+     {
+      "id": "r4",
+      "text": "Fast breathing"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "RSV symptom in young infants"
+     },
+     {
+      "id": "c2",
+      "text": "Sign of respiratory distress"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Eating less and decreased activity are RSV symptoms in young infants. Fast breathing and nasal flaring are signs of respiratory distress.",
+   "rationale_by_option": {
+    "r1": "CDC lists eating or drinking less among RSV symptoms in very young infants.",
+    "r2": "Nasal flaring is accessory muscle use, a sign of respiratory distress.",
+    "r3": "CDC lists decreased activity among RSV symptoms in very young infants.",
+    "r4": "Tachypnea is one of the first signs of respiratory distress."
+   },
+   "teaching_point": "Know RSV symptoms and distress signs.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-022-3",
+   "exam": "PN",
+   "case_id": "PN-CS-022",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "RSV in a young infant",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The infant is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "RSV infection with difficulty breathing"
+      },
+      {
+       "id": "a2",
+       "text": "a mild cold that needs no follow-up"
+      },
+      {
+       "id": "a3",
+       "text": "dehydration from diarrhea"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "pauses in breathing, nasal flaring and eating less after a runny nose and cough"
+      },
+      {
+       "id": "b2",
+       "text": "no fever reported"
+      },
+      {
+       "id": "b3",
+       "text": "a full-term birth"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "In a young infant, a runny nose and cough followed by eating less, apnea and nasal flaring point to RSV with difficulty breathing.",
+   "rationale_by_option": {
+    "a1": "Correct. The course and the findings fit RSV, and nasal flaring and apnea show difficulty breathing.",
+    "a2": "Apnea and nasal flaring need follow-up.",
+    "a3": "No diarrhea is described.",
+    "b1": "Correct. These are RSV symptoms in young infants plus signs of respiratory distress.",
+    "b2": "Many infants with RSV have no fever, so this does not point to the problem.",
+    "b3": "Birth history does not explain the current findings."
+   },
+   "teaching_point": "Young infant, apnea, flaring: think RSV with distress.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "CDC, Clinical Overview of RSV (August 18, 2025)",
+     "detail": "Clinical features in infants (rhinorrhea and decreased appetite, then cough, then sneezing, fever and wheezing); hospital care (oxygen, rehydration, supportive care)",
+     "url": "https://www.cdc.gov/rsv/hcp/clinical-overview/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-022-4",
+   "exam": "PN",
+   "case_id": "PN-CS-022",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "RSV in a young infant",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, select whether it is indicated or contraindicated for this infant now.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Report the pauses in breathing and nasal flaring to the provider now"
+     },
+     {
+      "id": "r2",
+      "text": "Schedule a recheck visit for next week and send the infant home"
+     },
+     {
+      "id": "r3",
+      "text": "Tell the parent RSV is not serious without a fever"
+     },
+     {
+      "id": "r4",
+      "text": "Stay with the infant and watch the breathing until the provider arrives"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "An infant with RSV and difficulty breathing needs medical attention now.",
+   "rationale_by_option": {
+    "r1": "Indicated. CDC advises medical attention for a child with difficulty breathing.",
+    "r2": "Contraindicated. Difficulty breathing needs medical attention now.",
+    "r3": "Contraindicated. Many infants with RSV have no fever, and the younger the infant, the higher the risk.",
+    "r4": "Indicated. An infant with apnea and nasal flaring is watched closely while the provider is called."
+   },
+   "teaching_point": "Breathing trouble: get the provider now.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-022-5",
+   "exam": "PN",
+   "case_id": "PN-CS-022",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "RSV in a young infant",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which statement should the LPN/VN use when reporting to the provider?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Pauses in breathing, nasal flaring, a respiratory rate of 64 and eating less"
+     },
+     {
+      "id": "o2",
+      "text": "The infant has no fever, so I think it is a mild cold that can wait"
+     },
+     {
+      "id": "o3",
+      "text": "The infant was born at full term and has had all of the scheduled well visits"
+     },
+     {
+      "id": "o4",
+      "text": "The parent says the infant has had a cold for a few days and is a bit fussy"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Report the specific breathing findings first.",
+   "rationale_by_option": {
+    "o1": "Correct. The report gives the specific breathing findings and intake change the provider needs.",
+    "o2": "Many infants with RSV have no fever; the breathing findings need attention now.",
+    "o3": "Birth and visit history does not report the current problem.",
+    "o4": "This leaves out the apnea and nasal flaring."
+   },
+   "teaching_point": "Lead with the breathing findings.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-022-6",
+   "exam": "PN",
+   "case_id": "PN-CS-022",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "RSV in a young infant",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching with the parent. Which 2 statements by the parent show understanding?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Older babies are at higher risk than younger ones"
+     },
+     {
+      "id": "o2",
+      "text": "Fussiness means my baby is getting better"
+     },
+     {
+      "id": "o3",
+      "text": "If my baby eats or drinks much less, I'll call the provider"
+     },
+     {
+      "id": "o4",
+      "text": "My baby can't have RSV unless there is a fever"
+     },
+     {
+      "id": "o5",
+      "text": "I'll get medical care right away if my baby has trouble breathing"
+     },
+     {
+      "id": "o6",
+      "text": "Pauses in breathing are normal with a cold"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Parents should seek care for trouble breathing, problems with intake or worsening symptoms, even without a fever.",
+   "rationale_by_option": {
+    "o1": "The younger the infant, the higher the risk.",
+    "o2": "Irritability is an RSV symptom, not a sign of recovery.",
+    "o3": "Correct. Problems with fluid intake are a reason to seek care.",
+    "o4": "Many infants with RSV do not have a fever.",
+    "o5": "Correct. CDC advises medical attention for difficulty breathing.",
+    "o6": "Apnea is an RSV symptom that needs attention."
+   },
+   "teaching_point": "Trouble breathing or poor intake: seek care.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-023-1",
+   "exam": "PN",
+   "case_id": "PN-CS-023",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia signs at a prenatal visit",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 0930. Highlight the findings that require follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0930:"
+     },
+     {
+      "id": "h1",
+      "text": "Headache since yesterday that is not relieved by rest."
+     },
+     {
+      "id": "h2",
+      "text": "Reports seeing spots."
+     },
+     {
+      "id": "h3",
+      "text": "Pain in the upper middle abdomen below the breastbone."
+     },
+     {
+      "id": "h4",
+      "text": "Face and hands look swollen."
+     },
+     {
+      "id": "h5",
+      "text": "Active fetal movement."
+     },
+     {
+      "id": "h6",
+      "text": "Eating a balanced diet."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Headaches, vision changes, epigastric pain and edema are signs the source lists for clients to report to the provider immediately.",
+   "rationale_by_option": {
+    "h1": "Correct. Headache is a sign of preeclampsia.",
+    "h2": "Correct. Vision changes are a sign of preeclampsia.",
+    "h3": "Correct. Epigastric pain is a sign of preeclampsia.",
+    "h4": "Correct. Edema is among the signs to report.",
+    "h5": "Active fetal movement is reassuring and not a sign of preeclampsia.",
+    "h6": "A balanced diet is not a finding that needs follow-up."
+   },
+   "teaching_point": "Headache, vision changes, epigastric pain and swelling in pregnancy are reported to the provider immediately.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-023-2",
+   "exam": "PN",
+   "case_id": "PN-CS-023",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia signs at a prenatal visit",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is a sign of preeclampsia.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    },
+    {
+     "tab": "Urine Dipstick",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Blood pressure 152/98 and 150/96"
+     },
+     {
+      "id": "r2",
+      "text": "Positive urine protein"
+     },
+     {
+      "id": "r3",
+      "text": "Active fetal movement"
+     },
+     {
+      "id": "r4",
+      "text": "Seeing spots"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of preeclampsia"
+     },
+     {
+      "id": "c2",
+      "text": "Not a sign of preeclampsia"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "High blood pressure on more than one reading, proteinuria and vision changes are signs of preeclampsia.",
+   "rationale_by_option": {
+    "r1": "High blood pressure on more than one reading is a sign of preeclampsia.",
+    "r2": "Proteinuria is a sign of preeclampsia.",
+    "r3": "Active fetal movement is not a sign of preeclampsia.",
+    "r4": "Vision changes are a sign of preeclampsia."
+   },
+   "teaching_point": "High BP, protein, symptoms: preeclampsia signs.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-023-3",
+   "exam": "PN",
+   "case_id": "PN-CS-023",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia signs at a prenatal visit",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    },
+    {
+     "tab": "Urine Dipstick",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client's findings are most consistent with {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "preeclampsia"
+      },
+      {
+       "id": "a2",
+       "text": "expected changes of late pregnancy"
+      },
+      {
+       "id": "a3",
+       "text": "a urinary tract infection"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "high blood pressure on two readings with protein in the urine, headache and vision changes"
+      },
+      {
+       "id": "b2",
+       "text": "active fetal movement"
+      },
+      {
+       "id": "b3",
+       "text": "a balanced diet"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "High blood pressure on more than one reading with proteinuria, headache and vision changes points to preeclampsia.",
+   "rationale_by_option": {
+    "a1": "Correct. High blood pressure with proteinuria, headache and vision changes in the second half of pregnancy points to preeclampsia.",
+    "a2": "These findings are signs to report, not expected changes.",
+    "a3": "No urinary symptoms are described, and the findings fit preeclampsia.",
+    "b1": "Correct. These are signs of preeclampsia.",
+    "b2": "Fetal movement is reassuring, not evidence of the problem.",
+    "b3": "Diet is not evidence of the problem."
+   },
+   "teaching_point": "Put the blood pressure, protein and symptoms together.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-023-4",
+   "exam": "PN",
+   "case_id": "PN-CS-023",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia signs at a prenatal visit",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, select whether it is indicated or contraindicated now.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Report the blood pressures and symptoms to the provider now"
+     },
+     {
+      "id": "r2",
+      "text": "Tell the client headaches are expected in late pregnancy"
+     },
+     {
+      "id": "r3",
+      "text": "Send the client home and recheck at the next routine visit"
+     },
+     {
+      "id": "r4",
+      "text": "Reinforce reporting headaches, vision changes and upper abdominal pain right away"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Report signs of preeclampsia now and reinforce which symptoms to report immediately.",
+   "rationale_by_option": {
+    "r1": "Indicated. These are signs of preeclampsia that need the provider now.",
+    "r2": "Contraindicated. Headaches are a sign to report immediately.",
+    "r3": "Contraindicated. The findings need the provider's evaluation today.",
+    "r4": "Indicated. Clients are taught to see their provider immediately for these signs."
+   },
+   "teaching_point": "Report now; teach what to report.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-023-5",
+   "exam": "PN",
+   "case_id": "PN-CS-023",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Preeclampsia signs at a prenatal visit",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which action should the LPN/VN take first?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Report the findings to the provider before the client leaves"
+     },
+     {
+      "id": "o2",
+      "text": "Recheck the blood pressure again at the next visit"
+     },
+     {
+      "id": "o3",
+      "text": "Tell the client to rest at home and drink more water"
+     },
+     {
+      "id": "o4",
+      "text": "Schedule the next routine prenatal visit as usual before leaving"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Report signs of preeclampsia to the provider right away.",
+   "rationale_by_option": {
+    "o1": "Correct. High blood pressure, proteinuria and symptoms of preeclampsia need the provider's evaluation now.",
+    "o2": "Waiting delays care; the pressure is already high on two readings.",
+    "o3": "Home rest is not the response to signs of preeclampsia.",
+    "o4": "Waiting for a routine visit delays care."
+   },
+   "teaching_point": "Preeclampsia signs: report now.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-023-6",
+   "exam": "PN",
+   "case_id": "PN-CS-023",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Preeclampsia signs at a prenatal visit",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces the provider's teaching. Which 2 statements by the client show understanding?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "I'll wait for my next visit if my headache returns"
+     },
+     {
+      "id": "o2",
+      "text": "I'll call if I have pain in my upper belly or nausea and vomiting"
+     },
+     {
+      "id": "o3",
+      "text": "Swelling in my face is normal, so I don't need to mention it"
+     },
+     {
+      "id": "o4",
+      "text": "High blood pressure in pregnancy goes away without care"
+     },
+     {
+      "id": "o5",
+      "text": "Seeing spots is a normal part of pregnancy"
+     },
+     {
+      "id": "o6",
+      "text": "I'll get care right away if my headache comes back or my vision changes"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Clients report high blood pressure, edema, headaches, vision changes, epigastric pain and nausea or vomiting to their provider immediately.",
+   "rationale_by_option": {
+    "o1": "Headaches are reported immediately, not at the next visit.",
+    "o2": "Correct. Epigastric pain and nausea or vomiting are signs to report immediately.",
+    "o3": "Edema is among the signs to report.",
+    "o4": "High blood pressure in pregnancy is reported, not ignored.",
+    "o5": "Vision changes are a sign to report.",
+    "o6": "Correct. Clients are taught to see their provider immediately for headaches or vision changes."
+   },
+   "teaching_point": "Know the preeclampsia signs to report.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-024-1",
+   "exam": "PN",
+   "case_id": "PN-CS-024",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Bleeding risk with warfarin",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1000. Highlight the findings that require follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Medication List",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1000:"
+     },
+     {
+      "id": "h1",
+      "text": "Gums bleed when brushing teeth."
+     },
+     {
+      "id": "h2",
+      "text": "Bruises on both forearms that the client cannot explain."
+     },
+     {
+      "id": "h3",
+      "text": "Stool was black and tar-like yesterday."
+     },
+     {
+      "id": "h4",
+      "text": "Started taking aspirin for knee pain."
+     },
+     {
+      "id": "h5",
+      "text": "Began eating a large salad of leafy greens every day."
+     },
+     {
+      "id": "h6",
+      "text": "Lives with spouse."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Bleeding gums, unexplained bruising and tar black stools are signs of bleeding. Aspirin and a drastic change in leafy greens can change warfarin's effect.",
+   "rationale_by_option": {
+    "h1": "Correct. Bleeding of the gums from brushing is a sign of bleeding on the label.",
+    "h2": "Correct. Unusual bruising is a sign of bleeding on the label.",
+    "h3": "Correct. Red or tar black stools are a sign of bleeding on the label.",
+    "h4": "Correct. The label says not to take other drugs, including aspirin, except on the advice of a physician.",
+    "h5": "Correct. The label advises avoiding drastic diet changes such as eating large amounts of leafy green vegetables.",
+    "h6": "Living with a spouse is not a finding that needs follow-up."
+   },
+   "teaching_point": "Report signs of bleeding on warfarin, and watch for new drugs and drastic diet changes.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "PN-CS-024-2",
+   "exam": "PN",
+   "case_id": "PN-CS-024",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Bleeding risk with warfarin",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is a sign of bleeding or a factor that can change warfarin's effect.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Bleeding gums when brushing"
+     },
+     {
+      "id": "r2",
+      "text": "New aspirin use"
+     },
+     {
+      "id": "r3",
+      "text": "Tar-like black stool"
+     },
+     {
+      "id": "r4",
+      "text": "Daily large servings of leafy greens"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of bleeding"
+     },
+     {
+      "id": "c2",
+      "text": "Factor that can change warfarin's effect"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Separate the signs of bleeding from the things that can change how warfarin works.",
+   "rationale_by_option": {
+    "r1": "The label lists bleeding of gums from brushing as a sign of bleeding.",
+    "r2": "The label warns against taking aspirin except on a physician's advice.",
+    "r3": "The label lists red or tar black stools as a sign of bleeding.",
+    "r4": "The label advises a consistent vitamin K intake and avoiding drastic diet changes such as large amounts of leafy greens."
+   },
+   "teaching_point": "Bleeding signs vs. interacting factors.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "PN-CS-024-3",
+   "exam": "PN",
+   "case_id": "PN-CS-024",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Bleeding risk with warfarin",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "bleeding related to warfarin"
+      },
+      {
+       "id": "a2",
+       "text": "a skin infection"
+      },
+      {
+       "id": "a3",
+       "text": "constipation"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "tar-like black stool, bleeding gums and unexplained bruising"
+      },
+      {
+       "id": "b2",
+       "text": "living with a spouse"
+      },
+      {
+       "id": "b3",
+       "text": "eating leafy greens"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Black, tar-like stools, bleeding gums and unexplained bruising in a client on warfarin point to bleeding.",
+   "rationale_by_option": {
+    "a1": "Correct. The label warns that warfarin can cause major or fatal bleeding, and these are listed signs.",
+    "a2": "No signs of infection are described.",
+    "a3": "A black, tar-like stool is a sign of bleeding, not constipation.",
+    "b1": "Correct. These are signs of bleeding on the label.",
+    "b2": "Living arrangements do not show bleeding.",
+    "b3": "Leafy greens can change warfarin's effect but are not a sign of bleeding."
+   },
+   "teaching_point": "On warfarin, look for bleeding signs.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "PN-CS-024-4",
+   "exam": "PN",
+   "case_id": "PN-CS-024",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Bleeding risk with warfarin",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which actions should be included in the plan for this client?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Reinforce telling all providers and dentists about warfarin"
+     },
+     {
+      "id": "o2",
+      "text": "Report the black stool and bleeding signs to the RN and provider"
+     },
+     {
+      "id": "o3",
+      "text": "Reinforce eating a balanced diet with a consistent vitamin K intake"
+     },
+     {
+      "id": "o4",
+      "text": "Reinforce taking a double dose the next day after a missed dose"
+     },
+     {
+      "id": "o5",
+      "text": "Reinforce taking no aspirin unless the provider advises it"
+     },
+     {
+      "id": "o6",
+      "text": "Reinforce eating as many leafy greens as possible each day"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Report bleeding, avoid aspirin unless advised, keep vitamin K intake consistent, tell every provider, and never double a dose.",
+   "rationale_by_option": {
+    "o1": "Correct. The label says to tell all healthcare professionals and dentists about warfarin.",
+    "o2": "Correct. The label tells patients to report signs and symptoms of bleeding.",
+    "o3": "Correct. The label advises a normal, balanced diet with a consistent vitamin K intake.",
+    "o4": "The label says not to take a double dose to make up for a missed dose.",
+    "o5": "Correct. The label says not to take other drugs, including aspirin, except on a physician's advice.",
+    "o6": "The label advises avoiding drastic changes such as eating large amounts of leafy greens."
+   },
+   "teaching_point": "Report bleeding; consistent vitamin K; no aspirin on your own.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "PN-CS-024-5",
+   "exam": "PN",
+   "case_id": "PN-CS-024",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PT",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Bleeding risk with warfarin",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which action should the LPN/VN take first?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Record the findings and review them with the client at next week's visit"
+     },
+     {
+      "id": "o2",
+      "text": "Report the black stool and bleeding signs to the RN and provider now"
+     },
+     {
+      "id": "o3",
+      "text": "Reinforce teaching about vitamin K foods and leave the home"
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client to skip today's warfarin and recheck tomorrow"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Report signs of bleeding on warfarin right away.",
+   "rationale_by_option": {
+    "o1": "Waiting a week delays care for possible bleeding.",
+    "o2": "Correct. Signs of bleeding on warfarin are reported now; the label warns of major or fatal bleeding.",
+    "o3": "Teaching does not replace reporting signs of bleeding.",
+    "o4": "Medication changes come from the provider, not the LPN/VN."
+   },
+   "teaching_point": "Bleeding on warfarin: report now.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "PN-CS-024-6",
+   "exam": "PN",
+   "case_id": "PN-CS-024",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Bleeding risk with warfarin",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces the provider's teaching. Which 2 statements by the client show understanding?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "I'll take two pills tomorrow if I forget one today"
+     },
+     {
+      "id": "o2",
+      "text": "I'll eat a big salad every day to stay healthy"
+     },
+     {
+      "id": "o3",
+      "text": "Bleeding gums are normal, so I won't mention them"
+     },
+     {
+      "id": "o4",
+      "text": "I'll check with my provider before taking aspirin or any herbal product"
+     },
+     {
+      "id": "o5",
+      "text": "I don't need to tell my dentist I take warfarin"
+     },
+     {
+      "id": "o6",
+      "text": "If I miss a dose, I'll take it the same day but never double up the next day"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Clients on warfarin avoid new drugs and herbals unless advised, never double a missed dose, keep vitamin K intake consistent and report bleeding.",
+   "rationale_by_option": {
+    "o1": "The label says not to take a double dose.",
+    "o2": "The label advises avoiding drastic diet changes such as large amounts of leafy greens.",
+    "o3": "Bleeding gums are a sign of bleeding to report.",
+    "o4": "Correct. The label says not to take other drugs or herbal products except on a physician's advice.",
+    "o5": "The label says to tell all healthcare professionals and dentists.",
+    "o6": "Correct. The label says to take a missed dose as soon as possible on the same day and never double the next day."
+   },
+   "teaching_point": "No new drugs on your own; never double up.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "PN-CS-025-1",
+   "exam": "PN",
+   "case_id": "PN-CS-025",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Foot care and a sick day with diabetes",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1400. Highlight the findings that require follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Home Glucose Log",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1400:"
+     },
+     {
+      "id": "h1",
+      "text": "Walks barefoot around the house."
+     },
+     {
+      "id": "h2",
+      "text": "Small cut on the bottom of the right foot that has not healed for a week."
+     },
+     {
+      "id": "h3",
+      "text": "Does not look at their feet much."
+     },
+     {
+      "id": "h4",
+      "text": "Vomited 4 times since yesterday."
+     },
+     {
+      "id": "h5",
+      "text": "Drinking very little."
+     },
+     {
+      "id": "h6",
+      "text": "Wears clean socks."
+     },
+     {
+      "id": "h7",
+      "text": "Uses a cane."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Walking barefoot, a nonhealing break in the skin and not inspecting the feet are foot care concerns. Repeated vomiting and low fluid intake are sick-day concerns.",
+   "rationale_by_option": {
+    "h1": "Correct. Clients with diabetes avoid walking barefoot.",
+    "h2": "Correct. Nonhealing breaks in the skin are reported immediately.",
+    "h3": "Correct. Feet are inspected daily, including between the toes.",
+    "h4": "Correct. Repeated vomiting during illness is a reason to notify the provider.",
+    "h5": "Correct. Clients are taught to drink plenty of fluids when sick to prevent dehydration.",
+    "h6": "Clean socks are not a concern.",
+    "h7": "Using a cane is not a concern in this case."
+   },
+   "teaching_point": "Foot care: inspect daily, wear footwear, report nonhealing breaks. Sick days: fluids, glucose checks, and when to call.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-025-2",
+   "exam": "PN",
+   "case_id": "PN-CS-025",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Foot care and a sick day with diabetes",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is a foot care concern or a sick-day concern.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Home Glucose Log",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Walks barefoot at home"
+     },
+     {
+      "id": "r2",
+      "text": "Vomiting since yesterday"
+     },
+     {
+      "id": "r3",
+      "text": "Cut on the foot not healing"
+     },
+     {
+      "id": "r4",
+      "text": "High glucose readings while ill"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Foot care concern"
+     },
+     {
+      "id": "c2",
+      "text": "Sick-day concern"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Sort the findings into foot care and sick-day concerns to report and teach.",
+   "rationale_by_option": {
+    "r1": "Avoiding walking barefoot is part of diabetic foot care.",
+    "r2": "Repeated vomiting during illness is a reason to call the provider.",
+    "r3": "Nonhealing breaks in the skin are reported immediately.",
+    "r4": "High glucose during illness is a reason to call the provider."
+   },
+   "teaching_point": "Two problems: feet and illness.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-025-3",
+   "exam": "PN",
+   "case_id": "PN-CS-025",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Foot care and a sick day with diabetes",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The finding on the right foot is a concern because {s1}, as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "a nonhealing break in the skin needs to be reported immediately"
+      },
+      {
+       "id": "a2",
+       "text": "calluses are expected in diabetes"
+      },
+      {
+       "id": "a3",
+       "text": "socks prevent all foot injuries"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "a cut that has not healed for a week in a client who walks barefoot"
+      },
+      {
+       "id": "b2",
+       "text": "clean socks"
+      },
+      {
+       "id": "b3",
+       "text": "use of a cane"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "A nonhealing break in the skin on a foot of a client with diabetes is reported immediately.",
+   "rationale_by_option": {
+    "a1": "Correct. Clients with diabetes report nonhealing breaks in the skin immediately.",
+    "a2": "No callus is described, and the finding is an open cut.",
+    "a3": "Socks do not make up for walking barefoot or skipping daily checks.",
+    "b1": "Correct. A cut that has not healed is a nonhealing break in the skin.",
+    "b2": "Clean socks do not explain the concern.",
+    "b3": "Cane use is not related to the cut."
+   },
+   "teaching_point": "Nonhealing foot cut: report.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-025-4",
+   "exam": "PN",
+   "case_id": "PN-CS-025",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Foot care and a sick day with diabetes",
+   "subtopic": "generate solutions",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which instructions should the LPN/VN reinforce with this client?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Walk barefoot at home so you can feel the floor"
+     },
+     {
+      "id": "o2",
+      "text": "Drink plenty of fluids while you are sick"
+     },
+     {
+      "id": "o3",
+      "text": "Inspect your feet every day, including between the toes"
+     },
+     {
+      "id": "o4",
+      "text": "Wear footwear at all times instead of walking barefoot"
+     },
+     {
+      "id": "o5",
+      "text": "Check your feet only when they hurt"
+     },
+     {
+      "id": "o6",
+      "text": "Report a break in the skin that does not heal right away"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Inspect feet daily, wear footwear at all times, report nonhealing breaks and drink plenty of fluids when sick.",
+   "rationale_by_option": {
+    "o1": "Walking barefoot is avoided.",
+    "o2": "Correct. Plenty of fluids help prevent dehydration when sick.",
+    "o3": "Correct. Feet are inspected daily, including between the toes.",
+    "o4": "Correct. Appropriate footwear is worn at all times.",
+    "o5": "Feet are inspected every day, not only when they hurt.",
+    "o6": "Correct. Nonhealing breaks in the skin are reported immediately."
+   },
+   "teaching_point": "Look daily, never barefoot, report nonhealing cuts.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-025-5",
+   "exam": "PN",
+   "case_id": "PN-CS-025",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Foot care and a sick day with diabetes",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which action should the LPN/VN take first?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Home Glucose Log",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Report the cut, vomiting and glucose readings to the RN and provider"
+     },
+     {
+      "id": "o2",
+      "text": "Have the client soak the foot and check it again later"
+     },
+     {
+      "id": "o3",
+      "text": "Tell the client to skip all of the usual medicines until the vomiting stops"
+     },
+     {
+      "id": "o4",
+      "text": "Bandage the cut and recheck the foot at next week's visit"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Report a nonhealing foot wound and sick-day warning signs to the provider.",
+   "rationale_by_option": {
+    "o1": "Correct. A nonhealing break in the skin, repeated vomiting and high glucose while ill all call for notifying the provider.",
+    "o2": "The cut needs to be reported now, not watched.",
+    "o3": "Medicine changes during illness follow the provider's instructions.",
+    "o4": "Waiting a week delays care for a nonhealing break in the skin."
+   },
+   "teaching_point": "Report both problems now.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-025-6",
+   "exam": "PN",
+   "case_id": "PN-CS-025",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Foot care and a sick day with diabetes",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching after the provider's instructions. Which 2 statements by the client show understanding?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "I'll wear shoes or slippers in the house from now on"
+     },
+     {
+      "id": "o2",
+      "text": "I'll look at my feet every day, even between my toes"
+     },
+     {
+      "id": "o3",
+      "text": "I can go barefoot at home as long as the floor is clean"
+     },
+     {
+      "id": "o4",
+      "text": "A small cut on my foot will heal on its own"
+     },
+     {
+      "id": "o5",
+      "text": "When I'm sick, I should drink less so I don't vomit"
+     },
+     {
+      "id": "o6",
+      "text": "I'll only look at my feet if they start to hurt"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Daily foot checks and wearing footwear at all times show understanding.",
+   "rationale_by_option": {
+    "o1": "Correct. Footwear is worn at all times.",
+    "o2": "Correct. Daily inspection includes between the toes.",
+    "o3": "Walking barefoot is avoided.",
+    "o4": "Nonhealing breaks are reported immediately.",
+    "o5": "Plenty of fluids help prevent dehydration when sick.",
+    "o6": "Feet are inspected daily, not only when they hurt."
+   },
+   "teaching_point": "Daily checks and footwear at all times.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-026-1",
+   "exam": "PN",
+   "case_id": "PN-CS-026",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Possible neglect of an older adult",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1000. Highlight the findings that are red flags for neglect or abuse.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1000:"
+     },
+     {
+      "id": "h1",
+      "text": "Hair and clothes are soiled, with a strong odor of urine."
+     },
+     {
+      "id": "h2",
+      "text": "Mouth dry."
+     },
+     {
+      "id": "h3",
+      "text": "Open pressure injury on the left heel with no dressing."
+     },
+     {
+      "id": "h4",
+      "text": "Prescription bottles empty since last month."
+     },
+     {
+      "id": "h5",
+      "text": "Seems afraid when the grandchild enters the room."
+     },
+     {
+      "id": "h6",
+      "text": "Client wears glasses."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Poor hygiene, dehydration, pressure injuries, untreated medical conditions and fear of a specific person are red flags for neglect or abuse.",
+   "rationale_by_option": {
+    "h1": "Correct. Poor hygiene is a sign of neglect.",
+    "h2": "Correct. Dehydration is a sign of neglect.",
+    "h3": "Correct. Pressure injuries are a sign of neglect.",
+    "h4": "Correct. Untreated medical conditions are a sign of neglect.",
+    "h5": "Correct. Fear of specific individuals is a behavioral indicator.",
+    "h6": "Wearing glasses is not a red flag."
+   },
+   "teaching_point": "Neglect can show as poor hygiene, untreated conditions, malnutrition, dehydration and pressure injuries. Fear of a specific person is a behavioral indicator.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-026-2",
+   "exam": "PN",
+   "case_id": "PN-CS-026",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Possible neglect of an older adult",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is a physical sign of neglect or a behavioral indicator.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Soiled hair and clothes"
+     },
+     {
+      "id": "r2",
+      "text": "Looks at the grandchild before answering"
+     },
+     {
+      "id": "r3",
+      "text": "Untreated heel pressure injury"
+     },
+     {
+      "id": "r4",
+      "text": "Seems afraid when the grandchild enters"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Physical sign of neglect"
+     },
+     {
+      "id": "c2",
+      "text": "Behavioral indicator"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Watch for both physical signs of neglect and behavioral indicators such as fear of a specific person.",
+   "rationale_by_option": {
+    "r1": "Poor hygiene is a sign of neglect.",
+    "r2": "Anxiety and fear around a specific person are behavioral indicators.",
+    "r3": "An untreated pressure injury is a sign of neglect.",
+    "r4": "Fear of a specific individual is a behavioral indicator."
+   },
+   "teaching_point": "Physical and behavioral red flags.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-026-3",
+   "exam": "PN",
+   "case_id": "PN-CS-026",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Possible neglect of an older adult",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client's findings are most consistent with {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "possible neglect"
+      },
+      {
+       "id": "a2",
+       "text": "expected changes of aging"
+      },
+      {
+       "id": "a3",
+       "text": "a medication allergy"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "poor hygiene, an untreated pressure injury, empty prescription bottles and fear of the caregiver"
+      },
+      {
+       "id": "b2",
+       "text": "wearing glasses"
+      },
+      {
+       "id": "b3",
+       "text": "living with family"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Poor hygiene, untreated conditions, a pressure injury and fear of the caregiver together point to possible neglect.",
+   "rationale_by_option": {
+    "a1": "Correct. These are red flags for neglect.",
+    "a2": "Untreated wounds and poor hygiene are not expected with aging.",
+    "a3": "No allergic signs are described.",
+    "b1": "Correct. Together these findings are red flags for neglect.",
+    "b2": "Glasses are not a red flag.",
+    "b3": "Living with family is not a red flag by itself."
+   },
+   "teaching_point": "Put the red flags together.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-026-4",
+   "exam": "PN",
+   "case_id": "PN-CS-026",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Possible neglect of an older adult",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, select whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Talk with the client alone if possible"
+     },
+     {
+      "id": "r2",
+      "text": "Document the findings thoroughly and objectively"
+     },
+     {
+      "id": "r3",
+      "text": "Wait until several more visits before telling anyone"
+     },
+     {
+      "id": "r4",
+      "text": "Ask the grandchild to answer the questions for the client"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Interview the client alone if possible, document objectively and report suspected neglect.",
+   "rationale_by_option": {
+    "r1": "Indicated. The source advises interviewing the elder alone, if possible.",
+    "r2": "Indicated. Findings are documented thoroughly and objectively.",
+    "r3": "Contraindicated. Suspected neglect is reported promptly, not held for several visits.",
+    "r4": "Contraindicated. The source advises interviewing the elder alone, if possible."
+   },
+   "teaching_point": "Alone, objective, report.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-026-5",
+   "exam": "PN",
+   "case_id": "PN-CS-026",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Possible neglect of an older adult",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "After speaking with the client alone, which action should the LPN/VN take?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell the grandchild that the client must be moved to a nursing home"
+     },
+     {
+      "id": "o2",
+      "text": "Keep the concerns private for now because the client did not ask the LPN/VN for any help or a report"
+     },
+     {
+      "id": "o3",
+      "text": "Report the concerns to the RN and follow agency policy for reporting to Adult Protective Services"
+     },
+     {
+      "id": "o4",
+      "text": "Ask the grandchild to explain the findings before deciding to report"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Suspected neglect is reported promptly to the RN and, per state law and agency policy, to Adult Protective Services, which investigates.",
+   "rationale_by_option": {
+    "o1": "Placement decisions are not the LPN/VN's to make or announce.",
+    "o2": "Reporting suspected neglect does not wait for the client to ask for help.",
+    "o3": "Correct. Suspected neglect is reported promptly to the RN and, per state law and agency policy, to Adult Protective Services.",
+    "o4": "Reporting does not wait for the caregiver's explanation."
+   },
+   "teaching_point": "Suspect it, report it.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-026-6",
+   "exam": "PN",
+   "case_id": "PN-CS-026",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Possible neglect of an older adult",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the documentation. For each entry, select whether it is objective or not objective.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Client states, 'I haven't had a bath in weeks.'"
+     },
+     {
+      "id": "r2",
+      "text": "Grandchild is a bad caregiver."
+     },
+     {
+      "id": "r3",
+      "text": "Open pressure injury on the left heel, no dressing."
+     },
+     {
+      "id": "r4",
+      "text": "Client seems lazy about bathing."
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Objective"
+     },
+     {
+      "id": "c2",
+      "text": "Not objective"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Documentation of suspected neglect is thorough and objective, with the client's own words and detailed descriptions.",
+   "rationale_by_option": {
+    "r1": "Objective. It records the client's own words.",
+    "r2": "Not objective. It is a judgment, not a finding.",
+    "r3": "Objective. It describes the wound as seen.",
+    "r4": "Not objective. It is a judgment, not a finding."
+   },
+   "teaching_point": "Record words and findings, not judgments.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-027-1",
+   "exam": "PN",
+   "case_id": "PN-CS-027",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Boggy fundus after birth",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1100. Highlight the findings that require immediate follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1100:"
+     },
+     {
+      "id": "h1",
+      "text": "Fundus soft and boggy."
+     },
+     {
+      "id": "h2",
+      "text": "Deviated to the right."
+     },
+     {
+      "id": "h3",
+      "text": "Has not voided since the birth."
+     },
+     {
+      "id": "h4",
+      "text": "Pad soaked in less than an hour."
+     },
+     {
+      "id": "h5",
+      "text": "Large clots."
+     },
+     {
+      "id": "h6",
+      "text": "Infant breastfeeding well."
+     },
+     {
+      "id": "h7",
+      "text": "Talking with family."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "A boggy or deviated fundus, a full bladder, soaking a pad in less than an hour and large clots are findings that need immediate follow-up.",
+   "rationale_by_option": {
+    "h1": "Correct. A boggy fundus means the uterus is not contracted.",
+    "h2": "Correct. Deviation from midline requires further assessment.",
+    "h3": "Correct. A full bladder interferes with uterine involution.",
+    "h4": "Correct. Soaking a pad in less than an hour suggests excessive bleeding.",
+    "h5": "Correct. Large clots are reported to the provider immediately.",
+    "h6": "Breastfeeding well is not a concern.",
+    "h7": "Talking with family is not a concern."
+   },
+   "teaching_point": "Expected: a firm, midline fundus. A boggy or deviated fundus, a full bladder, heavy bleeding and large clots need immediate follow-up.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-027-2",
+   "exam": "PN",
+   "case_id": "PN-CS-027",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Boggy fundus after birth",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is expected after birth or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Fundus firm and midline"
+     },
+     {
+      "id": "r2",
+      "text": "Fundus deviated to the right"
+     },
+     {
+      "id": "r3",
+      "text": "Pulse rising from 80 to 102 with lower blood pressure"
+     },
+     {
+      "id": "r4",
+      "text": "Fundus soft and boggy"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "A firm, midline fundus is expected. A boggy or deviated fundus and signs of hypovolemia need follow-up.",
+   "rationale_by_option": {
+    "r1": "A firm, midline fundus is the expected finding.",
+    "r2": "Deviation of the fundus from midline requires further assessment.",
+    "r3": "Tachycardia with falling blood pressure can be a sign of hypovolemia from hemorrhage.",
+    "r4": "A boggy fundus means the uterus is not contracted."
+   },
+   "teaching_point": "Firm and midline is the goal.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-027-3",
+   "exam": "PN",
+   "case_id": "PN-CS-027",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Boggy fundus after birth",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is at risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "postpartum hemorrhage from uterine atony"
+      },
+      {
+       "id": "a2",
+       "text": "a postpartum infection"
+      },
+      {
+       "id": "a3",
+       "text": "preeclampsia"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "a boggy fundus with a full bladder and heavy bleeding"
+      },
+      {
+       "id": "b2",
+       "text": "breastfeeding well"
+      },
+      {
+       "id": "b3",
+       "text": "talking with family"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "A boggy fundus, a full bladder and heavy bleeding point to postpartum hemorrhage from uterine atony.",
+   "rationale_by_option": {
+    "a1": "Correct. Uterine atony is the most common cause of early postpartum hemorrhage, and a full bladder can keep the uterus from contracting.",
+    "a2": "No fever or foul odor is described.",
+    "a3": "The blood pressure is falling, not high.",
+    "b1": "Correct. These findings point to atony and hemorrhage.",
+    "b2": "Breastfeeding is not evidence of the problem.",
+    "b3": "Talking with family is not evidence of the problem."
+   },
+   "teaching_point": "Boggy plus bleeding: think atony.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-027-4",
+   "exam": "PN",
+   "case_id": "PN-CS-027",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Boggy fundus after birth",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, select whether it is indicated or contraindicated now.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Massage the fundus"
+     },
+     {
+      "id": "r2",
+      "text": "Help the client empty the bladder"
+     },
+     {
+      "id": "r3",
+      "text": "Wait until the next scheduled check to report the bleeding"
+     },
+     {
+      "id": "r4",
+      "text": "Keep the client from voiding until the bleeding stops"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Massage the fundus, help the client empty the bladder and report heavy bleeding immediately.",
+   "rationale_by_option": {
+    "r1": "Indicated. Fundal massage is almost always the first intervention for postpartum bleeding.",
+    "r2": "Indicated. A full bladder can keep the uterus from contracting.",
+    "r3": "Contraindicated. Heavy bleeding and large clots are reported immediately.",
+    "r4": "Contraindicated. Emptying the bladder helps the uterus contract."
+   },
+   "teaching_point": "Massage, void, report.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-027-5",
+   "exam": "PN",
+   "case_id": "PN-CS-027",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Boggy fundus after birth",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which action should the LPN/VN take first?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Weigh the soaked pad and record the result"
+     },
+     {
+      "id": "o2",
+      "text": "Encourage the client to breastfeed again"
+     },
+     {
+      "id": "o3",
+      "text": "Massage the fundus and call for help now"
+     },
+     {
+      "id": "o4",
+      "text": "Check the client's temperature and record it"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For a boggy fundus with heavy bleeding, massage the fundus first and get help.",
+   "rationale_by_option": {
+    "o1": "Weighing pads quantifies blood loss but does not come first.",
+    "o2": "Massage comes first for a boggy uterus with heavy bleeding.",
+    "o3": "Correct. Fundal massage is almost always the first intervention for postpartum bleeding, and heavy bleeding is reported immediately.",
+    "o4": "Temperature is not the priority with heavy bleeding."
+   },
+   "teaching_point": "Boggy and bleeding: massage first.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-027-6",
+   "exam": "PN",
+   "case_id": "PN-CS-027",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Boggy fundus after birth",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the findings at 1130. For each finding, select whether it has improved or still needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Fundus firmness and position"
+     },
+     {
+      "id": "r2",
+      "text": "Bleeding"
+     },
+     {
+      "id": "r3",
+      "text": "Pulse compared with 0900"
+     },
+     {
+      "id": "r4",
+      "text": "Bladder"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "Still needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The fundus is firm and midline and bleeding has decreased. The pulse is not back to baseline, so monitoring continues.",
+   "rationale_by_option": {
+    "r1": "Improved. The fundus is firm, midline and at the umbilicus.",
+    "r2": "Improved. Bleeding has decreased.",
+    "r3": "Still needs follow-up. The pulse is lower than at 1100 but still above the 0900 reading.",
+    "r4": "Improved. The client voided."
+   },
+   "teaching_point": "Compare with baseline, not just the worst reading.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-028-1",
+   "exam": "PN",
+   "case_id": "PN-CS-028",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn jaundice at a home visit",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1000. Highlight the findings that require follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Discharge Teaching Sheet",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1000:"
+     },
+     {
+      "id": "h1",
+      "text": "5 breastfeedings in the last 24 hours."
+     },
+     {
+      "id": "h2",
+      "text": "Yellow color on the face and chest."
+     },
+     {
+      "id": "h3",
+      "text": "Fewer wet diapers than yesterday."
+     },
+     {
+      "id": "h4",
+      "text": "Sleepy and hard to wake for feedings."
+     },
+     {
+      "id": "h5",
+      "text": "Seems fussy when awake."
+     },
+     {
+      "id": "h6",
+      "text": "Cord is dry."
+     },
+     {
+      "id": "h7",
+      "text": "Sleeps on the back."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Too few feedings, jaundice, fewer wet diapers, difficulty waking and fussiness when awake are findings to report in a jaundiced newborn.",
+   "rationale_by_option": {
+    "h1": "Correct. This is fewer feedings than the discharge teaching sheet calls for, and poor feeding raises jaundice risk in breastfed infants.",
+    "h2": "Correct. Jaundice is spreading from the face to the chest.",
+    "h3": "Correct. Fewer wet diapers can signal dehydration.",
+    "h4": "Correct. Infants with hyperbilirubinemia are likely to be difficult to arouse when asleep.",
+    "h5": "Correct. Infants with hyperbilirubinemia are likely to be very fussy when awake.",
+    "h6": "A dry cord is not a concern here.",
+    "h7": "Back sleeping is not a concern."
+   },
+   "teaching_point": "In a jaundiced newborn, report poor feeding, spreading yellow color, fewer wet diapers, sleepiness and fussiness.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-028-2",
+   "exam": "PN",
+   "case_id": "PN-CS-028",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn jaundice at a home visit",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "Jaundice spreads in a pattern. For each body area, select where it falls in the usual order of appearance.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Face"
+     },
+     {
+      "id": "r2",
+      "text": "Chest"
+     },
+     {
+      "id": "r3",
+      "text": "Abdomen"
+     },
+     {
+      "id": "r4",
+      "text": "Arms and legs"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Appears first"
+     },
+     {
+      "id": "c2",
+      "text": "Appears next"
+     },
+     {
+      "id": "c3",
+      "text": "Appears last"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Jaundice first appears on the face, then the chest and abdomen, and finally the arms and legs in some infants.",
+   "rationale_by_option": {
+    "r1": "Jaundice first appears on the face.",
+    "r2": "Jaundice then spreads to the chest and abdomen.",
+    "r3": "Jaundice then spreads to the chest and abdomen.",
+    "r4": "Jaundice reaches the arms and legs last, in some infants."
+   },
+   "teaching_point": "Face, then trunk, then limbs.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-028-3",
+   "exam": "PN",
+   "case_id": "PN-CS-028",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn jaundice at a home visit",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The infant is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "worsening hyperbilirubinemia with poor feeding"
+      },
+      {
+       "id": "a2",
+       "text": "an umbilical cord infection"
+      },
+      {
+       "id": "a3",
+       "text": "expected newborn sleepiness"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "spreading jaundice, few feedings, fewer wet diapers and difficulty waking"
+      },
+      {
+       "id": "b2",
+       "text": "a dry cord"
+      },
+      {
+       "id": "b3",
+       "text": "sleeping on the back"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Spreading jaundice with poor feeding, fewer wet diapers and difficulty waking points to worsening hyperbilirubinemia.",
+   "rationale_by_option": {
+    "a1": "Correct. Jaundice is spreading, and the infant is feeding poorly, has fewer wet diapers and is hard to wake.",
+    "a2": "The cord is dry, and no signs of infection are described.",
+    "a3": "Difficulty waking for feedings is a finding to report, not an expected one.",
+    "b1": "Correct. These findings together point to worsening hyperbilirubinemia.",
+    "b2": "A dry cord does not point to a problem.",
+    "b3": "Back sleeping is not evidence of the problem."
+   },
+   "teaching_point": "Spreading yellow plus poor feeding: report.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-028-4",
+   "exam": "PN",
+   "case_id": "PN-CS-028",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Newborn jaundice at a home visit",
+   "subtopic": "generate solutions",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which actions should the LPN/VN include?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Discharge Teaching Sheet",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Reinforce calling the provider for a sudden increase in yellow color"
+     },
+     {
+      "id": "o2",
+      "text": "Wait until next week's visit to recheck the color"
+     },
+     {
+      "id": "o3",
+      "text": "Reinforce breastfeeding as often as the discharge sheet directs"
+     },
+     {
+      "id": "o4",
+      "text": "Let the infant sleep through feedings to rest"
+     },
+     {
+      "id": "o5",
+      "text": "Reinforce watching the number of wet diapers and stools"
+     },
+     {
+      "id": "o6",
+      "text": "Report the findings to the RN and provider today"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Report now, and reinforce frequent feeding, watching diapers and calling for increasing jaundice.",
+   "rationale_by_option": {
+    "o1": "Correct. Parents should call the provider for a sudden increase in jaundice at home.",
+    "o2": "Waiting delays care for worsening jaundice.",
+    "o3": "Correct. Frequent feeding helps keep bilirubin levels low.",
+    "o4": "Missed feedings raise the risk of jaundice in breastfed infants.",
+    "o5": "Correct. Fewer wet diapers signal dehydration, and stools help clear bilirubin.",
+    "o6": "Correct. A very sleepy infant who is hard to wake, with spreading jaundice, needs to be reported."
+   },
+   "teaching_point": "Feed often, count diapers, call for more yellow.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-028-5",
+   "exam": "PN",
+   "case_id": "PN-CS-028",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Newborn jaundice at a home visit",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which action should the LPN/VN take first?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Report the jaundice and sleepiness to the RN and provider now"
+     },
+     {
+      "id": "o2",
+      "text": "Place the infant by a sunny window and recheck the color next week"
+     },
+     {
+      "id": "o3",
+      "text": "Tell the parent to stop breastfeeding until the color fades"
+     },
+     {
+      "id": "o4",
+      "text": "Record the findings and review them at the next home visit"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Report spreading jaundice with poor feeding or difficulty waking right away.",
+   "rationale_by_option": {
+    "o1": "Correct. An infant who is hard to wake, with spreading jaundice and poor feeding, needs to be reported now.",
+    "o2": "This is not a source-supported treatment, and waiting delays care.",
+    "o3": "Frequent feeding helps lower bilirubin; stopping feeding would make things worse.",
+    "o4": "Waiting delays care for worsening jaundice."
+   },
+   "teaching_point": "Report now.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-028-6",
+   "exam": "PN",
+   "case_id": "PN-CS-028",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Newborn jaundice at a home visit",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching with the parent. Which 2 statements by the parent show understanding?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Discharge Teaching Sheet",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Fewer wet diapers mean my baby is doing fine"
+     },
+     {
+      "id": "o2",
+      "text": "A very sleepy baby is nothing to worry about"
+     },
+     {
+      "id": "o3",
+      "text": "I'll call if my baby has a weak or high-pitched cry"
+     },
+     {
+      "id": "o4",
+      "text": "Yellow color always goes away without any follow-up"
+     },
+     {
+      "id": "o5",
+      "text": "I'll let my baby sleep through feedings so they rest"
+     },
+     {
+      "id": "o6",
+      "text": "I'll call if the yellow color suddenly gets worse"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Parents report a sudden increase in jaundice, fewer wet diapers, increased sleepiness and a weak or high-pitched cry.",
+   "rationale_by_option": {
+    "o1": "Fewer wet diapers signal dehydration.",
+    "o2": "Increased sleepiness and difficulty waking are signs to report.",
+    "o3": "Correct. A weak or high-pitched cry is a sign to report.",
+    "o4": "Rising bilirubin that is not treated can lead to kernicterus.",
+    "o5": "Frequent feeding helps keep bilirubin low.",
+    "o6": "Correct. Parents call the provider for a sudden increase in jaundice."
+   },
+   "teaching_point": "Know what to call about.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  }
+ ]
+}
