@@ -31293,6 +31293,4438 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "item_id": "PN-0301",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Pressure injury stages",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "While helping a resident with a bath, the LPN/VN finds a shallow open area over the sacrum. The wound bed is pink and moist, the dermis is exposed, and there is no fat, slough or eschar. Which stage should the LPN/VN report to the RN?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Deep tissue pressure injury"
+     },
+     {
+      "id": "o2",
+      "text": "Stage 3 pressure injury"
+     },
+     {
+      "id": "o3",
+      "text": "Stage 2 pressure injury"
+     },
+     {
+      "id": "o4",
+      "text": "Stage 1 pressure injury"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Partial-thickness loss with exposed dermis is a stage 2 pressure injury. The LPN/VN collects and reports this data; the RN completes the assessment.",
+   "rationale_by_option": {
+    "o1": "A deep tissue injury shows persistent deep red, maroon or purple discoloration, not a shallow open wound.",
+    "o2": "Stage 3 is full-thickness loss, often with visible fat. Here the dermis is exposed and no fat shows.",
+    "o3": "Correct. Partial-thickness skin loss with exposed dermis is a stage 2 pressure injury.",
+    "o4": "A stage 1 injury is intact skin with nonblanchable redness. This skin is open."
+   },
+   "teaching_point": "Stage 2: partial thickness, exposed dermis, pink and moist bed or a serum-filled blister.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 28.3 Pressure Injury",
+     "detail": "Pressure injury stages (stage 1 nonblanchable erythema of intact skin; stage 2 partial thickness with exposed dermis; stage 3 full thickness; stage 4 exposed or palpable fascia, muscle, tendon, ligament, cartilage or bone; unstageable; deep tissue injury); prevention (repositioning, offloading heels with a pillow, no donut cushions); Braden Scale",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/28-3-pressure-injury"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0302",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Pressure injury stages",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN is collecting data on residents' skin to report to the RN. For each finding, select the pressure injury stage it matches.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Intact skin over the hip with a red area that does not blanch"
+     },
+     {
+      "id": "r2",
+      "text": "Intact blister over the heel filled with clear serum"
+     },
+     {
+      "id": "r3",
+      "text": "Full-thickness wound on the sacrum with visible fat but no muscle or bone"
+     },
+     {
+      "id": "r4",
+      "text": "Wound over the coccyx with bone that can be seen"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Stage 1"
+     },
+     {
+      "id": "c2",
+      "text": "Stage 2"
+     },
+     {
+      "id": "c3",
+      "text": "Stage 3"
+     },
+     {
+      "id": "c4",
+      "text": "Stage 4"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Stages move from intact red skin (stage 1) to exposed dermis or a serum blister (stage 2), visible fat (stage 3) and exposed fascia, muscle, tendon, ligament, cartilage or bone (stage 4).",
+   "rationale_by_option": {
+    "r1": "Intact skin with nonblanchable redness is stage 1.",
+    "r2": "A serum-filled blister is a stage 2 injury.",
+    "r3": "Full-thickness loss with visible fat, but no exposed fascia, muscle or bone, is stage 3.",
+    "r4": "Exposed or palpable bone makes the wound stage 4."
+   },
+   "teaching_point": "Stage by the deepest tissue you can see.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 28.3 Pressure Injury",
+     "detail": "Pressure injury stages (stage 1 nonblanchable erythema of intact skin; stage 2 partial thickness with exposed dermis; stage 3 full thickness; stage 4 exposed or palpable fascia, muscle, tendon, ligament, cartilage or bone; unstageable; deep tissue injury); prevention (repositioning, offloading heels with a pillow, no donut cushions); Braden Scale",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/28-3-pressure-injury"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0303",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Braden Scale",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's Braden Scale score has dropped from 19 on admission to 13 today. How should the LPN/VN interpret this change when reporting to the RN?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The client's risk for pressure injury has gone up"
+     },
+     {
+      "id": "o2",
+      "text": "The client's risk for pressure injury has gone down"
+     },
+     {
+      "id": "o3",
+      "text": "The client now has a pressure injury that needs staging"
+     },
+     {
+      "id": "o4",
+      "text": "The client no longer needs scheduled skin checks"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "On the Braden Scale, lower scores mean higher risk, so a falling score calls for stronger prevention measures.",
+   "rationale_by_option": {
+    "o1": "Correct. On the Braden Scale, a lower score means a higher risk for pressure injury.",
+    "o2": "The scale runs the other way: a lower score means a higher risk.",
+    "o3": "The Braden Scale predicts risk; it does not show that an injury is present.",
+    "o4": "Higher risk calls for more prevention, not less."
+   },
+   "teaching_point": "Braden: lower score, higher risk.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 10.5 Braden Scale",
+     "detail": "Braden subscales and risk bands (lower score, higher risk); prevention: turning and repositioning, elevating heels or heel protectors, pillows between the knees, moisture barrier, checking incontinence pads, head of bed and shear, avoiding massage of pressure points, protein",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/10-5-braden-scale/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 28.3 Pressure Injury",
+     "detail": "Pressure injury stages (stage 1 nonblanchable erythema of intact skin; stage 2 partial thickness with exposed dermis; stage 3 full thickness; stage 4 exposed or palpable fascia, muscle, tendon, ligament, cartilage or bone; unstageable; deep tissue injury); prevention (repositioning, offloading heels with a pillow, no donut cushions); Braden Scale",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/28-3-pressure-injury"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0304",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Pressure injury prevention",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A bedfast client is at high risk for pressure injury. Which measures should the LPN/VN include in the client's care?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Apply a moisture barrier after cleaning the skin of incontinence"
+     },
+     {
+      "id": "o2",
+      "text": "Place a pillow between the knees when the client is on the side"
+     },
+     {
+      "id": "o3",
+      "text": "Massage reddened areas over bony prominences"
+     },
+     {
+      "id": "o4",
+      "text": "Seat the client on a donut-shaped cushion in the chair"
+     },
+     {
+      "id": "o5",
+      "text": "Float the heels off the bed with a pillow under the calves"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Prevention offloads the heels, pads bony prominences and protects skin from moisture. Massage over pressure points and donut cushions do harm.",
+   "rationale_by_option": {
+    "o1": "Correct. A moisture barrier protects skin that is exposed to incontinence.",
+    "o2": "Correct. A pillow between the knees keeps bony prominences from pressing together.",
+    "o3": "Pressure points should not be massaged.",
+    "o4": "A donut cushion increases pressure on the sacral area and should not be used.",
+    "o5": "Correct. Offloading the heels with a pillow keeps pressure off them."
+   },
+   "teaching_point": "Offload, pad and keep skin dry. No massage, no donut.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 10.5 Braden Scale",
+     "detail": "Braden subscales and risk bands (lower score, higher risk); prevention: turning and repositioning, elevating heels or heel protectors, pillows between the knees, moisture barrier, checking incontinence pads, head of bed and shear, avoiding massage of pressure points, protein",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/10-5-braden-scale/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 28.3 Pressure Injury",
+     "detail": "Pressure injury stages (stage 1 nonblanchable erythema of intact skin; stage 2 partial thickness with exposed dermis; stage 3 full thickness; stage 4 exposed or palpable fascia, muscle, tendon, ligament, cartilage or bone; unstageable; deep tissue injury); prevention (repositioning, offloading heels with a pillow, no donut cushions); Braden Scale",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/28-3-pressure-injury"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0305",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Assigning repositioning",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN assigns repositioning of a resident at high risk for pressure injury to assistive personnel (AP). Which instruction is most appropriate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Skip turning while the resident is sleeping so rest is not interrupted during the night"
+     },
+     {
+      "id": "o2",
+      "text": "Turn the resident on the care plan schedule and tell me about any red area that does not fade"
+     },
+     {
+      "id": "o3",
+      "text": "Rub any reddened skin with lotion after each turn to bring blood flow back to the area"
+     },
+     {
+      "id": "o4",
+      "text": "Raise the head of the bed as high as it will go so the resident does not slide toward the foot of the bed"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Repositioning on a schedule is a routine task the AP can do. A clear instruction says what to do and what to report back.",
+   "rationale_by_option": {
+    "o1": "Repositioning continues through the night for a resident at high risk.",
+    "o2": "Correct. The instruction gives a schedule and tells the AP exactly what to report.",
+    "o3": "Pressure points should not be massaged.",
+    "o4": "Raising the head of the bed high increases shear."
+   },
+   "teaching_point": "Tell the AP what to do and what to report.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 10.5 Braden Scale",
+     "detail": "Braden subscales and risk bands (lower score, higher risk); prevention: turning and repositioning, elevating heels or heel protectors, pillows between the knees, moisture barrier, checking incontinence pads, head of bed and shear, avoiding massage of pressure points, protein",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/10-5-braden-scale/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 28.3 Pressure Injury",
+     "detail": "Pressure injury stages (stage 1 nonblanchable erythema of intact skin; stage 2 partial thickness with exposed dermis; stage 3 full thickness; stage 4 exposed or palpable fascia, muscle, tendon, ligament, cartilage or bone; unstageable; deep tissue injury); prevention (repositioning, offloading heels with a pillow, no donut cushions); Braden Scale",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/28-3-pressure-injury"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0306",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Gait belt",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN is walking with a client who is unsteady and wearing a gait belt. Where should the LPN/VN be?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Beside the client, holding the client's hand for balance"
+     },
+     {
+      "id": "o2",
+      "text": "To the side and slightly behind the client, holding the belt"
+     },
+     {
+      "id": "o3",
+      "text": "A few steps behind the client, ready to catch the client"
+     },
+     {
+      "id": "o4",
+      "text": "Directly in front of the client, walking backward and facing the client"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "With a gait belt, stand to the side and slightly behind the client with your fingertips up under the belt.",
+   "rationale_by_option": {
+    "o1": "Holding a hand gives far less control than holding the belt.",
+    "o2": "Correct. Standing to the side and slightly behind, with a hand under the belt, gives control if the client weakens.",
+    "o3": "From a few steps away, the LPN/VN cannot support the client.",
+    "o4": "Walking backward in front of the client blocks the client's path and gives no hold on the belt."
+   },
+   "teaching_point": "Side, slightly behind, hand under the belt.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Assistant (WisTech Open, 2023), section 8.5 Assisting With Ambulation",
+     "detail": "Gait belt use and standing to the side and slightly behind; nonskid footwear; dangling before standing; locking wheelchair brakes; cane on the stronger side; helping a falling client to the floor (do not catch, protect the head, do not move them, notify the nurse)",
+     "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/8-5-assisting-with-ambulation/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0307",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Cane",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching for a client with right leg weakness who is learning to use a cane. Which client statement shows understanding?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "I will use the cane only when I'm tired."
+     },
+     {
+      "id": "o2",
+      "text": "I will hold the cane in my left hand."
+     },
+     {
+      "id": "o3",
+      "text": "I will hold the cane in my right hand."
+     },
+     {
+      "id": "o4",
+      "text": "I will keep the cane behind me."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A cane is held on the client's stronger side.",
+   "rationale_by_option": {
+    "o1": "The cane is used whenever the client walks, not only when tired.",
+    "o2": "Correct. The cane goes on the stronger side, here the left.",
+    "o3": "The cane belongs on the stronger side, not the weak side.",
+    "o4": "The cane moves forward with the weak leg; trailing behind, it gives no support."
+   },
+   "teaching_point": "Cane on the strong side.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Assistant (WisTech Open, 2023), section 8.5 Assisting With Ambulation",
+     "detail": "Gait belt use and standing to the side and slightly behind; nonskid footwear; dangling before standing; locking wheelchair brakes; cane on the stronger side; helping a falling client to the floor (do not catch, protect the head, do not move them, notify the nurse)",
+     "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/8-5-assisting-with-ambulation/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0308",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Falls",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "While the LPN/VN walks with a client who wears a gait belt, the client says, \"My legs are giving out,\" and starts to fall. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Pull the client back up to standing and keep walking slowly to the chair"
+     },
+     {
+      "id": "o2",
+      "text": "Let go of the belt so the LPN/VN is not pulled down too"
+     },
+     {
+      "id": "o3",
+      "text": "Hold the belt and ease the client down to the floor, protecting the head"
+     },
+     {
+      "id": "o4",
+      "text": "Hold the client upright by the belt until another staff member arrives"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Do not try to catch a falling client. Guide the client to the floor, protect the head, leave the client there and notify the nurse in charge so the client can be checked before moving.",
+   "rationale_by_option": {
+    "o1": "A client whose legs gave out should not be pulled back up and walked.",
+    "o2": "Letting go leaves the client to fall without any control.",
+    "o3": "Correct. Easing the client to the floor while protecting the head limits injury to both people.",
+    "o4": "Trying to hold up a falling client can injure both the client and the LPN/VN."
+   },
+   "teaching_point": "Ease them down, protect the head, then get help.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Assistant (WisTech Open, 2023), section 8.5 Assisting With Ambulation",
+     "detail": "Gait belt use and standing to the side and slightly behind; nonskid footwear; dangling before standing; locking wheelchair brakes; cane on the stronger side; helping a falling client to the floor (do not catch, protect the head, do not move them, notify the nurse)",
+     "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/8-5-assisting-with-ambulation/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0309",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Safe ambulation",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client is getting out of bed for the first time after several days of bed rest. Which actions should the LPN/VN take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Apply a gait belt before the client stands"
+     },
+     {
+      "id": "o2",
+      "text": "Put nonskid footwear on the client"
+     },
+     {
+      "id": "o3",
+      "text": "Have the client sit on the side of the bed before standing"
+     },
+     {
+      "id": "o4",
+      "text": "Have the client walk barefoot to feel the floor"
+     },
+     {
+      "id": "o5",
+      "text": "Ask the client to stand up quickly to save energy"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Before a first walk, have the client dangle, put on nonskid footwear and use a gait belt.",
+   "rationale_by_option": {
+    "o1": "Correct. A gait belt lets the LPN/VN support the client.",
+    "o2": "Correct. Nonskid footwear helps prevent slipping.",
+    "o3": "Correct. Dangling first lets the client adjust before standing.",
+    "o4": "Bare feet slip more easily than nonskid footwear.",
+    "o5": "Standing quickly after bed rest is unsafe; the client should dangle first."
+   },
+   "teaching_point": "Dangle, nonskid shoes, gait belt.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Assistant (WisTech Open, 2023), section 8.5 Assisting With Ambulation",
+     "detail": "Gait belt use and standing to the side and slightly behind; nonskid footwear; dangling before standing; locking wheelchair brakes; cane on the stronger side; helping a falling client to the floor (do not catch, protect the head, do not move them, notify the nurse)",
+     "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/8-5-assisting-with-ambulation/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0310",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Transfers",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN is about to help a client move from the bed to a wheelchair. What should the LPN/VN do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Lock the wheelchair brakes on both sides"
+     },
+     {
+      "id": "o2",
+      "text": "Remove the client's nonskid socks first"
+     },
+     {
+      "id": "o3",
+      "text": "Raise the bed to its highest position"
+     },
+     {
+      "id": "o4",
+      "text": "Ask the client to stand up without any help"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Lock the wheelchair brakes before any transfer.",
+   "rationale_by_option": {
+    "o1": "Correct. Locked brakes keep the chair from rolling away during the transfer.",
+    "o2": "Nonskid footwear helps prevent slips and should stay on.",
+    "o3": "Raising the bed does not secure the chair; locking the brakes comes first.",
+    "o4": "The client should have help and a gait belt as needed, not stand alone."
+   },
+   "teaching_point": "Brakes on before every transfer.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Assistant (WisTech Open, 2023), section 8.5 Assisting With Ambulation",
+     "detail": "Gait belt use and standing to the side and slightly behind; nonskid footwear; dangling before standing; locking wheelchair brakes; cane on the stronger side; helping a falling client to the floor (do not catch, protect the head, do not move them, notify the nurse)",
+     "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/8-5-assisting-with-ambulation/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0311",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Enteral feeding",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN is preparing to give a prescribed intermittent feeding by gravity through a nasogastric tube. Which action is required before the feeding starts?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Flush the tube with air to clear it out before starting the feeding"
+     },
+     {
+      "id": "o2",
+      "text": "Skip the water flush so the client gets more calories"
+     },
+     {
+      "id": "o3",
+      "text": "Verify tube placement, including the marking at the nostril"
+     },
+     {
+      "id": "o4",
+      "text": "Lower the head of the bed flat so the feeding flows"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Check tube placement before every use of an enteral tube, and keep the head of the bed elevated.",
+   "rationale_by_option": {
+    "o1": "Air should not be put into the tube during a gravity feeding.",
+    "o2": "The tube is flushed with water before and after the feeding to keep it open.",
+    "o3": "Correct. Tube placement is checked before every use, including the external length at the insertion site.",
+    "o4": "The head of the bed stays elevated during and after the feeding to reduce aspiration risk."
+   },
+   "teaching_point": "Placement before every use.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.5 Checklist for NG Tube Enteral Feeding by Gravity With Irrigation",
+     "detail": "Verify the order; verify tube placement and measurement at the insertion site; flush with water before and after; do not let air enter the tube; slow or stop the feeding if not tolerated and report; keep the head of the bed at or above 30 degrees for at least one hour after the feeding",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-5-checklist-for-ng-tube-enteral-feeding-by-gravity-with-irrigation/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Check tube placement before every use; head of bed at 30-45 degrees unless contraindicated; withhold feedings and notify the provider for respiratory symptoms of possible aspiration; flushing; signs of feeding intolerance (bloating, nausea, vomiting, diarrhea, cramping)",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0312",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Enteral feeding",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces safety measures with assistive personnel (AP) caring for a client who receives intermittent tube feedings.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "During and after each feeding, keep the head of the bed at {s1}. If the client starts coughing or becomes short of breath during a feeding, {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "at least 30 degrees"
+      },
+      {
+       "id": "a2",
+       "text": "flat"
+      },
+      {
+       "id": "a3",
+       "text": "any height the client likes"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "stop the feeding and tell the nurse right away"
+      },
+      {
+       "id": "b2",
+       "text": "speed up the feeding to finish it sooner"
+      },
+      {
+       "id": "b3",
+       "text": "lay the client flat and continue the feeding"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Keep the head of the bed at 30 degrees or higher with tube feedings, and stop the feeding and report if respiratory symptoms appear.",
+   "rationale_by_option": {
+    "a1": "Correct. Both skills sources keep the head of the bed at 30 degrees or higher for feedings unless it is contraindicated.",
+    "a2": "Lying flat raises the risk of aspiration.",
+    "a3": "The head of the bed is kept elevated for feedings, not set by preference.",
+    "b1": "Correct. Respiratory symptoms may mean aspiration, so the feeding is held and the nurse is notified.",
+    "b2": "A faster rate does not help a client who may be aspirating.",
+    "b3": "Lying flat makes aspiration more likely."
+   },
+   "teaching_point": "Head up for feedings. Cough or dyspnea: stop and report.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.5 Checklist for NG Tube Enteral Feeding by Gravity With Irrigation",
+     "detail": "Verify the order; verify tube placement and measurement at the insertion site; flush with water before and after; do not let air enter the tube; slow or stop the feeding if not tolerated and report; keep the head of the bed at or above 30 degrees for at least one hour after the feeding",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-5-checklist-for-ng-tube-enteral-feeding-by-gravity-with-irrigation/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Check tube placement before every use; head of bed at 30-45 degrees unless contraindicated; withhold feedings and notify the provider for respiratory symptoms of possible aspiration; flushing; signs of feeding intolerance (bloating, nausea, vomiting, diarrhea, cramping)",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "30 degrees",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0313",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Enteral feeding",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "During a gravity tube feeding, a client reports nausea, and the client's abdomen looks distended. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Have the client lie flat until the nausea passes"
+     },
+     {
+      "id": "o2",
+      "text": "Raise the bag higher so the feeding finishes faster"
+     },
+     {
+      "id": "o3",
+      "text": "Stop the feeding and report the findings to the RN"
+     },
+     {
+      "id": "o4",
+      "text": "Continue the feeding and recheck at the next feeding"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Nausea and bloating are signs of feeding intolerance. Stop or slow the feeding and report.",
+   "rationale_by_option": {
+    "o1": "Lying flat raises aspiration risk, especially with nausea.",
+    "o2": "Raising the bag speeds the flow, which does not help a client who is not tolerating the feeding.",
+    "o3": "Correct. A feeding that is not tolerated is slowed or stopped, and the findings are documented and reported.",
+    "o4": "Nausea and distension are signs of intolerance that need action now."
+   },
+   "teaching_point": "Intolerance: stop, then report.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.5 Checklist for NG Tube Enteral Feeding by Gravity With Irrigation",
+     "detail": "Verify the order; verify tube placement and measurement at the insertion site; flush with water before and after; do not let air enter the tube; slow or stop the feeding if not tolerated and report; keep the head of the bed at or above 30 degrees for at least one hour after the feeding",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-5-checklist-for-ng-tube-enteral-feeding-by-gravity-with-irrigation/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Check tube placement before every use; head of bed at 30-45 degrees unless contraindicated; withhold feedings and notify the provider for respiratory symptoms of possible aspiration; flushing; signs of feeding intolerance (bloating, nausea, vomiting, diarrhea, cramping)",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0314",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Enteral feeding",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which actions by the LPN/VN are appropriate when giving an intermittent feeding by gravity through a nasogastric tube?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Lower the head of the bed flat once the feeding ends"
+     },
+     {
+      "id": "o2",
+      "text": "Skip the placement check if the tube was checked yesterday"
+     },
+     {
+      "id": "o3",
+      "text": "Flush the tube with water before and after the feeding"
+     },
+     {
+      "id": "o4",
+      "text": "Verify the prescription for the formula and amount"
+     },
+     {
+      "id": "o5",
+      "text": "Keep air from entering the tube"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "A safe gravity feeding checks the order and placement, keeps air out, flushes with water and keeps the head of the bed up.",
+   "rationale_by_option": {
+    "o1": "The head of the bed stays elevated after the feeding, not lowered flat.",
+    "o2": "Placement is checked before every use.",
+    "o3": "Correct. A water flush before and after keeps the tube open.",
+    "o4": "Correct. The feeding is checked against the prescription first.",
+    "o5": "Correct. Air should not enter the tube during the feeding."
+   },
+   "teaching_point": "Order, placement, flush, no air, head up.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.5 Checklist for NG Tube Enteral Feeding by Gravity With Irrigation",
+     "detail": "Verify the order; verify tube placement and measurement at the insertion site; flush with water before and after; do not let air enter the tube; slow or stop the feeding if not tolerated and report; keep the head of the bed at or above 30 degrees for at least one hour after the feeding",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-5-checklist-for-ng-tube-enteral-feeding-by-gravity-with-irrigation/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Check tube placement before every use; head of bed at 30-45 degrees unless contraindicated; withhold feedings and notify the provider for respiratory symptoms of possible aspiration; flushing; signs of feeding intolerance (bloating, nausea, vomiting, diarrhea, cramping)",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0315",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Indwelling catheter",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The LPN/VN checks the indwelling urinary catheter of a client. Which findings show the drainage system is set up correctly?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The tubing has no kinks"
+     },
+     {
+      "id": "o2",
+      "text": "The drainage bag rests on the client's lap in the wheelchair"
+     },
+     {
+      "id": "o3",
+      "text": "The drainage bag hangs below the level of the bladder"
+     },
+     {
+      "id": "o4",
+      "text": "The tubing is looped tightly under the client's thigh"
+     },
+     {
+      "id": "o5",
+      "text": "The drainage bag is off the floor"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Keep the bag below the bladder and off the floor, with the tubing free of kinks.",
+   "rationale_by_option": {
+    "o1": "Correct. Kink-free tubing lets urine drain.",
+    "o2": "On the lap, the bag is above the bladder.",
+    "o3": "Correct. Below the bladder lets urine drain and keeps it from flowing back.",
+    "o4": "Tubing pinned under the thigh can kink and block drainage.",
+    "o5": "Correct. The bag is kept off the floor."
+   },
+   "teaching_point": "Bag low, off the floor, no kinks.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 21.2 Basic Concepts",
+     "detail": "Indwelling catheter care: drainage bag below the level of the bladder and off the floor, tubing free of kinks; preference for intermittent catheterization when feasible",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/21-2-basic-concepts/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0316",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Constipation",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching for a client with constipation. Which client statements show understanding?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "I'll add more fiber, like fruits and vegetables."
+     },
+     {
+      "id": "o2",
+      "text": "I'll drink more fluids during the day."
+     },
+     {
+      "id": "o3",
+      "text": "I'll try to walk more each day."
+     },
+     {
+      "id": "o4",
+      "text": "I'll cut back on water so my stools stay firm."
+     },
+     {
+      "id": "o5",
+      "text": "I'll go to the bathroom when I feel the urge."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Fluids, fiber, activity and answering the urge are the basics of preventing constipation.",
+   "rationale_by_option": {
+    "o1": "Correct. Fiber helps prevent constipation.",
+    "o2": "Correct. More fluid helps soften stool.",
+    "o3": "Correct. Physical activity helps bowel function.",
+    "o4": "Less fluid makes stools harder, not easier to pass.",
+    "o5": "Correct. Ignoring the urge makes constipation worse."
+   },
+   "teaching_point": "Fluids, fiber, activity, don't ignore the urge.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 16.9 Applying the Nursing Process",
+     "detail": "Constipation (fluids, fiber, activity, a regular routine, not ignoring the urge); diarrhea (fluids, skin protection); urinary incontinence (timed voiding, pelvic floor exercises, skin care); urinary retention signs; reporting absent bowel sounds or signs of obstruction",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/16-9-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0317",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary incontinence",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A resident has urge incontinence. Which measure can the LPN/VN contribute to the plan of care?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A timed voiding schedule with help to the bathroom"
+     },
+     {
+      "id": "o2",
+      "text": "Keeping the resident in an adult brief all day"
+     },
+     {
+      "id": "o3",
+      "text": "An indwelling catheter so the resident stays dry"
+     },
+     {
+      "id": "o4",
+      "text": "Limiting all fluids from breakfast time until bedtime each day"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Timed voiding, pelvic floor exercises and skin care are the core measures for urinary incontinence.",
+   "rationale_by_option": {
+    "o1": "Correct. Timed voiding is a standard measure for incontinence.",
+    "o2": "A brief alone does nothing to restore continence and keeps skin wet.",
+    "o3": "Intermittent catheterization is preferred when feasible; an indwelling catheter is not used for convenience.",
+    "o4": "Restricting fluids can lead to constipation; fluids are encouraged."
+   },
+   "teaching_point": "Incontinence: timed voiding and skin care.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 16.9 Applying the Nursing Process",
+     "detail": "Constipation (fluids, fiber, activity, a regular routine, not ignoring the urge); diarrhea (fluids, skin protection); urinary incontinence (timed voiding, pelvic floor exercises, skin care); urinary retention signs; reporting absent bowel sounds or signs of obstruction",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/16-9-applying-the-nursing-process/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 21.2 Basic Concepts",
+     "detail": "Indwelling catheter care: drainage bag below the level of the bladder and off the floor, tubing free of kinks; preference for intermittent catheterization when feasible",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/21-2-basic-concepts/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0318",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary retention",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN is collecting data on a client at risk for urinary retention. Which 2 findings should the LPN/VN report as possible signs of retention?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Pale yellow urine"
+     },
+     {
+      "id": "o2",
+      "text": "Soft, flat lower abdomen"
+     },
+     {
+      "id": "o3",
+      "text": "Voiding a usual amount on schedule"
+     },
+     {
+      "id": "o4",
+      "text": "Dribbling of urine"
+     },
+     {
+      "id": "o5",
+      "text": "Urine output that matches intake"
+     },
+     {
+      "id": "o6",
+      "text": "Distended lower abdomen"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Distension, dribbling and frequent small voids are signs of urinary retention.",
+   "rationale_by_option": {
+    "o1": "Urine color does not show whether the bladder empties.",
+    "o2": "A soft, flat abdomen does not suggest a full bladder.",
+    "o3": "Usual voiding does not suggest retention.",
+    "o4": "Correct. Dribbling can mean the bladder is not emptying.",
+    "o5": "Output that keeps pace with intake does not suggest retention.",
+    "o6": "Correct. Bladder distension is a sign of retention."
+   },
+   "teaching_point": "Retention: distension, dribbling, small frequent voids.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 16.9 Applying the Nursing Process",
+     "detail": "Constipation (fluids, fiber, activity, a regular routine, not ignoring the urge); diarrhea (fluids, skin protection); urinary incontinence (timed voiding, pelvic floor exercises, skin care); urinary retention signs; reporting absent bowel sounds or signs of obstruction",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/16-9-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0319",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Diarrhea",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A resident has frequent loose stools. Which action by the LPN/VN best protects the resident's skin?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Wash the area with hot water and scrub off all residue"
+     },
+     {
+      "id": "o2",
+      "text": "Leave the soiled brief on until the next scheduled rounds"
+     },
+     {
+      "id": "o3",
+      "text": "Limit the resident's fluids so that the stools become less frequent and less loose"
+     },
+     {
+      "id": "o4",
+      "text": "Clean the skin gently after each stool and apply a skin protectant"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "With diarrhea, keep the skin clean and protected, and keep up fluids.",
+   "rationale_by_option": {
+    "o1": "Hot water should be avoided, and scrubbing injures fragile skin.",
+    "o2": "Stool left on the skin damages it.",
+    "o3": "A client with diarrhea needs fluids.",
+    "o4": "Correct. Prompt cleaning and a skin protectant guard against moisture damage."
+   },
+   "teaching_point": "Clean promptly, protect the skin, keep up fluids.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 16.9 Applying the Nursing Process",
+     "detail": "Constipation (fluids, fiber, activity, a regular routine, not ignoring the urge); diarrhea (fluids, skin protection); urinary incontinence (timed voiding, pelvic floor exercises, skin care); urinary retention signs; reporting absent bowel sounds or signs of obstruction",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/16-9-applying-the-nursing-process/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 10.5 Braden Scale",
+     "detail": "Braden subscales and risk bands (lower score, higher risk); prevention: turning and repositioning, elevating heels or heel protectors, pillows between the knees, moisture barrier, checking incontinence pads, head of bed and shear, avoiding massage of pressure points, protein",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/10-5-braden-scale/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0320",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Ostomy care",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN changes the pouch of a client with a colostomy and looks at the stoma. For each finding, select whether it is expected or should be reported to the RN.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Moist, pink stoma"
+     },
+     {
+      "id": "r2",
+      "text": "Moist, dark red stoma"
+     },
+     {
+      "id": "r3",
+      "text": "Purple stoma"
+     },
+     {
+      "id": "r4",
+      "text": "Pale, dry stoma"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Report to the RN"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "A healthy stoma is moist and pink to dark red. Pale, dry, bluish, purple or black is reported.",
+   "rationale_by_option": {
+    "r1": "A healthy stoma is moist and pink to dark red.",
+    "r2": "Dark red and moist is within the healthy range.",
+    "r3": "A bluish or purple stoma is a change that is reported.",
+    "r4": "A pale or dry stoma is a change that is reported."
+   },
+   "teaching_point": "Moist and pink to red is healthy.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 19.7 Ostomy Care",
+     "detail": "Healthy stoma (moist, dark red or pink) and stoma changes to report; emptying the pouch; sizing the wafer to fit snugly without constricting; cleaning with warm water and mild soap; output of ileostomies versus colostomies; foods that cause odor",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/19-7-ostomy-care"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0321",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Ostomy care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces ostomy care teaching. Which client statements show understanding?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "I'll clean the skin around the stoma with rubbing alcohol."
+     },
+     {
+      "id": "o2",
+      "text": "I'll clean around the stoma with warm water and mild soap."
+     },
+     {
+      "id": "o3",
+      "text": "I'll cut the opening much bigger than my stoma."
+     },
+     {
+      "id": "o4",
+      "text": "I'll size the wafer to fit snugly without squeezing the stoma."
+     },
+     {
+      "id": "o5",
+      "text": "I'll empty the pouch before it gets too full."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Fit the wafer snugly without constricting, clean gently, and empty the pouch before it is too full.",
+   "rationale_by_option": {
+    "o1": "Alcohol and harsh products should not be used on the skin.",
+    "o2": "Correct. Warm water and mild soap are recommended.",
+    "o3": "A large opening leaves skin exposed to output.",
+    "o4": "Correct. A snug fit that does not constrict protects the skin.",
+    "o5": "Correct. The pouch is emptied before it gets too full."
+   },
+   "teaching_point": "Snug wafer, gentle cleaning, empty early.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 19.7 Ostomy Care",
+     "detail": "Healthy stoma (moist, dark red or pink) and stoma changes to report; emptying the pouch; sizing the wafer to fit snugly without constricting; cleaning with warm water and mild soap; output of ileostomies versus colostomies; foods that cause odor",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/19-7-ostomy-care"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0322",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Ostomy care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with a new ileostomy asks what the output will be like. Which response by the LPN/VN reinforces the teaching?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "There will be no output until you start eating solid food again."
+     },
+     {
+      "id": "o2",
+      "text": "It will be firm and formed, just like a usual bowel movement at home."
+     },
+     {
+      "id": "o3",
+      "text": "It will be liquid to soft, since it comes from the small intestine."
+     },
+     {
+      "id": "o4",
+      "text": "It will come out once a day, at about the same time each day."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Output from an ileostomy is liquid; output gets more formed the farther along the colon a stoma is.",
+   "rationale_by_option": {
+    "o1": "Output does not wait for solid food.",
+    "o2": "Formed stool comes from a colostomy lower in the colon.",
+    "o3": "Correct. Ileostomy output is watery because it leaves the small intestine.",
+    "o4": "Regular timed output, managed by irrigation, fits a colostomy lower in the colon, not an ileostomy."
+   },
+   "teaching_point": "Ileostomy output is liquid.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 19.7 Ostomy Care",
+     "detail": "Healthy stoma (moist, dark red or pink) and stoma changes to report; emptying the pouch; sizing the wafer to fit snugly without constricting; cleaning with warm water and mild soap; output of ileostomies versus colostomies; foods that cause odor",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/19-7-ostomy-care"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0323",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Rest and sleep",
+   "subtopic": "Promoting sleep",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A hospitalized client reports trouble sleeping. Which measures can the LPN/VN use?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Encourage long naps during the day"
+     },
+     {
+      "id": "o2",
+      "text": "Support the client's usual bedtime routine"
+     },
+     {
+      "id": "o3",
+      "text": "Cluster care so the client gets longer stretches of sleep"
+     },
+     {
+      "id": "o4",
+      "text": "Leave the television on all night"
+     },
+     {
+      "id": "o5",
+      "text": "Keep the room dark and quiet at night"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Sleep is helped by a dark, quiet room, a routine, clustered care and less daytime sleep.",
+   "rationale_by_option": {
+    "o1": "Daytime sleep should be limited to help night sleep.",
+    "o2": "Correct. A familiar routine helps sleep.",
+    "o3": "Correct. Clustering care protects longer periods of sleep.",
+    "o4": "Electronics and noise interfere with sleep.",
+    "o5": "Correct. Light and noise interfere with sleep."
+   },
+   "teaching_point": "Dark, quiet, routine, clustered care.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 12.3 Applying the Nursing Process (sleep and rest)",
+     "detail": "Bedtime routines; adjusting light, noise and temperature; limiting electronics and daytime sleep; avoiding foods and drinks that interfere with sleep; clustering care to protect sleep; fall precautions with sleep medications",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/12-3-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0324",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Rest and sleep",
+   "subtopic": "Sleep medication safety",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A resident received a prescribed sleep medication at bedtime. Which action is most important?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Turn off every light, including the night light"
+     },
+     {
+      "id": "o2",
+      "text": "Tell the resident to walk to the bathroom alone at night"
+     },
+     {
+      "id": "o3",
+      "text": "Keep the call light in reach and follow fall precautions"
+     },
+     {
+      "id": "o4",
+      "text": "Give a second dose if the resident is still awake"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Clients who take sleep medications need fall precautions.",
+   "rationale_by_option": {
+    "o1": "A dark room helps sleep, but a resident who may get up at night needs safe lighting and fall precautions.",
+    "o2": "Walking alone after a sleep medication raises fall risk.",
+    "o3": "Correct. Sleep medications raise the risk of falls, so fall precautions are used.",
+    "o4": "Medications are given only as prescribed."
+   },
+   "teaching_point": "Sleep medication means fall precautions.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 12.3 Applying the Nursing Process (sleep and rest)",
+     "detail": "Bedtime routines; adjusting light, noise and temperature; limiting electronics and daytime sleep; avoiding foods and drinks that interfere with sleep; clustering care to protect sleep; fall precautions with sleep medications",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/12-3-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0325",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Comfort",
+   "subtopic": "Nonpharmacological measures",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A client reports mild pain and asks for something besides medication. Which 2 measures can the LPN/VN offer?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keeping the room bright and noisy"
+     },
+     {
+      "id": "o2",
+      "text": "Music or another distraction"
+     },
+     {
+      "id": "o3",
+      "text": "Skipping meals until the pain eases"
+     },
+     {
+      "id": "o4",
+      "text": "Staying in one position without moving"
+     },
+     {
+      "id": "o5",
+      "text": "A warm or cold pack as allowed in the plan of care"
+     },
+     {
+      "id": "o6",
+      "text": "Telling the client to wait for the next dose"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Nonpharmacological measures include heat and cold, massage, relaxation, guided imagery, music and distraction. Check the response afterward.",
+   "rationale_by_option": {
+    "o1": "A bright, noisy room works against relaxation.",
+    "o2": "Correct. Music and distraction are nonpharmacological comfort measures.",
+    "o3": "Skipping meals is not a comfort measure.",
+    "o4": "Staying still is not a listed comfort measure and can add stiffness.",
+    "o5": "Correct. Heat and cold are nonpharmacological comfort measures when allowed.",
+    "o6": "The client asked for a nondrug measure, and several can be offered now."
+   },
+   "teaching_point": "Offer heat or cold, music, distraction, relaxation.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 11.5 Applying the Nursing Process (comfort)",
+     "detail": "Nonpharmacological comfort measures (heat and cold, massage, relaxation, guided imagery, music, distraction); reassessing pain after an intervention; opioid side effects (oversedation, respiratory depression, constipation, nausea and vomiting, urinary retention, pruritus); withholding an opioid when the respiratory rate is less than 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/11-5-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0326",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Comfort",
+   "subtopic": "Opioid side effects",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client receives a prescribed opioid for pain. For which side effects should the LPN/VN monitor?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Itching"
+     },
+     {
+      "id": "o2",
+      "text": "Increased energy"
+     },
+     {
+      "id": "o3",
+      "text": "Urinary retention"
+     },
+     {
+      "id": "o4",
+      "text": "Oversedation"
+     },
+     {
+      "id": "o5",
+      "text": "Diarrhea"
+     },
+     {
+      "id": "o6",
+      "text": "Constipation"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Opioid side effects include oversedation, respiratory depression, constipation, nausea and vomiting, urinary retention and itching.",
+   "rationale_by_option": {
+    "o1": "Correct. Itching (pruritus) is an opioid side effect.",
+    "o2": "Opioids cause sedation, not increased energy.",
+    "o3": "Correct. Opioids can cause urinary retention.",
+    "o4": "Correct. Oversedation can come before respiratory depression.",
+    "o5": "Opioids cause constipation, not diarrhea.",
+    "o6": "Correct. Constipation is a common opioid side effect."
+   },
+   "teaching_point": "Opioids: sedation, breathing, bowels, bladder, itching.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 11.5 Applying the Nursing Process (comfort)",
+     "detail": "Nonpharmacological comfort measures (heat and cold, massage, relaxation, guided imagery, music, distraction); reassessing pain after an intervention; opioid side effects (oversedation, respiratory depression, constipation, nausea and vomiting, urinary retention, pruritus); withholding an opioid when the respiratory rate is less than 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/11-5-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0327",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Comfort",
+   "subtopic": "Opioid safety",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Before giving a prescribed opioid for pain, the LPN/VN finds the client hard to arouse, with a respiratory rate of 9/min. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Withhold the dose and report to the RN right away"
+     },
+     {
+      "id": "o2",
+      "text": "Document the finding and give the next dose as scheduled"
+     },
+     {
+      "id": "o3",
+      "text": "Give the dose because the client reported pain"
+     },
+     {
+      "id": "o4",
+      "text": "Give half the dose and recheck the client in an hour"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Withhold an opioid when the respiratory rate is less than 12 breaths/minute and report right away; a rate this low signals respiratory depression.",
+   "rationale_by_option": {
+    "o1": "Correct. Oversedation with a slow respiratory rate means the dose is held and the finding reported now.",
+    "o2": "This finding needs to be reported now, not only documented.",
+    "o3": "Giving an opioid now could worsen respiratory depression.",
+    "o4": "Changing the dose is not within the prescription, and any opioid now could worsen breathing."
+   },
+   "teaching_point": "Hard to arouse with slow breathing: hold and report.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 11.5 Applying the Nursing Process (comfort)",
+     "detail": "Nonpharmacological comfort measures (heat and cold, massage, relaxation, guided imagery, music, distraction); reassessing pain after an intervention; opioid side effects (oversedation, respiratory depression, constipation, nausea and vomiting, urinary retention, pruritus); withholding an opioid when the respiratory rate is less than 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/11-5-applying-the-nursing-process/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "12 breaths",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0328",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Oxygenation",
+   "subtopic": "Oxygen safety",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client uses oxygen by nasal cannula. Which actions by the LPN/VN are appropriate?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tape the tubing tightly over the ears so it stays in place"
+     },
+     {
+      "id": "o2",
+      "text": "Turn up the flow when the client says breathing feels harder"
+     },
+     {
+      "id": "o3",
+      "text": "Check the skin on the nose and above the ears where the tubing rests"
+     },
+     {
+      "id": "o4",
+      "text": "Remind the client and visitors that no one may smoke near the oxygen"
+     },
+     {
+      "id": "o5",
+      "text": "Leave the cannula off for the rest of the day after meals"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 2,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Oxygen safety means no smoking, regular skin checks under the tubing and the prescribed flow.",
+   "rationale_by_option": {
+    "o1": "Tight tubing over the ears adds pressure where skin already breaks down.",
+    "o2": "Oxygen is given at the prescribed flow; more trouble breathing is reported.",
+    "o3": "Correct. The tubing can break down the skin on the nose and over the ears.",
+    "o4": "Correct. Smoking is not allowed near oxygen.",
+    "o5": "Oxygen is used as prescribed, not stopped for the day."
+   },
+   "teaching_point": "No smoking, check the skin under the tubing, prescribed flow.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 11.3 Oxygenation Equipment",
+     "detail": "Nasal cannula, simple mask, non-rebreather mask (reservoir bag inflated before use and never fully deflated) and Venturi mask; humidification; no smoking near oxygen; tubing pressure on the nose and ears",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/11-3-oxygenation-equipment/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0329",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Oxygenation",
+   "subtopic": "Non-rebreather mask",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client wears a non-rebreather mask. The LPN/VN sees the reservoir bag collapse completely each time the client breathes in. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Take the mask off until the reservoir bag fills back up on its own"
+     },
+     {
+      "id": "o2",
+      "text": "Check that the oxygen is connected and flowing, then report to the RN"
+     },
+     {
+      "id": "o3",
+      "text": "Switch the client to a nasal cannula so the reservoir bag is no longer needed"
+     },
+     {
+      "id": "o4",
+      "text": "Leave it, since a flat bag means the client is breathing well"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The reservoir bag of a non-rebreather mask stays inflated; a bag that fully deflates needs prompt checking and reporting.",
+   "rationale_by_option": {
+    "o1": "Removing the mask takes away the client's oxygen.",
+    "o2": "Correct. The reservoir bag should never fully deflate, so the LPN/VN checks the oxygen source and reports.",
+    "o3": "Changing the device needs a prescription.",
+    "o4": "A fully deflated bag is a problem, not a good sign."
+   },
+   "teaching_point": "A non-rebreather bag should never go flat.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 11.3 Oxygenation Equipment",
+     "detail": "Nasal cannula, simple mask, non-rebreather mask (reservoir bag inflated before use and never fully deflated) and Venturi mask; humidification; no smoking near oxygen; tubing pressure on the nose and ears",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/11-3-oxygenation-equipment/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0330",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Respiratory",
+   "subtopic": "COPD",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which findings in a client with chronic obstructive pulmonary disease (COPD) should the LPN/VN report as possible signs of an exacerbation?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Usual activity tolerance during morning care"
+     },
+     {
+      "id": "o2",
+      "text": "Sputum that has changed to yellow-green and thick"
+     },
+     {
+      "id": "o3",
+      "text": "More sputum than usual"
+     },
+     {
+      "id": "o4",
+      "text": "More shortness of breath than usual"
+     },
+     {
+      "id": "o5",
+      "text": "Sleeping well on the usual number of pillows"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "An acute COPD exacerbation usually brings more dyspnea, more sputum and purulent sputum.",
+   "rationale_by_option": {
+    "o1": "Usual activity tolerance does not suggest a change.",
+    "o2": "Correct. Purulent sputum is a sign of an exacerbation.",
+    "o3": "Correct. Increased sputum volume is a sign of an exacerbation.",
+    "o4": "Correct. Increased dyspnea is a sign of an acute exacerbation.",
+    "o5": "Usual sleep does not suggest a change."
+   },
+   "teaching_point": "COPD flare: more dyspnea, more sputum, purulent sputum.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 11.5 Disorders of the Lower Respiratory System: Chronic Obstructive Pulmonary Disease",
+     "detail": "Tripod positioning and pursed lip breathing as signs of distress; SpO2 targets set with respiratory therapy and the provider; signs of elevated CO2 after oxygen is started; energy conservation (activity pacing); high-calorie foods; acute exacerbation signs (more dyspnea, more sputum, purulent sputum); influenza and pneumococcal vaccines; smoking cessation",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/11-5-disorders-of-the-lower-respiratory-system-chronic-obstructive-pulmonary-disease"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0331",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Respiratory",
+   "subtopic": "COPD",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with COPD becomes short of breath during morning care. Which measure should the LPN/VN use?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Pace the care, with rest periods between activities"
+     },
+     {
+      "id": "o2",
+      "text": "Finish all the care at once so the client can rest after"
+     },
+     {
+      "id": "o3",
+      "text": "Have the client lie flat in bed between activities"
+     },
+     {
+      "id": "o4",
+      "text": "Offer low-calorie meals so the client feels less full"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Energy conservation, such as activity pacing, helps clients with COPD.",
+   "rationale_by_option": {
+    "o1": "Correct. Activity pacing is an energy conservation strategy for COPD.",
+    "o2": "Doing everything at once uses up the client's energy.",
+    "o3": "Lying flat is not an energy conservation strategy; pacing activity is.",
+    "o4": "High-calorie foods are a good choice when dyspnea makes eating hard."
+   },
+   "teaching_point": "Pace the care.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 11.5 Disorders of the Lower Respiratory System: Chronic Obstructive Pulmonary Disease",
+     "detail": "Tripod positioning and pursed lip breathing as signs of distress; SpO2 targets set with respiratory therapy and the provider; signs of elevated CO2 after oxygen is started; energy conservation (activity pacing); high-calorie foods; acute exacerbation signs (more dyspnea, more sputum, purulent sputum); influenza and pneumococcal vaccines; smoking cessation",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/11-5-disorders-of-the-lower-respiratory-system-chronic-obstructive-pulmonary-disease"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0332",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Cardiovascular",
+   "subtopic": "Heart failure",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces daily weight teaching for a client with heart failure. Which statement shows understanding?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "I'll weigh myself every morning after I urinate, in the same clothes."
+     },
+     {
+      "id": "o2",
+      "text": "I'll weigh myself after breakfast with my shoes on."
+     },
+     {
+      "id": "o3",
+      "text": "I'll weigh myself once a week on the same day."
+     },
+     {
+      "id": "o4",
+      "text": "I'll weigh myself whenever I remember to do it at some point during the day."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Daily weights track fluid. Weigh in the morning after voiding, in the same clothes.",
+   "rationale_by_option": {
+    "o1": "Correct. Weighing in the morning after voiding, in the same clothes, gives weights that can be compared.",
+    "o2": "Food and shoes add weight that is not fluid.",
+    "o3": "Heart failure calls for daily weights.",
+    "o4": "Weights at different times of day are hard to compare."
+   },
+   "teaching_point": "Same time, after voiding, same clothes, every day.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 12.3 Heart Failure",
+     "detail": "Clinical manifestations (dyspnea, orthopnea, crackles, edema, fatigue, weight gain); weighing after the client voids in the morning in the same garments; daily weights and intake and output with diuretics; sodium restriction; high Fowler position to relieve dyspnea",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/12-3-heart-failure"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0333",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Cardiovascular",
+   "subtopic": "Heart failure",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN collects data on a client with heart failure in a long-term care facility. For each finding, select whether it requires follow-up with the RN.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Weight 2 kg higher than 3 days ago"
+     },
+     {
+      "id": "r2",
+      "text": "New crackles in both lung bases"
+     },
+     {
+      "id": "r3",
+      "text": "Now sleeps upright in a recliner to breathe"
+     },
+     {
+      "id": "r4",
+      "text": "Lungs clear and weight unchanged from yesterday"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Requires follow-up"
+     },
+     {
+      "id": "c2",
+      "text": "Does not require follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Weight gain, crackles and orthopnea are signs of worsening heart failure and are reported. Changes from the last data collection matter most.",
+   "rationale_by_option": {
+    "r1": "A rapid weight gain suggests fluid retention.",
+    "r2": "Crackles in the bases can mean fluid backing up into the lungs.",
+    "r3": "Needing to sleep upright (orthopnea) is a sign of worsening heart failure.",
+    "r4": "Clear lungs and a stable weight do not suggest a change."
+   },
+   "teaching_point": "Weight up, crackles, orthopnea: report.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 12.3 Heart Failure",
+     "detail": "Clinical manifestations (dyspnea, orthopnea, crackles, edema, fatigue, weight gain); weighing after the client voids in the morning in the same garments; daily weights and intake and output with diuretics; sodium restriction; high Fowler position to relieve dyspnea",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/12-3-heart-failure"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia signs (thirst, dry mucous membranes, poor skin turgor, oliguria, dark concentrated urine, tachycardia, hypotension); hypervolemia signs (weight gain, pitting edema, crackles, bounding pulses, JVD, hypertension, dyspnea); daily weights and intake and output; urine output of at least 30 mL/h",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0334",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Cardiovascular",
+   "subtopic": "Heart failure",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with heart failure is short of breath at rest. Which position should the LPN/VN help the client into while reporting to the RN?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Supine with legs raised"
+     },
+     {
+      "id": "o2",
+      "text": "Prone position"
+     },
+     {
+      "id": "o3",
+      "text": "Trendelenburg position"
+     },
+     {
+      "id": "o4",
+      "text": "High Fowler position"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Putting the client in high Fowler position eases dyspnea in heart failure.",
+   "rationale_by_option": {
+    "o1": "High Fowler, not this position, is used to ease dyspnea in heart failure.",
+    "o2": "High Fowler, not prone, is used to ease dyspnea in heart failure.",
+    "o3": "High Fowler, not a head-down position, is used to ease dyspnea in heart failure.",
+    "o4": "Correct. High Fowler position eases dyspnea."
+   },
+   "teaching_point": "Dyspnea in heart failure: high Fowler.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 12.3 Heart Failure",
+     "detail": "Clinical manifestations (dyspnea, orthopnea, crackles, edema, fatigue, weight gain); weighing after the client voids in the morning in the same garments; daily weights and intake and output with diuretics; sodium restriction; high Fowler position to relieve dyspnea",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/12-3-heart-failure"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0335",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Fluids",
+   "subtopic": "Fluid volume deficit",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A client has had vomiting for 2 days. Which 2 findings should the LPN/VN recognize as signs of fluid volume deficit?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Crackles in both lungs"
+     },
+     {
+      "id": "o2",
+      "text": "Dark, concentrated urine"
+     },
+     {
+      "id": "o3",
+      "text": "Bounding pulses"
+     },
+     {
+      "id": "o4",
+      "text": "Pitting edema of the ankles"
+     },
+     {
+      "id": "o5",
+      "text": "Weight gain since yesterday"
+     },
+     {
+      "id": "o6",
+      "text": "Dry mucous membranes"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Hypovolemia shows as thirst, dry mucous membranes, poor turgor, low or concentrated urine output, tachycardia and hypotension.",
+   "rationale_by_option": {
+    "o1": "Crackles point to fluid excess.",
+    "o2": "Correct. Dark, concentrated urine is a sign of hypovolemia.",
+    "o3": "Bounding pulses point to fluid excess.",
+    "o4": "Pitting edema points to fluid excess.",
+    "o5": "Weight gain points to fluid excess; a deficit causes weight loss.",
+    "o6": "Correct. Dry mucous membranes are a sign of hypovolemia."
+   },
+   "teaching_point": "Deficit: dry, dark and fast. Excess: wet, heavy and bounding.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia signs (thirst, dry mucous membranes, poor skin turgor, oliguria, dark concentrated urine, tachycardia, hypotension); hypervolemia signs (weight gain, pitting edema, crackles, bounding pulses, JVD, hypertension, dyspnea); daily weights and intake and output; urine output of at least 30 mL/h",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0336",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Fluids",
+   "subtopic": "Fluid volume excess",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client is receiving IV fluids. Which findings should the LPN/VN report as possible fluid volume excess?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Poor skin turgor"
+     },
+     {
+      "id": "o2",
+      "text": "Pitting edema in the lower legs"
+     },
+     {
+      "id": "o3",
+      "text": "Crackles in the lungs"
+     },
+     {
+      "id": "o4",
+      "text": "Bounding pulses"
+     },
+     {
+      "id": "o5",
+      "text": "Weight gain"
+     },
+     {
+      "id": "o6",
+      "text": "Dark, concentrated urine"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Fluid excess shows as weight gain, pitting edema, crackles, bounding pulses, distended neck veins, hypertension and dyspnea.",
+   "rationale_by_option": {
+    "o1": "Poor turgor is a sign of fluid deficit.",
+    "o2": "Correct. Pitting edema is a sign of fluid excess.",
+    "o3": "Correct. Crackles are a sign of fluid excess.",
+    "o4": "Correct. Bounding pulses are a sign of fluid excess.",
+    "o5": "Correct. Weight gain is a sign of fluid excess.",
+    "o6": "Concentrated urine is a sign of fluid deficit."
+   },
+   "teaching_point": "Excess: weight up, edema, crackles, bounding pulses.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia signs (thirst, dry mucous membranes, poor skin turgor, oliguria, dark concentrated urine, tachycardia, hypotension); hypervolemia signs (weight gain, pitting edema, crackles, bounding pulses, JVD, hypertension, dyspnea); daily weights and intake and output; urine output of at least 30 mL/h",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0337",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Fluids",
+   "subtopic": "Monitoring fluid balance",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with heart failure has started a prescribed diuretic. Which data should the LPN/VN collect to help monitor the response?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Pupil size and reaction to light"
+     },
+     {
+      "id": "o2",
+      "text": "Hearing in both ears each morning"
+     },
+     {
+      "id": "o3",
+      "text": "Hand grip strength on both sides each shift"
+     },
+     {
+      "id": "o4",
+      "text": "Daily weight and intake and output"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Daily weights and intake and output are how fluid balance is monitored.",
+   "rationale_by_option": {
+    "o1": "Pupil checks do not track fluid balance.",
+    "o2": "Hearing does not track fluid balance.",
+    "o3": "Grip strength does not track fluid balance.",
+    "o4": "Correct. Daily weights and strict intake and output track fluid balance with a diuretic."
+   },
+   "teaching_point": "Diuretic: daily weight plus intake and output.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia signs (thirst, dry mucous membranes, poor skin turgor, oliguria, dark concentrated urine, tachycardia, hypotension); hypervolemia signs (weight gain, pitting edema, crackles, bounding pulses, JVD, hypertension, dyspnea); daily weights and intake and output; urine output of at least 30 mL/h",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 12.3 Heart Failure",
+     "detail": "Clinical manifestations (dyspnea, orthopnea, crackles, edema, fatigue, weight gain); weighing after the client voids in the morning in the same garments; daily weights and intake and output with diuretics; sodium restriction; high Fowler position to relieve dyspnea",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/12-3-heart-failure"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0338",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Urine output",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client returned from surgery with an indwelling urinary catheter. The catheter has drained 40 mL in the past 2 hours. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Restrict the client's fluids until the output improves"
+     },
+     {
+      "id": "o2",
+      "text": "Record the amount and recheck at the end of the shift"
+     },
+     {
+      "id": "o3",
+      "text": "Remove the catheter to see if it helps"
+     },
+     {
+      "id": "o4",
+      "text": "Report the low urine output to the RN promptly"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "After surgery, urine output under 30 mL/hour is reported promptly because it can signal hypovolemia or another complication.",
+   "rationale_by_option": {
+    "o1": "Restricting fluids would make low output worse.",
+    "o2": "Waiting until the end of the shift delays care for a possible complication.",
+    "o3": "Removing a catheter needs a prescription and does not address low output.",
+    "o4": "Correct. Output is under 30 mL/hour, which is reported promptly."
+   },
+   "teaching_point": "Under 30 mL/hour: report.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia signs (thirst, dry mucous membranes, poor skin turgor, oliguria, dark concentrated urine, tachycardia, hypotension); hypervolemia signs (weight gain, pitting edema, crackles, bounding pulses, JVD, hypertension, dyspnea); daily weights and intake and output; urine output of at least 30 mL/h",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "30 mL/hour",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0339",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Preventing atelectasis",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "After abdominal surgery, a client does not want to cough because of incisional pain. What should the LPN/VN reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Hold a pillow firmly against the incision while coughing"
+     },
+     {
+      "id": "o2",
+      "text": "Lie flat and take shallow breaths to limit pain"
+     },
+     {
+      "id": "o3",
+      "text": "Avoid coughing at all until the incision has fully healed"
+     },
+     {
+      "id": "o4",
+      "text": "Cough only when sputum is coming up on its own"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Coughing, deep breathing and the incentive spirometer, with the incision splinted, help prevent atelectasis and pneumonia after surgery.",
+   "rationale_by_option": {
+    "o1": "Correct. Splinting the incision with a pillow makes coughing less painful.",
+    "o2": "Shallow breathing raises the risk of atelectasis.",
+    "o3": "Coughing and deep breathing help prevent atelectasis and pneumonia after surgery.",
+    "o4": "Coughing and deep breathing are done regularly, not only when sputum appears."
+   },
+   "teaching_point": "Splint, then cough and deep breathe.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0340",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Wound dehiscence",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client on day 4 after abdominal surgery says, \"I felt something pop when I coughed.\" The LPN/VN sees that the wound edges have separated. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give the client a drink of water to help the client calm down"
+     },
+     {
+      "id": "o2",
+      "text": "Have the client walk in the hall to ease the abdominal pressure"
+     },
+     {
+      "id": "o3",
+      "text": "Place the client in low Fowler position, keep NPO and call the RN"
+     },
+     {
+      "id": "o4",
+      "text": "Pull the wound edges together with tape and recheck it in an hour or so"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Wound dehiscence is reported at once. Place the client in low Fowler position and keep the client NPO.",
+   "rationale_by_option": {
+    "o1": "The client is kept NPO in case surgery is needed.",
+    "o2": "The client is placed in low Fowler position, not walked.",
+    "o3": "Correct. For dehiscence, the nurse is notified, the client is placed in low Fowler position and kept NPO.",
+    "o4": "Closing the wound is not one of the nursing steps; the wound is reported right away."
+   },
+   "teaching_point": "Dehiscence: low Fowler, NPO, get help.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0341",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Hemorrhage",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Two hours after surgery, the LPN/VN collects these data: blood pressure 88/50 mm Hg, heart rate 118/min, temperature 98.4 F (36.9 C), and cold, clammy skin. The client rates incisional pain 3 on a 0-10 scale. Which findings suggest hemorrhage and should be reported?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Temperature 98.4 F (36.9 C)"
+     },
+     {
+      "id": "o2",
+      "text": "Heart rate 118/min"
+     },
+     {
+      "id": "o3",
+      "text": "Blood pressure 88/50 mm Hg"
+     },
+     {
+      "id": "o4",
+      "text": "Pain rated 3 on a 0-10 scale"
+     },
+     {
+      "id": "o5",
+      "text": "Cold, clammy skin"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Low blood pressure with a fast heart rate and cold, clammy skin after surgery suggests hemorrhage and is reported right away.",
+   "rationale_by_option": {
+    "o1": "A normal temperature does not suggest bleeding.",
+    "o2": "Correct. A fast heart rate is a sign of hemorrhage.",
+    "o3": "Correct. Low blood pressure is a sign of hemorrhage.",
+    "o4": "Mild, controlled pain does not suggest bleeding.",
+    "o5": "Correct. Cold, clammy skin is a sign of hemorrhage."
+   },
+   "teaching_point": "Low BP, fast pulse, cold clammy skin: think bleeding.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0342",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Paralytic ileus",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A client is 2 days past abdominal surgery.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The client has {s1} and reports no flatus. The LPN/VN recognizes these as possible signs of {s2} and {s3}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "absent bowel sounds with abdominal distension"
+      },
+      {
+       "id": "a2",
+       "text": "a soft abdomen with active bowel sounds"
+      },
+      {
+       "id": "a3",
+       "text": "mild incisional pain eased by medication"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "paralytic ileus"
+      },
+      {
+       "id": "b2",
+       "text": "expected recovery"
+      },
+      {
+       "id": "b3",
+       "text": "urinary retention"
+      }
+     ],
+     "s3": [
+      {
+       "id": "c1",
+       "text": "reports them to the RN"
+      },
+      {
+       "id": "c2",
+       "text": "offers a large meal"
+      },
+      {
+       "id": "c3",
+       "text": "only documents them"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1",
+     "s3": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 3,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Absent bowel sounds, no flatus or stool, distension, nausea and vomiting suggest paralytic ileus and are reported.",
+   "rationale_by_option": {
+    "a1": "Correct. Absent bowel sounds with distension are signs of ileus.",
+    "a2": "A soft abdomen with active bowel sounds is expected.",
+    "a3": "Mild pain eased by medication is expected.",
+    "b1": "Correct. Absent bowel sounds, distension and no flatus suggest paralytic ileus.",
+    "b2": "These findings are not part of expected recovery.",
+    "b3": "Urinary retention shows as bladder distension and voiding problems, not absent bowel sounds and no flatus.",
+    "c1": "Correct. Signs of ileus are reported.",
+    "c2": "A meal is not offered when ileus is suspected; the findings are reported.",
+    "c3": "These findings need to be reported, not only documented."
+   },
+   "teaching_point": "No bowel sounds, no flatus, distension: report.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 16.9 Applying the Nursing Process",
+     "detail": "Constipation (fluids, fiber, activity, a regular routine, not ignoring the urge); diarrhea (fluids, skin protection); urinary incontinence (timed voiding, pelvic floor exercises, skin care); urinary retention signs; reporting absent bowel sounds or signs of obstruction",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/16-9-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0343",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Recognizing complications",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN collects data on a client 1 day after abdominal surgery. For each finding, select whether it is expected or should be reported to the RN.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Incisional pain controlled with the prescribed medication"
+     },
+     {
+      "id": "r2",
+      "text": "Diminished breath sounds and SpO2 lower than earlier"
+     },
+     {
+      "id": "r3",
+      "text": "Temperature 101.8 F (38.8 C)"
+     },
+     {
+      "id": "r4",
+      "text": "Dry dressing with wound edges together"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Report to the RN"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "After surgery, falling SpO2, diminished breath sounds and fever can signal atelectasis, pneumonia or infection and are reported.",
+   "rationale_by_option": {
+    "r1": "Pain that the prescribed medication controls is expected.",
+    "r2": "Diminished breath sounds and falling SpO2 can signal atelectasis or pneumonia.",
+    "r3": "A fever after surgery can signal pneumonia or infection.",
+    "r4": "A dry dressing with approximated edges is expected."
+   },
+   "teaching_point": "Breath sounds down, SpO2 down or fever: report.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0344",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Recognize and report",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Assistive personnel (AP) report that a client who had surgery yesterday has an SpO2 of 90% and seems short of breath. Earlier the SpO2 was 97%. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Ask the AP to walk the client in the hall to open the lungs"
+     },
+     {
+      "id": "o2",
+      "text": "Go to the client, collect data and report the change to the RN"
+     },
+     {
+      "id": "o3",
+      "text": "Document the reading and wait for the next scheduled set of vital signs"
+     },
+     {
+      "id": "o4",
+      "text": "Tell the AP to recheck the SpO2 again at the next round"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Decreased SpO2 and dyspnea after surgery can signal atelectasis or pneumonia. Collect data and report.",
+   "rationale_by_option": {
+    "o1": "A client who is short of breath needs data collection and reporting first.",
+    "o2": "Correct. A drop in SpO2 with dyspnea is a change in condition; the LPN/VN collects data and reports it.",
+    "o3": "Waiting delays care for a possible complication.",
+    "o4": "A change in condition is not left until the next round."
+   },
+   "teaching_point": "SpO2 dropping: go see, then report.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0345",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Endocrine",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client with diabetes takes insulin. Which findings should the LPN/VN recognize as possible signs of hypoglycemia?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Sweating"
+     },
+     {
+      "id": "o2",
+      "text": "Slow heart rate"
+     },
+     {
+      "id": "o3",
+      "text": "Warm, dry skin"
+     },
+     {
+      "id": "o4",
+      "text": "Hunger"
+     },
+     {
+      "id": "o5",
+      "text": "Shakiness"
+     },
+     {
+      "id": "o6",
+      "text": "Confusion"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of hypoglycemia include shakiness, sweating, confusion, hunger, irritability and tachycardia.",
+   "rationale_by_option": {
+    "o1": "Correct. Sweating is a sign of hypoglycemia.",
+    "o2": "Hypoglycemia causes a fast heart rate (tachycardia), not a slow one.",
+    "o3": "Hypoglycemia causes sweating, not warm, dry skin.",
+    "o4": "Correct. Hunger is a sign of hypoglycemia.",
+    "o5": "Correct. Shakiness is a sign of hypoglycemia.",
+    "o6": "Correct. Confusion is a sign of hypoglycemia."
+   },
+   "teaching_point": "Shaky, sweaty, confused, hungry, fast heart rate.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    },
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia (level 1 below 70 mg/dL); recommendation 6.15 (glucose preferred for the conscious individual with glucose below 70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "PN-0346",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Endocrine",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching for a client who takes insulin at home and does not use an automated insulin delivery system.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "If your blood glucose is below {s1}, take {s2} of fast-acting carbohydrate, such as juice, then recheck your glucose in {s3}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "70 mg/dL"
+      },
+      {
+       "id": "a2",
+       "text": "100 mg/dL"
+      },
+      {
+       "id": "a3",
+       "text": "150 mg/dL"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "15 g"
+      },
+      {
+       "id": "b2",
+       "text": "50 g"
+      },
+      {
+       "id": "b3",
+       "text": "100 g"
+      }
+     ],
+     "s3": [
+      {
+       "id": "c1",
+       "text": "15 minutes"
+      },
+      {
+       "id": "c2",
+       "text": "2 hours"
+      },
+      {
+       "id": "c3",
+       "text": "4 hours"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1",
+     "s3": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 3,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "For a conscious person with glucose below 70 mg/dL, take 15 g of carbohydrate, recheck after 15 minutes and repeat if still low.",
+   "rationale_by_option": {
+    "a1": "Correct. Hypoglycemia is a glucose below 70 mg/dL.",
+    "a2": "This is not the hypoglycemia threshold.",
+    "a3": "This is not the hypoglycemia threshold.",
+    "b1": "Correct. 15 g of carbohydrate is the amount for most people.",
+    "b2": "This is far more than the recommended amount.",
+    "b3": "This is far more than the recommended amount.",
+    "c1": "Correct. Recheck after 15 minutes and repeat the treatment if glucose is still low.",
+    "c2": "This waits too long to see whether the treatment worked.",
+    "c3": "This waits too long to see whether the treatment worked."
+   },
+   "teaching_point": "Below 70 mg/dL: 15 g carbohydrate, recheck in 15 minutes.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    },
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia (level 1 below 70 mg/dL); recommendation 6.15 (glucose preferred for the conscious individual with glucose below 70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "15 g",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "15 minutes",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "PN-0347",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Endocrine",
+   "subtopic": "Severe hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN finds a client with diabetes unresponsive. The client's fingerstick glucose is 42 mg/dL. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Let the client sleep and recheck the glucose at the next scheduled time"
+     },
+     {
+      "id": "o2",
+      "text": "Document the reading and report it to the RN at the end of the shift"
+     },
+     {
+      "id": "o3",
+      "text": "Call for emergency assistance per agency protocol and stay with the client"
+     },
+     {
+      "id": "o4",
+      "text": "Pour orange juice into the client's mouth to raise the glucose level quickly"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Severe hypoglycemia (unresponsive, unable to swallow) is treated as an emergency: call for help per agency protocol. Glucagon or IV dextrose is given per protocol.",
+   "rationale_by_option": {
+    "o1": "An unresponsive client with a very low glucose needs emergency care now.",
+    "o2": "Severe hypoglycemia cannot wait until the end of the shift.",
+    "o3": "Correct. Severe hypoglycemia is an emergency; call for help per agency protocol and stay with the client.",
+    "o4": "A client who cannot swallow is treated with glucagon or IV dextrose per protocol, not food or fluid by mouth."
+   },
+   "teaching_point": "Unresponsive and low: call for help, nothing by mouth.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    },
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia (level 1 below 70 mg/dL); recommendation 6.15 (glucose preferred for the conscious individual with glucose below 70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "PN-0348",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Endocrine",
+   "subtopic": "Diabetic foot care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces foot care teaching for a client with diabetes. Which client statements show understanding?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "I'll wear shoes or slippers, even inside my house."
+     },
+     {
+      "id": "o2",
+      "text": "I'll check my feet every day, including between my toes."
+     },
+     {
+      "id": "o3",
+      "text": "I'll go barefoot at home so my feet can breathe."
+     },
+     {
+      "id": "o4",
+      "text": "I'll look at my feet once a week on Sundays."
+     },
+     {
+      "id": "o5",
+      "text": "I'll only check my feet if they start to hurt."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 2,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Diabetic foot care includes daily inspection, including between the toes, and never going barefoot.",
+   "rationale_by_option": {
+    "o1": "Correct. Wearing shoes protects the feet from injury.",
+    "o2": "Correct. Daily inspection, including between the toes, finds problems early.",
+    "o3": "Going barefoot risks injury to the feet.",
+    "o4": "Feet are checked every day, not once a week.",
+    "o5": "Feet are checked every day, not only when they hurt."
+   },
+   "teaching_point": "Look every day, never barefoot.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0349",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Neurological",
+   "subtopic": "Seizure care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client begins having a tonic-clonic seizure in a chair. Which actions should the LPN/VN take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Ease the client to the floor and turn the client onto the side"
+     },
+     {
+      "id": "o2",
+      "text": "Move furniture and hard objects away"
+     },
+     {
+      "id": "o3",
+      "text": "Loosen tight clothing around the neck"
+     },
+     {
+      "id": "o4",
+      "text": "Put a padded tongue blade between the teeth"
+     },
+     {
+      "id": "o5",
+      "text": "Hold the arms and legs still to prevent injury"
+     },
+     {
+      "id": "o6",
+      "text": "Note the time the seizure started"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "During a seizure, protect the client from injury, turn to the side, time it and put nothing in the mouth.",
+   "rationale_by_option": {
+    "o1": "Correct. Easing the client down and turning to the side protects the airway and prevents a fall.",
+    "o2": "Correct. Clearing hazards prevents injury.",
+    "o3": "Correct. Loosening clothing around the neck helps breathing.",
+    "o4": "Nothing is placed in the mouth of a client who is seizing.",
+    "o5": "The body is allowed to move freely; the client is not restrained.",
+    "o6": "Correct. Timing the seizure is part of seizure care and documentation."
+   },
+   "teaching_point": "Side, safe space, time it, nothing in the mouth.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Seizure first aid (ease to the floor, loosen clothing, nothing in the mouth, do not restrain, move furniture away, time the seizure); seizure precautions (bed in lowest position, oxygen and suction at the bedside); seizure lasting more than five minutes is an emergency; postictal care (side-lying, airway, vital signs, rest, reorientation)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Nursing care during a seizure (remove hazards, let the body move freely, pillow under the head, turn to the side, nothing in the mouth, suction); a seizure lasting more than five minutes is an emergency; postictal care; documenting onset, duration and postictal state",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0350",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Neurological",
+   "subtopic": "Prolonged seizure",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN has been timing a client's tonic-clonic seizure, which is still going on at 6 minutes. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep waiting, since seizures usually stop on their own"
+     },
+     {
+      "id": "o2",
+      "text": "Call for emergency help and report to the RN immediately"
+     },
+     {
+      "id": "o3",
+      "text": "Hold the client still until the shaking ends"
+     },
+     {
+      "id": "o4",
+      "text": "Put an oral airway into the client's mouth to protect the tongue"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A seizure that lasts more than five minutes is an emergency: call for help and notify right away.",
+   "rationale_by_option": {
+    "o1": "A seizure that has gone on this long needs emergency help now.",
+    "o2": "Correct. A seizure lasting more than five minutes is an emergency.",
+    "o3": "The body is allowed to move freely during a seizure.",
+    "o4": "Nothing is placed in the mouth of a client who is seizing."
+   },
+   "teaching_point": "Seizure past five minutes: emergency.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Seizure first aid (ease to the floor, loosen clothing, nothing in the mouth, do not restrain, move furniture away, time the seizure); seizure precautions (bed in lowest position, oxygen and suction at the bedside); seizure lasting more than five minutes is an emergency; postictal care (side-lying, airway, vital signs, rest, reorientation)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Nursing care during a seizure (remove hazards, let the body move freely, pillow under the head, turn to the side, nothing in the mouth, suction); a seizure lasting more than five minutes is an emergency; postictal care; documenting onset, duration and postictal state",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "five minutes",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0351",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Neurological",
+   "subtopic": "Postictal care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's seizure has stopped. The client is drowsy and confused. Which action should the LPN/VN take?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep the client on the side, check vital signs and reorient the client"
+     },
+     {
+      "id": "o2",
+      "text": "Sit the client upright and give a large snack to restore the client's energy"
+     },
+     {
+      "id": "o3",
+      "text": "Leave the client alone with the door closed so the client can sleep"
+     },
+     {
+      "id": "o4",
+      "text": "Help the client walk to the bathroom right away to prevent incontinence"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "After a seizure, keep the client side-lying, protect the airway, check vital signs, let the client rest and reorient.",
+   "rationale_by_option": {
+    "o1": "Correct. Side-lying protects the airway, and vital signs and reorientation are part of postictal care.",
+    "o2": "A drowsy client is kept side-lying to protect the airway.",
+    "o3": "The client needs monitoring, not to be left alone.",
+    "o4": "A drowsy, confused client is not walked right after a seizure."
+   },
+   "teaching_point": "Postictal: side-lying, vital signs, reorient, rest.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Seizure first aid (ease to the floor, loosen clothing, nothing in the mouth, do not restrain, move furniture away, time the seizure); seizure precautions (bed in lowest position, oxygen and suction at the bedside); seizure lasting more than five minutes is an emergency; postictal care (side-lying, airway, vital signs, rest, reorientation)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Nursing care during a seizure (remove hazards, let the body move freely, pillow under the head, turn to the side, nothing in the mouth, suction); a seizure lasting more than five minutes is an emergency; postictal care; documenting onset, duration and postictal state",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0352",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Neurological",
+   "subtopic": "Seizure precautions",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A client with a seizure disorder is admitted. Which 2 items should the LPN/VN make sure are ready at the bedside?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "An extra blanket folded on the bed"
+     },
+     {
+      "id": "o2",
+      "text": "The bed raised to its highest position"
+     },
+     {
+      "id": "o3",
+      "text": "A padded tongue blade on the table"
+     },
+     {
+      "id": "o4",
+      "text": "Suction equipment ready to use"
+     },
+     {
+      "id": "o5",
+      "text": "Oxygen equipment ready to use"
+     },
+     {
+      "id": "o6",
+      "text": "Wrist restraints in the drawer"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Seizure precautions include oxygen and suction at the bedside and the bed in its lowest position.",
+   "rationale_by_option": {
+    "o1": "A blanket is not part of seizure precautions.",
+    "o2": "The bed is kept in its lowest position.",
+    "o3": "Nothing is placed in the mouth during a seizure.",
+    "o4": "Correct. Suction at the bedside is part of seizure precautions.",
+    "o5": "Correct. Oxygen at the bedside is part of seizure precautions.",
+    "o6": "Clients are not restrained during a seizure."
+   },
+   "teaching_point": "Oxygen, suction, bed low.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Seizure first aid (ease to the floor, loosen clothing, nothing in the mouth, do not restrain, move furniture away, time the seizure); seizure precautions (bed in lowest position, oxygen and suction at the bedside); seizure lasting more than five minutes is an emergency; postictal care (side-lying, airway, vital signs, rest, reorientation)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0353",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Musculoskeletal",
+   "subtopic": "Neurovascular checks",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN checks the casted leg of a client with a fractured tibia. For each finding, select whether it is expected or should be reported immediately.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Toes warm and pink, and the client can wiggle them"
+     },
+     {
+      "id": "r2",
+      "text": "New numbness and tingling in the toes"
+     },
+     {
+      "id": "r3",
+      "text": "Strong pedal pulse"
+     },
+     {
+      "id": "r4",
+      "text": "Pale, cool foot on the casted leg"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Report immediately"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Neurovascular checks look for the 5 Ps: pain, pallor, pulselessness, paresthesia and paralysis. Any of these is reported right away.",
+   "rationale_by_option": {
+    "r1": "Warm, pink toes that move show good circulation and nerve function.",
+    "r2": "Numbness and tingling (paresthesia) can signal compartment syndrome.",
+    "r3": "A strong pulse shows good blood flow.",
+    "r4": "Pallor and coolness can signal poor circulation."
+   },
+   "teaching_point": "Check the 5 Ps below the cast.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 13.3 Bone Fractures",
+     "detail": "Neurovascular checks for the 5 Ps (pain, pallor, pulselessness, paresthesia, paralysis); compartment syndrome (diminished distal pulses, swelling and taut skin, numbness or tingling, difficulty moving; alert the provider immediately)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/13-3-bone-fractures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0354",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Musculoskeletal",
+   "subtopic": "Compartment syndrome",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with a new forearm cast reports pain that keeps getting worse. The fingers are swollen and tingling. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Raise the arm on a pillow and recheck the fingers in a few hours"
+     },
+     {
+      "id": "o2",
+      "text": "Report the findings to the RN or primary health care provider immediately"
+     },
+     {
+      "id": "o3",
+      "text": "Have the client squeeze a soft ball to help the swelling go down more quickly"
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client this is expected and give the next scheduled analgesic"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Worsening pain, swelling and tingling under a cast can signal compartment syndrome. Report immediately.",
+   "rationale_by_option": {
+    "o1": "Waiting hours delays care for a possible emergency.",
+    "o2": "Correct. These findings can signal compartment syndrome, which is reported immediately.",
+    "o3": "Exercise does not treat a possible compartment syndrome.",
+    "o4": "Worsening pain with tingling is not expected."
+   },
+   "teaching_point": "Pain out of proportion plus tingling: report now.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 13.3 Bone Fractures",
+     "detail": "Neurovascular checks for the 5 Ps (pain, pallor, pulselessness, paresthesia, paralysis); compartment syndrome (diminished distal pulses, swelling and taut skin, numbness or tingling, difficulty moving; alert the provider immediately)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/13-3-bone-fractures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }
