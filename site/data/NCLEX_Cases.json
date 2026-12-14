@@ -3247,6 +3247,1028 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "case_id": "RN-CS-041",
+   "exam": "RN",
+   "title": "Preeclampsia with severe features on magnesium sulfate",
+   "setting": "Labor and birth unit (antepartum)",
+   "client_summary": "A 29-year-old client at 34 weeks' gestation is admitted with a severe headache and high blood pressure.",
+   "client_need_tags": [
+    "PA",
+    "PPT",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client at 34 weeks' gestation admitted from the clinic. Reports a headache that has not eased and seeing spots. Has pain in the upper abdomen below the breastbone and nausea. Face and hands swollen. Deep tendon reflexes brisker than expected, with clonus. Fetal movement felt. Lungs clear."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0800",
+          "164/112",
+          "92",
+          "18",
+          "98% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "0815",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Urine protein (dipstick)",
+          "3+",
+          "Negative"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0830",
+       "text": "Admit for monitoring. Magnesium sulfate IV as prescribed. Assess deep tendon reflexes, respiratory status and urine output as prescribed. Magnesium level per facility protocol and standing order. Calcium gluconate at the bedside. Seizure precautions. Indwelling urinary catheter. Continuous fetal monitoring."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client at 34 weeks' gestation admitted from the clinic. Reports a headache that has not eased and seeing spots. Has pain in the upper abdomen below the breastbone and nausea. Face and hands swollen. Deep tendon reflexes brisker than expected, with clonus. Fetal movement felt. Lungs clear."
+      },
+      {
+       "time": "1400",
+       "text": "Magnesium sulfate infusing as prescribed. Client is flushed and drowsy and reports muscle weakness. Deep tendon reflexes absent. Respirations shallow. Urine output has dropped since 1200."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0800",
+          "164/112",
+          "92",
+          "18",
+          "98% room air"
+         ],
+         [
+          "1400",
+          "146/96",
+          "88",
+          "9",
+          "93% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client at 34 weeks' gestation admitted from the clinic. Reports a headache that has not eased and seeing spots. Has pain in the upper abdomen below the breastbone and nausea. Face and hands swollen. Deep tendon reflexes brisker than expected, with clonus. Fetal movement felt. Lungs clear."
+      },
+      {
+       "time": "1400",
+       "text": "Magnesium sulfate infusing as prescribed. Client is flushed and drowsy and reports muscle weakness. Deep tendon reflexes absent. Respirations shallow. Urine output has dropped since 1200."
+      },
+      {
+       "time": "1500",
+       "text": "Infusion stopped at 1405 and the primary health care provider notified. Calcium gluconate given as ordered. Respirations deeper and regular. Client more alert. Deep tendon reflexes now present."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 3,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0800",
+          "164/112",
+          "92",
+          "18",
+          "98% room air"
+         ],
+         [
+          "1400",
+          "146/96",
+          "88",
+          "9",
+          "93% room air"
+         ],
+         [
+          "1500",
+          "148/98",
+          "86",
+          "16",
+          "97% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-041-1",
+    "RN-CS-041-2",
+    "RN-CS-041-3",
+    "RN-CS-041-4",
+    "RN-CS-041-5",
+    "RN-CS-041-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-042",
+   "exam": "RN",
+   "title": "Postpartum hemorrhage from uterine atony",
+   "setting": "Postpartum unit",
+   "client_summary": "A 33-year-old client is three hours past the vaginal birth of a large newborn and reports feeling dizzy.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0230",
+       "text": "Vaginal birth at 2330 of a large for gestational age newborn. Client reports feeling dizzy. Fundus soft and boggy, above the umbilicus and deviated to the right. Bladder distended; has not voided since before the birth. Lochia heavy with small clots; soaked a peripad in less than 1 hour. Breastfed the newborn at 0100."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "2345",
+          "122/78",
+          "84",
+          "16",
+          "98% room air"
+         ],
+         [
+          "0230",
+          "102/60",
+          "112",
+          "20",
+          "97% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0235",
+       "text": "Oxytocin IV as prescribed for uterine atony. IV fluids as prescribed. Quantify blood loss by weighing pads. Straight urinary catheter if unable to void. Vital signs and fundal checks as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0230",
+       "text": "Vaginal birth at 2330 of a large for gestational age newborn. Client reports feeling dizzy. Fundus soft and boggy, above the umbilicus and deviated to the right. Bladder distended; has not voided since before the birth. Lochia heavy with small clots; soaked a peripad in less than 1 hour. Breastfed the newborn at 0100."
+      },
+      {
+       "time": "0315",
+       "text": "Fundal massage done; client voided after help to the bathroom. Oxytocin infusing as prescribed. Fundus firm, at the umbilicus and midline. Lochia moderate, no clots. Client no longer dizzy. Quantified blood loss recorded."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "2345",
+          "122/78",
+          "84",
+          "16",
+          "98% room air"
+         ],
+         [
+          "0230",
+          "102/60",
+          "112",
+          "20",
+          "97% room air"
+         ],
+         [
+          "0315",
+          "116/72",
+          "92",
+          "16",
+          "98% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-042-1",
+    "RN-CS-042-2",
+    "RN-CS-042-3",
+    "RN-CS-042-4",
+    "RN-CS-042-5",
+    "RN-CS-042-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-043",
+   "exam": "RN",
+   "title": "Late decelerations during oxytocin induction",
+   "setting": "Labor and birth unit",
+   "client_summary": "A 31-year-old client at 39 weeks' gestation is being induced with oxytocin and has just had an epidural placed.",
+   "client_need_tags": [
+    "RRP",
+    "PPT",
+    "PA"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Client at 39 weeks' gestation being induced with oxytocin. Epidural placed at 1330. Contractions regular. Fetal heart rate tracing shows late decelerations with each contraction and minimal variability. Client lying on their back. Membranes intact."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp"
+        ],
+        "rows": [
+         [
+          "1300",
+          "118/74",
+          "82",
+          "16"
+         ],
+         [
+          "1400",
+          "86/50",
+          "96",
+          "18"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Oxytocin IV as prescribed for induction. Continuous fetal monitoring. IV fluid bolus as prescribed for hypotension. Notify the primary health care provider of any Category II or III tracing."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Client at 39 weeks' gestation being induced with oxytocin. Epidural placed at 1330. Contractions regular. Fetal heart rate tracing shows late decelerations with each contraction and minimal variability. Client lying on their back. Membranes intact."
+      },
+      {
+       "time": "1440",
+       "text": "Oxytocin discontinued at 1405. Client turned to the left side. IV fluid bolus given as prescribed for low blood pressure. Primary health care provider notified at 1406. Late decelerations continue with each contraction; minimal variability; no accelerations."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-043-1",
+    "RN-CS-043-2",
+    "RN-CS-043-3",
+    "RN-CS-043-4",
+    "RN-CS-043-5",
+    "RN-CS-043-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 16.4 Nursing Interventions Based on Fetal Heart Rate and Uterine Contraction Patterns",
+     "detail": "Table 16.5 causes of and interventions for early, variable and late decelerations; Category II and III tracings and intrauterine resuscitation",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/16-4-nursing-interventions-based-on-fetal-heart-rate-and-uterine-contraction-patterns"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-044",
+   "exam": "RN",
+   "title": "Newborn hypoglycemia in an infant of a diabetic parent",
+   "setting": "Mother-baby unit",
+   "client_summary": "A 2-hour-old term newborn whose birthing parent has diabetes is jittery in the bassinet.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "BCC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0930",
+       "text": "Term newborn, 2 hours old, born to a parent with diabetes. Large for gestational age. Newborn is jittery and has poor muscle tone. Axillary temperature 96.4 F. Has not breastfed yet; crying. Lungs clear. Pink mucous membranes."
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Bedside glucose for an at-risk newborn per orders. If glucose is below 40 mg/dL, give oral glucose gel as prescribed, feed, and recheck in 30 minutes. Notify the primary health care provider if glucose stays low (IV glucose may be needed)."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "0930",
+         "Treatment threshold"
+        ],
+        "rows": [
+         [
+          "Bedside glucose",
+          "32 mg/dL",
+          "Treat if below 40 mg/dL (per orders)"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0930",
+       "text": "Term newborn, 2 hours old, born to a parent with diabetes. Large for gestational age. Newborn is jittery and has poor muscle tone. Axillary temperature 96.4 F. Has not breastfed yet; crying. Lungs clear. Pink mucous membranes."
+      },
+      {
+       "time": "1010",
+       "text": "Glucose gel given by mouth at 0935. Newborn placed skin-to-skin with the birthing parent and breastfed well. Recheck glucose 52 mg/dL. No jitteriness. Muscle tone good. Axillary temperature 97.9 F."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-044-1",
+    "RN-CS-044-2",
+    "RN-CS-044-3",
+    "RN-CS-044-4",
+    "RN-CS-044-5",
+    "RN-CS-044-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-045",
+   "exam": "RN",
+   "title": "Newborn hyperbilirubinemia treated with phototherapy",
+   "setting": "Mother-baby unit",
+   "client_summary": "A 3-day-old breastfed newborn is sleepy and yellow, and the parent is worried.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "BCC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Term newborn, 3 days old, breastfeeding. Parent first noticed yellow skin at 2 days of age. Jaundice on the face, chest and abdomen. Newborn is sleepy, difficult to wake for feeds and fussy when awake. Stools yellow."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "Day 3, 0700",
+         "Reference"
+        ],
+        "rows": [
+         [
+          "Total serum bilirubin",
+          "17.8 mg/dL",
+          "Above the phototherapy threshold for the newborn's age in hours, per the primary health care provider"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0830",
+       "text": "Start phototherapy. Eye protection while under the lights. Expose skin; diaper only. Feed every 2 hours. Check temperature every 2 hours. Assess skin and eyes when out from under the lights for feeds. Turn off phototherapy during bilirubin blood draws. Repeat total serum bilirubin as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Term newborn, 3 days old, breastfeeding. Parent first noticed yellow skin at 2 days of age. Jaundice on the face, chest and abdomen. Newborn is sleepy, difficult to wake for feeds and fussy when awake. Stools yellow."
+      },
+      {
+       "time": "0800",
+       "text": "Day 4. Under phototherapy with eye patches in place and only a diaper on. Jaundice fading on the chest and abdomen. Waking for feeds and feeding well. Stools yellow and frequent. Axillary temperature 100.6 F."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-045-1",
+    "RN-CS-045-2",
+    "RN-CS-045-3",
+    "RN-CS-045-4",
+    "RN-CS-045-5",
+    "RN-CS-045-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-046",
+   "exam": "RN",
+   "title": "RSV bronchiolitis in a young infant",
+   "setting": "Pediatric unit",
+   "client_summary": "A 3-month-old infant who was born early is admitted with a cough, wheezing and trouble feeding.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1100",
+       "text": "3-month-old infant born at 33 weeks' gestation. Parent reports a runny nose and eating less for 3 days, then a cough, and now wheezing. Infant is irritable. Parent saw a pause in breathing at home this morning. Nasal flaring and fast breathing noted. Anterior fontanel soft and flat."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Resp",
+         "Pulse",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1100",
+          "64",
+          "168",
+          "89% room air",
+          "100.8 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "1130",
+         "Reference"
+        ],
+        "rows": [
+         [
+          "RSV test (nasal swab)",
+          "Positive",
+          "Negative"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1145",
+       "text": "Admit. Oxygen as prescribed. IV fluids as prescribed for rehydration. Continuous cardiorespiratory and pulse oximetry monitoring. Notify the primary health care provider of any pause in breathing."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1100",
+       "text": "3-month-old infant born at 33 weeks' gestation. Parent reports a runny nose and eating less for 3 days, then a cough, and now wheezing. Infant is irritable. Parent saw a pause in breathing at home this morning. Nasal flaring and fast breathing noted. Anterior fontanel soft and flat."
+      },
+      {
+       "time": "0900",
+       "text": "Day 3. On oxygen as prescribed. Breathing easier; no nasal flaring. No pauses in breathing since admission. Feeding better. Cough continues."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Resp",
+         "Pulse",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1100",
+          "64",
+          "168",
+          "89% room air",
+          "100.8 F"
+         ],
+         [
+          "Day 3, 0900",
+          "46",
+          "138",
+          "96% on oxygen",
+          "99.0 F"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-046-1",
+    "RN-CS-046-2",
+    "RN-CS-046-3",
+    "RN-CS-046-4",
+    "RN-CS-046-5",
+    "RN-CS-046-6"
+   ],
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "CDC, Clinical Overview of RSV (August 18, 2025)",
+     "detail": "Clinical features in infants (rhinorrhea and decreased appetite, then cough, then sneezing, fever and wheezing); hospital care (oxygen, rehydration, supportive care)",
+     "url": "https://www.cdc.gov/rsv/hcp/clinical-overview/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-047",
+   "exam": "RN",
+   "title": "Dehydration from viral gastroenteritis in a toddler",
+   "setting": "Emergency department",
+   "client_summary": "An 18-month-old is brought to the emergency department after 2 days of vomiting and diarrhea.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "BCC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1600",
+       "text": "18-month-old with vomiting and diarrhea for 2 days. Parent reports no wet diaper since this morning. Mouth dry. No tears when crying. Eyes sunken. Skin turgor decreased. Lacks energy and is irritable. Stools watery with no blood. Parent gave an over-the-counter antidiarrheal medicine at home."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "Weight"
+        ],
+        "rows": [
+         [
+          "1600",
+          "148",
+          "30",
+          "100.2 F",
+          "10.4 kg"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1615",
+       "text": "Oral rehydration solution in small, frequent amounts as directed. Strict intake and output; weigh diapers. No antidiarrheal medicines. Notify the primary health care provider if the child cannot keep fluids down."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1600",
+       "text": "18-month-old with vomiting and diarrhea for 2 days. Parent reports no wet diaper since this morning. Mouth dry. No tears when crying. Eyes sunken. Skin turgor decreased. Lacks energy and is irritable. Stools watery with no blood. Parent gave an over-the-counter antidiarrheal medicine at home."
+      },
+      {
+       "time": "2000",
+       "text": "Taking oral rehydration solution in small amounts without vomiting. Wet diaper at 1915. Tears present when crying. Mouth moist. More active and playing."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-047-1",
+    "RN-CS-047-2",
+    "RN-CS-047-3",
+    "RN-CS-047-4",
+    "RN-CS-047-5",
+    "RN-CS-047-6"
+   ],
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    },
+    {
+     "source": "NIDDK, Treatment of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Oral rehydration solutions for children as directed; antidiarrheal medicines can be unsafe for infants and children; severe dehydration treated in a hospital",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-048",
+   "exam": "RN",
+   "title": "Febrile seizure in a toddler",
+   "setting": "Pediatric unit",
+   "client_summary": "A 2-year-old who had a seizure with a fever at home is admitted for observation.",
+   "client_need_tags": [
+    "SIPC",
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "2-year-old admitted for observation after a seizure at home with a fever. Healthy before this illness. Alert and playing."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Temp",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1500",
+          "102.4 F",
+          "132",
+          "26",
+          "98% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1510",
+       "text": "Seizure precautions. Acetaminophen as prescribed for fever. Notify the primary health care provider of any seizure."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "2-year-old admitted for observation after a seizure at home with a fever. Healthy before this illness. Alert and playing."
+      },
+      {
+       "time": "1530",
+       "text": "Child has stiffening and jerking of the arms and legs in the crib. Seizure started at 1530. Child lying on their back. Parent is holding the child's arms down. Toys in the crib. Parent is reaching to put fingers in the child's mouth."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "2-year-old admitted for observation after a seizure at home with a fever. Healthy before this illness. Alert and playing."
+      },
+      {
+       "time": "1530",
+       "text": "Child has stiffening and jerking of the arms and legs in the crib. Seizure started at 1530. Child lying on their back. Parent is holding the child's arms down. Toys in the crib. Parent is reaching to put fingers in the child's mouth."
+      },
+      {
+       "time": "1545",
+       "text": "Seizure stopped at 1533. Child lying on their side, breathing regularly, drowsy but rousable and recovering. Parent asks whether fever medicine would have stopped the seizure."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-048-1",
+    "RN-CS-048-2",
+    "RN-CS-048-3",
+    "RN-CS-048-4",
+    "RN-CS-048-5",
+    "RN-CS-048-6"
+   ],
+   "references": [
+    {
+     "source": "NINDS, Febrile Seizures (National Institute of Neurological Disorders and Stroke, NIH; the page shows no date)",
+     "detail": "Definition; what to do during a febrile seizure (side or stomach, nothing in the mouth, no restraint, note the start time, ambulance if longer than five minutes or not recovering quickly); simple febrile seizures and long-term health; treating fever does not lower the risk",
+     "url": "https://www.ninds.nih.gov/health-information/disorders/febrile-seizures"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }

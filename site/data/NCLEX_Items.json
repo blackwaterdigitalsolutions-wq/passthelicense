@@ -70205,6 +70205,4893 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "item_id": "RN-CS-041-1",
+   "exam": "RN",
+   "case_id": "RN-CS-041",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia with severe features on magnesium sulfate",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0800. Highlight the findings that are signs of preeclampsia.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0800:"
+     },
+     {
+      "id": "h1",
+      "text": "Headache that has not eased."
+     },
+     {
+      "id": "h2",
+      "text": "Seeing spots."
+     },
+     {
+      "id": "h3",
+      "text": "Pain in the upper abdomen below the breastbone."
+     },
+     {
+      "id": "h4",
+      "text": "Nausea."
+     },
+     {
+      "id": "h5",
+      "text": "Face and hands swollen."
+     },
+     {
+      "id": "h6",
+      "text": "Fetal movement felt."
+     },
+     {
+      "id": "h7",
+      "text": "Lungs clear."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of preeclampsia are high blood pressure, proteinuria, edema, headaches, vision changes, epigastric pain, and nausea or vomiting. A client with these signs needs to be seen right away.",
+   "rationale_by_option": {
+    "h1": "Correct. Headache is a sign of preeclampsia.",
+    "h2": "Correct. Vision changes are a sign of preeclampsia.",
+    "h3": "Correct. Epigastric pain is a sign of preeclampsia.",
+    "h4": "Correct. Nausea is a sign of preeclampsia.",
+    "h5": "Correct. Edema is a sign of preeclampsia.",
+    "h6": "Fetal movement is an expected finding.",
+    "h7": "Clear lungs are an expected finding."
+   },
+   "teaching_point": "Preeclampsia: high BP, proteinuria, edema, headache, vision changes, epigastric pain, nausea.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-041-2",
+   "exam": "RN",
+   "case_id": "RN-CS-041",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia with severe features on magnesium sulfate",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is a sign of preeclampsia or a warning sign that the client may be at risk for seizures.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Proteinuria"
+     },
+     {
+      "id": "r2",
+      "text": "Swelling of the face and hands"
+     },
+     {
+      "id": "r3",
+      "text": "Seeing spots"
+     },
+     {
+      "id": "r4",
+      "text": "Brisk reflexes with clonus"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of preeclampsia"
+     },
+     {
+      "id": "c2",
+      "text": "Warning sign of seizure risk"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Preeclampsia shows high blood pressure, proteinuria, edema, headaches, vision changes, epigastric pain and nausea or vomiting. Hyperreflexia and clonus warn of seizure risk.",
+   "rationale_by_option": {
+    "r1": "Sign of preeclampsia: proteinuria is a sign of preeclampsia.",
+    "r2": "Sign of preeclampsia: edema is a sign of preeclampsia.",
+    "r3": "Sign of preeclampsia: vision changes are a sign of preeclampsia.",
+    "r4": "Warning sign of seizure risk: hyperreflexia and clonus are warning signs that the client is at risk for seizures."
+   },
+   "teaching_point": "Hyperreflexia with clonus warns of seizures.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-041-3",
+   "exam": "RN",
+   "case_id": "RN-CS-041",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia with severe features on magnesium sulfate",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the client record at 0800. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "eclampsia"
+      },
+      {
+       "id": "a2",
+       "text": "postpartum hemorrhage"
+      },
+      {
+       "id": "a3",
+       "text": "hypoglycemia"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the brisk reflexes with clonus"
+      },
+      {
+       "id": "b2",
+       "text": "the clear lungs"
+      },
+      {
+       "id": "b3",
+       "text": "the fetal movement"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Eclampsia is diagnosed when the signs of preeclampsia progress to seizure activity. Hyperreflexia and clonus are warning signs that the client is at risk for seizures.",
+   "rationale_by_option": {
+    "a1": "Correct. Eclampsia is diagnosed when the signs of preeclampsia progress to seizure activity, and hyperreflexia and clonus warn of seizure risk.",
+    "a2": "The client has not given birth.",
+    "a3": "Nothing in the record points to low blood glucose.",
+    "b1": "Correct. Hyperreflexia and clonus are warning signs of seizure risk.",
+    "b2": "Clear lungs are an expected finding.",
+    "b3": "Fetal movement is an expected finding."
+   },
+   "teaching_point": "Preeclampsia plus hyperreflexia and clonus: watch for eclampsia.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-041-4",
+   "exam": "RN",
+   "case_id": "RN-CS-041",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia with severe features on magnesium sulfate",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 0830. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Give magnesium sulfate as prescribed"
+     },
+     {
+      "id": "r2",
+      "text": "Keep calcium gluconate at the bedside"
+     },
+     {
+      "id": "r3",
+      "text": "Remove objects from the client's bed"
+     },
+     {
+      "id": "r4",
+      "text": "Lift the side rails and cover them with blankets"
+     },
+     {
+      "id": "r5",
+      "text": "Keep the side rails down so the client can get up freely"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Magnesium sulfate is given to prevent progression to seizures, with calcium gluconate kept accessible as the antidote. Seizure precautions include removing objects from the bed, lifting and padding the side rails and staying with the client.",
+   "rationale_by_option": {
+    "r1": "Indicated. For preeclampsia with severe features, magnesium sulfate may be started to prevent progression to seizures.",
+    "r2": "Indicated. Calcium gluconate, the antidote for magnesium, is kept accessible, usually at the bedside.",
+    "r3": "Indicated. Seizure precautions include removing objects from the bed.",
+    "r4": "Indicated. Seizure precautions include lifting the side rails and covering them with blankets.",
+    "r5": "Contraindicated. Seizure precautions call for lifting the side rails and covering them with blankets."
+   },
+   "teaching_point": "Magnesium on, antidote at the bedside, seizure precautions.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-041-5",
+   "exam": "RN",
+   "case_id": "RN-CS-041",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia with severe features on magnesium sulfate",
+   "subtopic": "take action",
+   "difficulty": 4,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 1400. Which actions should the nurse take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Support the client's breathing and call the rapid response team."
+     },
+     {
+      "id": "o2",
+      "text": "Increase the magnesium sulfate rate to prevent a seizure."
+     },
+     {
+      "id": "o3",
+      "text": "Recheck the reflexes in four hours before acting."
+     },
+     {
+      "id": "o4",
+      "text": "Obtain a magnesium level now."
+     },
+     {
+      "id": "o5",
+      "text": "Notify the primary health care provider."
+     },
+     {
+      "id": "o6",
+      "text": "Stop the magnesium sulfate infusion immediately."
+     },
+     {
+      "id": "o7",
+      "text": "Give calcium gluconate as ordered."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o4",
+     "o5",
+     "o6",
+     "o7"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of magnesium toxicity include muscle weakness with decreased deep tendon reflexes, flushing, confusion, hypotension, decreased urine output and respiratory depression. The nurse stops the infusion immediately, notifies the primary health care provider, draws a magnesium level, gives calcium gluconate as ordered and supports breathing, calling the rapid response team for respiratory depression.",
+   "rationale_by_option": {
+    "o1": "Correct. With respiratory depression, the nurse provides respiratory support and notifies the rapid response team.",
+    "o2": "The findings are signs of magnesium toxicity, so the infusion is stopped, not increased.",
+    "o3": "Signs of toxicity call for action now, not a later recheck.",
+    "o4": "Correct. A magnesium level is drawn immediately.",
+    "o5": "Correct. The nurse stops the infusion and notifies the primary health care provider.",
+    "o6": "Correct. With signs of magnesium toxicity, the nurse stops the infusion immediately.",
+    "o7": "Correct. Calcium gluconate is the antidote and is given as ordered."
+   },
+   "teaching_point": "Magnesium toxicity: stop, notify, draw a level, give calcium gluconate.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-041-6",
+   "exam": "RN",
+   "case_id": "RN-CS-041",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia with severe features on magnesium sulfate",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the client record at 1500 with the record at 1400. For each finding, specify whether it has improved or has not improved.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 3
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Respirations"
+     },
+     {
+      "id": "r2",
+      "text": "Level of alertness"
+     },
+     {
+      "id": "r3",
+      "text": "Deep tendon reflexes"
+     },
+     {
+      "id": "r4",
+      "text": "Blood pressure"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "Not improved"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "After the infusion was stopped and calcium gluconate given, the signs of magnesium toxicity (respiratory depression, drowsiness, absent reflexes) are improving. The blood pressure remains high, a sign of preeclampsia that still needs monitoring.",
+   "rationale_by_option": {
+    "r1": "Improved: respirations are deeper and regular.",
+    "r2": "Improved: the client is more alert.",
+    "r3": "Improved: reflexes were absent and are now present.",
+    "r4": "Not improved: the blood pressure is still high, so monitoring for preeclampsia continues."
+   },
+   "teaching_point": "Toxicity signs easing; the preeclampsia is still there.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-042-1",
+   "exam": "RN",
+   "case_id": "RN-CS-042",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum hemorrhage from uterine atony",
+   "subtopic": "recognize cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0230. Highlight the findings that require further assessment.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0230:"
+     },
+     {
+      "id": "h1",
+      "text": "Fundus soft and boggy."
+     },
+     {
+      "id": "h2",
+      "text": "Fundus above the umbilicus."
+     },
+     {
+      "id": "h3",
+      "text": "Fundus deviated to the right."
+     },
+     {
+      "id": "h4",
+      "text": "Bladder distended."
+     },
+     {
+      "id": "h5",
+      "text": "Soaked a peripad in less than 1 hour."
+     },
+     {
+      "id": "h6",
+      "text": "Breastfed the newborn at 0100."
+     },
+     {
+      "id": "h7",
+      "text": "Vaginal birth at 2330."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The fundus should be firm and well contracted, with the uterus midline. A boggy fundus, a rise in uterine height and deviation to the right or left all need further assessment. A full bladder keeps the uterus from contracting, and soaking a peripad in less than 1 hour is a cue that bleeding is excessive.",
+   "rationale_by_option": {
+    "h1": "Correct. A soft, boggy fundus means the uterine muscles are not contracted.",
+    "h2": "Correct. A rise in uterine height warrants further assessment and notification of the primary health care provider.",
+    "h3": "Correct. Any deviation of the fundus from the midline requires further assessment.",
+    "h4": "Correct. A full bladder can keep the uterus from contracting.",
+    "h5": "Correct. Soaking a peripad in less than 1 hour is a cue of excessive bleeding.",
+    "h6": "Breastfeeding is an expected activity.",
+    "h7": "The time of birth sets the timeline but is not itself a finding of concern."
+   },
+   "teaching_point": "Boggy, high, deviated fundus plus a full bladder and heavy bleeding: assess further.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-042-2",
+   "exam": "RN",
+   "case_id": "RN-CS-042",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum hemorrhage from uterine atony",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 0230. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The boggy fundus is most consistent with {s1}, and the distended bladder matters because a full bladder {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "uterine atony"
+      },
+      {
+       "id": "a2",
+       "text": "retained urine only"
+      },
+      {
+       "id": "a3",
+       "text": "normal involution"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "interferes with uterine involution"
+      },
+      {
+       "id": "b2",
+       "text": "is expected for a day after birth"
+      },
+      {
+       "id": "b3",
+       "text": "protects the uterus from bleeding"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Uterine atony is the most common cause of early postpartum hemorrhage. A full bladder interferes with uterine involution and can keep the uterus from contracting, increasing the risk of hemorrhage.",
+   "rationale_by_option": {
+    "a1": "Correct. Uterine atony, when the uterine muscles are not contracted, leaves the fundus soft and boggy.",
+    "a2": "The bladder is full, but the boggy fundus points to atony.",
+    "a3": "In normal involution the fundus is firm, midline and well contracted.",
+    "b1": "Correct. A full bladder interferes with uterine involution, increasing the risk of postpartum hemorrhage.",
+    "b2": "The nurse continually assesses for bladder distention, because a full bladder raises the risk of hemorrhage.",
+    "b3": "A full bladder raises, not lowers, the risk of hemorrhage."
+   },
+   "teaching_point": "Boggy fundus: atony. Full bladder: worse atony.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-042-3",
+   "exam": "RN",
+   "case_id": "RN-CS-042",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum hemorrhage from uterine atony",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the client record at 0230. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "postpartum hemorrhage"
+      },
+      {
+       "id": "a2",
+       "text": "postpartum infection"
+      },
+      {
+       "id": "a3",
+       "text": "preeclampsia"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the boggy fundus with heavy bleeding and a rising pulse"
+      },
+      {
+       "id": "b2",
+       "text": "the time of the last feeding"
+      },
+      {
+       "id": "b3",
+       "text": "the size of the newborn alone"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Uterine atony is the most common cause of early postpartum hemorrhage. Severe hypovolemia from blood loss causes tachycardia and hypotension. A large for gestational age infant is a risk factor.",
+   "rationale_by_option": {
+    "a1": "Correct. A boggy fundus, heavy bleeding and tachycardia with a falling blood pressure point to hemorrhage.",
+    "a2": "Nothing in the record describes fever or foul-smelling lochia.",
+    "a3": "The blood pressure is falling, not high.",
+    "b1": "Correct. Excessive bleeding with a boggy fundus, and tachycardia and hypotension from hypovolemia, point to hemorrhage.",
+    "b2": "The feeding time is not a sign of bleeding.",
+    "b3": "A large for gestational age newborn is a risk factor, not evidence that bleeding is happening."
+   },
+   "teaching_point": "Boggy fundus, heavy bleeding, rising pulse: hemorrhage.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-042-4",
+   "exam": "RN",
+   "case_id": "RN-CS-042",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum hemorrhage from uterine atony",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 0235. For each action, specify whether it is indicated or not indicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Massage the fundus"
+     },
+     {
+      "id": "r2",
+      "text": "Help the client empty their bladder"
+     },
+     {
+      "id": "r3",
+      "text": "Give oxytocin as prescribed"
+     },
+     {
+      "id": "r4",
+      "text": "Weigh the peripads to quantify blood loss"
+     },
+     {
+      "id": "r5",
+      "text": "Have the client wait to void until the bleeding slows"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Not indicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "For postpartum hemorrhage from atony, fundal massage is almost always the first intervention. The nurse helps the client empty a distended bladder, gives oxytocin as prescribed (first-line) and quantifies blood loss by weighing and measuring it.",
+   "rationale_by_option": {
+    "r1": "Indicated. Fundal massage is almost always the first intervention for postpartum bleeding.",
+    "r2": "Indicated. A full bladder can keep the uterus from contracting, so the nurse helps the client empty it.",
+    "r3": "Indicated. Oxytocin is the first-line medicine to treat postpartum hemorrhage.",
+    "r4": "Indicated. Quantified blood loss is found by weighing and measuring the blood lost.",
+    "r5": "Not indicated. A full bladder keeps the uterus from contracting; the nurse helps the client empty it now."
+   },
+   "teaching_point": "Massage, empty the bladder, oxytocin, weigh the pads.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-042-5",
+   "exam": "RN",
+   "case_id": "RN-CS-042",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum hemorrhage from uterine atony",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which action should the nurse take first?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Encourage the client to keep breastfeeding."
+     },
+     {
+      "id": "o2",
+      "text": "Massage the fundus to firm the uterus."
+     },
+     {
+      "id": "o3",
+      "text": "Call the client's family to the bedside."
+     },
+     {
+      "id": "o4",
+      "text": "Recheck the vital signs in 1 hour."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Fundal massage is almost always the first intervention for postpartum bleeding from a boggy uterus.",
+   "rationale_by_option": {
+    "o1": "This does not address the boggy fundus now.",
+    "o2": "Correct. Fundal massage is almost always the first intervention for postpartum bleeding.",
+    "o3": "This does not treat the bleeding.",
+    "o4": "The bleeding is excessive now; waiting an hour delays treatment."
+   },
+   "teaching_point": "Boggy uterus and bleeding: massage the fundus first.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-042-6",
+   "exam": "RN",
+   "case_id": "RN-CS-042",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum hemorrhage from uterine atony",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the client record at 0315 with the record at 0230. For each finding, specify whether it has improved or has not changed.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Fundal tone"
+     },
+     {
+      "id": "r2",
+      "text": "Fundal position"
+     },
+     {
+      "id": "r3",
+      "text": "Lochia"
+     },
+     {
+      "id": "r4",
+      "text": "Pulse"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "No change"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The fundus should be firm and well contracted with the uterus midline. A firm, midline fundus, less lochia and an easing pulse show the treatment is working; monitoring continues.",
+   "rationale_by_option": {
+    "r1": "Improved: the fundus was boggy and is now firm.",
+    "r2": "Improved: the fundus was above the umbilicus and deviated and is now at the umbilicus and midline.",
+    "r3": "Improved: the lochia was heavy with clots and is now moderate with no clots.",
+    "r4": "Improved: tachycardia, a sign of hypovolemia, has eased."
+   },
+   "teaching_point": "Firm and midline, less bleeding, slower pulse: improving.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-043-1",
+   "exam": "RN",
+   "case_id": "RN-CS-043",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Late decelerations during oxytocin induction",
+   "subtopic": "recognize cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 1400. Highlight the findings that require follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes and Vital Signs, 1400:"
+     },
+     {
+      "id": "h1",
+      "text": "Late decelerations with each contraction."
+     },
+     {
+      "id": "h2",
+      "text": "Minimal variability."
+     },
+     {
+      "id": "h3",
+      "text": "Blood pressure 86/50 after the epidural."
+     },
+     {
+      "id": "h4",
+      "text": "Oxytocin infusing."
+     },
+     {
+      "id": "h5",
+      "text": "Membranes intact."
+     },
+     {
+      "id": "h6",
+      "text": "39 weeks' gestation."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Late decelerations are caused by uteroplacental insufficiency. The interventions for late decelerations include discontinuing oxytocin and correcting hypotension with a fluid bolus, so both the oxytocin and the low blood pressure need follow-up. A baseline without moderate variability calls for intrauterine resuscitation.",
+   "rationale_by_option": {
+    "h1": "Correct. Late decelerations are caused by uteroplacental insufficiency.",
+    "h2": "Correct. Without moderate variability, the nurse begins intrauterine resuscitation.",
+    "h3": "Correct. Hypotension is corrected with a fluid bolus when there are late decelerations.",
+    "h4": "Correct. Oxytocin is discontinued when there are late decelerations.",
+    "h5": "Intact membranes are not a finding that needs action here.",
+    "h6": "A term pregnancy is not a finding that needs action here."
+   },
+   "teaching_point": "Late decelerations: think oxytocin off, position change, fluid for low BP.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 16.4 Nursing Interventions Based on Fetal Heart Rate and Uterine Contraction Patterns",
+     "detail": "Table 16.5 causes of and interventions for early, variable and late decelerations; Category II and III tracings and intrauterine resuscitation",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/16-4-nursing-interventions-based-on-fetal-heart-rate-and-uterine-contraction-patterns"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-043-2",
+   "exam": "RN",
+   "case_id": "RN-CS-043",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Late decelerations during oxytocin induction",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each type of fetal heart rate deceleration, select its cause.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Early decelerations"
+     },
+     {
+      "id": "r2",
+      "text": "Variable decelerations"
+     },
+     {
+      "id": "r3",
+      "text": "Late decelerations"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Fetal head compression"
+     },
+     {
+      "id": "c2",
+      "text": "Cord compression"
+     },
+     {
+      "id": "c3",
+      "text": "Uteroplacental insufficiency"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 3,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Early decelerations are caused by fetal head compression, variable decelerations by cord compression, and late decelerations by uteroplacental insufficiency.",
+   "rationale_by_option": {
+    "r1": "Fetal head compression: early decelerations are caused by fetal head compression.",
+    "r2": "Cord compression: variable decelerations are caused by cord compression.",
+    "r3": "Uteroplacental insufficiency: late decelerations are caused by uteroplacental insufficiency."
+   },
+   "teaching_point": "Early: head. Variable: cord. Late: placenta.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 16.4 Nursing Interventions Based on Fetal Heart Rate and Uterine Contraction Patterns",
+     "detail": "Table 16.5 causes of and interventions for early, variable and late decelerations; Category II and III tracings and intrauterine resuscitation",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/16-4-nursing-interventions-based-on-fetal-heart-rate-and-uterine-contraction-patterns"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-043-3",
+   "exam": "RN",
+   "case_id": "RN-CS-043",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Late decelerations during oxytocin induction",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1400. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The fetal heart rate pattern is most consistent with {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "uteroplacental insufficiency"
+      },
+      {
+       "id": "a2",
+       "text": "fetal head compression"
+      },
+      {
+       "id": "a3",
+       "text": "cord compression"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the late decelerations"
+      },
+      {
+       "id": "b2",
+       "text": "the intact membranes"
+      },
+      {
+       "id": "b3",
+       "text": "the gestational age"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Late decelerations are caused by uteroplacental insufficiency.",
+   "rationale_by_option": {
+    "a1": "Correct. Late decelerations are caused by uteroplacental insufficiency.",
+    "a2": "Fetal head compression causes early decelerations.",
+    "a3": "Cord compression causes variable decelerations.",
+    "b1": "Correct. Late decelerations point to uteroplacental insufficiency.",
+    "b2": "Intact membranes do not show the cause of the decelerations.",
+    "b3": "The gestational age does not show the cause of the decelerations."
+   },
+   "teaching_point": "Late decelerations: uteroplacental insufficiency.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 16.4 Nursing Interventions Based on Fetal Heart Rate and Uterine Contraction Patterns",
+     "detail": "Table 16.5 causes of and interventions for early, variable and late decelerations; Category II and III tracings and intrauterine resuscitation",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/16-4-nursing-interventions-based-on-fetal-heart-rate-and-uterine-contraction-patterns"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-043-4",
+   "exam": "RN",
+   "case_id": "RN-CS-043",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Late decelerations during oxytocin induction",
+   "subtopic": "generate solutions",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each intervention, select the deceleration pattern it is listed for.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Correct hypotension with a fluid bolus"
+     },
+     {
+      "id": "r2",
+      "text": "Perform a vaginal exam to check for a prolapsed cord"
+     },
+     {
+      "id": "r3",
+      "text": "Consider amnioinfusion"
+     },
+     {
+      "id": "r4",
+      "text": "Prepare for birth"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Early"
+     },
+     {
+      "id": "c2",
+      "text": "Variable"
+     },
+     {
+      "id": "c3",
+      "text": "Late"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c3",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "For late decelerations, the interventions are to discontinue oxytocin, consider terbutaline if there is tachysystole, change position to left lateral, correct hypotension with a fluid bolus and notify the primary health care provider. For variable decelerations, they include a vaginal exam to check for a prolapsed cord and considering amnioinfusion. For early decelerations, the nurse performs a vaginal exam as needed to check cervical dilation, fetal station and position, and prepares for birth.",
+   "rationale_by_option": {
+    "r1": "Late: correcting hypotension with a fluid bolus is listed for late decelerations.",
+    "r2": "Variable: a vaginal exam to check for a prolapsed cord or rapid fetal descent is listed for variable decelerations.",
+    "r3": "Variable: amnioinfusion is considered for variable decelerations.",
+    "r4": "Early: preparing for birth is listed for early decelerations."
+   },
+   "teaching_point": "Match each intervention to its pattern.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 16.4 Nursing Interventions Based on Fetal Heart Rate and Uterine Contraction Patterns",
+     "detail": "Table 16.5 causes of and interventions for early, variable and late decelerations; Category II and III tracings and intrauterine resuscitation",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/16-4-nursing-interventions-based-on-fetal-heart-rate-and-uterine-contraction-patterns"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-043-5",
+   "exam": "RN",
+   "case_id": "RN-CS-043",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Late decelerations during oxytocin induction",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which actions should the nurse take now?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Increase the oxytocin to speed the birth."
+     },
+     {
+      "id": "o2",
+      "text": "Turn the client to the left side."
+     },
+     {
+      "id": "o3",
+      "text": "Keep the client lying on their back."
+     },
+     {
+      "id": "o4",
+      "text": "Give the IV fluid bolus as prescribed."
+     },
+     {
+      "id": "o5",
+      "text": "Notify the primary health care provider."
+     },
+     {
+      "id": "o6",
+      "text": "Discontinue the oxytocin."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "For late decelerations, the nurse discontinues oxytocin, changes the client's position to left lateral, corrects hypotension with a fluid bolus and notifies the primary health care provider.",
+   "rationale_by_option": {
+    "o1": "Oxytocin is discontinued, not increased, for late decelerations.",
+    "o2": "Correct. Changing position to left lateral is an intervention for late decelerations.",
+    "o3": "The intervention is to change position to left lateral.",
+    "o4": "Correct. Hypotension is corrected with a fluid bolus.",
+    "o5": "Correct. Notifying the primary health care provider is an intervention for late decelerations.",
+    "o6": "Correct. Discontinuing oxytocin is an intervention for late decelerations."
+   },
+   "teaching_point": "Late decelerations: oxytocin off, left side, fluid bolus, notify.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 16.4 Nursing Interventions Based on Fetal Heart Rate and Uterine Contraction Patterns",
+     "detail": "Table 16.5 causes of and interventions for early, variable and late decelerations; Category II and III tracings and intrauterine resuscitation",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/16-4-nursing-interventions-based-on-fetal-heart-rate-and-uterine-contraction-patterns"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-043-6",
+   "exam": "RN",
+   "case_id": "RN-CS-043",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Late decelerations during oxytocin induction",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1440. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "Because the tracing has not responded to intrauterine resuscitation, it is now {s1}, and the nurse expects {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "Category III"
+      },
+      {
+       "id": "a2",
+       "text": "Category I"
+      },
+      {
+       "id": "a3",
+       "text": "a normal tracing"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "birth to be expedited"
+      },
+      {
+       "id": "b2",
+       "text": "oxytocin to be restarted"
+      },
+      {
+       "id": "b3",
+       "text": "monitoring to stop"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Category II tracings that do not respond to intrauterine resuscitation become Category III. Category III tracings imply fetal hypoxia; intrauterine resuscitation should be started and birth should be expedited.",
+   "rationale_by_option": {
+    "a1": "Correct. Category II tracings that do not respond to intrauterine resuscitation become Category III.",
+    "a2": "The tracing still shows late decelerations and has not responded to resuscitation.",
+    "a3": "The tracing has not responded to resuscitation.",
+    "b1": "Correct. Category III tracings imply fetal hypoxia, so resuscitation continues and birth should be expedited.",
+    "b2": "Oxytocin was discontinued as part of the response to late decelerations.",
+    "b3": "Category III tracings call for continued resuscitation and expedited birth."
+   },
+   "teaching_point": "No response to resuscitation: Category III, expedite birth.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 16.4 Nursing Interventions Based on Fetal Heart Rate and Uterine Contraction Patterns",
+     "detail": "Table 16.5 causes of and interventions for early, variable and late decelerations; Category II and III tracings and intrauterine resuscitation",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/16-4-nursing-interventions-based-on-fetal-heart-rate-and-uterine-contraction-patterns"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-044-1",
+   "exam": "RN",
+   "case_id": "RN-CS-044",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn hypoglycemia in an infant of a diabetic parent",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0930. Highlight the findings that are signs of newborn hypoglycemia.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0930:"
+     },
+     {
+      "id": "h1",
+      "text": "Jittery."
+     },
+     {
+      "id": "h2",
+      "text": "Poor muscle tone."
+     },
+     {
+      "id": "h3",
+      "text": "Axillary temperature 96.4 F."
+     },
+     {
+      "id": "h4",
+      "text": "Crying."
+     },
+     {
+      "id": "h5",
+      "text": "Lungs clear."
+     },
+     {
+      "id": "h6",
+      "text": "Pink mucous membranes."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of newborn hypoglycemia include shakiness or jitteriness, hypothermia, poor muscle tone, lethargy and seizures. Crying is a late hunger cue that rapidly uses up glycogen stores.",
+   "rationale_by_option": {
+    "h1": "Correct. Jitteriness is a sign of newborn hypoglycemia.",
+    "h2": "Correct. Poor muscle tone is a sign of newborn hypoglycemia.",
+    "h3": "Correct. Low body temperature is a sign of newborn hypoglycemia.",
+    "h4": "Crying is a late hunger cue; it is not listed as a sign, though it depletes glycogen stores.",
+    "h5": "Clear lungs are an expected finding.",
+    "h6": "Pink mucous membranes are an expected finding."
+   },
+   "teaching_point": "Newborn hypoglycemia: jittery, floppy, cold.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-044-2",
+   "exam": "RN",
+   "case_id": "RN-CS-044",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn hypoglycemia in an infant of a diabetic parent",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is a risk factor for newborn hypoglycemia or a sign of it.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Born to a parent with diabetes"
+     },
+     {
+      "id": "r2",
+      "text": "Large for gestational age"
+     },
+     {
+      "id": "r3",
+      "text": "Jitteriness"
+     },
+     {
+      "id": "r4",
+      "text": "Poor muscle tone"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Risk factor"
+     },
+     {
+      "id": "c2",
+      "text": "Sign"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Risk factors for newborn hypoglycemia include being small, large or growth-restricted for gestational age, being an infant of a diabetic mother, a stressful birth and cold stress. Signs include jitteriness, hypothermia and poor muscle tone.",
+   "rationale_by_option": {
+    "r1": "Risk factor: infants of a diabetic mother are at risk for hypoglycemia.",
+    "r2": "Risk factor: being large for gestational age is a risk factor.",
+    "r3": "Sign: jitteriness is a sign of hypoglycemia.",
+    "r4": "Sign: poor muscle tone is a sign of hypoglycemia."
+   },
+   "teaching_point": "Sort the risk factors from the signs.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-044-3",
+   "exam": "RN",
+   "case_id": "RN-CS-044",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn hypoglycemia in an infant of a diabetic parent",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Laboratory Results at 0930. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The newborn is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "hypoglycemia"
+      },
+      {
+       "id": "a2",
+       "text": "hyperbilirubinemia"
+      },
+      {
+       "id": "a3",
+       "text": "respiratory distress"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "a glucose below the ordered threshold with jitteriness"
+      },
+      {
+       "id": "b2",
+       "text": "the pink mucous membranes"
+      },
+      {
+       "id": "b3",
+       "text": "the clear lungs"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "An at-risk newborn with a glucose below the ordered threshold and signs such as jitteriness, poor tone and hypothermia has hypoglycemia. Signs are not always visible, so at-risk infants are tested regardless of symptoms.",
+   "rationale_by_option": {
+    "a1": "Correct. The glucose is below the threshold in the orders and the newborn is jittery.",
+    "a2": "Nothing in the notes describes jaundice.",
+    "a3": "The lungs are clear and the mucous membranes are pink.",
+    "b1": "Correct. A low glucose with jitteriness points to hypoglycemia.",
+    "b2": "Pink mucous membranes are an expected finding.",
+    "b3": "Clear lungs are an expected finding."
+   },
+   "teaching_point": "Low glucose plus jitteriness: hypoglycemia.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-044-4",
+   "exam": "RN",
+   "case_id": "RN-CS-044",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn hypoglycemia in an infant of a diabetic parent",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders. For each action, specify whether it is indicated or not indicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Give oral glucose gel as prescribed"
+     },
+     {
+      "id": "r2",
+      "text": "Place the newborn skin-to-skin with the parent"
+     },
+     {
+      "id": "r3",
+      "text": "Help the parent breastfeed now"
+     },
+     {
+      "id": "r4",
+      "text": "Let the newborn cry until the next scheduled feeding"
+     },
+     {
+      "id": "r5",
+      "text": "Keep the newborn in a bassinet away from the parent"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Not indicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "For newborn hypoglycemia, the nurse gives a fast-acting source of glucose such as oral glucose gel or breastfeeding, promotes skin-to-skin contact to prevent cold stress, and encourages feeding in response to cues rather than a set schedule.",
+   "rationale_by_option": {
+    "r1": "Indicated. Treatment may include a fast-acting source of glucose such as oral glucose gel.",
+    "r2": "Indicated. Skin-to-skin contact helps prevent cold stress, a cause of hypoglycemia.",
+    "r3": "Indicated. Breastfeeding is a source of glucose and is encouraged in response to feeding cues.",
+    "r4": "Not indicated. Crying is a late hunger cue that rapidly depletes glycogen stores, and feeding follows cues rather than a set schedule.",
+    "r5": "Not indicated. Continuous rooming-in and skin-to-skin contact are promoted."
+   },
+   "teaching_point": "Glucose gel, skin-to-skin, feed on cue.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-044-5",
+   "exam": "RN",
+   "case_id": "RN-CS-044",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Newborn hypoglycemia in an infant of a diabetic parent",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse teaches the parents how to help keep the newborn's blood glucose up. Which instructions should the nurse include?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep the baby skin-to-skin to stay warm."
+     },
+     {
+      "id": "o2",
+      "text": "Crying is a late hunger cue."
+     },
+     {
+      "id": "o3",
+      "text": "Keep the baby in the room with you."
+     },
+     {
+      "id": "o4",
+      "text": "Feed the baby in response to early feeding cues."
+     },
+     {
+      "id": "o5",
+      "text": "Feed only on a strict schedule."
+     },
+     {
+      "id": "o6",
+      "text": "Wait until the baby cries hard before feeding."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Parents are taught to feed in response to cues rather than a set schedule, that crying is a late hunger cue that rapidly depletes glycogen stores, and to keep the newborn skin-to-skin and rooming-in.",
+   "rationale_by_option": {
+    "o1": "Correct. Skin-to-skin contact helps prevent cold stress, a cause of hypoglycemia.",
+    "o2": "Correct. Parents are taught that crying is a late hunger cue and rapidly depletes glycogen stores.",
+    "o3": "Correct. Continuous rooming-in is promoted.",
+    "o4": "Correct. Breastfeeding is encouraged in response to feeding cues rather than a set schedule.",
+    "o5": "Feeding follows the baby's cues, not a set schedule.",
+    "o6": "Crying rapidly depletes glycogen stores and can drop blood glucose."
+   },
+   "teaching_point": "Feed on early cues; skin-to-skin; room in.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-044-6",
+   "exam": "RN",
+   "case_id": "RN-CS-044",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn hypoglycemia in an infant of a diabetic parent",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the Nurses' Notes at 1010 with the notes at 0930. For each finding, specify whether it has improved or has not changed.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Blood glucose"
+     },
+     {
+      "id": "r2",
+      "text": "Jitteriness"
+     },
+     {
+      "id": "r3",
+      "text": "Muscle tone"
+     },
+     {
+      "id": "r4",
+      "text": "Body temperature"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "No change"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Glucose above the ordered threshold, with jitteriness, poor tone and low temperature resolved, shows the treatment worked. Feeding on cue and skin-to-skin contact continue.",
+   "rationale_by_option": {
+    "r1": "Improved: the recheck is above the treatment threshold in the orders.",
+    "r2": "Improved: the newborn is no longer jittery.",
+    "r3": "Improved: muscle tone is now good.",
+    "r4": "Improved: the temperature has risen with skin-to-skin contact."
+   },
+   "teaching_point": "Glucose up, signs gone: improved.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-045-1",
+   "exam": "RN",
+   "case_id": "RN-CS-045",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn hyperbilirubinemia treated with phototherapy",
+   "subtopic": "recognize cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes on day 3. Highlight the findings that need follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, day 3, 0800:"
+     },
+     {
+      "id": "h1",
+      "text": "Jaundice on the face, chest and abdomen."
+     },
+     {
+      "id": "h2",
+      "text": "Sleepy and difficult to wake for feeds."
+     },
+     {
+      "id": "h3",
+      "text": "Fussy when awake."
+     },
+     {
+      "id": "h4",
+      "text": "Stools yellow."
+     },
+     {
+      "id": "h5",
+      "text": "Breastfeeding."
+     },
+     {
+      "id": "h6",
+      "text": "Term newborn."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Jaundice first appears on the face, then the chest and abdomen, and finally the arms and legs. A newborn with significant hyperbilirubinemia is difficult to awaken and very fussy when awake. A loss of color in the stool warrants investigation; yellow stools do not.",
+   "rationale_by_option": {
+    "h1": "Correct. Jaundice first appears on the face, then the chest and abdomen, and finally the arms and legs; here it has spread past the face.",
+    "h2": "Correct. A newborn with significant hyperbilirubinemia is difficult to awaken.",
+    "h3": "Correct. A newborn with significant hyperbilirubinemia is very fussy when awake.",
+    "h4": "Yellow stools are not a concern; a loss of color in the stool warrants investigation.",
+    "h5": "Breastfeeding is expected and is encouraged.",
+    "h6": "Being born at term is not a finding of concern."
+   },
+   "teaching_point": "Spreading jaundice, hard to wake, fussy: follow up.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-045-2",
+   "exam": "RN",
+   "case_id": "RN-CS-045",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn hyperbilirubinemia treated with phototherapy",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is a sign of significant hyperbilirubinemia or not a sign of it.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Very fussy when awake"
+     },
+     {
+      "id": "r2",
+      "text": "High-pitched cry"
+     },
+     {
+      "id": "r3",
+      "text": "Twitching"
+     },
+     {
+      "id": "r4",
+      "text": "Yellow stools"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of significant hyperbilirubinemia"
+     },
+     {
+      "id": "c2",
+      "text": "Not a sign"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "A newborn with significant hyperbilirubinemia is difficult to awaken and, when awake, very fussy with a high-pitched cry. Neurologic signs include hyperreflexia, twitching and convulsions.",
+   "rationale_by_option": {
+    "r1": "Sign: a newborn with significant hyperbilirubinemia is very fussy when awake.",
+    "r2": "Sign: a high-pitched cry is a sign of significant hyperbilirubinemia.",
+    "r3": "Sign: neurologic signs such as hyperreflexia, twitching and convulsions point to significant hyperbilirubinemia.",
+    "r4": "Not a sign: a loss of color in the stool warrants investigation, not yellow stools."
+   },
+   "teaching_point": "Very fussy, high-pitched cry, twitching: significant.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-045-3",
+   "exam": "RN",
+   "case_id": "RN-CS-045",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn hyperbilirubinemia treated with phototherapy",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Laboratory Results on day 3. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "Without treatment, the newborn is at highest risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "kernicterus"
+      },
+      {
+       "id": "a2",
+       "text": "hypoglycemia"
+      },
+      {
+       "id": "a3",
+       "text": "dehydration from diarrhea"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the bilirubin above the phototherapy threshold"
+      },
+      {
+       "id": "b2",
+       "text": "the yellow stools"
+      },
+      {
+       "id": "b3",
+       "text": "breastfeeding"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Mild jaundice is harmless, but untreated rising bilirubin can lead to kernicterus.",
+   "rationale_by_option": {
+    "a1": "Correct. Untreated rising bilirubin can lead to kernicterus.",
+    "a2": "Nothing in the record points to low blood glucose.",
+    "a3": "Nothing in the record describes diarrhea.",
+    "b1": "Correct. The bilirubin is above the threshold for treatment, and untreated rising bilirubin can lead to kernicterus.",
+    "b2": "Yellow stools are not a concern.",
+    "b3": "Breastfeeding is encouraged; frequent feedings promote hydration."
+   },
+   "teaching_point": "Rising bilirubin, untreated: kernicterus risk.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-045-4",
+   "exam": "RN",
+   "case_id": "RN-CS-045",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn hyperbilirubinemia treated with phototherapy",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders. For each action, specify whether it is indicated or contraindicated during phototherapy.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Cover the newborn's eyes with eye patches"
+     },
+     {
+      "id": "r2",
+      "text": "Leave only a diaper on to expose the skin"
+     },
+     {
+      "id": "r3",
+      "text": "Monitor the newborn's temperature as ordered"
+     },
+     {
+      "id": "r4",
+      "text": "Encourage frequent feedings as ordered"
+     },
+     {
+      "id": "r5",
+      "text": "Leave the lights on during the bilirubin blood draw"
+     },
+     {
+      "id": "r6",
+      "text": "Dress the newborn in a sleeper under the lights"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2",
+     "r6": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 6,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "During phototherapy, the newborn wears eye patches and only a diaper for maximum skin exposure. The nurse monitors temperature because phototherapy can raise it to dangerous levels, encourages frequent feedings, and turns phototherapy off during bilirubin blood draws.",
+   "rationale_by_option": {
+    "r1": "Indicated. Eye patches protect the eyes during treatment.",
+    "r2": "Indicated. A diaper alone allows maximum skin exposure while protecting the genitals.",
+    "r3": "Indicated. Phototherapy can raise a newborn's temperature to dangerous levels, so it is monitored.",
+    "r4": "Indicated. Frequent feedings promote hydration and help the milk supply.",
+    "r5": "Contraindicated. Phototherapy must be turned off during serum bilirubin blood draws.",
+    "r6": "Contraindicated. Clothing would block the light; the newborn wears only a diaper for maximum skin exposure."
+   },
+   "teaching_point": "Eyes covered, skin exposed, temperature watched, feed often, lights off for draws.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-045-5",
+   "exam": "RN",
+   "case_id": "RN-CS-045",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Newborn hyperbilirubinemia treated with phototherapy",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse teaches the parents about phototherapy. Which statements should the nurse include?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The eye patches can stay off while the baby is under the lights."
+     },
+     {
+      "id": "o2",
+      "text": "The lights help the body clear bilirubin in the stool and urine."
+     },
+     {
+      "id": "o3",
+      "text": "Tell the nurse if the baby's stool loses its color."
+     },
+     {
+      "id": "o4",
+      "text": "The eye covers can come off when you hold the baby to bond."
+     },
+     {
+      "id": "o5",
+      "text": "Frequent feedings help keep the baby hydrated."
+     },
+     {
+      "id": "o6",
+      "text": "Dress the baby warmly while under the lights."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Parents learn that frequent feedings promote hydration, that eye covers may be removed for bonding, that a loss of stool color needs investigation, and that phototherapy helps bilirubin leave through the stool and urine.",
+   "rationale_by_option": {
+    "o1": "Eye patches are worn over the eyes while the baby is under the lights.",
+    "o2": "Correct. Phototherapy improves the solubility of bilirubin for faster removal through the stool and urine.",
+    "o3": "Correct. A loss of color in the stool warrants investigation.",
+    "o4": "Correct. Eye covers may be removed for parent-baby bonding.",
+    "o5": "Correct. Frequent feedings promote good hydration and help boost the milk supply.",
+    "o6": "The baby wears only a diaper under the lights for maximum skin exposure."
+   },
+   "teaching_point": "Feed often, eyes covered under the lights, report pale stools.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-045-6",
+   "exam": "RN",
+   "case_id": "RN-CS-045",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn hyperbilirubinemia treated with phototherapy",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes on day 4. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Jaundice on the chest and abdomen"
+     },
+     {
+      "id": "r2",
+      "text": "Waking for feeds"
+     },
+     {
+      "id": "r3",
+      "text": "Yellow, frequent stools"
+     },
+     {
+      "id": "r4",
+      "text": "Axillary temperature 100.6 F"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Fading jaundice, better waking and colored stools show improvement. Phototherapy can raise a newborn's temperature to dangerous levels, so an elevated temperature needs follow-up.",
+   "rationale_by_option": {
+    "r1": "Shows improvement: the jaundice is fading.",
+    "r2": "Shows improvement: the newborn was difficult to wake and is now waking for feeds.",
+    "r3": "Shows improvement: stool color is kept, and phototherapy helps bilirubin leave through the stool.",
+    "r4": "Needs follow-up: phototherapy can raise a newborn's temperature to dangerous levels, so the nurse follows up on this elevation."
+   },
+   "teaching_point": "Jaundice fading; watch the temperature under the lights.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-046-1",
+   "exam": "RN",
+   "case_id": "RN-CS-046",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "RSV bronchiolitis in a young infant",
+   "subtopic": "recognize cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1100. Highlight the findings that are symptoms of RSV in a young infant.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1100:"
+     },
+     {
+      "id": "h1",
+      "text": "Runny nose."
+     },
+     {
+      "id": "h2",
+      "text": "Eating less."
+     },
+     {
+      "id": "h3",
+      "text": "Cough."
+     },
+     {
+      "id": "h4",
+      "text": "Wheezing."
+     },
+     {
+      "id": "h5",
+      "text": "Irritable."
+     },
+     {
+      "id": "h6",
+      "text": "Pause in breathing."
+     },
+     {
+      "id": "h7",
+      "text": "Born at 33 weeks' gestation."
+     },
+     {
+      "id": "h8",
+      "text": "Anterior fontanel soft and flat."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5",
+     "h6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 6,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Infants with RSV may have a runny nose and a decrease in appetite before other symptoms, then a cough, followed by sneezing, fever and wheezing. Symptoms in very young infants can include irritability, decreased activity and apnea.",
+   "rationale_by_option": {
+    "h1": "Correct. Rhinorrhea is often an early symptom of RSV in infants.",
+    "h2": "Correct. A decrease in appetite is often an early symptom.",
+    "h3": "Correct. Cough develops after the early symptoms.",
+    "h4": "Correct. Wheezing may follow the cough.",
+    "h5": "Correct. Irritability is a symptom in very young infants.",
+    "h6": "Correct. Apnea is a symptom in very young infants.",
+    "h7": "Premature birth raises the risk of severe illness; it is not a symptom.",
+    "h8": "A soft, flat fontanel is not a symptom of RSV."
+   },
+   "teaching_point": "RSV in young infants: runny nose and poor appetite, then cough and wheeze; watch for apnea.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "CDC, Clinical Overview of RSV (August 18, 2025)",
+     "detail": "Clinical features in infants (rhinorrhea and decreased appetite, then cough, then sneezing, fever and wheezing); hospital care (oxygen, rehydration, supportive care)",
+     "url": "https://www.cdc.gov/rsv/hcp/clinical-overview/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-046-2",
+   "exam": "RN",
+   "case_id": "RN-CS-046",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "RSV bronchiolitis in a young infant",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is a risk factor for severe RSV illness, a symptom of RSV in a young infant, or a sign of respiratory distress.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Born at 33 weeks' gestation"
+     },
+     {
+      "id": "r2",
+      "text": "Pause in breathing"
+     },
+     {
+      "id": "r3",
+      "text": "Nasal flaring"
+     },
+     {
+      "id": "r4",
+      "text": "Fast breathing"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Risk factor"
+     },
+     {
+      "id": "c2",
+      "text": "RSV symptom in a young infant"
+     },
+     {
+      "id": "c3",
+      "text": "Sign of respiratory distress"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Premature birth and younger age raise the risk of severe RSV illness. Very young infants with RSV can have apnea. Tachypnea and dyspnea are the first signs of respiratory distress, and nasal flaring is a sign of accessory muscle use.",
+   "rationale_by_option": {
+    "r1": "Risk factor: children born prematurely are at higher risk for severe RSV illness.",
+    "r2": "RSV symptom: apnea is a symptom of RSV in very young infants.",
+    "r3": "Sign of respiratory distress: nasal flaring is an example of accessory muscle use.",
+    "r4": "Sign of respiratory distress: tachypnea is one of the first signs of respiratory distress."
+   },
+   "teaching_point": "Prematurity is a risk; apnea is a symptom; flaring and fast breathing are distress.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-046-3",
+   "exam": "RN",
+   "case_id": "RN-CS-046",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "RSV bronchiolitis in a young infant",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the client record at 1100. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The infant most likely has {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "bronchiolitis from RSV"
+      },
+      {
+       "id": "a2",
+       "text": "a febrile seizure"
+      },
+      {
+       "id": "a3",
+       "text": "dehydration from diarrhea"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "wheezing that followed a runny nose and cough"
+      },
+      {
+       "id": "b2",
+       "text": "the soft, flat fontanel"
+      },
+      {
+       "id": "b3",
+       "text": "the temperature alone"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "RSV can cause bronchiolitis, inflammation of the small airways in the lung. In infants, a runny nose and decreased appetite often come first, then cough, then sneezing, fever and wheezing.",
+   "rationale_by_option": {
+    "a1": "Correct. The RSV test is positive, and bronchiolitis, inflammation of the small airways in the lung, is a severe form of RSV illness.",
+    "a2": "Nothing in the notes describes a seizure.",
+    "a3": "Nothing in the notes describes diarrhea.",
+    "b1": "Correct. RSV in infants often starts with a runny nose and poor appetite, followed by cough and then wheezing.",
+    "b2": "A soft, flat fontanel is not a sign of bronchiolitis.",
+    "b3": "Fever alone does not point to the airways."
+   },
+   "teaching_point": "Runny nose, then cough, then wheeze, RSV positive: bronchiolitis.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "CDC, Clinical Overview of RSV (August 18, 2025)",
+     "detail": "Clinical features in infants (rhinorrhea and decreased appetite, then cough, then sneezing, fever and wheezing); hospital care (oxygen, rehydration, supportive care)",
+     "url": "https://www.cdc.gov/rsv/hcp/clinical-overview/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-046-4",
+   "exam": "RN",
+   "case_id": "RN-CS-046",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "RSV bronchiolitis in a young infant",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders. For each action, specify whether it is indicated or not indicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Give oxygen as prescribed"
+     },
+     {
+      "id": "r2",
+      "text": "Give IV fluids as prescribed"
+     },
+     {
+      "id": "r3",
+      "text": "Watch for pauses in breathing on the monitor"
+     },
+     {
+      "id": "r4",
+      "text": "Withhold all fluids until the cough stops"
+     },
+     {
+      "id": "r5",
+      "text": "Stop the monitor once the infant falls asleep"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Not indicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Infants hospitalized with RSV may need oxygen, rehydration and mechanical ventilation; most improve with supportive care. Very young infants can have apnea, so monitoring continues.",
+   "rationale_by_option": {
+    "r1": "Indicated. Infants hospitalized with RSV may need oxygen.",
+    "r2": "Indicated. Infants hospitalized with RSV may need rehydration.",
+    "r3": "Indicated. Apnea is a symptom of RSV in very young infants, and the orders call for monitoring and reporting any pause.",
+    "r4": "Not indicated. Infants with RSV may need rehydration, not fluid restriction.",
+    "r5": "Not indicated. Apnea can occur in very young infants with RSV, so monitoring continues."
+   },
+   "teaching_point": "RSV in hospital: oxygen, fluids, watch for apnea.",
+   "references": [
+    {
+     "source": "CDC, Clinical Overview of RSV (August 18, 2025)",
+     "detail": "Clinical features in infants (rhinorrhea and decreased appetite, then cough, then sneezing, fever and wheezing); hospital care (oxygen, rehydration, supportive care)",
+     "url": "https://www.cdc.gov/rsv/hcp/clinical-overview/index.html"
+    },
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-046-5",
+   "exam": "RN",
+   "case_id": "RN-CS-046",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "RSV bronchiolitis in a young infant",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The infant is improving, and the nurse teaches the parents about care after discharge. When should the parents seek medical attention?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "When the baby has difficulty breathing."
+     },
+     {
+      "id": "o2",
+      "text": "Only if the baby stops eating completely."
+     },
+     {
+      "id": "o3",
+      "text": "When the baby is not drinking enough fluids."
+     },
+     {
+      "id": "o4",
+      "text": "Only if a fever lasts for a full week."
+     },
+     {
+      "id": "o5",
+      "text": "When the baby's symptoms are getting worse."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Parents should seek medical attention if the child is having difficulty breathing, not drinking enough fluids, or experiencing worsening symptoms.",
+   "rationale_by_option": {
+    "o1": "Correct. Seek medical attention if the child is having difficulty breathing.",
+    "o2": "Not drinking enough fluids is already a reason to seek care.",
+    "o3": "Correct. Seek medical attention if the child is not drinking enough fluids.",
+    "o4": "Waiting a week delays care; difficulty breathing, poor fluid intake or worsening symptoms are reasons to seek care.",
+    "o5": "Correct. Seek medical attention if symptoms are worsening."
+   },
+   "teaching_point": "Trouble breathing, not drinking enough, or getting worse: get care.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-046-6",
+   "exam": "RN",
+   "case_id": "RN-CS-046",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "RSV bronchiolitis in a young infant",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the client record on day 3 with the record at admission. For each finding, specify whether it has improved or has not changed.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Respiratory rate"
+     },
+     {
+      "id": "r2",
+      "text": "Nasal flaring"
+     },
+     {
+      "id": "r3",
+      "text": "Pauses in breathing"
+     },
+     {
+      "id": "r4",
+      "text": "Feeding"
+     },
+     {
+      "id": "r5",
+      "text": "Cough"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "No change"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Easier, slower breathing without nasal flaring, no apnea and better feeding show improvement with supportive care. The cough continues.",
+   "rationale_by_option": {
+    "r1": "Improved: the infant is breathing more slowly and more easily.",
+    "r2": "Improved: nasal flaring, a sign of respiratory distress, is gone.",
+    "r3": "Improved: there have been no pauses in breathing since admission.",
+    "r4": "Improved: the infant was eating less and is now feeding better.",
+    "r5": "No change: the cough continues."
+   },
+   "teaching_point": "Breathing and feeding better; cough still there.",
+   "references": [
+    {
+     "source": "CDC, Clinical Overview of RSV (August 18, 2025)",
+     "detail": "Clinical features in infants (rhinorrhea and decreased appetite, then cough, then sneezing, fever and wheezing); hospital care (oxygen, rehydration, supportive care)",
+     "url": "https://www.cdc.gov/rsv/hcp/clinical-overview/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-047-1",
+   "exam": "RN",
+   "case_id": "RN-CS-047",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration from viral gastroenteritis in a toddler",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1600. Highlight the findings that are signs of dehydration in a young child.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1600:"
+     },
+     {
+      "id": "h1",
+      "text": "No wet diaper since this morning."
+     },
+     {
+      "id": "h2",
+      "text": "Mouth dry."
+     },
+     {
+      "id": "h3",
+      "text": "No tears when crying."
+     },
+     {
+      "id": "h4",
+      "text": "Eyes sunken."
+     },
+     {
+      "id": "h5",
+      "text": "Skin turgor decreased."
+     },
+     {
+      "id": "h6",
+      "text": "Lacks energy."
+     },
+     {
+      "id": "h7",
+      "text": "Stools with no blood."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5",
+     "h6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 6,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of dehydration in an infant or young child include thirst, urinating less than usual or fewer wet diapers, lack of energy, dry mouth, no tears when crying, decreased skin turgor and sunken eyes or cheeks.",
+   "rationale_by_option": {
+    "h1": "Correct. Fewer wet diapers is a sign of dehydration.",
+    "h2": "Correct. Dry mouth is a sign of dehydration.",
+    "h3": "Correct. No tears when crying is a sign of dehydration.",
+    "h4": "Correct. Sunken eyes are a sign of dehydration.",
+    "h5": "Correct. Decreased skin turgor is a sign of dehydration.",
+    "h6": "Correct. Lack of energy is a sign of dehydration.",
+    "h7": "Stools with no blood are not a sign of dehydration; blood in the stool would be a reason to see a doctor right away."
+   },
+   "teaching_point": "Young child dehydration: fewer wet diapers, dry mouth, no tears, sunken eyes, poor turgor, low energy.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-047-2",
+   "exam": "RN",
+   "case_id": "RN-CS-047",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration from viral gastroenteritis in a toddler",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether NIDDK lists it as a reason for the child to see a health care professional right away.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Irritability and lack of energy"
+     },
+     {
+      "id": "r2",
+      "text": "Signs of dehydration"
+     },
+     {
+      "id": "r3",
+      "text": "Stools that are watery with no blood"
+     },
+     {
+      "id": "r4",
+      "text": "Vomiting often"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Reason to be seen right away"
+     },
+     {
+      "id": "c2",
+      "text": "Not listed as a reason"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "A child should see a doctor right away for a change in mental state such as irritability or lack of energy, signs of dehydration, vomiting often, frequent loose stools, or stools that are black and tarry or contain blood or pus.",
+   "rationale_by_option": {
+    "r1": "Reason to be seen right away: a change in mental state, such as irritability or lack of energy.",
+    "r2": "Reason to be seen right away: signs or symptoms of dehydration.",
+    "r3": "Not listed: stools that are black and tarry or contain blood or pus are a reason; watery stools without blood are not listed.",
+    "r4": "Reason to be seen right away: vomiting often."
+   },
+   "teaching_point": "Irritable, dehydrated, vomiting often: be seen now.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-047-3",
+   "exam": "RN",
+   "case_id": "RN-CS-047",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration from viral gastroenteritis in a toddler",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1600. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The child is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "dehydration"
+      },
+      {
+       "id": "a2",
+       "text": "fluid overload"
+      },
+      {
+       "id": "a3",
+       "text": "a febrile seizure"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the dry mouth, sunken eyes and no tears"
+      },
+      {
+       "id": "b2",
+       "text": "the stools with no blood"
+      },
+      {
+       "id": "b3",
+       "text": "the weight alone"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Signs of dehydration in an infant or young child include dry mouth, no tears when crying, sunken eyes or cheeks, decreased skin turgor, lack of energy and fewer wet diapers.",
+   "rationale_by_option": {
+    "a1": "Correct. Dry mouth, sunken eyes and no tears when crying are signs of dehydration in a young child.",
+    "a2": "The child has lost fluid through vomiting and diarrhea.",
+    "a3": "Nothing in the notes describes a seizure.",
+    "b1": "Correct. These are signs of dehydration in a young child.",
+    "b2": "Stools without blood are not a sign of dehydration.",
+    "b3": "A single weight does not show dehydration without an earlier weight to compare."
+   },
+   "teaching_point": "Dry mouth, no tears, sunken eyes: dehydration.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-047-4",
+   "exam": "RN",
+   "case_id": "RN-CS-047",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration from viral gastroenteritis in a toddler",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Give oral rehydration solution as directed"
+     },
+     {
+      "id": "r2",
+      "text": "Weigh diapers to track output"
+     },
+     {
+      "id": "r3",
+      "text": "Give loperamide to stop the diarrhea"
+     },
+     {
+      "id": "r4",
+      "text": "Give bismuth subsalicylate for the stomach upset"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Children with viral gastroenteritis are given an oral rehydration solution as directed to replace lost fluids and electrolytes. Antidiarrheal medicines such as loperamide and bismuth subsalicylate can be unsafe for infants and children.",
+   "rationale_by_option": {
+    "r1": "Indicated. An oral rehydration solution replaces lost fluids and electrolytes.",
+    "r2": "Indicated. Urinating less than usual is a sign of dehydration, so output is tracked.",
+    "r3": "Contraindicated. Loperamide can be unsafe for infants and children, and the orders say no antidiarrheal medicines.",
+    "r4": "Contraindicated. Bismuth subsalicylate can be unsafe for infants and children, and the orders say no antidiarrheal medicines."
+   },
+   "teaching_point": "Oral rehydration solution yes; antidiarrheals no.",
+   "references": [
+    {
+     "source": "NIDDK, Treatment of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Oral rehydration solutions for children as directed; antidiarrheal medicines can be unsafe for infants and children; severe dehydration treated in a hospital",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
+    },
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-047-5",
+   "exam": "RN",
+   "case_id": "RN-CS-047",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Dehydration from viral gastroenteritis in a toddler",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse teaches the parent about caring for the child at home. Which instructions should the nurse include?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Come back right away if stools are black and tarry or contain blood."
+     },
+     {
+      "id": "o2",
+      "text": "Talk with the health care provider before giving any over-the-counter medicine."
+     },
+     {
+      "id": "o3",
+      "text": "Give the oral rehydration solution as directed."
+     },
+     {
+      "id": "o4",
+      "text": "Give an antidiarrheal medicine if the diarrhea continues."
+     },
+     {
+      "id": "o5",
+      "text": "Come back right away if the child cannot drink enough fluids."
+     },
+     {
+      "id": "o6",
+      "text": "Wait until the diarrhea has lasted a week before calling."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Parents give an oral rehydration solution as directed, talk with a doctor before giving any over-the-counter medicine, and seek care right away for black, tarry or bloody stools, signs of dehydration, or if the child cannot drink enough or does not improve.",
+   "rationale_by_option": {
+    "o1": "Correct. Black, tarry or bloody stools are a reason to see a doctor right away.",
+    "o2": "Correct. Parents should talk with a doctor before giving a child an over-the-counter medicine.",
+    "o3": "Correct. Children are given an oral rehydration solution as directed.",
+    "o4": "Antidiarrheal medicines can be unsafe for infants and children.",
+    "o5": "Correct. A child who cannot drink enough liquids or oral rehydration solution should see a doctor right away.",
+    "o6": "Diarrhea lasting more than a day is a reason for a child to see a doctor right away."
+   },
+   "teaching_point": "Oral rehydration solution, no antidiarrheals, know when to come back.",
+   "references": [
+    {
+     "source": "NIDDK, Treatment of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Oral rehydration solutions for children as directed; antidiarrheal medicines can be unsafe for infants and children; severe dehydration treated in a hospital",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
+    },
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-047-6",
+   "exam": "RN",
+   "case_id": "RN-CS-047",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration from viral gastroenteritis in a toddler",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the Nurses' Notes at 2000 with the notes at 1600. For each finding, specify whether it has improved or has not changed.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Wet diapers"
+     },
+     {
+      "id": "r2",
+      "text": "Tears when crying"
+     },
+     {
+      "id": "r3",
+      "text": "Mouth"
+     },
+     {
+      "id": "r4",
+      "text": "Energy"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "No change"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "A wet diaper, tears, a moist mouth and more energy show the dehydration is improving with oral rehydration.",
+   "rationale_by_option": {
+    "r1": "Improved: the child has had a wet diaper.",
+    "r2": "Improved: tears are present when crying.",
+    "r3": "Improved: the mouth is moist.",
+    "r4": "Improved: the child is more active and playing."
+   },
+   "teaching_point": "Wet diaper, tears, moist mouth, more active: improving.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    },
+    {
+     "source": "NIDDK, Treatment of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Oral rehydration solutions for children as directed; antidiarrheal medicines can be unsafe for infants and children; severe dehydration treated in a hospital",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-048-1",
+   "exam": "RN",
+   "case_id": "RN-CS-048",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Febrile seizure in a toddler",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1530. Highlight the findings the nurse should act on right away to keep the child safe during the seizure.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1530:"
+     },
+     {
+      "id": "h1",
+      "text": "Child lying on their back."
+     },
+     {
+      "id": "h2",
+      "text": "Parent is holding the child's arms down."
+     },
+     {
+      "id": "h3",
+      "text": "Toys in the crib."
+     },
+     {
+      "id": "h4",
+      "text": "Parent is reaching to put fingers in the child's mouth."
+     },
+     {
+      "id": "h5",
+      "text": "Seizure started at 1530."
+     },
+     {
+      "id": "h6",
+      "text": "Stiffening and jerking of the arms and legs."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "During a febrile seizure, the child is placed on their side or stomach to prevent choking, nearby objects are removed, nothing is placed in the child's mouth, and the child is not restrained or held.",
+   "rationale_by_option": {
+    "h1": "Correct. The child is put on their side or stomach to prevent choking.",
+    "h2": "Correct. The child is not restrained or held during the seizure.",
+    "h3": "Correct. Nearby objects that could cause injury are removed.",
+    "h4": "Correct. Nothing should ever be placed in the child's mouth during a seizure.",
+    "h5": "Noting the start time is correct; it is not a hazard to fix.",
+    "h6": "This describes the seizure itself; it is not something the nurse can change."
+   },
+   "teaching_point": "Febrile seizure safety: side-lying, nothing in the mouth, no restraint, clear the area.",
+   "references": [
+    {
+     "source": "NINDS, Febrile Seizures (National Institute of Neurological Disorders and Stroke, NIH; the page shows no date)",
+     "detail": "Definition; what to do during a febrile seizure (side or stomach, nothing in the mouth, no restraint, note the start time, ambulance if longer than five minutes or not recovering quickly); simple febrile seizures and long-term health; treating fever does not lower the risk",
+     "url": "https://www.ninds.nih.gov/health-information/disorders/febrile-seizures"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-048-2",
+   "exam": "RN",
+   "case_id": "RN-CS-048",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Febrile seizure in a toddler",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The nurse reviews the client record. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "This is most consistent with a febrile seizure, which is a seizure caused by {s1} in a healthy young child, and simple febrile seizures {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "a fever"
+      },
+      {
+       "id": "a2",
+       "text": "low blood glucose"
+      },
+      {
+       "id": "a3",
+       "text": "a head injury"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "do not cause long-term health problems"
+      },
+      {
+       "id": "b2",
+       "text": "always lead to epilepsy"
+      },
+      {
+       "id": "b3",
+       "text": "always cause brain damage"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "A febrile seizure is a seizure caused by a fever in healthy infants and young children. Simple febrile seizures do not cause long-term health problems, though prolonged febrile seizures may injure the brain.",
+   "rationale_by_option": {
+    "a1": "Correct. A febrile seizure is a seizure caused by a fever in healthy infants and young children.",
+    "a2": "Nothing in the record points to low blood glucose.",
+    "a3": "Nothing in the record describes a head injury.",
+    "b1": "Correct. Simple febrile seizures do not cause long-term health problems.",
+    "b2": "Simple febrile seizures do not cause long-term health problems.",
+    "b3": "Simple febrile seizures do not cause long-term health problems; research suggests prolonged febrile seizures may injure the brain."
+   },
+   "teaching_point": "Fever plus seizure in a healthy young child: febrile seizure.",
+   "references": [
+    {
+     "source": "NINDS, Febrile Seizures (National Institute of Neurological Disorders and Stroke, NIH; the page shows no date)",
+     "detail": "Definition; what to do during a febrile seizure (side or stomach, nothing in the mouth, no restraint, note the start time, ambulance if longer than five minutes or not recovering quickly); simple febrile seizures and long-term health; treating fever does not lower the risk",
+     "url": "https://www.ninds.nih.gov/health-information/disorders/febrile-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-048-3",
+   "exam": "RN",
+   "case_id": "RN-CS-048",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Febrile seizure in a toddler",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1530. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "text": "The child is at highest risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "choking"
+      },
+      {
+       "id": "a2",
+       "text": "dehydration"
+      },
+      {
+       "id": "a3",
+       "text": "a fall from standing"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "lying on their back during the seizure"
+      },
+      {
+       "id": "b2",
+       "text": "the toys in the crib"
+      },
+      {
+       "id": "b3",
+       "text": "the start time"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "During a febrile seizure, the child is put on their side or stomach to prevent choking.",
+   "rationale_by_option": {
+    "a1": "Correct. The child is placed on their side or stomach to prevent choking.",
+    "a2": "Nothing in the notes points to dehydration.",
+    "a3": "The child is lying in the crib, not standing.",
+    "b1": "Correct. A child seizing on their back is at risk of choking; side or stomach positioning prevents it.",
+    "b2": "Toys are an injury hazard; the position is what threatens choking.",
+    "b3": "The start time is recorded; it does not show risk."
+   },
+   "teaching_point": "Seizing on the back: choking risk.",
+   "references": [
+    {
+     "source": "NINDS, Febrile Seizures (National Institute of Neurological Disorders and Stroke, NIH; the page shows no date)",
+     "detail": "Definition; what to do during a febrile seizure (side or stomach, nothing in the mouth, no restraint, note the start time, ambulance if longer than five minutes or not recovering quickly); simple febrile seizures and long-term health; treating fever does not lower the risk",
+     "url": "https://www.ninds.nih.gov/health-information/disorders/febrile-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-048-4",
+   "exam": "RN",
+   "case_id": "RN-CS-048",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Febrile seizure in a toddler",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action during the seizure, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Turn the child onto their side"
+     },
+     {
+      "id": "r2",
+      "text": "Remove objects from the crib"
+     },
+     {
+      "id": "r3",
+      "text": "Note how long the seizure lasts"
+     },
+     {
+      "id": "r4",
+      "text": "Call for emergency help if the seizure lasts longer than five minutes"
+     },
+     {
+      "id": "r5",
+      "text": "Hold the child's arms and legs still"
+     },
+     {
+      "id": "r6",
+      "text": "Place a finger or object in the child's mouth"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2",
+     "r6": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 6,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "During a febrile seizure, the child is put on their side or stomach, nearby objects are removed, nothing is placed in the mouth and the child is not restrained. The start time is noted, and a seizure lasting longer than five minutes needs emergency help.",
+   "rationale_by_option": {
+    "r1": "Indicated. The child is put on their side or stomach to prevent choking.",
+    "r2": "Indicated. Nearby objects are removed.",
+    "r3": "Indicated. The start time is noted so the length of the seizure is known.",
+    "r4": "Indicated. A seizure lasting longer than five minutes calls for emergency help; status epilepticus is a seizure lasting more than five minutes.",
+    "r5": "Contraindicated. The child is not restrained or held during the seizure.",
+    "r6": "Contraindicated. Nothing should ever be placed in the child's mouth during a seizure."
+   },
+   "teaching_point": "Side-lying, clear the area, time it; no restraint, nothing in the mouth.",
+   "references": [
+    {
+     "source": "NINDS, Febrile Seizures (National Institute of Neurological Disorders and Stroke, NIH; the page shows no date)",
+     "detail": "Definition; what to do during a febrile seizure (side or stomach, nothing in the mouth, no restraint, note the start time, ambulance if longer than five minutes or not recovering quickly); simple febrile seizures and long-term health; treating fever does not lower the risk",
+     "url": "https://www.ninds.nih.gov/health-information/disorders/febrile-seizures"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "five minutes",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-048-5",
+   "exam": "RN",
+   "case_id": "RN-CS-048",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Febrile seizure in a toddler",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1545 and teaches the parent what to do if a febrile seizure happens at home. Which instructions should the nurse include?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Call for help if the child does not seem to be recovering quickly."
+     },
+     {
+      "id": "o2",
+      "text": "Hold the child tightly until the jerking stops."
+     },
+     {
+      "id": "o3",
+      "text": "Do not hold the child down."
+     },
+     {
+      "id": "o4",
+      "text": "Put the child on their side or stomach."
+     },
+     {
+      "id": "o5",
+      "text": "Call an ambulance if the seizure lasts longer than five minutes."
+     },
+     {
+      "id": "o6",
+      "text": "Do not put anything in the child's mouth."
+     },
+     {
+      "id": "o7",
+      "text": "Give fever medicine on a schedule to prevent another seizure."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Parents put the child on their side or stomach, place nothing in the mouth, do not restrain the child, note the start time, and call an ambulance if the seizure lasts longer than five minutes or the child does not seem to be recovering quickly. Treating a fever does not lower the risk of a febrile seizure.",
+   "rationale_by_option": {
+    "o1": "Correct. Call for help if the child does not seem to be recovering quickly, even after a shorter seizure.",
+    "o2": "The child is not restrained or held during the seizure.",
+    "o3": "Correct. The child is not restrained or held during the seizure.",
+    "o4": "Correct. The child is put on their side or stomach to prevent choking.",
+    "o5": "Correct. A seizure lasting longer than five minutes calls for an ambulance; status epilepticus is a seizure lasting more than five minutes.",
+    "o6": "Correct. Nothing should ever be placed in the child's mouth during a seizure.",
+    "o7": "Treating a fever does not lower the risk of a febrile seizure, though fever medicine may make the child more comfortable."
+   },
+   "teaching_point": "At home: side-lying, nothing in the mouth, no restraint, time it, call if long.",
+   "references": [
+    {
+     "source": "NINDS, Febrile Seizures (National Institute of Neurological Disorders and Stroke, NIH; the page shows no date)",
+     "detail": "Definition; what to do during a febrile seizure (side or stomach, nothing in the mouth, no restraint, note the start time, ambulance if longer than five minutes or not recovering quickly); simple febrile seizures and long-term health; treating fever does not lower the risk",
+     "url": "https://www.ninds.nih.gov/health-information/disorders/febrile-seizures"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "five minutes",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-048-6",
+   "exam": "RN",
+   "case_id": "RN-CS-048",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Febrile seizure in a toddler",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the Nurses' Notes at 1545 with the notes at 1530. For each finding, specify whether it has improved or has not changed.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Seizure activity"
+     },
+     {
+      "id": "r2",
+      "text": "Position"
+     },
+     {
+      "id": "r3",
+      "text": "Breathing"
+     },
+     {
+      "id": "r4",
+      "text": "Responsiveness"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "No change"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The seizure has stopped, the child is on their side and breathing regularly, and the child is recovering. A child who does not seem to be recovering quickly needs help even after a short seizure.",
+   "rationale_by_option": {
+    "r1": "Improved: the seizure stopped at 1533.",
+    "r2": "Improved: the child is now on their side, which helps prevent choking.",
+    "r3": "Improved: the child is breathing regularly.",
+    "r4": "Improved: the child is drowsy but rousable and recovering."
+   },
+   "teaching_point": "Seizure over, side-lying, recovering.",
+   "references": [
+    {
+     "source": "NINDS, Febrile Seizures (National Institute of Neurological Disorders and Stroke, NIH; the page shows no date)",
+     "detail": "Definition; what to do during a febrile seizure (side or stomach, nothing in the mouth, no restraint, note the start time, ambulance if longer than five minutes or not recovering quickly); simple febrile seizures and long-term health; treating fever does not lower the risk",
+     "url": "https://www.ninds.nih.gov/health-information/disorders/febrile-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }
