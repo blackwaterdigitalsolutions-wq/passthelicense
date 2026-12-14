@@ -1,0 +1,4649 @@
+{
+ "items": [
+  {
+   "item_id": "PN-0201",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Safe sleep",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A parent asks the practical nurse how to put a 2-month-old down for naps. Which instruction should the nurse reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Place the baby on the back for every sleep"
+     },
+     {
+      "id": "o2",
+      "text": "Place the baby on the side, propped with a rolled blanket"
+     },
+     {
+      "id": "o3",
+      "text": "Place the baby on the stomach after feeding"
+     },
+     {
+      "id": "o4",
+      "text": "Let the baby nap on the couch with a parent nearby"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Safe to Sleep: place babies on their backs for all sleep times until age 1, on a firm, flat surface.",
+   "rationale_by_option": {
+    "o1": "Correct. The back is the safest sleep position for all sleep times until age 1.",
+    "o2": "Side positioning is not safe, and blankets do not belong in the sleep area.",
+    "o3": "The stomach is not a sleep position.",
+    "o4": "Couches are not safe sleep surfaces."
+   },
+   "teaching_point": "Back to sleep, every sleep.",
+   "references": [
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "age 1",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0202",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Safe sleep",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which items should the practical nurse tell parents to keep out of an infant's crib?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Pillows"
+     },
+     {
+      "id": "o2",
+      "text": "Crib bumpers"
+     },
+     {
+      "id": "o3",
+      "text": "Soft toys"
+     },
+     {
+      "id": "o4",
+      "text": "Loose blankets"
+     },
+     {
+      "id": "o5",
+      "text": "A fitted sheet on a firm mattress"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Safe to Sleep: remove everything from the sleep area except a fitted sheet covering the mattress.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Correct.",
+    "o3": "Correct.",
+    "o4": "Correct.",
+    "o5": "This is the only item Safe to Sleep keeps in the sleep area."
+   },
+   "teaching_point": "Only a fitted sheet.",
+   "references": [
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0203",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Safe sleep",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A parent says, \"We plan to have the baby sleep in our bed so we can hear her.\" Which response reflects Safe to Sleep guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Bed sharing is fine if you use a firm pillow for the baby.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Room sharing, with the baby's own sleep space near your bed, is safer than sharing your bed.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Put the baby in a separate room with a monitor from the first night.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Bed sharing is safest if the baby sleeps between parents.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Keep the baby's sleep space in the parents' room, near but not in the bed, for at least the first 6 months.",
+   "rationale_by_option": {
+    "o1": "Bed sharing is less safe, and pillows are not recommended.",
+    "o2": "Correct.",
+    "o3": "Keep the baby's sleep space in the parents' room for at least the first 6 months.",
+    "o4": "Not recommended."
+   },
+   "teaching_point": "Room share, do not bed share.",
+   "references": [
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    },
+    {
+     "source": "NICHD Safe to Sleep, Safe Sleep Terms and Definitions",
+     "detail": "Room sharing (AAP: at least the first 6 months)",
+     "url": "https://safetosleep.nichd.nih.gov/about/terms"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "6 months",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0204",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Safe sleep",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A parent asks when tummy time is safe. What should the practical nurse reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "During naps, to prevent a flat head"
+     },
+     {
+      "id": "o2",
+      "text": "Overnight, if the baby sleeps better that way"
+     },
+     {
+      "id": "o3",
+      "text": "Only while the baby is awake and someone is watching"
+     },
+     {
+      "id": "o4",
+      "text": "Only after age 1"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Tummy time is only for when the baby is awake and supervised; it is not a sleep position.",
+   "rationale_by_option": {
+    "o1": "Tummy time is not a sleep position.",
+    "o2": "Never a sleep position.",
+    "o3": "Correct.",
+    "o4": "Tummy time is for awake, supervised play."
+   },
+   "teaching_point": "Awake and watched.",
+   "references": [
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0205",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Postpartum warning signs",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client who gave birth 10 days ago calls the clinic. Which statements should the practical nurse recognize as urgent maternal warning signs and report right away?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"I have a headache that will not go away and my vision is blurry.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"My temperature is 100.6 F.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"My right calf is swollen, red and painful.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"I am having trouble breathing.\""
+     },
+     {
+      "id": "o5",
+      "text": "\"I feel a little tired after night feedings.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "CDC Hear Her lists urgent maternal warning signs, including a headache that will not go away, vision changes, fever of 100.4 F (38 C) or higher, leg swelling, redness or pain, and trouble breathing.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Correct. A fever of 100.4 F or higher is a warning sign.",
+    "o3": "Correct.",
+    "o4": "Correct.",
+    "o5": "Ordinary tiredness differs from overwhelming tiredness."
+   },
+   "teaching_point": "Recognize and report urgent maternal warning signs.",
+   "references": [
+    {
+     "source": "CDC, Hear Her campaign: Urgent Maternal Warning Signs (2024)",
+     "detail": "Urgent maternal warning signs",
+     "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "100.4 F",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "38 C",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0206",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Prenatal warning signs",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A pregnant client at 32 weeks tells the practical nurse that the baby has been moving much less today. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell her to recheck tomorrow"
+     },
+     {
+      "id": "o2",
+      "text": "Tell her this is normal late in pregnancy"
+     },
+     {
+      "id": "o3",
+      "text": "Suggest she drink coffee and wait"
+     },
+     {
+      "id": "o4",
+      "text": "Report it to the RN or provider right away"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Baby's movement stopping or slowing during pregnancy is an urgent maternal warning sign.",
+   "rationale_by_option": {
+    "o1": "Delay is unsafe.",
+    "o2": "It is a warning sign.",
+    "o3": "Not appropriate.",
+    "o4": "Correct. Slowing or stopped fetal movement is an urgent maternal warning sign."
+   },
+   "teaching_point": "Decreased fetal movement is urgent.",
+   "references": [
+    {
+     "source": "CDC, Hear Her campaign: Urgent Maternal Warning Signs (2024)",
+     "detail": "Urgent maternal warning signs",
+     "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0207",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Postpartum warning signs",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A postpartum client reports several findings. For each, specify whether it is an urgent maternal warning sign.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Heavy vaginal bleeding with clots"
+     },
+     {
+      "id": "r2",
+      "text": "Thoughts of harming the baby"
+     },
+     {
+      "id": "r3",
+      "text": "Chest pain with a fast heartbeat"
+     },
+     {
+      "id": "r4",
+      "text": "Breast fullness on day 3"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Urgent warning sign"
+     },
+     {
+      "id": "c2",
+      "text": "Not on the warning-sign list"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Heavy bleeding or clots after pregnancy, thoughts of harming yourself or the baby, and chest pain or a fast heartbeat are urgent warning signs.",
+   "rationale_by_option": {
+    "r1": "Urgent.",
+    "r2": "Urgent.",
+    "r3": "Urgent.",
+    "r4": "Not on the Hear Her list."
+   },
+   "teaching_point": "Know the urgent signs.",
+   "references": [
+    {
+     "source": "CDC, Hear Her campaign: Urgent Maternal Warning Signs (2024)",
+     "detail": "Urgent maternal warning signs",
+     "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0208",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Postpartum warning signs",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "For how long after delivery do the CDC urgent maternal warning signs apply?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "During pregnancy and up to a year after delivery"
+     },
+     {
+      "id": "o2",
+      "text": "Only during labor"
+     },
+     {
+      "id": "o3",
+      "text": "Only the first 24 hours after birth"
+     },
+     {
+      "id": "o4",
+      "text": "Only until the 6-week visit, for every sign"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Hear Her signs apply during pregnancy and in the year after delivery; leg swelling, redness or pain is listed for up to 6 weeks after birth.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Too short.",
+    "o3": "Too short.",
+    "o4": "Most signs apply up to a year; leg signs apply up to 6 weeks."
+   },
+   "teaching_point": "Warning signs apply for a year.",
+   "references": [
+    {
+     "source": "CDC, Hear Her campaign: Urgent Maternal Warning Signs (2024)",
+     "detail": "Urgent maternal warning signs",
+     "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "6 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0209",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Breastfeeding",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which mother should not breastfeed or feed expressed milk, according to CDC?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A mother on stable methadone maintenance"
+     },
+     {
+      "id": "o2",
+      "text": "A mother who uses cocaine"
+     },
+     {
+      "id": "o3",
+      "text": "A mother with a cold"
+     },
+     {
+      "id": "o4",
+      "text": "A mother who had a cesarean birth"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC contraindications include an infant with classic galactosemia, untreated or unsuppressed HIV, HTLV-1 or -2, illicit drug use and Ebola.",
+   "rationale_by_option": {
+    "o1": "CDC says these mothers may be encouraged to breastfeed.",
+    "o2": "Correct. Illicit drug use such as opioids, PCP or cocaine is a contraindication.",
+    "o3": "Not a contraindication.",
+    "o4": "Not a contraindication."
+   },
+   "teaching_point": "Know the true contraindications.",
+   "references": [
+    {
+     "source": "CDC, Contraindications to Breastfeeding (updated December 8, 2025)",
+     "detail": "Contraindications and temporary interruptions",
+     "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/contraindications"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0210",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Breastfeeding",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A breastfeeding mother is diagnosed with active, untreated tuberculosis. What does CDC say about feeding the infant?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Breastfeed directly as usual"
+     },
+     {
+      "id": "o2",
+      "text": "Never feed breast milk again"
+     },
+     {
+      "id": "o3",
+      "text": "Stop breastfeeding temporarily, but expressed milk can be fed"
+     },
+     {
+      "id": "o4",
+      "text": "Switch the infant to cow's milk"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "With untreated active TB, direct breastfeeding stops temporarily but expressed milk can be fed; it can resume after 2 weeks of appropriate treatment once the mother is documented as not contagious.",
+   "rationale_by_option": {
+    "o1": "Direct breastfeeding is temporarily stopped.",
+    "o2": "Breastfeeding can resume after treatment.",
+    "o3": "Correct.",
+    "o4": "Not appropriate for infants."
+   },
+   "teaching_point": "Expressed milk is allowed with active TB.",
+   "references": [
+    {
+     "source": "CDC, Contraindications to Breastfeeding (updated December 8, 2025)",
+     "detail": "Contraindications and temporary interruptions",
+     "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/contraindications"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0211",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Breastfeeding",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which infant condition means the infant should not receive breast milk?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Jaundice"
+     },
+     {
+      "id": "o2",
+      "text": "Prematurity"
+     },
+     {
+      "id": "o3",
+      "text": "A cleft lip"
+     },
+     {
+      "id": "o4",
+      "text": "Classic galactosemia"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Classic galactosemia in the infant is a contraindication to breast milk.",
+   "rationale_by_option": {
+    "o1": "Not listed as a contraindication.",
+    "o2": "Not a contraindication.",
+    "o3": "Not a contraindication.",
+    "o4": "Correct."
+   },
+   "teaching_point": "Galactosemia: no breast milk.",
+   "references": [
+    {
+     "source": "CDC, Contraindications to Breastfeeding (updated December 8, 2025)",
+     "detail": "Contraindications and temporary interruptions",
+     "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/contraindications"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0212",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Preconception",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who is planning a pregnancy asks about folic acid. Which information should the practical nurse reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "400 mcg daily, starting at least 1 month before conception"
+     },
+     {
+      "id": "o2",
+      "text": "Start at the first prenatal visit"
+     },
+     {
+      "id": "o3",
+      "text": "Only after the first trimester"
+     },
+     {
+      "id": "o4",
+      "text": "Folic acid is needed only if the client is anemic"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC recommends 400 mcg of folic acid daily for all women capable of becoming pregnant, starting at least 1 month before conception.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Too late to prevent neural tube defects.",
+    "o3": "Too late.",
+    "o4": "All women who could become pregnant need it."
+   },
+   "teaching_point": "Start folic acid before pregnancy.",
+   "references": [
+    {
+     "source": "CDC, Folic Acid: Facts for Clinicians",
+     "detail": "Recommended dose and timing",
+     "url": "https://www.cdc.gov/folic-acid/hcp/clinical-overview/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "400 mcg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 month",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0213",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Preconception",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Why does CDC say waiting until the first prenatal visit to start folic acid is a problem?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "It causes nausea"
+     },
+     {
+      "id": "o2",
+      "text": "It will not prevent neural tube defects"
+     },
+     {
+      "id": "o3",
+      "text": "It interferes with iron"
+     },
+     {
+      "id": "o4",
+      "text": "It is only needed after birth"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC: waiting until the first prenatal visit to start folic acid will not prevent neural tube defects.",
+   "rationale_by_option": {
+    "o1": "Not the reason given.",
+    "o2": "Correct.",
+    "o3": "Not the reason given.",
+    "o4": "Not true."
+   },
+   "teaching_point": "The neural tube forms early.",
+   "references": [
+    {
+     "source": "CDC, Folic Acid: Facts for Clinicians",
+     "detail": "Recommended dose and timing",
+     "url": "https://www.cdc.gov/folic-acid/hcp/clinical-overview/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0214",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Infant nutrition",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A parent of a 9-month-old asks about sweetening oatmeal with honey. How should the practical nurse respond?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"A small amount is fine after 6 months.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Honey is safer than sugar for babies.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Do not give honey before 12 months because it can cause botulism.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Honey is fine if it is cooked.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC: do not give honey before 12 months; it can cause botulism.",
+   "rationale_by_option": {
+    "o1": "Not before 12 months.",
+    "o2": "Neither is recommended.",
+    "o3": "Correct.",
+    "o4": "CDC says not to give honey before 12 months."
+   },
+   "teaching_point": "No honey before age 1.",
+   "references": [
+    {
+     "source": "CDC, Infant and Toddler Nutrition: Foods and Drinks to Avoid or Limit",
+     "detail": "Honey, cow milk, juice, added sugar",
+     "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "12 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0215",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Infant nutrition",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A parent plans to switch a 10-month-old from formula to cow's milk. What should the practical nurse reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Switching at 10 months is recommended"
+     },
+     {
+      "id": "o2",
+      "text": "Mix cow's milk with juice"
+     },
+     {
+      "id": "o3",
+      "text": "Cow's milk is fine if warmed"
+     },
+     {
+      "id": "o4",
+      "text": "Wait until 12 months; earlier cow's milk may cause intestinal bleeding"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Cow's milk before 12 months may put babies at risk for intestinal bleeding and has too many proteins and minerals for their kidneys.",
+   "rationale_by_option": {
+    "o1": "Too early.",
+    "o2": "Juice is not recommended before 12 months.",
+    "o3": "Still too early.",
+    "o4": "Correct."
+   },
+   "teaching_point": "Cow's milk at 12 months.",
+   "references": [
+    {
+     "source": "CDC, Infant and Toddler Nutrition: Foods and Drinks to Avoid or Limit",
+     "detail": "Honey, cow milk, juice, added sugar",
+     "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "12 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0216",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Infant nutrition",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A mother is exclusively breastfeeding her newborn. Which supplement does CDC recommend for the baby?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Vitamin D, 400 IU daily, starting shortly after birth"
+     },
+     {
+      "id": "o2",
+      "text": "Iron drops starting at birth"
+     },
+     {
+      "id": "o3",
+      "text": "Fruit juice for vitamin C"
+     },
+     {
+      "id": "o4",
+      "text": "No supplement is needed"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Babies fed only breast milk, or breast milk and formula, need 400 IU of vitamin D daily, beginning shortly after birth.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Not the supplement this CDC guidance names for breastfed newborns.",
+    "o3": "Juice is not a supplement and is not recommended for young infants.",
+    "o4": "Breastfed infants need vitamin D."
+   },
+   "teaching_point": "Breastfed babies need vitamin D.",
+   "references": [
+    {
+     "source": "CDC, Infant and Toddler Nutrition: Vitamin D (updated April 14, 2026)",
+     "detail": "Supplement for breastfed infants",
+     "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "400 IU",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0217",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Infant nutrition",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each food or drink, specify the earliest age CDC says it can be given.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Honey"
+     },
+     {
+      "id": "r2",
+      "text": "Cow's milk as a drink"
+     },
+     {
+      "id": "r3",
+      "text": "100% fruit juice"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Not before 12 months"
+     },
+     {
+      "id": "c2",
+      "text": "Fine from 6 months"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 3,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "CDC: no honey, cow's milk or fruit juice before 12 months.",
+   "rationale_by_option": {
+    "r1": "Not before 12 months.",
+    "r2": "Not before 12 months.",
+    "r3": "Children younger than 12 months should not drink juice."
+   },
+   "teaching_point": "Three things wait until age 1.",
+   "references": [
+    {
+     "source": "CDC, Infant and Toddler Nutrition: Foods and Drinks to Avoid or Limit",
+     "detail": "Honey, cow milk, juice, added sugar",
+     "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "12 months",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "6 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0218",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Car seat safety",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A parent asks when to turn a 2-year-old's car seat to face forward. What does NHTSA recommend?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Turn it forward at the first birthday"
+     },
+     {
+      "id": "o2",
+      "text": "Keep the child rear-facing until reaching the seat's top height or weight limit"
+     },
+     {
+      "id": "o3",
+      "text": "Turn it forward when the child's feet touch the back seat"
+     },
+     {
+      "id": "o4",
+      "text": "Turn it forward once the child can sit alone"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NHTSA: keep children rear-facing as long as possible, until they reach the top height or weight limit of the seat.",
+   "rationale_by_option": {
+    "o1": "NHTSA says rear-facing as long as possible.",
+    "o2": "Correct.",
+    "o3": "Not the rule.",
+    "o4": "Not the rule."
+   },
+   "teaching_point": "Rear-facing as long as possible.",
+   "references": [
+    {
+     "source": "NHTSA, Car Seats and Booster Seats (2026 page)",
+     "detail": "Rear-facing, forward-facing, booster, seat belt, back seat",
+     "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0219",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Car seat safety",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which statement shows a parent understands seat belt fit for an older child?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"The lap belt should cross the stomach.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"The shoulder belt can go behind the back.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"The lap belt should lie low across the upper thighs, and the shoulder belt across the chest, not the neck.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"A 10-year-old can ride in the front seat.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A seat belt fits when the lap belt lies low across the upper thighs and the shoulder belt lies across the shoulder and chest, not the neck or face.",
+   "rationale_by_option": {
+    "o1": "It should lie across the upper thighs.",
+    "o2": "It should cross the shoulder and chest.",
+    "o3": "Correct.",
+    "o4": "Keep children in the back seat at least through age 12."
+   },
+   "teaching_point": "Lap belt on thighs, shoulder belt on chest.",
+   "references": [
+    {
+     "source": "NHTSA, Car Seats and Booster Seats (2026 page)",
+     "detail": "Rear-facing, forward-facing, booster, seat belt, back seat",
+     "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "age 12",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0220",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Car seat safety",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Until what age does NHTSA say children should ride in the back seat?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Until age 5"
+     },
+     {
+      "id": "o2",
+      "text": "Until they no longer need a booster"
+     },
+     {
+      "id": "o3",
+      "text": "Until age 8"
+     },
+     {
+      "id": "o4",
+      "text": "At least through age 12"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NHTSA: keep children in the back seat at least through age 12.",
+   "rationale_by_option": {
+    "o1": "Too young.",
+    "o2": "Not the rule.",
+    "o3": "Too young.",
+    "o4": "Correct."
+   },
+   "teaching_point": "Back seat through 12.",
+   "references": [
+    {
+     "source": "NHTSA, Car Seats and Booster Seats (2026 page)",
+     "detail": "Rear-facing, forward-facing, booster, seat belt, back seat",
+     "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "age 12",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0221",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Physical activity",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client asks how much exercise adults need each week. What should the practical nurse reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "At least 150 to 300 minutes of moderate-intensity aerobic activity plus muscle strengthening on at least 2 days"
+     },
+     {
+      "id": "o2",
+      "text": "30 minutes once a week"
+     },
+     {
+      "id": "o3",
+      "text": "Only muscle strengthening"
+     },
+     {
+      "id": "o4",
+      "text": "60 minutes every day of vigorous activity only"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "HHS guidelines: adults need at least 150 to 300 minutes a week of moderate aerobic activity and muscle strengthening on at least 2 days.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Not enough.",
+    "o3": "Aerobic activity is also needed.",
+    "o4": "Not the adult target; children 6 to 17 need at least 60 minutes a day of moderate-to-vigorous activity."
+   },
+   "teaching_point": "150 to 300 minutes plus strength twice.",
+   "references": [
+    {
+     "source": "HHS, Physical Activity Guidelines for Americans, 2nd edition: Top 10 Things to Know",
+     "detail": "Key guidelines by age",
+     "url": "https://odphp.health.gov/our-work/physical-activity/current-guidelines/top-10-things-know"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "150 to 300 minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "2 days",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0222",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Physical activity",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "How much physical activity do HHS guidelines recommend for a 10-year-old?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "150 minutes a week"
+     },
+     {
+      "id": "o2",
+      "text": "At least 60 minutes of moderate-to-vigorous activity each day"
+     },
+     {
+      "id": "o3",
+      "text": "3 hours a day of any activity"
+     },
+     {
+      "id": "o4",
+      "text": "No set amount"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Children 6 to 17 need at least 60 minutes of moderate-to-vigorous activity daily; preschoolers aim for at least 3 hours a day.",
+   "rationale_by_option": {
+    "o1": "The adult target.",
+    "o2": "Correct.",
+    "o3": "The preschool target.",
+    "o4": "HHS gives a daily target."
+   },
+   "teaching_point": "Kids: 60 minutes daily.",
+   "references": [
+    {
+     "source": "HHS, Physical Activity Guidelines for Americans, 2nd edition: Top 10 Things to Know",
+     "detail": "Key guidelines by age",
+     "url": "https://odphp.health.gov/our-work/physical-activity/current-guidelines/top-10-things-know"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "60 minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0223",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Physical activity",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "Complete the HHS physical activity targets.",
+   "instructions": "Choose the option that completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "Adults: at least {s1} of moderate aerobic activity a week. Children 6 to 17: at least {s2} a day.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "150 to 300 minutes"
+      },
+      {
+       "id": "a2",
+       "text": "60 minutes"
+      },
+      {
+       "id": "a3",
+       "text": "3 hours"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "60 minutes"
+      },
+      {
+       "id": "b2",
+       "text": "150 minutes"
+      },
+      {
+       "id": "b3",
+       "text": "15 minutes"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Adults: 150 to 300 minutes a week of moderate aerobic activity. Children 6 to 17: 60 minutes a day.",
+   "rationale_by_option": {
+    "a1": "Correct.",
+    "a2": "The daily target for children.",
+    "a3": "The preschool daily target.",
+    "b1": "Correct.",
+    "b2": "Not the child target.",
+    "b3": "Too little."
+   },
+   "teaching_point": "Know both targets.",
+   "references": [
+    {
+     "source": "HHS, Physical Activity Guidelines for Americans, 2nd edition: Top 10 Things to Know",
+     "detail": "Key guidelines by age",
+     "url": "https://odphp.health.gov/our-work/physical-activity/current-guidelines/top-10-things-know"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "150 to 300 minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "60 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0224",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Suicide warning signs",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client in a long-term care facility says, \"Everyone would be better off without me,\" and has been giving away belongings. What should the practical nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell the client things will get better"
+     },
+     {
+      "id": "o2",
+      "text": "Document it at the end of the shift"
+     },
+     {
+      "id": "o3",
+      "text": "Report the statements to the RN right away so the client gets help"
+     },
+     {
+      "id": "o4",
+      "text": "Change the subject to something cheerful"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Talking about being a burden and giving away important items are warning signs of suicide; get help as soon as possible.",
+   "rationale_by_option": {
+    "o1": "Does not address the risk.",
+    "o2": "Report right away.",
+    "o3": "Correct. Talking about being a burden and giving away items are suicide warning signs.",
+    "o4": "Does not address the risk."
+   },
+   "teaching_point": "Recognize and report warning signs right away.",
+   "references": [
+    {
+     "source": "NIMH, Warning Signs of Suicide (revised 2025)",
+     "detail": "Warning signs and 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0225",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Suicide warning signs",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which behaviors are warning signs of suicide according to NIMH?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Researching ways to die"
+     },
+     {
+      "id": "o2",
+      "text": "Withdrawing from friends and saying goodbye"
+     },
+     {
+      "id": "o3",
+      "text": "Using alcohol or drugs more often"
+     },
+     {
+      "id": "o4",
+      "text": "Talking about great guilt or shame"
+     },
+     {
+      "id": "o5",
+      "text": "Making plans for next summer's vacation"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIMH warning signs include making a plan or researching ways to die, withdrawing and saying goodbye, increased substance use, and talking about guilt, shame or being a burden.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Correct.",
+    "o3": "Correct.",
+    "o4": "Correct.",
+    "o5": "Future planning is not a warning sign."
+   },
+   "teaching_point": "Know the warning signs.",
+   "references": [
+    {
+     "source": "NIMH, Warning Signs of Suicide (revised 2025)",
+     "detail": "Warning signs and 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0226",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Crisis resources",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A family member asks how to reach the 988 Suicide and Crisis Lifeline. What should the practical nurse tell them?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Only call 911"
+     },
+     {
+      "id": "o2",
+      "text": "Only call from a landline"
+     },
+     {
+      "id": "o3",
+      "text": "Email the hospital"
+     },
+     {
+      "id": "o4",
+      "text": "Call or text 988, or chat at 988lifeline.org"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "People can call or text 988 or chat online at 988lifeline.org.",
+   "rationale_by_option": {
+    "o1": "988 is a separate crisis line.",
+    "o2": "Calling or texting works from any phone.",
+    "o3": "Not the crisis line.",
+    "o4": "Correct."
+   },
+   "teaching_point": "988: call, text or chat.",
+   "references": [
+    {
+     "source": "SAMHSA, 988 Suicide and Crisis Lifeline FAQs (updated December 16, 2025)",
+     "detail": "How to reach 988; who it serves",
+     "url": "https://www.samhsa.gov/mental-health/988/faqs"
+    },
+    {
+     "source": "NIMH, Warning Signs of Suicide (revised 2025)",
+     "detail": "Warning signs and 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0227",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Crisis resources",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client asks whether 988 is only for people thinking about suicide. Which response is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"It also helps with mental health and substance use crises, and family can call about a loved one.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"It is only for suicide.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"It is only for veterans.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"You need a referral to call.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "SAMHSA: 988 offers support for mental health, suicide and substance use-related problems; friends and family can also reach out about a loved one.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "It also covers mental health and substance use problems.",
+    "o3": "Veterans have an option, but it serves everyone.",
+    "o4": "No referral is needed."
+   },
+   "teaching_point": "988 is for any mental health crisis.",
+   "references": [
+    {
+     "source": "SAMHSA, 988 Suicide and Crisis Lifeline FAQs (updated December 16, 2025)",
+     "detail": "How to reach 988; who it serves",
+     "url": "https://www.samhsa.gov/mental-health/988/faqs"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0228",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Perinatal mood",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who gave birth 5 days ago says she cries easily and feels moody but is caring for the baby. Which statement should the practical nurse recognize as accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "This is postpartum psychosis"
+     },
+     {
+      "id": "o2",
+      "text": "Mild, short-lasting mood changes in the first 2 weeks are typical of the baby blues"
+     },
+     {
+      "id": "o3",
+      "text": "This always means postpartum depression"
+     },
+     {
+      "id": "o4",
+      "text": "Mood changes after birth are never a concern"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Baby blues are mild, short-lasting mood changes in the first 2 weeks after birth; changes that are severe or last beyond 2 weeks may signal postpartum depression.",
+   "rationale_by_option": {
+    "o1": "Psychosis involves delusions or hallucinations.",
+    "o2": "Correct. Still report it so the team can follow up.",
+    "o3": "Baby blues are common and short-lasting.",
+    "o4": "Severe or persisting changes need attention."
+   },
+   "teaching_point": "Blues fade in 2 weeks; depression lasts longer.",
+   "references": [
+    {
+     "source": "NIMH, Perinatal Depression (revised 2023)",
+     "detail": "Baby blues, perinatal depression, postpartum psychosis",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0229",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Perinatal mood",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A postpartum client tells the practical nurse she is hearing voices telling her the baby is not hers. What is the priority action?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Reassure her that this is the baby blues"
+     },
+     {
+      "id": "o2",
+      "text": "Schedule a follow-up visit next week"
+     },
+     {
+      "id": "o3",
+      "text": "Treat it as an emergency: stay with the client, keep the baby safe, and get immediate help"
+     },
+     {
+      "id": "o4",
+      "text": "Suggest she rest and check in tomorrow"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Postpartum psychosis (delusions, hallucinations, mania, paranoia, confusion) is a psychiatric emergency that requires hospitalization.",
+   "rationale_by_option": {
+    "o1": "Hallucinations are not baby blues.",
+    "o2": "Too late.",
+    "o3": "Correct. Postpartum psychosis is a psychiatric emergency that requires hospitalization.",
+    "o4": "Unsafe."
+   },
+   "teaching_point": "Postpartum psychosis is an emergency.",
+   "references": [
+    {
+     "source": "NIMH, Perinatal Depression (revised 2023)",
+     "detail": "Baby blues, perinatal depression, postpartum psychosis",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0230",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Perinatal mood",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which findings in a client 4 weeks after birth should the practical nurse report as possible perinatal depression?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Feeling hopeless most days for more than 2 weeks"
+     },
+     {
+      "id": "o2",
+      "text": "Trouble bonding with the baby"
+     },
+     {
+      "id": "o3",
+      "text": "Losing interest in activities"
+     },
+     {
+      "id": "o4",
+      "text": "Thoughts of harming herself"
+     },
+     {
+      "id": "o5",
+      "text": "Feeling happy and rested"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Symptoms include low or hopeless mood for at least 2 weeks, losing interest, trouble bonding and thoughts of self-harm.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Correct.",
+    "o3": "Correct.",
+    "o4": "Correct. Report immediately.",
+    "o5": "Not a symptom."
+   },
+   "teaching_point": "Collect and report mood data.",
+   "references": [
+    {
+     "source": "NIMH, Perinatal Depression (revised 2023)",
+     "detail": "Baby blues, perinatal depression, postpartum psychosis",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 weeks",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0231",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Dementia care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A resident with Alzheimer's disease becomes agitated every late afternoon. Which intervention should the practical nurse include in the care?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Encourage a long nap late in the afternoon"
+     },
+     {
+      "id": "o2",
+      "text": "Offer coffee with dinner"
+     },
+     {
+      "id": "o3",
+      "text": "Increase noise and activity in the evening"
+     },
+     {
+      "id": "o4",
+      "text": "Keep a daily schedule and let in natural light during the day"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For sundowning: stick to a schedule, get daylight, stay active, avoid caffeine and alcohol late in the day, and discourage long late-day naps.",
+   "rationale_by_option": {
+    "o1": "Long late-day naps should be discouraged.",
+    "o2": "Avoid caffeine late in the day.",
+    "o3": "Reduce noise and clutter.",
+    "o4": "Correct."
+   },
+   "teaching_point": "Routine and daylight help sundowning.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease",
+     "detail": "Tips for caregivers",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0232",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Caring"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Dementia care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A resident with dementia becomes upset and insists it is time to go to work. How should the practical nurse respond?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Speak calmly, listen to the concern, and offer a distraction such as a snack or a walk"
+     },
+     {
+      "id": "o2",
+      "text": "Explain firmly that the resident retired years ago"
+     },
+     {
+      "id": "o3",
+      "text": "Leave the resident alone until calm, without checking"
+     },
+     {
+      "id": "o4",
+      "text": "Raise your voice so the resident listens"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: be patient, speak calmly, listen and avoid arguing, reassure, and redirect with a snack, drink or activity.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Avoid arguing.",
+    "o3": "Stay nearby and keep the resident safe.",
+    "o4": "Speak calmly."
+   },
+   "teaching_point": "Do not argue; redirect.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease",
+     "detail": "Tips for caregivers",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0233",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Dementia care",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A resident with Alzheimer's disease says there are strangers in the room. No one is there. What should the practical nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell the resident firmly that no one is there"
+     },
+     {
+      "id": "o2",
+      "text": "Comfort the resident, avoid arguing, and report the new hallucinations so a medical cause can be checked"
+     },
+     {
+      "id": "o3",
+      "text": "Ignore it because it is part of dementia"
+     },
+     {
+      "id": "o4",
+      "text": "Turn on a violent TV show as a distraction"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: tell the doctor, because illness or medicine can cause hallucinations; do not argue, comfort the person and distract.",
+   "rationale_by_option": {
+    "o1": "Do not argue.",
+    "o2": "Correct.",
+    "o3": "New hallucinations should be reported; illness or medicine can cause them.",
+    "o4": "Upsetting TV can worsen it."
+   },
+   "teaching_point": "Report new hallucinations; do not argue.",
+   "references": [
+    {
+     "source": "NIA, Alzheimer's Caregiving: Coping With Hallucinations, Delusions, and Paranoia",
+     "detail": "Caregiver tips",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/alzheimers-caregiving-coping-hallucinations"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0234",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Dementia care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which actions are appropriate for a resident with dementia who has episodes of agitation?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep a routine for bathing, dressing and meals"
+     },
+     {
+      "id": "o2",
+      "text": "Reduce noise and clutter"
+     },
+     {
+      "id": "o3",
+      "text": "Lock up dangerous items"
+     },
+     {
+      "id": "o4",
+      "text": "Argue until the resident accepts the facts"
+     },
+     {
+      "id": "o5",
+      "text": "Offer caffeine in the evening"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Routine, a calm uncluttered setting and safety measures help manage agitation.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Correct.",
+    "o3": "Correct.",
+    "o4": "Avoid arguing.",
+    "o5": "Avoid caffeine late in the day."
+   },
+   "teaching_point": "Calm, routine and safe.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease",
+     "detail": "Tips for caregivers",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0235",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Caring"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "End-of-life care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client in hospice has a dry mouth and is unable to drink much. Which comfort measure should the practical nurse provide?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Encourage large glasses of water"
+     },
+     {
+      "id": "o2",
+      "text": "Leave the mouth alone to avoid disturbing the client"
+     },
+     {
+      "id": "o3",
+      "text": "Moisten the lips with balm and clean the mouth with a soft, damp cloth"
+     },
+     {
+      "id": "o4",
+      "text": "Use an alcohol mouthwash"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: keep lips moist with lip balm and the mouth clean with a soft, damp cloth; ice chips if conscious.",
+   "rationale_by_option": {
+    "o1": "The client may not be able to drink.",
+    "o2": "Mouth care provides comfort.",
+    "o3": "Correct.",
+    "o4": "Not on the NIA list."
+   },
+   "teaching_point": "Mouth care for comfort.",
+   "references": [
+    {
+     "source": "NIA, Providing Care and Comfort at the End of Life (reviewed November 17, 2022)",
+     "detail": "Comfort measures and signs death is near",
+     "url": "https://www.nia.nih.gov/health/end-life/providing-care-and-comfort-end-life"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0236",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Caring"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "End-of-life care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A dying client no longer wants to eat. The family asks the practical nurse to make the client finish meals. What is the best response?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Make sure the client finishes every meal.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Stop offering food completely.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Feeding will cure the illness.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Offer small amounts of favorite foods if wanted, but do not force a dying person to eat.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: offer favorite foods in small amounts and do not force a dying person to eat.",
+   "rationale_by_option": {
+    "o1": "NIA says not to force a dying person to eat.",
+    "o2": "Small amounts of favorite foods can be offered.",
+    "o3": "Not accurate.",
+    "o4": "Correct."
+   },
+   "teaching_point": "Do not force food at end of life.",
+   "references": [
+    {
+     "source": "NIA, Providing Care and Comfort at the End of Life (reviewed November 17, 2022)",
+     "detail": "Comfort measures and signs death is near",
+     "url": "https://www.nia.nih.gov/health/end-life/providing-care-and-comfort-end-life"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0237",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "End-of-life care",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which findings may mean that death is near, according to NIA?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Hands and feet cool to the touch"
+     },
+     {
+      "id": "o2",
+      "text": "Breathing that alternates between deep breaths and shallow or no breaths"
+     },
+     {
+      "id": "o3",
+      "text": "Noisy breathing (death rattle)"
+     },
+     {
+      "id": "o4",
+      "text": "Increasing tiredness and loss of appetite"
+     },
+     {
+      "id": "o5",
+      "text": "Increased appetite and energy every day"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs include cool extremities, darker or bluish skin, changing breathing patterns, noisy breathing, and more tiredness with less appetite.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Correct.",
+    "o3": "Correct.",
+    "o4": "Correct.",
+    "o5": "Not a sign listed."
+   },
+   "teaching_point": "Recognize and report signs of approaching death.",
+   "references": [
+    {
+     "source": "NIA, Providing Care and Comfort at the End of Life (reviewed November 17, 2022)",
+     "detail": "Comfort measures and signs death is near",
+     "url": "https://www.nia.nih.gov/health/end-life/providing-care-and-comfort-end-life"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0238",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Caring"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "End-of-life care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A dying client is short of breath. Which comfort measure should the practical nurse use?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Raise the head of the bed and use a fan"
+     },
+     {
+      "id": "o2",
+      "text": "Lay the client flat"
+     },
+     {
+      "id": "o3",
+      "text": "Close windows and add heavy blankets"
+     },
+     {
+      "id": "o4",
+      "text": "Withhold prescribed pain medicine"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: raise the head of the bed, open a window, use a humidifier or fan; prescribed pain medicine can ease breathlessness.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Raising the head helps.",
+    "o3": "Not a breathing comfort measure.",
+    "o4": "NIA notes morphine or other pain medicine can ease breathlessness."
+   },
+   "teaching_point": "Head up and moving air.",
+   "references": [
+    {
+     "source": "NIA, Providing Care and Comfort at the End of Life (reviewed November 17, 2022)",
+     "detail": "Comfort measures and signs death is near",
+     "url": "https://www.nia.nih.gov/health/end-life/providing-care-and-comfort-end-life"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0239",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Palliative and hospice care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A family asks the practical nurse how hospice differs from palliative care. Which statement is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Palliative care is only for the last days of life.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Palliative care can be given along with curative treatment; hospice focuses on comfort when cure is no longer the goal.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Hospice includes treatments aimed at cure.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"They are the same thing.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: palliative care improves quality of life and can be given with curative treatment; hospice is palliative care in the final weeks or months, when attempts to cure stop.",
+   "rationale_by_option": {
+    "o1": "It can begin at diagnosis.",
+    "o2": "Correct.",
+    "o3": "Hospice stops attempts to cure.",
+    "o4": "Hospice is a specific type of palliative care."
+   },
+   "teaching_point": "Palliative can be with cure; hospice is comfort only.",
+   "references": [
+    {
+     "source": "NIA, What Are Palliative Care and Hospice Care? (reviewed May 14, 2021)",
+     "detail": "Definitions and eligibility",
+     "url": "https://www.nia.nih.gov/health/hospice-and-palliative-care/what-are-palliative-care-and-hospice-care"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0240",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Palliative and hospice care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which client is most likely eligible for hospice care?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A client starting chemotherapy with curative intent"
+     },
+     {
+      "id": "o2",
+      "text": "A client recovering from hip surgery"
+     },
+     {
+      "id": "o3",
+      "text": "A client whose doctor believes the client has 6 months or less to live if the illness runs its natural course"
+     },
+     {
+      "id": "o4",
+      "text": "A client with well-controlled diabetes"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Hospice is for a terminal illness when the doctor believes the person has six months or less to live if the illness runs its natural course.",
+   "rationale_by_option": {
+    "o1": "Hospice stops curative treatment.",
+    "o2": "Not terminal.",
+    "o3": "Correct.",
+    "o4": "Not terminal."
+   },
+   "teaching_point": "Six months or less.",
+   "references": [
+    {
+     "source": "NIA, What Are Palliative Care and Hospice Care? (reviewed May 14, 2021)",
+     "detail": "Definitions and eligibility",
+     "url": "https://www.nia.nih.gov/health/hospice-and-palliative-care/what-are-palliative-care-and-hospice-care"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "6 months",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0241",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Advance directives",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each document, specify what it does.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Living will"
+     },
+     {
+      "id": "r2",
+      "text": "Durable power of attorney for health care"
+     },
+     {
+      "id": "r3",
+      "text": "DNR order"
+     },
+     {
+      "id": "r4",
+      "text": "POLST"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "States treatment wishes"
+     },
+     {
+      "id": "c2",
+      "text": "Names a decision-maker"
+     },
+     {
+      "id": "c3",
+      "text": "Medical order not to attempt CPR"
+     },
+     {
+      "id": "c4",
+      "text": "Medical orders to act on right away in an emergency"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "NIA: a living will states treatment wishes; a durable power of attorney names a proxy; a DNR is an order not to attempt CPR; a POLST gives orders to act on in an emergency.",
+   "rationale_by_option": {
+    "r1": "States treatment wishes.",
+    "r2": "Names a health care proxy.",
+    "r3": "No CPR or life support if breathing and heartbeat stop.",
+    "r4": "Orders health professionals can act on immediately."
+   },
+   "teaching_point": "Know the documents.",
+   "references": [
+    {
+     "source": "NIA, Advance Care Planning: Advance Directives for Health Care (reviewed October 31, 2022)",
+     "detail": "Living will, health care proxy, DNR, POLST",
+     "url": "https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0242",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Advance directives",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's daughter is named as health care proxy in his durable power of attorney for health care. The document follows the common pattern NIA describes. When does she make decisions for the client?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Whenever she disagrees with the client"
+     },
+     {
+      "id": "o2",
+      "text": "Only after the client dies"
+     },
+     {
+      "id": "o3",
+      "text": "Only for financial matters"
+     },
+     {
+      "id": "o4",
+      "text": "When the client cannot communicate his own wishes"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: advance directives take effect only if the person cannot communicate their own wishes; the health care proxy then decides.",
+   "rationale_by_option": {
+    "o1": "Not while the client can communicate.",
+    "o2": "The document covers decisions while living.",
+    "o3": "This document covers health care.",
+    "o4": "Correct."
+   },
+   "teaching_point": "When a proxy's authority starts depends on the document and state law; some documents give immediate authority, so check the client's document.",
+   "references": [
+    {
+     "source": "NIA, Advance Care Planning: Advance Directives for Health Care (reviewed October 31, 2022)",
+     "detail": "Living will, health care proxy, DNR, POLST",
+     "url": "https://www.nia.nih.gov/health/advance-care-planning/advance-care-planning-advance-directives-health-care"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0243",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Elder mistreatment",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A practical nurse in a nursing home is giving care. Which findings should the nurse report as possible neglect?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Dehydration or malnutrition"
+     },
+     {
+      "id": "o2",
+      "text": "Untreated bed sores"
+     },
+     {
+      "id": "o3",
+      "text": "Poor personal hygiene"
+     },
+     {
+      "id": "o4",
+      "text": "Unattended health problems"
+     },
+     {
+      "id": "o5",
+      "text": "A resident who chooses to read alone in the afternoon"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "DOJ red flags of neglect include dehydration, malnutrition, untreated bed sores, poor personal hygiene and unattended or untreated health problems.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Correct.",
+    "o3": "Correct.",
+    "o4": "Correct.",
+    "o5": "Not a sign."
+   },
+   "teaching_point": "Recognize and report neglect.",
+   "references": [
+    {
+     "source": "U.S. Department of Justice, Elder Justice Initiative: Red Flags of Elder Abuse",
+     "detail": "Red flags by type",
+     "url": "https://www.justice.gov/elderjustice/red-flags-elder-abuse"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0244",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Elder mistreatment",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding in an older adult, specify the type of mistreatment it may suggest.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Rope marks on the wrists"
+     },
+     {
+      "id": "r2",
+      "text": "Unexplained withdrawal of large sums of money by a companion"
+     },
+     {
+      "id": "r3",
+      "text": "Untreated bed sores"
+     },
+     {
+      "id": "r4",
+      "text": "Extremely withdrawn and emotionally upset"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Physical abuse"
+     },
+     {
+      "id": "c2",
+      "text": "Financial abuse"
+     },
+     {
+      "id": "c3",
+      "text": "Neglect"
+     },
+     {
+      "id": "c4",
+      "text": "Emotional abuse"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "DOJ red flags by type: rope marks (physical), unexplained withdrawals of large sums (financial), untreated bed sores (neglect), being withdrawn and emotionally upset (emotional).",
+   "rationale_by_option": {
+    "r1": "Physical.",
+    "r2": "Financial.",
+    "r3": "Neglect.",
+    "r4": "Emotional."
+   },
+   "teaching_point": "Match signs to types.",
+   "references": [
+    {
+     "source": "U.S. Department of Justice, Elder Justice Initiative: Red Flags of Elder Abuse",
+     "detail": "Red flags by type",
+     "url": "https://www.justice.gov/elderjustice/red-flags-elder-abuse"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0245",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Elder mistreatment",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "An older client's new caregiver recently added her name to his bank account, and his bills are going unpaid. What should the practical nurse recognize?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "These are signs of possible financial abuse that should be reported"
+     },
+     {
+      "id": "o2",
+      "text": "These are normal changes for older adults"
+     },
+     {
+      "id": "o3",
+      "text": "This is only the family's business"
+     },
+     {
+      "id": "o4",
+      "text": "Nothing needs to be done unless the client complains"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "DOJ red flags of financial exploitation include added names on a bank signature card, unexplained withdrawals of large sums and bills left unpaid despite adequate resources.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "They are red flags listed by DOJ.",
+    "o3": "Nurses recognize and report.",
+    "o4": "Signs should be reported."
+   },
+   "teaching_point": "Recognize and report financial abuse.",
+   "references": [
+    {
+     "source": "U.S. Department of Justice, Elder Justice Initiative: Red Flags of Elder Abuse",
+     "detail": "Red flags by type",
+     "url": "https://www.justice.gov/elderjustice/red-flags-elder-abuse"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0246",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Overdose response",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A visitor collapses in the lobby. He cannot be awakened, his breathing is slow with snoring sounds, and his lips are blue. Naloxone is available. What should the practical nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Wait to see if he wakes up"
+     },
+     {
+      "id": "o2",
+      "text": "Give naloxone and call 911"
+     },
+     {
+      "id": "o3",
+      "text": "Give him water"
+     },
+     {
+      "id": "o4",
+      "text": "Leave to find his family"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC: give naloxone and call 911, try to keep the person awake and breathing, lay them on their side, and stay until help arrives.",
+   "rationale_by_option": {
+    "o1": "Delay is unsafe.",
+    "o2": "Correct. CDC lists this as the first step.",
+    "o3": "Not safe in an unresponsive person.",
+    "o4": "Stay with him."
+   },
+   "teaching_point": "Naloxone and 911 first.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (2024)",
+     "detail": "Signs and steps",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0247",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Overdose response",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "Complete the CDC steps for a suspected opioid overdose.",
+   "instructions": "Choose the option that completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "Give naloxone and call 911, try to keep the person awake and breathing, lay the person on their {s1}, and {s2} until help arrives.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "side"
+      },
+      {
+       "id": "a2",
+       "text": "back"
+      },
+      {
+       "id": "a3",
+       "text": "stomach"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "stay with them"
+      },
+      {
+       "id": "b2",
+       "text": "leave them"
+      },
+      {
+       "id": "b3",
+       "text": "give them food"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Lay the person on their side to prevent choking and stay with them until emergency help arrives.",
+   "rationale_by_option": {
+    "a1": "Correct. The side position helps prevent choking.",
+    "a2": "Not the CDC position.",
+    "a3": "Not the CDC position.",
+    "b1": "Correct.",
+    "b2": "Stay with the person.",
+    "b3": "Not appropriate."
+   },
+   "teaching_point": "Side position, stay with them.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (2024)",
+     "detail": "Signs and steps",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0248",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Overdose response",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "Highlight the findings that CDC lists as signs of an opioid overdose.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Notes on the man found in the waiting room:"
+     },
+     {
+      "id": "h1",
+      "text": "Cannot be awakened."
+     },
+     {
+      "id": "h2",
+      "text": "Wearing a blue jacket."
+     },
+     {
+      "id": "h3",
+      "text": "Slow, shallow breathing."
+     },
+     {
+      "id": "h4",
+      "text": "Lips look bluish."
+     },
+     {
+      "id": "h5",
+      "text": "Pupils are small."
+     },
+     {
+      "id": "h6",
+      "text": "Has a backpack."
+     },
+     {
+      "id": "h7",
+      "text": "Gurgling sounds."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h3",
+     "h4",
+     "h5",
+     "h7"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs include being unable to awaken, slow or shallow breathing, choking or gurgling sounds, discolored lips or nails, and small pupils.",
+   "rationale_by_option": {
+    "h1": "Correct.",
+    "h2": "Not a sign.",
+    "h3": "Correct.",
+    "h4": "Correct. Discolored lips or nails.",
+    "h5": "Correct. Small, constricted pupils.",
+    "h6": "Not a sign.",
+    "h7": "Correct. Choking or gurgling sounds."
+   },
+   "teaching_point": "Recognize overdose signs.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (2024)",
+     "detail": "Signs and steps",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0249",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Psychosocial review",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "Which 2 actions by the practical nurse are appropriate?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Encourage a client with dementia to take a long nap late in the day"
+     },
+     {
+      "id": "o2",
+      "text": "Comfort a resident with hallucinations without arguing"
+     },
+     {
+      "id": "o3",
+      "text": "Force a dying client to finish meals"
+     },
+     {
+      "id": "o4",
+      "text": "Report a postpartum client who hears voices as an emergency"
+     },
+     {
+      "id": "o5",
+      "text": "Tell a family 988 is only for suicide"
+     },
+     {
+      "id": "o6",
+      "text": "Turn on a violent TV show to distract a resident"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Comfort without arguing for hallucinations; postpartum psychosis is a psychiatric emergency.",
+   "rationale_by_option": {
+    "o1": "Discourage long late-day naps.",
+    "o2": "Correct.",
+    "o3": "Do not force a dying person to eat.",
+    "o4": "Correct. Postpartum psychosis is an emergency.",
+    "o5": "988 covers mental health and substance use too.",
+    "o6": "Upsetting TV can worsen hallucinations."
+   },
+   "teaching_point": "Core psychosocial actions.",
+   "references": [
+    {
+     "source": "NIA, Alzheimer's Caregiving: Coping With Hallucinations, Delusions, and Paranoia",
+     "detail": "Caregiver tips",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/alzheimers-caregiving-coping-hallucinations"
+    },
+    {
+     "source": "NIMH, Perinatal Depression (revised 2023)",
+     "detail": "Baby blues, perinatal depression, postpartum psychosis",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    },
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease",
+     "detail": "Tips for caregivers",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    },
+    {
+     "source": "NIA, Providing Care and Comfort at the End of Life (reviewed November 17, 2022)",
+     "detail": "Comfort measures and signs death is near",
+     "url": "https://www.nia.nih.gov/health/end-life/providing-care-and-comfort-end-life"
+    },
+    {
+     "source": "SAMHSA, 988 Suicide and Crisis Lifeline FAQs (updated December 16, 2025)",
+     "detail": "How to reach 988; who it serves",
+     "url": "https://www.samhsa.gov/mental-health/988/faqs"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0250",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Health promotion review",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "Which 2 teaching points are correct?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Place an infant on the stomach for naps"
+     },
+     {
+      "id": "o2",
+      "text": "Start folic acid before pregnancy"
+     },
+     {
+      "id": "o3",
+      "text": "Give honey to a 9-month-old"
+     },
+     {
+      "id": "o4",
+      "text": "Keep a 3-year-old rear-facing until the seat limit is reached"
+     },
+     {
+      "id": "o5",
+      "text": "Move a 10-year-old to the front seat"
+     },
+     {
+      "id": "o6",
+      "text": "Stop vitamin D for a breastfed baby"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Folic acid before pregnancy and rear-facing as long as possible are correct teaching points.",
+   "rationale_by_option": {
+    "o1": "Back to sleep.",
+    "o2": "Correct.",
+    "o3": "No honey before 12 months.",
+    "o4": "Correct.",
+    "o5": "Back seat through age 12.",
+    "o6": "Breastfed babies need vitamin D."
+   },
+   "teaching_point": "Core health promotion teaching.",
+   "references": [
+    {
+     "source": "CDC, Folic Acid: Facts for Clinicians",
+     "detail": "Recommended dose and timing",
+     "url": "https://www.cdc.gov/folic-acid/hcp/clinical-overview/index.html"
+    },
+    {
+     "source": "NHTSA, Car Seats and Booster Seats (2026 page)",
+     "detail": "Rear-facing, forward-facing, booster, seat belt, back seat",
+     "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
+    },
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    },
+    {
+     "source": "CDC, Infant and Toddler Nutrition: Foods and Drinks to Avoid or Limit",
+     "detail": "Honey, cow milk, juice, added sugar",
+     "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+    },
+    {
+     "source": "CDC, Infant and Toddler Nutrition: Vitamin D (updated April 14, 2026)",
+     "detail": "Supplement for breastfed infants",
+     "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "12 months",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "value": "age 12",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0251",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Safe sleep",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A parent asks about using a pacifier for sleep. What does Safe to Sleep recommend?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tie the pacifier to the baby's clothing so it does not fall"
+     },
+     {
+      "id": "o2",
+      "text": "Dip the pacifier in honey or sugar"
+     },
+     {
+      "id": "o3",
+      "text": "Offer a pacifier for naps and bedtime once feeding is going well, without attaching it to clothing"
+     },
+     {
+      "id": "o4",
+      "text": "Pacifiers should never be used for sleep"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Safe to Sleep: offer a pacifier for naps and bedtime once feeding is going well; do not attach it to clothing or coat it with anything; for breastfed babies, wait until breastfeeding is well established.",
+   "rationale_by_option": {
+    "o1": "Do not attach it to clothing.",
+    "o2": "Do not coat it with anything.",
+    "o3": "Correct.",
+    "o4": "Safe to Sleep recommends offering one."
+   },
+   "teaching_point": "Pacifier yes, but nothing attached or coated.",
+   "references": [
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0252",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Safe sleep",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A parent worries the baby will be cold at night. Which instruction should the practical nurse reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Add extra blankets over the baby"
+     },
+     {
+      "id": "o2",
+      "text": "Put a hat on the baby for sleep"
+     },
+     {
+      "id": "o3",
+      "text": "Cover the baby's face with a light cloth"
+     },
+     {
+      "id": "o4",
+      "text": "Dress the baby for the room temperature, remove hats indoors and keep the head and face uncovered"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Prevent overheating: dress the baby for the room temperature, remove hats indoors and keep the head and face uncovered during sleep.",
+   "rationale_by_option": {
+    "o1": "Blankets do not belong in the sleep area.",
+    "o2": "Remove hats indoors.",
+    "o3": "Keep the head and face uncovered.",
+    "o4": "Correct."
+   },
+   "teaching_point": "Avoid overheating.",
+   "references": [
+    {
+     "source": "NICHD Safe to Sleep, Ways to Reduce Baby's Risk (based on the AAP 2022 safe sleep recommendations)",
+     "detail": "Safe sleep recommendations",
+     "url": "https://safetosleep.nichd.nih.gov/reduce-risk/reduce"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0253",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Breastfeeding",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A mother has an active herpes lesion on one breast. What does CDC say about breastfeeding?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "She may breastfeed from the unaffected breast if the lesions on the affected breast are fully covered"
+     },
+     {
+      "id": "o2",
+      "text": "She must stop breastfeeding permanently"
+     },
+     {
+      "id": "o3",
+      "text": "She may breastfeed from both breasts"
+     },
+     {
+      "id": "o4",
+      "text": "Herpes has no effect on breastfeeding"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "With active herpes simplex lesions on the breast, breastfeeding from the unaffected breast may be possible if the affected breast's lesions are fully covered.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Not permanent.",
+    "o3": "Not from the affected breast.",
+    "o4": "Breastfeeding is temporarily not advised from the affected breast."
+   },
+   "teaching_point": "Cover lesions; use the unaffected breast.",
+   "references": [
+    {
+     "source": "CDC, Contraindications to Breastfeeding (updated December 8, 2025)",
+     "detail": "Contraindications and temporary interruptions",
+     "url": "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/contraindications"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0254",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "HPM",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Health promotion",
+   "subtopic": "Car seat safety",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A 6-year-old has outgrown a forward-facing harness seat. Which car seat does NHTSA recommend next?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The adult seat belt alone right away"
+     },
+     {
+      "id": "o2",
+      "text": "A booster seat until the seat belt fits properly"
+     },
+     {
+      "id": "o3",
+      "text": "A rear-facing infant seat"
+     },
+     {
+      "id": "o4",
+      "text": "The front passenger seat with a belt"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NHTSA: after outgrowing a forward-facing harness seat, a child rides in a booster until the seat belt fits properly.",
+   "rationale_by_option": {
+    "o1": "The belt must fit properly first.",
+    "o2": "Correct.",
+    "o3": "The child has outgrown that stage.",
+    "o4": "Back seat through age 12."
+   },
+   "teaching_point": "Booster until the belt fits.",
+   "references": [
+    {
+     "source": "NHTSA, Car Seats and Booster Seats (2026 page)",
+     "detail": "Rear-facing, forward-facing, booster, seat belt, back seat",
+     "url": "https://www.nhtsa.gov/vehicle-safety/car-seats-and-booster-seats"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "age 12",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0255",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Crisis resources",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A veteran calls the clinic in crisis. Which 988 option can the practical nurse share?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Veterans cannot use 988"
+     },
+     {
+      "id": "o2",
+      "text": "Veterans must call the VA appointment line"
+     },
+     {
+      "id": "o3",
+      "text": "Veterans can choose the Veterans Crisis Line in the 988 call menu or text 838255"
+     },
+     {
+      "id": "o4",
+      "text": "Veterans can only email"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "SAMHSA: veterans and service members can choose the Veterans Crisis Line in the 988 menu or text 838255.",
+   "rationale_by_option": {
+    "o1": "They can.",
+    "o2": "Not the crisis option.",
+    "o3": "Correct.",
+    "o4": "Call, text and chat are available."
+   },
+   "teaching_point": "988 has a veterans option.",
+   "references": [
+    {
+     "source": "SAMHSA, 988 Suicide and Crisis Lifeline FAQs (updated December 16, 2025)",
+     "detail": "How to reach 988; who it serves",
+     "url": "https://www.samhsa.gov/mental-health/988/faqs"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0256",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Palliative and hospice care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client was diagnosed with advanced heart failure today and is still receiving treatment. The family asks whether palliative care can start now. Which response is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"No. Palliative care is only for the last days of life.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Only if all treatment stops.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Only after hospice ends.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Yes. Palliative care can begin at diagnosis and be given along with treatment.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: palliative care can be provided along with curative treatment and may begin at the time of diagnosis.",
+   "rationale_by_option": {
+    "o1": "It can begin at diagnosis.",
+    "o2": "That describes hospice.",
+    "o3": "Not accurate.",
+    "o4": "Correct."
+   },
+   "teaching_point": "Palliative care can start at diagnosis.",
+   "references": [
+    {
+     "source": "NIA, What Are Palliative Care and Hospice Care? (reviewed May 14, 2021)",
+     "detail": "Definitions and eligibility",
+     "url": "https://www.nia.nih.gov/health/hospice-and-palliative-care/what-are-palliative-care-and-hospice-care"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0257",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "Dementia care",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A resident with dementia becomes aggressive and swings at staff. What should the practical nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Stay at a safe distance until the behavior stops, and get help"
+     },
+     {
+      "id": "o2",
+      "text": "Hold the resident's arms down alone"
+     },
+     {
+      "id": "o3",
+      "text": "Argue with the resident about the behavior"
+     },
+     {
+      "id": "o4",
+      "text": "Leave the resident alone for the shift"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: if aggression occurs, stay at a safe distance until it stops; call 911 in an emergency and say the person has dementia.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Stay at a safe distance.",
+    "o3": "Avoid arguing.",
+    "o4": "Keep the resident safe and get help."
+   },
+   "teaching_point": "Safe distance first.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease",
+     "detail": "Tips for caregivers",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0258",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PSY",
+   "integrated_process": [
+    "Caring"
+   ],
+   "topic": "Psychosocial",
+   "subtopic": "End-of-life care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which comfort measures does NIA describe for a dying client?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Turn the client every few hours to prevent bed sores"
+     },
+     {
+      "id": "o2",
+      "text": "Use alcohol-free lotion for dry skin"
+     },
+     {
+      "id": "o3",
+      "text": "Remove a blanket and use a cool cloth if the client seems too warm"
+     },
+     {
+      "id": "o4",
+      "text": "Watch for pain clues such as agitation or trouble sleeping"
+     },
+     {
+      "id": "o5",
+      "text": "Use an electric blanket if the client seems cold"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIA comfort measures: turn every few hours, alcohol-free lotion, adjust blankets and use cool cloths, avoid electric blankets, and watch for pain clues.",
+   "rationale_by_option": {
+    "o1": "Correct.",
+    "o2": "Correct.",
+    "o3": "Correct.",
+    "o4": "Correct.",
+    "o5": "NIA says to avoid electric blankets."
+   },
+   "teaching_point": "Comfort care is active care.",
+   "references": [
+    {
+     "source": "NIA, Providing Care and Comfort at the End of Life (reviewed November 17, 2022)",
+     "detail": "Comfort measures and signs death is near",
+     "url": "https://www.nia.nih.gov/health/end-life/providing-care-and-comfort-end-life"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  }
+ ]
+}
