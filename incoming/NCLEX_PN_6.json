@@ -1,0 +1,2713 @@
+{
+ "items": [
+  {
+   "item_id": "PN-0501",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Point-of-care testing",
+   "subtopic": "Fingerstick glucose",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN punctures the side of a client's fingertip to check the blood glucose. A drop of blood forms. What should the LPN/VN do next?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Wipe away the first drop and use the next drop for the test"
+     },
+     {
+      "id": "o2",
+      "text": "Squeeze and milk the finger firmly to get a larger first drop"
+     },
+     {
+      "id": "o3",
+      "text": "Apply the first drop to the strip as soon as it forms"
+     },
+     {
+      "id": "o4",
+      "text": "Wipe the finger with a fresh alcohol pad before using the drop"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Wipe away the first drop and test the second. Do not milk or massage the finger.",
+   "rationale_by_option": {
+    "o1": "Correct. The skills source directs wiping away the first drop and using the second drop for the test.",
+    "o2": "Milking or massaging the finger can hemolyze the sample or add tissue fluid and give a false result.",
+    "o3": "The source directs wiping away the first drop rather than testing it.",
+    "o4": "Alcohol is applied and allowed to dry before the puncture, not on the drop of blood."
+   },
+   "teaching_point": "Fingerstick: let alcohol dry, wipe the first drop, test the second.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0502",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Point-of-care testing",
+   "subtopic": "Fingerstick glucose",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The LPN/VN is about to check a client's blood glucose with a fingerstick. Which actions help get an accurate sample?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Let the alcohol dry completely before the puncture"
+     },
+     {
+      "id": "o2",
+      "text": "Milk the finger firmly from the palm to the tip"
+     },
+     {
+      "id": "o3",
+      "text": "Keep the client's hand warm before the puncture"
+     },
+     {
+      "id": "o4",
+      "text": "Hold the hand above the level of the heart"
+     },
+     {
+      "id": "o5",
+      "text": "Have the client let the hand hang down at the side"
+     },
+     {
+      "id": "o6",
+      "text": "Puncture the finger while the alcohol is still wet"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Warm the hand, keep it dependent, and let the alcohol dry. Do not milk the finger.",
+   "rationale_by_option": {
+    "o1": "Correct. The site is cleaned with alcohol and allowed to dry first.",
+    "o2": "The source says not to milk or massage the finger, which can alter the result.",
+    "o3": "Correct. A warm hand helps blood flow to the fingertip.",
+    "o4": "The hand is kept dependent, not raised, to help blood flow to the fingertip.",
+    "o5": "Correct. A dependent hand helps blood collect in the fingertip.",
+    "o6": "The alcohol is allowed to dry before the puncture."
+   },
+   "teaching_point": "Warm, dependent, dry. No milking.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0503",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Point-of-care testing",
+   "subtopic": "Low blood glucose",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with diabetes is shaky and sweaty. The fingerstick glucose is 58 mg/dL. The client is alert and can swallow. Which action should the LPN/VN take first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Have the client rest in bed and recheck the glucose before the next scheduled meal"
+     },
+     {
+      "id": "o2",
+      "text": "Give the client's scheduled insulin now so that the glucose will be stable for the next meal"
+     },
+     {
+      "id": "o3",
+      "text": "Give 15 g of fast-acting carbohydrate as prescribed and recheck the glucose in 15 minutes"
+     },
+     {
+      "id": "o4",
+      "text": "Hold the next meal tray until the RN has reviewed the glucose result"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A glucose below 70 mg/dL in a client who can swallow is treated with 15 g of fast-acting carbohydrate and rechecked after 15 minutes, as prescribed. Report the episode to the RN.",
+   "rationale_by_option": {
+    "o1": "Resting without treatment leaves the low glucose untreated.",
+    "o2": "Insulin lowers glucose further and is not given for a low reading.",
+    "o3": "Correct. All three sources describe the 15-15 approach for a conscious client with glucose below 70 mg/dL: 15 g of fast-acting carbohydrate, then recheck after 15 minutes. The RN and provider are kept informed per agency policy.",
+    "o4": "Holding food delays treatment of a low glucose."
+   },
+   "teaching_point": "Conscious and low: 15 g carbohydrate, recheck in 15 minutes.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    },
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia (level 1 below 70 mg/dL); recommendation 6.15 (glucose preferred for the conscious individual with glucose below 70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "value": "15 g",
+     "refs": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "value": "15 minutes",
+     "refs": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "PN-0504",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Point-of-care testing",
+   "subtopic": "High blood glucose",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's fingerstick glucose is 362 mg/dL. The client has a fruity odor to the breath, nausea and a dry mouth. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Encourage the client to drink a glass of juice"
+     },
+     {
+      "id": "o2",
+      "text": "Have the client walk in the hall for a while to help lower the glucose"
+     },
+     {
+      "id": "o3",
+      "text": "Record the result and recheck it before the next meal"
+     },
+     {
+      "id": "o4",
+      "text": "Report the findings to the RN and the provider right away"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A high glucose with fruity breath, nausea or dry mouth can mean diabetic ketoacidosis. Report it right away.",
+   "rationale_by_option": {
+    "o1": "Juice adds sugar and does not treat a high glucose.",
+    "o2": "Exercise is not a response to possible ketoacidosis, and the findings need to be reported now.",
+    "o3": "Waiting until the next meal delays care for possible ketoacidosis.",
+    "o4": "Correct. Fruity breath, nausea and dry mouth with a high glucose can be signs of diabetic ketoacidosis, which the source says to report to the provider immediately."
+   },
+   "teaching_point": "High glucose plus fruity breath: report now.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0505",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Point-of-care testing",
+   "subtopic": "Recognizing glucose problems",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN is reinforcing teaching with a client who checks glucose at home. For each finding, select whether it more likely points to low blood glucose or to high blood glucose with ketoacidosis.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Shakiness"
+     },
+     {
+      "id": "r2",
+      "text": "Fruity odor to the breath"
+     },
+     {
+      "id": "r3",
+      "text": "Sweating"
+     },
+     {
+      "id": "r4",
+      "text": "Nausea with a dry mouth"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Low blood glucose"
+     },
+     {
+      "id": "c2",
+      "text": "High blood glucose with ketoacidosis"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Shakiness and sweating suggest low glucose. Fruity breath, nausea and dry mouth with a high glucose suggest ketoacidosis.",
+   "rationale_by_option": {
+    "r1": "Shakiness is a sign of hypoglycemia.",
+    "r2": "A fruity breath odor is a sign of diabetic ketoacidosis.",
+    "r3": "Sweating is a sign of hypoglycemia.",
+    "r4": "Nausea and dry mouth are among the signs of diabetic ketoacidosis in the skills source."
+   },
+   "teaching_point": "Shaky and sweaty: low. Fruity breath: high with ketones.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0506",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Point-of-care testing",
+   "subtopic": "Glucometer quality control",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Before checking a client's glucose, the LPN/VN runs the unit's control check on the glucometer, and the result is out of range. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Test the client with the meter and add a note about the control"
+     },
+     {
+      "id": "o2",
+      "text": "Skip this glucose check and wait to test before the next meal"
+     },
+     {
+      "id": "o3",
+      "text": "Run the client's test twice on the meter and report the average"
+     },
+     {
+      "id": "o4",
+      "text": "Use another meter and follow agency policy for the failed check"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Do not test a client with a meter that has failed its check. Follow agency policy and use a working meter.",
+   "rationale_by_option": {
+    "o1": "A meter that fails its check may give a wrong result, which could lead to a wrong treatment.",
+    "o2": "The client's test is still needed; only the meter is the problem.",
+    "o3": "Averaging results from a meter that failed its check does not make them accurate.",
+    "o4": "Correct. The source says glucometers are calibrated and checked per agency policy, so a meter that fails its check is not used for the client."
+   },
+   "teaching_point": "Failed control check: do not use that meter.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0507",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Vital signs",
+   "subtopic": "Orthostatic blood pressure",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN is about to measure orthostatic blood pressure for an older adult at risk for falls. What should the LPN/VN do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Have the client lie down for 5 minutes, then measure the blood pressure and pulse"
+     },
+     {
+      "id": "o2",
+      "text": "Have the client walk the length of the hall before taking the blood pressure"
+     },
+     {
+      "id": "o3",
+      "text": "Measure the blood pressure once while the client sits in a chair"
+     },
+     {
+      "id": "o4",
+      "text": "Have the client stand beside the bed for a while, then measure the blood pressure and pulse"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Orthostatic check: lie down 5 minutes, measure, stand, then measure again after 1 and 3 minutes.",
+   "rationale_by_option": {
+    "o1": "Correct. The CDC procedure starts with the client lying down for 5 minutes before the first blood pressure and pulse.",
+    "o2": "Walking before the check is not part of the procedure.",
+    "o3": "One sitting reading cannot show a change with position.",
+    "o4": "Standing readings come after the lying readings, at 1 and 3 minutes of standing."
+   },
+   "teaching_point": "Lie 5 minutes, measure; stand, measure at 1 and 3 minutes.",
+   "references": [
+    {
+     "source": "CDC STEADI, Assessment: Measuring Orthostatic Blood Pressure (2017)",
+     "detail": "Procedure (lie down 5 minutes; measure; stand; repeat after standing 1 and 3 minutes) and abnormal result (a drop in BP of 20 mm Hg or more, or in diastolic BP of 10 mm Hg or more, or lightheadedness or dizziness)",
+     "url": "https://cdc.gov/steadi/media/pdfs/steadi-assessment-measuringbp-508.pdf"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "5 minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3 minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0508",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Vital signs",
+   "subtopic": "Orthostatic blood pressure",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "After lying down for 5 minutes, a client's blood pressure is 132/78 mm Hg. After 1 minute of standing, it is 106/72 mm Hg, and the client says the room is spinning.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The LPN/VN recognizes this as {s1}. The LPN/VN should {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "an abnormal orthostatic result"
+      },
+      {
+       "id": "a2",
+       "text": "an expected change with standing"
+      },
+      {
+       "id": "a3",
+       "text": "a sign that the cuff is too small"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "report the result to the RN"
+      },
+      {
+       "id": "b2",
+       "text": "have the client walk to the bathroom"
+      },
+      {
+       "id": "b3",
+       "text": "record the result as normal and leave the client standing alone"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "A large systolic drop on standing, or dizziness, makes an orthostatic result abnormal. Report it to the RN.",
+   "rationale_by_option": {
+    "a1": "Correct. The systolic pressure fell by more than the CDC cutoff, and the client is dizzy, so the result is abnormal.",
+    "a2": "A drop this large with dizziness is not an expected change.",
+    "a3": "Cuff size is not suggested by these findings; the change came with standing.",
+    "b1": "Correct. The LPN/VN reports the abnormal result to the RN.",
+    "b2": "A dizzy client with a drop in blood pressure is at risk for a fall.",
+    "b3": "The result is abnormal, not normal, and a dizzy client with a drop in blood pressure is at risk for a fall."
+   },
+   "teaching_point": "Big drop or dizziness on standing: abnormal, report.",
+   "references": [
+    {
+     "source": "CDC STEADI, Assessment: Measuring Orthostatic Blood Pressure (2017)",
+     "detail": "Procedure (lie down 5 minutes; measure; stand; repeat after standing 1 and 3 minutes) and abnormal result (a drop in BP of 20 mm Hg or more, or in diastolic BP of 10 mm Hg or more, or lightheadedness or dizziness)",
+     "url": "https://cdc.gov/steadi/media/pdfs/steadi-assessment-measuringbp-508.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0509",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Vital signs",
+   "subtopic": "Orthostatic blood pressure",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "During an orthostatic check, a client's blood pressure changes only a little on standing, but the client reports feeling lightheaded. How should the LPN/VN record and report the result?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "As a normal result, with a note that the client should drink more fluid"
+     },
+     {
+      "id": "o2",
+      "text": "As an abnormal result, because the client reported lightheadedness on standing"
+     },
+     {
+      "id": "o3",
+      "text": "As a normal result, because the blood pressure change on standing was quite small overall"
+     },
+     {
+      "id": "o4",
+      "text": "As an incomplete check, and repeat it the next day before reporting"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Lightheadedness or dizziness on standing makes an orthostatic result abnormal.",
+   "rationale_by_option": {
+    "o1": "The result is abnormal because of the symptoms, so it is not recorded as normal.",
+    "o2": "Correct. The CDC tool counts lightheadedness or dizziness on standing as an abnormal result, even without a large pressure drop.",
+    "o3": "Symptoms on standing make the result abnormal even when the change is small.",
+    "o4": "The check was done; the result is abnormal and is reported now."
+   },
+   "teaching_point": "Symptoms count, even with a small drop.",
+   "references": [
+    {
+     "source": "CDC STEADI, Assessment: Measuring Orthostatic Blood Pressure (2017)",
+     "detail": "Procedure (lie down 5 minutes; measure; stand; repeat after standing 1 and 3 minutes) and abnormal result (a drop in BP of 20 mm Hg or more, or in diastolic BP of 10 mm Hg or more, or lightheadedness or dizziness)",
+     "url": "https://cdc.gov/steadi/media/pdfs/steadi-assessment-measuringbp-508.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0510",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Vital signs",
+   "subtopic": "Pulse oximetry",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which factors should the LPN/VN recognize as able to affect the accuracy of a fingertip pulse oximeter reading?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Dark fingernail polish"
+     },
+     {
+      "id": "o2",
+      "text": "Cold fingers from poor circulation"
+     },
+     {
+      "id": "o3",
+      "text": "A meal eaten an hour earlier"
+     },
+     {
+      "id": "o4",
+      "text": "The client's hand dominance"
+     },
+     {
+      "id": "o5",
+      "text": "Movement of the hand during the reading"
+     },
+     {
+      "id": "o6",
+      "text": "Skin pigmentation"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Nail polish, poor circulation, cold skin, movement and skin pigmentation can affect pulse oximeter accuracy.",
+   "rationale_by_option": {
+    "o1": "Correct. Both sources list fingernail polish.",
+    "o2": "Correct. Poor circulation and cold skin are listed by both sources.",
+    "o3": "Neither source lists a recent meal.",
+    "o4": "Neither source lists hand dominance.",
+    "o5": "Correct. The skills source lists movement.",
+    "o6": "Correct. The FDA lists skin pigmentation."
+   },
+   "teaching_point": "Polish, cold, movement, pigmentation.",
+   "references": [
+    {
+     "source": "FDA, FDA Brief: FDA Warns About Limitations and Accuracy of Pulse Oximeters (February 19, 2021)",
+     "detail": "Factors that can affect the accuracy of a pulse oximeter reading; not relying solely on pulse oximeter measurements; symptoms to watch for",
+     "url": "https://www.fda.gov/news-events/fda-brief/fda-brief-fda-warns-about-limitations-and-accuracy-pulse-oximeters"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 1.3 Vital Signs",
+     "detail": "Recognizing and reporting deviations from expected ranges; the nurse's accountability for following up on vital signs measured by assistive personnel; the client's baseline; factors affecting pulse oximetry (nail polish or artificial nails, anemia, shock, hypothermia, peripheral vascular disease, movement, ambient light; earlobe or forehead sensor for cold hands)",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/1-3-vital-signs/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0511",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Vital signs",
+   "subtopic": "Pulse oximetry",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's pulse oximeter reads 96%, but the client is short of breath and the lips look bluish. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell the client the oxygen level is fine and to rest quietly"
+     },
+     {
+      "id": "o2",
+      "text": "Report the client's breathing and lip color to the RN right away"
+     },
+     {
+      "id": "o3",
+      "text": "Record the reading and check it again at the next scheduled time"
+     },
+     {
+      "id": "o4",
+      "text": "Move the sensor to another finger and record the higher reading"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Do not rely only on the pulse oximeter. Shortness of breath and bluish lips or nails are reported even when the number looks normal.",
+   "rationale_by_option": {
+    "o1": "The client's signs show that something may be wrong, whatever the reading says.",
+    "o2": "Correct. The FDA says not to rely only on the oximeter and to act on signs such as shortness of breath and bluish lips.",
+    "o3": "Waiting ignores symptoms that the FDA says need attention.",
+    "o4": "Hunting for a higher number does not address the client's symptoms."
+   },
+   "teaching_point": "Treat the client, not the number.",
+   "references": [
+    {
+     "source": "FDA, FDA Brief: FDA Warns About Limitations and Accuracy of Pulse Oximeters (February 19, 2021)",
+     "detail": "Factors that can affect the accuracy of a pulse oximeter reading; not relying solely on pulse oximeter measurements; symptoms to watch for",
+     "url": "https://www.fda.gov/news-events/fda-brief/fda-brief-fda-warns-about-limitations-and-accuracy-pulse-oximeters"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0512",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Vital signs",
+   "subtopic": "Pulse oximetry",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's fingers are cold, and the fingertip pulse oximeter will not give a steady reading. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Record that pulse oximetry cannot be done on this client today"
+     },
+     {
+      "id": "o2",
+      "text": "Tape the finger sensor down more tightly"
+     },
+     {
+      "id": "o3",
+      "text": "Use an earlobe or forehead sensor to obtain the reading"
+     },
+     {
+      "id": "o4",
+      "text": "Record the last number shown before it stopped"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Cold hands can make a finger reading inaccurate. Use an earlobe or forehead sensor.",
+   "rationale_by_option": {
+    "o1": "Another sensor site can be used, so the check can still be done.",
+    "o2": "Tightening the sensor does not fix poor circulation to the finger.",
+    "o3": "Correct. The skills source suggests an earlobe or forehead sensor when the hands are cold.",
+    "o4": "An unsteady reading may not be accurate."
+   },
+   "teaching_point": "Cold fingers: try the earlobe or forehead.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 1.3 Vital Signs",
+     "detail": "Recognizing and reporting deviations from expected ranges; the nurse's accountability for following up on vital signs measured by assistive personnel; the client's baseline; factors affecting pulse oximetry (nail polish or artificial nails, anemia, shock, hypothermia, peripheral vascular disease, movement, ambient light; earlobe or forehead sensor for cold hands)",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/1-3-vital-signs/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0513",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Vital signs",
+   "subtopic": "Following up on vital signs",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Assistive personnel (AP) tell the LPN/VN that a client's oxygen saturation is 88% and that they wrote it in the chart. What is the LPN/VN's best response?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Go to the client, recheck the reading and report the finding to the RN"
+     },
+     {
+      "id": "o2",
+      "text": "Tell the AP to recheck it later and to report only if it gets lower"
+     },
+     {
+      "id": "o3",
+      "text": "Ask the AP to remove the client's oxygen and repeat the reading"
+     },
+     {
+      "id": "o4",
+      "text": "Thank the AP and plan to review the reading again at the end of the shift"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The nurse is accountable for vital signs that AP measure. Follow up on a deviation now and report it.",
+   "rationale_by_option": {
+    "o1": "Correct. The skills source says the nurse stays accountable for following up on vital signs measured by AP and for reporting deviations.",
+    "o2": "The nurse, not the AP, follows up on an abnormal reading now.",
+    "o3": "Removing oxygen is not a safe step for a client with a low reading.",
+    "o4": "Waiting until the end of the shift delays follow-up on a deviation."
+   },
+   "teaching_point": "AP measure; the nurse follows up.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 1.3 Vital Signs",
+     "detail": "Recognizing and reporting deviations from expected ranges; the nurse's accountability for following up on vital signs measured by assistive personnel; the client's baseline; factors affecting pulse oximetry (nail polish or artificial nails, anemia, shock, hypothermia, peripheral vascular disease, movement, ambient light; earlobe or forehead sensor for cold hands)",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/1-3-vital-signs/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0514",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Vital signs",
+   "subtopic": "Pulse oximetry",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching for a client who uses a pulse oximeter at home. Which 2 statements by the client show understanding?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "I'll take the reading while I'm walking around the house"
+     },
+     {
+      "id": "o2",
+      "text": "I'll call if I get short of breath, even if my number is good"
+     },
+     {
+      "id": "o3",
+      "text": "I'll take off dark nail polish on the finger I use"
+     },
+     {
+      "id": "o4",
+      "text": "Cold hands won't change the reading at all"
+     },
+     {
+      "id": "o5",
+      "text": "If the number is good, I don't need to watch for other symptoms"
+     },
+     {
+      "id": "o6",
+      "text": "My skin color has nothing to do with the reading"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Watch for symptoms as well as the number, and remove nail polish, keep still and warm the hands for a reading.",
+   "rationale_by_option": {
+    "o1": "Movement can affect the reading.",
+    "o2": "Correct. The FDA says not to rely only on the device and to watch for symptoms such as shortness of breath.",
+    "o3": "Correct. Fingernail polish can affect the reading.",
+    "o4": "Cold skin and poor circulation can affect the reading.",
+    "o5": "The FDA says not to rely only on the device.",
+    "o6": "The FDA lists skin pigmentation as a factor in accuracy."
+   },
+   "teaching_point": "Symptoms matter more than the number.",
+   "references": [
+    {
+     "source": "FDA, FDA Brief: FDA Warns About Limitations and Accuracy of Pulse Oximeters (February 19, 2021)",
+     "detail": "Factors that can affect the accuracy of a pulse oximeter reading; not relying solely on pulse oximeter measurements; symptoms to watch for",
+     "url": "https://www.fda.gov/news-events/fda-brief/fda-brief-fda-warns-about-limitations-and-accuracy-pulse-oximeters"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 1.3 Vital Signs",
+     "detail": "Recognizing and reporting deviations from expected ranges; the nurse's accountability for following up on vital signs measured by assistive personnel; the client's baseline; factors affecting pulse oximetry (nail polish or artificial nails, anemia, shock, hypothermia, peripheral vascular disease, movement, ambient light; earlobe or forehead sensor for cold hands)",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/1-3-vital-signs/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0515",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "MRI safety",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client is scheduled for an MRI. Which information should the LPN/VN collect and report to the RN before the scan?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The client wears a metal hair clip"
+     },
+     {
+      "id": "o2",
+      "text": "The client had an allergic reaction to contrast during a past MRI"
+     },
+     {
+      "id": "o3",
+      "text": "The client ate breakfast an hour ago"
+     },
+     {
+      "id": "o4",
+      "text": "The client prefers a window bed"
+     },
+     {
+      "id": "o5",
+      "text": "The client is anxious in small, closed spaces"
+     },
+     {
+      "id": "o6",
+      "text": "The client has a pacemaker"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Screen for implanted devices, metal objects, contrast reactions and claustrophobia before an MRI.",
+   "rationale_by_option": {
+    "o1": "Correct. Metal objects can be pulled into the magnet.",
+    "o2": "Correct. Allergic reactions to gadolinium contrast are an MRI risk.",
+    "o3": "A meal is not one of the MRI risks the FDA lists.",
+    "o4": "Bed preference does not affect MRI safety.",
+    "o5": "Correct. The FDA lists claustrophobia as a concern.",
+    "o6": "Correct. An implanted device is a concern unless it is labeled MR Safe or MR Conditional."
+   },
+   "teaching_point": "MRI screen: devices, metal, contrast, claustrophobia.",
+   "references": [
+    {
+     "source": "FDA, MRI (Magnetic Resonance Imaging): Benefits and Risks (content current as of 12/09/2017)",
+     "detail": "Projectile risk and screening of people and objects; implanted devices (MR Safe or MR Conditional); heating and burns; loud noise and ear protection; gadolinium-based contrast agents; claustrophobia",
+     "url": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0516",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "MRI safety",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN is getting a client on portable oxygen ready for transport to the MRI department. The oxygen tank is metal. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell the MRI staff about the metal tank so it stays out of the scanner room"
+     },
+     {
+      "id": "o2",
+      "text": "Turn off the oxygen flow before the client enters the room"
+     },
+     {
+      "id": "o3",
+      "text": "Lay the oxygen tank flat on the stretcher next to the client so it cannot tip over"
+     },
+     {
+      "id": "o4",
+      "text": "Wrap the tank in a towel before taking it into the room"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Magnetic objects such as oxygen tanks can become projectiles near an MRI magnet. Alert the MRI staff.",
+   "rationale_by_option": {
+    "o1": "Correct. The FDA warns that magnetic objects such as oxygen tanks can become projectiles in the MRI room.",
+    "o2": "Turning off the flow does not make a metal tank safe in the room, and the client still needs the oxygen.",
+    "o3": "A metal tank on the stretcher could be pulled into the magnet.",
+    "o4": "A towel does not stop the magnet from pulling on the tank."
+   },
+   "teaching_point": "Metal near the magnet becomes a projectile.",
+   "references": [
+    {
+     "source": "FDA, MRI (Magnetic Resonance Imaging): Benefits and Risks (content current as of 12/09/2017)",
+     "detail": "Projectile risk and screening of people and objects; implanted devices (MR Safe or MR Conditional); heating and burns; loud noise and ear protection; gadolinium-based contrast agents; claustrophobia",
+     "url": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0517",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "MRI safety",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "While collecting data before an MRI, the LPN/VN learns that the client has an implanted medication pump. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell the client that implanted devices are safe for an MRI"
+     },
+     {
+      "id": "o2",
+      "text": "Report the pump to the RN and the MRI staff before the scan"
+     },
+     {
+      "id": "o3",
+      "text": "Ask the client to turn off the pump for the whole length of the scan"
+     },
+     {
+      "id": "o4",
+      "text": "Send the client for the scan and record the pump afterward"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Report any implanted device before an MRI. The scan goes ahead only if the device is MR Safe or MR Conditional.",
+   "rationale_by_option": {
+    "o1": "Not all implanted devices are safe in an MRI.",
+    "o2": "Correct. The FDA says a person with an implanted device should not have an MRI unless the device is labeled MR Safe or MR Conditional, so the device must be reported before the scan.",
+    "o3": "Turning off the pump is not the step; the MRI team needs to know about the device.",
+    "o4": "The device needs to be reported before the scan, not after."
+   },
+   "teaching_point": "Implanted device: report before the scan.",
+   "references": [
+    {
+     "source": "FDA, MRI (Magnetic Resonance Imaging): Benefits and Risks (content current as of 12/09/2017)",
+     "detail": "Projectile risk and screening of people and objects; implanted devices (MR Safe or MR Conditional); heating and burns; loud noise and ear protection; gadolinium-based contrast agents; claustrophobia",
+     "url": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0518",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "MRI safety",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client asks the LPN/VN what to expect during an MRI. Which information should the LPN/VN reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The scanner is very quiet, so you will be able to hear the staff easily"
+     },
+     {
+      "id": "o2",
+      "text": "You can bring your phone into the scanner room with you"
+     },
+     {
+      "id": "o3",
+      "text": "The scanner is loud, so you will be given ear protection to wear"
+     },
+     {
+      "id": "o4",
+      "text": "You can keep your watch and jewelry on during the scan"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "MRI scanners are loud, so ear protection is used. Metal objects are removed before the scan.",
+   "rationale_by_option": {
+    "o1": "MRI scanners make loud noises.",
+    "o2": "Objects such as phones are screened and kept out of the scanner room.",
+    "o3": "Correct. The FDA lists loud noise as an MRI risk and recommends ear protection.",
+    "o4": "Metal objects are removed before an MRI."
+   },
+   "teaching_point": "MRI: loud, so wear ear protection.",
+   "references": [
+    {
+     "source": "FDA, MRI (Magnetic Resonance Imaging): Benefits and Risks (content current as of 12/09/2017)",
+     "detail": "Projectile risk and screening of people and objects; implanted devices (MR Safe or MR Conditional); heating and burns; loud noise and ear protection; gadolinium-based contrast agents; claustrophobia",
+     "url": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0519",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Specimen collection",
+   "subtopic": "Clean-catch urine",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces instructions for a clean-catch urine specimen. Which instruction is correct?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Catch the very first part of the stream in the cup"
+     },
+     {
+      "id": "o2",
+      "text": "Hold the cup by the inside rim while you are voiding"
+     },
+     {
+      "id": "o3",
+      "text": "Fill the cup all the way to the top, then stop and finish voiding in the toilet"
+     },
+     {
+      "id": "o4",
+      "text": "Start to urinate into the toilet, then catch the middle part of the stream"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For a clean-catch specimen, clean front to back, void a little into the toilet, then collect midstream without touching the inside of the cup.",
+   "rationale_by_option": {
+    "o1": "The first part of the stream is passed into the toilet, not into the cup.",
+    "o2": "The inside of the cup and lid is not touched.",
+    "o3": "Only the midstream portion is collected, not a full cup.",
+    "o4": "Correct. The client voids a small amount into the toilet first, then collects the midstream urine."
+   },
+   "teaching_point": "Clean-catch: start in the toilet, catch midstream.",
+   "references": [
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 10.1 Urine Specimen",
+     "detail": "Clean-catch midstream specimen (cleanse front to back, void a small amount into the toilet first, collect midstream, do not touch the inside of the container or lid, send promptly); 24-hour urine collection (discard the first morning void and record the start time, collect all urine, keep it cold, missed collections affect results)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/10-1-urine-specimen"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0520",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Specimen collection",
+   "subtopic": "Clean-catch urine",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A female client is collecting a clean-catch urine specimen. Which actions should the LPN/VN reinforce?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Leave the cup in the bathroom until the end of the shift"
+     },
+     {
+      "id": "o2",
+      "text": "Hand the cup to the staff right away so it can be sent"
+     },
+     {
+      "id": "o3",
+      "text": "Keep fingers off the inside of the cup and lid"
+     },
+     {
+      "id": "o4",
+      "text": "Clean the area from back to front"
+     },
+     {
+      "id": "o5",
+      "text": "Clean the area from front to back"
+     },
+     {
+      "id": "o6",
+      "text": "Collect urine from the middle of the stream"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Clean front to back, collect midstream, do not touch the inside of the cup and send it promptly.",
+   "rationale_by_option": {
+    "o1": "The specimen is sent promptly, not left to sit.",
+    "o2": "Correct. The specimen is sent to the lab promptly.",
+    "o3": "Correct. Touching the inside of the cup or lid can contaminate the specimen.",
+    "o4": "The source directs cleaning front to back.",
+    "o5": "Correct. Cleaning is done front to back.",
+    "o6": "Correct. Midstream urine is collected after a small amount is voided into the toilet."
+   },
+   "teaching_point": "Front to back, midstream, don't touch inside, send promptly.",
+   "references": [
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 10.1 Urine Specimen",
+     "detail": "Clean-catch midstream specimen (cleanse front to back, void a small amount into the toilet first, collect midstream, do not touch the inside of the container or lid, send promptly); 24-hour urine collection (discard the first morning void and record the start time, collect all urine, keep it cold, missed collections affect results)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/10-1-urine-specimen"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0521",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Specimen collection",
+   "subtopic": "24-hour urine",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client is starting a 24-hour urine collection at 0700. What should the LPN/VN do at the start time?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Ask the client to drink a liter of water right before starting the test"
+     },
+     {
+      "id": "o2",
+      "text": "Start the collection at the client's next bowel movement"
+     },
+     {
+      "id": "o3",
+      "text": "Have the client void, throw that urine away and record the time"
+     },
+     {
+      "id": "o4",
+      "text": "Save the client's first voiding as the start of the collection"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Start a 24-hour urine collection by discarding the first voiding and recording the time. Collect all urine after that.",
+   "rationale_by_option": {
+    "o1": "The source does not call for a fluid load before the test.",
+    "o2": "The collection is timed from the discarded voiding, not a bowel movement.",
+    "o3": "Correct. The first voiding is discarded and the start time is recorded, so the test starts with an empty bladder.",
+    "o4": "The first voiding is discarded, not saved."
+   },
+   "teaching_point": "24-hour urine: discard the first void, note the time.",
+   "references": [
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 10.1 Urine Specimen",
+     "detail": "Clean-catch midstream specimen (cleanse front to back, void a small amount into the toilet first, collect midstream, do not touch the inside of the container or lid, send promptly); 24-hour urine collection (discard the first morning void and record the start time, collect all urine, keep it cold, missed collections affect results)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/10-1-urine-specimen"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0522",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Specimen collection",
+   "subtopic": "24-hour urine",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN checks how a 24-hour urine collection is going. For each action, select whether it follows the procedure.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "The collection container is kept cold on ice"
+     },
+     {
+      "id": "r2",
+      "text": "The first voiding at the start time was saved in the container"
+     },
+     {
+      "id": "r3",
+      "text": "The client voids at the end time and that urine is added"
+     },
+     {
+      "id": "r4",
+      "text": "One voiding was flushed because the client forgot the hat"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Follows the procedure"
+     },
+     {
+      "id": "c2",
+      "text": "Does not follow the procedure"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Discard the first voiding, keep every voiding after that cold, and add the final voiding at the end time.",
+   "rationale_by_option": {
+    "r1": "Keeping the urine cold is part of the procedure.",
+    "r2": "The first voiding at the start time is discarded.",
+    "r3": "The client voids at the end time and that urine completes the collection.",
+    "r4": "All urine is collected; a missed voiding affects the results and needs to be reported."
+   },
+   "teaching_point": "Discard first, keep all, keep cold, add the last.",
+   "references": [
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 10.1 Urine Specimen",
+     "detail": "Clean-catch midstream specimen (cleanse front to back, void a small amount into the toilet first, collect midstream, do not touch the inside of the container or lid, send promptly); 24-hour urine collection (discard the first morning void and record the start time, collect all urine, keep it cold, missed collections affect results)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/10-1-urine-specimen"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0523",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Specimen collection",
+   "subtopic": "24-hour urine",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching with assistive personnel (AP) about a client's 24-hour urine collection. Which 2 instructions are correct?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Rinse the hat with water and pour it into the container"
+     },
+     {
+      "id": "o2",
+      "text": "Pour every voiding into the container on ice"
+     },
+     {
+      "id": "o3",
+      "text": "Throw away the last voiding at the end time"
+     },
+     {
+      "id": "o4",
+      "text": "Leave the container at room temperature on the shelf"
+     },
+     {
+      "id": "o5",
+      "text": "Discard any voiding that is less than a full hat"
+     },
+     {
+      "id": "o6",
+      "text": "Keep toilet paper and stool out of the collected urine"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Collect every voiding, keep it cold and keep water, toilet paper and stool out of it.",
+   "rationale_by_option": {
+    "o1": "Water dilutes and contaminates the specimen.",
+    "o2": "Correct. All urine is collected and kept cold.",
+    "o3": "The last voiding at the end time is added to the collection.",
+    "o4": "The urine is kept cold.",
+    "o5": "All urine is collected, whatever the amount.",
+    "o6": "Correct. Toilet paper and stool contaminate the specimen."
+   },
+   "teaching_point": "All urine, kept cold, nothing else in it.",
+   "references": [
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 10.1 Urine Specimen",
+     "detail": "Clean-catch midstream specimen (cleanse front to back, void a small amount into the toilet first, collect midstream, do not touch the inside of the container or lid, send promptly); 24-hour urine collection (discard the first morning void and record the start time, collect all urine, keep it cold, missed collections affect results)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/10-1-urine-specimen"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0524",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Specimen collection",
+   "subtopic": "Stool specimen",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN is collecting a stool specimen from a client. Which action is correct?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep urine and toilet paper out of the stool in the hat"
+     },
+     {
+      "id": "o2",
+      "text": "Send the specimen to the lab at the end of the shift"
+     },
+     {
+      "id": "o3",
+      "text": "Fill the container to the top with as much stool as possible"
+     },
+     {
+      "id": "o4",
+      "text": "Leave the container without a label until it reaches the lab"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Keep urine and toilet paper out of the stool, label it, and get it to the lab promptly.",
+   "rationale_by_option": {
+    "o1": "Correct. Urine and toilet paper contaminate a stool specimen.",
+    "o2": "The specimen is returned to the lab as soon as possible.",
+    "o3": "The source calls for a walnut-sized portion, not a full container.",
+    "o4": "The container is labeled with the client's details and the date and time."
+   },
+   "teaching_point": "Stool: no urine, no paper, label, send promptly.",
+   "references": [
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 10.2 Stool Collection",
+     "detail": "Stool specimen (no toilet paper, avoid urine contamination, label with client details, date and time, return to the lab promptly); fecal occult blood testing (medications and foods to avoid, including red meat)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/10-2-stool-collection"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0525",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Specimen collection",
+   "subtopic": "Fecal occult blood test",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client will collect stool for a fecal occult blood test at home. Which information should the LPN/VN reinforce?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Avoid red meat for the days before the test"
+     },
+     {
+      "id": "o2",
+      "text": "Eat a large steak dinner the night before the test"
+     },
+     {
+      "id": "o3",
+      "text": "Take extra vitamin C before the test to help the result"
+     },
+     {
+      "id": "o4",
+      "text": "Collect the sample from a stool mixed with urine"
+     },
+     {
+      "id": "o5",
+      "text": "Tell the provider about NSAIDs you take, and stop them only as directed"
+     },
+     {
+      "id": "o6",
+      "text": "Do not collect a sample while you are having your menstrual period"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Before a fecal occult blood test, avoid red meat, review NSAIDs with the prescriber, avoid vitamin C, and do not test during menstruation or active bleeding.",
+   "rationale_by_option": {
+    "o1": "Correct. Red meat is avoided before the test.",
+    "o2": "Red meat is avoided before the test.",
+    "o3": "Vitamin C can cause a false-negative result.",
+    "o4": "Urine contaminates a stool specimen.",
+    "o5": "Correct. NSAIDs can affect the test, and the source lists stopping them before testing. The client follows the prescriber's directions.",
+    "o6": "Correct. Testing is avoided during menstruation or active bleeding."
+   },
+   "teaching_point": "FOBT: no red meat, no vitamin C, NSAIDs as directed, not during menses.",
+   "references": [
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 10.2 Stool Collection",
+     "detail": "Stool specimen (no toilet paper, avoid urine contamination, label with client details, date and time, return to the lab promptly); fecal occult blood testing (medications and foods to avoid, including red meat)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/10-2-stool-collection"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0526",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Drainage system care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN is caring for a client with a chest tube connected to a drainage system. Where should the drainage unit be kept?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Hung above the client's head on an IV pole by the bed"
+     },
+     {
+      "id": "o2",
+      "text": "Upright and below the level of the client's chest"
+     },
+     {
+      "id": "o3",
+      "text": "Lying on its side on the floor by the bed"
+     },
+     {
+      "id": "o4",
+      "text": "Level with the client's chest on the bed"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Keep the chest tube drainage unit upright and below the chest, with no kinks in the tubing.",
+   "rationale_by_option": {
+    "o1": "A unit above the chest could let drainage flow back toward the client.",
+    "o2": "Correct. The drainage system is kept upright and below the chest.",
+    "o3": "The unit is kept upright.",
+    "o4": "Keeping the unit below the chest helps drainage flow away from the client."
+   },
+   "teaching_point": "Upright and below the chest.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0527",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Drainage system care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The fluid in the water seal chamber of a client's chest tube system rises and falls with each breath. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Clamp the tube and report this to the RN"
+     },
+     {
+      "id": "o2",
+      "text": "Report this to the RN as an air leak"
+     },
+     {
+      "id": "o3",
+      "text": "Record this as an expected finding"
+     },
+     {
+      "id": "o4",
+      "text": "Strip the tubing to clear it"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Tidaling in the water seal chamber is expected. Continuous bubbling there suggests an air leak.",
+   "rationale_by_option": {
+    "o1": "Clamping is not routine and can cause a tension pneumothorax.",
+    "o2": "Continuous bubbling, not tidaling, suggests an air leak.",
+    "o3": "Correct. The rise and fall with breathing, called tidaling, is expected in the water seal chamber.",
+    "o4": "The source says not to strip the tubing."
+   },
+   "teaching_point": "Tidaling: expected.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0528",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Drainage system care",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN notes continuous bubbling in the water seal chamber of a client's chest tube system. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Clamp the chest tube near the client's chest"
+     },
+     {
+      "id": "o2",
+      "text": "Raise the drainage unit up to the level of the client's chest"
+     },
+     {
+      "id": "o3",
+      "text": "Report the finding to the RN as a possible air leak"
+     },
+     {
+      "id": "o4",
+      "text": "Record the bubbling as expected and continue care"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Continuous bubbling in the water seal chamber suggests an air leak and is reported.",
+   "rationale_by_option": {
+    "o1": "Routine clamping can cause a tension pneumothorax.",
+    "o2": "The drainage unit is kept below the chest.",
+    "o3": "Correct. Continuous bubbling in the water seal chamber suggests an air leak, which is reported.",
+    "o4": "Tidaling is expected; continuous bubbling is not."
+   },
+   "teaching_point": "Continuous bubbling: air leak, report.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0529",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Chest tube emergencies",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's chest tube comes apart from the drainage tubing. What should the LPN/VN do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Put the end of the chest tube into the sterile water at the bedside"
+     },
+     {
+      "id": "o2",
+      "text": "Clamp the chest tube and leave it clamped until the RN comes to the room"
+     },
+     {
+      "id": "o3",
+      "text": "Have the client lie flat and hold the breath until help arrives"
+     },
+     {
+      "id": "o4",
+      "text": "Cover the end of the chest tube with a towel and wait for help"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "If the tubing comes apart, make a temporary water seal with the sterile water or saline at the bedside and get help.",
+   "rationale_by_option": {
+    "o1": "Correct. Placing the end in the sterile water or saline at the bedside makes a temporary water seal.",
+    "o2": "The source warns against clamping because of the risk of tension pneumothorax.",
+    "o3": "Holding the breath does not seal the tube.",
+    "o4": "A towel does not make a water seal."
+   },
+   "teaching_point": "Disconnected: tube end into sterile water.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0530",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Chest tube emergencies",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's chest tube comes out of the chest wall. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tape the dressing on all four sides of the site and wait to report it later"
+     },
+     {
+      "id": "o2",
+      "text": "Push the tube back into the chest wall and tape it in place"
+     },
+     {
+      "id": "o3",
+      "text": "Leave the site open to air while waiting for the RN"
+     },
+     {
+      "id": "o4",
+      "text": "Tape a sterile dressing over the site on three sides and notify the RN"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "If a chest tube comes out, cover the site with a sterile dressing taped on three sides and notify the provider.",
+   "rationale_by_option": {
+    "o1": "The source directs taping on three sides, and the event is reported now.",
+    "o2": "A dislodged tube is never pushed back in.",
+    "o3": "An open site needs a dressing.",
+    "o4": "Correct. The source directs a dressing taped on three sides and notifying the provider."
+   },
+   "teaching_point": "Tube out: dressing on three sides, notify.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0531",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Drainage system care",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN collects data on a client who had a chest tube placed this morning. For each finding, select whether it is expected or should be reported.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Water seal fluid rises and falls with breathing"
+     },
+     {
+      "id": "r2",
+      "text": "Drainage that has turned cloudy"
+     },
+     {
+      "id": "r3",
+      "text": "Drainage unit upright on the floor below the bed"
+     },
+     {
+      "id": "r4",
+      "text": "Drainage that suddenly stopped this afternoon"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Report to the RN"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Tidaling and an upright unit below the chest are expected. Cloudy drainage or drainage that stops early is reported.",
+   "rationale_by_option": {
+    "r1": "Tidaling with breathing is expected.",
+    "r2": "Cloudy drainage is reported.",
+    "r3": "The unit is kept upright and below the chest.",
+    "r4": "Drainage that stops in the first day after placement is reported."
+   },
+   "teaching_point": "Report cloudy or stopped drainage.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0532",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Assigning care",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN assigns assistive personnel (AP) to walk a client who has a chest tube. Which 2 instructions should the LPN/VN give?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell me right away if the tubing comes apart"
+     },
+     {
+      "id": "o2",
+      "text": "Clamp the chest tube before you start walking"
+     },
+     {
+      "id": "o3",
+      "text": "Coil the extra tubing under the client's arm"
+     },
+     {
+      "id": "o4",
+      "text": "Strip the tubing if you see clots in it"
+     },
+     {
+      "id": "o5",
+      "text": "Keep the drainage unit below the client's chest while walking"
+     },
+     {
+      "id": "o6",
+      "text": "Lift the drainage unit onto the bed during transfers"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "AP keep the unit below the chest, keep the tubing free of kinks and report any problem. They do not clamp or strip the tube.",
+   "rationale_by_option": {
+    "o1": "Correct. A disconnection needs the nurse's response right away.",
+    "o2": "Routine clamping is not done; the source says to disconnect suction rather than clamp for transport.",
+    "o3": "The tubing is kept free of kinks.",
+    "o4": "The source says not to strip the tubing.",
+    "o5": "Correct. The unit stays below the chest.",
+    "o6": "Raising the unit to bed level puts it at or above the chest."
+   },
+   "teaching_point": "Below the chest, no clamps, report problems.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0533",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Enteral tubes",
+   "subtopic": "Verifying placement",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN is about to give a scheduled intermittent tube feeding. What should the LPN/VN do before starting it?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Check tube placement per agency policy before giving the feeding"
+     },
+     {
+      "id": "o2",
+      "text": "Lower the head of the bed flat so the feeding flows easily"
+     },
+     {
+      "id": "o3",
+      "text": "Give the feeding first and then check the tube placement right afterward"
+     },
+     {
+      "id": "o4",
+      "text": "Skip the placement check because it was checked yesterday"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Check enteral tube placement before every use, and keep the head of the bed raised during feedings.",
+   "rationale_by_option": {
+    "o1": "Correct. The source says to check tube placement before every use.",
+    "o2": "The head of the bed stays raised to lower the risk of aspiration.",
+    "o3": "Placement is checked before the feeding, not after.",
+    "o4": "Placement is checked before every use."
+   },
+   "teaching_point": "Check placement before every use.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Check tube placement before every use; head of bed at 30-45 degrees unless contraindicated; withhold feedings and notify the provider for respiratory symptoms of possible aspiration; flushing; signs of feeding intolerance (bloating, nausea, vomiting, diarrhea, cramping)",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0534",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Urine output",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who had surgery this morning has had 40 mL of urine in the last 2 hours. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Report the low urine output to the RN"
+     },
+     {
+      "id": "o2",
+      "text": "Record it as normal after surgery"
+     },
+     {
+      "id": "o3",
+      "text": "Record the output and check it at the end of the shift"
+     },
+     {
+      "id": "o4",
+      "text": "Have the client drink as much as possible and recheck later"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A urine output below 30 mL/hour is reported. Low output after surgery can be a sign of hypovolemia.",
+   "rationale_by_option": {
+    "o1": "Correct. Both sources name less than 30 mL/hour as a urine output to report.",
+    "o2": "This output is below the level both sources describe as acceptable.",
+    "o3": "Waiting until the end of the shift delays care for a low output.",
+    "o4": "The low output is reported; fluid is given as prescribed."
+   },
+   "teaching_point": "Under 30 mL/hour: report.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia signs (thirst, dry mucous membranes, poor skin turgor, oliguria, dark concentrated urine, tachycardia, hypotension); hypervolemia signs (weight gain, pitting edema, crackles, bounding pulses, JVD, hypertension, dyspnea); daily weights and intake and output; urine output of at least 30 mL/h",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "30 mL/hour",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  }
+ ]
+}
