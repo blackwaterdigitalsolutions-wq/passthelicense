@@ -5124,6 +5124,771 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "case_id": "PN-CS-021",
+   "exam": "PN",
+   "title": "Dehydration in a toddler with diarrhea and vomiting",
+   "setting": "Pediatric clinic",
+   "client_summary": "A 2-year-old is brought to the clinic by a parent after 2 days of vomiting and diarrhea.",
+   "client_need_tags": [
+    "PA",
+    "BCC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1300",
+       "text": "Parent reports vomiting and diarrhea for 2 days. No wet diaper since 0700. Child has less energy than usual. Mouth dry. No tears when crying. Eyes look sunken. Child holds a favorite toy. Immunizations up to date."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1300",
+          "138",
+          "28",
+          "99.8 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1320",
+       "text": "Oral rehydration solution by mouth in small, frequent amounts as directed. Provider to reevaluate before discharge."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1300",
+       "text": "Parent reports vomiting and diarrhea for 2 days. No wet diaper since 0700. Child has less energy than usual. Mouth dry. No tears when crying. Eyes look sunken. Child holds a favorite toy. Immunizations up to date."
+      },
+      {
+       "time": "1445",
+       "text": "Child drank oral rehydration solution in small sips as directed. One wet diaper at 1430. Tears present when crying. More active and playing. One loose stool at 1400."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-021-1",
+    "PN-CS-021-2",
+    "PN-CS-021-3",
+    "PN-CS-021-4",
+    "PN-CS-021-5",
+    "PN-CS-021-6"
+   ],
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    },
+    {
+     "source": "NIDDK, Treatment of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Oral rehydration solutions for children as directed; antidiarrheal medicines can be unsafe for infants and children; severe dehydration treated in a hospital",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-022",
+   "exam": "PN",
+   "title": "RSV in a young infant",
+   "setting": "Pediatric clinic",
+   "client_summary": "A 3-month-old infant is brought to the clinic with a cough and poor feeding.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Parent reports a runny nose for 3 days, now with a cough. Infant is eating less than usual, is more fussy and is less active. Parent says the infant 'stops breathing for a few seconds' at times. Nasal flaring noted. No fever reported. Born at full term."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1000",
+          "164",
+          "64",
+          "92% room air",
+          "99.1 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Parent reports a runny nose for 3 days, now with a cough. Infant is eating less than usual, is more fussy and is less active. Parent says the infant 'stops breathing for a few seconds' at times. Nasal flaring noted. No fever reported. Born at full term."
+      },
+      {
+       "time": "1040",
+       "text": "Provider evaluated the infant and arranged hospital admission for oxygen and supportive care. Parent asks what to watch for in the future."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-022-1",
+    "PN-CS-022-2",
+    "PN-CS-022-3",
+    "PN-CS-022-4",
+    "PN-CS-022-5",
+    "PN-CS-022-6"
+   ],
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "CDC, Clinical Overview of RSV (August 18, 2025)",
+     "detail": "Clinical features in infants (rhinorrhea and decreased appetite, then cough, then sneezing, fever and wheezing); hospital care (oxygen, rehydration, supportive care)",
+     "url": "https://www.cdc.gov/rsv/hcp/clinical-overview/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-023",
+   "exam": "PN",
+   "title": "Preeclampsia signs at a prenatal visit",
+   "setting": "Prenatal clinic",
+   "client_summary": "A client at 32 weeks' gestation comes to the clinic for a routine prenatal visit.",
+   "client_need_tags": [
+    "RRP",
+    "HPM"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0930",
+       "text": "32 weeks' gestation, routine prenatal visit. Client reports a headache since yesterday that is not relieved by rest. Reports 'seeing spots.' Reports pain in the upper middle abdomen below the breastbone. Face and hands look swollen. Reports active fetal movement. Eating a balanced diet."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0930",
+          "152/98",
+          "88",
+          "18",
+          "98.4 F"
+         ],
+         [
+          "0945",
+          "150/96",
+          "86",
+          "18",
+          "98.4 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Urine Dipstick",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Test",
+         "Result"
+        ],
+        "rows": [
+         [
+          "0935",
+          "Urine protein",
+          "Positive"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0930",
+       "text": "32 weeks' gestation, routine prenatal visit. Client reports a headache since yesterday that is not relieved by rest. Reports 'seeing spots.' Reports pain in the upper middle abdomen below the breastbone. Face and hands look swollen. Reports active fetal movement. Eating a balanced diet."
+      },
+      {
+       "time": "1015",
+       "text": "Provider evaluated the client and arranged further evaluation at the hospital today. Client asks what symptoms to watch for."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-023-1",
+    "PN-CS-023-2",
+    "PN-CS-023-3",
+    "PN-CS-023-4",
+    "PN-CS-023-5",
+    "PN-CS-023-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-024",
+   "exam": "PN",
+   "title": "Bleeding risk with warfarin",
+   "setting": "Home health",
+   "client_summary": "A 76-year-old client who takes warfarin receives a home health visit.",
+   "client_need_tags": [
+    "PT",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit. Client takes warfarin as prescribed. Reports gums bleed when brushing teeth this week. Bruises on both forearms that the client cannot explain. Says the stool was black and tar-like yesterday. Started taking aspirin for knee pain 4 days ago. Began eating a large salad of leafy greens every day this week. Lives with spouse."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1000",
+          "118/70",
+          "96",
+          "18",
+          "98.0 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Medication List",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Medication",
+         "Directions"
+        ],
+        "rows": [
+         [
+          "Warfarin",
+          "By mouth once daily as prescribed"
+         ],
+         [
+          "Aspirin (over the counter)",
+          "Client started on own for knee pain"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit. Client takes warfarin as prescribed. Reports gums bleed when brushing teeth this week. Bruises on both forearms that the client cannot explain. Says the stool was black and tar-like yesterday. Started taking aspirin for knee pain 4 days ago. Began eating a large salad of leafy greens every day this week. Lives with spouse."
+      },
+      {
+       "time": "1100",
+       "text": "RN and provider notified at 1015. Provider arranged an evaluation and lab work today. Client asks what to do differently."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-024-1",
+    "PN-CS-024-2",
+    "PN-CS-024-3",
+    "PN-CS-024-4",
+    "PN-CS-024-5",
+    "PN-CS-024-6"
+   ],
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "case_id": "PN-CS-025",
+   "exam": "PN",
+   "title": "Foot care and a sick day with diabetes",
+   "setting": "Home health",
+   "client_summary": "A 64-year-old client with type 2 diabetes receives a home health visit.",
+   "client_need_tags": [
+    "RRP",
+    "HPM"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Home visit. Client with type 2 diabetes walks barefoot around the house. Small cut on the bottom of the right foot that has not healed for a week. Client says, 'I don't look at my feet much.' Has a stomach virus: vomited 4 times since yesterday. Drinking very little. Wears clean socks. Uses a cane."
+      }
+     ]
+    },
+    {
+     "tab": "Home Glucose Log",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Fingerstick glucose"
+        ],
+        "rows": [
+         [
+          "0800",
+          "268 mg/dL"
+         ],
+         [
+          "1200",
+          "274 mg/dL"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Home visit. Client with type 2 diabetes walks barefoot around the house. Small cut on the bottom of the right foot that has not healed for a week. Client says, 'I don't look at my feet much.' Has a stomach virus: vomited 4 times since yesterday. Drinking very little. Wears clean socks. Uses a cane."
+      },
+      {
+       "time": "1500",
+       "text": "RN and provider notified at 1415. Provider arranged a same-day visit for the foot and gave sick-day instructions. Client asks what to do differently."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-025-1",
+    "PN-CS-025-2",
+    "PN-CS-025-3",
+    "PN-CS-025-4",
+    "PN-CS-025-5",
+    "PN-CS-025-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-026",
+   "exam": "PN",
+   "title": "Possible neglect of an older adult",
+   "setting": "Home health",
+   "client_summary": "An 84-year-old client receives a first home health visit after a hospital stay.",
+   "client_need_tags": [
+    "PSY",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit. Client lives with an adult grandchild who is the caregiver. Client's hair and clothes are soiled, and there is a strong odor of urine. Mouth dry. Open pressure injury on the left heel with no dressing. Prescription bottles empty since last month. Client looks at the grandchild before answering and seems afraid when the grandchild enters the room. Grandchild answers questions for the client. Client wears glasses."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit. Client lives with an adult grandchild who is the caregiver. Client's hair and clothes are soiled, and there is a strong odor of urine. Mouth dry. Open pressure injury on the left heel with no dressing. Prescription bottles empty since last month. Client looks at the grandchild before answering and seems afraid when the grandchild enters the room. Grandchild answers questions for the client. Client wears glasses."
+      },
+      {
+       "time": "1100",
+       "text": "Spoke with the client alone in the bedroom. Client states, 'I haven't had a bath in weeks.' RN notified at 1045."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-026-1",
+    "PN-CS-026-2",
+    "PN-CS-026-3",
+    "PN-CS-026-4",
+    "PN-CS-026-5",
+    "PN-CS-026-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-027",
+   "exam": "PN",
+   "title": "Boggy fundus after birth",
+   "setting": "Postpartum unit",
+   "client_summary": "A client who gave birth vaginally 2 hours ago has heavy bleeding.",
+   "client_need_tags": [
+    "RRP",
+    "PA"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1100",
+       "text": "Two hours after a vaginal birth. Fundus soft and boggy, above the umbilicus and deviated to the right. Client has not voided since the birth. Pad soaked in less than an hour with large clots. Infant breastfeeding well. Client is talking with family."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0900",
+          "122/74",
+          "80",
+          "16",
+          "98.6 F"
+         ],
+         [
+          "1100",
+          "110/68",
+          "102",
+          "20",
+          "98.8 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1100",
+       "text": "Two hours after a vaginal birth. Fundus soft and boggy, above the umbilicus and deviated to the right. Client has not voided since the birth. Pad soaked in less than an hour with large clots. Infant breastfeeding well. Client is talking with family."
+      },
+      {
+       "time": "1130",
+       "text": "Fundal massage done. Client voided with help. Fundus now firm, midline and at the level of the umbilicus. Bleeding decreased. Provider at the bedside."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0900",
+          "122/74",
+          "80",
+          "16",
+          "98.6 F"
+         ],
+         [
+          "1100",
+          "110/68",
+          "102",
+          "20",
+          "98.8 F"
+         ],
+         [
+          "1130",
+          "116/70",
+          "92",
+          "18",
+          "98.8 F"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-027-1",
+    "PN-CS-027-2",
+    "PN-CS-027-3",
+    "PN-CS-027-4",
+    "PN-CS-027-5",
+    "PN-CS-027-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-028",
+   "exam": "PN",
+   "title": "Newborn jaundice at a home visit",
+   "setting": "Home health (newborn visit)",
+   "client_summary": "A 3-day-old breastfed infant is seen at a home visit after discharge.",
+   "client_need_tags": [
+    "RRP",
+    "HPM"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit, day 3 of life. Breastfed infant. Parent reports 5 breastfeedings in the last 24 hours. Yellow color on the face and chest. Fewer wet diapers than yesterday. Infant is sleepy and hard to wake for feedings. Parent says the infant 'seems fussy when awake.' Cord is dry. Infant sleeps on the back."
+      }
+     ]
+    },
+    {
+     "tab": "Discharge Teaching Sheet",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Breastfeed at least 8 to 12 times per day. Call the provider for a sudden increase in yellow color, fewer wet diapers, a very sleepy infant who is hard to wake for feedings, or a weak or high-pitched cry."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit, day 3 of life. Breastfed infant. Parent reports 5 breastfeedings in the last 24 hours. Yellow color on the face and chest. Fewer wet diapers than yesterday. Infant is sleepy and hard to wake for feedings. Parent says the infant 'seems fussy when awake.' Cord is dry. Infant sleeps on the back."
+      },
+      {
+       "time": "1100",
+       "text": "RN and provider notified at 1015. Provider arranged a same-day bilirubin check. Parent asks what to watch for at home."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-028-1",
+    "PN-CS-028-2",
+    "PN-CS-028-3",
+    "PN-CS-028-4",
+    "PN-CS-028-5",
+    "PN-CS-028-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }
