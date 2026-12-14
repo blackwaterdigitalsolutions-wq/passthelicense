@@ -75092,6 +75092,4855 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "item_id": "RN-CS-061-1",
+   "exam": "RN",
+   "case_id": "RN-CS-061",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide risk screening in the emergency department",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0910. Highlight the findings that are warning signs of suicide.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0910:"
+     },
+     {
+      "id": "h1",
+      "text": "Says, 'My family would be better off without me.'"
+     },
+     {
+      "id": "h2",
+      "text": "Has stopped seeing friends."
+     },
+     {
+      "id": "h3",
+      "text": "Gave away a guitar last week."
+     },
+     {
+      "id": "h4",
+      "text": "Says drinking has increased."
+     },
+     {
+      "id": "h5",
+      "text": "Cut on the left palm from a kitchen knife while cooking."
+     },
+     {
+      "id": "h6",
+      "text": "Asks when the cut will heal."
+     },
+     {
+      "id": "h7",
+      "text": "Lives with a partner and children."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Warning signs of suicide include talking about being a burden to others, withdrawing from family and friends, giving away important items and using drugs or alcohol more often. A person who shows these signs needs help right away.",
+   "rationale_by_option": {
+    "h1": "Correct. Talking about being a burden to others is a warning sign.",
+    "h2": "Correct. Withdrawing from friends is a warning sign.",
+    "h3": "Correct. Giving away important items is a warning sign.",
+    "h4": "Correct. Using alcohol more often is a warning sign.",
+    "h5": "The client describes a cooking accident, not self-injury.",
+    "h6": "Asking about healing is an expected question.",
+    "h7": "Living with family is not a warning sign."
+   },
+   "teaching_point": "Burden talk, withdrawal, giving things away and more drinking are suicide warning signs.",
+   "references": [
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-061-2",
+   "exam": "RN",
+   "case_id": "RN-CS-061",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide risk screening in the emergency department",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the ASQ screening tool. For each answer pattern, specify the screening result.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "No to questions 1 through 4"
+     },
+     {
+      "id": "r2",
+      "text": "Yes to question 2, and no to question 5"
+     },
+     {
+      "id": "r3",
+      "text": "Yes to question 4 only, and no to question 5"
+     },
+     {
+      "id": "r4",
+      "text": "Yes to questions 1, 2 and 3, and yes to question 5"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Negative screen"
+     },
+     {
+      "id": "c2",
+      "text": "Non-acute positive screen"
+     },
+     {
+      "id": "c3",
+      "text": "Acute positive screen"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "On the ASQ, question 5 is asked only if the client answers yes to any of questions 1 through 4. A yes to question 5 is an acute positive screen. A yes to any of questions 1 through 4 with a no to question 5 is a non-acute positive screen.",
+   "rationale_by_option": {
+    "r1": "Negative screen: if the client answers no to questions 1 through 4, screening is complete and question 5 is not asked.",
+    "r2": "Non-acute positive screen: a yes to any of questions 1 through 4 with a no to question 5 is a non-acute positive screen.",
+    "r3": "Non-acute positive screen: a yes to any of questions 1 through 4, including a past attempt, with a no to question 5 is a non-acute positive screen.",
+    "r4": "Acute positive screen: a yes to question 5 is an acute positive screen."
+   },
+   "teaching_point": "ASQ: yes to question 5 means an acute positive screen.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, ASQ Toolkit (National Institute of Mental Health; form dated September 29, 2025)",
+     "detail": "The screening questions (question 5 asked only if any of questions 1-4 is yes); negative, non-acute positive and acute positive screens; next steps for each (brief suicide safety assessment; STAT safety and full mental health evaluation; client cannot leave until evaluated; keep in sight; remove dangerous objects; alert the clinician responsible for care)",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "questions 1 through 4",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "question 5",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-061-3",
+   "exam": "RN",
+   "case_id": "RN-CS-061",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide risk screening in the emergency department",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the ASQ results at 0925. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "text": "The client has {s1}, as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "an acute positive suicide screen"
+      },
+      {
+       "id": "a2",
+       "text": "a negative suicide screen"
+      },
+      {
+       "id": "a3",
+       "text": "a non-acute positive suicide screen"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the yes answer to having thoughts of killing self right now"
+      },
+      {
+       "id": "b2",
+       "text": "the no answer about a past suicide attempt"
+      },
+      {
+       "id": "b3",
+       "text": "the hand laceration from a kitchen knife"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "A yes to question 5 on the ASQ is an acute positive screen. The client needs an urgent safety and full mental health evaluation.",
+   "rationale_by_option": {
+    "a1": "Correct. A yes to question 5 is an acute positive screen.",
+    "a2": "A screen with yes answers is not negative.",
+    "a3": "A non-acute positive screen has a no to question 5, and this client answered yes.",
+    "b1": "Correct. The yes to question 5, thoughts of killing self right now, makes the screen acute positive.",
+    "b2": "A no to the past attempt question does not change an acute positive screen.",
+    "b3": "The cut is from a cooking accident and is not part of the screen result."
+   },
+   "teaching_point": "Yes to question 5: acute positive, urgent evaluation.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, ASQ Toolkit (National Institute of Mental Health; form dated September 29, 2025)",
+     "detail": "The screening questions (question 5 asked only if any of questions 1-4 is yes); negative, non-acute positive and acute positive screens; next steps for each (brief suicide safety assessment; STAT safety and full mental health evaluation; client cannot leave until evaluated; keep in sight; remove dangerous objects; alert the clinician responsible for care)",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "question 5",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-061-4",
+   "exam": "RN",
+   "case_id": "RN-CS-061",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide risk screening in the emergency department",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The screen is acute positive. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Keep the client in sight of staff"
+     },
+     {
+      "id": "r2",
+      "text": "Remove dangerous objects from the room if possible"
+     },
+     {
+      "id": "r3",
+      "text": "Alert the clinician responsible for the client's care"
+     },
+     {
+      "id": "r4",
+      "text": "Arrange an urgent full mental health evaluation"
+     },
+     {
+      "id": "r5",
+      "text": "Discharge the client home once the hand is repaired"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "An acute positive ASQ screen calls for an urgent safety and full mental health evaluation. The client cannot leave until evaluated, is kept in sight, and dangerous objects are removed from the room if possible. The nurse alerts the clinician responsible for the client's care.",
+   "rationale_by_option": {
+    "r1": "Indicated. After an acute positive screen, the client is kept in sight.",
+    "r2": "Indicated. Dangerous objects are removed from the room if possible.",
+    "r3": "Indicated. The nurse alerts the clinician responsible for the client's care.",
+    "r4": "Indicated. An acute positive screen calls for an urgent safety and full mental health evaluation.",
+    "r5": "Contraindicated. After an acute positive screen, the client cannot leave until evaluated for safety."
+   },
+   "teaching_point": "Acute positive: keep in sight, clear the room, urgent evaluation, no discharge.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, ASQ Toolkit (National Institute of Mental Health; form dated September 29, 2025)",
+     "detail": "The screening questions (question 5 asked only if any of questions 1-4 is yes); negative, non-acute positive and acute positive screens; next steps for each (brief suicide safety assessment; STAT safety and full mental health evaluation; client cannot leave until evaluated; keep in sight; remove dangerous objects; alert the clinician responsible for care)",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-061-5",
+   "exam": "RN",
+   "case_id": "RN-CS-061",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide risk screening in the emergency department",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The hand repair is finished and the client is waiting for the mental health evaluation. Which actions should the nurse take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Let the client step outside alone for some air."
+     },
+     {
+      "id": "o2",
+      "text": "Take the repair tray and its sharp items out of the room."
+     },
+     {
+      "id": "o3",
+      "text": "Leave the client alone in the room to rest until called."
+     },
+     {
+      "id": "o4",
+      "text": "Keep the client within sight while waiting."
+     },
+     {
+      "id": "o5",
+      "text": "Explain that the client stays until the evaluation is done."
+     },
+     {
+      "id": "o6",
+      "text": "Tell the clinician responsible for care about the result."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "After an acute positive ASQ screen, the client cannot leave until evaluated for safety. The nurse keeps the client in sight, removes dangerous objects from the room if possible and alerts the clinician responsible for the client's care.",
+   "rationale_by_option": {
+    "o1": "The client is kept in sight and cannot leave until evaluated.",
+    "o2": "Correct. Dangerous objects are removed from the room if possible.",
+    "o3": "The client is kept in sight, not left alone.",
+    "o4": "Correct. After an acute positive screen, the client is kept in sight.",
+    "o5": "Correct. The client cannot leave until evaluated for safety.",
+    "o6": "Correct. The nurse alerts the clinician responsible for the client's care."
+   },
+   "teaching_point": "Clear sharps, keep in sight, no leaving before the evaluation.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, ASQ Toolkit (National Institute of Mental Health; form dated September 29, 2025)",
+     "detail": "The screening questions (question 5 asked only if any of questions 1-4 is yes); negative, non-acute positive and acute positive screens; next steps for each (brief suicide safety assessment; STAT safety and full mental health evaluation; client cannot leave until evaluated; keep in sight; remove dangerous objects; alert the clinician responsible for care)",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-061-6",
+   "exam": "RN",
+   "case_id": "RN-CS-061",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Suicide risk screening in the emergency department",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews discharge teaching at 1300. For each client statement, specify whether it shows understanding or needs more teaching.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "If those thoughts come back, I will call or text 988."
+     },
+     {
+      "id": "r2",
+      "text": "If I feel like a burden again, I will keep it to myself."
+     },
+     {
+      "id": "r3",
+      "text": "I will drink more at night so I can sleep."
+     },
+     {
+      "id": "r4",
+      "text": "If I start making a plan to die, I will get help right away."
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows understanding"
+     },
+     {
+      "id": "c2",
+      "text": "Needs more teaching"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Warning signs of suicide include feeling like a burden, making a plan and using alcohol more often. A person with these signs should get help right away, for example by calling or texting 988.",
+   "rationale_by_option": {
+    "r1": "Shows understanding. A person with warning signs of suicide can call or text 988.",
+    "r2": "Needs more teaching. Feeling like a burden is a warning sign, and help should be sought.",
+    "r3": "Needs more teaching. Using alcohol more often is a warning sign of suicide.",
+    "r4": "Shows understanding. Making a plan is a warning sign, and help should be sought right away."
+   },
+   "teaching_point": "Warning signs mean get help now, for example call or text 988.",
+   "references": [
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "988",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-062-1",
+   "exam": "RN",
+   "case_id": "RN-CS-062",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute mania with lithium toxicity",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0800. Highlight the findings that are signs of a manic episode.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0800:"
+     },
+     {
+      "id": "h1",
+      "text": "Says, 'I don't need sleep.'"
+     },
+     {
+      "id": "h2",
+      "text": "Talks fast and jumps from topic to topic."
+     },
+     {
+      "id": "h3",
+      "text": "Plans to spend all savings on new cars today."
+     },
+     {
+      "id": "h4",
+      "text": "Irritable when interrupted."
+     },
+     {
+      "id": "h5",
+      "text": "Oriented to person, place and time."
+     },
+     {
+      "id": "h6",
+      "text": "Lungs clear."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of a manic episode include a decreased need for sleep, talking fast about many different things, extreme irritability and risky behavior such as excessive spending.",
+   "rationale_by_option": {
+    "h1": "Correct. A decreased need for sleep is a sign of mania.",
+    "h2": "Correct. Talking fast about many different things is a sign of mania.",
+    "h3": "Correct. Risky behavior such as excessive spending is seen in mania.",
+    "h4": "Correct. Extreme irritability is a sign of mania.",
+    "h5": "Orientation is an expected finding.",
+    "h6": "Clear lungs are an expected finding."
+   },
+   "teaching_point": "Mania: little need for sleep, fast talk, irritability, risky spending.",
+   "references": [
+    {
+     "source": "NIMH, Bipolar Disorder (National Institute of Mental Health; revised 2025)",
+     "detail": "Signs of a manic episode (very up or irritable, decreased need for sleep, racing thoughts, talking fast, excessive appetite for pleasurable activities); psychosis in severe episodes; mood stabilizers such as lithium; 988 and 911",
+     "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-062-2",
+   "exam": "RN",
+   "case_id": "RN-CS-062",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute mania with lithium toxicity",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify the health problem it puts the client at risk for.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Has not eaten a meal since admission"
+     },
+     {
+      "id": "r2",
+      "text": "Has not finished a drink while pacing"
+     },
+     {
+      "id": "r3",
+      "text": "Says sleep is not needed"
+     },
+     {
+      "id": "r4",
+      "text": "Plans to spend all savings today"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Poor nutrition or fluid intake"
+     },
+     {
+      "id": "c2",
+      "text": "Lack of rest and sleep"
+     },
+     {
+      "id": "c3",
+      "text": "Harm from risky behavior"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "In mania, the nurse monitors weight, food and fluid intake and hydration, encourages rest periods and sleep, and uses limit setting for risky behavior.",
+   "rationale_by_option": {
+    "r1": "Poor nutrition or fluid intake: clients with mania may forget to eat, so intake is monitored.",
+    "r2": "Poor nutrition or fluid intake: fluid intake and hydration are monitored in mania.",
+    "r3": "Lack of rest and sleep: clients with mania may not recognize the need for rest or sleep.",
+    "r4": "Harm from risky behavior: poor impulse control in mania can lead to risky behavior such as excessive spending."
+   },
+   "teaching_point": "Mania threatens intake, sleep and safety.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-062-3",
+   "exam": "RN",
+   "case_id": "RN-CS-062",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute mania with lithium toxicity",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse plans care at 0830. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is at risk for {s1} as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "poor food and fluid intake"
+      },
+      {
+       "id": "a2",
+       "text": "alcohol withdrawal"
+      },
+      {
+       "id": "a3",
+       "text": "lithium toxicity"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "pacing without eating a meal or finishing a drink"
+      },
+      {
+       "id": "b2",
+       "text": "orientation to person, place and time"
+      },
+      {
+       "id": "b3",
+       "text": "clear lungs"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Clients with mania may forget to eat. The nurse offers frequent high-calorie, high-protein snacks, drinks and finger foods and monitors weight, intake and hydration.",
+   "rationale_by_option": {
+    "a1": "Correct. Clients with mania may forget to eat, and intake and hydration are monitored.",
+    "a2": "Nothing in the record points to alcohol use.",
+    "a3": "Lithium has only just been ordered, and no signs of toxicity are present.",
+    "b1": "Correct. The client has not eaten a meal or finished a drink since admission.",
+    "b2": "Orientation is an expected finding.",
+    "b3": "Clear lungs are an expected finding."
+   },
+   "teaching_point": "In mania, watch intake: offer finger foods and drinks.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-062-4",
+   "exam": "RN",
+   "case_id": "RN-CS-062",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute mania with lithium toxicity",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action in the plan of care, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Offer high-calorie, high-protein finger foods and drinks often"
+     },
+     {
+      "id": "r2",
+      "text": "Keep the setting structured and low in stimulation"
+     },
+     {
+      "id": "r3",
+      "text": "Use a firm, calm approach with short statements"
+     },
+     {
+      "id": "r4",
+      "text": "Plan rest periods during the day"
+     },
+     {
+      "id": "r5",
+      "text": "Hold long talks to explore each of the client's ideas"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Care in acute mania includes a structured, low-stimulation environment, a firm and calm approach with short statements, limit setting, rest periods and frequent finger foods and drinks.",
+   "rationale_by_option": {
+    "r1": "Indicated. Frequent high-calorie, high-protein snacks, drinks and finger foods support intake in mania.",
+    "r2": "Indicated. A structured, low-stimulation, safe environment is maintained.",
+    "r3": "Indicated. A firm and calm approach with short, concise statements is used.",
+    "r4": "Indicated. Frequent rest periods during the day are encouraged.",
+    "r5": "Contraindicated. Short, concise statements are used, not long talks."
+   },
+   "teaching_point": "Mania care: low stimulation, short statements, rest, finger foods.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-062-5",
+   "exam": "RN",
+   "case_id": "RN-CS-062",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute mania with lithium toxicity",
+   "subtopic": "take action",
+   "difficulty": 4,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes on day 4. Which actions should the nurse take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give the next lithium dose with food."
+     },
+     {
+      "id": "o2",
+      "text": "Hold the next lithium dose."
+     },
+     {
+      "id": "o3",
+      "text": "Report the ibuprofen taken for the headache."
+     },
+     {
+      "id": "o4",
+      "text": "Encourage fluids as prescribed."
+     },
+     {
+      "id": "o5",
+      "text": "Notify the primary health care provider."
+     },
+     {
+      "id": "o6",
+      "text": "Ask for a serum lithium level as prescribed."
+     },
+     {
+      "id": "o7",
+      "text": "Limit salt in the client's diet."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Diarrhea, vomiting, tremor, unsteady walking and drowsiness are signs of lithium toxicity. The nurse withholds the lithium, notifies the primary health care provider, checks the serum level as prescribed and encourages fluids. NSAIDs raise lithium levels, and clients should keep a normal diet that includes salt.",
+   "rationale_by_option": {
+    "o1": "With signs of toxicity, lithium is withheld, not given.",
+    "o2": "Correct. With signs of toxicity, lithium is withheld.",
+    "o3": "Correct. NSAIDs such as ibuprofen can raise lithium levels.",
+    "o4": "Correct. Fluids are encouraged, and the client should stay hydrated.",
+    "o5": "Correct. The nurse notifies the primary health care provider of signs of toxicity.",
+    "o6": "Correct. Lithium toxicity is closely related to serum lithium levels.",
+    "o7": "Clients on lithium should keep a normal diet with enough salt."
+   },
+   "teaching_point": "Lithium toxicity: hold, notify, check the level, fluids, no NSAIDs.",
+   "references": [
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "item_id": "RN-CS-062-6",
+   "exam": "RN",
+   "case_id": "RN-CS-062",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Acute mania with lithium toxicity",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes on day 5. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "No further vomiting or diarrhea"
+     },
+     {
+      "id": "r2",
+      "text": "Walks steadily"
+     },
+     {
+      "id": "r3",
+      "text": "Tremor less"
+     },
+     {
+      "id": "r4",
+      "text": "Still says sleep is a waste of time"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The signs of lithium toxicity (diarrhea, vomiting, tremor and lack of coordination) are fading. The client's belief that sleep is not needed is a sign of ongoing mania and needs follow-up.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Diarrhea and vomiting were signs of toxicity.",
+    "r2": "Shows improvement. Lack of coordination was a sign of toxicity.",
+    "r3": "Shows improvement. Tremor was a sign of toxicity.",
+    "r4": "Needs follow-up. A decreased need for sleep is a sign of mania, and rest and sleep are still encouraged."
+   },
+   "teaching_point": "Toxicity signs fading; mania signs still need care.",
+   "references": [
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "NIMH, Bipolar Disorder (National Institute of Mental Health; revised 2025)",
+     "detail": "Signs of a manic episode (very up or irritable, decreased need for sleep, racing thoughts, talking fast, excessive appetite for pleasurable activities); psychosis in severe episodes; mood stabilizers such as lithium; 988 and 911",
+     "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "item_id": "RN-CS-063-1",
+   "exam": "RN",
+   "case_id": "RN-CS-063",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Schizophrenia with command hallucinations",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1000. Highlight the findings that are psychotic symptoms.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1000:"
+     },
+     {
+      "id": "h1",
+      "text": "Talks quietly to someone not there."
+     },
+     {
+      "id": "h2",
+      "text": "Says the voices tell the client to hurt self."
+     },
+     {
+      "id": "h3",
+      "text": "Says the staff are putting poison in the food."
+     },
+     {
+      "id": "h4",
+      "text": "Speech jumps between unrelated ideas."
+     },
+     {
+      "id": "h5",
+      "text": "Has not showered since admission."
+     },
+     {
+      "id": "h6",
+      "text": "Has not joined any activity."
+     },
+     {
+      "id": "h7",
+      "text": "Vital signs stable."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Psychotic symptoms include hallucinations, delusions and thought disorder, or disorganized thinking. Loss of motivation and social withdrawal are negative symptoms.",
+   "rationale_by_option": {
+    "h1": "Correct. Responding to voices is a sign of hallucinations.",
+    "h2": "Correct. Hearing voices is a hallucination.",
+    "h3": "Correct. A fixed false belief that food is poisoned is a delusion.",
+    "h4": "Correct. Jumping between unrelated ideas is disorganized thinking, a psychotic symptom.",
+    "h5": "Not bathing reflects loss of motivation, a negative symptom.",
+    "h6": "Not joining activities reflects social withdrawal, a negative symptom.",
+    "h7": "Stable vital signs are an expected finding."
+   },
+   "teaching_point": "Hallucinations, delusions and thought disorder are psychotic symptoms.",
+   "references": [
+    {
+     "source": "NIMH, Schizophrenia (National Institute of Mental Health; revised 2024)",
+     "detail": "Psychotic symptoms (hallucinations, delusions, thought disorder); negative symptoms (loss of motivation, social withdrawal); antipsychotic medicines; 988 and 911",
+     "url": "https://www.nimh.nih.gov/health/publications/schizophrenia"
+    },
+    {
+     "source": "OpenStax, Psychiatric-Mental Health Nursing (published June 12, 2024), section 15.1 Schizophrenia",
+     "detail": "Positive and negative symptoms; do not challenge delusions, explore them; with command hallucinations ask about the content and keep the client from acting on them; ensure safety",
+     "url": "https://openstax.org/books/psychiatric-mental-health/pages/15-1-schizophrenia"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-063-2",
+   "exam": "RN",
+   "case_id": "RN-CS-063",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Schizophrenia with command hallucinations",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is a positive symptom or a negative symptom of schizophrenia.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Hears voices no one else hears"
+     },
+     {
+      "id": "r2",
+      "text": "Believes the food is poisoned"
+     },
+     {
+      "id": "r3",
+      "text": "Has not showered since admission"
+     },
+     {
+      "id": "r4",
+      "text": "Stays alone and avoids others"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Positive symptom"
+     },
+     {
+      "id": "c2",
+      "text": "Negative symptom"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Positive symptoms, such as hallucinations, delusions and disorganized thinking, are added to normal experience. Negative symptoms, such as loss of motivation and social withdrawal, are a lessening of normal functions.",
+   "rationale_by_option": {
+    "r1": "Positive symptom: hallucinations are added to normal experience.",
+    "r2": "Positive symptom: delusions are added to normal experience.",
+    "r3": "Negative symptom: loss of motivation lessens normal functioning.",
+    "r4": "Negative symptom: social withdrawal lessens normal functioning."
+   },
+   "teaching_point": "Positive symptoms add (voices, delusions); negative symptoms take away (motivation, contact).",
+   "references": [
+    {
+     "source": "OpenStax, Psychiatric-Mental Health Nursing (published June 12, 2024), section 15.1 Schizophrenia",
+     "detail": "Positive and negative symptoms; do not challenge delusions, explore them; with command hallucinations ask about the content and keep the client from acting on them; ensure safety",
+     "url": "https://openstax.org/books/psychiatric-mental-health/pages/15-1-schizophrenia"
+    },
+    {
+     "source": "NIMH, Schizophrenia (National Institute of Mental Health; revised 2024)",
+     "detail": "Psychotic symptoms (hallucinations, delusions, thought disorder); negative symptoms (loss of motivation, social withdrawal); antipsychotic medicines; 988 and 911",
+     "url": "https://www.nimh.nih.gov/health/publications/schizophrenia"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-063-3",
+   "exam": "RN",
+   "case_id": "RN-CS-063",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Schizophrenia with command hallucinations",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1000. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "self-harm"
+      },
+      {
+       "id": "a2",
+       "text": "falls"
+      },
+      {
+       "id": "a3",
+       "text": "infection"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "voices telling the client to hurt self"
+      },
+      {
+       "id": "b2",
+       "text": "not showering since admission"
+      },
+      {
+       "id": "b3",
+       "text": "stable vital signs"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Clients with command hallucinations require close monitoring for suicide, homicide and other violence risk. The nurse asks about the content and keeps the client from acting on the commands.",
+   "rationale_by_option": {
+    "a1": "Correct. Clients with command hallucinations need close monitoring for suicide and other violence risk.",
+    "a2": "Nothing in the record points to a fall risk.",
+    "a3": "Nothing in the record points to infection.",
+    "b1": "Correct. Voices telling the client to hurt self are command hallucinations.",
+    "b2": "Not bathing is a negative symptom, not a sign of immediate danger.",
+    "b3": "Stable vital signs are an expected finding."
+   },
+   "teaching_point": "Command hallucinations: monitor closely for harm.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 11.4 Applying the Nursing Process to Schizophrenia",
+     "detail": "Helping clients who are experiencing hallucinations and delusions (ask about content and command hallucinations, do not try to convince the client the hallucinations are not real, offer your perception, focus on here and now activities, avoid arguing); close monitoring with command hallucinations; low-stimulation environment; medication adherence",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/11-4-applying-the-nursing-process/"
+    },
+    {
+     "source": "OpenStax, Psychiatric-Mental Health Nursing (published June 12, 2024), section 15.1 Schizophrenia",
+     "detail": "Positive and negative symptoms; do not challenge delusions, explore them; with command hallucinations ask about the content and keep the client from acting on them; ensure safety",
+     "url": "https://openstax.org/books/psychiatric-mental-health/pages/15-1-schizophrenia"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-063-4",
+   "exam": "RN",
+   "case_id": "RN-CS-063",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Schizophrenia with command hallucinations",
+   "subtopic": "generate solutions",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each response the nurse plans to use, specify whether it is therapeutic or nontherapeutic.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "'Are you hearing a voice telling you to do something? What do you hear?'"
+     },
+     {
+      "id": "r2",
+      "text": "'Those voices are not real, so just ignore them.'"
+     },
+     {
+      "id": "r3",
+      "text": "'I don't hear the voices, but I can see they frighten you.'"
+     },
+     {
+      "id": "r4",
+      "text": "'Let's work on this card game together now.'"
+     },
+     {
+      "id": "r5",
+      "text": "'Nobody is poisoning the food, so that idea makes no sense.'"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Therapeutic"
+     },
+     {
+      "id": "c2",
+      "text": "Nontherapeutic"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "With hallucinations, the nurse asks what the client hears and whether the voices give commands, without implying they are real. The nurse does not try to convince the client they are not real, offers their own perception with empathy and focuses on here and now activities. The nurse avoids arguing with or challenging delusions.",
+   "rationale_by_option": {
+    "r1": "Therapeutic. The nurse asks whether the client hears command hallucinations and what they hear, without implying the voices are real.",
+    "r2": "Nontherapeutic. The nurse does not try to convince the client the hallucinations are not real.",
+    "r3": "Therapeutic. The nurse offers their own perception and conveys empathy.",
+    "r4": "Therapeutic. Focusing on a here and now activity, such as a simple project, supports reality.",
+    "r5": "Nontherapeutic. The nurse avoids arguing with or challenging delusions."
+   },
+   "teaching_point": "Ask what they hear (not what the voices say), share your perception, stay in the here and now, do not argue.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 11.4 Applying the Nursing Process to Schizophrenia",
+     "detail": "Helping clients who are experiencing hallucinations and delusions (ask about content and command hallucinations, do not try to convince the client the hallucinations are not real, offer your perception, focus on here and now activities, avoid arguing); close monitoring with command hallucinations; low-stimulation environment; medication adherence",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/11-4-applying-the-nursing-process/"
+    },
+    {
+     "source": "OpenStax, Psychiatric-Mental Health Nursing (published June 12, 2024), section 15.1 Schizophrenia",
+     "detail": "Positive and negative symptoms; do not challenge delusions, explore them; with command hallucinations ask about the content and keep the client from acting on them; ensure safety",
+     "url": "https://openstax.org/books/psychiatric-mental-health/pages/15-1-schizophrenia"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-063-5",
+   "exam": "RN",
+   "case_id": "RN-CS-063",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Schizophrenia with command hallucinations",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 1030. Which actions should the nurse take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Move the client to the busy day room for distraction."
+     },
+     {
+      "id": "o2",
+      "text": "Keep the room calm and low in stimulation."
+     },
+     {
+      "id": "o3",
+      "text": "Ask whether the voices tell the client to harm others."
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client the food is safe and the belief is wrong."
+     },
+     {
+      "id": "o5",
+      "text": "Open the medication packets in front of the client."
+     },
+     {
+      "id": "o6",
+      "text": "Keep the client under close observation as prescribed."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The nurse monitors closely for suicide and violence risk, asks about the content of command hallucinations, keeps the environment low in stimulation and opens medications in front of the client to lessen paranoia. The nurse does not challenge delusions.",
+   "rationale_by_option": {
+    "o1": "A busy day room adds stimulation; a low-stimulation environment is advised.",
+    "o2": "Correct. A structured, low-stimulation environment is maintained.",
+    "o3": "Correct. The nurse asks about the content of command hallucinations.",
+    "o4": "The nurse avoids arguing with or challenging delusions.",
+    "o5": "Correct. Opening medications in front of the client may decrease paranoia.",
+    "o6": "Correct. Command hallucinations call for close monitoring for suicide and violence risk."
+   },
+   "teaching_point": "Watch closely, ask about commands, keep it calm, open meds in view.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 11.4 Applying the Nursing Process to Schizophrenia",
+     "detail": "Helping clients who are experiencing hallucinations and delusions (ask about content and command hallucinations, do not try to convince the client the hallucinations are not real, offer your perception, focus on here and now activities, avoid arguing); close monitoring with command hallucinations; low-stimulation environment; medication adherence",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/11-4-applying-the-nursing-process/"
+    },
+    {
+     "source": "OpenStax, Psychiatric-Mental Health Nursing (published June 12, 2024), section 15.1 Schizophrenia",
+     "detail": "Positive and negative symptoms; do not challenge delusions, explore them; with command hallucinations ask about the content and keep the client from acting on them; ensure safety",
+     "url": "https://openstax.org/books/psychiatric-mental-health/pages/15-1-schizophrenia"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-063-6",
+   "exam": "RN",
+   "case_id": "RN-CS-063",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Schizophrenia with command hallucinations",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes on day 6. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Voices quieter and less often"
+     },
+     {
+      "id": "r2",
+      "text": "Voices no longer say to hurt self"
+     },
+     {
+      "id": "r3",
+      "text": "Joined a card game with the nurse"
+     },
+     {
+      "id": "r4",
+      "text": "Stiff arms and a shuffling walk"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Psychotic symptoms are less intense and less frequent, which is the aim of antipsychotic treatment. New stiffness and a shuffling walk may be extrapyramidal adverse effects, which the nurse monitors for and reports promptly.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Antipsychotics can make psychotic symptoms less intense and less frequent.",
+    "r2": "Shows improvement. Command hallucinations to self-harm have stopped.",
+    "r3": "Shows improvement. Taking part in a here and now activity is a goal of care.",
+    "r4": "Needs follow-up. The nurse monitors for and promptly reports possible extrapyramidal adverse effects of antipsychotics."
+   },
+   "teaching_point": "Fewer voices is improvement; new stiffness needs a report.",
+   "references": [
+    {
+     "source": "NIMH, Schizophrenia (National Institute of Mental Health; revised 2024)",
+     "detail": "Psychotic symptoms (hallucinations, delusions, thought disorder); negative symptoms (loss of motivation, social withdrawal); antipsychotic medicines; 988 and 911",
+     "url": "https://www.nimh.nih.gov/health/publications/schizophrenia"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 11.4 Applying the Nursing Process to Schizophrenia",
+     "detail": "Helping clients who are experiencing hallucinations and delusions (ask about content and command hallucinations, do not try to convince the client the hallucinations are not real, offer your perception, focus on here and now activities, avoid arguing); close monitoring with command hallucinations; low-stimulation environment; medication adherence",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/11-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-064-1",
+   "exam": "RN",
+   "case_id": "RN-CS-064",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1030. Highlight the findings that are signs of an opioid overdose.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1030:"
+     },
+     {
+      "id": "h1",
+      "text": "Cannot be awakened by voice or by rubbing the chest."
+     },
+     {
+      "id": "h2",
+      "text": "Breathing slow and shallow."
+     },
+     {
+      "id": "h3",
+      "text": "Snoring sound."
+     },
+     {
+      "id": "h4",
+      "text": "Lips and nail beds bluish."
+     },
+     {
+      "id": "h5",
+      "text": "Pupils pinpoint."
+     },
+     {
+      "id": "h6",
+      "text": "Hip dressing dry and intact."
+     },
+     {
+      "id": "h7",
+      "text": "Naloxone nasal spray in the home."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of an opioid overdose include being unable to awaken, slow or shallow breathing, a gurgling or snoring noise from a person who cannot be awakened, discolored nails or lips and pinpoint pupils.",
+   "rationale_by_option": {
+    "h1": "Correct. Being unable to awaken is a sign of overdose.",
+    "h2": "Correct. Slow or shallow breathing is a sign of overdose.",
+    "h3": "Correct. A snoring noise from a person who cannot be awakened is a sign of overdose.",
+    "h4": "Correct. Discolored nails or lips are a sign of overdose.",
+    "h5": "Correct. Pinpoint pupils are a sign of overdose.",
+    "h6": "A dry, intact dressing is an expected finding.",
+    "h7": "Naloxone in the home is a resource, not a sign of overdose."
+   },
+   "teaching_point": "Overdose: cannot wake, slow breathing, snoring, blue lips, pinpoint pupils.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-064-2",
+   "exam": "RN",
+   "case_id": "RN-CS-064",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The nurse analyzes the findings at 1030. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client's pinpoint pupils with slow, shallow breathing are most consistent with {s1}, and the snoring sound in a person who cannot be awakened is {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "opioid overdose"
+      },
+      {
+       "id": "a2",
+       "text": "alcohol withdrawal"
+      },
+      {
+       "id": "a3",
+       "text": "a manic episode"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "a sign of overdose"
+      },
+      {
+       "id": "b2",
+       "text": "a sign of normal sleep"
+      },
+      {
+       "id": "b3",
+       "text": "an expected wound finding"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Pinpoint pupils, slow or shallow breathing and a snoring noise in a person who cannot be awakened are signs of opioid overdose.",
+   "rationale_by_option": {
+    "a1": "Correct. Pinpoint pupils and slow or shallow breathing are signs of opioid overdose.",
+    "a2": "These findings are not signs of alcohol withdrawal.",
+    "a3": "These findings are not signs of mania.",
+    "b1": "Correct. A gurgling or snoring noise from a person who cannot be awakened is a sign of overdose.",
+    "b2": "A person who cannot be awakened is not in normal sleep.",
+    "b3": "The snoring sound is not related to the wound."
+   },
+   "teaching_point": "Pinpoint pupils plus slow breathing: think opioid overdose.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-064-3",
+   "exam": "RN",
+   "case_id": "RN-CS-064",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 1030. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The priority problem is {s1} as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "inadequate breathing"
+      },
+      {
+       "id": "a2",
+       "text": "impaired skin integrity"
+      },
+      {
+       "id": "a3",
+       "text": "pain"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "slow, shallow breathing with a snoring sound"
+      },
+      {
+       "id": "b2",
+       "text": "the dry, intact hip dressing"
+      },
+      {
+       "id": "b3",
+       "text": "the open bottle on the table"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "In an opioid overdose, slow or shallow breathing threatens life. The nurse gives naloxone if available, calls 911 and tries to keep the person awake and breathing.",
+   "rationale_by_option": {
+    "a1": "Correct. Slow or shallow breathing in a person who cannot be awakened is a sign of a life-threatening overdose.",
+    "a2": "The hip dressing is dry and intact.",
+    "a3": "The client cannot be awakened to report pain, and breathing comes first.",
+    "b1": "Correct. Slow, shallow breathing with a snoring noise are overdose signs.",
+    "b2": "A dry, intact dressing is an expected finding.",
+    "b3": "The bottle explains the cause but is not a sign of the problem."
+   },
+   "teaching_point": "Overdose: breathing is the priority.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "911",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-064-4",
+   "exam": "RN",
+   "case_id": "RN-CS-064",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, specify whether it is indicated or contraindicated now.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Give the naloxone nasal spray"
+     },
+     {
+      "id": "r2",
+      "text": "Call 911"
+     },
+     {
+      "id": "r3",
+      "text": "Lay the client on their side"
+     },
+     {
+      "id": "r4",
+      "text": "Stay with the client until help arrives"
+     },
+     {
+      "id": "r5",
+      "text": "Leave the client to sleep in the recliner"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "For a suspected opioid overdose, give naloxone if available and call 911, try to keep the person awake and breathing, lay them on their side to prevent choking and stay until emergency help arrives.",
+   "rationale_by_option": {
+    "r1": "Indicated. Naloxone is given if available.",
+    "r2": "Indicated. The nurse calls 911.",
+    "r3": "Indicated. Laying the person on their side helps prevent choking.",
+    "r4": "Indicated. The nurse stays with the person until emergency help arrives.",
+    "r5": "Contraindicated. The nurse tries to keep the person awake and breathing and stays with them."
+   },
+   "teaching_point": "Naloxone, 911, on the side, stay.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "911",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-064-5",
+   "exam": "RN",
+   "case_id": "RN-CS-064",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The nurse has given naloxone and called 911. While waiting for help, the client is still hard to wake. Which action should the nurse take?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Lay the client flat on their back in the recliner."
+     },
+     {
+      "id": "o2",
+      "text": "Leave to find the client's partner next door."
+     },
+     {
+      "id": "o3",
+      "text": "Change the hip dressing while waiting for help."
+     },
+     {
+      "id": "o4",
+      "text": "Try to keep the client awake and breathing now."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "After giving naloxone and calling 911, the nurse tries to keep the person awake and breathing, lays them on their side to prevent choking and stays with them until help arrives.",
+   "rationale_by_option": {
+    "o1": "The person is laid on their side to prevent choking.",
+    "o2": "The nurse stays with the person until emergency help arrives.",
+    "o3": "Breathing and safety come first; wound care can wait.",
+    "o4": "Correct. The nurse tries to keep the person awake and breathing until help arrives."
+   },
+   "teaching_point": "Keep them awake and breathing, on their side, and stay.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "911",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-064-6",
+   "exam": "RN",
+   "case_id": "RN-CS-064",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1045. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Opens eyes and answers questions"
+     },
+     {
+      "id": "r2",
+      "text": "Breathing deeper and regular"
+     },
+     {
+      "id": "r3",
+      "text": "Snoring sound stopped"
+     },
+     {
+      "id": "r4",
+      "text": "Lips pink"
+     },
+     {
+      "id": "r5",
+      "text": "Drifts back to sleep when not spoken to"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Being unable to awaken, slow or shallow breathing, a snoring noise and discolored lips have improved after naloxone. The client still drifts back to sleep, so the nurse keeps trying to keep the client awake and breathing and stays until emergency help arrives.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Being unable to awaken was a sign of overdose.",
+    "r2": "Shows improvement. Slow or shallow breathing was a sign of overdose.",
+    "r3": "Shows improvement. A snoring noise was a sign of overdose.",
+    "r4": "Shows improvement. Discolored lips were a sign of overdose.",
+    "r5": "Needs follow-up. The nurse keeps trying to keep the client awake and breathing and stays until emergency help arrives."
+   },
+   "teaching_point": "Improving, but keep the client awake and stay until help comes.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-065-1",
+   "exam": "RN",
+   "case_id": "RN-CS-065",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal on a medical unit",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0800. Highlight the findings that are signs of alcohol withdrawal.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0800:"
+     },
+     {
+      "id": "h1",
+      "text": "Anxious."
+     },
+     {
+      "id": "h2",
+      "text": "Restless."
+     },
+     {
+      "id": "h3",
+      "text": "Says sleep was poor."
+     },
+     {
+      "id": "h4",
+      "text": "Hands tremble."
+     },
+     {
+      "id": "h5",
+      "text": "Skin sweaty."
+     },
+     {
+      "id": "h6",
+      "text": "Crackles in the right lower lobe."
+     },
+     {
+      "id": "h7",
+      "text": "Got up alone to the bathroom."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Early or mild alcohol withdrawal causes anxiety, minor agitation, restlessness, insomnia, tremor and sweating (diaphoresis).",
+   "rationale_by_option": {
+    "h1": "Correct. Anxiety is a sign of early withdrawal.",
+    "h2": "Correct. Restlessness is a sign of early withdrawal.",
+    "h3": "Correct. Insomnia is a sign of early withdrawal.",
+    "h4": "Correct. Tremor is a sign of early withdrawal.",
+    "h5": "Correct. Sweating is a sign of early withdrawal.",
+    "h6": "Crackles relate to the pneumonia, not withdrawal.",
+    "h7": "Getting up alone is a fall risk, not a sign of withdrawal."
+   },
+   "teaching_point": "Early withdrawal: anxiety, restlessness, poor sleep, tremor, sweating.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-065-2",
+   "exam": "RN",
+   "case_id": "RN-CS-065",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal on a medical unit",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is a sign of early alcohol withdrawal or of delirium tremens.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Hand tremor"
+     },
+     {
+      "id": "r2",
+      "text": "Trouble sleeping"
+     },
+     {
+      "id": "r3",
+      "text": "Restlessness"
+     },
+     {
+      "id": "r4",
+      "text": "Confusion that comes and goes, with fever and drenching sweats"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Early alcohol withdrawal"
+     },
+     {
+      "id": "c2",
+      "text": "Delirium tremens"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Early withdrawal causes anxiety, restlessness, insomnia, tremor and sweating. Delirium tremens is a rapid-onset, fluctuating disturbance of attention and thinking with signs such as fever, severe tachycardia, high blood pressure and drenching sweats.",
+   "rationale_by_option": {
+    "r1": "Early alcohol withdrawal: tremor is a sign of early or mild withdrawal.",
+    "r2": "Early alcohol withdrawal: insomnia is a sign of early or mild withdrawal.",
+    "r3": "Early alcohol withdrawal: restlessness is a sign of early or mild withdrawal.",
+    "r4": "Delirium tremens: a fluctuating disturbance of attention and thinking with fever and drenching sweats points to delirium tremens."
+   },
+   "teaching_point": "Tremor and poor sleep are early; fluctuating confusion with fever is delirium tremens.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-065-3",
+   "exam": "RN",
+   "case_id": "RN-CS-065",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal on a medical unit",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0800. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is at increased risk for {s1} as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "falls"
+      },
+      {
+       "id": "a2",
+       "text": "pressure injury"
+      },
+      {
+       "id": "a3",
+       "text": "hypoglycemia"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "getting up alone to the bathroom with diarrhea"
+      },
+      {
+       "id": "b2",
+       "text": "crackles in the right lower lobe"
+      },
+      {
+       "id": "b3",
+       "text": "the sweaty skin"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Clients in alcohol withdrawal often have nausea, vomiting and diarrhea, and their fall risk often increases when they try to go to the bathroom without help.",
+   "rationale_by_option": {
+    "a1": "Correct. Fall risk often increases when clients in withdrawal go to the bathroom without help because of gastrointestinal symptoms.",
+    "a2": "Nothing in the record points to a pressure injury.",
+    "a3": "Nothing in the record points to low blood glucose.",
+    "b1": "Correct. Going to the bathroom without help with diarrhea raises fall risk.",
+    "b2": "Crackles relate to the pneumonia.",
+    "b3": "Sweating alone does not show fall risk."
+   },
+   "teaching_point": "Withdrawal plus diarrhea plus walking alone: fall risk.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-065-4",
+   "exam": "RN",
+   "case_id": "RN-CS-065",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal on a medical unit",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 0830. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Score symptoms with the CIWA-Ar"
+     },
+     {
+      "id": "r2",
+      "text": "Give the benzodiazepine as the protocol directs"
+     },
+     {
+      "id": "r3",
+      "text": "Give IV thiamine as prescribed"
+     },
+     {
+      "id": "r4",
+      "text": "Help the client to the bathroom"
+     },
+     {
+      "id": "r5",
+      "text": "Hold all benzodiazepines until the tremor stops"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Care in alcohol withdrawal includes CIWA-Ar scoring, a symptom-triggered benzodiazepine protocol, IV thiamine with dextrose to prevent Wernicke encephalopathy and fall precautions.",
+   "rationale_by_option": {
+    "r1": "Indicated. The CIWA-Ar is the most widely used scale to judge the need for medically supervised withdrawal management.",
+    "r2": "Indicated. Benzodiazepines treat the agitation of alcohol withdrawal, guided by a symptom-triggered protocol.",
+    "r3": "Indicated. IV thiamine is given with dextrose to prevent Wernicke encephalopathy.",
+    "r4": "Indicated. Fall risk rises when the client goes to the bathroom without help.",
+    "r5": "Contraindicated. Benzodiazepines are used to treat the symptoms, so holding them until the tremor stops is not the plan."
+   },
+   "teaching_point": "CIWA-Ar, benzodiazepine protocol, thiamine, help to the bathroom.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-065-5",
+   "exam": "RN",
+   "case_id": "RN-CS-065",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal on a medical unit",
+   "subtopic": "take action",
+   "difficulty": 4,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 0200 on day 3. Which action should the nurse take?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Notify the primary health care provider now."
+     },
+     {
+      "id": "o2",
+      "text": "Recheck the client during morning rounds."
+     },
+     {
+      "id": "o3",
+      "text": "Tell the client that the confusion will pass."
+     },
+     {
+      "id": "o4",
+      "text": "Offer a warm drink and dim the room lights."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Fluctuating confusion with fever, severe tachycardia, high blood pressure and drenching sweats point to delirium tremens. Severe alcohol withdrawal is a medical emergency best managed in an intensive care unit, so the nurse notifies the primary health care provider now.",
+   "rationale_by_option": {
+    "o1": "Correct. These are signs of delirium tremens, and severe withdrawal is a medical emergency.",
+    "o2": "Severe withdrawal is an emergency and cannot wait until morning.",
+    "o3": "Delirium tremens is an emergency and needs treatment now.",
+    "o4": "Comfort measures do not treat a medical emergency."
+   },
+   "teaching_point": "Delirium tremens is an emergency: notify now.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-065-6",
+   "exam": "RN",
+   "case_id": "RN-CS-065",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Alcohol withdrawal on a medical unit",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes on day 5. For each finding, specify whether it shows improvement or no improvement.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Tremor less"
+     },
+     {
+      "id": "r2",
+      "text": "Slept most of the night"
+     },
+     {
+      "id": "r3",
+      "text": "Oriented and following conversation"
+     },
+     {
+      "id": "r4",
+      "text": "Walks to the bathroom with help"
+     },
+     {
+      "id": "r5",
+      "text": "Still sweating at night"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "No improvement"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The signs of withdrawal (tremor, poor sleep and confusion) have eased, and the client now walks to the bathroom with help, which lowers the fall risk. Sweating continues and is still a sign of withdrawal.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Tremor is a sign of withdrawal.",
+    "r2": "Shows improvement. Insomnia is a sign of withdrawal.",
+    "r3": "Shows improvement. The fluctuating confusion of delirium tremens has cleared.",
+    "r4": "Shows improvement. Going with help lowers the fall risk.",
+    "r5": "No improvement. Sweating is a sign of withdrawal and continues."
+   },
+   "teaching_point": "Less tremor, sleep and clear thinking show improvement.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-066-1",
+   "exam": "RN",
+   "case_id": "RN-CS-066",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum depression at a home visit",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1000. Highlight the findings that are signs of postpartum depression.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1000:"
+     },
+     {
+      "id": "h1",
+      "text": "Feeling sad most of the day."
+     },
+     {
+      "id": "h2",
+      "text": "Says, 'I feel worthless.'"
+     },
+     {
+      "id": "h3",
+      "text": "Cannot get simple tasks done."
+     },
+     {
+      "id": "h4",
+      "text": "Hard to feel close to the baby."
+     },
+     {
+      "id": "h5",
+      "text": "Had depression before pregnancy."
+     },
+     {
+      "id": "h6",
+      "text": "Baby feeding well and gaining weight."
+     },
+     {
+      "id": "h7",
+      "text": "Partner helps at night."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of postpartum depression include extreme sadness, feelings of worthlessness, not being able to do simple tasks and trouble bonding with the baby. A history of depression is a risk factor, not a sign.",
+   "rationale_by_option": {
+    "h1": "Correct. Extreme sadness is a sign of postpartum depression.",
+    "h2": "Correct. Feelings of worthlessness are a sign of postpartum depression.",
+    "h3": "Correct. Not being able to do simple tasks is a sign of postpartum depression.",
+    "h4": "Correct. Trouble bonding with the baby is a sign of postpartum depression.",
+    "h5": "A history of depression is a risk factor, not a sign.",
+    "h6": "Infant feeding and weight gain are expected findings.",
+    "h7": "Partner support is a strength, not a sign."
+   },
+   "teaching_point": "PPD: sadness, worthlessness, can't do simple tasks, trouble bonding.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.5 Postpartum Mood Disorders and Psychiatric Disorders",
+     "detail": "Postpartum blues, postpartum depression and postpartum psychosis; screening with the Edinburgh Postnatal Depression Scale; monitoring for suicidal thoughts and psychosis; referral for positive screens; postpartum psychosis is an emergency",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-5-postpartum-mood-disorders-and-psychiatric-disorders"
+    },
+    {
+     "source": "NIMH, Perinatal Depression (National Institute of Mental Health; revised 2023)",
+     "detail": "Baby blues versus postpartum depression; symptoms including trouble bonding and thoughts of harming self or the baby; postpartum psychosis as a psychiatric emergency; treatment with therapy and medicine",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-066-2",
+   "exam": "RN",
+   "case_id": "RN-CS-066",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum depression at a home visit",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each description, specify the condition it best matches.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Mild mood changes that ease within the first two weeks after birth"
+     },
+     {
+      "id": "r2",
+      "text": "Sadness and trouble bonding that last longer than two weeks"
+     },
+     {
+      "id": "r3",
+      "text": "Hallucinations and delusions after birth"
+     },
+     {
+      "id": "r4",
+      "text": "Paranoia and confusion soon after birth"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Baby blues"
+     },
+     {
+      "id": "c2",
+      "text": "Postpartum depression"
+     },
+     {
+      "id": "c3",
+      "text": "Postpartum psychosis"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Baby blues are mild and ease within about two weeks. Postpartum depression is more severe or lasts longer than two weeks. Postpartum psychosis brings delusions, hallucinations, paranoia and confusion and is an emergency.",
+   "rationale_by_option": {
+    "r1": "Baby blues: mild, short-lasting mood changes in the first two weeks after birth.",
+    "r2": "Postpartum depression: symptoms that are more severe or last longer than two weeks.",
+    "r3": "Postpartum psychosis: delusions and hallucinations are symptoms of postpartum psychosis.",
+    "r4": "Postpartum psychosis: paranoia and confusion are symptoms of postpartum psychosis."
+   },
+   "teaching_point": "Blues ease by two weeks; PPD lasts longer; psychosis is an emergency.",
+   "references": [
+    {
+     "source": "NIMH, Perinatal Depression (National Institute of Mental Health; revised 2023)",
+     "detail": "Baby blues versus postpartum depression; symptoms including trouble bonding and thoughts of harming self or the baby; postpartum psychosis as a psychiatric emergency; treatment with therapy and medicine",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.5 Postpartum Mood Disorders and Psychiatric Disorders",
+     "detail": "Postpartum blues, postpartum depression and postpartum psychosis; screening with the Edinburgh Postnatal Depression Scale; monitoring for suicidal thoughts and psychosis; referral for positive screens; postpartum psychosis is an emergency",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-5-postpartum-mood-disorders-and-psychiatric-disorders"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "two weeks",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-066-3",
+   "exam": "RN",
+   "case_id": "RN-CS-066",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum depression at a home visit",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1020. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "self-harm"
+      },
+      {
+       "id": "a2",
+       "text": "infant feeding problems"
+      },
+      {
+       "id": "a3",
+       "text": "postpartum hemorrhage"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the statement that everyone would be better off without the client"
+      },
+      {
+       "id": "b2",
+       "text": "the baby feeding well"
+      },
+      {
+       "id": "b3",
+       "text": "the partner helping at night"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Postpartum depression can include thoughts of harming oneself, and talking about being a burden to others is a warning sign of suicide. The nurse monitors closely for suicidal thoughts.",
+   "rationale_by_option": {
+    "a1": "Correct. Thoughts of harming oneself can occur with postpartum depression, and feeling like a burden is a warning sign of suicide.",
+    "a2": "The baby is feeding well and gaining weight.",
+    "a3": "Nothing in the record points to bleeding.",
+    "b1": "Correct. Talking about being a burden to others is a warning sign of suicide.",
+    "b2": "Good feeding is an expected finding.",
+    "b3": "Partner support is a strength."
+   },
+   "teaching_point": "PPD plus burden talk: watch for self-harm.",
+   "references": [
+    {
+     "source": "NIMH, Perinatal Depression (National Institute of Mental Health; revised 2023)",
+     "detail": "Baby blues versus postpartum depression; symptoms including trouble bonding and thoughts of harming self or the baby; postpartum psychosis as a psychiatric emergency; treatment with therapy and medicine",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    },
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.5 Postpartum Mood Disorders and Psychiatric Disorders",
+     "detail": "Postpartum blues, postpartum depression and postpartum psychosis; screening with the Edinburgh Postnatal Depression Scale; monitoring for suicidal thoughts and psychosis; referral for positive screens; postpartum psychosis is an emergency",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-5-postpartum-mood-disorders-and-psychiatric-disorders"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-066-4",
+   "exam": "RN",
+   "case_id": "RN-CS-066",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum depression at a home visit",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Talk with the client directly about suicide"
+     },
+     {
+      "id": "r2",
+      "text": "Refer the client for treatment"
+     },
+     {
+      "id": "r3",
+      "text": "Give the client the 988 crisis line"
+     },
+     {
+      "id": "r4",
+      "text": "Arrange social services if support is lacking"
+     },
+     {
+      "id": "r5",
+      "text": "Reassure the client these are baby blues that will pass"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "A positive postpartum depression screen calls for referral and treatment. The nurse discusses suicide directly, gives crisis resources such as 988 and consults social services if support is lacking.",
+   "rationale_by_option": {
+    "r1": "Indicated. Nurses discuss suicide and other harmful behaviors with clients who have a psychiatric history.",
+    "r2": "Indicated. Therapy and referrals are started for positive screens.",
+    "r3": "Indicated. A person with warning signs of suicide can call or text 988.",
+    "r4": "Indicated. Social services are consulted if the family lacks emotional or financial support.",
+    "r5": "Contraindicated. Symptoms lasting longer than two weeks point to postpartum depression, not baby blues."
+   },
+   "teaching_point": "Positive screen: ask about suicide, refer, give 988.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.5 Postpartum Mood Disorders and Psychiatric Disorders",
+     "detail": "Postpartum blues, postpartum depression and postpartum psychosis; screening with the Edinburgh Postnatal Depression Scale; monitoring for suicidal thoughts and psychosis; referral for positive screens; postpartum psychosis is an emergency",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-5-postpartum-mood-disorders-and-psychiatric-disorders"
+    },
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    },
+    {
+     "source": "NIMH, Perinatal Depression (National Institute of Mental Health; revised 2023)",
+     "detail": "Baby blues versus postpartum depression; symptoms including trouble bonding and thoughts of harming self or the baby; postpartum psychosis as a psychiatric emergency; treatment with therapy and medicine",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "two weeks",
+     "refs": [
+      0,
+      2
+     ]
+    },
+    {
+     "value": "988",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-066-5",
+   "exam": "RN",
+   "case_id": "RN-CS-066",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum depression at a home visit",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The client is not in immediate danger and is willing to accept help. Which actions should the nurse take at this visit?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Share the screening results with the primary health care provider today."
+     },
+     {
+      "id": "o2",
+      "text": "Ask whether the client has made a plan to harm self."
+     },
+     {
+      "id": "o3",
+      "text": "Wait until the next routine visit to share the results."
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client to stay busy so the feelings go away."
+     },
+     {
+      "id": "o5",
+      "text": "Give the client the number to call or text 988."
+     },
+     {
+      "id": "o6",
+      "text": "Help the client set up a referral for treatment."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "With a positive screen and burden talk, the nurse asks about a plan, gives the 988 crisis line and starts referral for treatment with therapy, medicine or both.",
+   "rationale_by_option": {
+    "o1": "Correct. Positive screens are referred so that therapy can start.",
+    "o2": "Correct. Making a plan is a warning sign of suicide.",
+    "o3": "Positive screens are referred now, not held for a later visit.",
+    "o4": "Postpartum depression needs treatment, not only distraction.",
+    "o5": "Correct. A person with warning signs of suicide can call or text 988.",
+    "o6": "Correct. Postpartum depression is treated with therapy, medicine or both."
+   },
+   "teaching_point": "Ask about a plan, give 988, refer today.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.5 Postpartum Mood Disorders and Psychiatric Disorders",
+     "detail": "Postpartum blues, postpartum depression and postpartum psychosis; screening with the Edinburgh Postnatal Depression Scale; monitoring for suicidal thoughts and psychosis; referral for positive screens; postpartum psychosis is an emergency",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-5-postpartum-mood-disorders-and-psychiatric-disorders"
+    },
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    },
+    {
+     "source": "NIMH, Perinatal Depression (National Institute of Mental Health; revised 2023)",
+     "detail": "Baby blues versus postpartum depression; symptoms including trouble bonding and thoughts of harming self or the baby; postpartum psychosis as a psychiatric emergency; treatment with therapy and medicine",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "988",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-066-6",
+   "exam": "RN",
+   "case_id": "RN-CS-066",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Postpartum depression at a home visit",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes from the follow-up visit. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Feels closer to the baby"
+     },
+     {
+      "id": "r2",
+      "text": "Getting simple tasks done"
+     },
+     {
+      "id": "r3",
+      "text": "Still feels hopeless most days"
+     },
+     {
+      "id": "r4",
+      "text": "Believes the baby is being watched through the walls"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Better bonding and daily functioning show improvement. Ongoing hopelessness needs follow-up, and paranoid thinking points to postpartum psychosis, a psychiatric emergency that needs care right away.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Trouble bonding was a sign of postpartum depression.",
+    "r2": "Shows improvement. Not being able to do simple tasks was a sign of postpartum depression.",
+    "r3": "Needs follow-up. Hopelessness is a sign of depression and a warning sign of suicide.",
+    "r4": "Needs follow-up. Paranoia is a symptom of postpartum psychosis, which is an emergency."
+   },
+   "teaching_point": "New paranoia after birth is an emergency.",
+   "references": [
+    {
+     "source": "NIMH, Perinatal Depression (National Institute of Mental Health; revised 2023)",
+     "detail": "Baby blues versus postpartum depression; symptoms including trouble bonding and thoughts of harming self or the baby; postpartum psychosis as a psychiatric emergency; treatment with therapy and medicine",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.5 Postpartum Mood Disorders and Psychiatric Disorders",
+     "detail": "Postpartum blues, postpartum depression and postpartum psychosis; screening with the Edinburgh Postnatal Depression Scale; monitoring for suicidal thoughts and psychosis; referral for positive screens; postpartum psychosis is an emergency",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-5-postpartum-mood-disorders-and-psychiatric-disorders"
+    },
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-067-1",
+   "exam": "RN",
+   "case_id": "RN-CS-067",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Older adult at home: fall risk and possible neglect",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse uses the STEADI key questions. Highlight the findings that are positive answers to the key questions.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1100:"
+     },
+     {
+      "id": "h1",
+      "text": "Fell in the kitchen last month."
+     },
+     {
+      "id": "h2",
+      "text": "Says feels unsteady when walking."
+     },
+     {
+      "id": "h3",
+      "text": "Worries about falling."
+     },
+     {
+      "id": "h4",
+      "text": "Takes a sleep medicine at night."
+     },
+     {
+      "id": "h5",
+      "text": "Throw rugs in the hallway."
+     },
+     {
+      "id": "h6",
+      "text": "Tub floor slippery."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The STEADI key questions ask whether the person has fallen in the past year, feels unsteady when standing or walking and worries about falling. A yes to any means the person is screened as at risk and is assessed further.",
+   "rationale_by_option": {
+    "h1": "Correct. A fall in the past year is a positive answer.",
+    "h2": "Correct. Feeling unsteady when walking is a positive answer.",
+    "h3": "Correct. Worrying about falling is a positive answer.",
+    "h4": "Medicines are reviewed later in the STEADI process but are not a key question.",
+    "h5": "Home hazards are addressed in the interventions, not the key questions.",
+    "h6": "Home hazards are addressed in the interventions, not the key questions."
+   },
+   "teaching_point": "STEADI key questions: fallen in the past year, unsteady, worried about falling.",
+   "references": [
+    {
+     "source": "CDC, STEADI Algorithm for Fall Risk Screening, Assessment, and Intervention (pocket guide, 2019)",
+     "detail": "Three key screening questions; assessment (Timed Up and Go, 30-Second Chair Stand, 4-Stage Balance Test); interventions (review and reduce medications, vitamin D if deficient, home hazards and occupational therapy referral, vision, orthostatic blood pressure, feet and footwear, physical therapy or exercise)",
+     "url": "https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-067-2",
+   "exam": "RN",
+   "case_id": "RN-CS-067",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Older adult at home: fall risk and possible neglect",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is a fall risk factor or a possible sign of neglect.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Throw rugs in the hallway"
+     },
+     {
+      "id": "r2",
+      "text": "Slippery tub floor"
+     },
+     {
+      "id": "r3",
+      "text": "Sleep medicine at night"
+     },
+     {
+      "id": "r4",
+      "text": "Pressure injury with no dressing"
+     },
+     {
+      "id": "r5",
+      "text": "Soiled clothing with a strong urine odor"
+     },
+     {
+      "id": "r6",
+      "text": "Dry mouth and weight loss"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Fall risk factor"
+     },
+     {
+      "id": "c2",
+      "text": "Possible sign of neglect"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2",
+     "r6": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 6,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Home hazards and some medicines raise fall risk. Untreated bed sores, poor hygiene and signs of dehydration or malnutrition are possible signs of neglect.",
+   "rationale_by_option": {
+    "r1": "Fall risk factor: throw rugs are a home hazard.",
+    "r2": "Fall risk factor: a slippery tub floor is a home hazard.",
+    "r3": "Fall risk factor: medicines are reviewed and reduced, stopped or switched when they raise fall risk.",
+    "r4": "Possible sign of neglect: untreated bed sores are a sign of neglect.",
+    "r5": "Possible sign of neglect: poor personal hygiene is a sign of neglect.",
+    "r6": "Possible sign of neglect: dehydration or malnutrition is a sign of neglect."
+   },
+   "teaching_point": "Rugs and pills raise fall risk; sores, soiling and weight loss can signal neglect.",
+   "references": [
+    {
+     "source": "CDC, STEADI Algorithm for Fall Risk Screening, Assessment, and Intervention (pocket guide, 2019)",
+     "detail": "Three key screening questions; assessment (Timed Up and Go, 30-Second Chair Stand, 4-Stage Balance Test); interventions (review and reduce medications, vitamin D if deficient, home hazards and occupational therapy referral, vision, orthostatic blood pressure, feet and footwear, physical therapy or exercise)",
+     "url": "https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf"
+    },
+    {
+     "source": "U.S. Department of Justice, Elder Justice Initiative: Red Flags of Elder Abuse (updated November 7, 2023)",
+     "detail": "Warning signs of neglect (dehydration, malnutrition, untreated bed sores, poor personal hygiene; unattended health problems; unsafe living conditions); warning signs of emotional/psychological abuse (extremely withdrawn, non-communicative); physical abuse and financial exploitation",
+     "url": "https://www.justice.gov/elderjustice/red-flags-elder-abuse"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-067-3",
+   "exam": "RN",
+   "case_id": "RN-CS-067",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Older adult at home: fall risk and possible neglect",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1100. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The nurse is most concerned about {s1} as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "possible neglect by the caregiver"
+      },
+      {
+       "id": "a2",
+       "text": "normal changes of aging"
+      },
+      {
+       "id": "a3",
+       "text": "a side effect of the sleep medicine"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the undressed pressure injury and poor hygiene"
+      },
+      {
+       "id": "b2",
+       "text": "the client's age"
+      },
+      {
+       "id": "b3",
+       "text": "the client sleeping at night"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Untreated bed sores, poor personal hygiene and signs of dehydration or malnutrition are signs of neglect. A caregiver who answers for the client is also a reason to interview the client alone if possible.",
+   "rationale_by_option": {
+    "a1": "Correct. Untreated bed sores and poor hygiene are signs of neglect.",
+    "a2": "Untreated sores and poor hygiene are not normal aging.",
+    "a3": "These findings are not explained by a sleep medicine.",
+    "b1": "Correct. Untreated bed sores and poor personal hygiene are signs of neglect.",
+    "b2": "Age alone is not a sign of neglect.",
+    "b3": "Sleeping at night is an expected finding."
+   },
+   "teaching_point": "Untreated sores and soiling: think neglect.",
+   "references": [
+    {
+     "source": "U.S. Department of Justice, Elder Justice Initiative: Red Flags of Elder Abuse (updated November 7, 2023)",
+     "detail": "Warning signs of neglect (dehydration, malnutrition, untreated bed sores, poor personal hygiene; unattended health problems; unsafe living conditions); warning signs of emotional/psychological abuse (extremely withdrawn, non-communicative); physical abuse and financial exploitation",
+     "url": "https://www.justice.gov/elderjustice/red-flags-elder-abuse"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-067-4",
+   "exam": "RN",
+   "case_id": "RN-CS-067",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "MOC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Older adult at home: fall risk and possible neglect",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Interview the client alone, if possible"
+     },
+     {
+      "id": "r2",
+      "text": "Document findings objectively, including the client's own words"
+     },
+     {
+      "id": "r3",
+      "text": "Report the suspected neglect as state law and agency policy require"
+     },
+     {
+      "id": "r4",
+      "text": "Ask the grandchild to stay for the whole interview"
+     },
+     {
+      "id": "r5",
+      "text": "Refer to occupational therapy for a home safety check"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "With possible neglect, the nurse interviews the older adult alone if possible, documents objectively with direct quotes and reports as state law requires. Home hazards are addressed with an occupational therapy home safety referral.",
+   "rationale_by_option": {
+    "r1": "Indicated. Interviewing the older adult alone, if possible, supports safety and candor.",
+    "r2": "Indicated. Findings are documented thoroughly and objectively, with direct quotes.",
+    "r3": "Indicated. Nurses are mandated reporters and report suspected neglect under state law.",
+    "r4": "Contraindicated. The older adult is interviewed alone, if possible.",
+    "r5": "Indicated. Home hazards are addressed with an occupational therapy home safety referral."
+   },
+   "teaching_point": "Interview alone, document objectively, report, and refer for home safety.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    },
+    {
+     "source": "CDC, STEADI Algorithm for Fall Risk Screening, Assessment, and Intervention (pocket guide, 2019)",
+     "detail": "Three key screening questions; assessment (Timed Up and Go, 30-Second Chair Stand, 4-Stage Balance Test); interventions (review and reduce medications, vitamin D if deficient, home hazards and occupational therapy referral, vision, orthostatic blood pressure, feet and footwear, physical therapy or exercise)",
+     "url": "https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-067-5",
+   "exam": "RN",
+   "case_id": "RN-CS-067",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Older adult at home: fall risk and possible neglect",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse plans fall prevention with the client. Which actions should the nurse take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Ask the primary health care provider to review the sleep medicine."
+     },
+     {
+      "id": "o2",
+      "text": "Advise the client to avoid walking until the next visit."
+     },
+     {
+      "id": "o3",
+      "text": "Check blood pressure lying and then standing."
+     },
+     {
+      "id": "o4",
+      "text": "Help the client remove the throw rugs from the hallway."
+     },
+     {
+      "id": "o5",
+      "text": "Refer the client to physical therapy or an exercise program."
+     },
+     {
+      "id": "o6",
+      "text": "Tell the client to stay in bed most of the day."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "STEADI interventions include reviewing medicines, checking orthostatic blood pressure, removing home hazards and referring to physical therapy or exercise to improve strength and balance.",
+   "rationale_by_option": {
+    "o1": "Correct. Medicines that raise fall risk are reviewed to stop, switch or reduce them.",
+    "o2": "STEADI recommends exercise to improve strength and balance, not avoiding walking.",
+    "o3": "Correct. Orthostatic blood pressure is checked lying and standing.",
+    "o4": "Correct. Home hazards such as throw rugs are removed.",
+    "o5": "Correct. Physical therapy or exercise improves strength and balance.",
+    "o6": "STEADI recommends exercise to improve strength and balance, not bed rest."
+   },
+   "teaching_point": "STEADI: meds, orthostatic BP, home hazards, exercise.",
+   "references": [
+    {
+     "source": "CDC, STEADI Algorithm for Fall Risk Screening, Assessment, and Intervention (pocket guide, 2019)",
+     "detail": "Three key screening questions; assessment (Timed Up and Go, 30-Second Chair Stand, 4-Stage Balance Test); interventions (review and reduce medications, vitamin D if deficient, home hazards and occupational therapy referral, vision, orthostatic blood pressure, feet and footwear, physical therapy or exercise)",
+     "url": "https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-067-6",
+   "exam": "RN",
+   "case_id": "RN-CS-067",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Older adult at home: fall risk and possible neglect",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes from the follow-up visit. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Throw rugs removed"
+     },
+     {
+      "id": "r2",
+      "text": "Sacral pressure injury dressed"
+     },
+     {
+      "id": "r3",
+      "text": "Started a balance exercise class"
+     },
+     {
+      "id": "r4",
+      "text": "Looks at the grandchild before answering and says little"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Removing home hazards, treating the pressure injury and starting exercise are improvements. A client who says little in front of a caregiver may be showing a sign of psychological abuse and needs follow-up.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. A home hazard has been removed.",
+    "r2": "Shows improvement. The pressure injury is now being treated.",
+    "r3": "Shows improvement. Exercise improves strength and balance.",
+    "r4": "Needs follow-up. Being uncommunicative can be a sign of psychological abuse."
+   },
+   "teaching_point": "Withdrawal around the caregiver still needs follow-up.",
+   "references": [
+    {
+     "source": "CDC, STEADI Algorithm for Fall Risk Screening, Assessment, and Intervention (pocket guide, 2019)",
+     "detail": "Three key screening questions; assessment (Timed Up and Go, 30-Second Chair Stand, 4-Stage Balance Test); interventions (review and reduce medications, vitamin D if deficient, home hazards and occupational therapy referral, vision, orthostatic blood pressure, feet and footwear, physical therapy or exercise)",
+     "url": "https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf"
+    },
+    {
+     "source": "U.S. Department of Justice, Elder Justice Initiative: Red Flags of Elder Abuse (updated November 7, 2023)",
+     "detail": "Warning signs of neglect (dehydration, malnutrition, untreated bed sores, poor personal hygiene; unattended health problems; unsafe living conditions); warning signs of emotional/psychological abuse (extremely withdrawn, non-communicative); physical abuse and financial exploitation",
+     "url": "https://www.justice.gov/elderjustice/red-flags-elder-abuse"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-068-1",
+   "exam": "RN",
+   "case_id": "RN-CS-068",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dementia with sundowning in long-term care",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1730. Highlight the findings that fit sundowning.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1730:"
+     },
+     {
+      "id": "h1",
+      "text": "Becomes restless as daylight fades."
+     },
+     {
+      "id": "h2",
+      "text": "Irritable as daylight fades."
+     },
+     {
+      "id": "h3",
+      "text": "More confused than in the morning."
+     },
+     {
+      "id": "h4",
+      "text": "Grimaces when standing."
+     },
+     {
+      "id": "h5",
+      "text": "Ate all of lunch."
+     },
+     {
+      "id": "h6",
+      "text": "Vital signs within expected range."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "When restlessness, agitation, irritability and confusion happen as daylight begins to fade, it is known as sundowning.",
+   "rationale_by_option": {
+    "h1": "Correct. Restlessness as daylight fades fits sundowning.",
+    "h2": "Correct. Irritability as daylight fades fits sundowning.",
+    "h3": "Correct. Confusion that increases as daylight fades fits sundowning.",
+    "h4": "Grimacing may point to pain, which can cause agitation, but it is not part of the definition of sundowning.",
+    "h5": "Eating well is an expected finding.",
+    "h6": "Expected vital signs are not a sign of sundowning."
+   },
+   "teaching_point": "Sundowning: restlessness, agitation, irritability and confusion as daylight fades.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease (National Institute on Aging; reviewed July 17, 2024)",
+     "detail": "Sundowning defined; causes such as fatigue, pain, depression or stress; tips (keep a routine, reduce noise and clutter, daytime light, limit alcohol and caffeine late in the day, physical activity, listen and avoid arguing, distract with a snack or activity)",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-068-2",
+   "exam": "RN",
+   "case_id": "RN-CS-068",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dementia with sundowning in long-term care",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it may worsen the client's agitation or is not a likely cause.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Loud television in a busy lounge"
+     },
+     {
+      "id": "r2",
+      "text": "Coffee with the evening meal"
+     },
+     {
+      "id": "r3",
+      "text": "Grimacing and holding the knee when standing"
+     },
+     {
+      "id": "r4",
+      "text": "Tiredness at the end of the day"
+     },
+     {
+      "id": "r5",
+      "text": "Ate all of lunch"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "May worsen agitation"
+     },
+     {
+      "id": "c2",
+      "text": "Not a likely cause"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Noise, caffeine late in the day and pain can add to agitation, and being overly tired can increase late-afternoon and early-evening restlessness.",
+   "rationale_by_option": {
+    "r1": "May worsen agitation: reducing noise is advised.",
+    "r2": "May worsen agitation: avoiding caffeine late in the day is advised.",
+    "r3": "May worsen agitation: pain can cause agitation.",
+    "r4": "May worsen agitation: being overly tired can increase late-afternoon and early-evening restlessness.",
+    "r5": "Not a likely cause: eating well is an expected finding."
+   },
+   "teaching_point": "Noise, caffeine, pain and fatigue can feed sundowning.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease (National Institute on Aging; reviewed July 17, 2024)",
+     "detail": "Sundowning defined; causes such as fatigue, pain, depression or stress; tips (keep a routine, reduce noise and clutter, daytime light, limit alcohol and caffeine late in the day, physical activity, listen and avoid arguing, distract with a snack or activity)",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-068-3",
+   "exam": "RN",
+   "case_id": "RN-CS-068",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dementia with sundowning in long-term care",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1730. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "A likely cause of the client's agitation that the nurse should address is {s1}, as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "pain"
+      },
+      {
+       "id": "a2",
+       "text": "hunger"
+      },
+      {
+       "id": "a3",
+       "text": "a full bladder"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "grimacing and holding the knee when standing"
+      },
+      {
+       "id": "b2",
+       "text": "eating all of lunch"
+      },
+      {
+       "id": "b3",
+       "text": "pacing in the hallway"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Pain, depression and stress can cause agitation. The client grimaces and holds the knee when standing, so pain is a likely cause to address.",
+   "rationale_by_option": {
+    "a1": "Correct. Pain can cause agitation, and the client shows signs of knee pain.",
+    "a2": "The client ate all of lunch, and nothing in the record points to hunger.",
+    "a3": "Nothing in the record points to a full bladder.",
+    "b1": "Correct. Grimacing and holding the knee when standing are signs of pain.",
+    "b2": "Eating well does not point to a cause of agitation.",
+    "b3": "Pacing is a sign of the agitation itself, not its cause."
+   },
+   "teaching_point": "Look for pain behind agitation.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease (National Institute on Aging; reviewed July 17, 2024)",
+     "detail": "Sundowning defined; causes such as fatigue, pain, depression or stress; tips (keep a routine, reduce noise and clutter, daytime light, limit alcohol and caffeine late in the day, physical activity, listen and avoid arguing, distract with a snack or activity)",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-068-4",
+   "exam": "RN",
+   "case_id": "RN-CS-068",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dementia with sundowning in long-term care",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action in the plan of care, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Keep a regular daily routine"
+     },
+     {
+      "id": "r2",
+      "text": "Open the curtains for daylight during the day"
+     },
+     {
+      "id": "r3",
+      "text": "Offer decaffeinated drinks in the evening"
+     },
+     {
+      "id": "r4",
+      "text": "Plan a short walk in the afternoon"
+     },
+     {
+      "id": "r5",
+      "text": "Correct the client each time they ask to go home"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Tips for sundowning include keeping a routine, letting in daylight, avoiding caffeine late in the day, being physically active, reducing noise and listening without arguing.",
+   "rationale_by_option": {
+    "r1": "Indicated. Keeping a routine is advised.",
+    "r2": "Indicated. Letting in natural light during the day is advised.",
+    "r3": "Indicated. Avoiding caffeine late in the day is advised.",
+    "r4": "Indicated. Physical activity, such as a walk, is advised.",
+    "r5": "Contraindicated. The caregiver listens and avoids arguing."
+   },
+   "teaching_point": "Routine, daylight, no late caffeine, a walk, no arguing.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease (National Institute on Aging; reviewed July 17, 2024)",
+     "detail": "Sundowning defined; causes such as fatigue, pain, depression or stress; tips (keep a routine, reduce noise and clutter, daytime light, limit alcohol and caffeine late in the day, physical activity, listen and avoid arguing, distract with a snack or activity)",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-068-5",
+   "exam": "RN",
+   "case_id": "RN-CS-068",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Dementia with sundowning in long-term care",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The client paces and says, 'I have to go home now.' Which response by the nurse is best?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "'Please sit down in the lounge and watch the television for a while.'"
+     },
+     {
+      "id": "o2",
+      "text": "'You live here now, so there is no home to go back to tonight.'"
+     },
+     {
+      "id": "o3",
+      "text": "'Tell me about your home. Would you like some juice while we talk?'"
+     },
+     {
+      "id": "o4",
+      "text": "'You cannot leave now, so stop asking and go back to your room.'"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "When a person with dementia is agitated, the caregiver listens, avoids arguing and distracts with a snack, a drink or an activity.",
+   "rationale_by_option": {
+    "o1": "The loud lounge adds noise, which is reduced for sundowning.",
+    "o2": "Correcting the client is arguing, which is avoided.",
+    "o3": "Correct. The nurse listens and distracts with a snack or drink.",
+    "o4": "This response argues with the client instead of listening."
+   },
+   "teaching_point": "Listen, do not argue, and distract with a snack or drink.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease (National Institute on Aging; reviewed July 17, 2024)",
+     "detail": "Sundowning defined; causes such as fatigue, pain, depression or stress; tips (keep a routine, reduce noise and clutter, daytime light, limit alcohol and caffeine late in the day, physical activity, listen and avoid arguing, distract with a snack or activity)",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-068-6",
+   "exam": "RN",
+   "case_id": "RN-CS-068",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Dementia with sundowning in long-term care",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes one week later. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Calmer in the evening most days"
+     },
+     {
+      "id": "r2",
+      "text": "Knee pain treated as prescribed"
+     },
+     {
+      "id": "r3",
+      "text": "Takes a short walk each afternoon"
+     },
+     {
+      "id": "r4",
+      "text": "Still paces and calls out after dark on some evenings"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Calmer evenings, treated pain and daily activity show the plan is helping. Agitation that continues on some evenings needs follow-up of the plan.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Less agitation in the evening means sundowning is easing.",
+    "r2": "Shows improvement. Pain can cause agitation, and it is now treated.",
+    "r3": "Shows improvement. Physical activity is one of the tips for sundowning.",
+    "r4": "Needs follow-up. Agitation after dark on some evenings means the plan still needs work."
+   },
+   "teaching_point": "Better most evenings; keep adjusting the plan.",
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease (National Institute on Aging; reviewed July 17, 2024)",
+     "detail": "Sundowning defined; causes such as fatigue, pain, depression or stress; tips (keep a routine, reduce noise and clutter, daytime light, limit alcohol and caffeine late in the day, physical activity, listen and avoid arguing, distract with a snack or activity)",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }

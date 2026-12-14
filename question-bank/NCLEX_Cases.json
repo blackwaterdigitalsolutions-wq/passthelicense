@@ -4269,6 +4269,861 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "case_id": "RN-CS-061",
+   "exam": "RN",
+   "title": "Suicide risk screening in the emergency department",
+   "setting": "Emergency department",
+   "client_summary": "A 34-year-old client comes to the emergency department with a hand laceration and makes a worrying statement during triage.",
+   "client_need_tags": [
+    "PSY",
+    "SIPC",
+    "MOC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0910",
+       "text": "Client came in for a cut on the left palm from a kitchen knife while cooking. Says work has been hard since losing a job. Says, 'My family would be better off without me.' Has stopped seeing friends. Gave away a guitar last week. Says drinking has increased. Asks when the cut will heal. Lives with a partner and two children."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0905",
+          "128/82",
+          "88",
+          "16",
+          "99% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0910",
+       "text": "Client came in for a cut on the left palm from a kitchen knife while cooking. Says work has been hard since losing a job. Says, 'My family would be better off without me.' Has stopped seeing friends. Gave away a guitar last week. Says drinking has increased. Asks when the cut will heal. Lives with a partner and two children."
+      },
+      {
+       "time": "0925",
+       "text": "ASQ screening done with visitors out of the room. Q1 Yes. Q2 Yes. Q3 Yes. Q4 No. Q5 (thoughts of killing self right now): Yes. Laceration repair tray at the bedside."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0910",
+       "text": "Client came in for a cut on the left palm from a kitchen knife while cooking. Says work has been hard since losing a job. Says, 'My family would be better off without me.' Has stopped seeing friends. Gave away a guitar last week. Says drinking has increased. Asks when the cut will heal. Lives with a partner and two children."
+      },
+      {
+       "time": "0925",
+       "text": "ASQ screening done with visitors out of the room. Q1 Yes. Q2 Yes. Q3 Yes. Q4 No. Q5 (thoughts of killing self right now): Yes. Laceration repair tray at the bedside."
+      },
+      {
+       "time": "1300",
+       "text": "Full mental health evaluation completed by the psychiatric team. Client kept in sight of staff until evaluated. Room cleared of sharp items. Safety plan made with the client and partner. Discharge teaching given."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-061-1",
+    "RN-CS-061-2",
+    "RN-CS-061-3",
+    "RN-CS-061-4",
+    "RN-CS-061-5",
+    "RN-CS-061-6"
+   ],
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, ASQ Toolkit (National Institute of Mental Health; form dated September 29, 2025)",
+     "detail": "The screening questions (question 5 asked only if any of questions 1-4 is yes); negative, non-acute positive and acute positive screens; next steps for each (brief suicide safety assessment; STAT safety and full mental health evaluation; client cannot leave until evaluated; keep in sight; remove dangerous objects; alert the clinician responsible for care)",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    },
+    {
+     "source": "NIMH, ASQ Toolkit Materials (National Institute of Mental Health; the page shows no date)",
+     "detail": "The ASQ is a set of four brief suicide screening questions; clients who screen positive should receive a brief suicide safety assessment to determine if a more comprehensive mental health evaluation is needed",
+     "url": "https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials"
+    },
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-062",
+   "exam": "RN",
+   "title": "Acute mania with lithium toxicity",
+   "setting": "Inpatient psychiatric unit",
+   "client_summary": "A 27-year-old client with bipolar I disorder is admitted during a manic episode and is started on lithium.",
+   "client_need_tags": [
+    "PSY",
+    "PPT",
+    "BCC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client admitted overnight with bipolar I disorder. Has barely slept. Says, 'I don't need sleep. I have too many ideas.' Talks fast and jumps from topic to topic. Plans to spend all savings on new cars today. Irritable when interrupted. Paces the hallway and has not eaten a meal or finished a drink since admission. Oriented to person, place and time. Lungs clear."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0800",
+          "132/84",
+          "96",
+          "18",
+          "36.9 C"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0830",
+       "text": "Lithium carbonate by mouth as prescribed. Serum lithium level as prescribed. Regular diet with snacks. Weigh daily. Record intake and output."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client admitted overnight with bipolar I disorder. Has barely slept. Says, 'I don't need sleep. I have too many ideas.' Talks fast and jumps from topic to topic. Plans to spend all savings on new cars today. Irritable when interrupted. Paces the hallway and has not eaten a meal or finished a drink since admission. Oriented to person, place and time. Lungs clear."
+      },
+      {
+       "time": "0900",
+       "text": "Day 4. Client has had diarrhea since last night and vomited this morning. Hands tremble. Walks unsteadily and is drowsy. Took ibuprofen yesterday for a headache."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client admitted overnight with bipolar I disorder. Has barely slept. Says, 'I don't need sleep. I have too many ideas.' Talks fast and jumps from topic to topic. Plans to spend all savings on new cars today. Irritable when interrupted. Paces the hallway and has not eaten a meal or finished a drink since admission. Oriented to person, place and time. Lungs clear."
+      },
+      {
+       "time": "0900",
+       "text": "Day 4. Client has had diarrhea since last night and vomited this morning. Hands tremble. Walks unsteadily and is drowsy. Took ibuprofen yesterday for a headache."
+      },
+      {
+       "time": "0900",
+       "text": "Day 5. Lithium held since yesterday and the primary health care provider notified. No further vomiting or diarrhea. Walks steadily. Tremor less. Still says sleep is a waste of time."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-062-1",
+    "RN-CS-062-2",
+    "RN-CS-062-3",
+    "RN-CS-062-4",
+    "RN-CS-062-5",
+    "RN-CS-062-6"
+   ],
+   "references": [
+    {
+     "source": "NIMH, Bipolar Disorder (National Institute of Mental Health; revised 2025)",
+     "detail": "Signs of a manic episode (very up or irritable, decreased need for sleep, racing thoughts, talking fast, excessive appetite for pleasurable activities); psychosis in severe episodes; mood stabilizers such as lithium; 988 and 911",
+     "url": "https://www.nimh.nih.gov/health/publications/bipolar-disorder"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    },
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "case_id": "RN-CS-063",
+   "exam": "RN",
+   "title": "Schizophrenia with command hallucinations",
+   "setting": "Inpatient psychiatric unit",
+   "client_summary": "A 22-year-old client with schizophrenia is admitted after stopping medication and hearing voices.",
+   "client_need_tags": [
+    "PSY",
+    "SIPC",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client sits alone in the room looking at the corner and talking quietly to someone not there. Says the voices tell the client to hurt self. Says the staff are putting poison in the food. Speech jumps between unrelated ideas. Has not showered or joined any activity since admission. Vital signs stable."
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1030",
+       "text": "Antipsychotic medication as prescribed. Close observation as prescribed. Assess for adverse effects of medication."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client sits alone in the room looking at the corner and talking quietly to someone not there. Says the voices tell the client to hurt self. Says the staff are putting poison in the food. Speech jumps between unrelated ideas. Has not showered or joined any activity since admission. Vital signs stable."
+      },
+      {
+       "time": "1000",
+       "text": "Day 6. Says the voices are quieter and come less often. Says the voices no longer say to hurt self. Joined a card game with the nurse. Stiff arms and a shuffling walk noted this morning. Still eats only sealed packaged food."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-063-1",
+    "RN-CS-063-2",
+    "RN-CS-063-3",
+    "RN-CS-063-4",
+    "RN-CS-063-5",
+    "RN-CS-063-6"
+   ],
+   "references": [
+    {
+     "source": "NIMH, Schizophrenia (National Institute of Mental Health; revised 2024)",
+     "detail": "Psychotic symptoms (hallucinations, delusions, thought disorder); negative symptoms (loss of motivation, social withdrawal); antipsychotic medicines; 988 and 911",
+     "url": "https://www.nimh.nih.gov/health/publications/schizophrenia"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 11.4 Applying the Nursing Process to Schizophrenia",
+     "detail": "Helping clients who are experiencing hallucinations and delusions (ask about content and command hallucinations, do not try to convince the client the hallucinations are not real, offer your perception, focus on here and now activities, avoid arguing); close monitoring with command hallucinations; low-stimulation environment; medication adherence",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/11-4-applying-the-nursing-process/"
+    },
+    {
+     "source": "OpenStax, Psychiatric-Mental Health Nursing (published June 12, 2024), section 15.1 Schizophrenia",
+     "detail": "Positive and negative symptoms; do not challenge delusions, explore them; with command hallucinations ask about the content and keep the client from acting on them; ensure safety",
+     "url": "https://openstax.org/books/psychiatric-mental-health/pages/15-1-schizophrenia"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-064",
+   "exam": "RN",
+   "title": "Opioid overdose at a home visit",
+   "setting": "Home health",
+   "client_summary": "A home health nurse arrives to care for a hip wound and finds the client unresponsive.",
+   "client_need_tags": [
+    "PA",
+    "SIPC",
+    "MOC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1030",
+       "text": "Home visit for hip wound care. Client found in the recliner and cannot be awakened by voice or by rubbing the chest. Breathing slow and shallow with a snoring sound. Lips and nail beds bluish. Pupils pinpoint. Bottle of oxycodone tablets open on the table. Hip dressing dry and intact. Naloxone nasal spray in the home from discharge."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1032",
+          "58",
+          "6",
+          "82% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1030",
+       "text": "Home visit for hip wound care. Client found in the recliner and cannot be awakened by voice or by rubbing the chest. Breathing slow and shallow with a snoring sound. Lips and nail beds bluish. Pupils pinpoint. Bottle of oxycodone tablets open on the table. Hip dressing dry and intact. Naloxone nasal spray in the home from discharge."
+      },
+      {
+       "time": "1045",
+       "text": "Naloxone nasal spray given and 911 called. Client turned onto the side. Nurse stayed with the client. Client now opens eyes and answers questions. Breathing deeper and regular. Snoring sound stopped. Lips pink. Drifts back to sleep when not spoken to."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1032",
+          "58",
+          "6",
+          "82% room air"
+         ],
+         [
+          "1045",
+          "84",
+          "14",
+          "95% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-064-1",
+    "RN-CS-064-2",
+    "RN-CS-064-3",
+    "RN-CS-064-4",
+    "RN-CS-064-5",
+    "RN-CS-064-6"
+   ],
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-065",
+   "exam": "RN",
+   "title": "Alcohol withdrawal on a medical unit",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 52-year-old client admitted for pneumonia shows new symptoms on the second hospital day.",
+   "client_need_tags": [
+    "PA",
+    "PPT",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Day 2 of admission for pneumonia. Client is anxious and restless and says sleep was poor. Hands tremble. Skin sweaty. Nauseated and has had diarrhea. Got up alone to the bathroom twice overnight. Says drinks heavily every day and had a last drink the day before admission. Crackles in the right lower lobe."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0800",
+          "164/92",
+          "112",
+          "20",
+          "37.4 C"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0830",
+       "text": "CIWA-Ar assessment as prescribed. Benzodiazepine by symptom-triggered protocol as prescribed. Thiamine IV as prescribed. Dextrose-containing IV fluid as prescribed. Fall precautions."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Day 2 of admission for pneumonia. Client is anxious and restless and says sleep was poor. Hands tremble. Skin sweaty. Nauseated and has had diarrhea. Got up alone to the bathroom twice overnight. Says drinks heavily every day and had a last drink the day before admission. Crackles in the right lower lobe."
+      },
+      {
+       "time": "0200",
+       "text": "Day 3. Client is confused, and the confusion comes and goes. Picking at the bedding. Drenching sweats. Skin hot."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0800",
+          "164/92",
+          "112",
+          "20",
+          "37.4 C"
+         ],
+         [
+          "0200",
+          "182/104",
+          "138",
+          "26",
+          "38.9 C"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Day 2 of admission for pneumonia. Client is anxious and restless and says sleep was poor. Hands tremble. Skin sweaty. Nauseated and has had diarrhea. Got up alone to the bathroom twice overnight. Says drinks heavily every day and had a last drink the day before admission. Crackles in the right lower lobe."
+      },
+      {
+       "time": "0200",
+       "text": "Day 3. Client is confused, and the confusion comes and goes. Picking at the bedding. Drenching sweats. Skin hot."
+      },
+      {
+       "time": "0800",
+       "text": "Day 5. Tremor less. Slept most of the night. Oriented and following conversation. Walks to the bathroom with help. Still sweating at night."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-065-1",
+    "RN-CS-065-2",
+    "RN-CS-065-3",
+    "RN-CS-065-4",
+    "RN-CS-065-5",
+    "RN-CS-065-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-066",
+   "exam": "RN",
+   "title": "Postpartum depression at a home visit",
+   "setting": "Home visit (community health)",
+   "client_summary": "A community health nurse visits a 31-year-old client five weeks after the birth of a first baby.",
+   "client_need_tags": [
+    "PSY",
+    "HPM",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit five weeks after birth. Client says feeling sad most of the day since shortly after the birth. Says, 'I feel worthless.' Cannot get simple tasks done. Says it is hard to feel close to the baby. Had depression before pregnancy. Baby feeding well and gaining weight. Partner helps at night."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit five weeks after birth. Client says feeling sad most of the day since shortly after the birth. Says, 'I feel worthless.' Cannot get simple tasks done. Says it is hard to feel close to the baby. Had depression before pregnancy. Baby feeding well and gaining weight. Partner helps at night."
+      },
+      {
+       "time": "1020",
+       "text": "When asked, the client says, 'Sometimes I think everyone would be better off if I were gone.' Denies thoughts of harming the baby. Edinburgh Postnatal Depression Scale screen positive."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Home visit five weeks after birth. Client says feeling sad most of the day since shortly after the birth. Says, 'I feel worthless.' Cannot get simple tasks done. Says it is hard to feel close to the baby. Had depression before pregnancy. Baby feeding well and gaining weight. Partner helps at night."
+      },
+      {
+       "time": "1020",
+       "text": "When asked, the client says, 'Sometimes I think everyone would be better off if I were gone.' Denies thoughts of harming the baby. Edinburgh Postnatal Depression Scale screen positive."
+      },
+      {
+       "time": "1000",
+       "text": "Follow-up visit. Client has started therapy. Says feeling closer to the baby and getting simple tasks done. Says still feels hopeless most days. Partner says the client now believes the baby is being watched through the walls."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-066-1",
+    "RN-CS-066-2",
+    "RN-CS-066-3",
+    "RN-CS-066-4",
+    "RN-CS-066-5",
+    "RN-CS-066-6"
+   ],
+   "references": [
+    {
+     "source": "NIMH, Perinatal Depression (National Institute of Mental Health; revised 2023)",
+     "detail": "Baby blues versus postpartum depression; symptoms including trouble bonding and thoughts of harming self or the baby; postpartum psychosis as a psychiatric emergency; treatment with therapy and medicine",
+     "url": "https://www.nimh.nih.gov/health/publications/perinatal-depression"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.5 Postpartum Mood Disorders and Psychiatric Disorders",
+     "detail": "Postpartum blues, postpartum depression and postpartum psychosis; screening with the Edinburgh Postnatal Depression Scale; monitoring for suicidal thoughts and psychosis; referral for positive screens; postpartum psychosis is an emergency",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-5-postpartum-mood-disorders-and-psychiatric-disorders"
+    },
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-067",
+   "exam": "RN",
+   "title": "Older adult at home: fall risk and possible neglect",
+   "setting": "Home health",
+   "client_summary": "A home health nurse makes a first visit to an 81-year-old client who lives with a grandchild.",
+   "client_need_tags": [
+    "SIPC",
+    "MOC",
+    "HPM"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1100",
+       "text": "Home visit. Client, 81, lives with an adult grandchild who is the caregiver. Fell in the kitchen last month. Says feels unsteady when walking. Worries about falling. Takes a sleep medicine at night. Throw rugs in the hallway. Tub floor slippery. Clothing soiled with a strong urine odor. Mouth dry. Weight down since last visit. Pressure injury on the sacrum with no dressing. Grandchild answers all questions for the client."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Weight"
+        ],
+        "rows": [
+         [
+          "1105",
+          "118/70",
+          "92",
+          "18",
+          "52 kg"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1100",
+       "text": "Home visit. Client, 81, lives with an adult grandchild who is the caregiver. Fell in the kitchen last month. Says feels unsteady when walking. Worries about falling. Takes a sleep medicine at night. Throw rugs in the hallway. Tub floor slippery. Clothing soiled with a strong urine odor. Mouth dry. Weight down since last visit. Pressure injury on the sacrum with no dressing. Grandchild answers all questions for the client."
+      },
+      {
+       "time": "1100",
+       "text": "Follow-up visit. Throw rugs removed. Sacral pressure injury dressed. Client has started a balance exercise class. Client looks at the grandchild before answering and says little."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-067-1",
+    "RN-CS-067-2",
+    "RN-CS-067-3",
+    "RN-CS-067-4",
+    "RN-CS-067-5",
+    "RN-CS-067-6"
+   ],
+   "references": [
+    {
+     "source": "CDC, STEADI Algorithm for Fall Risk Screening, Assessment, and Intervention (pocket guide, 2019)",
+     "detail": "Three key screening questions; assessment (Timed Up and Go, 30-Second Chair Stand, 4-Stage Balance Test); interventions (review and reduce medications, vitamin D if deficient, home hazards and occupational therapy referral, vision, orthostatic blood pressure, feet and footwear, physical therapy or exercise)",
+     "url": "https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf"
+    },
+    {
+     "source": "U.S. Department of Justice, Elder Justice Initiative: Red Flags of Elder Abuse (updated November 7, 2023)",
+     "detail": "Warning signs of neglect (dehydration, malnutrition, untreated bed sores, poor personal hygiene; unattended health problems; unsafe living conditions); warning signs of emotional/psychological abuse (extremely withdrawn, non-communicative); physical abuse and financial exploitation",
+     "url": "https://www.justice.gov/elderjustice/red-flags-elder-abuse"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 15.4 Abuse and Neglect",
+     "detail": "Elder abuse and neglect: red flags; mandated reporters; Adult Protective Services; interview the elder alone if possible; document findings thoroughly and objectively",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-068",
+   "exam": "RN",
+   "title": "Dementia with sundowning in long-term care",
+   "setting": "Long-term care facility",
+   "client_summary": "An 84-year-old client with Alzheimer's disease in a long-term care facility becomes agitated in the late afternoon.",
+   "client_need_tags": [
+    "PSY",
+    "BCC",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1730",
+       "text": "Client with Alzheimer's disease becomes restless and irritable as daylight fades. Paces and keeps asking to go home. More confused than in the morning. Grimaces and holds the right knee when standing. Had coffee with the evening meal. Television loud in the busy lounge. Ate all of lunch."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1730",
+          "138/80",
+          "84",
+          "18",
+          "36.8 C"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1730",
+       "text": "Client with Alzheimer's disease becomes restless and irritable as daylight fades. Paces and keeps asking to go home. More confused than in the morning. Grimaces and holds the right knee when standing. Had coffee with the evening meal. Television loud in the busy lounge. Ate all of lunch."
+      },
+      {
+       "time": "1800",
+       "text": "One week later. Daily routine kept. Short walk outside each afternoon. Decaffeinated drinks in the evening. Knee pain treated as prescribed. Calmer in the evening most days. Still paces and calls out after dark on some evenings."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-068-1",
+    "RN-CS-068-2",
+    "RN-CS-068-3",
+    "RN-CS-068-4",
+    "RN-CS-068-5",
+    "RN-CS-068-6"
+   ],
+   "references": [
+    {
+     "source": "NIA, Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease (National Institute on Aging; reviewed July 17, 2024)",
+     "detail": "Sundowning defined; causes such as fatigue, pain, depression or stress; tips (keep a routine, reduce noise and clutter, daytime light, limit alcohol and caffeine late in the day, physical activity, listen and avoid arguing, distract with a snack or activity)",
+     "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }
