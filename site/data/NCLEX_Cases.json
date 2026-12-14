@@ -5889,6 +5889,696 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "case_id": "PN-CS-041",
+   "exam": "PN",
+   "title": "Suicide warning signs on a medical unit",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 67-year-old client was admitted after a fall at home and is recovering on a medical unit.",
+   "client_need_tags": [
+    "PSY",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Admitted yesterday after a fall at home. Client says, 'My family would be better off without me.' Gave a watch to the roommate this morning and said goodbye. Sleeping much more than usual per spouse. Ate most of breakfast. Ambulates with a walker."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Admitted yesterday after a fall at home. Client says, 'My family would be better off without me.' Gave a watch to the roommate this morning and said goodbye. Sleeping much more than usual per spouse. Ate most of breakfast. Ambulates with a walker."
+      },
+      {
+       "time": "0930",
+       "text": "Suicide screening done per facility policy. Client answered yes to thoughts of killing themselves right now. RN notified at 0932."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Admitted yesterday after a fall at home. Client says, 'My family would be better off without me.' Gave a watch to the roommate this morning and said goodbye. Sleeping much more than usual per spouse. Ate most of breakfast. Ambulates with a walker."
+      },
+      {
+       "time": "0930",
+       "text": "Suicide screening done per facility policy. Client answered yes to thoughts of killing themselves right now. RN notified at 0932."
+      },
+      {
+       "time": "1015",
+       "text": "Client remains in sight of staff. Razor and belt removed from the room. Mental health evaluation arranged by the provider. Client says, 'I don't want to talk to anyone.'"
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-041-1",
+    "PN-CS-041-2",
+    "PN-CS-041-3",
+    "PN-CS-041-4",
+    "PN-CS-041-5",
+    "PN-CS-041-6"
+   ],
+   "references": [
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    },
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, ASQ Toolkit (National Institute of Mental Health; form dated September 29, 2025)",
+     "detail": "The screening questions (question 5 asked only if any of questions 1-4 is yes); negative, non-acute positive and acute positive screens; next steps for each (brief suicide safety assessment; STAT safety and full mental health evaluation; client cannot leave until evaluated; keep in sight; remove dangerous objects; alert the clinician responsible for care)",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-042",
+   "exam": "PN",
+   "title": "Alcohol withdrawal after surgery",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 56-year-old client is on postoperative day 2 after a hip repair.",
+   "client_need_tags": [
+    "PSY",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Postoperative day 2 after a hip repair. Client is restless and anxious and could not sleep. Hands tremble. Skin sweaty. Client says, 'There are bugs crawling on the wall.' Incision clean and dry. Spouse says the client drinks alcohol every day; last drink was 2 days ago."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "Day 1 1900",
+          "128/78",
+          "84",
+          "16",
+          "98.6 F"
+         ],
+         [
+          "0700",
+          "162/88",
+          "118",
+          "22",
+          "99.4 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1800",
+       "text": "Alcohol withdrawal protocol per facility policy: assess with the facility's withdrawal scale and give the prescribed benzodiazepine as ordered. Thiamine as prescribed. Fall precautions."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Postoperative day 2 after a hip repair. Client is restless and anxious and could not sleep. Hands tremble. Skin sweaty. Client says, 'There are bugs crawling on the wall.' Incision clean and dry. Spouse says the client drinks alcohol every day; last drink was 2 days ago."
+      },
+      {
+       "time": "0815",
+       "text": "Provider notified by the RN at 0720. Medication given as prescribed at 0740. Bed in low position. Client resting quietly, tremor less. Still sweaty."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-042-1",
+    "PN-CS-042-2",
+    "PN-CS-042-3",
+    "PN-CS-042-4",
+    "PN-CS-042-5",
+    "PN-CS-042-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-043",
+   "exam": "PN",
+   "title": "Signs of lithium toxicity",
+   "setting": "Outpatient mental health clinic",
+   "client_summary": "A 34-year-old client who takes lithium comes to the clinic with a stomach illness.",
+   "client_need_tags": [
+    "PT",
+    "PSY"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1100",
+       "text": "Client with bipolar disorder takes lithium as prescribed. Reports vomiting and diarrhea for 2 days. Hands have a coarse tremor. Client is drowsy and says, 'My legs feel weak.' Started taking ibuprofen for a headache 3 days ago. Wearing a new jacket. Keeps regular appointments."
+      }
+     ]
+    },
+    {
+     "tab": "Medication List",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Medication",
+         "Directions"
+        ],
+        "rows": [
+         [
+          "Lithium carbonate",
+          "By mouth as prescribed"
+         ],
+         [
+          "Ibuprofen (over the counter)",
+          "Client started on own for headache"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1100",
+       "text": "Client with bipolar disorder takes lithium as prescribed. Reports vomiting and diarrhea for 2 days. Hands have a coarse tremor. Client is drowsy and says, 'My legs feel weak.' Started taking ibuprofen for a headache 3 days ago. Wearing a new jacket. Keeps regular appointments."
+      },
+      {
+       "time": "1200",
+       "text": "Provider evaluated the client and arranged lab work and treatment today. Client asks what to do differently at home."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-043-1",
+    "PN-CS-043-2",
+    "PN-CS-043-3",
+    "PN-CS-043-4",
+    "PN-CS-043-5",
+    "PN-CS-043-6"
+   ],
+   "references": [
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "case_id": "PN-CS-044",
+   "exam": "PN",
+   "title": "Fever and rigidity on a new antipsychotic",
+   "setting": "Inpatient mental health unit",
+   "client_summary": "A 29-year-old client with schizophrenia is receiving care on an inpatient mental health unit.",
+   "client_need_tags": [
+    "PT",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Client with schizophrenia started an antipsychotic medication 5 days ago. Client is confused and agitated, which is new since yesterday. Arms and legs are very stiff. Skin hot to touch. Drinking fluids when offered. Attends group therapy daily."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "Day 4 0800",
+          "118/76",
+          "78",
+          "16",
+          "98.4 F"
+         ],
+         [
+          "1400",
+          "148/92",
+          "116",
+          "22",
+          "103.1 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Client with schizophrenia started an antipsychotic medication 5 days ago. Client is confused and agitated, which is new since yesterday. Arms and legs are very stiff. Skin hot to touch. Drinking fluids when offered. Attends group therapy daily."
+      },
+      {
+       "time": "1500",
+       "text": "Provider at the bedside at 1415. Antipsychotic discontinued by the provider. Cooling measures and fluids as prescribed. Client still confused."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-044-1",
+    "PN-CS-044-2",
+    "PN-CS-044-3",
+    "PN-CS-044-4",
+    "PN-CS-044-5",
+    "PN-CS-044-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.6 Antipsychotics",
+     "detail": "Neuroleptic malignant syndrome (increased temperature, severe muscle rigidity, confusion, agitation, elevated creatine phosphokinase, myoglobinuria, acute renal failure; stop the antipsychotic immediately; dantrolene and bromocriptine; hydration, cooling and close monitoring of vital signs and electrolytes); acute dystonia; clozapine agranulocytosis (ANC monitoring; report fever or sore throat immediately)",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-045",
+   "exam": "PN",
+   "title": "Mania on an inpatient unit",
+   "setting": "Inpatient mental health unit",
+   "client_summary": "A 42-year-old client with bipolar disorder was admitted to an inpatient mental health unit.",
+   "client_need_tags": [
+    "PSY",
+    "BCC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2200",
+       "text": "Client with bipolar disorder slept about 2 hours last night and is still awake. Talks very fast about many topics. Says, 'I am the most talented artist in the world.' Leaves meals unfinished to pace the hallway. Interrupts other clients' conversations. Wearing hospital socks."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "2200",
+       "text": "Client with bipolar disorder slept about 2 hours last night and is still awake. Talks very fast about many topics. Says, 'I am the most talented artist in the world.' Leaves meals unfinished to pace the hallway. Interrupts other clients' conversations. Wearing hospital socks."
+      },
+      {
+       "time": "0700",
+       "text": "Client stayed in a quiet room with the lights dimmed. Slept 4 hours. Ate a sandwich and drank a smoothie while walking. Still talks fast but stopped interrupting others after limits were set."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-045-1",
+    "PN-CS-045-2",
+    "PN-CS-045-3",
+    "PN-CS-045-4",
+    "PN-CS-045-5",
+    "PN-CS-045-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-046",
+   "exam": "PN",
+   "title": "Possible sepsis in a long-term care resident",
+   "setting": "Long-term care facility",
+   "client_summary": "An 88-year-old resident of a long-term care facility is being treated for a urinary tract infection.",
+   "client_need_tags": [
+    "RRP",
+    "PA"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0600",
+       "text": "Resident with a urinary tract infection diagnosed 2 days ago. Resident is newly confused and does not know where they are; was oriented yesterday. Breathing fast. Skin warm and sweaty. Urine dark and small in amount overnight. Wearing glasses. Eats breakfast in the dining room most days."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "Day before 2000",
+          "132/76",
+          "82",
+          "18",
+          "96% room air",
+          "98.8 F"
+         ],
+         [
+          "0600",
+          "104/62",
+          "112",
+          "26",
+          "94% room air",
+          "101.6 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0600",
+       "text": "Resident with a urinary tract infection diagnosed 2 days ago. Resident is newly confused and does not know where they are; was oriented yesterday. Breathing fast. Skin warm and sweaty. Urine dark and small in amount overnight. Wearing glasses. Eats breakfast in the dining room most days."
+      },
+      {
+       "time": "0700",
+       "text": "RN and provider notified at 0610. Resident transferred to the hospital for evaluation at 0650."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-046-1",
+    "PN-CS-046-2",
+    "PN-CS-046-3",
+    "PN-CS-046-4",
+    "PN-CS-046-5",
+    "PN-CS-046-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-047",
+   "exam": "PN",
+   "title": "Opioid overdose at a home visit",
+   "setting": "Home health",
+   "client_summary": "A 58-year-old client receives a home health visit after back surgery.",
+   "client_need_tags": [
+    "RRP",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1300",
+       "text": "Home visit. Client takes an opioid for back pain as prescribed. Spouse says the client took extra pills this morning. Client cannot be awakened by voice or touch. Breathing slow and shallow with a snoring noise. Lips look blue. Pupils small. Naloxone nasal spray is in the home as prescribed. The kitchen is clean."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1300",
+       "text": "Home visit. Client takes an opioid for back pain as prescribed. Spouse says the client took extra pills this morning. Client cannot be awakened by voice or touch. Breathing slow and shallow with a snoring noise. Lips look blue. Pupils small. Naloxone nasal spray is in the home as prescribed. The kitchen is clean."
+      },
+      {
+       "time": "1310",
+       "text": "911 called at 1301. Naloxone given at 1302. Client placed on side. Client now opens eyes to voice, breathing faster. LPN/VN stayed with the client until the ambulance arrived at 1309."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-047-1",
+    "PN-CS-047-2",
+    "PN-CS-047-3",
+    "PN-CS-047-4",
+    "PN-CS-047-5",
+    "PN-CS-047-6"
+   ],
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-048",
+   "exam": "PN",
+   "title": "Stroke signs in a long-term care resident",
+   "setting": "Long-term care facility",
+   "client_summary": "A 79-year-old resident of a long-term care facility has a sudden change.",
+   "client_need_tags": [
+    "RRP",
+    "PA"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1030",
+       "text": "Resident was talking normally with staff at 1000. At 1025, AP report the resident's speech is slurred. Right side of the face droops. Right arm is weak and drifts down. Resident lost balance when trying to stand. Resident wears hearing aids. Ate all of breakfast at 0800."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0800",
+          "136/80",
+          "74",
+          "16",
+          "97% room air"
+         ],
+         [
+          "1030",
+          "182/98",
+          "88",
+          "18",
+          "96% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Medication List",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Medication"
+        ],
+        "rows": [
+         [
+          "1100",
+          "Scheduled oral medications due"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1030",
+       "text": "Resident was talking normally with staff at 1000. At 1025, AP report the resident's speech is slurred. Right side of the face droops. Right arm is weak and drifts down. Resident lost balance when trying to stand. Resident wears hearing aids. Ate all of breakfast at 0800."
+      },
+      {
+       "time": "1100",
+       "text": "RN and provider notified at 1027. EMS called at 1028 and transferred the resident at 1045. Time symptoms were first seen and time last seen normal reported to EMS. Nothing given by mouth."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-048-1",
+    "PN-CS-048-2",
+    "PN-CS-048-3",
+    "PN-CS-048-4",
+    "PN-CS-048-5",
+    "PN-CS-048-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }

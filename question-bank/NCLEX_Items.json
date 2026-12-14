@@ -95519,6 +95519,4520 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "item_id": "PN-CS-041-1",
+   "exam": "PN",
+   "case_id": "PN-CS-041",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide warning signs on a medical unit",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 0900. Highlight the findings that are warning signs of suicide.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0900:"
+     },
+     {
+      "id": "h1",
+      "text": "Says the family would be better off without them."
+     },
+     {
+      "id": "h2",
+      "text": "Gave a watch to the roommate."
+     },
+     {
+      "id": "h3",
+      "text": "Said goodbye this morning."
+     },
+     {
+      "id": "h4",
+      "text": "Sleeping much more than usual."
+     },
+     {
+      "id": "h5",
+      "text": "Ate most of breakfast."
+     },
+     {
+      "id": "h6",
+      "text": "Ambulates with a walker."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIMH lists talking about being a burden to others, saying goodbye, giving away important items and sleeping more or less as warning signs of suicide.",
+   "rationale_by_option": {
+    "h1": "Correct. Talking about being a burden to others is a warning sign.",
+    "h2": "Correct. Giving away important items is a warning sign.",
+    "h3": "Correct. Saying goodbye is a warning sign.",
+    "h4": "Correct. Sleeping more or less is a warning sign.",
+    "h5": "Eating most of a meal is not a warning sign.",
+    "h6": "Using a walker is not a warning sign."
+   },
+   "teaching_point": "Warning signs include talking about being a burden, giving away important items, saying goodbye and changes in sleep.",
+   "references": [
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-041-2",
+   "exam": "PN",
+   "case_id": "PN-CS-041",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide warning signs on a medical unit",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is a warning sign of suicide.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Saying goodbye to others"
+     },
+     {
+      "id": "r2",
+      "text": "Giving away important items"
+     },
+     {
+      "id": "r3",
+      "text": "Ambulating with a walker"
+     },
+     {
+      "id": "r4",
+      "text": "Talking about great guilt or shame"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Warning sign"
+     },
+     {
+      "id": "c2",
+      "text": "Not a warning sign"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "NIMH lists saying goodbye, giving away important items and talking about great guilt or shame as warning signs.",
+   "rationale_by_option": {
+    "r1": "Saying goodbye is a warning sign.",
+    "r2": "Giving away important items is a warning sign.",
+    "r3": "Using a walker is not a warning sign.",
+    "r4": "Talking about great guilt or shame is a warning sign."
+   },
+   "teaching_point": "Know the warning signs of suicide.",
+   "references": [
+    {
+     "source": "NIMH, Warning Signs of Suicide (National Institute of Mental Health; revised 2025)",
+     "detail": "Warning signs: talking about wanting to die, feeling hopeless or trapped or being a burden, making a plan, withdrawing, saying goodbye, giving away important items, using drugs or alcohol more often, extreme mood swings; call or text 988",
+     "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-041-3",
+   "exam": "PN",
+   "case_id": "PN-CS-041",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide warning signs on a medical unit",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "text": "The screening result is {s1} because the client {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "an acute positive screen"
+      },
+      {
+       "id": "a2",
+       "text": "a negative screen"
+      },
+      {
+       "id": "a3",
+       "text": "a non-acute positive screen"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "is having thoughts of killing themselves right now"
+      },
+      {
+       "id": "b2",
+       "text": "ate most of breakfast"
+      },
+      {
+       "id": "b3",
+       "text": "uses a walker"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "A yes to current thoughts of killing oneself makes the ASQ screen acute positive.",
+   "rationale_by_option": {
+    "a1": "Correct. On the ASQ, a yes to the question about thoughts of killing oneself right now makes the screen acute positive.",
+    "a2": "A yes answer makes the screen positive, not negative.",
+    "a3": "A non-acute positive screen is one with a no to the question about thoughts right now.",
+    "b1": "Correct. This answer makes the screen acute positive.",
+    "b2": "Eating is not part of the screening result.",
+    "b3": "Mobility is not part of the screening result."
+   },
+   "teaching_point": "Thoughts right now: acute positive.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, ASQ Toolkit (National Institute of Mental Health; form dated September 29, 2025)",
+     "detail": "The screening questions (question 5 asked only if any of questions 1-4 is yes); negative, non-acute positive and acute positive screens; next steps for each (brief suicide safety assessment; STAT safety and full mental health evaluation; client cannot leave until evaluated; keep in sight; remove dangerous objects; alert the clinician responsible for care)",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-041-4",
+   "exam": "PN",
+   "case_id": "PN-CS-041",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide warning signs on a medical unit",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The screen is acute positive. Which actions should be included in the plan of care?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Allow the client to walk off the unit alone to calm down"
+     },
+     {
+      "id": "o2",
+      "text": "Wait for the next shift to report the screening result"
+     },
+     {
+      "id": "o3",
+      "text": "Alert the clinician responsible for the client's care"
+     },
+     {
+      "id": "o4",
+      "text": "Make sure the client stays on the unit until the safety check is done"
+     },
+     {
+      "id": "o5",
+      "text": "Keep the client in sight"
+     },
+     {
+      "id": "o6",
+      "text": "Remove dangerous objects from the room if possible"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "After an acute positive screen: keep the client in sight, remove dangerous objects, do not let the client leave and alert the responsible clinician.",
+   "rationale_by_option": {
+    "o1": "The client must stay in sight and cannot leave until evaluated.",
+    "o2": "An acute positive screen needs an urgent evaluation, not a delay.",
+    "o3": "Correct. The ASQ says to alert the clinician responsible for the patient's care.",
+    "o4": "Correct. The ASQ says the patient cannot leave until evaluated for safety.",
+    "o5": "Correct. The ASQ says to keep the patient in sight after an acute positive screen.",
+    "o6": "Correct. The ASQ says to remove dangerous objects from the room if possible."
+   },
+   "teaching_point": "Acute positive: in sight, objects out, alert the clinician.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, ASQ Toolkit (National Institute of Mental Health; form dated September 29, 2025)",
+     "detail": "The screening questions (question 5 asked only if any of questions 1-4 is yes); negative, non-acute positive and acute positive screens; next steps for each (brief suicide safety assessment; STAT safety and full mental health evaluation; client cannot leave until evaluated; keep in sight; remove dangerous objects; alert the clinician responsible for care)",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-041-5",
+   "exam": "PN",
+   "case_id": "PN-CS-041",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Suicide warning signs on a medical unit",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The RN asks the LPN/VN to stay with the client while the evaluation is arranged. Which action should the LPN/VN take?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Stay where the client is in sight and remove dangerous objects"
+     },
+     {
+      "id": "o2",
+      "text": "Tell the client that everyone feels this way at times"
+     },
+     {
+      "id": "o3",
+      "text": "Promise to keep the client's statements a secret from staff"
+     },
+     {
+      "id": "o4",
+      "text": "Leave the room so the client can rest without being watched by staff"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Keep a client with an acute positive screen in sight and remove dangerous objects.",
+   "rationale_by_option": {
+    "o1": "Correct. The ASQ says to keep the patient in sight and remove dangerous objects after an acute positive screen.",
+    "o2": "This dismisses the client's feelings and does not keep the client safe.",
+    "o3": "Safety information is shared with the care team, not kept secret.",
+    "o4": "The client should stay in sight of staff."
+   },
+   "teaching_point": "Stay in sight; remove hazards.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, ASQ Toolkit (National Institute of Mental Health; form dated September 29, 2025)",
+     "detail": "The screening questions (question 5 asked only if any of questions 1-4 is yes); negative, non-acute positive and acute positive screens; next steps for each (brief suicide safety assessment; STAT safety and full mental health evaluation; client cannot leave until evaluated; keep in sight; remove dangerous objects; alert the clinician responsible for care)",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-041-6",
+   "exam": "PN",
+   "case_id": "PN-CS-041",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Suicide warning signs on a medical unit",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1015. For each finding, select whether it shows the plan was carried out or still needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Client remains in sight of staff"
+     },
+     {
+      "id": "r2",
+      "text": "Razor and belt removed from the room"
+     },
+     {
+      "id": "r3",
+      "text": "Mental health evaluation arranged"
+     },
+     {
+      "id": "r4",
+      "text": "Client says they do not want to talk to anyone"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Plan carried out"
+     },
+     {
+      "id": "c2",
+      "text": "Still needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Safety steps are in place, but the client still needs the full evaluation.",
+   "rationale_by_option": {
+    "r1": "Plan carried out. The client is kept in sight.",
+    "r2": "Plan carried out. Dangerous objects were removed.",
+    "r3": "Plan carried out. An urgent evaluation is the next step after an acute positive screen.",
+    "r4": "Still needs follow-up. The client still needs the safety evaluation, so this is reported to the RN."
+   },
+   "teaching_point": "Safety steps done; evaluation still needed.",
+   "references": [
+    {
+     "source": "NIMH, Ask Suicide-Screening Questions (ASQ) screening tool, ASQ Toolkit (National Institute of Mental Health; form dated September 29, 2025)",
+     "detail": "The screening questions (question 5 asked only if any of questions 1-4 is yes); negative, non-acute positive and acute positive screens; next steps for each (brief suicide safety assessment; STAT safety and full mental health evaluation; client cannot leave until evaluated; keep in sight; remove dangerous objects; alert the clinician responsible for care)",
+     "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-042-1",
+   "exam": "PN",
+   "case_id": "PN-CS-042",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal after surgery",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 0700. Highlight the findings that require follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0700:"
+     },
+     {
+      "id": "h1",
+      "text": "Restless and anxious."
+     },
+     {
+      "id": "h2",
+      "text": "Could not sleep."
+     },
+     {
+      "id": "h3",
+      "text": "Hands tremble."
+     },
+     {
+      "id": "h4",
+      "text": "Skin sweaty."
+     },
+     {
+      "id": "h5",
+      "text": "Says there are bugs crawling on the wall."
+     },
+     {
+      "id": "h6",
+      "text": "Incision clean and dry."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Anxiety, restlessness, insomnia, tremor, diaphoresis and visual hallucinations of insects are signs of alcohol withdrawal.",
+   "rationale_by_option": {
+    "h1": "Correct. Anxiety and restlessness are early signs of withdrawal.",
+    "h2": "Correct. Insomnia is an early sign of withdrawal.",
+    "h3": "Correct. Tremor is a sign of withdrawal.",
+    "h4": "Correct. Diaphoresis is a sign of withdrawal.",
+    "h5": "Correct. Withdrawal hallucinations are typically visual and commonly involve seeing insects or animals.",
+    "h6": "A clean, dry incision is an expected finding."
+   },
+   "teaching_point": "Alcohol withdrawal: anxiety, restlessness, insomnia, tremor, sweating, and visual hallucinations such as insects.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-042-2",
+   "exam": "PN",
+   "case_id": "PN-CS-042",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal after surgery",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is a sign of alcohol withdrawal or an expected postoperative finding.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Rise in pulse since the evening before"
+     },
+     {
+      "id": "r2",
+      "text": "Clean, dry incision"
+     },
+     {
+      "id": "r3",
+      "text": "Rise in systolic blood pressure"
+     },
+     {
+      "id": "r4",
+      "text": "Sweaty skin"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of alcohol withdrawal"
+     },
+     {
+      "id": "c2",
+      "text": "Expected postoperative finding"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Tachycardia, systolic hypertension and sweating are physical signs of alcohol withdrawal.",
+   "rationale_by_option": {
+    "r1": "Sinus tachycardia is a physical sign of withdrawal.",
+    "r2": "A clean, dry incision is expected.",
+    "r3": "Systolic hypertension is a physical sign of withdrawal.",
+    "r4": "Diaphoresis is a sign of withdrawal."
+   },
+   "teaching_point": "Know the physical signs of withdrawal.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-042-3",
+   "exam": "PN",
+   "case_id": "PN-CS-042",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal after surgery",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "alcohol withdrawal"
+      },
+      {
+       "id": "a2",
+       "text": "an incision infection"
+      },
+      {
+       "id": "a3",
+       "text": "expected postoperative pain"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "tremor, sweating, a fast pulse and seeing bugs after daily drinking stopped"
+      },
+      {
+       "id": "b2",
+       "text": "a clean, dry incision"
+      },
+      {
+       "id": "b3",
+       "text": "resting in bed"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Tremor, sweating, tachycardia and visual hallucinations after daily drinking stops point to alcohol withdrawal.",
+   "rationale_by_option": {
+    "a1": "Correct. Daily drinking that stopped 2 days ago with tremor, sweating, tachycardia and visual hallucinations points to withdrawal.",
+    "a2": "The incision is clean and dry.",
+    "a3": "Pain does not explain tremor and hallucinations.",
+    "b1": "Correct. These are signs of alcohol withdrawal.",
+    "b2": "The incision looks as expected.",
+    "b3": "Resting does not point to the problem."
+   },
+   "teaching_point": "Daily drinking stopped plus tremor and hallucinations: withdrawal.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-042-4",
+   "exam": "PN",
+   "case_id": "PN-CS-042",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal after surgery",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, select whether it is indicated or contraindicated now.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Report the withdrawal signs to the RN and provider"
+     },
+     {
+      "id": "r2",
+      "text": "Give the prescribed benzodiazepine as ordered"
+     },
+     {
+      "id": "r3",
+      "text": "Let the client walk to the bathroom alone"
+     },
+     {
+      "id": "r4",
+      "text": "Tell the client the bugs are real to calm them"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Report withdrawal signs, give the prescribed benzodiazepine and keep fall precautions.",
+   "rationale_by_option": {
+    "r1": "Indicated. Nurses watch for withdrawal signs in clients treated for other problems and notify the provider.",
+    "r2": "Indicated. Benzodiazepines treat agitation and help prevent progression to seizures, hallucinations or delirium tremens.",
+    "r3": "Contraindicated. The orders call for fall precautions, and the client is restless with a tremor.",
+    "r4": "Contraindicated. Agreeing that hallucinations are real does not help the client and is not a source-supported action."
+   },
+   "teaching_point": "Report, medicate as ordered, prevent falls.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-042-5",
+   "exam": "PN",
+   "case_id": "PN-CS-042",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Alcohol withdrawal after surgery",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which action should the LPN/VN take first?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Take the client for a walk in the hallway"
+     },
+     {
+      "id": "o2",
+      "text": "Explain to the spouse that drinking is a poor choice"
+     },
+     {
+      "id": "o3",
+      "text": "Report the withdrawal signs and vital signs to the RN"
+     },
+     {
+      "id": "o4",
+      "text": "Record the hallucinations and check on the client again later"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Report signs of alcohol withdrawal promptly so treatment can begin.",
+   "rationale_by_option": {
+    "o1": "Walking alone raises fall risk; the client is restless and tremulous.",
+    "o2": "Judging the family does not address the client's condition.",
+    "o3": "Correct. Withdrawal can progress to seizures and delirium tremens, so the signs are reported so treatment can start.",
+    "o4": "Waiting delays treatment for withdrawal."
+   },
+   "teaching_point": "Report withdrawal signs now.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-042-6",
+   "exam": "PN",
+   "case_id": "PN-CS-042",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal after surgery",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 0815. Which 2 findings show the treatment is helping?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Could not sleep overnight"
+     },
+     {
+      "id": "o2",
+      "text": "Tremor less"
+     },
+     {
+      "id": "o3",
+      "text": "Bugs seen on the wall at 0700"
+     },
+     {
+      "id": "o4",
+      "text": "Still sweaty"
+     },
+     {
+      "id": "o5",
+      "text": "Spouse reports daily drinking"
+     },
+     {
+      "id": "o6",
+      "text": "Client resting quietly"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Less restlessness and less tremor show the client is responding to treatment.",
+   "rationale_by_option": {
+    "o1": "This is an earlier finding.",
+    "o2": "Correct. Less tremor shows improvement.",
+    "o3": "This is an earlier finding.",
+    "o4": "Ongoing sweating is a sign that still needs monitoring.",
+    "o5": "This is history, not a response to treatment.",
+    "o6": "Correct. Less restlessness shows improvement."
+   },
+   "teaching_point": "Compare signs before and after treatment.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-043-1",
+   "exam": "PN",
+   "case_id": "PN-CS-043",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Signs of lithium toxicity",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1100. Highlight the findings that require follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Medication List",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1100:"
+     },
+     {
+      "id": "h1",
+      "text": "Vomiting and diarrhea for 2 days."
+     },
+     {
+      "id": "h2",
+      "text": "Coarse tremor of the hands."
+     },
+     {
+      "id": "h3",
+      "text": "Drowsy."
+     },
+     {
+      "id": "h4",
+      "text": "Legs feel weak."
+     },
+     {
+      "id": "h5",
+      "text": "Started taking ibuprofen."
+     },
+     {
+      "id": "h6",
+      "text": "Wearing a new jacket."
+     },
+     {
+      "id": "h7",
+      "text": "Keeps regular appointments."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Vomiting, diarrhea, tremor, drowsiness and muscle weakness are signs of lithium toxicity. NSAIDs such as ibuprofen can raise lithium levels.",
+   "rationale_by_option": {
+    "h1": "Correct. Vomiting and diarrhea are signs of lithium toxicity and can also lead to dehydration.",
+    "h2": "Correct. Coarse hand tremor is a sign of rising lithium levels.",
+    "h3": "Correct. Drowsiness is a sign of lithium toxicity.",
+    "h4": "Correct. Muscle weakness is a sign of lithium toxicity.",
+    "h5": "Correct. NSAIDs may increase lithium serum concentrations.",
+    "h6": "Clothing is not a concern.",
+    "h7": "Keeping appointments is a positive finding."
+   },
+   "teaching_point": "Report signs of lithium toxicity, and watch for illness, dehydration and new drugs that raise lithium levels.",
+   "references": [
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "item_id": "PN-CS-043-2",
+   "exam": "PN",
+   "case_id": "PN-CS-043",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Signs of lithium toxicity",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each item, select whether it is a sign of lithium toxicity or a factor that can raise lithium levels.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Medication List",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Drowsiness"
+     },
+     {
+      "id": "r2",
+      "text": "New ibuprofen use"
+     },
+     {
+      "id": "r3",
+      "text": "Muscle weakness"
+     },
+     {
+      "id": "r4",
+      "text": "New diuretic use"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of lithium toxicity"
+     },
+     {
+      "id": "c2",
+      "text": "Factor that can raise lithium levels"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Separate signs of toxicity from factors, such as NSAIDs and diuretics, that can raise lithium levels.",
+   "rationale_by_option": {
+    "r1": "The label lists drowsiness as a sign of toxicity.",
+    "r2": "The label says NSAIDs may increase lithium serum concentrations.",
+    "r3": "Muscle weakness is a sign of toxicity.",
+    "r4": "The label says diuretic-induced sodium loss may reduce lithium clearance and increase serum lithium concentrations."
+   },
+   "teaching_point": "Signs vs. causes of high lithium.",
+   "references": [
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "item_id": "PN-CS-043-3",
+   "exam": "PN",
+   "case_id": "PN-CS-043",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Signs of lithium toxicity",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Medication List",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "lithium toxicity"
+      },
+      {
+       "id": "a2",
+       "text": "a manic episode"
+      },
+      {
+       "id": "a3",
+       "text": "an allergic reaction"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "coarse tremor, drowsiness and weakness after vomiting, diarrhea and new ibuprofen"
+      },
+      {
+       "id": "b2",
+       "text": "keeping regular appointments"
+      },
+      {
+       "id": "b3",
+       "text": "a new jacket"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Tremor, drowsiness and weakness after fluid loss and a new NSAID point to lithium toxicity.",
+   "rationale_by_option": {
+    "a1": "Correct. These are signs of lithium toxicity, and fluid loss and an NSAID can raise lithium levels.",
+    "a2": "Drowsiness and weakness are not signs of mania.",
+    "a3": "No rash, swelling or breathing problem is described.",
+    "b1": "Correct. These findings fit lithium toxicity.",
+    "b2": "Keeping appointments is not evidence of the problem.",
+    "b3": "Clothing is not evidence of the problem."
+   },
+   "teaching_point": "Fluid loss plus NSAID plus symptoms: think toxicity.",
+   "references": [
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "item_id": "PN-CS-043-4",
+   "exam": "PN",
+   "case_id": "PN-CS-043",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Signs of lithium toxicity",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, select whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Report the signs of toxicity to the provider now"
+     },
+     {
+      "id": "r2",
+      "text": "Tell the client to take an extra lithium dose tonight"
+     },
+     {
+      "id": "r3",
+      "text": "Reinforce keeping a normal diet with salt and staying hydrated"
+     },
+     {
+      "id": "r4",
+      "text": "Tell the client to keep taking ibuprofen for headaches"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Report signs of toxicity; teach a normal salt intake, good hydration and checking before taking NSAIDs.",
+   "rationale_by_option": {
+    "r1": "Indicated. Signs of toxicity are reported to the provider.",
+    "r2": "Contraindicated. With signs of toxicity, the label tells patients to stop lithium and contact the provider.",
+    "r3": "Indicated. The label says to educate patients on a normal diet with salt and staying hydrated.",
+    "r4": "Contraindicated. NSAIDs may increase lithium serum concentrations."
+   },
+   "teaching_point": "Report; salt and fluids steady; no NSAIDs on your own.",
+   "references": [
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "item_id": "PN-CS-043-5",
+   "exam": "PN",
+   "case_id": "PN-CS-043",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PT",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Signs of lithium toxicity",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which action should the LPN/VN take first?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give the client a dose of lithium from the clinic supply"
+     },
+     {
+      "id": "o2",
+      "text": "Reinforce teaching about bipolar disorder and schedule a routine visit"
+     },
+     {
+      "id": "o3",
+      "text": "Tell the client to drink extra water at home and return next month"
+     },
+     {
+      "id": "o4",
+      "text": "Report the signs of lithium toxicity to the provider now"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Report signs of lithium toxicity to the provider right away.",
+   "rationale_by_option": {
+    "o1": "More lithium could make toxicity worse.",
+    "o2": "Teaching does not replace reporting signs of toxicity.",
+    "o3": "Signs of toxicity need evaluation today, not next month.",
+    "o4": "Correct. Signs of toxicity are reported to the provider so the client can be evaluated now."
+   },
+   "teaching_point": "Lithium toxicity signs: report now.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    },
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "item_id": "PN-CS-043-6",
+   "exam": "PN",
+   "case_id": "PN-CS-043",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Signs of lithium toxicity",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces the provider's teaching. Which 2 statements by the client show understanding?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Shaking hands and drowsiness are normal on lithium"
+     },
+     {
+      "id": "o2",
+      "text": "I won't change the amount of salt in my diet"
+     },
+     {
+      "id": "o3",
+      "text": "I'll check with my provider before taking ibuprofen again"
+     },
+     {
+      "id": "o4",
+      "text": "I'll take an extra dose if I miss my blood test"
+     },
+     {
+      "id": "o5",
+      "text": "I can skip my blood tests if I feel fine"
+     },
+     {
+      "id": "o6",
+      "text": "If I get diarrhea again, I'll cut back on fluids"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Clients on lithium keep a steady salt intake, stay hydrated, keep blood tests and check before taking NSAIDs.",
+   "rationale_by_option": {
+    "o1": "These are signs of toxicity to report.",
+    "o2": "Correct. The Medication Guide says not to change the amount of salt in the diet.",
+    "o3": "Correct. NSAIDs may raise lithium levels.",
+    "o4": "Extra doses are not taken; dosing follows the prescription.",
+    "o5": "Regular blood tests measure lithium levels and are kept up.",
+    "o6": "Dehydration can affect lithium levels; patients are taught to stay hydrated."
+   },
+   "teaching_point": "Steady salt, fluids and blood tests.",
+   "references": [
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "item_id": "PN-CS-044-1",
+   "exam": "PN",
+   "case_id": "PN-CS-044",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fever and rigidity on a new antipsychotic",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1400. Highlight the findings that require immediate follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1400:"
+     },
+     {
+      "id": "h1",
+      "text": "Confused, which is new since yesterday."
+     },
+     {
+      "id": "h2",
+      "text": "Agitated, which is new since yesterday."
+     },
+     {
+      "id": "h3",
+      "text": "Arms and legs are very stiff."
+     },
+     {
+      "id": "h4",
+      "text": "Skin hot to touch."
+     },
+     {
+      "id": "h5",
+      "text": "Drinking fluids when offered."
+     },
+     {
+      "id": "h6",
+      "text": "Attends group therapy daily."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Increased temperature, severe muscle rigidity, confusion and agitation are signs of neuroleptic malignant syndrome.",
+   "rationale_by_option": {
+    "h1": "Correct. Confusion is a sign of neuroleptic malignant syndrome.",
+    "h2": "Correct. Agitation is a sign of neuroleptic malignant syndrome.",
+    "h3": "Correct. Severe muscle rigidity is a sign of neuroleptic malignant syndrome.",
+    "h4": "Correct. Increased temperature is a sign of neuroleptic malignant syndrome.",
+    "h5": "Taking fluids is not a concern.",
+    "h6": "Attending groups is not a concern."
+   },
+   "teaching_point": "Neuroleptic malignant syndrome: increased temperature, severe muscle rigidity, confusion and agitation.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.6 Antipsychotics",
+     "detail": "Neuroleptic malignant syndrome (increased temperature, severe muscle rigidity, confusion, agitation, elevated creatine phosphokinase, myoglobinuria, acute renal failure; stop the antipsychotic immediately; dantrolene and bromocriptine; hydration, cooling and close monitoring of vital signs and electrolytes); acute dystonia; clozapine agranulocytosis (ANC monitoring; report fever or sore throat immediately)",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-044-2",
+   "exam": "PN",
+   "case_id": "PN-CS-044",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fever and rigidity on a new antipsychotic",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is a sign of neuroleptic malignant syndrome or an anticholinergic effect of an antipsychotic.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Severe muscle rigidity"
+     },
+     {
+      "id": "r2",
+      "text": "Dry mouth"
+     },
+     {
+      "id": "r3",
+      "text": "Increased temperature"
+     },
+     {
+      "id": "r4",
+      "text": "Constipation"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Neuroleptic malignant syndrome"
+     },
+     {
+      "id": "c2",
+      "text": "Anticholinergic effect"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Rigidity and fever point to neuroleptic malignant syndrome; dry mouth and constipation are anticholinergic effects.",
+   "rationale_by_option": {
+    "r1": "Severe muscle rigidity is a sign of neuroleptic malignant syndrome.",
+    "r2": "Dry mouth is an anticholinergic effect.",
+    "r3": "Increased temperature is a sign of neuroleptic malignant syndrome.",
+    "r4": "Constipation is an anticholinergic effect."
+   },
+   "teaching_point": "Know which effects are emergencies.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.6 Antipsychotics",
+     "detail": "Neuroleptic malignant syndrome (increased temperature, severe muscle rigidity, confusion, agitation, elevated creatine phosphokinase, myoglobinuria, acute renal failure; stop the antipsychotic immediately; dantrolene and bromocriptine; hydration, cooling and close monitoring of vital signs and electrolytes); acute dystonia; clozapine agranulocytosis (ANC monitoring; report fever or sore throat immediately)",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-044-3",
+   "exam": "PN",
+   "case_id": "PN-CS-044",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fever and rigidity on a new antipsychotic",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "neuroleptic malignant syndrome"
+      },
+      {
+       "id": "a2",
+       "text": "tardive dyskinesia"
+      },
+      {
+       "id": "a3",
+       "text": "anticholinergic effects"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "fever, severe rigidity, new confusion and agitation after starting an antipsychotic"
+      },
+      {
+       "id": "b2",
+       "text": "drinking fluids when offered"
+      },
+      {
+       "id": "b3",
+       "text": "attending group therapy"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Fever, severe rigidity, confusion and agitation on an antipsychotic point to neuroleptic malignant syndrome.",
+   "rationale_by_option": {
+    "a1": "Correct. These are signs of neuroleptic malignant syndrome.",
+    "a2": "Tardive dyskinesia shows as lip smacking, grimacing and twitching, not fever and rigidity.",
+    "a3": "Anticholinergic effects are dry mouth, constipation, blurred vision and urinary retention.",
+    "b1": "Correct. These findings fit neuroleptic malignant syndrome.",
+    "b2": "Taking fluids is not evidence of the problem.",
+    "b3": "Group attendance is not evidence of the problem."
+   },
+   "teaching_point": "Fever plus rigidity on an antipsychotic: think NMS.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.6 Antipsychotics",
+     "detail": "Neuroleptic malignant syndrome (increased temperature, severe muscle rigidity, confusion, agitation, elevated creatine phosphokinase, myoglobinuria, acute renal failure; stop the antipsychotic immediately; dantrolene and bromocriptine; hydration, cooling and close monitoring of vital signs and electrolytes); acute dystonia; clozapine agranulocytosis (ANC monitoring; report fever or sore throat immediately)",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-044-4",
+   "exam": "PN",
+   "case_id": "PN-CS-044",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fever and rigidity on a new antipsychotic",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which actions should be included in the plan of care?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Monitor vital signs closely"
+     },
+     {
+      "id": "o2",
+      "text": "Hold the next antipsychotic dose until the provider is reached"
+     },
+     {
+      "id": "o3",
+      "text": "Report the findings to the RN and provider immediately"
+     },
+     {
+      "id": "o4",
+      "text": "Give the next antipsychotic dose on time"
+     },
+     {
+      "id": "o5",
+      "text": "Give fluids as prescribed"
+     },
+     {
+      "id": "o6",
+      "text": "Cover the client with extra blankets"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "With signs of neuroleptic malignant syndrome, report immediately, do not give the antipsychotic, and support hydration, cooling and close monitoring as prescribed.",
+   "rationale_by_option": {
+    "o1": "Correct. Close monitoring of vital signs is part of nursing care.",
+    "o2": "Correct. The antipsychotic should be discontinued immediately when signs occur; the LPN/VN does not give the next dose while the provider is reached.",
+    "o3": "Correct. Neuroleptic malignant syndrome is an emergency that the provider must treat.",
+    "o4": "The antipsychotic should be discontinued when signs occur.",
+    "o5": "Correct. Hydration is part of nursing care for neuroleptic malignant syndrome.",
+    "o6": "Cooling, not warming, is part of care."
+   },
+   "teaching_point": "Report, hold the drug, hydrate, cool, monitor.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.6 Antipsychotics",
+     "detail": "Neuroleptic malignant syndrome (increased temperature, severe muscle rigidity, confusion, agitation, elevated creatine phosphokinase, myoglobinuria, acute renal failure; stop the antipsychotic immediately; dantrolene and bromocriptine; hydration, cooling and close monitoring of vital signs and electrolytes); acute dystonia; clozapine agranulocytosis (ANC monitoring; report fever or sore throat immediately)",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-044-5",
+   "exam": "PN",
+   "case_id": "PN-CS-044",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PT",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Fever and rigidity on a new antipsychotic",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which statement should the LPN/VN use when reporting to the RN?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The client may need a stronger dose of the antipsychotic"
+     },
+     {
+      "id": "o2",
+      "text": "Temperature 103.1, pulse 116, very stiff limbs and new confusion on a new antipsychotic"
+     },
+     {
+      "id": "o3",
+      "text": "The client attends groups and is drinking fluids when offered"
+     },
+     {
+      "id": "o4",
+      "text": "The client is a bit restless today and seems more tired than usual since starting the drug"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Report the specific signs and the medication involved.",
+   "rationale_by_option": {
+    "o1": "The antipsychotic is discontinued, not increased, when these signs occur.",
+    "o2": "Correct. The report gives the specific signs of neuroleptic malignant syndrome and the drug involved.",
+    "o3": "These findings do not report the problem.",
+    "o4": "This leaves out the fever and rigidity."
+   },
+   "teaching_point": "Give the facts that show the emergency.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.6 Antipsychotics",
+     "detail": "Neuroleptic malignant syndrome (increased temperature, severe muscle rigidity, confusion, agitation, elevated creatine phosphokinase, myoglobinuria, acute renal failure; stop the antipsychotic immediately; dantrolene and bromocriptine; hydration, cooling and close monitoring of vital signs and electrolytes); acute dystonia; clozapine agranulocytosis (ANC monitoring; report fever or sore throat immediately)",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-044-6",
+   "exam": "PN",
+   "case_id": "PN-CS-044",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fever and rigidity on a new antipsychotic",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1500. For each item, select whether it is done or still needs monitoring.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Provider notified"
+     },
+     {
+      "id": "r2",
+      "text": "Antipsychotic discontinued"
+     },
+     {
+      "id": "r3",
+      "text": "Client's confusion"
+     },
+     {
+      "id": "r4",
+      "text": "Cooling and fluids started as prescribed"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Done"
+     },
+     {
+      "id": "c2",
+      "text": "Still needs monitoring"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Treatment has started, but the client is still confused, so close monitoring continues.",
+   "rationale_by_option": {
+    "r1": "Done. The provider is at the bedside.",
+    "r2": "Done. The antipsychotic was discontinued.",
+    "r3": "Still needs monitoring. The client is still confused.",
+    "r4": "Done. Cooling and fluids are part of care."
+   },
+   "teaching_point": "Treatment started; keep monitoring.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.6 Antipsychotics",
+     "detail": "Neuroleptic malignant syndrome (increased temperature, severe muscle rigidity, confusion, agitation, elevated creatine phosphokinase, myoglobinuria, acute renal failure; stop the antipsychotic immediately; dantrolene and bromocriptine; hydration, cooling and close monitoring of vital signs and electrolytes); acute dystonia; clozapine agranulocytosis (ANC monitoring; report fever or sore throat immediately)",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-045-1",
+   "exam": "PN",
+   "case_id": "PN-CS-045",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Mania on an inpatient unit",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 2200. Highlight the findings that are signs of mania.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 2200:"
+     },
+     {
+      "id": "h1",
+      "text": "Slept little last night and is still awake."
+     },
+     {
+      "id": "h2",
+      "text": "Talks very fast about many topics."
+     },
+     {
+      "id": "h3",
+      "text": "Says they are the most talented artist in the world."
+     },
+     {
+      "id": "h4",
+      "text": "Leaves meals unfinished."
+     },
+     {
+      "id": "h5",
+      "text": "Interrupts other clients' conversations."
+     },
+     {
+      "id": "h6",
+      "text": "Wearing hospital socks."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Decreased need for sleep, pressured speech, grandiosity, loss of appetite and poor impulse control are signs of mania.",
+   "rationale_by_option": {
+    "h1": "Correct. A decreased need for sleep is a sign of mania.",
+    "h2": "Correct. Pressured speech about many topics is a sign of mania.",
+    "h3": "Correct. Feeling unusually important or talented is grandiosity.",
+    "h4": "Correct. Loss of appetite and forgetting to eat occur in mania.",
+    "h5": "Correct. Intrusive behavior reflects poor impulse control and judgment.",
+    "h6": "Hospital socks are not a sign of mania."
+   },
+   "teaching_point": "Mania: decreased need for sleep, pressured speech, grandiosity, poor appetite and poor impulse control.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-045-2",
+   "exam": "PN",
+   "case_id": "PN-CS-045",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Mania on an inpatient unit",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select the area of care it affects most.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Leaves meals unfinished"
+     },
+     {
+      "id": "r2",
+      "text": "Interrupts other clients"
+     },
+     {
+      "id": "r3",
+      "text": "Slept little last night"
+     },
+     {
+      "id": "r4",
+      "text": "Paces the hallway instead of eating"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Nutrition"
+     },
+     {
+      "id": "c2",
+      "text": "Safety and behavior"
+     },
+     {
+      "id": "c3",
+      "text": "Rest and sleep"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Mania affects nutrition, safety and behavior, and sleep.",
+   "rationale_by_option": {
+    "r1": "Clients with mania may forget to eat, which affects nutrition.",
+    "r2": "Intrusive behavior is addressed with limit setting to protect the client and others.",
+    "r3": "A decreased need for sleep affects rest.",
+    "r4": "Pacing instead of eating affects nutrition."
+   },
+   "teaching_point": "Sort the findings by need.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-045-3",
+   "exam": "PN",
+   "case_id": "PN-CS-045",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Mania on an inpatient unit",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The LPN/VN's priority is to {s1}, and the client is also at risk for {s2} because the client leaves meals unfinished.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "protect the client and others from harm"
+      },
+      {
+       "id": "a2",
+       "text": "teach about the illness tonight"
+      },
+      {
+       "id": "a3",
+       "text": "encourage group activities"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "poor intake and dehydration"
+      },
+      {
+       "id": "b2",
+       "text": "weight gain"
+      },
+      {
+       "id": "b3",
+       "text": "constipation"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "In mania, safety comes first, and poor intake is a risk.",
+   "rationale_by_option": {
+    "a1": "Correct. The source says the nurse's priority is to protect the client and others from harm.",
+    "a2": "Teaching is not the priority during acute mania.",
+    "a3": "More stimulation is not the priority in mania.",
+    "b1": "Correct. Clients with mania may forget to eat, and the plan ensures adequate food and fluid to prevent dehydration.",
+    "b2": "The client is eating little, not more.",
+    "b3": "Constipation is not the main risk described."
+   },
+   "teaching_point": "Safety first; then food and fluids.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-045-4",
+   "exam": "PN",
+   "case_id": "PN-CS-045",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Mania on an inpatient unit",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, select whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Provide a low-stimulation environment"
+     },
+     {
+      "id": "r2",
+      "text": "Offer high-calorie finger foods and drinks"
+     },
+     {
+      "id": "r3",
+      "text": "Use limit setting for intrusive behavior"
+     },
+     {
+      "id": "r4",
+      "text": "Encourage the client to join a loud group game"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Care in mania: low stimulation, finger foods and drinks, and limit setting.",
+   "rationale_by_option": {
+    "r1": "Indicated. A structured, low-stimulation environment is part of care.",
+    "r2": "Indicated. Frequent high-calorie, high-protein snacks, drinks and finger foods help a client who forgets to eat.",
+    "r3": "Indicated. Limit setting addresses risky or intrusive behavior.",
+    "r4": "Contraindicated. Excessive noise and stimulation are limited."
+   },
+   "teaching_point": "Calm, fed, limits.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-045-5",
+   "exam": "PN",
+   "case_id": "PN-CS-045",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Mania on an inpatient unit",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The client interrupts another client's conversation again. Which response by the LPN/VN is best?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Let's walk to the quiet room now and talk there briefly"
+     },
+     {
+      "id": "o2",
+      "text": "Why do you keep interrupting everyone tonight?"
+     },
+     {
+      "id": "o3",
+      "text": "You will lose all privileges if you do that one more time"
+     },
+     {
+      "id": "o4",
+      "text": "Please stay and keep talking with the group about your art"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Use short, calm limits and reduce stimulation in mania.",
+   "rationale_by_option": {
+    "o1": "Correct. A short, calm limit with a move to a low-stimulation area addresses the behavior and reduces stimulation.",
+    "o2": "Asking why invites a long argument and does not set a limit.",
+    "o3": "A threat is not a calm, firm limit.",
+    "o4": "This adds stimulation and allows the intrusive behavior to continue."
+   },
+   "teaching_point": "Short, calm limit; less stimulation.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-045-6",
+   "exam": "PN",
+   "case_id": "PN-CS-045",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Mania on an inpatient unit",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 0700. Which 2 findings show the plan is working?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Said they are the most talented artist"
+     },
+     {
+      "id": "o2",
+      "text": "Slept little the night before"
+     },
+     {
+      "id": "o3",
+      "text": "Still talks fast"
+     },
+     {
+      "id": "o4",
+      "text": "Paced the hallway at 2200"
+     },
+     {
+      "id": "o5",
+      "text": "Stopped interrupting others after limits were set"
+     },
+     {
+      "id": "o6",
+      "text": "Ate a sandwich and drank a smoothie"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Food and fluid intake and less intrusive behavior show the plan is working.",
+   "rationale_by_option": {
+    "o1": "This is an earlier finding.",
+    "o2": "This is an earlier finding.",
+    "o3": "Pressured speech continues and still needs monitoring.",
+    "o4": "This is an earlier finding.",
+    "o5": "Correct. Limit setting reduced intrusive behavior.",
+    "o6": "Correct. The client took in food and fluid."
+   },
+   "teaching_point": "Look for intake and behavior changes.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 8.4 Applying the Nursing Process to Bipolar Disorders",
+     "detail": "Assessment findings in mania; safety; a structured, low-stimulation environment; limit setting; a firm, calm approach with short statements; frequent high-calorie, high-protein snacks and finger foods; rest periods; monitoring weight, intake and hydration; lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-046-1",
+   "exam": "PN",
+   "case_id": "PN-CS-046",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Possible sepsis in a long-term care resident",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 0600. Highlight the findings that require follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0600:"
+     },
+     {
+      "id": "h1",
+      "text": "Newly confused; was oriented yesterday."
+     },
+     {
+      "id": "h2",
+      "text": "Breathing fast."
+     },
+     {
+      "id": "h3",
+      "text": "Skin warm and sweaty."
+     },
+     {
+      "id": "h4",
+      "text": "Urine dark and small in amount overnight."
+     },
+     {
+      "id": "h5",
+      "text": "Wearing glasses."
+     },
+     {
+      "id": "h6",
+      "text": "Eats breakfast in the dining room most days."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "A change in mental status, a high respiratory rate, warm sweaty skin and decreased urine output are signs of sepsis.",
+   "rationale_by_option": {
+    "h1": "Correct. Changes in mental status are a common sign of sepsis.",
+    "h2": "Correct. A high respiratory rate is a common sign of sepsis.",
+    "h3": "Correct. The skin may be warm and clammy or sweaty.",
+    "h4": "Correct. Decreased urine output signals poor kidney perfusion.",
+    "h5": "Wearing glasses is not a concern.",
+    "h6": "Eating in the dining room is not a concern."
+   },
+   "teaching_point": "Signs of sepsis include a change in mental status, fast breathing, a fast pulse, fever or low temperature, and decreased urine output.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-046-2",
+   "exam": "PN",
+   "case_id": "PN-CS-046",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Possible sepsis in a long-term care resident",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is a sign of sepsis.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Pulse 112"
+     },
+     {
+      "id": "r2",
+      "text": "Temperature 101.6 F"
+     },
+     {
+      "id": "r3",
+      "text": "Wearing glasses"
+     },
+     {
+      "id": "r4",
+      "text": "Respirations 26"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of sepsis"
+     },
+     {
+      "id": "c2",
+      "text": "Not a sign of sepsis"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Tachycardia, fever or low temperature and fast breathing are common signs of sepsis.",
+   "rationale_by_option": {
+    "r1": "Tachycardia is a common sign of sepsis.",
+    "r2": "Hyperthermia is a common sign of sepsis.",
+    "r3": "Glasses are not a sign of sepsis.",
+    "r4": "A high respiratory rate is a common sign of sepsis."
+   },
+   "teaching_point": "Know the vital sign changes of sepsis.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-046-3",
+   "exam": "PN",
+   "case_id": "PN-CS-046",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Possible sepsis in a long-term care resident",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The resident is most likely developing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "sepsis"
+      },
+      {
+       "id": "a2",
+       "text": "dementia"
+      },
+      {
+       "id": "a3",
+       "text": "dehydration from hot weather"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "new confusion, fever, a fast pulse and fast breathing with a known infection"
+      },
+      {
+       "id": "b2",
+       "text": "wearing glasses"
+      },
+      {
+       "id": "b3",
+       "text": "eating in the dining room"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Older adults are at high risk for sepsis, and minor infections such as urinary tract infections can spread quickly.",
+   "rationale_by_option": {
+    "a1": "Correct. An older adult with a urinary tract infection and these signs may be developing sepsis.",
+    "a2": "Dementia does not start overnight; this confusion is new.",
+    "a3": "Fever and fast breathing with a known infection point to sepsis.",
+    "b1": "Correct. These are signs of sepsis.",
+    "b2": "Glasses are not evidence of the problem.",
+    "b3": "Eating habits are not evidence of the problem."
+   },
+   "teaching_point": "Infection plus new confusion in an older adult: think sepsis.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-046-4",
+   "exam": "PN",
+   "case_id": "PN-CS-046",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Possible sepsis in a long-term care resident",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, select whether it is indicated or contraindicated now.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Report the change in condition to the RN and provider immediately"
+     },
+     {
+      "id": "r2",
+      "text": "Wait until the morning medication pass to recheck vital signs"
+     },
+     {
+      "id": "r3",
+      "text": "Record the urine color and amount"
+     },
+     {
+      "id": "r4",
+      "text": "Tell the family the confusion is expected with age"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Report a change in status immediately and record urine output.",
+   "rationale_by_option": {
+    "r1": "Indicated. Changes in status are reported immediately.",
+    "r2": "Contraindicated. Waiting delays care for possible sepsis.",
+    "r3": "Indicated. Decreased urine output signals poor kidney perfusion and is reported.",
+    "r4": "Contraindicated. New confusion in an older adult is screened for sepsis, not dismissed."
+   },
+   "teaching_point": "Report now; track urine.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-046-5",
+   "exam": "PN",
+   "case_id": "PN-CS-046",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Possible sepsis in a long-term care resident",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which statement should the LPN/VN use when reporting to the RN?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The resident wears glasses and usually eats breakfast in the dining room"
+     },
+     {
+      "id": "o2",
+      "text": "The resident is newly confused with a fever, fast pulse, fast breathing and less urine"
+     },
+     {
+      "id": "o3",
+      "text": "The resident is a little confused this morning, probably from waking up earlier than usual today"
+     },
+     {
+      "id": "o4",
+      "text": "The resident's urinary tract infection is being treated, so I will wait"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Report new confusion and vital sign changes in an older adult with an infection.",
+   "rationale_by_option": {
+    "o1": "These findings do not report the change.",
+    "o2": "Correct. The report gives the new confusion and the vital sign and urine changes that suggest sepsis.",
+    "o3": "This dismisses a new change in mental status.",
+    "o4": "Any older adult with a change in mental status should be screened for sepsis."
+   },
+   "teaching_point": "Report the specific changes.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-046-6",
+   "exam": "PN",
+   "case_id": "PN-CS-046",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Possible sepsis in a long-term care resident",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the documentation. For each entry, select whether it is objective or not objective.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Resident does not know where they are; oriented yesterday"
+     },
+     {
+      "id": "r2",
+      "text": "Resident is just being difficult this morning"
+     },
+     {
+      "id": "r3",
+      "text": "Respirations 26, pulse 112, temperature 101.6 F at 0600"
+     },
+     {
+      "id": "r4",
+      "text": "Resident seems sicker than usual"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Objective"
+     },
+     {
+      "id": "c2",
+      "text": "Not objective"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Document the specific findings and the change from baseline.",
+   "rationale_by_option": {
+    "r1": "Objective. It describes the finding and the change.",
+    "r2": "Not objective. It is a judgment, not a finding.",
+    "r3": "Objective. It records measured values with the time.",
+    "r4": "Not objective. It is vague and gives no finding."
+   },
+   "teaching_point": "Record findings, not judgments.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-047-1",
+   "exam": "PN",
+   "case_id": "PN-CS-047",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1300. Highlight the findings that are signs of an opioid overdose.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1300:"
+     },
+     {
+      "id": "h1",
+      "text": "Cannot be awakened by voice or touch."
+     },
+     {
+      "id": "h2",
+      "text": "Breathing slow and shallow."
+     },
+     {
+      "id": "h3",
+      "text": "Snoring noise."
+     },
+     {
+      "id": "h4",
+      "text": "Lips look blue."
+     },
+     {
+      "id": "h5",
+      "text": "Pupils small."
+     },
+     {
+      "id": "h6",
+      "text": "The kitchen is clean."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "CDC lists inability to awaken, slow or shallow breathing, a gurgling or snoring noise, discolored lips or nails and pinpoint pupils as signs of an overdose.",
+   "rationale_by_option": {
+    "h1": "Correct. Unconsciousness or inability to awaken is a sign of overdose.",
+    "h2": "Correct. Slow or shallow breathing is a sign of overdose.",
+    "h3": "Correct. A snoring noise from someone who cannot be awakened is a sign of overdose.",
+    "h4": "Correct. Discolored lips are a sign of overdose.",
+    "h5": "Correct. Pinpoint pupils are a sign of overdose.",
+    "h6": "A clean kitchen is not a sign."
+   },
+   "teaching_point": "Opioid overdose: cannot be awakened, slow or shallow breathing, snoring or gurgling, discolored lips or nails, pinpoint pupils.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-047-2",
+   "exam": "PN",
+   "case_id": "PN-CS-047",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it is a sign of an opioid overdose.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Pinpoint pupils"
+     },
+     {
+      "id": "r2",
+      "text": "Clean kitchen"
+     },
+     {
+      "id": "r3",
+      "text": "Slow, shallow breathing"
+     },
+     {
+      "id": "r4",
+      "text": "Blue lips"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of overdose"
+     },
+     {
+      "id": "c2",
+      "text": "Not a sign of overdose"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Know the signs of an opioid overdose.",
+   "rationale_by_option": {
+    "r1": "Pinpoint pupils are a sign of overdose.",
+    "r2": "A clean kitchen is not a sign.",
+    "r3": "Slow or shallow breathing is a sign of overdose.",
+    "r4": "Discolored lips are a sign of overdose."
+   },
+   "teaching_point": "Pupils, breathing, color, waking.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-047-3",
+   "exam": "PN",
+   "case_id": "PN-CS-047",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "an opioid overdose"
+      },
+      {
+       "id": "a2",
+       "text": "normal sleep after pain relief"
+      },
+      {
+       "id": "a3",
+       "text": "a seizure"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "extra pills, slow shallow breathing, small pupils and no response to touch"
+      },
+      {
+       "id": "b2",
+       "text": "a clean kitchen"
+      },
+      {
+       "id": "b3",
+       "text": "naloxone in the home"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Extra opioid doses with slow breathing, small pupils and no response point to an overdose.",
+   "rationale_by_option": {
+    "a1": "Correct. These are signs of an opioid overdose.",
+    "a2": "A person who is asleep can be awakened.",
+    "a3": "No shaking or jerking movements are described.",
+    "b1": "Correct. These findings point to an overdose.",
+    "b2": "The kitchen is not evidence of the problem.",
+    "b3": "Having naloxone does not show the problem."
+   },
+   "teaching_point": "Cannot wake, slow breathing, small pupils: overdose.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-047-4",
+   "exam": "PN",
+   "case_id": "PN-CS-047",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which actions should the LPN/VN take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give the prescribed naloxone"
+     },
+     {
+      "id": "o2",
+      "text": "Lay the client on their side"
+     },
+     {
+      "id": "o3",
+      "text": "Call 911"
+     },
+     {
+      "id": "o4",
+      "text": "Try to keep the client awake and breathing"
+     },
+     {
+      "id": "o5",
+      "text": "Give the client coffee to drink"
+     },
+     {
+      "id": "o6",
+      "text": "Leave to get the client's other medicines from the car"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "For a suspected overdose: call 911, give naloxone, keep the person breathing, lay them on their side and stay.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC says to give an overdose reversal medicine such as naloxone if available.",
+    "o2": "Correct. CDC says to lay the person on their side to prevent choking.",
+    "o3": "Correct. CDC says to call 911.",
+    "o4": "Correct. CDC says to try to keep the person awake and breathing.",
+    "o5": "Coffee is not one of the CDC steps; the steps are naloxone, 911, keeping the person breathing, laying them on their side and staying.",
+    "o6": "CDC says to stay with the person until help arrives."
+   },
+   "teaching_point": "Call, naloxone, side, stay.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-047-5",
+   "exam": "PN",
+   "case_id": "PN-CS-047",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "After calling 911 and giving naloxone, what should the LPN/VN do next?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Leave the home to meet the ambulance at the end of the street"
+     },
+     {
+      "id": "o2",
+      "text": "Give the client a second opioid dose to manage the back pain"
+     },
+     {
+      "id": "o3",
+      "text": "Have the spouse drive the client to the hospital"
+     },
+     {
+      "id": "o4",
+      "text": "Place the client on their side and stay until help arrives"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "After naloxone, keep the person on their side and stay until help arrives.",
+   "rationale_by_option": {
+    "o1": "CDC says to stay with the person.",
+    "o2": "More opioid would worsen the overdose.",
+    "o3": "CDC says to stay with the person until emergency assistance arrives.",
+    "o4": "Correct. CDC says to lay the person on their side and stay with them until emergency help arrives."
+   },
+   "teaching_point": "Side position; stay with the client.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-047-6",
+   "exam": "PN",
+   "case_id": "PN-CS-047",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose at a home visit",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1310. Which 2 findings show the client responded to naloxone?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Naloxone kept in the home"
+     },
+     {
+      "id": "o2",
+      "text": "Breathing faster"
+     },
+     {
+      "id": "o3",
+      "text": "Opens eyes to voice"
+     },
+     {
+      "id": "o4",
+      "text": "Took extra pills this morning"
+     },
+     {
+      "id": "o5",
+      "text": "Lips looked blue at 1300"
+     },
+     {
+      "id": "o6",
+      "text": "Pupils were small at 1300"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Waking to voice and faster breathing show a response to naloxone.",
+   "rationale_by_option": {
+    "o1": "This is not a response to treatment.",
+    "o2": "Correct. Faster breathing shows improvement.",
+    "o3": "Correct. Responding to voice shows improvement.",
+    "o4": "This is the cause, not a response.",
+    "o5": "This is an earlier finding.",
+    "o6": "This is an earlier finding."
+   },
+   "teaching_point": "Look for waking and breathing.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-048-1",
+   "exam": "PN",
+   "case_id": "PN-CS-048",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Stroke signs in a long-term care resident",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1030. Highlight the findings that are signs of a stroke.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1030:"
+     },
+     {
+      "id": "h1",
+      "text": "Speech is slurred."
+     },
+     {
+      "id": "h2",
+      "text": "Right side of the face droops."
+     },
+     {
+      "id": "h3",
+      "text": "Right arm is weak and drifts down."
+     },
+     {
+      "id": "h4",
+      "text": "Lost balance when trying to stand."
+     },
+     {
+      "id": "h5",
+      "text": "Wears hearing aids."
+     },
+     {
+      "id": "h6",
+      "text": "Ate all of breakfast."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Slurred speech, facial unevenness, arm weakness and sudden loss of balance are BEFAST signs of a stroke.",
+   "rationale_by_option": {
+    "h1": "Correct. Slurred speech is a stroke sign.",
+    "h2": "Correct. An uneven face is a stroke sign.",
+    "h3": "Correct. Weakness of one arm is a stroke sign.",
+    "h4": "Correct. A sudden loss of balance is a stroke sign.",
+    "h5": "Hearing aids are not a stroke sign.",
+    "h6": "Eating breakfast is not a stroke sign."
+   },
+   "teaching_point": "BEFAST: balance, eyes, face, arm, speech, time.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-048-2",
+   "exam": "PN",
+   "case_id": "PN-CS-048",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Stroke signs in a long-term care resident",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select the BEFAST sign it matches.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Lost balance when standing"
+     },
+     {
+      "id": "r2",
+      "text": "Face droops on one side"
+     },
+     {
+      "id": "r3",
+      "text": "Right arm drifts down"
+     },
+     {
+      "id": "r4",
+      "text": "Words are slurred"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Balance"
+     },
+     {
+      "id": "c2",
+      "text": "Face"
+     },
+     {
+      "id": "c3",
+      "text": "Arm"
+     },
+     {
+      "id": "c4",
+      "text": "Speech"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Match each finding to its BEFAST sign.",
+   "rationale_by_option": {
+    "r1": "A sudden loss of balance is the B in BEFAST.",
+    "r2": "An uneven face is the F in BEFAST.",
+    "r3": "A weak or numb arm is the A in BEFAST.",
+    "r4": "Slurred speech is the S in BEFAST."
+   },
+   "teaching_point": "Use BEFAST to check for stroke.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-048-3",
+   "exam": "PN",
+   "case_id": "PN-CS-048",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Stroke signs in a long-term care resident",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The resident is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "a stroke"
+      },
+      {
+       "id": "a2",
+       "text": "low blood sugar after a missed meal"
+      },
+      {
+       "id": "a3",
+       "text": "an ear problem from the hearing aids"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "sudden slurred speech, a facial droop and one-sided arm weakness"
+      },
+      {
+       "id": "b2",
+       "text": "eating all of breakfast"
+      },
+      {
+       "id": "b3",
+       "text": "wearing hearing aids"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Sudden one-sided weakness, a facial droop and slurred speech point to a stroke.",
+   "rationale_by_option": {
+    "a1": "Correct. Sudden one-sided face and arm weakness with slurred speech are stroke signs.",
+    "a2": "The resident ate all of breakfast, and the findings fit a stroke.",
+    "a3": "Hearing aids do not explain one-sided weakness.",
+    "b1": "Correct. These are BEFAST signs that started suddenly.",
+    "b2": "Eating breakfast is not evidence of the problem.",
+    "b3": "Hearing aids are not evidence of the problem."
+   },
+   "teaching_point": "Sudden one-sided signs: think stroke.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-048-4",
+   "exam": "PN",
+   "case_id": "PN-CS-048",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Stroke signs in a long-term care resident",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, select whether it is indicated or contraindicated now.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Medication List",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Call for help immediately"
+     },
+     {
+      "id": "r2",
+      "text": "Report the time the signs were first seen"
+     },
+     {
+      "id": "r3",
+      "text": "Give the scheduled oral medications now"
+     },
+     {
+      "id": "r4",
+      "text": "Help the resident walk to the bathroom alone"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Call for help immediately, report when the signs began, and remember that swallowing needs to be assessed after a stroke.",
+   "rationale_by_option": {
+    "r1": "Indicated. The T in BEFAST means it is time to call for assistance immediately.",
+    "r2": "Indicated. Stroke treatment depends on how much time has passed since the stroke began.",
+    "r3": "Contraindicated. The ability to swallow needs to be assessed after a stroke, and the resident has new slurred speech and a facial droop.",
+    "r4": "Contraindicated. The resident has lost balance and has one-sided weakness."
+   },
+   "teaching_point": "Call now; note the time; nothing by mouth.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-048-5",
+   "exam": "PN",
+   "case_id": "PN-CS-048",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Stroke signs in a long-term care resident",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which action should the LPN/VN take first?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Record the findings and tell the provider at the next visit"
+     },
+     {
+      "id": "o2",
+      "text": "Give the resident a glass of water to see if the speech improves"
+     },
+     {
+      "id": "o3",
+      "text": "Help the resident back to bed and check again in an hour"
+     },
+     {
+      "id": "o4",
+      "text": "Call for help and report the stroke signs to the RN immediately"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "With BEFAST signs, call for help immediately.",
+   "rationale_by_option": {
+    "o1": "Waiting for a routine visit delays treatment.",
+    "o2": "The ability to swallow needs to be assessed after a stroke.",
+    "o3": "Waiting an hour delays stroke treatment.",
+    "o4": "Correct. Time matters in stroke treatment, so the LPN/VN calls for assistance immediately."
+   },
+   "teaching_point": "Stroke signs: call now.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-CS-048-6",
+   "exam": "PN",
+   "case_id": "PN-CS-048",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Stroke signs in a long-term care resident",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reviews the Nurses' Notes at 1100. Which 2 actions show the stroke response was carried out correctly?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Ate all of breakfast at 0800"
+     },
+     {
+      "id": "o2",
+      "text": "Speech slurred at 1025"
+     },
+     {
+      "id": "o3",
+      "text": "Wears hearing aids"
+     },
+     {
+      "id": "o4",
+      "text": "Time first seen and time last seen normal reported to EMS"
+     },
+     {
+      "id": "o5",
+      "text": "Right arm drifted down at 1030"
+     },
+     {
+      "id": "o6",
+      "text": "Nothing given by mouth"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Reporting the timing and giving nothing by mouth show the response was carried out correctly.",
+   "rationale_by_option": {
+    "o1": "This is history, not an action.",
+    "o2": "This is a finding, not an action.",
+    "o3": "This is not an action.",
+    "o4": "Correct. Stroke treatment depends on timing, so the times are reported.",
+    "o5": "This is a finding, not an action.",
+    "o6": "Correct. The ability to swallow needs to be assessed after a stroke."
+   },
+   "teaching_point": "Time reported; nothing by mouth.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }
