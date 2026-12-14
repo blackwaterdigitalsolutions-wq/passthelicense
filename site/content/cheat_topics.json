@@ -1603,5 +1603,228 @@
         ["FC-PN-113", "A whole category: anything given by these routes."]
       ]]
     ]
+  },
+  "nclex-rn-infection-prevention": {
+    "exam": "nclex-rn",
+    "title": "Infection prevention and isolation",
+    "blurb": "Standard and Transmission-Based Precautions, which infections need which, PPE order, hand hygiene and sharps safety, from CDC and OSHA guidance.",
+    "figures": [
+      {"type": "table", "title": "Transmission-Based Precautions", "span": 2, "head": ["Precaution", "For", "Room and equipment", "Staff wear"], "rows": [
+        ["Contact", "Infections with a higher risk of contact spread", "Dedicated equipment, or clean and disinfect shared items", "Gown and gloves for any contact with the client or room"],
+        ["Droplet", "Germs spread by coughing, sneezing or talking", "Single room ideally", "Mask, put on when entering the room"],
+        ["Airborne", "Germs spread by the airborne route", "Airborne infection isolation room (AIIR)", "Fit-tested NIOSH-approved N95 or higher respirator"]
+      ], "cards": ["FC-RN-118", "FC-RN-119", "FC-RN-120", "FC-RN-121", "FC-RN-123"]},
+      {"type": "table", "title": "Which precautions (CDC Appendix A)", "head": ["Infection", "Precautions"], "rows": [
+        ["Pulmonary or laryngeal TB", "Airborne"],
+        ["Measles", "Airborne"],
+        ["Chickenpox", "Airborne plus Contact"],
+        ["Disseminated zoster", "Airborne plus Contact"]
+      ], "cards": ["FC-RN-122"]},
+      {"type": "table", "title": "PPE order (CDC)", "head": ["Step", "Putting on", "Taking off"], "rows": [
+        ["First", "Gown", "Gloves"],
+        ["Next", "Mask or respirator", "Goggles or face shield"],
+        ["Next", "Goggles or face shield", "Gown"],
+        ["Last", "Gloves", "Mask before leaving; respirator after leaving, door closed"]
+      ], "cards": ["FC-RN-131", "FC-RN-132"]},
+      {"type": "table", "title": "Hand hygiene (CDC)", "span": 2, "head": ["Method", "When", "How long"], "rows": [
+        ["Alcohol-based hand sanitizer", "Preferred in most clinical situations, unless hands are visibly soiled", "Rub all surfaces until dry, about 20 seconds"],
+        ["Soap and water", "Hands visibly soiled, before eating, after the restroom, caring for suspected or confirmed C. difficile or norovirus during an outbreak", "At least 15 seconds"]
+      ], "cards": ["FC-RN-128", "FC-RN-129"]}
+    ],
+    "sections": [
+      ["Standard Precautions", [
+        ["FC-RN-114", "Used for every client, whatever the diagnosis."],
+        ["FC-RN-115", "Hand hygiene, PPE, respiratory hygiene, placement, cleaning, laundry, safe injections."],
+        ["FC-RN-116", "Worn whenever exposure to infectious material is expected."],
+        ["FC-RN-117", "Contact, Droplet or Airborne, added on top of Standard Precautions."]
+      ]],
+      ["Isolation details", [
+        ["FC-RN-124", "Only when medically necessary; on Droplet the client wears a mask, on Airborne if possible."],
+        ["FC-RN-125", "Nursing homes: gown and gloves for high-contact care with wounds, indwelling devices or an MDRO, when Contact Precautions do not apply."],
+        ["FC-RN-126", "Dressing, bathing, transfers, toileting, linens, device and wound care."],
+        ["FC-RN-127", "None; residents still join group activities."],
+        ["FC-RN-130", "Before client contact or aseptic tasks; after body fluids, contact or glove removal."],
+        ["FC-RN-133", "Right after removing all PPE, and between steps if hands get contaminated."]
+      ]],
+      ["Sharps and exposure (OSHA)", [
+        ["FC-RN-134", "Not allowed unless no alternative is feasible or a specific medical or dental procedure requires it; then one-handed or by device."],
+        ["FC-RN-135", "Closable, puncture resistant, leakproof, labeled or color-coded."],
+        ["FC-RN-136", "Sharps containers, self-sheathing needles, needleless systems."],
+        ["FC-RN-137", "Change how a task is done, such as no two-handed recapping."],
+        ["FC-RN-138", "Eye, mouth, mucous membrane, broken skin or parenteral contact with blood or other potentially infectious material."]
+      ]]
+    ]
+  },
+  "nclex-rn-delegation-client-rights": {
+    "exam": "nclex-rn",
+    "title": "Delegation, restraints and client rights",
+    "blurb": "The five rights of delegation, restraint and seclusion rules, advance directives, consent and HIPAA basics.",
+    "figures": [
+      {"type": "table", "title": "Five rights of delegation (NCSBN/ANA)", "span": 2, "head": ["Right", "What it means"], "rows": [
+        ["Right task", "In the delegatee's job description or the facility's written policies"],
+        ["Right circumstance", "The client's condition is stable"],
+        ["Right person", "The delegatee has the skills and knowledge"],
+        ["Right directions and communication", "Specific instructions, two-way; no changes without consulting the nurse"],
+        ["Right supervision and evaluation", "The nurse monitors, follows up, evaluates and steps in if needed"]
+      ], "cards": ["FC-RN-159", "FC-RN-160", "FC-RN-161", "FC-RN-162", "FC-RN-163", "FC-RN-164"]},
+      {"type": "table", "title": "Delegation or assignment", "head": ["Term", "Meaning"], "rows": [
+        ["Delegation", "A nursing activity beyond the delegatee's traditional role"],
+        ["Assignment", "Routine care within scope, or routine assistive personnel functions"],
+        ["Never delegated", "Clinical reasoning, nursing judgment, critical decisions"],
+        ["Re-delegation", "Not allowed"]
+      ], "cards": ["FC-RN-152", "FC-RN-153", "FC-RN-165", "FC-RN-166"]},
+      {"type": "table", "title": "Restraint for violent or self-destructive behavior", "head": ["Rule", "Time"], "rows": [
+        ["Order renewal, adults 18 and older", "Every 4 hours"],
+        ["Order renewal, ages 9 to 17", "Every 2 hours"],
+        ["Order renewal, under 9", "Every 1 hour"],
+        ["All renewals together", "Up to 24 hours"],
+        ["Face-to-face evaluation", "Within 1 hour"]
+      ], "cards": ["FC-RN-145", "FC-RN-146"]},
+      {"type": "table", "title": "Advance directives and end-of-life orders", "span": 2, "head": ["Document", "What it does"], "rows": [
+        ["Living will", "Says how the client wants to be treated if unable to make emergency decisions"],
+        ["Durable power of attorney for health care", "Names the client's health care proxy"],
+        ["Health care proxy", "Makes health care decisions if the client cannot communicate them"],
+        ["Do-not-resuscitate order", "No CPR or other life support if breathing and heartbeat stop"],
+        ["POLST", "Medical orders professionals can act on immediately in an emergency"]
+      ], "cards": ["FC-RN-170", "FC-RN-171", "FC-RN-172", "FC-RN-173", "FC-RN-174"]}
+    ],
+    "sections": [
+      ["Delegation roles", [
+        ["FC-RN-154", "An APRN, an RN, or an LPN/VN where the state allows."],
+        ["FC-RN-155", "Competent, verbally accepts, and communicates with the nurse."],
+        ["FC-RN-156", "Anyone trained for a supportive role, whatever the title."],
+        ["FC-RN-158", "The nurse stays accountable for the client; the delegatee for doing the task right."]
+      ]],
+      ["Restraints and seclusion", [
+        ["FC-RN-139", "Anything that immobilizes or limits free movement of arms, legs, body or head."],
+        ["FC-RN-140", "A drug to manage behavior that is not standard treatment for the condition."],
+        ["FC-RN-141", "Involuntary confinement alone; only for violent or self-destructive behavior."],
+        ["FC-RN-142", "Only for immediate physical safety; stopped as soon as possible."],
+        ["FC-RN-143", "The least restrictive that works, after less restrictive measures failed."],
+        ["FC-RN-144", "By the responsible practitioner; never a standing or PRN order."],
+        ["FC-RN-147", "At policy intervals; restraint plus seclusion needs continuous monitoring."]
+      ]],
+      ["Client rights and privacy", [
+        ["FC-RN-168", "Written information on the right to refuse or make one; chart whether there is one."],
+        ["FC-RN-169", "Care cannot depend on whether the client has one."],
+        ["FC-RN-175", "Includes refusing; not a right to unneeded treatment."],
+        ["FC-RN-179", "Consent form in the chart before surgery, except in emergencies."],
+        ["FC-RN-180", "Identifiable health information held by a covered entity, in any form."],
+        ["FC-RN-181", "Only the PHI needed; does not apply to treatment requests by a provider."],
+        ["FC-RN-182", "Allowed for treatment, payment and operations; most other uses need authorization."]
+      ]]
+    ]
+  },
+  "nclex-pn-infection-prevention": {
+    "exam": "nclex-pn",
+    "title": "Infection prevention and isolation",
+    "blurb": "Standard and Transmission-Based Precautions, which infections need which, PPE order, hand hygiene and sharps safety, from CDC and OSHA guidance.",
+    "figures": [
+      {"type": "table", "title": "Transmission-Based Precautions", "span": 2, "head": ["Precaution", "For", "Room and equipment", "Staff wear"], "rows": [
+        ["Contact", "Infections with a higher risk of contact spread", "Dedicated equipment, or clean and disinfect shared items", "Gown and gloves for any contact with the client or room"],
+        ["Droplet", "Germs spread by coughing, sneezing or talking", "Single room ideally", "Mask, put on when entering the room"],
+        ["Airborne", "Germs spread by the airborne route", "Airborne infection isolation room (AIIR)", "Fit-tested NIOSH-approved N95 or higher respirator"]
+      ], "cards": ["FC-PN-118", "FC-PN-119", "FC-PN-120", "FC-PN-121", "FC-PN-123"]},
+      {"type": "table", "title": "Which precautions (CDC Appendix A)", "head": ["Infection", "Precautions"], "rows": [
+        ["Pulmonary or laryngeal TB", "Airborne"],
+        ["Measles", "Airborne"],
+        ["Chickenpox", "Airborne plus Contact"],
+        ["Disseminated zoster", "Airborne plus Contact"]
+      ], "cards": ["FC-PN-122"]},
+      {"type": "table", "title": "PPE order (CDC)", "head": ["Step", "Putting on", "Taking off"], "rows": [
+        ["First", "Gown", "Gloves"],
+        ["Next", "Mask or respirator", "Goggles or face shield"],
+        ["Next", "Goggles or face shield", "Gown"],
+        ["Last", "Gloves", "Mask before leaving; respirator after leaving, door closed"]
+      ], "cards": ["FC-PN-131", "FC-PN-132"]},
+      {"type": "table", "title": "Hand hygiene (CDC)", "span": 2, "head": ["Method", "When", "How long"], "rows": [
+        ["Alcohol-based hand sanitizer", "Preferred in most clinical situations, unless hands are visibly soiled", "Rub all surfaces until dry, about 20 seconds"],
+        ["Soap and water", "Hands visibly soiled, before eating, after the restroom, caring for suspected or confirmed C. difficile or norovirus during an outbreak", "At least 15 seconds"]
+      ], "cards": ["FC-PN-128", "FC-PN-129"]}
+    ],
+    "sections": [
+      ["Standard Precautions", [
+        ["FC-PN-114", "Used for every client, whatever the diagnosis."],
+        ["FC-PN-115", "Hand hygiene, PPE, respiratory hygiene, placement, cleaning, laundry, safe injections."],
+        ["FC-PN-116", "Worn whenever exposure to infectious material is expected."],
+        ["FC-PN-117", "Contact, Droplet or Airborne, added on top of Standard Precautions."]
+      ]],
+      ["Isolation details", [
+        ["FC-PN-124", "Only when medically necessary; on Droplet the client wears a mask, on Airborne if possible."],
+        ["FC-PN-125", "Nursing homes: gown and gloves for high-contact care with wounds, indwelling devices or an MDRO, when Contact Precautions do not apply."],
+        ["FC-PN-126", "Dressing, bathing, transfers, toileting, linens, device and wound care."],
+        ["FC-PN-127", "None; residents still join group activities."],
+        ["FC-PN-130", "Before client contact or aseptic tasks; after body fluids, contact or glove removal."],
+        ["FC-PN-133", "Right after removing all PPE, and between steps if hands get contaminated."]
+      ]],
+      ["Sharps and exposure (OSHA)", [
+        ["FC-PN-134", "Not allowed unless no alternative is feasible or a specific medical or dental procedure requires it; then one-handed or by device."],
+        ["FC-PN-135", "Closable, puncture resistant, leakproof, labeled or color-coded."],
+        ["FC-PN-136", "Sharps containers, self-sheathing needles, needleless systems."],
+        ["FC-PN-137", "Change how a task is done, such as no two-handed recapping."],
+        ["FC-PN-138", "Eye, mouth, mucous membrane, broken skin or parenteral contact with blood or other potentially infectious material."]
+      ]]
+    ]
+  },
+  "nclex-pn-delegation-client-rights": {
+    "exam": "nclex-pn",
+    "title": "Delegation, restraints and client rights",
+    "blurb": "The five rights of delegation, restraint and seclusion rules, advance directives, consent and HIPAA basics.",
+    "figures": [
+      {"type": "table", "title": "Five rights of delegation (NCSBN/ANA)", "span": 2, "head": ["Right", "What it means"], "rows": [
+        ["Right task", "In the delegatee's job description or the facility's written policies"],
+        ["Right circumstance", "The client's condition is stable"],
+        ["Right person", "The delegatee has the skills and knowledge"],
+        ["Right directions and communication", "Specific instructions, two-way; no changes without consulting the nurse"],
+        ["Right supervision and evaluation", "The nurse monitors, follows up, evaluates and steps in if needed"]
+      ], "cards": ["FC-PN-159", "FC-PN-160", "FC-PN-161", "FC-PN-162", "FC-PN-163", "FC-PN-164"]},
+      {"type": "table", "title": "Delegation or assignment", "head": ["Term", "Meaning"], "rows": [
+        ["Delegation", "A nursing activity beyond the delegatee's traditional role"],
+        ["Assignment", "Routine care within scope, or routine assistive personnel functions"],
+        ["Never delegated", "Clinical reasoning, nursing judgment, critical decisions"],
+        ["Re-delegation", "Not allowed"]
+      ], "cards": ["FC-PN-152", "FC-PN-153", "FC-PN-165", "FC-PN-166"]},
+      {"type": "table", "title": "Restraint for violent or self-destructive behavior", "head": ["Rule", "Time"], "rows": [
+        ["Order renewal, adults 18 and older", "Every 4 hours"],
+        ["Order renewal, ages 9 to 17", "Every 2 hours"],
+        ["Order renewal, under 9", "Every 1 hour"],
+        ["All renewals together", "Up to 24 hours"],
+        ["Face-to-face evaluation", "Within 1 hour"]
+      ], "cards": ["FC-PN-145", "FC-PN-146"]},
+      {"type": "table", "title": "Advance directives and end-of-life orders", "span": 2, "head": ["Document", "What it does"], "rows": [
+        ["Living will", "Says how the client wants to be treated if unable to make emergency decisions"],
+        ["Durable power of attorney for health care", "Names the client's health care proxy"],
+        ["Health care proxy", "Makes health care decisions if the client cannot communicate them"],
+        ["Do-not-resuscitate order", "No CPR or other life support if breathing and heartbeat stop"],
+        ["POLST", "Medical orders professionals can act on immediately in an emergency"]
+      ], "cards": ["FC-PN-171", "FC-PN-172", "FC-PN-173", "FC-PN-174", "FC-PN-175"]}
+    ],
+    "sections": [
+      ["Delegation roles", [
+        ["FC-PN-154", "An APRN, an RN, or an LPN/VN where the state allows."],
+        ["FC-PN-155", "Competent, verbally accepts, and communicates with the nurse."],
+        ["FC-PN-156", "Anyone trained for a supportive role, whatever the title."],
+        ["FC-PN-158", "The nurse stays accountable for the client; the delegatee for doing the task right."],
+        ["FC-PN-167", "Only where state rules allow, within the limits the state sets."]
+      ]],
+      ["Restraints and seclusion", [
+        ["FC-PN-139", "Anything that immobilizes or limits free movement of arms, legs, body or head."],
+        ["FC-PN-140", "A drug to manage behavior that is not standard treatment for the condition."],
+        ["FC-PN-141", "Involuntary confinement alone; only for violent or self-destructive behavior."],
+        ["FC-PN-142", "Only for immediate physical safety; stopped as soon as possible."],
+        ["FC-PN-143", "The least restrictive that works, after less restrictive measures failed."],
+        ["FC-PN-144", "By the responsible practitioner; never a standing or PRN order."],
+        ["FC-PN-147", "At policy intervals; restraint plus seclusion needs continuous monitoring."]
+      ]],
+      ["Client rights and privacy", [
+        ["FC-PN-169", "Written information on the right to refuse or make one; chart whether there is one."],
+        ["FC-PN-170", "Care cannot depend on whether the client has one."],
+        ["FC-PN-176", "Includes refusing; not a right to unneeded treatment."],
+        ["FC-PN-180", "Consent form in the chart before surgery, except in emergencies."],
+        ["FC-PN-181", "Identifiable health information held by a covered entity, in any form."],
+        ["FC-PN-182", "Only the PHI needed; does not apply to treatment requests by a provider."],
+        ["FC-PN-183", "Allowed for treatment, payment and operations; most other uses need authorization."]
+      ]]
+    ]
   }
 }

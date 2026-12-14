@@ -461,13 +461,13 @@ shared exam page (progress box, weak spots, side column):
 #### Cheat sheets (#1603)
 
 - Main sheets `nclex-rn` and `nclex-pn` live in `site/content/cheat_sheets.json`. The topic sheets live in
-  `site/content/cheat_topics.json`: `<exam>-lab-values`, `<exam>-acid-base-vitals-glucose` and
-  `<exam>-medications`.
-- The PN deck mirrors the RN deck card for card, so the PN sheets are the RN sheets with `FC-PN-` IDs. Keep the
-  two in step.
-- Every line restates a card, so a sheet can only cover what the decks cover. The topic sheets for delegation and
-  scope, isolation precautions, NGN item types, the clinical judgment steps and medication math wait for their
-  cards: flashcards 3 (#1601) and 4 (#1602). Medication math has no cards yet.
+  `site/content/cheat_topics.json`: `<exam>-lab-values`, `<exam>-acid-base-vitals-glucose`, `<exam>-medications`,
+  `<exam>-infection-prevention` and `<exam>-delegation-client-rights`.
+- The PN sheets match the RN sheets line for line, with each card ID matched by term. The PN deck has extra
+  PN-only cards (FC-PN-167, "LPN/VN delegation"), so PN IDs run ahead of RN IDs from there. The PN delegation
+  sheet adds that card. Keep the two in step.
+- Every line restates a card, so a sheet can only cover what the decks cover. The NGN item types and clinical
+  judgment steps sheets wait for flashcards 4 (#1602). Medication math has no cards yet.
 - NCLEX sheets carry the #1571 notices. The banner sits above the sheet on the web page and doesn't print. "Not
   clinical advice" and the trademark line sit in the printed footer.
 - While the exams are hidden, the sheets are hidden previews: noindex, off the hub and the sitemap, and linked only

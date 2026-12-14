@@ -22,7 +22,7 @@ const SHEETS = {
   'nclex-rn': ['nclex-rn-practice-test.html'],
   'nclex-pn': ['nclex-pn-practice-test.html'],
 };
-const PREVIEW_TOPICS = ['lab-values', 'acid-base-vitals-glucose', 'medications'].flatMap((t) => [`nclex-rn-${t}`, `nclex-pn-${t}`]);
+const PREVIEW_TOPICS = ['lab-values', 'acid-base-vitals-glucose', 'medications', 'infection-prevention', 'delegation-client-rights'].flatMap((t) => [`nclex-rn-${t}`, `nclex-pn-${t}`]);
 // Built only after launch; skipped while the sheet is not published (Series 57 launched in #1346).
 const LAUNCH_GATED = new Set([]);
 
