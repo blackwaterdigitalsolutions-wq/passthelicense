@@ -16,6 +16,7 @@ Incoming file names (in incoming/) decide which exam a file belongs to:
   - CDL batch:                    CDL_General_N.csv (no state bank)
   - NMLS SAFE MLO batch:          MLO_Batch_N.csv (no state bank)
   - PTCB PTCE batch:              PTCB_Batch_N.csv (no state bank)
+  - Series 9 / Series 10 batch:   S9_Batch_N.csv / S10_Batch_N.csv (two banks)
 Flashcard files start with "FC_" and are handled by scripts/cards.py (decks
 are registered at the bottom of this file).
 A file whose name starts with "<PREFIX>_" for a prefix below belongs to that
@@ -140,6 +141,18 @@ EXAMS['S57'] = {  # Series 57 setup #1336
     'name': 'Series 57', 'state_bank': None, 'general_bank': 'S57_Bank.csv',
     'lines': {'Series 57': 'S57'}, 'general_id': re.compile(r'^(S57)-(\d{3})$'),
     'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2'),
+}
+# Series 9 and 10 setup #1683 (master #1682): the two halves of the General Securities Sales Supervisor
+# registration. Two banks and two prefixes; S10 IDs never match the S1-style patterns of other exams.
+EXAMS['S9'] = {
+    'name': 'Series 9', 'state_bank': None, 'general_bank': 'S9_Bank.csv',
+    'lines': {'Series 9': 'S9'}, 'general_id': re.compile(r'^(S9)-(\d{3})$'),
+    'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2', 'F3', 'F4'),
+}
+EXAMS['S10'] = {
+    'name': 'Series 10', 'state_bank': None, 'general_bank': 'S10_Bank.csv',
+    'lines': {'Series 10': 'S10'}, 'general_id': re.compile(r'^(S10)-(\d{3})$'),
+    'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2', 'F3', 'F4'),
 }
 DEFAULT_EXAM = 'LH'
 EXAMS['NASAA'] = {
@@ -293,9 +306,9 @@ CARD_DECKS = {
             'state_bank': None},
 }
 # Securities exam tags allowed in Exams. Sections are checked only for exams
-# whose question bank defines them in EXAMS (Series 6, SIE, Series 7, Series 24 and Series 57 today); the others
+# whose question bank defines them in EXAMS (Series 6, SIE, Series 7, Series 24, Series 57, Series 9 and Series 10 today); the others
 # accept any non-empty section until their setup PR lists the outline.
-SEC_CARD_EXAMS = {'SIE': 'SIE', 'S6': 'S6', 'S7': 'S7', 'S63': 'S63', 'S65': 'S65', 'S66': 'S66', 'S24': 'S24', 'S57': 'S57'}
+SEC_CARD_EXAMS = {'SIE': 'SIE', 'S6': 'S6', 'S7': 'S7', 'S63': 'S63', 'S65': 'S65', 'S66': 'S66', 'S24': 'S24', 'S57': 'S57', 'S9': 'S9', 'S10': 'S10'}
 
 
 def card_sections(exam):

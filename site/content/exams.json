@@ -665,6 +665,176 @@
      "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series57"
     }
    ]
+  },
+  {
+   "slug": "series-9",
+   "name": "Series 9",
+   "prefix": "S9",
+   "bank": "S9_Bank.csv",
+   "line": "Series 9",
+   "desc": "Independent practice for the options half of the general securities sales supervisor registration.",
+   "questions": 55,
+   "minutes": 90,
+   "unscored": 5,
+   "fee": "$175",
+   "flashcards_live": false,
+   "live": false,
+   "passing_score": 70,
+   "corequisite": "SIE and Series 7",
+   "verified": "2026-12-14",
+   "source_url": "https://www.finra.org/registration-exams-ce/qualification-exams/series9-10",
+   "outline_url": "https://www.finra.org/sites/default/files/Series_9-10_Outline.pdf",
+   "sponsorship": "Required. Association with and sponsorship by a FINRA member firm or other applicable SRO member firm.",
+   "registration_note": "Passing exams alone does not authorize securities business. The General Securities Sales Supervisor registration needs the SIE, the Series 7, and both the Series 9 and the Series 10, and firm association applies.",
+   "functions": {
+    "F1": {
+     "name": "Supervise the opening and maintenance of customer options accounts",
+     "short": "Options Accounts",
+     "count": 18,
+     "blurb": "Practice options account approval, the options agreement and disclosure document, strategy reviews for recommended options trading, and options margin."
+    },
+    "F2": {
+     "name": "Supervise sales practices and general options trading activities",
+     "short": "Options Sales and Trading",
+     "count": 19,
+     "blurb": "Cover options complaints, trade error corrections, daily trade review, and the operational side of options trades such as exercise and assignment."
+    },
+    "F3": {
+     "name": "Supervise options communications",
+     "short": "Options Communications",
+     "count": 5,
+     "blurb": "Review options retail communications, correspondence and institutional communications, and when a principal must approve them."
+    },
+    "F4": {
+     "name": "Supervise associated persons and personnel management activities",
+     "short": "Personnel",
+     "count": 13,
+     "blurb": "Keep up with options products, markets and rules as a supervisor of options business."
+    }
+   },
+   "faqs": [
+    {
+     "q": "Who can take the Series 9?",
+     "a": "Candidates must be associated with and sponsored by a FINRA member firm or another applicable SRO member firm. The SIE and the Series 7 are corequisites.",
+     "source": "FINRA Series 9 and 10 exam page: Eligibility",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series9-10"
+    },
+    {
+     "q": "Do I need both the Series 9 and the Series 10?",
+     "a": "Yes. The General Securities Sales Supervisor registration is approved only after both pass. If you do not pass both within two years of each other, the one you passed is no longer valid.",
+     "source": "FINRA Series 9 and 10 exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series9-10"
+    },
+    {
+     "q": "How many questions are on the Series 9 and how long do I get?",
+     "a": "There are 55 scored questions and 5 unscored pretest questions, for 60 total. You have 1 hour and 30 minutes. Our full practice set has 55 questions and omits the pretest items.",
+     "source": "FINRA Series 9 and 10 content outline",
+     "url": "https://www.finra.org/sites/default/files/Series_9-10_Outline.pdf"
+    },
+    {
+     "q": "What score passes the Series 9?",
+     "a": "The passing score is 70. A raw practice percentage here is not an equivalent official score or a guarantee of passing.",
+     "source": "FINRA Series 9 and 10 exam page: At a glance",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series9-10"
+    },
+    {
+     "q": "How is the full practice exam weighted?",
+     "a": "It draws 18, 19, 5 and 13 questions from the four functions, following FINRA's outline. If a function has too few verified questions, a full weighted set is unavailable; use a shorter practice set instead.",
+     "source": "FINRA Series 9 and 10 content outline",
+     "url": "https://www.finra.org/sites/default/files/Series_9-10_Outline.pdf"
+    },
+    {
+     "q": "Is the Series 9 the same as the Series 24?",
+     "a": "No. The Series 24 is broader in supervisory authority but does not cover options or municipal securities. The Series 9 and 10 do not qualify you as an options or municipal principal either.",
+     "source": "FINRA Series 9 and 10 exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series9-10"
+    }
+   ]
+  },
+  {
+   "slug": "series-10",
+   "name": "Series 10",
+   "prefix": "S10",
+   "bank": "S10_Bank.csv",
+   "line": "Series 10",
+   "desc": "Independent practice for the general half of the general securities sales supervisor registration.",
+   "questions": 145,
+   "minutes": 240,
+   "unscored": 10,
+   "fee": "$235",
+   "flashcards_live": false,
+   "live": false,
+   "passing_score": 70,
+   "corequisite": "SIE and Series 7",
+   "verified": "2026-12-14",
+   "source_url": "https://www.finra.org/registration-exams-ce/qualification-exams/series9-10",
+   "outline_url": "https://www.finra.org/sites/default/files/Series_9-10_Outline.pdf",
+   "sponsorship": "Required. Association with and sponsorship by a FINRA member firm or other applicable SRO member firm.",
+   "registration_note": "Passing exams alone does not authorize securities business. The General Securities Sales Supervisor registration needs the SIE, the Series 7, and both the Series 9 and the Series 10, and firm association applies.",
+   "functions": {
+    "F1": {
+     "name": "Supervise associated persons and personnel management activities",
+     "short": "Personnel",
+     "count": 28,
+     "blurb": "Practice hiring checks, registrations and disclosures, supervision and corrective action, product and rule knowledge, and branch office inspections."
+    },
+    "F2": {
+     "name": "Supervise the opening and maintenance of customer accounts",
+     "short": "Customer Accounts",
+     "count": 49,
+     "blurb": "Cover new account approval, reviews of transactions, distributions and transfers, margin accounts, and account maintenance."
+    },
+    "F3": {
+     "name": "Supervise sales practices and general trading activities",
+     "short": "Sales Practices and Trading",
+     "count": 52,
+     "blurb": "Work through customer complaints, trade error corrections, daily trade review, employee account trading, and sales practices by product."
+    },
+    "F4": {
+     "name": "Supervise communications with the public",
+     "short": "Communications",
+     "count": 16,
+     "blurb": "Review telemarketing rules and the approval of retail communications, correspondence and institutional communications."
+    }
+   },
+   "faqs": [
+    {
+     "q": "Who can take the Series 10?",
+     "a": "Candidates must be associated with and sponsored by a FINRA member firm or another applicable SRO member firm. The SIE and the Series 7 are corequisites.",
+     "source": "FINRA Series 9 and 10 exam page: Eligibility",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series9-10"
+    },
+    {
+     "q": "Do I need both the Series 9 and the Series 10?",
+     "a": "Yes. The General Securities Sales Supervisor registration is approved only after both pass. If you do not pass both within two years of each other, the one you passed is no longer valid.",
+     "source": "FINRA Series 9 and 10 exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series9-10"
+    },
+    {
+     "q": "How many questions are on the Series 10 and how long do I get?",
+     "a": "There are 145 scored questions and 10 unscored pretest questions, for 155 total. You have 4 hours. Our full practice set has 145 questions and omits the pretest items.",
+     "source": "FINRA Series 9 and 10 content outline",
+     "url": "https://www.finra.org/sites/default/files/Series_9-10_Outline.pdf"
+    },
+    {
+     "q": "What score passes the Series 10?",
+     "a": "The passing score is 70. A raw practice percentage here is not an equivalent official score or a guarantee of passing.",
+     "source": "FINRA Series 9 and 10 exam page: At a glance",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series9-10"
+    },
+    {
+     "q": "How is the full practice exam weighted?",
+     "a": "It draws 28, 49, 52 and 16 questions from the four functions, following FINRA's outline. If a function has too few verified questions, a full weighted set is unavailable; use a shorter practice set instead.",
+     "source": "FINRA Series 9 and 10 content outline",
+     "url": "https://www.finra.org/sites/default/files/Series_9-10_Outline.pdf"
+    },
+    {
+     "q": "Is the Series 10 the same as the Series 24?",
+     "a": "No. The Series 24 is broader in supervisory authority but does not cover options or municipal securities. The Series 9 and 10 do not qualify you as an options or municipal principal either.",
+     "source": "FINRA Series 9 and 10 exam page",
+     "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series9-10"
+    }
+   ]
   }
  ],
  "securities_outlines": {
@@ -735,6 +905,24 @@
    "sections": {
     "F1": "Trading activities",
     "F2": "Books and records, trade reporting, clearance and settlement"
+   }
+  },
+  "S9": {
+   "name": "Series 9",
+   "sections": {
+    "F1": "Supervise the opening and maintenance of customer options accounts",
+    "F2": "Supervise sales practices and general options trading activities",
+    "F3": "Supervise options communications",
+    "F4": "Supervise associated persons and personnel management activities"
+   }
+  },
+  "S10": {
+   "name": "Series 10",
+   "sections": {
+    "F1": "Supervise associated persons and personnel management activities",
+    "F2": "Supervise the opening and maintenance of customer accounts",
+    "F3": "Supervise sales practices and general trading activities",
+    "F4": "Supervise communications with the public"
    }
   }
  }
