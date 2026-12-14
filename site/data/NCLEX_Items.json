@@ -35725,6 +35725,3655 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "item_id": "RN-0501",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Cane",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client is learning to walk with a cane after surgery on the right knee. The right leg is weaker than the left. Which instruction should the nurse give?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Switch the cane between hands every few steps."
+     },
+     {
+      "id": "o2",
+      "text": "Hold the cane in your right hand."
+     },
+     {
+      "id": "o3",
+      "text": "Hold the cane in your left hand."
+     },
+     {
+      "id": "o4",
+      "text": "Hold the cane in whichever hand feels strongest that day."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "MedlinePlus says to hold the cane in the hand opposite the leg that had surgery or that is the weakest, then step forward with the weaker leg and the cane together.",
+   "rationale_by_option": {
+    "o1": "Switching hands is not part of the instructions; the cane stays opposite the weaker leg.",
+    "o2": "Holding the cane on the same side as the weak leg does not take weight off that leg the way MedlinePlus describes.",
+    "o3": "Correct. The cane goes in the hand opposite the leg that had surgery or is weakest.",
+    "o4": "The cane side is set by the weak or operated leg, not by how the hands feel."
+   },
+   "teaching_point": "Cane in the hand opposite the weak leg.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using a cane (review date 4/1/2025)",
+     "detail": "Which hand, handle height, walking, stairs, safety tips",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000343.htm"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0502",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Cane",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse checks the fit of a client's new cane while the client stands with arms relaxed. Which finding shows the cane is the right height?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The handle reaches the bottom of the rib cage."
+     },
+     {
+      "id": "o2",
+      "text": "The client leans forward and down to reach the handle when walking."
+     },
+     {
+      "id": "o3",
+      "text": "The handle is at wrist level and the elbow bends slightly when holding it."
+     },
+     {
+      "id": "o4",
+      "text": "The handle is at waist level and the elbow is locked fully straight to bear weight."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The cane handle should be at the level of the wrist, and the elbow should be slightly bent when the client holds the handle.",
+   "rationale_by_option": {
+    "o1": "A handle that high is well above wrist level.",
+    "o2": "Leaning forward to reach the handle means it is too low.",
+    "o3": "Correct. MedlinePlus says the handle should be at the level of the wrist, with the elbow slightly bent when holding it.",
+    "o4": "A locked, straight elbow does not match the slight bend MedlinePlus describes."
+   },
+   "teaching_point": "Handle at the wrist, elbow slightly bent.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using a cane (review date 4/1/2025)",
+     "detail": "Which hand, handle height, walking, stairs, safety tips",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000343.htm"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0503",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Cane",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who uses a cane for a weak left leg asks how to go down stairs at home. Which order should the nurse teach?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Stronger leg and cane together, then the weaker leg."
+     },
+     {
+      "id": "o2",
+      "text": "Stronger leg first, then the weaker leg, then the cane."
+     },
+     {
+      "id": "o3",
+      "text": "Cane first, then the weaker leg, then the stronger leg."
+     },
+     {
+      "id": "o4",
+      "text": "Weaker leg first, then the cane, then the stronger leg."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Going up stairs with a cane: stronger leg, then weaker leg, then cane. Going down: cane, then weaker leg, then stronger leg. Use the handrail when there is one, with the cane in the other hand.",
+   "rationale_by_option": {
+    "o1": "The stronger leg moves last going down.",
+    "o2": "This is the order for going up stairs, not down.",
+    "o3": "Correct. Going down, MedlinePlus says to start with the cane, then the weaker leg, then the strong leg.",
+    "o4": "The cane leads going down so it can support the weaker leg as it steps down."
+   },
+   "teaching_point": "Down with the cane and weak leg first; up with the strong leg first.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using a cane (review date 4/1/2025)",
+     "detail": "Which hand, handle height, walking, stairs, safety tips",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000343.htm"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0504",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Cane",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse reviews home safety with a client who has a new cane. Which instructions are correct?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Step past the cane with the strong leg."
+     },
+     {
+      "id": "o2",
+      "text": "Check the cane tip daily and replace it when worn."
+     },
+     {
+      "id": "o3",
+      "text": "Secure loose rugs and cords to the floor."
+     },
+     {
+      "id": "o4",
+      "text": "Turn by pivoting on the weaker leg."
+     },
+     {
+      "id": "o5",
+      "text": "Wear shoes or slippers with non-skid soles."
+     },
+     {
+      "id": "o6",
+      "text": "Wear leather-soled shoes for a smoother step."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "MedlinePlus cane safety tips include securing rugs and cords, wearing non-skid soles and checking cane tips daily. When walking, the client steps past the cane with the strong leg and pivots on the strong leg to turn.",
+   "rationale_by_option": {
+    "o1": "Correct. After the weaker leg and cane move forward, the client steps past the cane with the strong leg.",
+    "o2": "Correct. Tips should be checked daily and replaced when worn.",
+    "o3": "Correct. Loose rugs, rug corners and cords should be secured so the client does not trip.",
+    "o4": "Turns are made by pivoting on the strong leg, not the weaker one.",
+    "o5": "Correct. MedlinePlus advises rubber or other non-skid soles.",
+    "o6": "MedlinePlus says to avoid shoes with heels or leather soles."
+   },
+   "teaching_point": "Non-skid soles, no loose rugs, check the tip, pivot on the strong leg.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using a cane (review date 4/1/2025)",
+     "detail": "Which hand, handle height, walking, stairs, safety tips",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000343.htm"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0505",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Walker",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with a weak right leg is starting to use a standard walker. Which instruction about walking should the nurse give?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Move the walker and both legs forward at the same time."
+     },
+     {
+      "id": "o2",
+      "text": "Move the walker forward with all four tips down, then step with the right leg."
+     },
+     {
+      "id": "o3",
+      "text": "Step all the way into the front of the walker each time before moving it ahead."
+     },
+     {
+      "id": "o4",
+      "text": "Step forward first with the stronger left leg, then move the walker forward to it."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "MedlinePlus: push or lift the walker forward so all four tips or wheels touch the ground, step forward with the weak leg first, then bring the other leg forward. Keep space between the body and the walker.",
+   "rationale_by_option": {
+    "o1": "Moving everything at once loses the support the walker gives the weak leg.",
+    "o2": "Correct. The walker goes forward first with all four tips or wheels on the ground, then the weak leg steps first.",
+    "o3": "MedlinePlus says not to step all the way into the walker; keep the toes inside it with space between the body and the walker.",
+    "o4": "The walker moves first, and the weak leg, not the strong leg, steps first."
+   },
+   "teaching_point": "Walker first, then the weak leg.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using a walker (review date 4/1/2025)",
+     "detail": "Handle height, walking sequence, sitting and standing, stairs, safety tips",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000342.htm"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0506",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Walker",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse observes a client using a walker in the hallway and in the room. Which action requires the nurse to intervene?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The client keeps the toes inside the walker while walking."
+     },
+     {
+      "id": "o2",
+      "text": "The client grips handles set at hip level with elbows slightly bent."
+     },
+     {
+      "id": "o3",
+      "text": "The client pulls on the walker handles to stand up from the chair."
+     },
+     {
+      "id": "o4",
+      "text": "The client moves the walker so all four tips touch the floor before stepping."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "To stand, the client leans slightly forward and pushes up with the arms, using the chair armrests. Pulling on or tilting the walker can make it tip.",
+   "rationale_by_option": {
+    "o1": "Keeping the toes inside the walker, with space between the body and the walker, is correct.",
+    "o2": "Handles at hip level with a slight elbow bend is the correct fit.",
+    "o3": "Correct. MedlinePlus says not to pull on or tilt the walker to stand up; the client should push up with the arms using armrests.",
+    "o4": "All four tips on the ground before stepping is correct."
+   },
+   "teaching_point": "Never pull on the walker to stand.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using a walker (review date 4/1/2025)",
+     "detail": "Handle height, walking sequence, sitting and standing, stairs, safety tips",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000342.htm"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0507",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Crutches",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse checks a client who is using crutches for the first time. Which finding shows correct fit and use?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The handles are set at shoulder level so the arms stay fully straight while walking."
+     },
+     {
+      "id": "o2",
+      "text": "The client rests the armpits on the crutch tops while standing."
+     },
+     {
+      "id": "o3",
+      "text": "The tops sit 1 to 1 1/2 inches below the armpits; the hands carry the weight."
+     },
+     {
+      "id": "o4",
+      "text": "The crutch tops press firmly into the armpits for support."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Crutch tops sit 1 to 1 1/2 inches below the armpit, handles are at hip level with the elbows slightly bent, and the hands carry the body weight.",
+   "rationale_by_option": {
+    "o1": "The handles should be at hip level with the elbows slightly bent.",
+    "o2": "Resting the armpits on the crutches puts weight on the armpits, which MedlinePlus says not to do.",
+    "o3": "Correct. MedlinePlus says the tops should be 1 to 1 1/2 inches below the armpit and the hands, not the armpits, carry the weight.",
+    "o4": "The crutch tops should sit below the armpits, not press into them."
+   },
+   "teaching_point": "Weight on the hands, not the armpits.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using crutches (review date 4/1/2025)",
+     "detail": "Fitting, bearing weight on the hands, walking, stairs, sitting down",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000344.htm"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 to 1 1/2 inches",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0508",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Crutches",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A client with a sprained left ankle is not allowed to bear weight on that leg and is learning to use crutches on stairs.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "Going up the stairs, the client should step up first with the {s1}. Going down, the client should first move {s2} to the lower step.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "right (strong) leg"
+      },
+      {
+       "id": "a2",
+       "text": "left (weak) leg"
+      },
+      {
+       "id": "a3",
+       "text": "crutches"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the crutches"
+      },
+      {
+       "id": "b2",
+       "text": "the right (strong) leg"
+      },
+      {
+       "id": "b3",
+       "text": "the left (weak) leg"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "MedlinePlus: going up stairs on crutches, step up with the strong leg first, then bring up the crutches and the weak leg. Going down, put the crutches on the step below first, then move the weak leg, then the strong leg.",
+   "rationale_by_option": {
+    "a1": "Correct. Going up, the strong leg leads, then the crutches and the weak leg follow.",
+    "a2": "The weak leg follows going up; it does not lead.",
+    "a3": "The crutches come up after the strong leg going up.",
+    "b1": "Correct. Going down, the crutches go to the lower step first, then the weak leg, then the strong leg.",
+    "b2": "The strong leg moves last going down.",
+    "b3": "The weak leg follows the crutches going down; it does not go first."
+   },
+   "teaching_point": "Up with the strong leg; down with the crutches first.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using crutches (review date 4/1/2025)",
+     "detail": "Fitting, bearing weight on the hands, walking, stairs, sitting down",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000344.htm"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0509",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Mobility",
+   "subtopic": "Assistive devices",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse reviews stair instructions that a client wrote down after physical therapy. For each instruction, indicate whether it is correct or needs correction.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "With a cane, go up with the stronger leg first."
+     },
+     {
+      "id": "r2",
+      "text": "With a cane, go down leading with the stronger leg."
+     },
+     {
+      "id": "r3",
+      "text": "With a walker, use stairs only after a physical therapist has trained me."
+     },
+     {
+      "id": "r4",
+      "text": "With crutches, go up leading with the weak leg."
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Correct"
+     },
+     {
+      "id": "c2",
+      "text": "Needs correction"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "For stairs with a cane, walker or crutches, the stronger leg leads going up and the weaker side (with the device) leads going down. A walker is used on stairs only after training by a physical therapist.",
+   "rationale_by_option": {
+    "r1": "Correct. Going up with a cane: stronger leg, then weaker leg, then cane.",
+    "r2": "Needs correction. Going down with a cane: cane first, then the weaker leg, then the strong leg.",
+    "r3": "Correct. MedlinePlus says to use stairs with a walker only after a physical therapist has trained the client.",
+    "r4": "Needs correction. Going up on crutches, the strong leg leads."
+   },
+   "teaching_point": "Up with the good, down with the bad.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using a cane (review date 4/1/2025)",
+     "detail": "Which hand, handle height, walking, stairs, safety tips",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000343.htm"
+    },
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using a walker (review date 4/1/2025)",
+     "detail": "Handle height, walking sequence, sitting and standing, stairs, safety tips",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000342.htm"
+    },
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Using crutches (review date 4/1/2025)",
+     "detail": "Fitting, bearing weight on the hands, walking, stairs, sitting down",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000344.htm"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0510",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Celiac disease",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client newly diagnosed with celiac disease talks with the nurse about the gluten-free diet. Which statement shows the client understands?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Once my symptoms go away, I can eat gluten again.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"I only need to stop eating wheat bread.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"I need to avoid foods made with wheat, barley or rye.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Gluten is only in food, so I do not need to check lip balm.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Gluten is found in wheat, barley and rye. For most people, a gluten-free diet greatly improves symptoms, heals damage in the small intestine and prevents more damage. Some nonfood products, such as lip balm, may contain gluten.",
+   "rationale_by_option": {
+    "o1": "NIDDK says the diet heals the intestine and prevents more damage; it is not stopped when symptoms improve.",
+    "o2": "Barley and rye also contain gluten, and gluten is in more than bread.",
+    "o3": "Correct. NIDDK says gluten is a protein found in wheat, barley and rye.",
+    "o4": "NIDDK lists lipstick, lip gloss and lip balm among products that may contain gluten."
+   },
+   "teaching_point": "No wheat, barley or rye, and check nonfood products too.",
+   "references": [
+    {
+     "source": "NIDDK, Treatment for Celiac Disease (last reviewed October 2020)",
+     "detail": "Gluten in wheat, barley and rye; products that may contain gluten; healing on a gluten-free diet",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/treatment"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0511",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Celiac disease",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with celiac disease asks the nurse whether the gluten-free diet does anything besides ease symptoms. Which response is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"The diet is needed only until a medicine is started.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"For most people, it heals the intestine damage and prevents more.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"The diet lowers symptoms but makes the intestine damage worse.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"The diet only treats the symptoms; the intestine itself cannot heal over time.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Symptoms greatly improve for most people with celiac disease who stick to a gluten-free diet, and for most people the diet heals small intestine damage and prevents further damage.",
+   "rationale_by_option": {
+    "o1": "NIDDK describes the gluten-free diet as the treatment, not a bridge to a medicine.",
+    "o2": "Correct. NIDDK says following a gluten-free diet heals small intestine damage and prevents more damage for most people.",
+    "o3": "The diet prevents more damage; it does not cause it.",
+    "o4": "NIDDK says the diet does heal intestinal damage for most people."
+   },
+   "teaching_point": "The gluten-free diet heals the intestine for most people.",
+   "references": [
+    {
+     "source": "NIDDK, Treatment for Celiac Disease (last reviewed October 2020)",
+     "detail": "Gluten in wheat, barley and rye; products that may contain gluten; healing on a gluten-free diet",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/treatment"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0512",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Lactose intolerance",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with lactose intolerance asks which word on a food label means the product contains lactose. Which ingredient should the nurse identify?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Whey"
+     },
+     {
+      "id": "o2",
+      "text": "Soy lecithin"
+     },
+     {
+      "id": "o3",
+      "text": "Cornstarch"
+     },
+     {
+      "id": "o4",
+      "text": "Gelatin"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Milk and milk products may be added to boxed, canned, frozen, packaged and prepared foods. NIDDK says the words whey, curds, milk by-products and dry milk solids on a label mean the product contains lactose.",
+   "rationale_by_option": {
+    "o1": "Correct. NIDDK lists whey, curds, milk by-products and dry milk solids as words that mean a product contains lactose.",
+    "o2": "Soy lecithin is not among the label words NIDDK lists for lactose.",
+    "o3": "Cornstarch is not among the label words NIDDK lists for lactose.",
+    "o4": "Gelatin is not among the label words NIDDK lists for lactose."
+   },
+   "teaching_point": "Whey, curds, milk by-products, dry milk solids = lactose.",
+   "references": [
+    {
+     "source": "NIDDK, Eating, Diet, and Nutrition for Lactose Intolerance (last reviewed February 2018)",
+     "detail": "Lactose-free products, lactase products, yogurt and hard cheeses, calcium sources, label terms",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0513",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Lactose intolerance",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse teaches a client who has lactose intolerance and wants to keep getting enough calcium. Which suggestions match NIDDK guidance?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Use lactase products when having milk or milk products."
+     },
+     {
+      "id": "o2",
+      "text": "Try yogurt and hard cheeses such as cheddar or Swiss."
+     },
+     {
+      "id": "o3",
+      "text": "Use lactose-free or lactose-reduced milk."
+     },
+     {
+      "id": "o4",
+      "text": "Assume packaged and frozen foods have no milk added."
+     },
+     {
+      "id": "o5",
+      "text": "Choose nondairy calcium sources such as canned salmon, broccoli or tofu."
+     },
+     {
+      "id": "o6",
+      "text": "Avoid all foods that contain calcium."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIDDK suggests lactose-free or lactose-reduced products, lactase products, yogurt and hard cheeses, and nondairy calcium sources. Milk products may be hidden in prepared foods, so labels matter.",
+   "rationale_by_option": {
+    "o1": "Correct. Lactase products help digest the lactose in milk and milk products.",
+    "o2": "Correct. Yogurt and hard cheeses are lower in lactose than other milk products.",
+    "o3": "Correct. Lactose-free and lactose-reduced products lower the amount of lactose.",
+    "o4": "Milk and milk products may be added to boxed, canned, frozen, packaged and prepared foods.",
+    "o5": "Correct. Many foods without lactose are sources of calcium.",
+    "o6": "Lactose intolerance can make it hard to get enough calcium; the goal is to keep calcium in the diet."
+   },
+   "teaching_point": "Lower the lactose, keep the calcium.",
+   "references": [
+    {
+     "source": "NIDDK, Eating, Diet, and Nutrition for Lactose Intolerance (last reviewed February 2018)",
+     "detail": "Lactose-free products, lactase products, yogurt and hard cheeses, calcium sources, label terms",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/eating-diet-nutrition"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0514",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Dysphagia",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with dysphagia after a stroke is learning a swallowing strategy. Which strategy helps keep food out of the trachea?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tipping the head back while swallowing."
+     },
+     {
+      "id": "o2",
+      "text": "Taking large bites so fewer swallows are needed."
+     },
+     {
+      "id": "o3",
+      "text": "Talking during each swallow."
+     },
+     {
+      "id": "o4",
+      "text": "Tucking the chin while swallowing."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIDCD lists swallowing strategies such as the chin tuck and turning the head to one side, plus exercises, food changes and thickeners. The chin tuck helps keep food and liquid out of the trachea.",
+   "rationale_by_option": {
+    "o1": "Tipping the head back is not a strategy NIDCD describes; the chin tuck is.",
+    "o2": "Taking larger bites is not a strategy NIDCD describes.",
+    "o3": "Talking during a swallow is not a strategy NIDCD describes.",
+    "o4": "Correct. NIDCD describes a chin tuck as tucking the chin so that food and other substances do not enter the trachea when swallowing."
+   },
+   "teaching_point": "Chin tuck to protect the airway.",
+   "references": [
+    {
+     "source": "NIDCD, Dysphagia (NIH Pub. No. 13-4307, October 2010, reprinted February 2014)",
+     "detail": "Aspiration pneumonia; chin tuck, head turn, thickeners, exercises, feeding tube",
+     "url": "https://www.nidcd.nih.gov/sites/default/files/Documents/health/voice/NIDCD-Dysphagia.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0515",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Dysphagia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with dysphagia after a stroke coughs and clears the throat while drinking thin water. Which complication is the nurse most concerned about?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Aspiration pneumonia"
+     },
+     {
+      "id": "o2",
+      "text": "Constipation"
+     },
+     {
+      "id": "o3",
+      "text": "Pressure injury"
+     },
+     {
+      "id": "o4",
+      "text": "Urinary retention"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Coughing or throat clearing during swallowing suggests food or liquid is entering the airway, and coughing sometimes cannot remove it. NIDCD notes this can lead to aspiration pneumonia. People who cannot swallow thin liquids may need thickeners in their drinks.",
+   "rationale_by_option": {
+    "o1": "Correct. NIDCD says food or liquid that stays in the airway can lead to a lung infection called aspiration pneumonia.",
+    "o2": "Constipation is not the risk shown by coughing while drinking.",
+    "o3": "A pressure injury is not the risk shown by coughing while drinking.",
+    "o4": "Urinary retention is not linked to coughing while drinking."
+   },
+   "teaching_point": "Coughing with thin liquids means aspiration risk.",
+   "references": [
+    {
+     "source": "NIDCD, Dysphagia (NIH Pub. No. 13-4307, October 2010, reprinted February 2014)",
+     "detail": "Aspiration pneumonia; chin tuck, head turn, thickeners, exercises, feeding tube",
+     "url": "https://www.nidcd.nih.gov/sites/default/files/Documents/health/voice/NIDCD-Dysphagia.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0516",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Dysphagia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A nurse reviews a care plan for a client with dysphagia. Highlight the interventions that match NIDCD treatment options for dysphagia.",
+   "instructions": "Click to highlight the matching interventions.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Care plan:"
+     },
+     {
+      "id": "h1",
+      "text": "Add a thickener to thin liquids as ordered."
+     },
+     {
+      "id": "h2",
+      "text": "Practice the swallowing muscle exercises as taught."
+     },
+     {
+      "id": "h3",
+      "text": "Serve thin liquids only, to make swallowing easier."
+     },
+     {
+      "id": "h4",
+      "text": "Have the client eat with the head turned to one side as taught."
+     },
+     {
+      "id": "h5",
+      "text": "Encourage the client to talk during meals."
+     },
+     {
+      "id": "h6",
+      "text": "Prepare foods in the way the therapist recommended."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h4",
+     "h6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIDCD lists muscle exercises, positioning such as turning the head to one side, preparing food in a certain way or avoiding certain foods, and adding thickeners for people who cannot swallow thin liquids.",
+   "rationale_by_option": {
+    "h1": "Correct. People who cannot swallow thin liquids may need thickeners in their drinks.",
+    "h2": "Correct. Muscle exercises can strengthen weak facial muscles or improve coordination.",
+    "h3": "Thin liquids are often the hardest to swallow safely; NIDCD describes thickening them.",
+    "h4": "Correct. Some people may have to eat with the head turned to one side.",
+    "h5": "Talking during meals is not an NIDCD treatment option.",
+    "h6": "Correct. Preparing food in a certain way may help."
+   },
+   "teaching_point": "Dysphagia care: exercises, positioning, food changes, thickened liquids.",
+   "references": [
+    {
+     "source": "NIDCD, Dysphagia (NIH Pub. No. 13-4307, October 2010, reprinted February 2014)",
+     "detail": "Aspiration pneumonia; chin tuck, head turn, thickeners, exercises, feeding tube",
+     "url": "https://www.nidcd.nih.gov/sites/default/files/Documents/health/voice/NIDCD-Dysphagia.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0517",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Enteral feeding",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A parent is giving two liquid medicines through a child's gastrostomy tube at home. Which instruction should the nurse give?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Mix both medicines with the formula before giving them."
+     },
+     {
+      "id": "o2",
+      "text": "Flush the tube with a little water between the medicines."
+     },
+     {
+      "id": "o3",
+      "text": "Give the medicines while the child lies flat."
+     },
+     {
+      "id": "o4",
+      "text": "Give the medicines without flushing so the tube stays dry."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "MedlinePlus gastrostomy instructions: the child sits up in the parent's arms or a high chair, formula is at room temperature, and the tube is flushed with a little water between medicines.",
+   "rationale_by_option": {
+    "o1": "MedlinePlus says to flush between medicines, not to mix them into the feeding.",
+    "o2": "Correct. MedlinePlus says to always flush the tube with a little water between medicines.",
+    "o3": "MedlinePlus says the child should be sitting up for feedings.",
+    "o4": "Skipping the flush is the opposite of the MedlinePlus instruction."
+   },
+   "teaching_point": "Flush with water between medicines.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Gastrostomy feeding tube - bolus (review date 10/20/2024)",
+     "detail": "Sitting up for feedings, flushing between medicines, when to call the health care provider",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000165.htm"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0518",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Nutrition",
+   "subtopic": "Enteral feeding",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse teaches the parent of a child with a gastrostomy tube. When should the parent call the health care provider?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "There is leakage around the tube."
+     },
+     {
+      "id": "o2",
+      "text": "The formula is at room temperature before the feeding."
+     },
+     {
+      "id": "o3",
+      "text": "The feeding tube came out and the parent does not know how to replace it."
+     },
+     {
+      "id": "o4",
+      "text": "The child sits up in a high chair for feedings."
+     },
+     {
+      "id": "o5",
+      "text": "The child has a hard, swollen belly 1 hour after feedings."
+     },
+     {
+      "id": "o6",
+      "text": "There is redness or irritation on the skin around the tube."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "MedlinePlus lists reasons to call the provider, including a tube that came out when the parent does not know how to replace it, redness or irritation around the tube, leakage, and a hard and swollen belly 1 hour after feedings.",
+   "rationale_by_option": {
+    "o1": "Correct. Leakage around the tube or system is a reason to call.",
+    "o2": "Room-temperature formula is what MedlinePlus advises.",
+    "o3": "Correct. A tube that comes out when the parent does not know how to replace it is a reason to call.",
+    "o4": "Sitting up for feedings is what MedlinePlus advises.",
+    "o5": "Correct. A hard and swollen belly 1 hour after feedings is a reason to call.",
+    "o6": "Correct. Redness or irritation around the tube is a reason to call."
+   },
+   "teaching_point": "Tube out, red skin, leaks or a hard belly: call.",
+   "references": [
+    {
+     "source": "MedlinePlus Medical Encyclopedia, Gastrostomy feeding tube - bolus (review date 10/20/2024)",
+     "detail": "Sitting up for feedings, flushing between medicines, when to call the health care provider",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000165.htm"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 hour",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0519",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Constipation",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "An older adult reports having hard, dry stools. Which additional finding fits the NIDDK description of constipation?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "One soft bowel movement every day"
+     },
+     {
+      "id": "o2",
+      "text": "Two bowel movements a day after meals"
+     },
+     {
+      "id": "o3",
+      "text": "Fewer than three bowel movements a week"
+     },
+     {
+      "id": "o4",
+      "text": "A bowel movement every morning after breakfast"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIDDK describes constipation as fewer than three bowel movements a week with hard, dry or lumpy stools, and notes that normal patterns vary. Older adults are more likely to become constipated.",
+   "rationale_by_option": {
+    "o1": "A soft daily bowel movement is not constipation.",
+    "o2": "Frequent bowel movements are not constipation.",
+    "o3": "Correct. NIDDK describes constipation as fewer than three bowel movements a week, with stools that may be hard, dry or lumpy.",
+    "o4": "A regular morning bowel movement is not constipation."
+   },
+   "teaching_point": "Under three a week, hard and dry.",
+   "references": [
+    {
+     "source": "NIDDK, Definition and Facts for Constipation (last reviewed May 2018)",
+     "detail": "Fewer than three bowel movements a week; hard, dry or lumpy stools; older adults more likely",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/definition-facts"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "fewer than three bowel movements a week",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "three a week",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0520",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Constipation",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is helping a client with chronic constipation set up a bowel routine. When should the client try to have a bowel movement?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "At the same time each day, such as 15 to 45 minutes after breakfast"
+     },
+     {
+      "id": "o2",
+      "text": "Only when a laxative has been taken"
+     },
+     {
+      "id": "o3",
+      "text": "Right before bedtime, after the urge has passed"
+     },
+     {
+      "id": "o4",
+      "text": "At a different time each day so the bowel does not get used to a schedule"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Bowel training: try to have a bowel movement at the same time each day; 15 to 45 minutes after breakfast may help because eating helps the colon move stool. Allow enough time, use the bathroom as soon as the need is felt, and resting the feet on a footstool may help.",
+   "rationale_by_option": {
+    "o1": "Correct. NIDDK says to try at the same time each day, and that 15 to 45 minutes after breakfast may help because eating helps the colon move stool.",
+    "o2": "Bowel training does not depend on taking a laxative.",
+    "o3": "NIDDK says to use the bathroom as soon as the need to go is felt, not after the urge passes.",
+    "o4": "NIDDK recommends the same time each day."
+   },
+   "teaching_point": "Same time daily; after breakfast works well.",
+   "references": [
+    {
+     "source": "NIDDK, Treatment for Constipation (last reviewed May 2018)",
+     "detail": "Fiber, fluids, activity, bowel training, laxative types, stopping long-term laxative use",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/treatment"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "15 to 45 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0521",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Constipation",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "An adult client with constipation asks how much fiber to eat and how to start. Which response matches NIDDK guidance?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Aim for 10 grams a day, and add it all at once.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Fiber does not help constipation, so the amount does not matter.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Aim for 22 to 34 grams a day, and add fiber a little at a time.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Get most of your fiber from chips and fast food.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIDDK: adults should get 22 to 34 grams of fiber a day, depending on age and sex, added a little at a time so the body gets used to it, with water and other liquids to help fiber work.",
+   "rationale_by_option": {
+    "o1": "This amount is below the NIDDK range, and NIDDK advises adding fiber a little at a time.",
+    "o2": "NIDDK lists eating more fiber as a way to relieve constipation.",
+    "o3": "Correct. NIDDK says adults should get 22 to 34 grams of fiber a day, depending on age and sex, and add fiber a little at a time.",
+    "o4": "NIDDK lists chips and fast food among foods with little to no fiber."
+   },
+   "teaching_point": "22 to 34 grams, added slowly, with fluids.",
+   "references": [
+    {
+     "source": "NIDDK, Eating, Diet, and Nutrition for Constipation (last reviewed May 2018)",
+     "detail": "Adults 22 to 34 grams of fiber a day, added a little at a time; fluids; low-fiber foods",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition"
+    },
+    {
+     "source": "NIDDK, Treatment for Constipation (last reviewed May 2018)",
+     "detail": "Fiber, fluids, activity, bowel training, laxative types, stopping long-term laxative use",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/treatment"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "22 to 34 grams",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0522",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Constipation",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A nurse plans teaching for a client with constipation. Which 3 instructions match NIDDK guidance?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Be regularly physically active."
+     },
+     {
+      "id": "o2",
+      "text": "Use the bathroom as soon as you feel the need to go."
+     },
+     {
+      "id": "o3",
+      "text": "Rely on a stimulant laxative every day as the first step."
+     },
+     {
+      "id": "o4",
+      "text": "Choose processed foods such as hot dogs for convenience."
+     },
+     {
+      "id": "o5",
+      "text": "Drink water and other liquids when adding fiber."
+     },
+     {
+      "id": "o6",
+      "text": "Hold off on the bathroom until a set time even when the urge comes."
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "NIDDK self-care for constipation: more fiber with plenty of liquids, regular physical activity, bowel training, and using the bathroom as soon as the urge is felt. Stimulant laxatives are for severe constipation or when other treatments have not worked.",
+   "rationale_by_option": {
+    "o1": "Correct. Regular physical activity may help relieve symptoms.",
+    "o2": "Correct. NIDDK advises using the bathroom as soon as the need is felt.",
+    "o3": "NIDDK reserves stimulant laxatives for severe constipation or when other treatments have not worked.",
+    "o4": "NIDDK lists processed foods such as hot dogs among foods with little to no fiber.",
+    "o5": "Correct. NIDDK says to drink plenty of water and other liquids when eating more fiber.",
+    "o6": "NIDDK says not to wait once the urge is felt."
+   },
+   "teaching_point": "Fiber, fluids, activity, and do not ignore the urge.",
+   "references": [
+    {
+     "source": "NIDDK, Treatment for Constipation (last reviewed May 2018)",
+     "detail": "Fiber, fluids, activity, bowel training, laxative types, stopping long-term laxative use",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/treatment"
+    },
+    {
+     "source": "NIDDK, Eating, Diet, and Nutrition for Constipation (last reviewed May 2018)",
+     "detail": "Adults 22 to 34 grams of fiber a day, added a little at a time; fluids; low-fiber foods",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/eating-diet-nutrition"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0523",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Constipation",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client says, \"I have taken a laxative every day for years and cannot have a bowel movement without it.\" Which response by the nurse is appropriate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Taking daily laxatives for many years is what most people need to do.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Talk with your health care provider about how to slowly stop using them.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Switch to a stronger stimulant laxative so it works faster.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Stop all laxatives today and wait for your bowels to start again.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIDDK: a health care professional chooses the laxative and may recommend it for only a short time. People who cannot have a bowel movement without long-term laxatives should talk with their doctor about slowly stopping; the colon should then gradually return to moving stool normally.",
+   "rationale_by_option": {
+    "o1": "NIDDK says a provider may recommend a laxative for only a short time.",
+    "o2": "Correct. NIDDK says people who have used laxatives a long time and cannot have a bowel movement without them should talk with their doctor about how to slowly stop.",
+    "o3": "Stimulant laxatives are for severe constipation or when other treatments have not worked; this does not address dependence.",
+    "o4": "NIDDK advises stopping slowly with a provider's help, not stopping on one's own."
+   },
+   "teaching_point": "Long-term laxative users taper with their provider.",
+   "references": [
+    {
+     "source": "NIDDK, Treatment for Constipation (last reviewed May 2018)",
+     "detail": "Fiber, fluids, activity, bowel training, laxative types, stopping long-term laxative use",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/treatment"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0524",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary incontinence",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse reviews four clients' descriptions of urine leakage. For each description, indicate the type of incontinence according to NIDDK.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "\"I get a sudden, strong need to go and leak before I reach the toilet.\""
+     },
+     {
+      "id": "r2",
+      "text": "\"My arthritis makes it hard to unbutton my pants in time.\""
+     },
+     {
+      "id": "r3",
+      "text": "\"I leak when I cough, sneeze or laugh.\""
+     },
+     {
+      "id": "r4",
+      "text": "\"My bladder never feels like it empties all the way.\""
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Stress"
+     },
+     {
+      "id": "c2",
+      "text": "Urgency"
+     },
+     {
+      "id": "c3",
+      "text": "Overflow"
+     },
+     {
+      "id": "c4",
+      "text": "Functional"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c2",
+     "r2": "c4",
+     "r3": "c1",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "NIDDK: stress incontinence comes with movement that puts pressure on the bladder; urgency incontinence (overactive bladder) comes with a strong urge; overflow incontinence happens when the bladder does not empty all the way; functional incontinence happens when a disability, barrier, or a problem speaking or thinking keeps the person from reaching the toilet in time. Urgency plus stress is mixed incontinence.",
+   "rationale_by_option": {
+    "r1": "Urgency. A strong urge to urinate with leaking before reaching a toilet is urgency incontinence, often called overactive bladder.",
+    "r2": "Functional. A physical disability or barrier that keeps the client from reaching the toilet in time is functional incontinence.",
+    "r3": "Stress. Movement such as coughing, sneezing or laughing puts pressure on the bladder.",
+    "r4": "Overflow. The bladder does not empty all the way, so too much urine stays in the bladder."
+   },
+   "teaching_point": "Match the leak to the cause: pressure, urge, overflow or barrier.",
+   "references": [
+    {
+     "source": "NIDDK, Definition and Facts for Bladder Control Problems (last reviewed July 2021)",
+     "detail": "Stress, urgency, overflow, functional and mixed incontinence",
+     "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-control-problems/definition-facts"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0525",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary incontinence",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with urgency incontinence starts bladder training. Which instruction should the nurse give?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Urinate on a schedule and gradually lengthen the time between trips."
+     },
+     {
+      "id": "o2",
+      "text": "Use the bathroom every few minutes to keep the bladder empty."
+     },
+     {
+      "id": "o3",
+      "text": "Drink as little as possible so the bladder never fills."
+     },
+     {
+      "id": "o4",
+      "text": "Urinate only when leaking starts, so the bladder learns to hold more."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Bladder training: urinate on a schedule to reduce leaking, and gradually lengthen the time between bathroom trips. Ask the clinician how much to drink rather than cutting fluids so far that dehydration occurs.",
+   "rationale_by_option": {
+    "o1": "Correct. NIDDK says bladder training means urinating on a schedule, and gradually lengthening the time between trips can help the bladder hold more urine.",
+    "o2": "Going more and more often is the opposite of gradually lengthening the time between trips.",
+    "o3": "NIDDK says not to cut back on fluids so much that dehydration occurs.",
+    "o4": "Bladder training uses a schedule, not leaking, to decide when to go."
+   },
+   "teaching_point": "Schedule, then stretch the interval.",
+   "references": [
+    {
+     "source": "NIDDK, Treatments for Bladder Control Problems (Urinary Incontinence) (last reviewed July 2021)",
+     "detail": "Bladder training, timed voiding, pelvic floor exercises, caffeine, alcohol, fluids, weight, constipation, smoking",
+     "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-control-problems/treatment"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0526",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary incontinence",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A nurse teaches a client with stress incontinence about lifestyle changes. Which 3 instructions match NIDDK guidance?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Do pelvic floor muscle (Kegel) exercises."
+     },
+     {
+      "id": "o2",
+      "text": "Gain weight to support the bladder."
+     },
+     {
+      "id": "o3",
+      "text": "Cut fluids sharply to stop all leaks."
+     },
+     {
+      "id": "o4",
+      "text": "Avoid all exercise of the pelvic muscles."
+     },
+     {
+      "id": "o5",
+      "text": "Prevent constipation."
+     },
+     {
+      "id": "o6",
+      "text": "Limit caffeine drinks such as coffee, tea and carbonated beverages."
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "NIDDK lists pelvic floor exercises, limiting caffeine and alcohol, asking how much fluid to drink without becoming dehydrated, losing weight, preventing constipation and quitting smoking.",
+   "rationale_by_option": {
+    "o1": "Correct. Pelvic floor exercises tighten and relax the muscles that control urine flow.",
+    "o2": "NIDDK says losing weight can reduce leaks.",
+    "o3": "NIDDK says not to cut back so much that dehydration occurs.",
+    "o4": "Pelvic floor exercises are a recommended treatment.",
+    "o5": "Correct. Constipation can make urinary tract health worse and can lead to incontinence.",
+    "o6": "Correct. Limiting foods and drinks with caffeine may help reduce leaks."
+   },
+   "teaching_point": "Kegels, less caffeine, no constipation.",
+   "references": [
+    {
+     "source": "NIDDK, Treatments for Bladder Control Problems (Urinary Incontinence) (last reviewed July 2021)",
+     "detail": "Bladder training, timed voiding, pelvic floor exercises, caffeine, alcohol, fluids, weight, constipation, smoking",
+     "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-control-problems/treatment"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0527",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary catheter",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse reviews four clients for whom an indwelling urinary catheter has been suggested. Which client has an appropriate indication according to the CDC?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A client who can void, so a urine culture can be collected"
+     },
+     {
+      "id": "o2",
+      "text": "A client who walks to the bathroom with help"
+     },
+     {
+      "id": "o3",
+      "text": "A client with acute urinary retention"
+     },
+     {
+      "id": "o4",
+      "text": "A client with incontinence, to reduce linen changes"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The CDC lists appropriate indications such as acute urinary retention or bladder outlet obstruction, accurate output measurement in critically ill clients and certain surgical needs. Catheters are not a substitute for incontinence care or a way to get urine for culture from a client who can void.",
+   "rationale_by_option": {
+    "o1": "Getting urine for culture when the client can voluntarily void is listed as inappropriate.",
+    "o2": "A client who can get to the bathroom has no listed indication.",
+    "o3": "Correct. Acute urinary retention or bladder outlet obstruction is an appropriate indication in the CDC guideline.",
+    "o4": "The CDC lists using a catheter as a substitute for nursing care of incontinence as inappropriate."
+   },
+   "teaching_point": "Retention, yes; convenience, no.",
+   "references": [
+    {
+     "source": "CDC, Guideline for Prevention of Catheter-Associated Urinary Tract Infections (2009), Summary of Recommendations (page reviewed November 23, 2026)",
+     "detail": "Table 2 indications; I.A.4, I.B.1; II.E; III.B, III.E, III.G, III.U",
+     "url": "https://www.cdc.gov/infection-control/hcp/cauti/summary-of-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0528",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary catheter",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A nurse observes a UAP caring for a client with an indwelling urinary catheter. Highlight the actions that need correction according to the CDC guideline.",
+   "instructions": "Click to highlight the actions that need correction.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Observed care:"
+     },
+     {
+      "id": "h1",
+      "text": "The drainage bag is resting on the floor."
+     },
+     {
+      "id": "h2",
+      "text": "The catheter is secured to the thigh to prevent movement."
+     },
+     {
+      "id": "h3",
+      "text": "The periurethral area is cleaned with an antiseptic to prevent infection."
+     },
+     {
+      "id": "h4",
+      "text": "The tubing is free of kinks."
+     },
+     {
+      "id": "h5",
+      "text": "The drainage spigot touches the collection container while emptying."
+     },
+     {
+      "id": "h6",
+      "text": "A separate, clean container is used to empty this client's bag."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h3",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The CDC guideline says to keep the bag below the bladder and off the floor, not to clean the periurethral area with antiseptics to prevent CAUTI, and to keep the drainage spigot from touching the collecting container. Securing the catheter, unobstructed flow and a separate clean container are correct.",
+   "rationale_by_option": {
+    "h1": "Correct. The bag should not rest on the floor.",
+    "h2": "Securing the catheter to prevent movement and urethral traction is correct.",
+    "h3": "Correct. Antiseptic periurethral cleaning to prevent CAUTI is not recommended; routine hygiene is appropriate.",
+    "h4": "Keeping urine flow unobstructed is correct.",
+    "h5": "Correct. The spigot should not contact the nonsterile collecting container.",
+    "h6": "A separate, clean collecting container for each client is correct."
+   },
+   "teaching_point": "Bag below the bladder and off the floor; spigot never touches the container.",
+   "references": [
+    {
+     "source": "CDC, Guideline for Prevention of Catheter-Associated Urinary Tract Infections (2009), Summary of Recommendations (page reviewed November 23, 2026)",
+     "detail": "Table 2 indications; I.A.4, I.B.1; II.E; III.B, III.E, III.G, III.U",
+     "url": "https://www.cdc.gov/infection-control/hcp/cauti/summary-of-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0529",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary catheter",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse needs a small urine sample for culture from a client with an indwelling catheter. Which action is correct?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Disinfect the needleless sampling port, then aspirate with a sterile syringe."
+     },
+     {
+      "id": "o2",
+      "text": "Remove the catheter and send the catheter tip to the laboratory for culture."
+     },
+     {
+      "id": "o3",
+      "text": "Disconnect the catheter from the tubing and drain urine into the cup."
+     },
+     {
+      "id": "o4",
+      "text": "Pour urine from the drainage bag into the specimen cup using clean technique."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Obtain urine samples aseptically. For a small sample such as a culture, aspirate from the needleless sampling port after cleansing it with a disinfectant. Large volumes for special analyses (not culture) are taken aseptically from the drainage bag.",
+   "rationale_by_option": {
+    "o1": "Correct. The CDC says to aspirate urine from the needleless sampling port with a sterile syringe or cannula adapter after cleansing the port with a disinfectant.",
+    "o2": "Removing the catheter is not how the CDC says to get a urine sample.",
+    "o3": "Disconnecting the catheter breaks the closed drainage system.",
+    "o4": "Urine from the bag is for large volumes for special analyses, not culture."
+   },
+   "teaching_point": "Culture from the cleaned sampling port, never the bag.",
+   "references": [
+    {
+     "source": "CDC, Guideline for Prevention of Catheter-Associated Urinary Tract Infections (2009), Summary of Recommendations (page reviewed November 23, 2026)",
+     "detail": "Table 2 indications; I.A.4, I.B.1; II.E; III.B, III.E, III.G, III.U",
+     "url": "https://www.cdc.gov/infection-control/hcp/cauti/summary-of-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0530",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary catheter",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse asks a charge nurse whether an indwelling catheter should be changed on a set schedule. Which response matches the CDC guideline?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Change it for a clinical reason, such as infection or obstruction.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Irrigate it every day instead of changing it, to keep it from clogging.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Change it whenever the drainage bag is emptied.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Change it on a routine, fixed schedule even when it is draining well.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The CDC does not recommend changing indwelling catheters or drainage bags at routine, fixed intervals, or routine irrigation. Changes are based on clinical indications such as infection, obstruction, or when the closed system is compromised.",
+   "rationale_by_option": {
+    "o1": "Correct. Changing catheters or bags at routine, fixed intervals is not recommended; change based on indications such as infection, obstruction or a compromised closed system.",
+    "o2": "Routine bladder irrigation is not recommended.",
+    "o3": "Emptying the bag is not a reason to change the catheter.",
+    "o4": "Routine, fixed-interval changes are not recommended."
+   },
+   "teaching_point": "Change for a reason, not on a calendar.",
+   "references": [
+    {
+     "source": "CDC, Guideline for Prevention of Catheter-Associated Urinary Tract Infections (2009), Summary of Recommendations (page reviewed November 23, 2026)",
+     "detail": "Table 2 indications; I.A.4, I.B.1; II.E; III.B, III.E, III.G, III.U",
+     "url": "https://www.cdc.gov/infection-control/hcp/cauti/summary-of-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0531",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary catheter",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "A nurse is teaching a newly hired UAP about caring for clients with indwelling urinary catheters.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The UAP should keep the drainage bag {s1} at all times because {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "below the level of the bladder"
+      },
+      {
+       "id": "a2",
+       "text": "at the level of the bladder"
+      },
+      {
+       "id": "a3",
+       "text": "on the floor beside the bed"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "urine flow must stay unobstructed"
+      },
+      {
+       "id": "b2",
+       "text": "the bag is easier to empty there"
+      },
+      {
+       "id": "b3",
+       "text": "the bag is out of the client's view"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Under maintaining unobstructed urine flow, the CDC says to keep the collecting bag below the level of the bladder at all times and not to rest the bag on the floor.",
+   "rationale_by_option": {
+    "a1": "Correct. The CDC says to keep the collecting bag below the level of the bladder at all times.",
+    "a2": "A bag level with the bladder does not keep urine draining away from the bladder.",
+    "a3": "The CDC says not to rest the bag on the floor.",
+    "b1": "Correct. Keeping the bag below the bladder is part of the CDC recommendation to maintain unobstructed urine flow.",
+    "b2": "Ease of emptying is not the CDC's reason.",
+    "b3": "Privacy matters, but it is not the reason for the bag's position."
+   },
+   "teaching_point": "Below the bladder, off the floor, so urine keeps flowing.",
+   "references": [
+    {
+     "source": "CDC, Guideline for Prevention of Catheter-Associated Urinary Tract Infections (2009), Summary of Recommendations (page reviewed November 23, 2026)",
+     "detail": "Table 2 indications; I.A.4, I.B.1; II.E; III.B, III.E, III.G, III.U",
+     "url": "https://www.cdc.gov/infection-control/hcp/cauti/summary-of-recommendations.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0532",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Elimination",
+   "subtopic": "Urinary catheter",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A male client who is alert and cooperative had an indwelling catheter placed for surgery and has no urinary retention. Which plan matches the CDC guideline?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep the catheter in until discharge so the client does not need to get up at night."
+     },
+     {
+      "id": "o2",
+      "text": "Remove it as soon as possible after surgery; consider an external catheter if needed."
+     },
+     {
+      "id": "o3",
+      "text": "Keep the catheter in place to manage any incontinence that happens after surgery."
+     },
+     {
+      "id": "o4",
+      "text": "Replace it with a new indwelling catheter each day."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The CDC: insert catheters only for appropriate indications and leave them in only as long as needed; for surgical patients, remove the catheter as soon as possible after surgery, preferably within 24 hours. External catheters can be considered in cooperative male clients.",
+   "rationale_by_option": {
+    "o1": "Keeping a catheter for convenience without an indication is not recommended.",
+    "o2": "Correct. The CDC says to remove postoperative catheters as soon as possible, preferably within 24 hours, and to consider external catheters in cooperative male clients.",
+    "o3": "Catheters should not be used to manage incontinence.",
+    "o4": "Routine, fixed-interval changes are not recommended."
+   },
+   "teaching_point": "Out as soon as possible after surgery.",
+   "references": [
+    {
+     "source": "CDC, Guideline for Prevention of Catheter-Associated Urinary Tract Infections (2009), Summary of Recommendations (page reviewed November 23, 2026)",
+     "detail": "Table 2 indications; I.A.4, I.B.1; II.E; III.B, III.E, III.G, III.U",
+     "url": "https://www.cdc.gov/infection-control/hcp/cauti/summary-of-recommendations.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "24 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0533",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Pressure injury staging",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse finds an intact, serum-filled blister over the sacrum of a client on bed rest. The surrounding skin is pink. Which stage should the nurse document?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Stage 2 pressure injury"
+     },
+     {
+      "id": "o2",
+      "text": "Stage 1 pressure injury"
+     },
+     {
+      "id": "o3",
+      "text": "Deep tissue pressure injury"
+     },
+     {
+      "id": "o4",
+      "text": "Stage 3 pressure injury"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NPIAP Stage 2: partial-thickness skin loss with exposed dermis; the wound bed is viable, pink or red and moist, and may present as an intact or ruptured serum-filled blister.",
+   "rationale_by_option": {
+    "o1": "Correct. NPIAP says a Stage 2 injury may present as an intact or ruptured serum-filled blister.",
+    "o2": "Stage 1 is intact skin with non-blanchable erythema, without a blister.",
+    "o3": "A deep tissue pressure injury is persistent deep red, maroon or purple discoloration, not a serum-filled blister.",
+    "o4": "Stage 3 is full-thickness skin loss with visible fat."
+   },
+   "teaching_point": "Serum blister over a bony area = Stage 2.",
+   "references": [
+    {
+     "source": "National Pressure Injury Advisory Panel (NPIAP), Pressure Injury Stages staging poster (September 2016), copy hosted by Vanderbilt University Medical Center",
+     "detail": "Stage 1-4, unstageable and deep tissue pressure injury definitions",
+     "url": "https://www.vumc.org/pip/sites/default/files/NPIAP-Staging-Poster.pdf"
+    },
+    {
+     "source": "Edsberg LE et al., Revised National Pressure Ulcer Advisory Panel Pressure Injury Staging System, J Wound Ostomy Continence Nurs. 2016;43(6):585-597",
+     "detail": "Consensus staging definitions, 2016",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5098472/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0534",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Pressure injury staging",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A wound care nurse reviews four pressure injuries. For each description, indicate the NPIAP stage.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Full-thickness skin loss with fat visible in the ulcer"
+     },
+     {
+      "id": "r2",
+      "text": "Intact skin with persistent nonblanchable maroon discoloration over the heel"
+     },
+     {
+      "id": "r3",
+      "text": "Intact skin with a localized area of non-blanchable redness"
+     },
+     {
+      "id": "r4",
+      "text": "Full-thickness tissue loss with bone palpable in the ulcer"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Stage 1"
+     },
+     {
+      "id": "c2",
+      "text": "Stage 3"
+     },
+     {
+      "id": "c3",
+      "text": "Stage 4"
+     },
+     {
+      "id": "c4",
+      "text": "Deep tissue pressure injury"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c2",
+     "r2": "c4",
+     "r3": "c1",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "NPIAP 2016 stages: Stage 1, intact skin with non-blanchable erythema; Stage 3, full-thickness skin loss with visible fat; Stage 4, exposed or palpable fascia, muscle, tendon, ligament, cartilage or bone; deep tissue pressure injury, persistent nonblanchable deep red, maroon or purple discoloration.",
+   "rationale_by_option": {
+    "r1": "Stage 3. Full-thickness skin loss with visible adipose (fat).",
+    "r2": "Deep tissue pressure injury. Persistent nonblanchable deep red, maroon or purple discoloration of intact or non-intact skin.",
+    "r3": "Stage 1. Intact skin with localized non-blanchable erythema.",
+    "r4": "Stage 4. Full-thickness skin and tissue loss with exposed or directly palpable fascia, muscle, tendon, ligament, cartilage or bone."
+   },
+   "teaching_point": "Stage by the deepest tissue you can see or feel.",
+   "references": [
+    {
+     "source": "National Pressure Injury Advisory Panel (NPIAP), Pressure Injury Stages staging poster (September 2016), copy hosted by Vanderbilt University Medical Center",
+     "detail": "Stage 1-4, unstageable and deep tissue pressure injury definitions",
+     "url": "https://www.vumc.org/pip/sites/default/files/NPIAP-Staging-Poster.pdf"
+    },
+    {
+     "source": "Edsberg LE et al., Revised National Pressure Ulcer Advisory Panel Pressure Injury Staging System, J Wound Ostomy Continence Nurs. 2016;43(6):585-597",
+     "detail": "Consensus staging definitions, 2016",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5098472/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0535",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Pressure injury staging",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse finds a full-thickness sacral wound whose base is completely covered by slough. Which stage should the nurse document?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Unstageable pressure injury"
+     },
+     {
+      "id": "o2",
+      "text": "Stage 3 pressure injury"
+     },
+     {
+      "id": "o3",
+      "text": "Stage 2 pressure injury"
+     },
+     {
+      "id": "o4",
+      "text": "Stage 4 pressure injury"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "When slough or eschar hides the wound base so the depth cannot be confirmed, NPIAP classifies the injury as unstageable. Slough and eschar may also be visible in Stage 3 and 4 injuries when the depth can still be seen.",
+   "rationale_by_option": {
+    "o1": "Correct. NPIAP calls full-thickness loss unstageable when the extent of damage cannot be confirmed because it is obscured by slough or eschar.",
+    "o2": "Stage 3 requires seeing fat in the ulcer; here the base cannot be seen.",
+    "o3": "Stage 2 is partial thickness with a viable pink or red wound bed.",
+    "o4": "Stage 4 requires exposed or palpable fascia, muscle, tendon, ligament, cartilage or bone; here the base cannot be seen."
+   },
+   "teaching_point": "Cannot see the base = unstageable.",
+   "references": [
+    {
+     "source": "National Pressure Injury Advisory Panel (NPIAP), Pressure Injury Stages staging poster (September 2016), copy hosted by Vanderbilt University Medical Center",
+     "detail": "Stage 1-4, unstageable and deep tissue pressure injury definitions",
+     "url": "https://www.vumc.org/pip/sites/default/files/NPIAP-Staging-Poster.pdf"
+    },
+    {
+     "source": "Edsberg LE et al., Revised National Pressure Ulcer Advisory Panel Pressure Injury Staging System, J Wound Ostomy Continence Nurs. 2016;43(6):585-597",
+     "detail": "Consensus staging definitions, 2016",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5098472/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0536",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Pressure injury staging",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with frequent urinary incontinence has red, moist, eroded skin in the perineal skin folds, not over a bony prominence. A new nurse wants to document a Stage 2 pressure injury. Which response by the charge nurse is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"It should be documented as a Stage 1 pressure injury.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Stage 2 is not used for moisture-associated skin damage.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"It should be documented as a deep tissue pressure injury.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Any open skin from incontinence is a Stage 2 pressure injury.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NPIAP notes that Stage 2 should not be used to describe moisture-associated skin damage (MASD) or traumatic wounds such as skin tears, burns or abrasions.",
+   "rationale_by_option": {
+    "o1": "Stage 1 is intact skin with non-blanchable erythema from pressure; this skin is eroded and from moisture.",
+    "o2": "Correct. NPIAP says the Stage 2 category should not be used to describe moisture-associated skin damage (MASD).",
+    "o3": "A deep tissue pressure injury is persistent deep red, maroon or purple discoloration from pressure, which this is not.",
+    "o4": "NPIAP excludes moisture-associated skin damage from Stage 2."
+   },
+   "teaching_point": "Moisture damage is not a pressure injury stage.",
+   "references": [
+    {
+     "source": "National Pressure Injury Advisory Panel (NPIAP), Pressure Injury Stages staging poster (September 2016), copy hosted by Vanderbilt University Medical Center",
+     "detail": "Stage 1-4, unstageable and deep tissue pressure injury definitions",
+     "url": "https://www.vumc.org/pip/sites/default/files/NPIAP-Staging-Poster.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0537",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Pressure injury prevention",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client at high risk for pressure injury sits in a chair for part of each day. Which plan matches the AHRQ pressure ulcer prevention toolkit?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Shift the client's position only when the skin over a bony area looks red."
+     },
+     {
+      "id": "o2",
+      "text": "Help the client make small weight shifts every 15 minutes while seated."
+     },
+     {
+      "id": "o3",
+      "text": "Leave the client seated without moving until returning to bed."
+     },
+     {
+      "id": "o4",
+      "text": "Keep the client seated on a donut-shaped cushion all day."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The AHRQ toolkit calls for frequent small shifts: shifting the client's weight a little each time staff enter the room (at least 15 to 20 degrees if possible) and, when seated, small shifts in weight every 15 minutes.",
+   "rationale_by_option": {
+    "o1": "Prevention plans shift weight before skin changes appear, not after.",
+    "o2": "Correct. The AHRQ toolkit describes seating that allows small shifts in weight every 15 minutes.",
+    "o3": "Staying still in the chair does not match the frequent small shifts AHRQ describes.",
+    "o4": "A donut cushion is not part of the AHRQ plan; small, frequent weight shifts are."
+   },
+   "teaching_point": "Seated: small shifts every 15 minutes.",
+   "references": [
+    {
+     "source": "AHRQ, Preventing Pressure Ulcers in Hospitals: A Toolkit for Improving Quality of Care, section 3.4 care planning (reviewed October 2014)",
+     "detail": "Small shifts of at least 15 to 20 degrees; seated weight shifts every 15 minutes; heel precautions",
+     "url": "https://www.ahrq.gov/patient-safety/settings/hospital/resource/pressureulcer/tool/pu3a.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "15 to 20 degrees",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "15 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0538",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Skin integrity",
+   "subtopic": "Pressure injury staging",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse assesses the heels of a client on bed rest. Which findings may come before or indicate a Stage 1 pressure injury according to NPIAP?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Blanchable erythema over the heel"
+     },
+     {
+      "id": "o2",
+      "text": "A localized area of non-blanchable erythema on intact skin"
+     },
+     {
+      "id": "o3",
+      "text": "Visible fat in the wound bed"
+     },
+     {
+      "id": "o4",
+      "text": "An open area with exposed dermis"
+     },
+     {
+      "id": "o5",
+      "text": "A change in firmness of the tissue over the heel"
+     },
+     {
+      "id": "o6",
+      "text": "A change in temperature of the skin over the heel"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NPIAP Stage 1 is intact skin with a localized area of non-blanchable erythema. Blanchable erythema or changes in sensation, temperature or firmness may precede visual changes.",
+   "rationale_by_option": {
+    "o1": "Correct. NPIAP notes that blanchable erythema may come before visual changes.",
+    "o2": "Correct. Stage 1 is intact skin with a localized area of non-blanchable erythema.",
+    "o3": "Visible fat is Stage 3.",
+    "o4": "Exposed dermis is Stage 2.",
+    "o5": "Correct. Changes in firmness may come before visual changes.",
+    "o6": "Correct. Changes in temperature may come before visual changes."
+   },
+   "teaching_point": "Watch for temperature, firmness and sensation changes before redness.",
+   "references": [
+    {
+     "source": "National Pressure Injury Advisory Panel (NPIAP), Pressure Injury Stages staging poster (September 2016), copy hosted by Vanderbilt University Medical Center",
+     "detail": "Stage 1-4, unstageable and deep tissue pressure injury definitions",
+     "url": "https://www.vumc.org/pip/sites/default/files/NPIAP-Staging-Poster.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0539",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Rest and sleep",
+   "subtopic": "Older adults",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A 78-year-old client says, \"At my age I only need about 4 hours of sleep.\" Which response is accurate?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"That is right; sleep needs drop sharply after age 65.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Older adults actually need more than twelve hours of sleep every night.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Older adults need about seven to nine hours a night, like other adults.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"How much you sleep does not matter as long as you nap.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: older adults need about the same amount of sleep as all adults, seven to nine hours each night.",
+   "rationale_by_option": {
+    "o1": "NIA says sleep needs stay about the same as for other adults.",
+    "o2": "This is far more than the seven to nine hours NIA describes.",
+    "o3": "Correct. NIA says older adults need about the same amount of sleep as other adults, seven to nine hours each night.",
+    "o4": "NIA advises against late afternoon or evening naps and describes a nightly sleep need."
+   },
+   "teaching_point": "Older adults still need seven to nine hours.",
+   "references": [
+    {
+     "source": "NIA, Sleep and Older Adults (content reviewed February 6, 2025)",
+     "detail": "Seven to nine hours; sleep tips; insomnia; restless legs syndrome",
+     "url": "https://www.nia.nih.gov/health/sleep/sleep-and-older-adults"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "seven to nine hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0540",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Rest and sleep",
+   "subtopic": "Sleep habits",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse teaches an older adult who has trouble falling asleep. Which suggestions match NIA sleep tips?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Eat a large meal just before bed."
+     },
+     {
+      "id": "o2",
+      "text": "Avoid napping in the late afternoon or evening."
+     },
+     {
+      "id": "o3",
+      "text": "Avoid caffeine late in the day."
+     },
+     {
+      "id": "o4",
+      "text": "Go to bed and get up at the same times each day, including weekends."
+     },
+     {
+      "id": "o5",
+      "text": "Exercise within three hours of bedtime to feel tired."
+     },
+     {
+      "id": "o6",
+      "text": "Keep the TV, computer and phone out of the bedroom."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "NIA sleep tips include a regular schedule, no late afternoon or evening naps, a calming bedtime routine, no screens in the bedroom, a comfortable room temperature, no exercise within three hours of bedtime, and avoiding late caffeine, alcohol and big meals close to bedtime.",
+   "rationale_by_option": {
+    "o1": "NIA advises avoiding big meals within two to three hours of bedtime.",
+    "o2": "Correct. NIA advises avoiding naps in the late afternoon or evening.",
+    "o3": "Correct. Caffeine late in the day can keep a person awake at night.",
+    "o4": "Correct. NIA advises the same bed and wake times every day, even on weekends.",
+    "o5": "NIA advises exercising regularly but not within three hours of bedtime.",
+    "o6": "Correct. NIA advises not watching TV or using a computer, phone or tablet in the bedroom."
+   },
+   "teaching_point": "Same schedule, no late naps or caffeine, screens out of the bedroom.",
+   "references": [
+    {
+     "source": "NIA, Sleep and Older Adults (content reviewed February 6, 2025)",
+     "detail": "Seven to nine hours; sleep tips; insomnia; restless legs syndrome",
+     "url": "https://www.nia.nih.gov/health/sleep/sleep-and-older-adults"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "three hours",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "two to three hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0541",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Rest and sleep",
+   "subtopic": "Sleep disorders",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "An older adult reports trouble falling asleep. Which finding fits the NIA description of insomnia?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Trouble falling or staying asleep at least three nights a week"
+     },
+     {
+      "id": "o2",
+      "text": "Falling asleep within minutes most nights"
+     },
+     {
+      "id": "o3",
+      "text": "Waking once at night to use the bathroom and falling right back asleep"
+     },
+     {
+      "id": "o4",
+      "text": "Sleeping seven to nine hours each night"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: people with insomnia have trouble falling asleep or staying asleep at least three nights a week; insomnia lasting more than three months is chronic.",
+   "rationale_by_option": {
+    "o1": "Correct. NIA describes insomnia as trouble falling asleep or staying asleep at least three nights a week.",
+    "o2": "Falling asleep quickly is not insomnia.",
+    "o3": "Waking once and returning to sleep is not insomnia.",
+    "o4": "Seven to nine hours is the amount NIA says older adults need."
+   },
+   "teaching_point": "Insomnia: three or more nights a week.",
+   "references": [
+    {
+     "source": "NIA, Sleep and Older Adults (content reviewed February 6, 2025)",
+     "detail": "Seven to nine hours; sleep tips; insomnia; restless legs syndrome",
+     "url": "https://www.nia.nih.gov/health/sleep/sleep-and-older-adults"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "three nights a week",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "three months",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "three or more nights a week",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "Seven to nine hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0542",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Rest and sleep",
+   "subtopic": "Sleep disorders",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "An older adult says, \"At night my legs tingle and feel like something is crawling in them, and it gets better when I move them.\" Which condition does this description fit?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Restless legs syndrome"
+     },
+     {
+      "id": "o2",
+      "text": "Insomnia from caffeine"
+     },
+     {
+      "id": "o3",
+      "text": "Normal aging"
+     },
+     {
+      "id": "o4",
+      "text": "Sleep apnea"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "NIA: restless legs syndrome causes tingling, crawling or pins and needles in one or both legs, worse at night and relieved by moving. Sleep apnea involves repeated pauses in breathing during sleep; snoring can be a sign.",
+   "rationale_by_option": {
+    "o1": "Correct. NIA describes restless legs syndrome as tingling, crawling or pins and needles in one or both legs that is worse at night and eases with movement.",
+    "o2": "This description is about leg sensations, not caffeine.",
+    "o3": "These sensations are a sleep disorder, not normal aging.",
+    "o4": "Sleep apnea involves repeated pauses in breathing during sleep; snoring can be a sign."
+   },
+   "teaching_point": "Crawling legs at night, eased by moving = restless legs.",
+   "references": [
+    {
+     "source": "NIA, Sleep and Older Adults (content reviewed February 6, 2025)",
+     "detail": "Seven to nine hours; sleep tips; insomnia; restless legs syndrome",
+     "url": "https://www.nia.nih.gov/health/sleep/sleep-and-older-adults"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0543",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Comfort",
+   "subtopic": "Nonpharmacologic pain relief",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with acute low back pain says, \"Only an opioid will help me.\" Which response by the nurse reflects the 2022 CDC guideline?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Opioids are always the first choice for acute back pain like yours.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"For many acute pains, like low back pain, nonopioids work as well as opioids.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Pain medicine of any kind should be avoided completely for back pain.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Nonopioid treatments are only for chronic pain.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC 2022 recommendation 1: nonopioid therapies are at least as effective as opioids for many common types of acute pain. Recommendation 2: nonopioid therapies are preferred for subacute and chronic pain. CDC's clinical reference lists low back pain among the acute pain examples.",
+   "rationale_by_option": {
+    "o1": "The guideline does not make opioids the first choice for these conditions.",
+    "o2": "Correct. The 2022 CDC guideline says nonopioid therapies are at least as effective as opioids for many common types of acute pain, and the CDC lists low back pain as an example.",
+    "o3": "The guideline supports nonopioid medicines such as NSAIDs and acetaminophen, not avoiding treatment.",
+    "o4": "The guideline applies nonopioid therapies to acute pain too, and prefers them for subacute and chronic pain."
+   },
+   "teaching_point": "Nonopioid first for many acute pains.",
+   "references": [
+    {
+     "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, United States, 2022: Recommendations and Guiding Principles (page dated May 6, 2024)",
+     "detail": "Recommendations 1 and 2: nonopioid therapies",
+     "url": "https://www.cdc.gov/overdose-prevention/hcp/clinical-guidance/recommendations-and-principles.html"
+    },
+    {
+     "source": "CDC, Nonopioid Therapies for Pain: A Clinical Reference (undated; based on the 2022 CDC Clinical Practice Guideline for Prescribing Opioids for Pain)",
+     "detail": "Nonpharmacologic therapies (ice, heat, elevation, rest, massage, exercise) and nonopioid medications",
+     "url": "https://www.cdc.gov/overdose-resources/pdf/DOP_Nonopioid_Tool_508_FINAL.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0544",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Comfort",
+   "subtopic": "Nonpharmacologic pain relief",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A nurse plans comfort measures for a client with a musculoskeletal injury. Which 3 are nonpharmacologic therapies listed in the CDC nonopioid clinical reference?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Topical NSAID"
+     },
+     {
+      "id": "o2",
+      "text": "Tricyclic antidepressant"
+     },
+     {
+      "id": "o3",
+      "text": "Ice"
+     },
+     {
+      "id": "o4",
+      "text": "Massage"
+     },
+     {
+      "id": "o5",
+      "text": "Acetaminophen"
+     },
+     {
+      "id": "o6",
+      "text": "Heat"
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "The CDC reference lists nonpharmacologic therapies such as ice, heat, elevation, rest, immobilization, exercise and massage, separately from nonopioid medications such as acetaminophen and topical or oral NSAIDs.",
+   "rationale_by_option": {
+    "o1": "Topical NSAIDs are nonopioid medications, not nonpharmacologic therapies.",
+    "o2": "Tricyclic antidepressants are medications, not nonpharmacologic therapies.",
+    "o3": "Correct. Ice is listed as a nonpharmacologic therapy.",
+    "o4": "Correct. Massage is listed as a nonpharmacologic therapy.",
+    "o5": "Acetaminophen is a nonopioid medication, not a nonpharmacologic therapy.",
+    "o6": "Correct. Heat is listed as a nonpharmacologic therapy."
+   },
+   "teaching_point": "Ice, heat, massage: no medicine needed.",
+   "references": [
+    {
+     "source": "CDC, Nonopioid Therapies for Pain: A Clinical Reference (undated; based on the 2022 CDC Clinical Practice Guideline for Prescribing Opioids for Pain)",
+     "detail": "Nonpharmacologic therapies (ice, heat, elevation, rest, massage, exercise) and nonopioid medications",
+     "url": "https://www.cdc.gov/overdose-resources/pdf/DOP_Nonopioid_Tool_508_FINAL.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0545",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "BCC",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Comfort",
+   "subtopic": "Nonpharmacologic pain relief",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with knee osteoarthritis pain for several months asks about treatment. Which statement reflects the 2022 CDC guideline?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "\"Exercise makes osteoarthritis pain worse and should be avoided.\""
+     },
+     {
+      "id": "o2",
+      "text": "\"Opioids are preferred once pain lasts longer than a few weeks.\""
+     },
+     {
+      "id": "o3",
+      "text": "\"Chronic pain like yours cannot be treated without an opioid.\""
+     },
+     {
+      "id": "o4",
+      "text": "\"Nonopioid therapies are preferred for subacute and chronic pain.\""
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC 2022 recommendation 2: nonopioid therapies are preferred for subacute and chronic pain. The CDC reference lists hip or knee osteoarthritis among those conditions and exercise among the nonpharmacologic therapies.",
+   "rationale_by_option": {
+    "o1": "The CDC reference lists exercise among nonpharmacologic therapies.",
+    "o2": "The guideline prefers nonopioid therapies for subacute and chronic pain.",
+    "o3": "The guideline describes many nonopioid options for chronic pain.",
+    "o4": "Correct. CDC recommendation 2 says nonopioid therapies are preferred for subacute and chronic pain, and the CDC reference lists hip or knee osteoarthritis among examples."
+   },
+   "teaching_point": "Chronic pain: nonopioid therapy is preferred.",
+   "references": [
+    {
+     "source": "CDC Clinical Practice Guideline for Prescribing Opioids for Pain, United States, 2022: Recommendations and Guiding Principles (page dated May 6, 2024)",
+     "detail": "Recommendations 1 and 2: nonopioid therapies",
+     "url": "https://www.cdc.gov/overdose-prevention/hcp/clinical-guidance/recommendations-and-principles.html"
+    },
+    {
+     "source": "CDC, Nonopioid Therapies for Pain: A Clinical Reference (undated; based on the 2022 CDC Clinical Practice Guideline for Prescribing Opioids for Pain)",
+     "detail": "Nonpharmacologic therapies (ice, heat, elevation, rest, massage, exercise) and nonopioid medications",
+     "url": "https://www.cdc.gov/overdose-resources/pdf/DOP_Nonopioid_Tool_508_FINAL.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }
