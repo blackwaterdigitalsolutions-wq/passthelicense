@@ -1244,7 +1244,14 @@
      "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bb62088f-e9af-4644-9f57-cb90bab0f199"
     }
    ],
-   "number_sources": [],
+   "number_sources": [
+    {
+     "value": "eGFR between 30 and 60",
+     "refs": [
+      0
+     ]
+    }
+   ],
    "status": "draft",
    "author_id": "claude",
    "checked_by": "",
