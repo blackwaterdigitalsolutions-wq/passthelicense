@@ -47,8 +47,16 @@ class Series910(unittest.TestCase):
         x = EXAMS[prefix]
         return rows(prefix, x['line'], x['sections'])
 
-    def validate(self, prefix, sample):
-        path = Path(f'incoming/{prefix}_Batch_1.csv')
+    def batches(self, prefix):
+        """The sample split the way real batches are numbered: batch N holds IDs (N-1)01 to N00 (ID blocks)."""
+        out = {}
+        for i, r in enumerate(self.sample(prefix)):
+            n = i // 100 + 1
+            out.setdefault(n, []).append(dict(r, Batch=str(n)))
+        return out
+
+    def validate(self, prefix, sample, n=1):
+        path = Path(f'incoming/{prefix}_Batch_{n}.csv')
         write_csv(path, sample, reviewed=True)
         validator.errors = []
         validator.validate(str(path))
@@ -81,18 +89,51 @@ class Series910(unittest.TestCase):
     def test_pipeline_and_sources(self):
         for prefix in EXAMS:
             with self.subTest(prefix=prefix):
-                self.assertEqual(self.validate(prefix, self.sample(prefix)), [])
-                path = f'incoming/{prefix}_Batch_1.csv'
-                ok, info = merge_wave.merge_one(path)
-                self.assertTrue(ok, info)
+                merged = []
+                for n, items in self.batches(prefix).items():
+                    self.assertEqual(self.validate(prefix, items, n), [])
+                    ok, info = merge_wave.merge_one(f'incoming/{prefix}_Batch_{n}.csv')
+                    self.assertTrue(ok, info)
+                    self.assertTrue(Path(f'question-bank/waves-archive/{prefix}_Batch_{n}.csv').exists())
+                    merged += items
                 bank = f'{prefix}_Bank.csv'
                 self.assertEqual(Path('question-bank', bank).read_bytes(), Path('site/data', bank).read_bytes())
-                self.assertTrue(Path(f'question-bank/waves-archive/{prefix}_Batch_1.csv').exists())
                 with Path('question-bank', bank).open() as fh:
-                    self.assertEqual(list(csv.DictReader(fh)), self.sample(prefix))
+                    self.assertEqual(list(csv.DictReader(fh)), merged)
                 n = EXAMS[prefix]['facts'][0]
                 self.assertEqual(validator.load_bank(prefix, 'general')[1], {prefix: n})
-                self.assertTrue(self.validate(prefix, self.sample(prefix)))  # the same IDs again are duplicates
+                self.assertTrue(self.validate(prefix, self.batches(prefix)[1]))  # the same IDs again are duplicates
+
+    def test_id_blocks_make_batches_independent(self):
+        # Batch N owns IDs (N-1)01 to N00, whatever the bank or other open batches hold (#1684-#1692).
+        for prefix in EXAMS:
+            pool = self.sample('S10')  # 145 distinct rows, enough to overfill a block for either exam
+
+            def block(n, start, count):
+                return [dict(r, ID=f'{prefix}-{start + i:03d}', Batch=str(n), Line=EXAMS[prefix]['line'])
+                        for i, r in enumerate(pool[:count])]
+
+            with self.subTest(prefix=prefix):
+                self.assertEqual(self.validate(prefix, block(3, 201, 5), 3), [])  # batch 3 alone, off an empty bank
+                self.assertTrue(self.validate(prefix, block(3, 1, 5), 3))  # wrong block
+                self.assertTrue(self.validate(prefix, block(3, 202, 5), 3))  # must start at the block's first ID
+                self.assertEqual(self.validate(prefix, block(3, 201, 100), 3), [])  # a full block
+                errs = self.validate(prefix, block(3, 201, 101), 3)
+                self.assertTrue(any('ID block' in e for e in errs), errs)
+                self.assertEqual(self.validate(prefix, block(9, 801, 5), 9), [])  # the last planned batch fits
+                for f in Path('incoming').glob('*.csv'):
+                    f.unlink()
+                # Batches built in parallel validate together in any order, and merging one does not shift the rest.
+                for n in (6, 2, 4):
+                    write_csv(Path(f'incoming/{prefix}_Batch_{n}.csv'), block(n, (n - 1) * 100 + 1, 3), reviewed=True)
+                validator.errors = []
+                self.assertEqual(validator.main(), 0, validator.errors)
+                ok, info = merge_wave.merge_one(f'incoming/{prefix}_Batch_4.csv')
+                self.assertTrue(ok, info)
+                validator.errors = []
+                self.assertEqual(validator.main(), 0, validator.errors)
+                for f in Path('incoming').glob('*.csv'):
+                    f.unlink()
 
     def test_invalid_fields_fail_closed(self):
         bad = {'S9': [('ID', 'S10-001'), ('Line', 'Series 10')], 'S10': [('ID', 'S9-001'), ('Line', 'Series 9')]}
@@ -101,7 +142,7 @@ class Series910(unittest.TestCase):
                                ('Line', 'Series 24'), ('Batch', '2'), ('Source', ''),
                                ('Source URL', 'http://bad'), ('Reviewed', 'yes')] + bad[prefix]:
                 with self.subTest(prefix=prefix, col=col, value=value):
-                    sample = self.sample(prefix); sample[0][col] = value
+                    sample = self.batches(prefix)[1]; sample[0][col] = value
                     self.assertTrue(self.validate(prefix, sample))
 
     def test_card_sections(self):
