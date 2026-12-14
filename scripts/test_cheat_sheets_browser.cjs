@@ -18,7 +18,11 @@ const SHEETS = {
   'series-24': ['series-24-practice-test.html'],
   'drivers-permit': ['drivers-permit-practice-test.html'],
   'series-57': ['series-57-practice-test.html'],
+  // NCLEX (#1603): built as hidden previews until launch (#1605, #1606), so the hub does not list their topic sheets yet.
+  'nclex-rn': ['nclex-rn-practice-test.html'],
+  'nclex-pn': ['nclex-pn-practice-test.html'],
 };
+const PREVIEW_TOPICS = ['lab-values', 'acid-base-vitals-glucose', 'medications'].flatMap((t) => [`nclex-rn-${t}`, `nclex-pn-${t}`]);
 // Built only after launch; skipped while the sheet is not published (Series 57 launched in #1346).
 const LAUNCH_GATED = new Set([]);
 
@@ -39,7 +43,7 @@ const pdfPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g)
   await page.goto(`${origin}/cheat-sheets/index.html`);
   const topics = await page.locator('a.cs-topic-link').evaluateAll((a) => a.map((x) => x.getAttribute('href').replace(/^.*cheat-sheets\//, '').replace(/\.html$/, '')));
   assert(topics.length >= 3, `hub lists the topic sheets (${topics.length})`);
-  const all = Object.entries(SHEETS).concat(topics.map((t) => [t, []]));
+  const all = Object.entries(SHEETS).concat([...new Set(topics.concat(PREVIEW_TOPICS))].map((t) => [t, []]));
 
   for (const [slug, examPages] of all) {
     const topic = !(slug in SHEETS);

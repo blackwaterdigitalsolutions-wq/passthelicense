@@ -99,6 +99,9 @@ class Build(unittest.TestCase):
     def test_topic_pages(self):
         data = json.loads((ROOT / 'site/content/cheat_topics.json').read_text())
         hub = (self.dist / 'cheat-sheets/index.html').read_text()
+        # NCLEX (#1603): built as hidden previews until launch (#1605, #1606): noindex and off the hub until then
+        fields = json.loads((ROOT / 'site/content/fields.json').read_text())
+        hidden = {x['slug'] for x in fields.get('exams', []) if x.get('engine') == 'ngn' and not x.get('live')}
         pages = []
         for slug, t in data.items():
             if slug.startswith('_') or t['exam'] == 'real-estate' or t['exam'].startswith('cdl-'): continue  # real estate: test_re.py (#919); CDL until launch #1365/#1377: test_cdl.py
@@ -114,7 +117,11 @@ class Build(unittest.TestCase):
             art = html[html.index('<article class="cs"'):html.index('</article>', html.index('<article class="cs"'))]
             self.assertNotIn('ad-slot', art, slug)
             self.assertIn('data-ad="sheet-below"', html, slug)
-            self.assertIn(f'cheat-sheets/{slug}', hub, slug)
+            if t['exam'] in hidden:
+                self.assertIn('<meta name="robots" content="noindex">', html, slug)
+                self.assertNotIn(f'cheat-sheets/{slug}', hub, slug)
+            else:
+                self.assertIn(f'cheat-sheets/{slug}', hub, slug)
             main = (self.dist / f"cheat-sheets/{t['exam']}.html").read_text()
             self.assertIn(f'cheat-sheets/{slug}', main, slug)
         sm = (self.dist / 'sitemap.xml').read_text()

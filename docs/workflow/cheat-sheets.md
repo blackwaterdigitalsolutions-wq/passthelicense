@@ -42,3 +42,7 @@ charts. Key = page slug, which starts with the exam slug
 
 New topic sheets are listed on the cheat sheet hub, the exam's main sheet, and
 the exam page automatically.
+
+A hidden registry exam (`live: false`) still gets its sheets, built as hidden previews: noindex, off the hub and the
+sitemap, and reachable only from the hidden exam page. `test_cheat_sheets_browser.cjs` lists the NCLEX previews by
+name, because the hub doesn't show them until launch.

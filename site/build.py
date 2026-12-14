@@ -2611,8 +2611,9 @@ NCLEX_DISCLAIMER = (
     'guidelines and product labeling, and the direction of your instructor or a licensed health care provider. '
     'Guidelines change, and this content may contain errors or be out of date. Using this site does not guarantee you '
     'will pass the NCLEX. If you find an error, please report it with the button on the question.')
-NCLEX_TM = ('NCLEX&reg;, NCLEX-RN&reg; and NCLEX-PN&reg; are registered trademarks of NCSBN, which is not affiliated with '
-            'Pass the License. Next Generation NCLEX (NGN) is NCSBN&#39;s name for the current exam format and is used '
+NCLEX_TM_MARK = ('NCLEX&reg;, NCLEX-RN&reg; and NCLEX-PN&reg; are registered trademarks of NCSBN, which is not affiliated '
+                 'with Pass the License.')
+NCLEX_TM = NCLEX_TM_MARK + (' Next Generation NCLEX (NGN) is NCSBN&#39;s name for the current exam format and is used '
             'here only to describe it.')
 NCLEX_POLICY = ('We never accept or publish recalled NCLEX questions. Every practice item is original and cites its '
                 'sources, and every correction is listed in our <a href="/nclex-corrections.html">NCLEX correction log</a>.')
@@ -2620,12 +2621,15 @@ NCLEX_CORRECTIONS = 'nclex-corrections.html'
 NCLEX_LIVE = any(x.get('engine') == 'ngn' and x.get('live') for x in load_json('fields.json').get('exams', []))
 def nclex_legal_section():
     return content('legal/nclex.html', nclex_disclaimer=e(NCLEX_DISCLAIMER), nclex_tm=NCLEX_TM, nclex_policy=NCLEX_POLICY)
-def nclex_notices():
-    """Top of every NCLEX page: the banner, then the one-time acknowledgement (shown by ngn-legal.js only until the
-    reader chooses I understand on this device; it hides the practice tools until then)."""
+def nclex_banner():
+    """Top of every NCLEX page: the short disclaimer with the full text behind Read the full disclaimer."""
     return ('<aside class="nclex-banner" aria-label="NCLEX practice disclaimer"><p><b>Educational exam practice only.</b> '
             'Pass the License is not affiliated with or endorsed by NCSBN.</p>'
-            f'<details><summary>Read the full disclaimer</summary><p>{e(NCLEX_DISCLAIMER)}</p><p>{NCLEX_POLICY}</p></details></aside>'
+            f'<details><summary>Read the full disclaimer</summary><p>{e(NCLEX_DISCLAIMER)}</p><p>{NCLEX_POLICY}</p></details></aside>')
+def nclex_notices():
+    """Top of every NCLEX practice page: the banner, then the one-time acknowledgement (shown by ngn-legal.js only
+    until the reader chooses I understand on this device; it hides the practice tools until then)."""
+    return (nclex_banner() +
             '<section class="nclex-ack" id="ngn-ack" aria-labelledby="ngn-ack-h" hidden><h2 id="ngn-ack-h">Before you start</h2>'
             f'<p>{e(NCLEX_DISCLAIMER)}</p><button type="button" class="btn ngn-ack-ok">I understand</button></section>')
 def nclex_footer():
@@ -3516,6 +3520,15 @@ def _cs_topics(exam, fd):
     if gl:
         out += f'<p class="note">Need a definition? Look it up in the <a href="../{gl}">{"securities" if fd["securities"] else e(fd["name"])} glossary</a>.</p>'
     return out + '</nav>'
+_NGN_SLUGS = {x['slug'] for x in REGISTRY_EXAMS if x.get('engine') == 'ngn'}
+def _cs_nclex(fd, body):
+    """NCLEX sheets (#1603) carry the #1571 notices: the disclaimer banner above the sheet on the web page, and the
+    trademark attribution plus 'not clinical advice' in the sheet's footer, so it prints too."""
+    if fd['slug'] not in _NGN_SLUGS: return body
+    body = body.replace('\n  <article class="cs"', '\n  ' + nclex_banner() + '\n  <article class="cs"', 1)
+    _end = 'on the web version of this page.</p>'
+    assert body.count(_end) == 1, 'cheat sheet footer text changed: update _cs_nclex'
+    return body.replace(_end, _end[:-4] + ' Practice content, not clinical advice. ' + NCLEX_TM_MARK + '</p>', 1)
 for _slug, cs in CHEAT_SHEETS.items():
     fd, pth = cs['deck'], cs['page']
     _secs = _cs_secs_html(cs['sections'])
@@ -3525,6 +3538,7 @@ for _slug, cs in CHEAT_SHEETS.items():
         crumbs=crumbs('../', [(cs['exam_page'], fd['name']), (None, 'Cheat sheet')]),
         deck=f"../{fd['page']}", practice_link=f' <a href="../{cs["exam_page"]}">Take the practice test</a>',
         regulator=_cs_regulator(fd))
+    body = _cs_nclex(fd, body)
     _more = _cs_more(_slug, pth)
     # #1643: the topic/glossary links go above the sheet's own ad slot, so the text after the last slot (which
     # decides whether a page-end slot is added) does not change and ad placement stays as it was
@@ -3550,6 +3564,7 @@ for _slug, t in CHEAT_TOPICS.items():
         main=f"../{main['page']}", deck=f"../{fd['page']}", practice_link=f' <a href="../{t["exam_page"]}">Take the practice test</a>',
         regulator=_cs_regulator(fd),
         more=_cs_more(t['exam'], pth))
+    body = _cs_nclex(fd, body)
     _hide = _cs_hidden(fd)
     _tl = '' if _hide else _cs_topics(t['exam'], fd)  # #1643: above the sheet's ad slot, as on the main sheet
     if _tl: body = body.replace('<div class="ad-slot" data-ad="sheet-below">', _tl + '\n  <div class="ad-slot" data-ad="sheet-below">', 1)
