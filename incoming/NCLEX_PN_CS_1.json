@@ -962,10 +962,6 @@
         ],
         "rows": [
          [
-          "Day before admission",
-          "81.6 kg"
-         ],
-         [
           "Hospital day 1",
           "84.4 kg"
          ]
@@ -1009,10 +1005,6 @@
          "Weight"
         ],
         "rows": [
-         [
-          "Day before admission",
-          "81.6 kg"
-         ],
          [
           "Hospital day 1",
           "84.4 kg"
@@ -4983,7 +4975,7 @@
      },
      {
       "id": "h7",
-      "text": "Weight taken after voiding, in the same gown."
+      "text": "Weight taken after voiding."
      }
     ]
    },
@@ -5051,10 +5043,6 @@
     {
      "tab": "Nurses' Notes",
      "version": 1
-    },
-    {
-     "tab": "Daily Weights",
-     "version": 1
     }
    ],
    "layout": {
@@ -5069,7 +5057,7 @@
      },
      {
       "id": "r3",
-      "text": "Weight up since the day before admission"
+      "text": "Short of breath walking to the bathroom"
      },
      {
       "id": "r4",
@@ -5101,14 +5089,14 @@
    "ui_constraints": {
     "one_per_row": true
    },
-   "rationale_overall": "Crackles, edema and weight gain point to fluid volume excess.",
+   "rationale_overall": "Crackles, edema and dyspnea point to fluid volume excess.",
    "rationale_by_option": {
     "r1": "Crackles are a sign of hypervolemia.",
     "r2": "Edema is a sign of hypervolemia.",
-    "r3": "Weight gain is a sign of hypervolemia.",
+    "r3": "Dyspnea is a sign of hypervolemia.",
     "r4": "Dry mouth and thirst are signs of fluid volume deficit, not excess."
    },
-   "teaching_point": "Crackles, edema, weight gain: too much fluid.",
+   "teaching_point": "Crackles, edema, dyspnea: too much fluid.",
    "references": [
     {
      "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
@@ -5152,10 +5140,6 @@
     {
      "tab": "Nurses' Notes",
      "version": 1
-    },
-    {
-     "tab": "Daily Weights",
-     "version": 1
     }
    ],
    "layout": {
@@ -5178,7 +5162,7 @@
      "s2": [
       {
        "id": "b1",
-       "text": "orthopnea, crackles, ankle swelling and weight gain"
+       "text": "orthopnea, crackles, ankle swelling and dyspnea"
       },
       {
        "id": "b2",
@@ -5209,7 +5193,7 @@
    "ui_constraints": {
     "fill_all": true
    },
-   "rationale_overall": "Orthopnea, crackles, edema and weight gain together show fluid volume excess from heart failure.",
+   "rationale_overall": "Orthopnea, crackles, edema and dyspnea together show fluid volume excess from heart failure.",
    "rationale_by_option": {
     "a1": "Correct. These findings show fluid overload from heart failure.",
     "a2": "Deficit causes thirst, dry membranes and low output, not edema and crackles.",
