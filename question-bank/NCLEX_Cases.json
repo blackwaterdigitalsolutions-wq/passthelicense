@@ -162,10 +162,10 @@
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2e3c748-28ce-4c50-a182-721912919840"
     }
    ],
-   "status": "draft",
+   "status": "fact_checked",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN",
     "DAILYMED:furosemide"
@@ -289,10 +289,10 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
     }
    ],
-   "status": "draft",
+   "status": "fact_checked",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
@@ -449,10 +449,10 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
     }
    ],
-   "status": "draft",
+   "status": "fact_checked",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
@@ -555,10 +555,10 @@
      "url": "https://doi.org/10.1016/j.jacc.2024.11.009"
     }
    ],
-   "status": "draft",
+   "status": "fact_checked",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN",
     "DAILYMED:nitroglycerin"
@@ -659,10 +659,10 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
     }
    ],
-   "status": "draft",
+   "status": "fact_checked",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
@@ -753,10 +753,10 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
     }
    ],
-   "status": "draft",
+   "status": "fact_checked",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
@@ -872,10 +872,10 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
     }
    ],
-   "status": "draft",
+   "status": "fact_checked",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN",
     "SSC2026"
@@ -996,10 +996,10 @@
      "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
     }
    ],
-   "status": "draft",
+   "status": "fact_checked",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN",
     "AHA_BP2025"
