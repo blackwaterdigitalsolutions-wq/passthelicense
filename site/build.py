@@ -349,7 +349,7 @@ GEN_INDEX_EXAMS = {d['slug'] for d in _exams_json['exam_defs']}
 SECURITIES_DEFS = _exams_json.get('securities_defs', [])
 SECURITIES = [dict(d, qs=securities.load_bank(DATA, d), page=d['slug'] + '-practice-test.html') for d in SECURITIES_DEFS]
 # Exams whose practice, cards and glossary entries publish together: nothing shows until both flags are on.
-COUPLED_LAUNCH = {'S7', 'S24', 'S57'}  # Series 7 (#654), Series 24 (#1220) and Series 57 (#1346)
+COUPLED_LAUNCH = {'S7', 'S24', 'S57', 'S9', 'S10'}  # Series 7 (#654), 24 (#1220), 57 (#1346), 9 and 10 (#1698)
 LIVE_SECURITIES = [d for d in SECURITIES if d.get('live') and d['qs']
                    and (not (d['prefix'] in COUPLED_LAUNCH or d.get('shared_bank')) or d.get('flashcards_live'))]
 # Function study pages (issue #437): one per function once the exam is live and the function has at least
@@ -1958,6 +1958,11 @@ for d in LIVE_SECURITIES:
     if d['prefix'] == 'S24' and _s57:  # #1346: the trader path to the Series 24
         _path_guide += (f'<p class="note">Supervising traders? The Securities Trader Principal registration pairs the Series 24 '
                         f'with the SIE and the <a href="{_s57["page"]}">Series 57</a>.</p>')
+    if d['prefix'] in ('S9', 'S10'):  # #1683: the two halves of one registration; link the other once it is live
+        _pair = next((x for x in LIVE_SECURITIES if x['prefix'] == ('S10' if d['prefix'] == 'S9' else 'S9')), None)
+        if _pair:
+            _path_guide += (f'<p class="note">The General Securities Sales Supervisor registration needs both the Series 9 and the '
+                            f'Series 10. Practice the other half: <a href="{_pair["page"]}">{e(_pair["name"])}</a>.</p>')
     _nm = e(d['name'])
     _quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{d["slug"]}" data-lines="{_nm}" data-securities="{e(json.dumps(spec, separators=(",", ":")))}" '
              f'data-title="Build your {_nm} test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
@@ -3600,7 +3605,7 @@ if CHEAT_SHEETS:
 # and unlinked until the exam's `flashcards_live` flag is on (the launch switch, issue #473). The securities page
 # shows only live exams' cards once any securities exam is live.
 OUTLINES = _exams_json.get('securities_outlines', {})
-SEC_ORDER = list(OUTLINES) or ['SIE', 'S6', 'S7', 'S63', 'S65', 'S66', 'S24', 'S57']
+SEC_ORDER = list(OUTLINES) or ['SIE', 'S6', 'S7', 'S63', 'S65', 'S66', 'S24', 'S57', 'S9', 'S10']
 def _sec_name(tag): return (OUTLINES.get(tag) or {}).get('name') or tag
 def _sec_label(tag, sec):
     nm = ((OUTLINES.get(tag) or {}).get('sections') or {}).get(sec)
