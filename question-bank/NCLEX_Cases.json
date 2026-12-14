@@ -2152,6 +2152,1101 @@
     "NCSBN_2026_PLAN",
     "DAILYMED:nitroglycerin"
    ]
+  },
+  {
+   "case_id": "RN-CS-021",
+   "exam": "RN",
+   "title": "Acute ischemic stroke",
+   "setting": "Emergency department, then medical-surgical unit",
+   "client_summary": "A 68-year-old client is brought to the emergency department by their spouse after sudden trouble with balance and speech.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0905",
+       "text": "Spouse reports the client suddenly lost their balance while walking at 0840. Speech is slurred. The left side of the face droops. The left arm drifts down when both arms are raised. Client says part of their vision is missing. Client is alert and follows commands. Skin warm and dry."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0905",
+          "168/94",
+          "84",
+          "18",
+          "97% room air",
+          "98.4 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0915",
+       "text": "Stroke alert. CT of the head now. Nothing by mouth until a swallow screen is done. Neurologic checks as prescribed. IV alteplase per stroke protocol if prescribed after the CT is reviewed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0905",
+       "text": "Spouse reports the client suddenly lost their balance while walking at 0840. Speech is slurred. The left side of the face droops. The left arm drifts down when both arms are raised. Client says part of their vision is missing. Client is alert and follows commands. Skin warm and dry."
+      },
+      {
+       "time": "1300",
+       "text": "Transferred to the medical-surgical unit. IV alteplase was given in the emergency department. Speech clearer. Left facial droop less marked. Left arm drift unchanged. Client does not notice the nurse who enters on the left side. Swallow screen not yet done."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0905",
+       "text": "Spouse reports the client suddenly lost their balance while walking at 0840. Speech is slurred. The left side of the face droops. The left arm drifts down when both arms are raised. Client says part of their vision is missing. Client is alert and follows commands. Skin warm and dry."
+      },
+      {
+       "time": "1300",
+       "text": "Transferred to the medical-surgical unit. IV alteplase was given in the emergency department. Speech clearer. Left facial droop less marked. Left arm drift unchanged. Client does not notice the nurse who enters on the left side. Swallow screen not yet done."
+      },
+      {
+       "time": "1700",
+       "text": "Speech clear. Left facial droop barely visible. Left arm still drifts down when both arms are raised. Client is now drowsy and hard to wake."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-021-1",
+    "RN-CS-021-2",
+    "RN-CS-021-3",
+    "RN-CS-021-4",
+    "RN-CS-021-5",
+    "RN-CS-021-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-022",
+   "exam": "RN",
+   "title": "Tonic-clonic seizure and status epilepticus",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 34-year-old client with a seizure disorder is admitted for observation after a seizure at home.",
+   "client_need_tags": [
+    "SIPC",
+    "PA",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Client admitted for observation after a seizure at home. Alert and oriented. Seizure precautions in place."
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Seizure precautions. Oxygen and suction equipment at the bedside. Bed in the lowest position. Lorazepam IV as prescribed for a seizure lasting more than five minutes. Notify the primary health care provider of any seizure."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Client admitted for observation after a seizure at home. Alert and oriented. Seizure precautions in place."
+      },
+      {
+       "time": "1420",
+       "text": "Client cried out, became rigid and then had jerking of all four limbs while sitting in the bedside chair. Unresponsive. Eyeglasses on. Over-bed table pushed against the chair. Shirt buttoned tightly at the neck. Oxygen and suction equipment at the bedside."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Client admitted for observation after a seizure at home. Alert and oriented. Seizure precautions in place."
+      },
+      {
+       "time": "1420",
+       "text": "Client cried out, became rigid and then had jerking of all four limbs while sitting in the bedside chair. Unresponsive. Eyeglasses on. Over-bed table pushed against the chair. Shirt buttoned tightly at the neck. Oxygen and suction equipment at the bedside."
+      },
+      {
+       "time": "1427",
+       "text": "Jerking of all four limbs continues; seizure started at 1420. Client on the floor on a pad, turned to the side. Saliva at the corner of the mouth. Unresponsive."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 4,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Client admitted for observation after a seizure at home. Alert and oriented. Seizure precautions in place."
+      },
+      {
+       "time": "1420",
+       "text": "Client cried out, became rigid and then had jerking of all four limbs while sitting in the bedside chair. Unresponsive. Eyeglasses on. Over-bed table pushed against the chair. Shirt buttoned tightly at the neck. Oxygen and suction equipment at the bedside."
+      },
+      {
+       "time": "1427",
+       "text": "Jerking of all four limbs continues; seizure started at 1420. Client on the floor on a pad, turned to the side. Saliva at the corner of the mouth. Unresponsive."
+      },
+      {
+       "time": "1450",
+       "text": "Seizure stopped at 1429 after IV lorazepam. Client lying on their side. Breathing regular and airway clear. Drowsy but opens eyes to voice. Confused about where they are."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-022-1",
+    "RN-CS-022-2",
+    "RN-CS-022-3",
+    "RN-CS-022-4",
+    "RN-CS-022-5",
+    "RN-CS-022-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-023",
+   "exam": "RN",
+   "title": "Hypoglycemia in a client with type 1 diabetes",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 45-year-old client with type 1 diabetes is being treated for cellulitis and becomes shaky before lunch.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1130",
+       "text": "Client with type 1 diabetes admitted yesterday with cellulitis of the right lower leg. Received scheduled rapid-acting insulin at 0730 and ate only a few bites of breakfast. Now shaky, sweating and irritable. Says they feel hungry. Alert and able to swallow. Right lower leg red and warm."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Bedside glucose"
+        ],
+        "rows": [
+         [
+          "1130",
+          "128/76",
+          "112",
+          "18",
+          "58 mg/dL"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "For low blood glucose: 15 g of glucose gel by mouth if able to swallow. Glucagon as prescribed if the client cannot swallow safely. Bedside glucose before meals and at bedtime. Rapid-acting insulin with meals as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1130",
+       "text": "Client with type 1 diabetes admitted yesterday with cellulitis of the right lower leg. Received scheduled rapid-acting insulin at 0730 and ate only a few bites of breakfast. Now shaky, sweating and irritable. Says they feel hungry. Alert and able to swallow. Right lower leg red and warm."
+      },
+      {
+       "time": "1146",
+       "text": "15 g of glucose gel given by mouth at 1131. Bedside glucose at 1146 is 64 mg/dL. Client still shaky and sweating."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "1130",
+       "text": "Client with type 1 diabetes admitted yesterday with cellulitis of the right lower leg. Received scheduled rapid-acting insulin at 0730 and ate only a few bites of breakfast. Now shaky, sweating and irritable. Says they feel hungry. Alert and able to swallow. Right lower leg red and warm."
+      },
+      {
+       "time": "1146",
+       "text": "15 g of glucose gel given by mouth at 1131. Bedside glucose at 1146 is 64 mg/dL. Client still shaky and sweating."
+      },
+      {
+       "time": "1215",
+       "text": "Second 15 g of glucose gel given at 1147. Bedside glucose at 1202 is 96 mg/dL. Client no longer shaky or sweating. Eating lunch."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-023-1",
+    "RN-CS-023-2",
+    "RN-CS-023-3",
+    "RN-CS-023-4",
+    "RN-CS-023-5",
+    "RN-CS-023-6"
+   ],
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "case_id": "RN-CS-024",
+   "exam": "RN",
+   "title": "Diabetic ketoacidosis",
+   "setting": "Emergency department",
+   "client_summary": "A 22-year-old client with type 1 diabetes comes to the emergency department after a day of vomiting with the flu.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2030",
+       "text": "Client with type 1 diabetes has had the flu with vomiting since yesterday. Stopped taking their basal insulin because they were not eating. Deep, rapid, labored breathing. Fruity breath odor. Very thirsty and urinating often. Drowsy but answers questions."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "2045",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Blood glucose",
+          "486 mg/dL",
+          "70-99 mg/dL (fasting)"
+         ],
+         [
+          "Urine ketones",
+          "Positive",
+          "Negative"
+         ],
+         [
+          "Arterial pH",
+          "7.21",
+          "7.35-7.45"
+         ],
+         [
+          "PaCO2",
+          "30 mm Hg",
+          "35-45 mm Hg"
+         ],
+         [
+          "HCO3",
+          "12 mEq/L",
+          "22-26 mEq/L"
+         ],
+         [
+          "Potassium",
+          "5.8 mEq/L",
+          "3.5-5.0 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2050",
+       "text": "IV fluids as prescribed. IV insulin infusion per protocol. Continuous cardiac monitoring. Hourly bedside glucose. Repeat potassium and arterial blood gases as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "2030",
+       "text": "Client with type 1 diabetes has had the flu with vomiting since yesterday. Stopped taking their basal insulin because they were not eating. Deep, rapid, labored breathing. Fruity breath odor. Very thirsty and urinating often. Drowsy but answers questions."
+      },
+      {
+       "time": "0300",
+       "text": "Breathing easier and no longer labored. Fruity breath odor gone. Alert and oriented. Tolerating sips of water."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "2045",
+         "0245",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Blood glucose",
+          "486 mg/dL",
+          "220 mg/dL",
+          "70-99 mg/dL (fasting)"
+         ],
+         [
+          "Urine ketones",
+          "Positive",
+          "Trace",
+          "Negative"
+         ],
+         [
+          "Arterial pH",
+          "7.21",
+          "7.36",
+          "7.35-7.45"
+         ],
+         [
+          "PaCO2",
+          "30 mm Hg",
+          "40 mm Hg",
+          "35-45 mm Hg"
+         ],
+         [
+          "HCO3",
+          "12 mEq/L",
+          "22 mEq/L",
+          "22-26 mEq/L"
+         ],
+         [
+          "Potassium",
+          "5.8 mEq/L",
+          "4.3 mEq/L",
+          "3.5-5.0 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-024-1",
+    "RN-CS-024-2",
+    "RN-CS-024-3",
+    "RN-CS-024-4",
+    "RN-CS-024-5",
+    "RN-CS-024-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    },
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Hyperglycemic crises: risk factors and precipitating medications; outpatient management of mild DKA and when to seek immediate care; basal insulin during illness",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "case_id": "RN-CS-025",
+   "exam": "RN",
+   "title": "Hyperkalemia with chronic kidney disease",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 63-year-old client with chronic kidney disease is admitted with fatigue and muscle cramps.",
+   "client_need_tags": [
+    "PA",
+    "PPT",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client with chronic kidney disease admitted with fatigue. Reports muscle cramping and loose stools for two days. Irritable. Takes an ACE inhibitor at home. Lungs clear. Skin intact."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "0630",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Potassium",
+          "6.6 mEq/L",
+          "3.5-5.0 mEq/L"
+         ],
+         [
+          "Sodium",
+          "138 mEq/L",
+          "136-145 mEq/L"
+         ],
+         [
+          "BUN",
+          "62 mg/dL",
+          "8-20 mg/dL"
+         ],
+         [
+          "Creatinine",
+          "4.1 mg/dL",
+          "0.7-1.3 mg/dL"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0715",
+       "text": "Continuous cardiac monitoring. Calcium gluconate IV now. Regular insulin IV with dextrose IV now. Sodium polystyrene sulfonate as prescribed. Bedside glucose every hour for 4 hours. Low-potassium diet. Repeat potassium at 1030."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client with chronic kidney disease admitted with fatigue. Reports muscle cramping and loose stools for two days. Irritable. Takes an ACE inhibitor at home. Lungs clear. Skin intact."
+      },
+      {
+       "time": "1100",
+       "text": "Cardiac rhythm regular on the monitor. Cramping has eased. Bedside glucose at 1000 is 104 mg/dL."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "0630",
+         "1030",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Potassium",
+          "6.6 mEq/L",
+          "5.1 mEq/L",
+          "3.5-5.0 mEq/L"
+         ],
+         [
+          "Sodium",
+          "138 mEq/L",
+          "139 mEq/L",
+          "136-145 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-025-1",
+    "RN-CS-025-2",
+    "RN-CS-025-3",
+    "RN-CS-025-4",
+    "RN-CS-025-5",
+    "RN-CS-025-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-026",
+   "exam": "RN",
+   "title": "Fluid volume excess with chronic kidney disease",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 59-year-old client with chronic kidney disease is admitted with shortness of breath and swollen ankles.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client with chronic kidney disease reports shortness of breath and swollen ankles. Has a cough. Crackles in both lung bases. Neck veins distended while sitting up. Pitting edema in both ankles. Pulses bounding. Alert and oriented."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Weight"
+        ],
+        "rows": [
+         [
+          "0800",
+          "172/98",
+          "96",
+          "24",
+          "93% room air",
+          "Up 3 kg since last week"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0830",
+       "text": "Furosemide IV as prescribed. Fluid restriction. Sodium-restricted diet. Strict intake and output. Daily weight. Basic metabolic panel in the morning. 0.9% sodium chloride IV at 100 mL/hour."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client with chronic kidney disease reports shortness of breath and swollen ankles. Has a cough. Crackles in both lung bases. Neck veins distended while sitting up. Pitting edema in both ankles. Pulses bounding. Alert and oriented."
+      },
+      {
+       "time": "1600",
+       "text": "Urine output has increased since 0900. Breathing easier. Crackles at the right base only. Ankle edema slightly less. Client reports muscle weakness."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "Day 2, 0600",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Potassium",
+          "3.2 mEq/L",
+          "3.5-5.0 mEq/L"
+         ],
+         [
+          "Sodium",
+          "137 mEq/L",
+          "136-145 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-026-1",
+    "RN-CS-026-2",
+    "RN-CS-026-3",
+    "RN-CS-026-4",
+    "RN-CS-026-5",
+    "RN-CS-026-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals (Ernstmeyer and Christman, eds.; WisTech Open), section 15.3 Intravenous Solutions (LibreTexts copy of the Open RN text)",
+     "detail": "Table 15.3: isotonic (0.9% NaCl, lactated Ringer's), hypotonic (0.45% NaCl) and hypertonic (3% NaCl) solutions and their nursing cautions (hypervolemia with heart failure or renal failure; hypovolemia, hypotension or confusion; respiratory distress)",
+     "url": "https://med.libretexts.org/Bookshelves/Nursing/Nursing_Fundamentals_(OpenRN)/15:_Fluids_and_Electrolytes/15.03:_Intravenous_Solutions"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-027",
+   "exam": "RN",
+   "title": "Paralytic ileus after abdominal surgery",
+   "setting": "Surgical unit",
+   "client_summary": "A 70-year-old client is in the second day after a bowel resection.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "BCC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "text": "Day 2, 0800. Second day after a bowel resection. Abdomen distended and painful. Bowel sounds absent in all four quadrants. Has not passed flatus or stool. Nauseated and vomited twice overnight. Incision edges approximated. Lungs clear."
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "text": "Day 2, 0830. Nothing by mouth. Insert a nasogastric tube for decompression and connect to suction. IV fluids as prescribed. Ambulate in the hall as tolerated."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "text": "Day 2, 0800. Second day after a bowel resection. Abdomen distended and painful. Bowel sounds absent in all four quadrants. Has not passed flatus or stool. Nauseated and vomited twice overnight. Incision edges approximated. Lungs clear."
+      },
+      {
+       "text": "Day 4, 0800. Nasogastric tube to suction since Day 2. Client reports feeling weak."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "Day 4, 0600",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Arterial pH",
+          "7.49",
+          "7.35-7.45"
+         ],
+         [
+          "PaCO2",
+          "44 mm Hg",
+          "35-45 mm Hg"
+         ],
+         [
+          "HCO3",
+          "32 mEq/L",
+          "22-26 mEq/L"
+         ],
+         [
+          "Potassium",
+          "3.2 mEq/L",
+          "3.5-5.0 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "text": "Day 2, 0800. Second day after a bowel resection. Abdomen distended and painful. Bowel sounds absent in all four quadrants. Has not passed flatus or stool. Nauseated and vomited twice overnight. Incision edges approximated. Lungs clear."
+      },
+      {
+       "text": "Day 4, 0800. Nasogastric tube to suction since Day 2. Client reports feeling weak."
+      },
+      {
+       "text": "Day 6, 0900. Bowel sounds present in all four quadrants. Passed flatus this morning. Abdomen soft and not distended. No nausea or vomiting since Day 3. Incision edges approximated."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-027-1",
+    "RN-CS-027-2",
+    "RN-CS-027-3",
+    "RN-CS-027-4",
+    "RN-CS-027-5",
+    "RN-CS-027-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Verifying placement (X-ray; unreliable bedside methods); checking placement before use; head of bed elevation; gastric residual volume; flushing; signs of possible aspiration; Salem Sump tubes",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-028",
+   "exam": "RN",
+   "title": "Hypovolemia from vomiting and diarrhea",
+   "setting": "Emergency department",
+   "client_summary": "A 41-year-old client comes to the emergency department after three days of vomiting and diarrhea.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client has had vomiting and diarrhea for three days. Dizzy when standing. Mouth and lips dry. Skin turgor poor. Neck veins flat while lying down. Urine dark and scant."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1000",
+          "92/58",
+          "118",
+          "22",
+          "100.6 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "1015",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Sodium",
+          "147 mEq/L",
+          "136-145 mEq/L"
+         ],
+         [
+          "Potassium",
+          "3.1 mEq/L",
+          "3.5-5.0 mEq/L"
+         ],
+         [
+          "Urine specific gravity",
+          "1.034",
+          "1.002-1.030"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1030",
+       "text": "0.9% sodium chloride 1,000 mL IV over 4 hours. Continuous cardiac monitoring. Potassium chloride IV as prescribed. Strict intake and output. Antiemetic as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client has had vomiting and diarrhea for three days. Dizzy when standing. Mouth and lips dry. Skin turgor poor. Neck veins flat while lying down. Urine dark and scant."
+      },
+      {
+       "time": "1800",
+       "text": "Mouth moist. Skin turgor improved. Urine lighter yellow. Client still dizzy when standing."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-028-1",
+    "RN-CS-028-2",
+    "RN-CS-028-3",
+    "RN-CS-028-4",
+    "RN-CS-028-5",
+    "RN-CS-028-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }
