@@ -79941,6 +79941,4234 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "item_id": "RN-NGN-0001",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Septic shock",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with a urinary tract infection becomes confused. Blood pressure is 82/44 mm Hg and stays low after the prescribed IV fluid bolus. Pulse is 128/min, respirations 30/min and temperature 39.4 C (102.9 F). The skin is warm and sweaty with cool, pale hands and feet.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Septic shock"
+     },
+     {
+      "id": "k2",
+      "text": "Neurogenic shock"
+     },
+     {
+      "id": "k3",
+      "text": "Anaphylaxis"
+     },
+     {
+      "id": "k4",
+      "text": "Hypovolemic shock"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Hold antimicrobials until culture results return"
+     },
+     {
+      "id": "a2",
+      "text": "Give the prescribed antimicrobial right away"
+     },
+     {
+      "id": "a3",
+      "text": "Draw blood cultures as prescribed"
+     },
+     {
+      "id": "a4",
+      "text": "Give a diuretic as prescribed"
+     },
+     {
+      "id": "a5",
+      "text": "Place the client in Trendelenburg position"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Pupil size and reaction to light"
+     },
+     {
+      "id": "m2",
+      "text": "Mean arterial pressure"
+     },
+     {
+      "id": "m3",
+      "text": "Skin turgor on the forehead"
+     },
+     {
+      "id": "m4",
+      "text": "Hearing"
+     },
+     {
+      "id": "m5",
+      "text": "Urine output"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a2",
+     "a3"
+    ],
+    "parameters": [
+     "m2",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Septic shock is low blood pressure despite adequate IV fluids. Cultures are drawn as soon as possible, ideally before antimicrobials, and antimicrobials are given right away. MAP and urine output show whether perfusion is improving.",
+   "rationale_by_option": {
+    "k1": "Correct. Low blood pressure despite adequate IV fluids, with changes in mental status, a high respiratory rate, tachycardia and fever, fits septic shock.",
+    "k2": "Neurogenic shock follows a spinal cord injury and causes a low heart rate; this heart rate is high.",
+    "k3": "Anaphylaxis follows an allergen and shows hives, swelling and wheezing, which this client does not have.",
+    "k4": "Hypovolemic shock follows fluid or blood loss; this client has an infection and stays hypotensive despite fluids.",
+    "a1": "Antimicrobials are not held for culture results in septic shock.",
+    "a2": "Correct. In septic shock, antimicrobials are given immediately, ideally within 1 hour of recognition.",
+    "a3": "Correct. Blood cultures are collected as soon as possible, ideally before antimicrobials.",
+    "a4": "A diuretic would remove more fluid from a client whose blood pressure is already low.",
+    "a5": "Trendelenburg position is not part of septic shock care.",
+    "m1": "Pupil size does not guide septic shock care.",
+    "m2": "Correct. MAP is the best indicator of cell perfusion, and a target MAP of 65 mm Hg is recommended.",
+    "m3": "Skin turgor does not guide septic shock care.",
+    "m4": "Hearing does not reflect perfusion.",
+    "m5": "Correct. An hourly urine output of less than 30 mL/hour should be reported."
+   },
+   "teaching_point": "Septic shock: cultures, antimicrobials right away, watch MAP and urine output.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page, published March 23, 2026)",
+     "detail": "Blood cultures as soon as possible, ideally before antimicrobials; antimicrobials immediately, ideally within 1 hr of recognition, for septic shock; at least 30 mL/kg IV crystalloid in the first 3 hr for sepsis-induced hypoperfusion or septic shock; measure blood lactate; initial MAP target of 65 mm Hg; norepinephrine as the first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 hour",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "65 mm Hg",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "30 mL/hour",
+     "refs": [
+      1,
+      2
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0002",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypovolemic shock from bleeding",
+   "subtopic": "",
+   "body_system": "cardiovascular",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client vomits a large amount of bright red blood. The client is anxious, says, 'I'm so thirsty,' and has cool, clammy, pale skin. Pulse is 126/min and blood pressure 86/50 mm Hg. Capillary refill is slow.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Neurogenic shock"
+     },
+     {
+      "id": "k2",
+      "text": "Fluid volume overload"
+     },
+     {
+      "id": "k3",
+      "text": "Septic shock"
+     },
+     {
+      "id": "k4",
+      "text": "Hypovolemic shock"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Give oral fluids for the thirst"
+     },
+     {
+      "id": "a2",
+      "text": "Lay the client flat with the legs raised"
+     },
+     {
+      "id": "a3",
+      "text": "Insert large-bore IV catheters"
+     },
+     {
+      "id": "a4",
+      "text": "Restrict IV fluids to prevent overload"
+     },
+     {
+      "id": "a5",
+      "text": "Place the client in Trendelenburg position"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Deep tendon reflexes"
+     },
+     {
+      "id": "m3",
+      "text": "Fingerstick blood glucose"
+     },
+     {
+      "id": "m4",
+      "text": "Anxiety level"
+     },
+     {
+      "id": "m5",
+      "text": "Hourly urine output"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k4",
+    "actions": [
+     "a2",
+     "a3"
+    ],
+    "parameters": [
+     "m4",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Hemorrhage causes hypovolemic shock. The client lies flat with the legs raised, large-bore IV access is placed for rapid replacement, and hourly urine output and anxiety level show whether perfusion is returning.",
+   "rationale_by_option": {
+    "k1": "Neurogenic shock causes a low heart rate and warm skin at first; this client has a high heart rate.",
+    "k2": "Fluid overload causes high blood pressure, crackles and edema, not these findings.",
+    "k3": "Nothing points to an infection.",
+    "k4": "Correct. Bleeding with anxiety, thirst, low blood pressure with a high heart rate and cool, clammy skin fits hypovolemic shock.",
+    "a1": "Fluids are replaced through large-bore IV access in hypovolemic shock.",
+    "a2": "Correct. Lying flat with the legs raised increases venous return and, unlike Trendelenburg, does not impair breathing.",
+    "a3": "Correct. Large-bore catheters allow rapid fluid and blood replacement.",
+    "a4": "Fluids are given rapidly in hypovolemic shock.",
+    "a5": "Lying flat with the legs raised is used instead, because Trendelenburg can impair breathing.",
+    "m1": "Hearing does not change with perfusion.",
+    "m2": "Reflexes do not guide shock care here.",
+    "m3": "Blood glucose does not guide shock care here.",
+    "m4": "Correct. A decreased anxiety level is an important indicator of perfusion to the brain.",
+    "m5": "Correct. Hourly urine output is a nursing assessment in hypovolemia."
+   },
+   "teaching_point": "Hypovolemic shock: legs up, big IVs, watch urine output and anxiety.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0003",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurogenic shock",
+   "subtopic": "",
+   "body_system": "neurological",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client arrives after falling from a roof and reports neck pain and no feeling in the legs. Blood pressure is 80/46 mm Hg and pulse 46/min. The skin on the legs is warm and dry.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Septic shock"
+     },
+     {
+      "id": "k2",
+      "text": "Hypovolemic shock"
+     },
+     {
+      "id": "k3",
+      "text": "Neurogenic shock"
+     },
+     {
+      "id": "k4",
+      "text": "Anaphylaxis"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Rewarm the client rapidly with hot packs"
+     },
+     {
+      "id": "a2",
+      "text": "Keep the spine immobilized"
+     },
+     {
+      "id": "a3",
+      "text": "Have atropine ready as prescribed for the low heart rate"
+     },
+     {
+      "id": "a4",
+      "text": "Help the client sit up"
+     },
+     {
+      "id": "a5",
+      "text": "Remove the cervical collar"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Fingerstick blood glucose"
+     },
+     {
+      "id": "m2",
+      "text": "Hearing"
+     },
+     {
+      "id": "m3",
+      "text": "Heart rate"
+     },
+     {
+      "id": "m4",
+      "text": "Urine color and clarity"
+     },
+     {
+      "id": "m5",
+      "text": "Lung sounds for fluid overload"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a2",
+     "a3"
+    ],
+    "parameters": [
+     "m3",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Neurogenic shock most commonly follows a cervical spinal cord injury and shows low blood pressure with a low heart rate. Care starts with spinal immobilization, fluids then vasopressors, and atropine for bradycardia, while the nurse watches for fluid overload.",
+   "rationale_by_option": {
+    "k1": "Nothing points to an infection.",
+    "k2": "Hypovolemic shock causes a high heart rate and cool skin.",
+    "k3": "Correct. Low blood pressure and low heart rate are hallmark findings, and the skin is warm at first, after a likely cervical spinal cord injury.",
+    "k4": "Nothing points to an allergic reaction.",
+    "a1": "Slow rewarming is indicated when the client is hypothermic and unstable; rapid rewarming may worsen the client's condition.",
+    "a2": "Correct. Initial therapy starts with immobilizing the spine.",
+    "a3": "Correct. Atropine should be readily available for bradycardia.",
+    "a4": "The spine is kept immobilized.",
+    "a5": "The spine is kept immobilized.",
+    "m1": "Blood glucose does not guide neurogenic shock care.",
+    "m2": "Hearing does not change in neurogenic shock.",
+    "m3": "Correct. A low heart rate is a hallmark finding and is treated with atropine as needed.",
+    "m4": "Urine color does not guide neurogenic shock care.",
+    "m5": "Correct. The nurse assesses for fluid overload, which often shows as heart failure or pulmonary edema, while fluids are given."
+   },
+   "teaching_point": "Neurogenic shock: immobilize, atropine ready, watch heart rate and lungs.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.4 Neurogenic Shock",
+     "detail": "Spinal cord injury to the cervical or upper thoracic spine; low blood pressure and low heart rate as hallmark findings; skin warm at first; immobilize the spine; fluids, then vasopressors, watching for fluid overload; atropine for bradycardia; prevent aspiration pneumonia, foot drop and DVT; slow rewarming when unstable",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-4-neurogenic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0004",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Anaphylaxis after a sting",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "At a clinic, a client is stung by a bee while walking to the car and comes back inside. The client has hives, a swollen face and lips, wheezing and a hoarse voice. Blood pressure is 84/50 mm Hg.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "A local reaction to the sting"
+     },
+     {
+      "id": "k2",
+      "text": "Panic attack"
+     },
+     {
+      "id": "k3",
+      "text": "Anaphylaxis"
+     },
+     {
+      "id": "k4",
+      "text": "An asthma attack"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Give oxygen"
+     },
+     {
+      "id": "a2",
+      "text": "Have the client drink water"
+     },
+     {
+      "id": "a3",
+      "text": "Give an oral antihistamine instead of epinephrine"
+     },
+     {
+      "id": "a4",
+      "text": "Apply a heat pack to the sting"
+     },
+     {
+      "id": "a5",
+      "text": "Give epinephrine into the outer thigh as prescribed"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Breathing and airway sounds"
+     },
+     {
+      "id": "m2",
+      "text": "Pupil size and reaction to light"
+     },
+     {
+      "id": "m3",
+      "text": "Bowel sounds in all four quadrants"
+     },
+     {
+      "id": "m4",
+      "text": "Fingerstick blood glucose"
+     },
+     {
+      "id": "m5",
+      "text": "Blood pressure"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a1",
+     "a5"
+    ],
+    "parameters": [
+     "m1",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Insect stings are a common cause of anaphylaxis. Epinephrine is injected into the anterolateral thigh, oxygen is given for wheezing or dyspnea, and the airway and blood pressure are watched closely.",
+   "rationale_by_option": {
+    "k1": "A local reaction does not cause wheezing or low blood pressure.",
+    "k2": "A panic attack does not cause hives, swelling or low blood pressure.",
+    "k3": "Correct. Hives, swelling, wheezing, airway swelling and low blood pressure after a sting fit anaphylaxis.",
+    "k4": "An asthma attack does not cause hives or facial swelling.",
+    "a1": "Correct. Oxygen may be necessary when the client has cyanosis, wheezing or dyspnea.",
+    "a2": "Nothing is given by mouth to a client with airway swelling.",
+    "a3": "Antihistamines may be given in addition to epinephrine, not instead of it.",
+    "a4": "Heat does not treat a whole-body reaction.",
+    "a5": "Correct. Epinephrine is indicated in the emergency treatment of allergic reactions, including anaphylaxis, and is injected into the anterolateral thigh.",
+    "m1": "Correct. Severe reactions progress to bronchospasm, severe dyspnea and edema of the larynx.",
+    "m2": "Pupil size does not guide anaphylaxis care.",
+    "m3": "Bowel sounds do not guide anaphylaxis care.",
+    "m4": "Blood glucose does not guide anaphylaxis care.",
+    "m5": "Correct. Severe reactions include hypotension."
+   },
+   "teaching_point": "Anaphylaxis: epinephrine in the thigh, oxygen, watch airway and blood pressure.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 24.7 Anaphylaxis",
+     "detail": "Mild, moderate and severe signs (pruritus; wheezing, cough and airway edema; bronchospasm, severe dyspnea, laryngeal edema, cyanosis, hypotension); stop the medication or allergen; airway, oxygen and IV fluids; epinephrine; antihistamines and corticosteroids may be given; auto-injector and medical alert teaching; call 911 after anaphylaxis",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/24-7-anaphylaxis"
+    },
+    {
+     "source": "DailyMed, epinephrine injection auto-injector label (Viatris Specialty LLC; updated February 15, 2023)",
+     "detail": "Emergency treatment of allergic reactions (Type I) including anaphylaxis; inject into the anterolateral aspect of the thigh, through clothing if necessary; do not inject intravenously or into buttocks, digits, hands or feet; seek immediate medical or hospital care after use",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:epinephrine"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0005",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Increased intracranial pressure",
+   "subtopic": "",
+   "body_system": "neurological",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with a head injury is harder to arouse than 2 hours ago. The right pupil is larger than the left. Blood pressure has gone from 132/80 to 176/70 mm Hg, pulse from 82/min to 52/min, and breathing is now irregular.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Hypovolemic shock"
+     },
+     {
+      "id": "k2",
+      "text": "Hypoglycemia"
+     },
+     {
+      "id": "k3",
+      "text": "Increased intracranial pressure"
+     },
+     {
+      "id": "k4",
+      "text": "Septic shock"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Give a stool softener as prescribed"
+     },
+     {
+      "id": "a2",
+      "text": "Lay the client flat"
+     },
+     {
+      "id": "a3",
+      "text": "Keep the head of the bed elevated as prescribed"
+     },
+     {
+      "id": "a4",
+      "text": "Have the client bear down when moving up in bed"
+     },
+     {
+      "id": "a5",
+      "text": "Encourage coughing every hour"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Pupil size and response"
+     },
+     {
+      "id": "m2",
+      "text": "Skin turgor on the forearm"
+     },
+     {
+      "id": "m3",
+      "text": "Hearing"
+     },
+     {
+      "id": "m4",
+      "text": "Level of consciousness"
+     },
+     {
+      "id": "m5",
+      "text": "Bowel sounds in all four quadrants"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a1",
+     "a3"
+    ],
+    "parameters": [
+     "m1",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Increased ICP shows altered LOC, pupil changes and Cushing's triad. Care includes elevating the head of the bed, avoiding straining with stool softeners, preventing fever and using seizure precautions, with close checks of LOC and pupils.",
+   "rationale_by_option": {
+    "k1": "Hypovolemic shock causes low blood pressure with a high heart rate.",
+    "k2": "Nothing points to low blood glucose.",
+    "k3": "Correct. Falling LOC, pupil changes and Cushing's triad (widened pulse pressure, bradycardia and irregular breathing) point to increased ICP.",
+    "k4": "Nothing points to an infection.",
+    "a1": "Correct. Stool softeners help avoid bowel straining, a Valsalva maneuver.",
+    "a2": "The head of the bed is kept elevated.",
+    "a3": "Correct. Elevating the head of the bed helps venous drainage to decrease ICP.",
+    "a4": "Bearing down is avoided because it can raise ICP.",
+    "a5": "Avoiding coughing and bearing down reduces the risk of increases in ICP.",
+    "m1": "Correct. Pupillary changes are a sign of increased ICP.",
+    "m2": "Skin turgor does not reflect ICP.",
+    "m3": "Hearing is not a sign followed for increased ICP.",
+    "m4": "Correct. Altered mental status and level of consciousness are signs of increased ICP.",
+    "m5": "Bowel sounds do not reflect ICP."
+   },
+   "teaching_point": "Increased ICP: head up, no straining, check LOC and pupils.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Signs of increased intracranial pressure (altered mental status and level of consciousness, pupillary changes, Cushing's triad of widened pulse pressure, bradycardia and irregular breathing); elevate the head of the bed; avoid Valsalva maneuvers with stool softeners; prevent fever; seizure precautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0006",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute stroke",
+   "subtopic": "",
+   "body_system": "neurological",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client in a clinic waiting room suddenly cannot raise the left arm. The left side of the face droops, speech is slurred and the client is unsteady. The client's partner says the client was fine 20 minutes ago.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Stroke"
+     },
+     {
+      "id": "k2",
+      "text": "Opioid overdose"
+     },
+     {
+      "id": "k3",
+      "text": "Hypovolemic shock"
+     },
+     {
+      "id": "k4",
+      "text": "Anaphylaxis"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Call 911"
+     },
+     {
+      "id": "a2",
+      "text": "Have the client walk to the car"
+     },
+     {
+      "id": "a3",
+      "text": "Give the client water to drink"
+     },
+     {
+      "id": "a4",
+      "text": "Note the time the symptoms started"
+     },
+     {
+      "id": "a5",
+      "text": "Wait to see if the symptoms pass"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Skin turgor on the forearm"
+     },
+     {
+      "id": "m2",
+      "text": "Neurological status"
+     },
+     {
+      "id": "m3",
+      "text": "Hearing"
+     },
+     {
+      "id": "m4",
+      "text": "Ability to swallow"
+     },
+     {
+      "id": "m5",
+      "text": "Bowel sounds in all four quadrants"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a1",
+     "a4"
+    ],
+    "parameters": [
+     "m2",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "BE FAST stands for Balance, Eyes, Face, Arm, Speech and Time. Call 911, note when the symptoms began because treatment depends on timing, and follow neurological status and swallowing.",
+   "rationale_by_option": {
+    "k1": "Correct. Sudden face drooping, arm weakness, slurred speech and poor balance are BE FAST warning signs of stroke.",
+    "k2": "The client is awake and the signs are one-sided, which does not fit an opioid overdose.",
+    "k3": "Nothing points to fluid or blood loss.",
+    "k4": "Nothing points to an allergic reaction.",
+    "a1": "Correct. A suspected stroke is an emergency, and 911 is called.",
+    "a2": "The client is unsteady and could fall.",
+    "a3": "Swallowing is assessed before anything is given by mouth.",
+    "a4": "Correct. Treatment depends on the timing of symptom onset.",
+    "a5": "Stroke treatment depends on timing: time is brain.",
+    "m1": "Skin turgor does not guide stroke care.",
+    "m2": "Correct. Focused neurological assessments are part of stroke care.",
+    "m3": "Hearing is not a BE FAST sign.",
+    "m4": "Correct. The ability to swallow is assessed and monitored.",
+    "m5": "Bowel sounds do not guide stroke care."
+   },
+   "teaching_point": "Stroke: call 911, note the time, check neuro status and swallowing.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BE FAST warning signs; call 911; timing of IV alteplase; CT without contrast as the first test, to check for hemorrhage; focused neurological assessments and the NIH Stroke Scale; assess swallowing and aspiration precautions with supervised eating; quiet environment with the head of the bed raised; bed rails to prevent falls",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "911",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0007",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest tube with tension pneumothorax",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with a right chest tube returns from a scan with the tubing clamped. The client is suddenly short of breath. Pulse has risen to 132/min and blood pressure fallen to 86/52 mm Hg. Breath sounds are decreased on the right.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Anaphylaxis"
+     },
+     {
+      "id": "k2",
+      "text": "Fluid volume overload"
+     },
+     {
+      "id": "k3",
+      "text": "Tension pneumothorax"
+     },
+     {
+      "id": "k4",
+      "text": "Wound infection"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Notify the primary health care provider immediately"
+     },
+     {
+      "id": "a2",
+      "text": "Milk the tubing every 5 minutes"
+     },
+     {
+      "id": "a3",
+      "text": "Remove the clamp"
+     },
+     {
+      "id": "a4",
+      "text": "Keep the tube clamped"
+     },
+     {
+      "id": "a5",
+      "text": "Raise the drainage system above the chest"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Fingerstick blood glucose"
+     },
+     {
+      "id": "m2",
+      "text": "Urine color and clarity"
+     },
+     {
+      "id": "m3",
+      "text": "Lung sounds"
+     },
+     {
+      "id": "m4",
+      "text": "Position of the trachea"
+     },
+     {
+      "id": "m5",
+      "text": "Bowel sounds in all four quadrants"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a1",
+     "a3"
+    ],
+    "parameters": [
+     "m3",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Routine clamping of a chest tube is not recommended because of the risk of a tension pneumothorax. Tachycardia and hypotension may mean one is occurring. Unclamp, notify the provider immediately, and follow lung sounds and the trachea.",
+   "rationale_by_option": {
+    "k1": "Nothing points to an allergic reaction.",
+    "k2": "Nothing points to fluid overload.",
+    "k3": "Correct. Tachycardia and hypotension after clamping, with sudden dyspnea and decreased breath sounds, point to a tension pneumothorax.",
+    "k4": "Infection does not cause this sudden change.",
+    "a1": "Correct. Decreased lung sounds and these findings need immediate notification.",
+    "a2": "Milking the tubing is not part of the listed care.",
+    "a3": "Correct. Routine clamping is not recommended because of the risk of a tension pneumothorax.",
+    "a4": "Clamping carries the risk of a tension pneumothorax.",
+    "a5": "The system is kept below the chest to prevent fluid from flowing back into the chest.",
+    "m1": "Blood glucose does not guide chest tube care.",
+    "m2": "Urine color does not guide chest tube care.",
+    "m3": "Correct. Decreased or absent lung sounds can mean a worsening pneumothorax.",
+    "m4": "Correct. Tracheal deviation calls for emergency assistance.",
+    "m5": "Bowel sounds do not guide chest tube care."
+   },
+   "teaching_point": "Chest tube: never clamp routinely; watch lung sounds and trachea.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Chippewa Valley Technical College; the page shows no date), section 6.3 Nursing Responsibilities for Clients With Chest Tube Drainage Systems",
+     "detail": "Tidaling in the water seal chamber is expected; continuous bubbling may mean a leak; cloudy drainage may mean infection; keep the system below the chest; routine clamping is not recommended because of the risk of tension pneumothorax; tachycardia and hypotension may mean tension pneumothorax; sterile water or saline at the bedside for a temporary water seal",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0008",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Myocardial infarction",
+   "subtopic": "",
+   "body_system": "cardiovascular",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client on a medical unit reports a feeling like something heavy sitting on the chest, with pain spreading to the left arm. The client is short of breath, nauseated and in a cold sweat. Oxygen saturation is 89% on room air.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Myocardial infarction"
+     },
+     {
+      "id": "k2",
+      "text": "Panic attack"
+     },
+     {
+      "id": "k3",
+      "text": "Pneumonia"
+     },
+     {
+      "id": "k4",
+      "text": "Gastroesophageal reflux"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Obtain a stat ECG"
+     },
+     {
+      "id": "a2",
+      "text": "Give morphine as the first-line treatment"
+     },
+     {
+      "id": "a3",
+      "text": "Have the client walk to ease the pain"
+     },
+     {
+      "id": "a4",
+      "text": "Wait and see"
+     },
+     {
+      "id": "a5",
+      "text": "Give aspirin as prescribed"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Bowel sounds in all four quadrants"
+     },
+     {
+      "id": "m2",
+      "text": "Chest pain"
+     },
+     {
+      "id": "m3",
+      "text": "Hearing"
+     },
+     {
+      "id": "m4",
+      "text": "Oxygen saturation"
+     },
+     {
+      "id": "m5",
+      "text": "Skin turgor on the forearm"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a1",
+     "a5"
+    ],
+    "parameters": [
+     "m2",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Chest heaviness with arm pain, shortness of breath, nausea and a cold sweat are symptoms of MI. Obtain a stat ECG, give aspirin as prescribed, and follow chest pain and oxygen saturation.",
+   "rationale_by_option": {
+    "k1": "Correct. Heaviness in the chest, arm pain, shortness of breath, nausea and a cold sweat are symptoms of MI.",
+    "k2": "These are symptoms of MI and are treated as cardiac.",
+    "k3": "Nothing points to an infection.",
+    "k4": "Reflux does not explain the arm pain, cold sweat and low oxygen saturation.",
+    "a1": "Correct. A stat ECG is obtained.",
+    "a2": "Morphine is no longer considered first-line treatment because of higher risk of death and adverse clinical outcomes.",
+    "a3": "Activity would increase the heart's demand for oxygen.",
+    "a4": "Waiting delays emergency care.",
+    "a5": "Correct. Aspirin is given to reduce the opportunity for clot formation.",
+    "m1": "Bowel sounds do not guide MI care.",
+    "m2": "Correct. Chest pain shows whether treatment is working.",
+    "m3": "Hearing does not change in MI.",
+    "m4": "Correct. Oxygen is given based on oxygen saturation or per agency protocol.",
+    "m5": "Skin turgor does not guide MI care."
+   },
+   "teaching_point": "MI: stat ECG, aspirin, watch pain and oxygen saturation.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0009",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum hemorrhage",
+   "subtopic": "",
+   "body_system": "reproductive",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "One hour after a vaginal birth, a client has heavy bright red bleeding. The fundus is soft and boggy above the umbilicus and the bladder is full. The client feels weak and dizzy.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Postpartum hemorrhage from uterine atony"
+     },
+     {
+      "id": "k2",
+      "text": "Postpartum infection"
+     },
+     {
+      "id": "k3",
+      "text": "Postpartum depression"
+     },
+     {
+      "id": "k4",
+      "text": "Normal lochia"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Give oral fluids and recheck in 4 hours"
+     },
+     {
+      "id": "a2",
+      "text": "Have the client walk to the bathroom alone"
+     },
+     {
+      "id": "a3",
+      "text": "Help the client empty the bladder"
+     },
+     {
+      "id": "a4",
+      "text": "Place a cold pack on the abdomen"
+     },
+     {
+      "id": "a5",
+      "text": "Massage the fundus"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Amount of bleeding, measured by weighing"
+     },
+     {
+      "id": "m2",
+      "text": "Hearing"
+     },
+     {
+      "id": "m3",
+      "text": "Firmness of the fundus"
+     },
+     {
+      "id": "m4",
+      "text": "Breast fullness before feeding"
+     },
+     {
+      "id": "m5",
+      "text": "Deep tendon reflexes"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a3",
+     "a5"
+    ],
+    "parameters": [
+     "m1",
+     "m3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Uterine atony is the most common cause of early postpartum hemorrhage. Fundal massage is almost always the first intervention, and a full bladder is emptied because it can keep the uterus from contracting. Fundal tone and measured blood loss are followed.",
+   "rationale_by_option": {
+    "k1": "Correct. Heavy bleeding with a soft, boggy fundus fits postpartum hemorrhage from uterine atony, the most common cause.",
+    "k2": "Nothing points to an infection.",
+    "k3": "These are physical findings, not a mood disorder.",
+    "k4": "Heavy bleeding with a boggy fundus and dizziness is not normal.",
+    "a1": "Waiting delays care for an emergency.",
+    "a2": "The client is weak and dizzy and could fall.",
+    "a3": "Correct. A full bladder can keep the uterus from contracting, so the nurse helps the client empty it.",
+    "a4": "A cold pack does not make the uterus contract.",
+    "a5": "Correct. Fundal massage is almost always the first intervention for postpartum bleeding.",
+    "m1": "Correct. Weighing and measuring blood loss is more accurate than estimating it.",
+    "m2": "Hearing does not change with bleeding.",
+    "m3": "Correct. A soft, boggy fundus lets the spiral arteries keep bleeding.",
+    "m4": "Breast fullness does not reflect bleeding.",
+    "m5": "Reflexes do not reflect bleeding."
+   },
+   "teaching_point": "PPH: massage the fundus, empty the bladder, weigh the bleeding.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0010",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Lithium toxicity",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client who takes lithium for bipolar disorder started an NSAID for back pain last week. The client now has vomiting, diarrhea, slurred speech, coarse hand tremors and confusion.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Acute mania"
+     },
+     {
+      "id": "k2",
+      "text": "Alcohol withdrawal"
+     },
+     {
+      "id": "k3",
+      "text": "Gastroenteritis"
+     },
+     {
+      "id": "k4",
+      "text": "Lithium toxicity"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Withhold the lithium"
+     },
+     {
+      "id": "a2",
+      "text": "Add a second NSAID for the pain"
+     },
+     {
+      "id": "a3",
+      "text": "Give the next lithium dose with food"
+     },
+     {
+      "id": "a4",
+      "text": "Notify the primary health care provider"
+     },
+     {
+      "id": "a5",
+      "text": "Restrict fluids"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Pupil size and reaction to light"
+     },
+     {
+      "id": "m2",
+      "text": "Blood type and crossmatch result"
+     },
+     {
+      "id": "m3",
+      "text": "Serum lithium level"
+     },
+     {
+      "id": "m4",
+      "text": "Hearing"
+     },
+     {
+      "id": "m5",
+      "text": "Fluid intake"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k4",
+    "actions": [
+     "a1",
+     "a4"
+    ],
+    "parameters": [
+     "m3",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Lithium toxicity can occur at doses close to therapeutic levels, and NSAIDs increase lithium levels. Withhold the lithium, notify the provider, encourage fluids and follow the serum lithium level.",
+   "rationale_by_option": {
+    "k1": "These are physical signs, not a mood episode.",
+    "k2": "Nothing points to alcohol use.",
+    "k3": "Gastroenteritis does not explain the tremors and confusion after a new NSAID.",
+    "k4": "Correct. Vomiting, diarrhea, slurred speech, coarse tremors and confusion are signs of lithium toxicity, and NSAIDs increase lithium levels.",
+    "a1": "Correct. The nurse withholds the lithium.",
+    "a2": "NSAIDs are not recommended because they increase lithium levels.",
+    "a3": "Lithium is withheld when toxicity is suspected.",
+    "a4": "Correct. The nurse notifies the provider about elevated lithium levels.",
+    "a5": "Fluids are encouraged, and IV fluids may be required.",
+    "m1": "Pupil size does not guide lithium care.",
+    "m2": "Blood type does not guide lithium care.",
+    "m3": "Correct. Lithium toxicity can occur at doses close to therapeutic levels, so levels must be monitored.",
+    "m4": "Hearing does not guide lithium care.",
+    "m5": "Correct. Fluids are encouraged in lithium toxicity."
+   },
+   "teaching_point": "Lithium toxicity: hold it, notify, encourage fluids, check the level.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0011",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "On a home visit, a nurse finds a client who cannot be awakened. Breathing is slow and makes a snoring noise. The lips are bluish and the pupils are pinpoint. A pill bottle of oxycodone is on the table.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Stroke"
+     },
+     {
+      "id": "k2",
+      "text": "Seizure"
+     },
+     {
+      "id": "k3",
+      "text": "Hypoglycemia"
+     },
+     {
+      "id": "k4",
+      "text": "Opioid overdose"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Lay the client flat on the back"
+     },
+     {
+      "id": "a2",
+      "text": "Give coffee"
+     },
+     {
+      "id": "a3",
+      "text": "Call 911"
+     },
+     {
+      "id": "a4",
+      "text": "Give naloxone"
+     },
+     {
+      "id": "a5",
+      "text": "Leave to get help next door"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Breathing"
+     },
+     {
+      "id": "m2",
+      "text": "Responsiveness"
+     },
+     {
+      "id": "m3",
+      "text": "Hearing"
+     },
+     {
+      "id": "m4",
+      "text": "Skin turgor on the forearm"
+     },
+     {
+      "id": "m5",
+      "text": "Bowel sounds in all four quadrants"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k4",
+    "actions": [
+     "a3",
+     "a4"
+    ],
+    "parameters": [
+     "m1",
+     "m2"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Signs of an opioid overdose include being unable to awaken, slow or shallow breathing, snoring or gurgling sounds, discolored lips and pinpoint pupils. Give naloxone, call 911, keep the person awake and breathing, lay them on their side and stay with them.",
+   "rationale_by_option": {
+    "k1": "Pinpoint pupils and slow breathing near an opioid bottle point to an overdose.",
+    "k2": "Nothing describes seizure activity.",
+    "k3": "Pinpoint pupils and slow breathing point to opioids.",
+    "k4": "Correct. Being unable to awaken, slow breathing with snoring sounds, discolored lips and pinpoint pupils are signs of an opioid overdose.",
+    "a1": "The person is laid on their side to prevent choking.",
+    "a2": "Nothing is given by mouth to a person who cannot be awakened.",
+    "a3": "Correct. Call 911.",
+    "a4": "Correct. Naloxone is given if available.",
+    "a5": "The nurse stays with the person until help arrives.",
+    "m1": "Correct. Try to keep the person breathing.",
+    "m2": "Correct. Try to keep the person awake.",
+    "m3": "Hearing does not guide overdose care.",
+    "m4": "Skin turgor does not guide overdose care.",
+    "m5": "Bowel sounds do not guide overdose care."
+   },
+   "teaching_point": "Overdose: naloxone, 911, keep them breathing, stay with them.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "911",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0012",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client admitted for a hip fracture drinks alcohol daily. On the second day the client is anxious and restless, with a tremor, sweating, a pulse of 118/min and blood pressure of 168/88 mm Hg. The client says, 'There are bugs on the wall.'",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Hypovolemic shock"
+     },
+     {
+      "id": "k2",
+      "text": "Alcohol withdrawal"
+     },
+     {
+      "id": "k3",
+      "text": "Septic shock"
+     },
+     {
+      "id": "k4",
+      "text": "Opioid overdose"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Hold all medications until the client is calm"
+     },
+     {
+      "id": "a2",
+      "text": "Give IV thiamine as prescribed"
+     },
+     {
+      "id": "a3",
+      "text": "Give benzodiazepines by protocol based on the CIWA-Ar score"
+     },
+     {
+      "id": "a4",
+      "text": "Give the client alcohol to stop the tremor"
+     },
+     {
+      "id": "a5",
+      "text": "Have the client walk to the bathroom alone"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "CIWA-Ar score"
+     },
+     {
+      "id": "m3",
+      "text": "Heart rate and blood pressure"
+     },
+     {
+      "id": "m4",
+      "text": "Bowel sounds in all four quadrants"
+     },
+     {
+      "id": "m5",
+      "text": "Skin turgor on the forearm"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k2",
+    "actions": [
+     "a2",
+     "a3"
+    ],
+    "parameters": [
+     "m2",
+     "m3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Alcohol withdrawal shows anxiety, tremor, sweating, tachycardia, systolic hypertension and sometimes visual hallucinations. The CIWA-Ar scale guides symptom-triggered benzodiazepines, IV thiamine prevents Wernicke's encephalopathy, and severe withdrawal is a medical emergency.",
+   "rationale_by_option": {
+    "k1": "The blood pressure is high, not low.",
+    "k2": "Correct. Anxiety, restlessness, tremor, sweating, tachycardia, systolic hypertension and visual hallucinations of insects fit alcohol withdrawal.",
+    "k3": "Nothing points to an infection.",
+    "k4": "Opioid overdose slows breathing and causes pinpoint pupils.",
+    "a1": "Benzodiazepines by protocol treat agitation and prevent progression to seizures and DTs.",
+    "a2": "Correct. IV thiamine is given to prevent Wernicke's encephalopathy.",
+    "a3": "Correct. The CIWA-Ar scale guides symptom-triggered treatment with benzodiazepines.",
+    "a4": "Giving alcohol is not part of withdrawal management.",
+    "a5": "The risk for falls increases when the client goes to the bathroom unassisted.",
+    "m1": "Hearing does not guide withdrawal care.",
+    "m2": "Correct. The CIWA-Ar score guides symptom-triggered treatment.",
+    "m3": "Correct. Tachycardia and systolic hypertension are signs of withdrawal, and DTs bring extreme autonomic hyperactivity.",
+    "m4": "Bowel sounds do not guide withdrawal care.",
+    "m5": "Skin turgor does not guide withdrawal care."
+   },
+   "teaching_point": "Alcohol withdrawal: CIWA-Ar, benzodiazepines by protocol, thiamine, fall safety.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0013",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetic ketoacidosis",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with type 1 diabetes has had the flu for 2 days. The client is confused, breathing deep and labored, has a fruity breath odor, abdominal pain and vomiting, and says, 'I can't stop drinking and urinating.' Urine shows glucose and ketones.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Gastroenteritis"
+     },
+     {
+      "id": "k2",
+      "text": "Hypoglycemia"
+     },
+     {
+      "id": "k3",
+      "text": "Diabetic ketoacidosis"
+     },
+     {
+      "id": "k4",
+      "text": "Septic shock"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Hold all insulin while the client is vomiting"
+     },
+     {
+      "id": "a2",
+      "text": "Give the insulin infusion as prescribed"
+     },
+     {
+      "id": "a3",
+      "text": "Give IV fluids as prescribed"
+     },
+     {
+      "id": "a4",
+      "text": "Give fast-acting glucose"
+     },
+     {
+      "id": "a5",
+      "text": "Restrict fluids"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Serum potassium"
+     },
+     {
+      "id": "m3",
+      "text": "Fingerstick blood glucose"
+     },
+     {
+      "id": "m4",
+      "text": "Pupil size and reaction to light"
+     },
+     {
+      "id": "m5",
+      "text": "Deep tendon reflexes"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a2",
+     "a3"
+    ],
+    "parameters": [
+     "m2",
+     "m3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "DKA shows high blood glucose with urine glucose and ketones, thirst, frequent urination, abdominal pain, vomiting, Kussmaul respirations, fruity breath, confusion and hyperkalemia. It is treated with insulin drips, IV fluids and medications to restore electrolyte and pH balance.",
+   "rationale_by_option": {
+    "k1": "Gastroenteritis does not cause Kussmaul respirations, fruity breath or urine ketones.",
+    "k2": "Fruity breath, deep breathing and urine glucose and ketones point to high, not low, glucose.",
+    "k3": "Correct. Kussmaul respirations, fruity breath, confusion, excessive thirst, frequent urination, abdominal pain, vomiting and urine ketones fit DKA.",
+    "k4": "These findings fit DKA.",
+    "a1": "DKA is treated with insulin.",
+    "a2": "Correct. DKA is treated with insulin drips.",
+    "a3": "Correct. DKA is treated with IV fluids.",
+    "a4": "Glucose treats low blood glucose, not DKA.",
+    "a5": "DKA is treated with IV fluids.",
+    "m1": "Hearing does not guide DKA care.",
+    "m2": "Correct. DKA is associated with elevated potassium levels that can cause life-threatening arrhythmias.",
+    "m3": "Correct. Elevated blood glucose is part of DKA and is followed during insulin treatment.",
+    "m4": "Pupil size does not guide DKA care.",
+    "m5": "Reflexes do not guide DKA care."
+   },
+   "teaching_point": "DKA: IV fluids, insulin drip, watch glucose and potassium.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Table 7.5a DKA signs (blood glucose with glucose and ketones in the urine, excessive thirst, frequent urination, abdominal pain, nausea and vomiting, Kussmaul respirations, confusion, fruity breath odor, hyperkalemia); ketones cause metabolic acidosis; treatment with insulin drips, IV fluids and medications to restore electrolyte and pH balance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0014",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Status epilepticus",
+   "subtopic": "",
+   "body_system": "neurological",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with epilepsy has a tonic-clonic seizure in bed. The nurse started timing it, and it has now lasted 6 minutes without stopping.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Hypovolemic shock"
+     },
+     {
+      "id": "k2",
+      "text": "Status epilepticus"
+     },
+     {
+      "id": "k3",
+      "text": "A simple faint"
+     },
+     {
+      "id": "k4",
+      "text": "Panic attack"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Give water to help the client swallow"
+     },
+     {
+      "id": "a2",
+      "text": "Call for emergency assistance"
+     },
+     {
+      "id": "a3",
+      "text": "Hold the arms and legs still"
+     },
+     {
+      "id": "a4",
+      "text": "Notify the health care provider"
+     },
+     {
+      "id": "a5",
+      "text": "Place a bite block in the mouth"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Bowel sounds in all four quadrants"
+     },
+     {
+      "id": "m3",
+      "text": "Skin turgor on the forearm"
+     },
+     {
+      "id": "m4",
+      "text": "Airway"
+     },
+     {
+      "id": "m5",
+      "text": "Length of the seizure"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k2",
+    "actions": [
+     "a2",
+     "a4"
+    ],
+    "parameters": [
+     "m4",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Status epilepticus is a seizure lasting more than five minutes. Such seizures damage neurons and are unlikely to end on their own, so the nurse calls for emergency assistance and notifies the provider, keeps the airway open and records the start and end times.",
+   "rationale_by_option": {
+    "k1": "Nothing points to blood or fluid loss.",
+    "k2": "Correct. Status epilepticus is a seizure lasting more than five minutes.",
+    "k3": "Ongoing tonic-clonic movements are not a faint.",
+    "k4": "These are seizure movements.",
+    "a1": "Nothing is put into the mouth during a seizure.",
+    "a2": "Correct. For status epilepticus, call for emergency assistance.",
+    "a3": "The client is not restrained during a seizure.",
+    "a4": "Correct. Notify the health care provider.",
+    "a5": "Nothing is put in the mouth, because it may cause broken teeth or injury to the mouth or tongue.",
+    "m1": "Hearing does not guide seizure care.",
+    "m2": "Bowel sounds do not guide seizure care.",
+    "m3": "Skin turgor does not guide seizure care.",
+    "m4": "Correct. The airway is kept open and patent.",
+    "m5": "Correct. The start and end times of the seizure are recorded."
+   },
+   "teaching_point": "Seizure over five minutes: emergency help, airway, timing.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "five minutes",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0015",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration in a young child",
+   "subtopic": "",
+   "body_system": "gastrointestinal",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A 2-year-old has had vomiting and diarrhea from a stomach virus for 2 days. The parent says the child has had no wet diapers for 5 hours, cries without tears and is unusually tired. The child's eyes look sunken.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Constipation"
+     },
+     {
+      "id": "k2",
+      "text": "Fluid volume overload"
+     },
+     {
+      "id": "k3",
+      "text": "Ear infection"
+     },
+     {
+      "id": "k4",
+      "text": "Dehydration"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Have the child seen by a provider right away"
+     },
+     {
+      "id": "a2",
+      "text": "Stop all fluids until the vomiting ends"
+     },
+     {
+      "id": "a3",
+      "text": "Give only plain water instead of other drinks"
+     },
+     {
+      "id": "a4",
+      "text": "Give an antidiarrheal medicine to slow the stools"
+     },
+     {
+      "id": "a5",
+      "text": "Give an oral rehydration solution as directed"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Wet diapers"
+     },
+     {
+      "id": "m2",
+      "text": "Hearing"
+     },
+     {
+      "id": "m3",
+      "text": "Height compared with last year"
+     },
+     {
+      "id": "m4",
+      "text": "Energy level"
+     },
+     {
+      "id": "m5",
+      "text": "Head circumference"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k4",
+    "actions": [
+     "a1",
+     "a5"
+    ],
+    "parameters": [
+     "m1",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Signs of dehydration in a young child include thirst, urinating less than usual or no wet diapers for hours, lack of energy, dry mouth, no tears, decreased skin turgor and sunken eyes or cheeks. The child needs prompt care and an oral rehydration solution; antidiarrheal medicines can be unsafe for children.",
+   "rationale_by_option": {
+    "k1": "Diarrhea is the opposite of constipation.",
+    "k2": "These are signs of fluid loss, not overload.",
+    "k3": "Nothing points to an ear infection.",
+    "k4": "Correct. Fewer wet diapers, no tears, lack of energy and sunken eyes are signs of dehydration in a young child.",
+    "a1": "Correct. A child with signs of dehydration or a change in mental state, such as lack of energy, should see a doctor right away.",
+    "a2": "Fluids are replaced, not stopped.",
+    "a3": "The directed treatment is an oral rehydration solution, not plain water instead of it.",
+    "a4": "Antidiarrheal medicines can be unsafe for infants and children.",
+    "a5": "Correct. An oral rehydration solution is given to children with gastroenteritis.",
+    "m1": "Correct. Fewer wet diapers is a sign of dehydration.",
+    "m2": "Hearing does not change with dehydration.",
+    "m3": "Height does not change with dehydration.",
+    "m4": "Correct. Lack of energy is a sign of dehydration and of a change in mental state.",
+    "m5": "Head circumference does not change with dehydration."
+   },
+   "teaching_point": "Child with dehydration: see a provider now, oral rehydration solution.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    },
+    {
+     "source": "NIDDK, Treatment of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Oral rehydration solutions for children as directed; antidiarrheal medicines can be unsafe for infants and children; severe dehydration treated in a hospital",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0016",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Urinary retention after surgery",
+   "subtopic": "",
+   "body_system": "renal_urinary",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client had hernia repair surgery 8 hours ago and has not voided. The client reports lower abdominal fullness and discomfort. The bladder is distended above the pubic bone. Bowel sounds are present.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Wound evisceration"
+     },
+     {
+      "id": "k2",
+      "text": "Paralytic ileus"
+     },
+     {
+      "id": "k3",
+      "text": "Urinary retention"
+     },
+     {
+      "id": "k4",
+      "text": "Hypovolemic shock"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Catheterize the client as prescribed if needed"
+     },
+     {
+      "id": "a2",
+      "text": "Apply an abdominal binder to the incision"
+     },
+     {
+      "id": "a3",
+      "text": "Perform a bladder scan per agency policy"
+     },
+     {
+      "id": "a4",
+      "text": "Restrict oral fluids until the client voids"
+     },
+     {
+      "id": "a5",
+      "text": "Give a laxative to relieve the pressure"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Bladder distention"
+     },
+     {
+      "id": "m3",
+      "text": "Urine output"
+     },
+     {
+      "id": "m4",
+      "text": "Hair growth around the incision"
+     },
+     {
+      "id": "m5",
+      "text": "Pupil size and reaction to light"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a1",
+     "a3"
+    ],
+    "parameters": [
+     "m2",
+     "m3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Being unable to void after surgery with a distended bladder is urinary retention. The nurse scans the bladder per agency policy, catheterizes as needed, and monitors urine output and bladder distention.",
+   "rationale_by_option": {
+    "k1": "Evisceration is organs coming through the incision.",
+    "k2": "Ileus shows absent bowel sounds and no flatus; this client has bowel sounds.",
+    "k3": "Correct. Being unable to void after surgery with bladder distention is urinary retention.",
+    "k4": "Nothing points to blood or fluid loss.",
+    "a1": "Correct. The client is catheterized as needed to relieve urinary retention.",
+    "a2": "A binder does not relieve retention.",
+    "a3": "Correct. Bladder scanning is performed per agency policy.",
+    "a4": "Retention is relieved by catheterization, not by limiting fluids.",
+    "a5": "A laxative treats the bowel, not the bladder.",
+    "m1": "Hearing does not change with retention.",
+    "m2": "Correct. The nurse assesses for signs of bladder distention regularly.",
+    "m3": "Correct. Urine output is monitored after surgery.",
+    "m4": "Hair growth does not guide postoperative care.",
+    "m5": "Pupil size does not change with retention."
+   },
+   "teaching_point": "Can't void after surgery with a full bladder: scan, catheterize as needed.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative hemorrhage (decreased blood pressure with tachycardia, cold clammy skin, urine output under 30 mL/hour reported promptly, circling and reinforcing the dressing, replacing volume as prescribed); urinary retention; paralytic ileus; dehiscence and evisceration (sterile saline dressing, low Fowler position, notify the surgeon)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0017",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Septic shock: response to treatment",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client in septic shock received IV fluids, then norepinephrine as prescribed. Review the vital signs and urine output. For each finding at 1200, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "MAP now above 65 mm Hg"
+     },
+     {
+      "id": "r2",
+      "text": "Pulse falling"
+     },
+     {
+      "id": "r3",
+      "text": "Respiratory rate falling"
+     },
+     {
+      "id": "r4",
+      "text": "Urine output dropping again"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "MAP above 65 mm Hg, a slower pulse and slower breathing show improvement. Urine output under 30 mL/hour, and now falling again, is reported.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. A MAP above 65 mm Hg indicates adequate blood pressure.",
+    "r2": "Shows improvement. Tachycardia is a sign of septic shock.",
+    "r3": "Shows improvement. A high respiratory rate is a sign of sepsis.",
+    "r4": "Needs follow-up. Hourly urine output of less than 30 mL/hour should be reported."
+   },
+   "teaching_point": "Septic shock: MAP above 65 is the target; report urine under 30 mL/hour.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    },
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page, published March 23, 2026)",
+     "detail": "Blood cultures as soon as possible, ideally before antimicrobials; antimicrobials immediately, ideally within 1 hr of recognition, for septic shock; at least 30 mL/kg IV crystalloid in the first 3 hr for sepsis-induced hypoperfusion or septic shock; measure blood lactate; initial MAP target of 65 mm Hg; norepinephrine as the first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "30 mL/hour",
+     "refs": [
+      0,
+      2
+     ]
+    },
+    {
+     "value": "65 mm Hg",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "BP",
+          "MAP",
+          "Pulse",
+          "Resp",
+          "Temp",
+          "Urine output"
+         ],
+         "rows": [
+          [
+           "0800",
+           "80/42 mm Hg",
+           "55",
+           "130/min",
+           "30/min",
+           "39.3 C",
+           "15 mL/hr"
+          ],
+          [
+           "1000",
+           "92/54 mm Hg",
+           "67",
+           "118/min",
+           "26/min",
+           "39.0 C",
+           "25 mL/hr"
+          ],
+          [
+           "1200",
+           "104/60 mm Hg",
+           "75",
+           "104/min",
+           "22/min",
+           "38.9 C",
+           "20 mL/hr"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0018",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Bleeding after surgery",
+   "subtopic": "",
+   "body_system": "cardiovascular",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A client had hip surgery this morning. Review the vital signs and urine output. Which trends should the nurse report promptly?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Urine output falling below 30 mL/hr"
+     },
+     {
+      "id": "o2",
+      "text": "Blood pressure falling"
+     },
+     {
+      "id": "o3",
+      "text": "Skin becoming cold and clammy"
+     },
+     {
+      "id": "o4",
+      "text": "Heart rate rising"
+     },
+     {
+      "id": "o5",
+      "text": "Skin warm and dry at 1300"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Falling blood pressure with a rising heart rate, cold clammy skin and urine output under 30 mL/hour point to postoperative hemorrhage and are reported promptly.",
+   "rationale_by_option": {
+    "o1": "Correct. A urinary output of less than 30 mL/hour should be reported promptly.",
+    "o2": "Correct. Decreased blood pressure from baseline is a sign of postoperative hemorrhage.",
+    "o3": "Correct. Cold, clammy skin is a sign of postoperative hemorrhage.",
+    "o4": "Correct. Tachycardia with a falling blood pressure is a sign of postoperative hemorrhage.",
+    "o5": "Warm, dry skin was the expected baseline."
+   },
+   "teaching_point": "After surgery: falling BP, rising pulse, cold skin and low urine output mean bleeding.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative hemorrhage (decreased blood pressure with tachycardia, cold clammy skin, urine output under 30 mL/hour reported promptly, circling and reinforcing the dressing, replacing volume as prescribed); urinary retention; paralytic ileus; dehiscence and evisceration (sterile saline dressing, low Fowler position, notify the surgeon)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "30 mL/hour",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "BP",
+          "Pulse",
+          "Skin",
+          "Urine output"
+         ],
+         "rows": [
+          [
+           "1300",
+           "132/78 mm Hg",
+           "84/min",
+           "Warm, dry",
+           "60 mL/hr"
+          ],
+          [
+           "1500",
+           "114/70 mm Hg",
+           "102/min",
+           "Cool",
+           "40 mL/hr"
+          ],
+          [
+           "1700",
+           "96/58 mm Hg",
+           "118/min",
+           "Cold, clammy",
+           "22 mL/hr"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0019",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurogenic shock: fluid therapy",
+   "subtopic": "",
+   "body_system": "neurological",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client with neurogenic shock after a cervical spinal cord injury is receiving IV fluids and a vasopressor as prescribed. Review the record. Which finding should the nurse report first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Respirations of 20/min at 1100"
+     },
+     {
+      "id": "o2",
+      "text": "Heart rate rising since 0900"
+     },
+     {
+      "id": "o3",
+      "text": "New crackles and falling SpO2"
+     },
+     {
+      "id": "o4",
+      "text": "Blood pressure rising since 0900"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Low blood pressure and a low heart rate are hallmark findings in neurogenic shock, so rising values show improvement. New crackles, dyspnea and a falling oxygen saturation during fluids may mean fluid overload.",
+   "rationale_by_option": {
+    "o1": "The 1100 respirations came before the new breathing problem.",
+    "o2": "A rising heart rate shows the bradycardia is easing.",
+    "o3": "Correct. Fluid overload often shows as heart failure or pulmonary edema, and the nurse assesses for it while fluids are given.",
+    "o4": "A rising blood pressure is the goal of fluids and vasopressors."
+   },
+   "teaching_point": "Neurogenic shock: watch for fluid overload while fluids run.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.4 Neurogenic Shock",
+     "detail": "Spinal cord injury to the cervical or upper thoracic spine; low blood pressure and low heart rate as hallmark findings; skin warm at first; immobilize the spine; fluids, then vasopressors, watching for fluid overload; atropine for bradycardia; prevent aspiration pneumonia, foot drop and DVT; slow rewarming when unstable",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-4-neurogenic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "BP",
+          "Pulse",
+          "Resp",
+          "SpO2"
+         ],
+         "rows": [
+          [
+           "0900",
+           "82/48 mm Hg",
+           "48/min",
+           "16/min",
+           "97% room air"
+          ],
+          [
+           "1100",
+           "98/60 mm Hg",
+           "62/min",
+           "20/min",
+           "95% room air"
+          ],
+          [
+           "1300",
+           "106/64 mm Hg",
+           "66/min",
+           "28/min",
+           "89% room air"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "1300",
+        "text": "New crackles at both lung bases. Client says, \"I can't catch my breath.\""
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0020",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Increased intracranial pressure: trend",
+   "subtopic": "",
+   "body_system": "neurological",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A client with a brain tumor has neurological checks every 2 hours. Review the vital signs and neuro checks. Which trends are signs of increased intracranial pressure?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Equal, brisk pupils at 1800"
+     },
+     {
+      "id": "o2",
+      "text": "Right pupil becoming larger and sluggish"
+     },
+     {
+      "id": "o3",
+      "text": "Pulse pressure widening"
+     },
+     {
+      "id": "o4",
+      "text": "Heart rate slowing"
+     },
+     {
+      "id": "o5",
+      "text": "Breathing becoming irregular"
+     },
+     {
+      "id": "o6",
+      "text": "Level of consciousness falling"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Over the evening the client developed Cushing's triad (widened pulse pressure, bradycardia and irregular breathing), a falling level of consciousness and pupil changes, all signs of increased ICP.",
+   "rationale_by_option": {
+    "o1": "Equal, brisk pupils were the baseline finding.",
+    "o2": "Correct. Pupillary changes are a sign of increased ICP.",
+    "o3": "Correct. Widened pulse pressure is part of Cushing's triad.",
+    "o4": "Correct. Bradycardia is part of Cushing's triad.",
+    "o5": "Correct. Irregular breathing patterns are part of Cushing's triad.",
+    "o6": "Correct. Altered mental status and level of consciousness are signs of increased ICP."
+   },
+   "teaching_point": "Cushing's triad plus falling LOC and pupil changes: rising ICP.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Signs of increased intracranial pressure (altered mental status and level of consciousness, pupillary changes, Cushing's triad of widened pulse pressure, bradycardia and irregular breathing); elevate the head of the bed; avoid Valsalva maneuvers with stool softeners; prevent fever; seizure precautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "BP",
+          "Pulse",
+          "Resp",
+          "LOC",
+          "Pupils"
+         ],
+         "rows": [
+          [
+           "1800",
+           "128/80 mm Hg",
+           "80/min",
+           "16/min, regular",
+           "Alert, oriented",
+           "Equal, brisk"
+          ],
+          [
+           "2000",
+           "148/76 mm Hg",
+           "66/min",
+           "14/min, regular",
+           "Drowsy",
+           "Equal, brisk"
+          ],
+          [
+           "2200",
+           "172/70 mm Hg",
+           "52/min",
+           "10/min, irregular",
+           "Arouses to pain only",
+           "Right larger, sluggish"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0021",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute stroke: neuro checks",
+   "subtopic": "",
+   "body_system": "neurological",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client with an ischemic stroke has focused neurological assessments as prescribed. Review the record. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Repeat the checks at the next scheduled time in 2 hours"
+     },
+     {
+      "id": "o2",
+      "text": "Let the client sleep undisturbed"
+     },
+     {
+      "id": "o3",
+      "text": "Notify the primary health care provider of the change"
+     },
+     {
+      "id": "o4",
+      "text": "Give the client lunch to raise energy"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Focused neurological assessments, including mental status and level of consciousness, follow the client after a stroke. A new drop in alertness with worse speech and arm weakness is reported.",
+   "rationale_by_option": {
+    "o1": "The change is new, so waiting delays care.",
+    "o2": "Drowsiness is a new change in level of consciousness, not normal rest.",
+    "o3": "Correct. A falling level of consciousness, worse speech and new weakness on focused neurological assessment are changes to report.",
+    "o4": "Swallowing is assessed before anything is given by mouth."
+   },
+   "teaching_point": "New drop in LOC after stroke: report it.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BE FAST warning signs; call 911; timing of IV alteplase; CT without contrast as the first test, to check for hemorrhage; focused neurological assessments and the NIH Stroke Scale; assess swallowing and aspiration precautions with supervised eating; quiet environment with the head of the bed raised; bed rails to prevent falls",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Neurological Checks",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "LOC",
+          "Speech",
+          "Left arm",
+          "BP"
+         ],
+         "rows": [
+          [
+           "0800",
+           "Alert, oriented",
+           "Slurred",
+           "Drifts down",
+           "158/90 mm Hg"
+          ],
+          [
+           "1000",
+           "Alert, oriented",
+           "Slurred",
+           "Drifts down",
+           "154/88 mm Hg"
+          ],
+          [
+           "1200",
+           "Drowsy, confused",
+           "Hard to understand",
+           "Cannot lift",
+           "170/96 mm Hg"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0022",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest tube: findings over a shift",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client has a chest tube for a hemothorax. Review the chest tube checks. For each finding, specify whether it is expected or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Tidaling at 0800 and 1200"
+     },
+     {
+      "id": "r2",
+      "text": "Continuous bubbling at 1600"
+     },
+     {
+      "id": "r3",
+      "text": "Cloudy drainage at 1600"
+     },
+     {
+      "id": "r4",
+      "text": "System kept below the chest"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Tidaling and a system kept below the chest are expected. New continuous bubbling may mean a leak, so connections and the insertion site are checked, and cloudy drainage can be a sign of infection.",
+   "rationale_by_option": {
+    "r1": "Expected. Tidaling should be seen in the water seal chamber.",
+    "r2": "Needs follow-up. Continuous bubbling in the water seal chamber may indicate a leak.",
+    "r3": "Needs follow-up. Cloudy drainage can be a sign of infection.",
+    "r4": "Expected. The system is maintained below the chest to prevent fluid from flowing back into the chest."
+   },
+   "teaching_point": "Chest tube: tidaling is expected; continuous bubbling and cloudy drainage are not.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Chippewa Valley Technical College; the page shows no date), section 6.3 Nursing Responsibilities for Clients With Chest Tube Drainage Systems",
+     "detail": "Tidaling in the water seal chamber is expected; continuous bubbling may mean a leak; cloudy drainage may mean infection; keep the system below the chest; routine clamping is not recommended because of the risk of tension pneumothorax; tachycardia and hypotension may mean tension pneumothorax; sterile water or saline at the bedside for a temporary water seal",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Chest Tube Checks",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Water seal chamber",
+          "Drainage",
+          "System position"
+         ],
+         "rows": [
+          [
+           "0800",
+           "Tidaling with breathing",
+           "Dark red",
+           "Below the chest"
+          ],
+          [
+           "1200",
+           "Tidaling with breathing",
+           "Lighter red",
+           "Below the chest"
+          ],
+          [
+           "1600",
+           "Continuous bubbling",
+           "Cloudy",
+           "Below the chest"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0023",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Anaphylaxis: response to treatment",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client with anaphylaxis from a food allergy received epinephrine, oxygen and IV fluids as prescribed. Review the record. For each finding at 1130, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Blood pressure rising"
+     },
+     {
+      "id": "r2",
+      "text": "Hives fading"
+     },
+     {
+      "id": "r3",
+      "text": "New hoarse voice and stridor"
+     },
+     {
+      "id": "r4",
+      "text": "Oxygen saturation falling again"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Blood pressure and hives have improved, but new hoarseness and stridor with a falling oxygen saturation point to laryngeal edema, a sign of a severe reaction that needs immediate follow-up.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Hypotension is a sign of a severe reaction.",
+    "r2": "Shows improvement. Urticaria is a sign of anaphylaxis.",
+    "r3": "Needs follow-up. Edema of the airways or larynx can occur, and severe reactions include edema of the larynx.",
+    "r4": "Needs follow-up. Oxygen saturation is falling again as the airway signs worsen, and oxygen may be needed for cyanosis, wheezing or dyspnea."
+   },
+   "teaching_point": "Anaphylaxis: better blood pressure does not mean a safe airway.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 24.7 Anaphylaxis",
+     "detail": "Mild, moderate and severe signs (pruritus; wheezing, cough and airway edema; bronchospasm, severe dyspnea, laryngeal edema, cyanosis, hypotension); stop the medication or allergen; airway, oxygen and IV fluids; epinephrine; antihistamines and corticosteroids may be given; auto-injector and medical alert teaching; call 911 after anaphylaxis",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/24-7-anaphylaxis"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "BP",
+          "Pulse",
+          "Resp",
+          "SpO2",
+          "Findings"
+         ],
+         "rows": [
+          [
+           "1050",
+           "78/46 mm Hg",
+           "128/min",
+           "30/min",
+           "86% room air",
+           "Hives, wheezing, swollen lips"
+          ],
+          [
+           "1110",
+           "96/60 mm Hg",
+           "112/min",
+           "24/min",
+           "93% on oxygen",
+           "Hives fading, faint wheeze"
+          ],
+          [
+           "1130",
+           "108/66 mm Hg",
+           "100/min",
+           "26/min",
+           "90% on oxygen",
+           "Hoarse voice, new stridor"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0024",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest pain after nitroglycerin",
+   "subtopic": "",
+   "body_system": "cardiovascular",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client at a cardiac rehab session develops chest pain and takes sublingual nitroglycerin as prescribed. Review the record. What should the nurse do next?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Wait 30 minutes and recheck the pain"
+     },
+     {
+      "id": "o2",
+      "text": "Get emergency medical care for the client now"
+     },
+     {
+      "id": "o3",
+      "text": "Have the client walk slowly to ease the pain"
+     },
+     {
+      "id": "o4",
+      "text": "Give a fourth tablet and recheck in 5 minutes"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Sublingual nitroglycerin is taken as one tablet every five minutes, up to three tablets. If chest pain persists after three tablets, the client needs prompt medical attention.",
+   "rationale_by_option": {
+    "o1": "Pain that persists after three tablets needs prompt care, not waiting.",
+    "o2": "Correct. If chest pain persists after three tablets, seek prompt medical attention.",
+    "o3": "The client sits down when taking nitroglycerin, and activity raises the heart's demand.",
+    "o4": "No more than three tablets are taken in 15 minutes."
+   },
+   "teaching_point": "Pain still there after three nitroglycerin tablets: get emergency care.",
+   "references": [
+    {
+     "source": "DailyMed, nitroglycerin sublingual tablets label (Glenmark Pharmaceuticals, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "One tablet under the tongue at the first sign of an attack, repeated every 5 minutes; no more than three tablets in 15 minutes; seek prompt medical attention if pain persists after three tablets; contraindicated with PDE-5 inhibitors; sit down when taking it",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "one tablet",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "five minutes",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "three tablets",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "15 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:nitroglycerin"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Chest Pain Record",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Chest pain (0-10)",
+          "BP",
+          "Action"
+         ],
+         "rows": [
+          [
+           "1400",
+           "7",
+           "146/88 mm Hg",
+           "Tablet 1, seated"
+          ],
+          [
+           "1405",
+           "7",
+           "138/84 mm Hg",
+           "Tablet 2, seated"
+          ],
+          [
+           "1410",
+           "6",
+           "132/80 mm Hg",
+           "Tablet 3, seated"
+          ],
+          [
+           "1415",
+           "6",
+           "130/80 mm Hg",
+           "No tablets taken"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0025",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum bleeding: fourth stage checks",
+   "subtopic": "",
+   "body_system": "reproductive",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client gave birth vaginally at 0900. Review the postpartum checks. For each finding, specify whether it is expected or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Fundus soft and above the umbilicus"
+     },
+     {
+      "id": "r2",
+      "text": "Bladder distended"
+     },
+     {
+      "id": "r3",
+      "text": "Heavy bleeding"
+     },
+     {
+      "id": "r4",
+      "text": "Pulse rising and blood pressure falling"
+     },
+     {
+      "id": "r5",
+      "text": "Firm fundus at 0915"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c2",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c2",
+     "r5": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "By 1030 the fundus is soft and high, the bladder is full, bleeding is heavy and the pulse is rising as blood pressure falls. Fundal massage is almost always the first intervention, and the client is helped to empty the bladder.",
+   "rationale_by_option": {
+    "r1": "Needs follow-up. A soft, boggy fundus lets the spiral arteries keep bleeding.",
+    "r2": "Needs follow-up. A full bladder can keep the uterus from contracting.",
+    "r3": "Needs follow-up. Heavy bleeding with a soft fundus points to postpartum hemorrhage.",
+    "r4": "Needs follow-up. Tachycardia and falling blood pressure are signs of hypovolemia.",
+    "r5": "Expected. A firm fundus is contracting as it should."
+   },
+   "teaching_point": "Soft fundus, full bladder, heavy bleeding: massage and empty the bladder.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Postpartum Checks",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Fundus",
+          "Bladder",
+          "Bleeding",
+          "Pulse",
+          "BP"
+         ],
+         "rows": [
+          [
+           "0915",
+           "Firm, at the umbilicus",
+           "Not distended",
+           "Moderate",
+           "80/min",
+           "122/76 mm Hg"
+          ],
+          [
+           "0945",
+           "Firm, at the umbilicus",
+           "Not distended",
+           "Moderate",
+           "82/min",
+           "120/74 mm Hg"
+          ],
+          [
+           "1030",
+           "Soft, above the umbilicus",
+           "Distended",
+           "Heavy, soaked pad",
+           "104/min",
+           "102/62 mm Hg"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0026",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Lithium: signs of toxicity over a week",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A client taking lithium has had home visits this week. Review the visit notes. Which findings are signs of lithium toxicity?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Fine hand tremor"
+     },
+     {
+      "id": "o2",
+      "text": "Coarse hand tremor"
+     },
+     {
+      "id": "o3",
+      "text": "Stable mood on Monday"
+     },
+     {
+      "id": "o4",
+      "text": "Confusion"
+     },
+     {
+      "id": "o5",
+      "text": "Slurred speech"
+     },
+     {
+      "id": "o6",
+      "text": "Nausea and loose stools"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Over the week the client moved from early signs (nausea, diarrhea, slurred speech, fine tremors) to moderate signs (coarse hand tremors, confusion) after starting an NSAID, which increases lithium levels.",
+   "rationale_by_option": {
+    "o1": "Correct. Fine tremors are an early sign of toxicity.",
+    "o2": "Correct. Coarse hand tremors are a moderate sign of toxicity.",
+    "o3": "A stable mood is the goal of treatment.",
+    "o4": "Correct. Mental confusion is a moderate sign of toxicity.",
+    "o5": "Correct. Slurred speech is an early sign of toxicity.",
+    "o6": "Correct. Nausea, vomiting and diarrhea are early signs of toxicity."
+   },
+   "teaching_point": "Lithium: GI upset and tremor that worsens after an NSAID means toxicity.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Visit Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "0900",
+        "text": "Monday: Mood stable. Started ibuprofen for back pain. No complaints."
+       },
+       {
+        "time": "0930",
+        "text": "Wednesday: Nausea, two loose stools, fine hand tremor, very thirsty."
+       },
+       {
+        "time": "1000",
+        "text": "Friday: Vomiting, coarse hand tremor, slurred speech, confused about the day."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0027",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal: worsening",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client is being treated for alcohol withdrawal. Review the record. Which finding is the priority to report?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Fever and severe tachycardia at 1600"
+     },
+     {
+      "id": "o2",
+      "text": "A hand tremor noted at the 0800 check"
+     },
+     {
+      "id": "o3",
+      "text": "Anxiety noted at the 0800 check"
+     },
+     {
+      "id": "o4",
+      "text": "Sweating and restlessness at 1200"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Early withdrawal shows anxiety, tremor and diaphoresis. DTs bring agitation and extreme autonomic hyperactivity, including fever and severe tachycardia, and severe withdrawal is a medical emergency.",
+   "rationale_by_option": {
+    "o1": "Correct. Agitation with fever and severe tachycardia are signs of DTs, and severe withdrawal is a medical emergency.",
+    "o2": "Tremor is a sign of early or mild withdrawal.",
+    "o3": "Anxiety is a sign of early or mild withdrawal.",
+    "o4": "Diaphoresis is a sign of early or mild withdrawal."
+   },
+   "teaching_point": "Fever, severe tachycardia and agitation in withdrawal: think DTs, report now.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Temp",
+          "Pulse",
+          "BP",
+          "Findings"
+         ],
+         "rows": [
+          [
+           "0800",
+           "37.2 C",
+           "104/min",
+           "150/88 mm Hg",
+           "Anxious, tremor"
+          ],
+          [
+           "1200",
+           "37.6 C",
+           "116/min",
+           "160/92 mm Hg",
+           "Restless, sweating"
+          ],
+          [
+           "1600",
+           "38.9 C",
+           "142/min",
+           "178/98 mm Hg",
+           "Agitated, does not know where they are"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0028",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid overload during IV therapy",
+   "subtopic": "",
+   "body_system": "cardiovascular",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": true,
+   "stem": "An older client is receiving IV fluids for dehydration. Review the record. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The client's findings are most consistent with {s1}, and the nurse expects that {s2} may be adequate as a first step.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "hypervolemia"
+      },
+      {
+       "id": "a2",
+       "text": "worsening dehydration"
+      },
+      {
+       "id": "a3",
+       "text": "septic shock"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "stopping the infusion and restricting fluids"
+      },
+      {
+       "id": "b2",
+       "text": "increasing the IV rate"
+      },
+      {
+       "id": "b3",
+       "text": "adding a second IV fluid"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Rising blood pressure and weight, crackles, pitting edema and faster breathing over these days point to hypervolemia. When overload comes from IV fluid therapy, stopping the infusion and starting a fluid restriction may be adequate, with daily weights and intake and output.",
+   "rationale_by_option": {
+    "a1": "Correct. Hypertension, crackles, pitting edema, weight gain and dyspnea are findings of hypervolemia.",
+    "a2": "Rising weight and blood pressure with crackles point to too much fluid, not too little.",
+    "a3": "The blood pressure is rising, not falling.",
+    "b1": "Correct. If overload results from IV fluid therapy, stopping the infusion and starting a fluid restriction may be adequate.",
+    "b2": "More fluid would worsen the overload.",
+    "b3": "More fluid would worsen the overload."
+   },
+   "teaching_point": "IV fluids plus rising weight, crackles and edema: think hypervolemia.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "BP",
+          "Resp",
+          "Weight",
+          "Lungs",
+          "Legs"
+         ],
+         "rows": [
+          [
+           "Day 1",
+           "108/64 mm Hg",
+           "18/min",
+           "62.0 kg",
+           "Clear",
+           "No edema"
+          ],
+          [
+           "Day 2",
+           "132/80 mm Hg",
+           "20/min",
+           "63.4 kg",
+           "Clear",
+           "Trace edema"
+          ],
+          [
+           "Day 3",
+           "158/92 mm Hg",
+           "26/min",
+           "64.9 kg",
+           "Crackles",
+           "Pitting edema"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0029",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetic ketoacidosis: treatment response",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client with DKA is receiving an insulin infusion and IV fluids as prescribed. Review the record. For each finding at 1400, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Breathing now regular"
+     },
+     {
+      "id": "r2",
+      "text": "Fruity breath odor gone"
+     },
+     {
+      "id": "r3",
+      "text": "Alert and oriented"
+     },
+     {
+      "id": "r4",
+      "text": "Ketones rising again"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Regular breathing, no fruity odor and a clear mental status show DKA is improving. Urine ketones have risen again, and ketones cause metabolic acidosis, so they need follow-up.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Deep and labored breathing (Kussmaul respirations) is a sign of DKA.",
+    "r2": "Shows improvement. Fruity breath odor is a sign of DKA.",
+    "r3": "Shows improvement. Confusion and altered mental status are signs of DKA.",
+    "r4": "Needs follow-up. Urine ketones have risen again, and ketones cause metabolic acidosis, which can be a life-threatening condition."
+   },
+   "teaching_point": "DKA: better breathing and alertness; keep following the ketones.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Table 7.5a DKA signs (blood glucose with glucose and ketones in the urine, excessive thirst, frequent urination, abdominal pain, nausea and vomiting, Kussmaul respirations, confusion, fruity breath odor, hyperkalemia); ketones cause metabolic acidosis; treatment with insulin drips, IV fluids and medications to restore electrolyte and pH balance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Breathing",
+          "Breath odor",
+          "Mental status",
+          "Urine ketones"
+         ],
+         "rows": [
+          [
+           "0600",
+           "Deep and labored",
+           "Fruity",
+           "Confused",
+           "Large"
+          ],
+          [
+           "1000",
+           "Less labored",
+           "Faint fruity",
+           "Drowsy, oriented",
+           "Moderate"
+          ],
+          [
+           "1400",
+           "Regular",
+           "None",
+           "Alert, oriented",
+           "Large"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0030",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "HPM",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration in an infant: worsening",
+   "subtopic": "",
+   "body_system": "gastrointestinal",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A parent calls about an infant with a stomach virus. Review the nurse's phone notes. Which findings mean the infant should be seen right away?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Feeding well on day 1"
+     },
+     {
+      "id": "o2",
+      "text": "Diarrhea lasting more than a day"
+     },
+     {
+      "id": "o3",
+      "text": "Any fever in an infant"
+     },
+     {
+      "id": "o4",
+      "text": "No wet diaper for 4 hours"
+     },
+     {
+      "id": "o5",
+      "text": "Hard to wake"
+     },
+     {
+      "id": "o6",
+      "text": "No tears when crying"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "By day 3 the infant has signs of dehydration, a change in mental state, a fever and diarrhea lasting more than a day. Any of these means the infant should be seen by a doctor right away.",
+   "rationale_by_option": {
+    "o1": "Feeding well was reassuring on day 1.",
+    "o2": "Correct. Diarrhea lasting more than a day needs a doctor right away.",
+    "o3": "Correct. Any fever in an infant needs a doctor right away.",
+    "o4": "Correct. No wet diapers for 3 hours or more is a sign of dehydration, and this infant has had none for 4 hours.",
+    "o5": "Correct. A change in mental state, such as lack of energy, needs a doctor right away.",
+    "o6": "Correct. No tears when crying is a sign of dehydration."
+   },
+   "teaching_point": "Infant with diarrhea: dry diapers, no tears, sleepy or any fever means go now.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "more than a day",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Phone Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "0800",
+        "text": "Day 1: Two loose stools. Feeding well. Wet diapers as usual."
+       },
+       {
+        "time": "0900",
+        "text": "Day 2: Loose stools every hour. Vomited twice. Fewer wet diapers."
+       },
+       {
+        "time": "1000",
+        "text": "Day 3: No wet diaper for 4 hours. No tears when crying. Hard to wake. Temperature 38.3 C."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0031",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Wound dehiscence and evisceration",
+   "subtopic": "",
+   "body_system": "integumentary",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client is recovering from abdominal surgery. Review the wound checks. What should the nurse do first on day 4?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Push the bowel gently back inside"
+     },
+     {
+      "id": "o2",
+      "text": "Leave the wound open to air until rounds"
+     },
+     {
+      "id": "o3",
+      "text": "Sit the client fully upright in bed"
+     },
+     {
+      "id": "o4",
+      "text": "Cover it with a sterile saline dressing"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The wound moved from separating edges (dehiscence) to bowel coming through the incision (evisceration). Cover the open wound with a sterile saline dressing, place the client in low Fowler position and notify the surgeon immediately.",
+   "rationale_by_option": {
+    "o1": "The open wound is covered, not handled, and the surgeon is notified immediately.",
+    "o2": "The open wound is covered, and the surgeon is notified immediately.",
+    "o3": "A low Fowler position reduces tension on the wound.",
+    "o4": "Correct. The open wound is covered with a sterile nonadherent or saline dressing, and the surgeon is notified immediately."
+   },
+   "teaching_point": "Evisceration: sterile saline dressing, low Fowler, notify the surgeon now.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative hemorrhage (decreased blood pressure with tachycardia, cold clammy skin, urine output under 30 mL/hour reported promptly, circling and reinforcing the dressing, replacing volume as prescribed); urinary retention; paralytic ileus; dehiscence and evisceration (sterile saline dressing, low Fowler position, notify the surgeon)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Wound Checks",
+      "version": 1,
+      "entries": [
+       {
+        "time": "0800",
+        "text": "Day 2: Incision edges together. Small amount of clear drainage."
+       },
+       {
+        "time": "0815",
+        "text": "Day 3: Lower end of incision edges slightly apart after coughing."
+       },
+       {
+        "time": "0830",
+        "text": "Day 4: Client says, \"Something gave way.\" Incision edges apart with a loop of bowel visible."
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 }
