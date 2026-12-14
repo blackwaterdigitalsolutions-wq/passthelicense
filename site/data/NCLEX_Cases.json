@@ -1,1009 +1,2157 @@
 {
-  "cases": [
+ "cases": [
+  {
+   "case_id": "RN-CS-001",
+   "exam": "RN",
+   "title": "Acute decompensated heart failure",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 72-year-old client with a history of heart failure is admitted with worsening shortness of breath.",
+   "client_need_tags": [
+    "PA",
+    "PPT"
+   ],
+   "tabs": [
     {
-      "case_id": "RN-CS-001",
-      "exam": "RN",
-      "title": "Acute decompensated heart failure",
-      "setting": "Medical-surgical unit",
-      "client_summary": "A 72-year-old client with a history of heart failure is admitted with worsening shortness of breath.",
-      "client_need_tags": [
-        "PA",
-        "PPT"
-      ],
-      "tabs": [
-        {
-          "tab": "Nurses' Notes",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0800",
-              "text": "Client reports being unable to lie flat to sleep for three nights and has been sleeping in a recliner. States shoes feel tight. Fine crackles in both lung bases. Pitting edema in both ankles. Client is alert and oriented."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0800",
-              "table": {
-                "columns": [
-                  "Time",
-                  "BP",
-                  "Pulse",
-                  "Resp",
-                  "SpO2 (room air)",
-                  "Weight"
-                ],
-                "rows": [
-                  [
-                    "0800",
-                    "150/92",
-                    "98",
-                    "26",
-                    "89%",
-                    "Up 5 lb from clinic visit 6 days ago"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Orders",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0815",
-              "text": "Oxygen to keep SpO2 above 92%. Furosemide IV as prescribed. Strict intake and output. Daily weight. Basic metabolic panel in the morning. Sodium-restricted diet."
-            }
-          ]
-        },
-        {
-          "tab": "Nurses' Notes",
-          "version": 2,
-          "entries": [
-            {
-              "time": "0800",
-              "text": "Client reports being unable to lie flat to sleep for three nights and has been sleeping in a recliner. States shoes feel tight. Fine crackles in both lung bases. Pitting edema in both ankles. Client is alert and oriented."
-            },
-            {
-              "time": "1600",
-              "text": "Head of bed elevated. Urine output since 0900 is large. Client says breathing is easier. Crackles heard only at the right base. Ankle edema slightly less."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 2,
-          "entries": [
-            {
-              "time": "0800",
-              "table": {
-                "columns": [
-                  "Time",
-                  "BP",
-                  "Pulse",
-                  "Resp",
-                  "SpO2",
-                  "Weight"
-                ],
-                "rows": [
-                  [
-                    "0800",
-                    "150/92",
-                    "98",
-                    "26",
-                    "89% room air",
-                    "Up 5 lb"
-                  ],
-                  [
-                    "1600",
-                    "134/84",
-                    "86",
-                    "20",
-                    "94% on oxygen",
-                    "--"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Laboratory Results",
-          "version": 1,
-          "entries": [
-            {
-              "table": {
-                "columns": [
-                  "Test",
-                  "Admission (Day 1, 0830)",
-                  "Day 2, 0600",
-                  "Reference range"
-                ],
-                "rows": [
-                  [
-                    "Potassium",
-                    "4.1 mEq/L",
-                    "3.2 mEq/L",
-                    "3.5-5.0 mEq/L"
-                  ],
-                  [
-                    "Sodium",
-                    "139 mEq/L",
-                    "138 mEq/L",
-                    "136-145 mEq/L"
-                  ]
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "item_ids": [
-        "RN-CS-001-1",
-        "RN-CS-001-2",
-        "RN-CS-001-3",
-        "RN-CS-001-4",
-        "RN-CS-001-5",
-        "RN-CS-001-6"
-      ],
-      "references": [
-        {
-          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
-          "detail": "5.8 Heart Failure",
-          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
-        },
-        {
-          "source": "DailyMed, Furosemide Injection, USP (FDA label)",
-          "detail": "Warnings (fluid and electrolyte depletion); Precautions (hypokalemia, laboratory tests)",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2e3c748-28ce-4c50-a182-721912919840"
-        }
-      ],
-      "status": "draft",
-      "author_id": "claude",
-      "checked_by": "",
-      "checked_date": "",
-      "guideline_flags": [
-        "NCSBN_2026_PLAN",
-        "DAILYMED:furosemide"
-      ]
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client reports being unable to lie flat to sleep for three nights and has been sleeping in a recliner. States shoes feel tight. Fine crackles in both lung bases. Pitting edema in both ankles. Client is alert and oriented."
+      }
+     ]
     },
     {
-      "case_id": "RN-CS-002",
-      "exam": "RN",
-      "title": "COPD exacerbation",
-      "setting": "Medical-surgical unit",
-      "client_summary": "A 68-year-old client with COPD is admitted with increasing shortness of breath and a productive cough.",
-      "client_need_tags": [
-        "PA"
-      ],
-      "tabs": [
-        {
-          "tab": "Nurses' Notes",
-          "version": 1,
-          "entries": [
-            {
-              "time": "1000",
-              "text": "Client reports more shortness of breath for two days and a cough with thick yellow sputum. Uses pursed-lip breathing. Wheezes heard in all lung fields. Temperature elevated. Client is alert."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 1,
-          "entries": [
-            {
-              "time": "1000",
-              "table": {
-                "columns": [
-                  "Time",
-                  "Temp",
-                  "Pulse",
-                  "Resp",
-                  "SpO2"
-                ],
-                "rows": [
-                  [
-                    "1000",
-                    "100.8 F",
-                    "104",
-                    "26",
-                    "85% room air"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Orders",
-          "version": 1,
-          "entries": [
-            {
-              "time": "1015",
-              "text": "Oxygen by nasal cannula, titrate to SpO2 88-92%. Bronchodilator nebulizer as prescribed. Corticosteroid as prescribed. Sputum culture. Antibiotic as prescribed after culture."
-            }
-          ]
-        },
-        {
-          "tab": "Nurses' Notes",
-          "version": 2,
-          "entries": [
-            {
-              "time": "1000",
-              "text": "Client reports more shortness of breath for two days and a cough with thick yellow sputum. Uses pursed-lip breathing. Wheezes heard in all lung fields. Temperature elevated. Client is alert."
-            },
-            {
-              "time": "1400",
-              "text": "Oxygen running at a high flow rate after a visitor adjusted it. Client is drowsy and hard to keep awake. Wheezes still heard in all lung fields, unchanged from 1000."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 2,
-          "entries": [
-            {
-              "time": "1000",
-              "table": {
-                "columns": [
-                  "Time",
-                  "Pulse",
-                  "Resp",
-                  "SpO2"
-                ],
-                "rows": [
-                  [
-                    "1000",
-                    "104",
-                    "26",
-                    "85% room air"
-                  ],
-                  [
-                    "1400",
-                    "96",
-                    "10",
-                    "99% on oxygen"
-                  ]
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "item_ids": [
-        "RN-CS-002-1",
-        "RN-CS-002-2",
-        "RN-CS-002-3",
-        "RN-CS-002-4",
-        "RN-CS-002-5",
-        "RN-CS-002-6"
-      ],
-      "references": [
-        {
-          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
-          "detail": "6.6 COPD",
-          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
-        }
-      ],
-      "status": "draft",
-      "author_id": "claude",
-      "checked_by": "",
-      "checked_date": "",
-      "guideline_flags": [
-        "NCSBN_2026_PLAN"
-      ]
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2 (room air)",
+         "Weight"
+        ],
+        "rows": [
+         [
+          "0800",
+          "150/92",
+          "98",
+          "26",
+          "89%",
+          "Up 5 lb from clinic visit 6 days ago"
+         ]
+        ]
+       }
+      }
+     ]
     },
     {
-      "case_id": "RN-CS-003",
-      "exam": "RN",
-      "title": "Community-acquired pneumonia",
-      "setting": "Medical-surgical unit",
-      "client_summary": "A 70-year-old client is admitted with fever, cough and new confusion.",
-      "client_need_tags": [
-        "PA",
-        "RRP"
-      ],
-      "tabs": [
-        {
-          "tab": "Nurses' Notes",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0900",
-              "text": "Daughter says the client has been confused since yesterday. Productive cough. Pain on the right side of the chest when breathing deeply. Crackles in the right lower lobe. Daughter is at the bedside. Client lives in her own home."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0900",
-              "table": {
-                "columns": [
-                  "Time",
-                  "Temp",
-                  "Pulse",
-                  "Resp",
-                  "BP",
-                  "SpO2"
-                ],
-                "rows": [
-                  [
-                    "0900",
-                    "102.2 F",
-                    "110",
-                    "24",
-                    "128/76",
-                    "90% room air"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Laboratory Results",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0930",
-              "table": {
-                "columns": [
-                  "Test",
-                  "Result",
-                  "Reference range"
-                ],
-                "rows": [
-                  [
-                    "WBC",
-                    "16,500 /microL",
-                    "4,500-11,000 /microL"
-                  ],
-                  [
-                    "Chest x-ray",
-                    "Right lower lobe consolidation",
-                    "--"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Orders",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0945",
-              "text": "Oxygen to keep SpO2 above 92%. Sputum and blood cultures. Antibiotic as prescribed. Incentive spirometer every hour while awake."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 2,
-          "entries": [
-            {
-              "time": "0900",
-              "table": {
-                "columns": [
-                  "Time",
-                  "Temp",
-                  "Pulse",
-                  "Resp",
-                  "SpO2"
-                ],
-                "rows": [
-                  [
-                    "0900",
-                    "102.2 F",
-                    "110",
-                    "24",
-                    "90% room air"
-                  ],
-                  [
-                    "Day 3 0800",
-                    "99.1 F",
-                    "88",
-                    "18",
-                    "95% on 2 L"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Nurses' Notes",
-          "version": 2,
-          "entries": [
-            {
-              "time": "0900",
-              "text": "Daughter says the client has been confused since yesterday. Productive cough. Right-sided chest pain with deep breaths. Crackles in the right lower lobe."
-            },
-            {
-              "time": "0800",
-              "text": "Day 3: client is oriented and asking about going home. Using incentive spirometer. Cough less frequent."
-            }
-          ]
-        }
-      ],
-      "item_ids": [
-        "RN-CS-003-1",
-        "RN-CS-003-2",
-        "RN-CS-003-3",
-        "RN-CS-003-4",
-        "RN-CS-003-5",
-        "RN-CS-003-6"
-      ],
-      "references": [
-        {
-          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
-          "detail": "6.7 Pneumonia",
-          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
-        }
-      ],
-      "status": "draft",
-      "author_id": "claude",
-      "checked_by": "",
-      "checked_date": "",
-      "guideline_flags": [
-        "NCSBN_2026_PLAN"
-      ]
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0815",
+       "text": "Oxygen to keep SpO2 above 92%. Furosemide IV as prescribed. Strict intake and output. Daily weight. Basic metabolic panel in the morning. Sodium-restricted diet."
+      }
+     ]
     },
     {
-      "case_id": "RN-CS-004",
-      "exam": "RN",
-      "title": "Chest pain on a telemetry unit",
-      "setting": "Telemetry unit",
-      "client_summary": "A 61-year-old client admitted for observation reports chest pressure.",
-      "client_need_tags": [
-        "PA",
-        "PPT"
-      ],
-      "tabs": [
-        {
-          "tab": "Nurses' Notes",
-          "version": 1,
-          "entries": [
-            {
-              "time": "2100",
-              "text": "Client reports pressure in the center of the chest that spreads to the left arm, started while walking to the bathroom and has not eased with rest. Was watching television before getting up. Diaphoretic and nauseated. States, \"It feels like something heavy is sitting on my chest.\" Client took sildenafil this afternoon."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 1,
-          "entries": [
-            {
-              "time": "2100",
-              "table": {
-                "columns": [
-                  "Time",
-                  "BP",
-                  "Pulse",
-                  "Resp",
-                  "SpO2"
-                ],
-                "rows": [
-                  [
-                    "2100",
-                    "138/86",
-                    "102",
-                    "22",
-                    "93% room air"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Orders",
-          "version": 1,
-          "entries": [
-            {
-              "time": "2105",
-              "text": "12-lead ECG stat. Troponin stat. Aspirin as prescribed. Nitroglycerin sublingual as prescribed for chest pain. Oxygen if SpO2 below 92%."
-            }
-          ]
-        },
-        {
-          "tab": "Nurses' Notes",
-          "version": 2,
-          "entries": [
-            {
-              "time": "2100",
-              "text": "Chest pressure spreading to the left arm, diaphoretic, nauseated."
-            },
-            {
-              "time": "2130",
-              "text": "Provider at bedside. ECG done. Aspirin given. Pain 2 out of 10, from 8 out of 10. Skin warm and dry. Client says, \"I feel calmer now.\""
-            }
-          ]
-        }
-      ],
-      "item_ids": [
-        "RN-CS-004-1",
-        "RN-CS-004-2",
-        "RN-CS-004-3",
-        "RN-CS-004-4",
-        "RN-CS-004-5",
-        "RN-CS-004-6"
-      ],
-      "references": [
-        {
-          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
-          "detail": "5.7 Coronary Artery Disease",
-          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
-        },
-        {
-          "source": "DailyMed, Nitroglycerin Sublingual Tablets (FDA label)",
-          "detail": "Dosage and Administration; Contraindications (PDE-5 inhibitors); Warnings (hypotension)",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
-        },
-        {
-          "source": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes (JACC 2025;85:2135-2237)",
-          "detail": "Section 4.2 Analgesics, Table 6 footnote: avoid nitrates within 24 h of sildenafil or vardenafil, 48 h of tadalafil",
-          "url": "https://doi.org/10.1016/j.jacc.2024.11.009"
-        }
-      ],
-      "status": "draft",
-      "author_id": "claude",
-      "checked_by": "",
-      "checked_date": "",
-      "guideline_flags": [
-        "NCSBN_2026_PLAN",
-        "DAILYMED:nitroglycerin"
-      ]
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client reports being unable to lie flat to sleep for three nights and has been sleeping in a recliner. States shoes feel tight. Fine crackles in both lung bases. Pitting edema in both ankles. Client is alert and oriented."
+      },
+      {
+       "time": "1600",
+       "text": "Head of bed elevated. Urine output since 0900 is large. Client says breathing is easier. Crackles heard only at the right base. Ankle edema slightly less."
+      }
+     ]
     },
     {
-      "case_id": "RN-CS-005",
-      "exam": "RN",
-      "title": "Postoperative leg swelling",
-      "setting": "Surgical unit",
-      "client_summary": "A 58-year-old client is on day 3 after abdominal surgery.",
-      "client_need_tags": [
-        "PA",
-        "RRP"
-      ],
-      "tabs": [
-        {
-          "tab": "Nurses' Notes",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0700",
-              "text": "Client reports pain in the left calf. Left lower leg red, warm and more swollen than the right. Client has stayed in bed most of the time since surgery. Client asks for the newspaper."
-            }
-          ]
-        },
-        {
-          "tab": "Orders",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0730",
-              "text": "Venous ultrasound of the left leg. Anticoagulant as prescribed. Bleeding precautions."
-            }
-          ]
-        },
-        {
-          "tab": "Nurses' Notes",
-          "version": 2,
-          "entries": [
-            {
-              "time": "0700",
-              "text": "Left calf pain; left leg red, warm, swollen."
-            },
-            {
-              "time": "1100",
-              "text": "Client suddenly reports trouble breathing and chest pain that is worse with a deep breath. Client is anxious."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 1,
-          "entries": [
-            {
-              "time": "1100",
-              "table": {
-                "columns": [
-                  "Time",
-                  "Pulse",
-                  "Resp",
-                  "SpO2",
-                  "BP"
-                ],
-                "rows": [
-                  [
-                    "0700",
-                    "84",
-                    "16",
-                    "97%",
-                    "126/78"
-                  ],
-                  [
-                    "1100",
-                    "122",
-                    "28",
-                    "88%",
-                    "104/66"
-                  ]
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "item_ids": [
-        "RN-CS-005-1",
-        "RN-CS-005-2",
-        "RN-CS-005-3",
-        "RN-CS-005-4",
-        "RN-CS-005-5",
-        "RN-CS-005-6"
-      ],
-      "references": [
-        {
-          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
-          "detail": "5.11 Deep Vein Thrombosis",
-          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
-        }
-      ],
-      "status": "draft",
-      "author_id": "claude",
-      "checked_by": "",
-      "checked_date": "",
-      "guideline_flags": [
-        "NCSBN_2026_PLAN"
-      ]
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Weight"
+        ],
+        "rows": [
+         [
+          "0800",
+          "150/92",
+          "98",
+          "26",
+          "89% room air",
+          "Up 5 lb"
+         ],
+         [
+          "1600",
+          "134/84",
+          "86",
+          "20",
+          "94% on oxygen",
+          "--"
+         ]
+        ]
+       }
+      }
+     ]
     },
     {
-      "case_id": "RN-CS-006",
-      "exam": "RN",
-      "title": "Asthma attack",
-      "setting": "Emergency department",
-      "client_summary": "A 24-year-old client with asthma arrives with wheezing and shortness of breath.",
-      "client_need_tags": [
-        "PA",
-        "PPT"
-      ],
-      "tabs": [
-        {
-          "tab": "Nurses' Notes",
-          "version": 1,
-          "entries": [
-            {
-              "time": "1500",
-              "text": "Client is sitting upright, wheezing, and speaking in short phrases. Used rescue inhaler twice at home without relief. Chest tightness. Anxious. Lives with a roommate. Likes to run."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 1,
-          "entries": [
-            {
-              "time": "1500",
-              "table": {
-                "columns": [
-                  "Time",
-                  "Pulse",
-                  "Resp",
-                  "SpO2"
-                ],
-                "rows": [
-                  [
-                    "1500",
-                    "118",
-                    "30",
-                    "90% room air"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Orders",
-          "version": 1,
-          "entries": [
-            {
-              "time": "1505",
-              "text": "Oxygen. Albuterol nebulizer as prescribed. Corticosteroid as prescribed."
-            }
-          ]
-        },
-        {
-          "tab": "Nurses' Notes",
-          "version": 2,
-          "entries": [
-            {
-              "time": "1500",
-              "text": "Upright, wheezing, short phrases, anxious."
-            },
-            {
-              "time": "1545",
-              "text": "Client is drowsy. Breath sounds are now very faint in all fields, with no wheezing heard. Lips look blue."
-            }
-          ]
-        }
-      ],
-      "item_ids": [
-        "RN-CS-006-1",
-        "RN-CS-006-2",
-        "RN-CS-006-3",
-        "RN-CS-006-4",
-        "RN-CS-006-5",
-        "RN-CS-006-6"
-      ],
-      "references": [
-        {
-          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
-          "detail": "6.5 Asthma",
-          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
-        }
-      ],
-      "status": "draft",
-      "author_id": "claude",
-      "checked_by": "",
-      "checked_date": "",
-      "guideline_flags": [
-        "NCSBN_2026_PLAN"
-      ]
-    },
-    {
-      "case_id": "RN-CS-007",
-      "exam": "RN",
-      "title": "Pneumonia with sepsis",
-      "setting": "Medical-surgical unit",
-      "client_summary": "A 58-year-old client admitted with pneumonia becomes more unwell overnight.",
-      "client_need_tags": [
-        "PA"
-      ],
-      "tabs": [
-        {
-          "tab": "Nurses' Notes",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0300",
-              "text": "Admitted with pneumonia. Client is restless and confused. Skin is cool and mottled on the knees. Urine output low over the last few hours. Daughter visited earlier in the evening. Client likes the window open."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0300",
-              "table": {
-                "columns": [
-                  "Time",
-                  "Temp",
-                  "Pulse",
-                  "Resp",
-                  "BP",
-                  "MAP"
-                ],
-                "rows": [
-                  [
-                    "2300",
-                    "100.6 F",
-                    "98",
-                    "20",
-                    "118/72",
-                    "87"
-                  ],
-                  [
-                    "0300",
-                    "103.1 F",
-                    "124",
-                    "28",
-                    "86/48",
-                    "61"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Laboratory Results",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0330",
-              "table": {
-                "columns": [
-                  "Test",
-                  "Result",
-                  "Reference range"
-                ],
-                "rows": [
-                  [
-                    "Lactate",
-                    "4.1 mmol/L",
-                    "0.7-2.1 mmol/L"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Orders",
-          "version": 1,
-          "entries": [
-            {
-              "time": "0340",
-              "text": "Blood cultures. Broad-spectrum antibiotics now. IV crystalloid bolus as prescribed. Norepinephrine per protocol if MAP stays below 65. Serial lactate."
-            }
-          ]
-        }
-      ],
-      "item_ids": [
-        "RN-CS-007-1",
-        "RN-CS-007-2",
-        "RN-CS-007-3",
-        "RN-CS-007-4",
-        "RN-CS-007-5",
-        "RN-CS-007-6"
-      ],
-      "references": [
-        {
-          "source": "Surviving Sepsis Campaign, International Guidelines for Management of Sepsis and Septic Shock 2026 (SCCM)",
-          "detail": "Adult guideline summary, published 2026-03-23",
-          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
-        },
-        {
-          "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
-          "detail": "6.7 Pneumonia",
-          "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
-        }
-      ],
-      "status": "draft",
-      "author_id": "claude",
-      "checked_by": "",
-      "checked_date": "",
-      "guideline_flags": [
-        "NCSBN_2026_PLAN",
-        "SSC2026"
-      ]
-    },
-    {
-      "case_id": "RN-CS-008",
-      "exam": "RN",
-      "title": "Very high blood pressure",
-      "setting": "Medical-surgical unit",
-      "client_summary": "A 55-year-old client admitted for a foot infection has a very high blood pressure reading.",
-      "client_need_tags": [
-        "PA",
-        "RRP"
-      ],
-      "tabs": [
-        {
-          "tab": "Nurses' Notes",
-          "version": 1,
-          "entries": [
-            {
-              "time": "1000",
-              "text": "Client missed home blood pressure medicines for three days. Denies chest pain, shortness of breath, back pain, numbness, weakness, vision changes or difficulty speaking."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 1,
-          "entries": [
-            {
-              "time": "1000",
-              "table": {
-                "columns": [
-                  "Time",
-                  "BP",
-                  "Pulse",
-                  "Resp"
-                ],
-                "rows": [
-                  [
-                    "1000",
-                    "186/114",
-                    "84",
-                    "16"
-                  ],
-                  [
-                    "1010 recheck",
-                    "184/112",
-                    "82",
-                    "16"
-                  ]
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "tab": "Nurses' Notes",
-          "version": 2,
-          "entries": [
-            {
-              "time": "1000",
-              "text": "No symptoms of organ damage."
-            },
-            {
-              "time": "1400",
-              "text": "Client now reports blurred vision and weakness in the right arm and is having difficulty speaking."
-            }
-          ]
-        },
-        {
-          "tab": "Vital Signs",
-          "version": 2,
-          "entries": [
-            {
-              "time": "1400",
-              "table": {
-                "columns": [
-                  "Time",
-                  "BP",
-                  "Pulse"
-                ],
-                "rows": [
-                  [
-                    "1000",
-                    "186/114",
-                    "84"
-                  ],
-                  [
-                    "1400",
-                    "212/128",
-                    "96"
-                  ]
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "item_ids": [
-        "RN-CS-008-1",
-        "RN-CS-008-2",
-        "RN-CS-008-3",
-        "RN-CS-008-4",
-        "RN-CS-008-5",
-        "RN-CS-008-6"
-      ],
-      "references": [
-        {
-          "source": "AHA, What Is High Blood Pressure (2025 guideline patient sheet)",
-          "detail": "Severe hypertension and hypertensive emergency definitions",
-          "url": "https://cpr.heart.org/-/media/files/health-topics/answers-by-heart/what-is-high-blood-pressure.pdf?la=en"
-        },
-        {
-          "source": "2025 AHA/ACC High Blood Pressure Guideline, section 6.2 (Guideline Central)",
-          "detail": "Hypertensive emergencies and severe hypertension",
-          "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
-        }
-      ],
-      "status": "draft",
-      "author_id": "claude",
-      "checked_by": "",
-      "checked_date": "",
-      "guideline_flags": [
-        "NCSBN_2026_PLAN",
-        "AHA_BP2025"
-      ]
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "Admission (Day 1, 0830)",
+         "Day 2, 0600",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Potassium",
+          "4.1 mEq/L",
+          "3.2 mEq/L",
+          "3.5-5.0 mEq/L"
+         ],
+         [
+          "Sodium",
+          "139 mEq/L",
+          "138 mEq/L",
+          "136-145 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
     }
-  ]
+   ],
+   "item_ids": [
+    "RN-CS-001-1",
+    "RN-CS-001-2",
+    "RN-CS-001-3",
+    "RN-CS-001-4",
+    "RN-CS-001-5",
+    "RN-CS-001-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+     "detail": "5.8 Heart Failure",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-8-heart-failure/"
+    },
+    {
+     "source": "DailyMed, Furosemide Injection, USP (FDA label)",
+     "detail": "Warnings (fluid and electrolyte depletion); Precautions (hypokalemia, laboratory tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2e3c748-28ce-4c50-a182-721912919840"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:furosemide"
+   ]
+  },
+  {
+   "case_id": "RN-CS-002",
+   "exam": "RN",
+   "title": "COPD exacerbation",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 68-year-old client with COPD is admitted with increasing shortness of breath and a productive cough.",
+   "client_need_tags": [
+    "PA"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client reports more shortness of breath for two days and a cough with thick yellow sputum. Uses pursed-lip breathing. Wheezes heard in all lung fields. Temperature elevated. Client is alert."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "table": {
+        "columns": [
+         "Time",
+         "Temp",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1000",
+          "100.8 F",
+          "104",
+          "26",
+          "85% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1015",
+       "text": "Oxygen by nasal cannula, titrate to SpO2 88-92%. Bronchodilator nebulizer as prescribed. Corticosteroid as prescribed. Sputum culture. Antibiotic as prescribed after culture."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client reports more shortness of breath for two days and a cough with thick yellow sputum. Uses pursed-lip breathing. Wheezes heard in all lung fields. Temperature elevated. Client is alert."
+      },
+      {
+       "time": "1400",
+       "text": "Oxygen running at a high flow rate after a visitor adjusted it. Client is drowsy and hard to keep awake. Wheezes still heard in all lung fields, unchanged from 1000."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "table": {
+        "columns": [
+         "Time",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1000",
+          "104",
+          "26",
+          "85% room air"
+         ],
+         [
+          "1400",
+          "96",
+          "10",
+          "99% on oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-002-1",
+    "RN-CS-002-2",
+    "RN-CS-002-3",
+    "RN-CS-002-4",
+    "RN-CS-002-5",
+    "RN-CS-002-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+     "detail": "6.6 COPD",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-003",
+   "exam": "RN",
+   "title": "Community-acquired pneumonia",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 70-year-old client is admitted with fever, cough and new confusion.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Daughter says the client has been confused since yesterday. Productive cough. Pain on the right side of the chest when breathing deeply. Crackles in the right lower lobe. Daughter is at the bedside. Client lives in her own home."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "table": {
+        "columns": [
+         "Time",
+         "Temp",
+         "Pulse",
+         "Resp",
+         "BP",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0900",
+          "102.2 F",
+          "110",
+          "24",
+          "128/76",
+          "90% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0930",
+       "table": {
+        "columns": [
+         "Test",
+         "Result",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "WBC",
+          "16,500 /microL",
+          "4,500-11,000 /microL"
+         ],
+         [
+          "Chest x-ray",
+          "Right lower lobe consolidation",
+          "--"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0945",
+       "text": "Oxygen to keep SpO2 above 92%. Sputum and blood cultures. Antibiotic as prescribed. Incentive spirometer every hour while awake."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0900",
+       "table": {
+        "columns": [
+         "Time",
+         "Temp",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0900",
+          "102.2 F",
+          "110",
+          "24",
+          "90% room air"
+         ],
+         [
+          "Day 3 0800",
+          "99.1 F",
+          "88",
+          "18",
+          "95% on 2 L"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Daughter says the client has been confused since yesterday. Productive cough. Right-sided chest pain with deep breaths. Crackles in the right lower lobe."
+      },
+      {
+       "time": "0800",
+       "text": "Day 3: client is oriented and asking about going home. Using incentive spirometer. Cough less frequent."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-003-1",
+    "RN-CS-003-2",
+    "RN-CS-003-3",
+    "RN-CS-003-4",
+    "RN-CS-003-5",
+    "RN-CS-003-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+     "detail": "6.7 Pneumonia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-004",
+   "exam": "RN",
+   "title": "Chest pain on a telemetry unit",
+   "setting": "Telemetry unit",
+   "client_summary": "A 61-year-old client admitted for observation reports chest pressure.",
+   "client_need_tags": [
+    "PA",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2100",
+       "text": "Client reports pressure in the center of the chest that spreads to the left arm, started while walking to the bathroom and has not eased with rest. Was watching television before getting up. Diaphoretic and nauseated. States, \"It feels like something heavy is sitting on my chest.\" Client took sildenafil this afternoon."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2100",
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "2100",
+          "138/86",
+          "102",
+          "22",
+          "93% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2105",
+       "text": "12-lead ECG stat. Troponin stat. Aspirin as prescribed. Nitroglycerin sublingual as prescribed for chest pain. Oxygen if SpO2 below 92%."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "2100",
+       "text": "Chest pressure spreading to the left arm, diaphoretic, nauseated."
+      },
+      {
+       "time": "2130",
+       "text": "Provider at bedside. ECG done. Aspirin given. Pain 2 out of 10, from 8 out of 10. Skin warm and dry. Client says, \"I feel calmer now.\""
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-004-1",
+    "RN-CS-004-2",
+    "RN-CS-004-3",
+    "RN-CS-004-4",
+    "RN-CS-004-5",
+    "RN-CS-004-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+     "detail": "5.7 Coronary Artery Disease",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    },
+    {
+     "source": "DailyMed, Nitroglycerin Sublingual Tablets (FDA label)",
+     "detail": "Dosage and Administration; Contraindications (PDE-5 inhibitors); Warnings (hypotension)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+    },
+    {
+     "source": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes (JACC 2025;85:2135-2237)",
+     "detail": "Section 4.2 Analgesics, Table 6 footnote: avoid nitrates within 24 h of sildenafil or vardenafil, 48 h of tadalafil",
+     "url": "https://doi.org/10.1016/j.jacc.2024.11.009"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:nitroglycerin"
+   ]
+  },
+  {
+   "case_id": "RN-CS-005",
+   "exam": "RN",
+   "title": "Postoperative leg swelling",
+   "setting": "Surgical unit",
+   "client_summary": "A 58-year-old client is on day 3 after abdominal surgery.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client reports pain in the left calf. Left lower leg red, warm and more swollen than the right. Client has stayed in bed most of the time since surgery. Client asks for the newspaper."
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0730",
+       "text": "Venous ultrasound of the left leg. Anticoagulant as prescribed. Bleeding precautions."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Left calf pain; left leg red, warm, swollen."
+      },
+      {
+       "time": "1100",
+       "text": "Client suddenly reports trouble breathing and chest pain that is worse with a deep breath. Client is anxious."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1100",
+       "table": {
+        "columns": [
+         "Time",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "BP"
+        ],
+        "rows": [
+         [
+          "0700",
+          "84",
+          "16",
+          "97%",
+          "126/78"
+         ],
+         [
+          "1100",
+          "122",
+          "28",
+          "88%",
+          "104/66"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-005-1",
+    "RN-CS-005-2",
+    "RN-CS-005-3",
+    "RN-CS-005-4",
+    "RN-CS-005-5",
+    "RN-CS-005-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+     "detail": "5.11 Deep Vein Thrombosis",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-006",
+   "exam": "RN",
+   "title": "Asthma attack",
+   "setting": "Emergency department",
+   "client_summary": "A 24-year-old client with asthma arrives with wheezing and shortness of breath.",
+   "client_need_tags": [
+    "PA",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "Client is sitting upright, wheezing, and speaking in short phrases. Used rescue inhaler twice at home without relief. Chest tightness. Anxious. Lives with a roommate. Likes to run."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1500",
+       "table": {
+        "columns": [
+         "Time",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1500",
+          "118",
+          "30",
+          "90% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1505",
+       "text": "Oxygen. Albuterol nebulizer as prescribed. Corticosteroid as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "Upright, wheezing, short phrases, anxious."
+      },
+      {
+       "time": "1545",
+       "text": "Client is drowsy. Breath sounds are now very faint in all fields, with no wheezing heard. Lips look blue."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-006-1",
+    "RN-CS-006-2",
+    "RN-CS-006-3",
+    "RN-CS-006-4",
+    "RN-CS-006-5",
+    "RN-CS-006-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+     "detail": "6.5 Asthma",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-007",
+   "exam": "RN",
+   "title": "Pneumonia with sepsis",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 58-year-old client admitted with pneumonia becomes more unwell overnight.",
+   "client_need_tags": [
+    "PA"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0300",
+       "text": "Admitted with pneumonia. Client is restless and confused. Skin is cool and mottled on the knees. Urine output low over the last few hours. Daughter visited earlier in the evening. Client likes the window open."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0300",
+       "table": {
+        "columns": [
+         "Time",
+         "Temp",
+         "Pulse",
+         "Resp",
+         "BP",
+         "MAP"
+        ],
+        "rows": [
+         [
+          "2300",
+          "100.6 F",
+          "98",
+          "20",
+          "118/72",
+          "87"
+         ],
+         [
+          "0300",
+          "103.1 F",
+          "124",
+          "28",
+          "86/48",
+          "61"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0330",
+       "table": {
+        "columns": [
+         "Test",
+         "Result",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Lactate",
+          "4.1 mmol/L",
+          "0.7-2.1 mmol/L"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0340",
+       "text": "Blood cultures. Broad-spectrum antibiotics now. IV crystalloid bolus as prescribed. Norepinephrine per protocol if MAP stays below 65. Serial lactate."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-007-1",
+    "RN-CS-007-2",
+    "RN-CS-007-3",
+    "RN-CS-007-4",
+    "RN-CS-007-5",
+    "RN-CS-007-6"
+   ],
+   "references": [
+    {
+     "source": "Surviving Sepsis Campaign, International Guidelines for Management of Sepsis and Septic Shock 2026 (SCCM)",
+     "detail": "Adult guideline summary, published 2026-03-23",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+     "source": "Open RN, Nursing Health Alterations (WisTech Open, 2024)",
+     "detail": "6.7 Pneumonia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "case_id": "RN-CS-008",
+   "exam": "RN",
+   "title": "Very high blood pressure",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 55-year-old client admitted for a foot infection has a very high blood pressure reading.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client missed home blood pressure medicines for three days. Denies chest pain, shortness of breath, back pain, numbness, weakness, vision changes or difficulty speaking."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp"
+        ],
+        "rows": [
+         [
+          "1000",
+          "186/114",
+          "84",
+          "16"
+         ],
+         [
+          "1010 recheck",
+          "184/112",
+          "82",
+          "16"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "No symptoms of organ damage."
+      },
+      {
+       "time": "1400",
+       "text": "Client now reports blurred vision and weakness in the right arm and is having difficulty speaking."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1400",
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse"
+        ],
+        "rows": [
+         [
+          "1000",
+          "186/114",
+          "84"
+         ],
+         [
+          "1400",
+          "212/128",
+          "96"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-008-1",
+    "RN-CS-008-2",
+    "RN-CS-008-3",
+    "RN-CS-008-4",
+    "RN-CS-008-5",
+    "RN-CS-008-6"
+   ],
+   "references": [
+    {
+     "source": "AHA, What Is High Blood Pressure (2025 guideline patient sheet)",
+     "detail": "Severe hypertension and hypertensive emergency definitions",
+     "url": "https://cpr.heart.org/-/media/files/health-topics/answers-by-heart/what-is-high-blood-pressure.pdf?la=en"
+    },
+    {
+     "source": "2025 AHA/ACC High Blood Pressure Guideline, section 6.2 (Guideline Central)",
+     "detail": "Hypertensive emergencies and severe hypertension",
+     "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "AHA_BP2025"
+   ]
+  },
+  {
+   "case_id": "RN-CS-081",
+   "exam": "RN",
+   "title": "Septic shock from pneumonia",
+   "setting": "Medical intensive care unit",
+   "client_summary": "A 58-year-old client admitted with pneumonia becomes confused and hypotensive early the next morning.",
+   "client_need_tags": [
+    "PA",
+    "PPT",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client admitted overnight with pneumonia. Now newly confused and does not know the date. Shaking chills. Breathing fast. Skin warm and sweaty, with cool, pale hands and feet. Productive cough with yellow sputum. Urine output has dropped since midnight."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0700",
+          "84/48",
+          "60",
+          "124",
+          "28",
+          "39.2 C",
+          "91% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0715",
+       "text": "Blood cultures. Broad-spectrum antimicrobials IV as prescribed. Serum lactate. IV crystalloid bolus as prescribed. Strict intake and output."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client admitted overnight with pneumonia. Now newly confused and does not know the date. Shaking chills. Breathing fast. Skin warm and sweaty, with cool, pale hands and feet. Productive cough with yellow sputum. Urine output has dropped since midnight."
+      },
+      {
+       "time": "0930",
+       "text": "Two IV crystalloid boluses completed as prescribed. Blood pressure remains low. Client still confused. Primary health care provider at the bedside."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0700",
+          "84/48",
+          "60",
+          "124",
+          "28",
+          "39.2 C",
+          "91% on 2 L/min oxygen"
+         ],
+         [
+          "0930",
+          "86/50",
+          "62",
+          "120",
+          "26",
+          "38.8 C",
+          "93% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client admitted overnight with pneumonia. Now newly confused and does not know the date. Shaking chills. Breathing fast. Skin warm and sweaty, with cool, pale hands and feet. Productive cough with yellow sputum. Urine output has dropped since midnight."
+      },
+      {
+       "time": "0930",
+       "text": "Two IV crystalloid boluses completed as prescribed. Blood pressure remains low. Client still confused. Primary health care provider at the bedside."
+      },
+      {
+       "time": "1200",
+       "text": "Norepinephrine infusing as prescribed. Client more alert and knows the date. Urine output rising. Skin warmer."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 3,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0700",
+          "84/48",
+          "60",
+          "124",
+          "28",
+          "39.2 C",
+          "91% on 2 L/min oxygen"
+         ],
+         [
+          "0930",
+          "86/50",
+          "62",
+          "120",
+          "26",
+          "38.8 C",
+          "93% on 2 L/min oxygen"
+         ],
+         [
+          "1200",
+          "104/62",
+          "76",
+          "104",
+          "22",
+          "38.1 C",
+          "95% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-081-1",
+    "RN-CS-081-2",
+    "RN-CS-081-3",
+    "RN-CS-081-4",
+    "RN-CS-081-5",
+    "RN-CS-081-6"
+   ],
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page, published March 23, 2026)",
+     "detail": "Blood cultures as soon as possible, ideally before antimicrobials; antimicrobials immediately, ideally within 1 hr of recognition, for septic shock; at least 30 mL/kg IV crystalloid in the first 3 hr for sepsis-induced hypoperfusion or septic shock; measure blood lactate; initial MAP target of 65 mm Hg; norepinephrine as the first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "case_id": "RN-CS-082",
+   "exam": "RN",
+   "title": "Hemorrhagic shock after a motor vehicle crash",
+   "setting": "Emergency department",
+   "client_summary": "A 41-year-old client arrives by ambulance after a motor vehicle crash with abdominal pain.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "Restrained driver in a motor vehicle crash. Anxious and restless. Says, 'I'm so thirsty.' Pain in the left upper abdomen. Skin cool, clammy and pale. Capillary refill slow. Bleeding scalp laceration. Abrasions on both forearms."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1500",
+          "88/56",
+          "67",
+          "128",
+          "26",
+          "36.2 C",
+          "95% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "Restrained driver in a motor vehicle crash. Anxious and restless. Says, 'I'm so thirsty.' Pain in the left upper abdomen. Skin cool, clammy and pale. Capillary refill slow. Bleeding scalp laceration. Abrasions on both forearms."
+      },
+      {
+       "time": "1530",
+       "text": "Two large-bore IV lines placed. Warmed crystalloid running as prescribed. Direct pressure held on the scalp wound. Client lying flat with legs raised. Indwelling urinary catheter placed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "Restrained driver in a motor vehicle crash. Anxious and restless. Says, 'I'm so thirsty.' Pain in the left upper abdomen. Skin cool, clammy and pale. Capillary refill slow. Bleeding scalp laceration. Abrasions on both forearms."
+      },
+      {
+       "time": "1530",
+       "text": "Two large-bore IV lines placed. Warmed crystalloid running as prescribed. Direct pressure held on the scalp wound. Client lying flat with legs raised. Indwelling urinary catheter placed."
+      },
+      {
+       "time": "1630",
+       "text": "Warmed blood products given as prescribed. Client calmer and answers questions clearly. Urine output rising. Capillary refill faster. Lungs clear. Client shivering and says they feel cold."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1500",
+          "88/56",
+          "67",
+          "128",
+          "26",
+          "36.2 C",
+          "95% room air"
+         ],
+         [
+          "1630",
+          "112/70",
+          "84",
+          "102",
+          "20",
+          "36.6 C",
+          "97% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-082-1",
+    "RN-CS-082-2",
+    "RN-CS-082-3",
+    "RN-CS-082-4",
+    "RN-CS-082-5",
+    "RN-CS-082-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-083",
+   "exam": "RN",
+   "title": "Neurogenic shock after a cervical spinal cord injury",
+   "setting": "Trauma intensive care unit",
+   "client_summary": "A 19-year-old client is admitted after a diving injury to the neck.",
+   "client_need_tags": [
+    "PA",
+    "SIPC",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Client dove into a shallow pond. Arrived on a backboard with a cervical collar. Reports neck pain. Cannot move the legs. Skin warm and dry on the legs. Small abrasion on the forehead. Breath sounds clear."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1400",
+          "82/46",
+          "58",
+          "48",
+          "16",
+          "35.9 C",
+          "96% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1415",
+       "text": "Maintain spinal immobilization. IV fluids as prescribed. Vasopressor as prescribed. Atropine IV as prescribed for bradycardia. Warming blanket. DVT prevention as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Client dove into a shallow pond. Arrived on a backboard with a cervical collar. Reports neck pain. Cannot move the legs. Skin warm and dry on the legs. Small abrasion on the forehead. Breath sounds clear."
+      },
+      {
+       "time": "1500",
+       "text": "IV fluids given as prescribed, then a vasopressor started. Atropine given as prescribed. Client now reports shortness of breath. Crackles at both lung bases."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1400",
+          "82/46",
+          "58",
+          "48",
+          "16",
+          "35.9 C",
+          "96% room air"
+         ],
+         [
+          "1500",
+          "100/62",
+          "75",
+          "64",
+          "22",
+          "36.4 C",
+          "92% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-083-1",
+    "RN-CS-083-2",
+    "RN-CS-083-3",
+    "RN-CS-083-4",
+    "RN-CS-083-5",
+    "RN-CS-083-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.4 Neurogenic Shock",
+     "detail": "Spinal cord injury to the cervical or upper thoracic spine; low blood pressure and low heart rate as hallmark findings; skin warm at first; immobilize the spine; fluids, then vasopressors, watching for fluid overload; atropine for bradycardia; prevent aspiration pneumonia, foot drop and DVT; slow rewarming when unstable",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-4-neurogenic-shock"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-084",
+   "exam": "RN",
+   "title": "Anaphylaxis during an IV antibiotic",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 45-year-old client develops itching and wheezing minutes after an IV antibiotic is started.",
+   "client_need_tags": [
+    "PA",
+    "PPT",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "IV antibiotic started at 0950. Client reports itching and says the throat feels tight. Skin flushed with raised hives on the chest. Lips and eyelids swollen. Wheezing and coughing. IV site without redness. Alert and oriented."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1000",
+          "86/52",
+          "63",
+          "122",
+          "28",
+          "37.0 C",
+          "89% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1001",
+       "text": "Epinephrine IM as prescribed. Stop the antibiotic. Oxygen. IV fluid bolus as prescribed. Antihistamine and corticosteroid IV as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "IV antibiotic started at 0950. Client reports itching and says the throat feels tight. Skin flushed with raised hives on the chest. Lips and eyelids swollen. Wheezing and coughing. IV site without redness. Alert and oriented."
+      },
+      {
+       "time": "1100",
+       "text": "Epinephrine given at 1003 as prescribed. Infusion stopped. Oxygen and IV fluids given. Hives fading. Wheezing gone. Breathing easier. Teaching about the epinephrine auto-injector started for discharge."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1000",
+          "86/52",
+          "63",
+          "122",
+          "28",
+          "37.0 C",
+          "89% room air"
+         ],
+         [
+          "1100",
+          "118/74",
+          "89",
+          "96",
+          "18",
+          "37.0 C",
+          "97% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-084-1",
+    "RN-CS-084-2",
+    "RN-CS-084-3",
+    "RN-CS-084-4",
+    "RN-CS-084-5",
+    "RN-CS-084-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 24.7 Anaphylaxis",
+     "detail": "Mild, moderate and severe signs (pruritus; wheezing, cough and airway edema; bronchospasm, severe dyspnea, laryngeal edema, cyanosis, hypotension); stop the medication or allergen; airway, oxygen and IV fluids; epinephrine; antihistamines and corticosteroids may be given; auto-injector and medical alert teaching; call 911 after anaphylaxis",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/24-7-anaphylaxis"
+    },
+    {
+     "source": "DailyMed, epinephrine injection auto-injector label (Viatris Specialty LLC; updated February 15, 2023)",
+     "detail": "Emergency treatment of allergic reactions (Type I) including anaphylaxis; inject into the anterolateral aspect of the thigh, through clothing if necessary; do not inject intravenously or into buttocks, digits, hands or feet; seek immediate medical or hospital care after use",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:epinephrine"
+   ]
+  },
+  {
+   "case_id": "RN-CS-085",
+   "exam": "RN",
+   "title": "Acute stroke in the emergency department",
+   "setting": "Emergency department",
+   "client_summary": "A 68-year-old client is brought to the emergency department with sudden right-sided weakness.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0915",
+       "text": "Client brought in by a family member. Right side of the face droops. Right arm drifts down when raised. Speech slurred. Unsteady when standing. Says vision is blurry in one eye. Family member says the client was normal at breakfast and the symptoms started suddenly. Wears glasses."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0915",
+          "168/94",
+          "88",
+          "18",
+          "97% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0915",
+       "text": "Client brought in by a family member. Right side of the face droops. Right arm drifts down when raised. Speech slurred. Unsteady when standing. Says vision is blurry in one eye. Family member says the client was normal at breakfast and the symptoms started suddenly. Wears glasses."
+      },
+      {
+       "time": "0945",
+       "text": "CT scan without contrast done. Primary health care provider reviewing results. Client coughs when sipping water offered by the family member."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0915",
+       "text": "Client brought in by a family member. Right side of the face droops. Right arm drifts down when raised. Speech slurred. Unsteady when standing. Says vision is blurry in one eye. Family member says the client was normal at breakfast and the symptoms started suddenly. Wears glasses."
+      },
+      {
+       "time": "0945",
+       "text": "CT scan without contrast done. Primary health care provider reviewing results. Client coughs when sipping water offered by the family member."
+      },
+      {
+       "time": "1300",
+       "text": "Speech clearer. Arm drift less. Client now harder to wake and confused about where they are."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-085-1",
+    "RN-CS-085-2",
+    "RN-CS-085-3",
+    "RN-CS-085-4",
+    "RN-CS-085-5",
+    "RN-CS-085-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BE FAST warning signs; call 911; timing of IV alteplase; CT without contrast as the first test, to check for hemorrhage; focused neurological assessments and the NIH Stroke Scale; assess swallowing and aspiration precautions with supervised eating; quiet environment with the head of the bed raised; bed rails to prevent falls",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-086",
+   "exam": "RN",
+   "title": "Increased intracranial pressure after a head injury",
+   "setting": "Neurological intensive care unit",
+   "client_summary": "A 50-year-old client is in the neurological intensive care unit after a fall with a head injury.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2000",
+       "text": "Day 1 after a fall from a ladder with a head injury. Client is harder to arouse than at 1600. Right pupil larger than the left and slow to react. Breathing irregular. Sutured scalp laceration clean. Moves all limbs."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp"
+        ],
+        "rows": [
+         [
+          "1600",
+          "128/76",
+          "84",
+          "16"
+         ],
+         [
+          "2000",
+          "168/72",
+          "54",
+          "10, irregular"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2015",
+       "text": "Head of bed elevated as prescribed. Stool softener as prescribed. Seizure precautions. Measures to prevent fever. Neurological checks as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "2000",
+       "text": "Day 1 after a fall from a ladder with a head injury. Client is harder to arouse than at 1600. Right pupil larger than the left and slow to react. Breathing irregular. Sutured scalp laceration clean. Moves all limbs."
+      },
+      {
+       "time": "0800",
+       "text": "Day 2. Client asks for help with a bowel movement and has been straining."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "2000",
+       "text": "Day 1 after a fall from a ladder with a head injury. Client is harder to arouse than at 1600. Right pupil larger than the left and slow to react. Breathing irregular. Sutured scalp laceration clean. Moves all limbs."
+      },
+      {
+       "time": "0800",
+       "text": "Day 2. Client asks for help with a bowel movement and has been straining."
+      },
+      {
+       "time": "1200",
+       "text": "Day 3. Client awake and follows commands. Pupils equal and reactive. Breathing regular. Now harder to wake again after a nap, and the pulse is slowing."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-086-1",
+    "RN-CS-086-2",
+    "RN-CS-086-3",
+    "RN-CS-086-4",
+    "RN-CS-086-5",
+    "RN-CS-086-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Signs of increased intracranial pressure (altered mental status and level of consciousness, pupillary changes, Cushing's triad of widened pulse pressure, bradycardia and irregular breathing); elevate the head of the bed; avoid Valsalva maneuvers with stool softeners; prevent fever; seizure precautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-087",
+   "exam": "RN",
+   "title": "Chest trauma with a chest tube",
+   "setting": "Surgical intensive care unit",
+   "client_summary": "A 63-year-old client has a left chest tube after a fall with a hemothorax.",
+   "client_need_tags": [
+    "RRP",
+    "PA",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Day 1 after a left chest tube was placed for a hemothorax from a fall. Fluid level in the water seal chamber rises and falls with breathing. Continuous bubbling in the water seal chamber since 0730. Drainage in the collection chamber cloudy. Drainage system hanging below the chest. Dressing dry."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0800",
+          "126/78",
+          "92",
+          "20",
+          "95% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Day 1 after a left chest tube was placed for a hemothorax from a fall. Fluid level in the water seal chamber rises and falls with breathing. Continuous bubbling in the water seal chamber since 0730. Drainage in the collection chamber cloudy. Drainage system hanging below the chest. Dressing dry."
+      },
+      {
+       "time": "1000",
+       "text": "Tubing found clamped after transport to radiology. Client reports sudden worsening shortness of breath."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0800",
+          "126/78",
+          "92",
+          "20",
+          "95% on 2 L/min oxygen"
+         ],
+         [
+          "1000",
+          "88/50",
+          "134",
+          "32",
+          "86% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Day 1 after a left chest tube was placed for a hemothorax from a fall. Fluid level in the water seal chamber rises and falls with breathing. Continuous bubbling in the water seal chamber since 0730. Drainage in the collection chamber cloudy. Drainage system hanging below the chest. Dressing dry."
+      },
+      {
+       "time": "1000",
+       "text": "Tubing found clamped after transport to radiology. Client reports sudden worsening shortness of breath."
+      },
+      {
+       "time": "1030",
+       "text": "Clamp removed. Primary health care provider at the bedside. Fluid level in the water seal chamber rising and falling again. Breathing easier. Breath sounds heard on the left. Bubbling in the water seal chamber continues."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 3,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0800",
+          "126/78",
+          "92",
+          "20",
+          "95% on 2 L/min oxygen"
+         ],
+         [
+          "1000",
+          "88/50",
+          "134",
+          "32",
+          "86% on 2 L/min oxygen"
+         ],
+         [
+          "1030",
+          "118/72",
+          "104",
+          "24",
+          "93% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-087-1",
+    "RN-CS-087-2",
+    "RN-CS-087-3",
+    "RN-CS-087-4",
+    "RN-CS-087-5",
+    "RN-CS-087-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Chippewa Valley Technical College; the page shows no date), section 6.3 Nursing Responsibilities for Clients With Chest Tube Drainage Systems",
+     "detail": "Tidaling in the water seal chamber is expected; continuous bubbling may mean a leak; cloudy drainage may mean infection; keep the system below the chest; routine clamping is not recommended because of the risk of tension pneumothorax; tachycardia and hypotension may mean tension pneumothorax; sterile water or saline at the bedside for a temporary water seal",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-088",
+   "exam": "RN",
+   "title": "Acute coronary syndrome in a client taking tadalafil",
+   "setting": "Emergency department",
+   "client_summary": "A 61-year-old client comes to the emergency department with chest pressure that started while shoveling snow.",
+   "client_need_tags": [
+    "PA",
+    "PPT",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0630",
+       "text": "Client arrived by car with chest pressure that started at 0550 while shoveling snow. Says it feels like something heavy sitting on the chest. Pain spreads to the jaw. Short of breath. Cold sweat. Nauseated. Took tadalafil last night. Lives with a spouse."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0630",
+          "148/90",
+          "104",
+          "22",
+          "95% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0635",
+       "text": "Stat ECG. Aspirin as prescribed. Oxygen per agency protocol. Troponin. Cardiology consult."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0630",
+       "text": "Client arrived by car with chest pressure that started at 0550 while shoveling snow. Says it feels like something heavy sitting on the chest. Pain spreads to the jaw. Short of breath. Cold sweat. Nauseated. Took tadalafil last night. Lives with a spouse."
+      },
+      {
+       "time": "0645",
+       "text": "Client asks for a nitroglycerin tablet from home for the pain. Primary health care provider notified about the tadalafil."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-088-1",
+    "RN-CS-088-2",
+    "RN-CS-088-3",
+    "RN-CS-088-4",
+    "RN-CS-088-5",
+    "RN-CS-088-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    },
+    {
+     "source": "DailyMed, nitroglycerin sublingual tablets label (Glenmark Pharmaceuticals, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "One tablet under the tongue at the first sign of an attack, repeated every 5 minutes; no more than three tablets in 15 minutes; seek prompt medical attention if pain persists after three tablets; contraindicated with PDE-5 inhibitors; sit down when taking it",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:nitroglycerin"
+   ]
+  }
+ ]
 }
