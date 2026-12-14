@@ -1,0 +1,3246 @@
+{
+ "items": [
+  {
+   "item_id": "PN-NGN-0201",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Sepsis in an older adult",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "An older adult long-term care resident with a urinary tract infection is newly confused this morning. The resident was oriented yesterday. Temperature 101.8 F, pulse 114, respirations 26. Urine is dark and scant.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Sepsis"
+     },
+     {
+      "id": "k2",
+      "text": "Stroke"
+     },
+     {
+      "id": "k3",
+      "text": "Opioid overdose"
+     },
+     {
+      "id": "k4",
+      "text": "Dementia"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Give a sleeping aid at bedtime"
+     },
+     {
+      "id": "a2",
+      "text": "Wait for the next scheduled vital signs"
+     },
+     {
+      "id": "a3",
+      "text": "Record urine color and amount"
+     },
+     {
+      "id": "a4",
+      "text": "Tell the family the confusion is expected with age"
+     },
+     {
+      "id": "a5",
+      "text": "Report the change in condition to the RN and provider immediately"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Mental status"
+     },
+     {
+      "id": "m2",
+      "text": "Respiratory rate"
+     },
+     {
+      "id": "m3",
+      "text": "Height"
+     },
+     {
+      "id": "m4",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m5",
+      "text": "Hearing"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a3",
+     "a5"
+    ],
+    "parameters": [
+     "m1",
+     "m2"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "New confusion, fever, a fast pulse and fast breathing in an older adult with a urinary tract infection point to sepsis. The LPN/VN reports the change immediately, records urine output and keeps watching mental status and breathing.",
+   "rationale_by_option": {
+    "k1": "Correct. Changes in mental status, a high respiratory rate, tachycardia and fever with a known infection are signs of sepsis, and older adults are at high risk.",
+    "k2": "The findings point to infection, not one-sided weakness or slurred speech.",
+    "k3": "Overdose shows slow breathing and pinpoint pupils, not fast breathing and fever.",
+    "k4": "Dementia does not start overnight; this confusion is new.",
+    "a1": "A sleeping aid does not address the cause of new confusion.",
+    "a2": "Waiting delays care for possible sepsis.",
+    "a3": "Correct. Decreased urine output signals poor kidney perfusion and is reported.",
+    "a4": "An older adult with a change in mental status is screened for sepsis.",
+    "a5": "Correct. Changes in status are reported immediately.",
+    "m1": "Correct. Changes in mental status are a common sign of sepsis.",
+    "m2": "Correct. A high respiratory rate is a common sign of sepsis.",
+    "m3": "Height does not reflect this condition.",
+    "m4": "Hair growth does not reflect this condition.",
+    "m5": "Hearing does not reflect this condition."
+   },
+   "teaching_point": "Infection plus new confusion in an older adult: report now.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0202",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum hemorrhage",
+   "subtopic": "",
+   "body_system": "reproductive",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client gave birth vaginally 1 hour ago. The fundus is soft, above the umbilicus and deviated to the right. The client has not voided. A peripad is soaked in less than an hour with large clots.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Postpartum infection"
+     },
+     {
+      "id": "k2",
+      "text": "Preeclampsia"
+     },
+     {
+      "id": "k3",
+      "text": "Postpartum hemorrhage from uterine atony"
+     },
+     {
+      "id": "k4",
+      "text": "Expected lochia"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Wait for the next scheduled check"
+     },
+     {
+      "id": "a2",
+      "text": "Massage the fundus"
+     },
+     {
+      "id": "a3",
+      "text": "Keep the client from voiding"
+     },
+     {
+      "id": "a4",
+      "text": "Apply a warm pack to the perineum"
+     },
+     {
+      "id": "a5",
+      "text": "Help the client empty the bladder"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Height"
+     },
+     {
+      "id": "m2",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m3",
+      "text": "Fundal firmness and position"
+     },
+     {
+      "id": "m4",
+      "text": "Hearing"
+     },
+     {
+      "id": "m5",
+      "text": "Amount of bleeding"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a2",
+     "a5"
+    ],
+    "parameters": [
+     "m3",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "A boggy, deviated fundus with a full bladder and heavy bleeding points to hemorrhage from uterine atony. Fundal massage and emptying the bladder come first, and the fundus and bleeding are watched closely.",
+   "rationale_by_option": {
+    "k1": "No fever or foul odor is described.",
+    "k2": "Blood pressure findings are not given, and the problem is bleeding.",
+    "k3": "Correct. Uterine atony is the most common cause of postpartum hemorrhage, and a boggy fundus with heavy bleeding fits it.",
+    "k4": "Soaking a pad in less than an hour suggests excessive bleeding.",
+    "a1": "Heavy bleeding and large clots are reported immediately.",
+    "a2": "Correct. Fundal massage is almost always the first intervention.",
+    "a3": "Emptying the bladder helps the uterus contract.",
+    "a4": "A warm pack does not treat uterine atony.",
+    "a5": "Correct. A full bladder interferes with uterine involution.",
+    "m1": "Height does not reflect this condition.",
+    "m2": "Hair growth does not reflect this condition.",
+    "m3": "Correct. The expected finding is a firm, midline fundus.",
+    "m4": "Hearing does not reflect this condition.",
+    "m5": "Correct. An increase in lochia is a hallmark sign of possible hemorrhage."
+   },
+   "teaching_point": "Boggy and bleeding: massage, void, watch.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0203",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Preeclampsia",
+   "subtopic": "",
+   "body_system": "reproductive",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client at 34 weeks' gestation reports a headache that rest does not relieve and seeing spots. Face and hands are swollen. Blood pressure 154/100 and 152/98 fifteen minutes apart. Urine protein positive.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Urinary tract infection"
+     },
+     {
+      "id": "k2",
+      "text": "Preeclampsia"
+     },
+     {
+      "id": "k3",
+      "text": "Migraine with no link to pregnancy"
+     },
+     {
+      "id": "k4",
+      "text": "Expected changes of late pregnancy"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Schedule a routine visit in a month"
+     },
+     {
+      "id": "a2",
+      "text": "Report the findings to the provider now"
+     },
+     {
+      "id": "a3",
+      "text": "Tell the client headaches are expected"
+     },
+     {
+      "id": "a4",
+      "text": "Reinforce reporting headaches and vision changes right away"
+     },
+     {
+      "id": "a5",
+      "text": "Encourage a long walk to relieve the headache"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Headache and vision changes"
+     },
+     {
+      "id": "m2",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m3",
+      "text": "Hearing"
+     },
+     {
+      "id": "m4",
+      "text": "Blood pressure"
+     },
+     {
+      "id": "m5",
+      "text": "Shoe size"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k2",
+    "actions": [
+     "a2",
+     "a4"
+    ],
+    "parameters": [
+     "m1",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "High blood pressure with proteinuria, headache and vision changes in the second half of pregnancy points to preeclampsia. The LPN/VN reports now and reinforces which symptoms to report.",
+   "rationale_by_option": {
+    "k1": "No urinary symptoms are described, and the findings fit preeclampsia.",
+    "k2": "Correct. High blood pressure on more than one reading with proteinuria, headache and vision changes points to preeclampsia.",
+    "k3": "High blood pressure and proteinuria point to preeclampsia, not a migraine alone.",
+    "k4": "These are signs to report, not expected changes.",
+    "a1": "Waiting delays care.",
+    "a2": "Correct. These signs need the provider's evaluation now.",
+    "a3": "Headaches are a sign to report.",
+    "a4": "Correct. Clients are taught to see the provider immediately for headaches and vision changes.",
+    "a5": "Exercise does not address signs of preeclampsia.",
+    "m1": "Correct. Headache and vision changes are signs to report.",
+    "m2": "Hair growth does not reflect this condition.",
+    "m3": "Hearing does not reflect this condition.",
+    "m4": "Correct. High blood pressure is a defining sign.",
+    "m5": "Shoe size does not reflect this condition."
+   },
+   "teaching_point": "BP, protein and symptoms: report now.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0204",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Lithium toxicity",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client who takes lithium has had vomiting and diarrhea for 2 days and started ibuprofen for a headache. The client has a coarse hand tremor, is drowsy and reports weak legs.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "A manic episode"
+     },
+     {
+      "id": "k2",
+      "text": "Lithium toxicity"
+     },
+     {
+      "id": "k3",
+      "text": "Opioid overdose"
+     },
+     {
+      "id": "k4",
+      "text": "An allergic reaction"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Tell the client to take an extra lithium dose"
+     },
+     {
+      "id": "a2",
+      "text": "Advise cutting back on fluids"
+     },
+     {
+      "id": "a3",
+      "text": "Report the signs of toxicity to the provider"
+     },
+     {
+      "id": "a4",
+      "text": "Tell the client to keep taking ibuprofen"
+     },
+     {
+      "id": "a5",
+      "text": "Reinforce keeping a normal salt intake and staying hydrated"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Shoe size"
+     },
+     {
+      "id": "m3",
+      "text": "Serum lithium level"
+     },
+     {
+      "id": "m4",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m5",
+      "text": "Tremor and drowsiness"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k2",
+    "actions": [
+     "a3",
+     "a5"
+    ],
+    "parameters": [
+     "m3",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Fluid loss and a new NSAID with tremor, drowsiness and weakness point to lithium toxicity. The LPN/VN reports it, reinforces steady salt and fluid intake, and watches symptoms and the lithium level.",
+   "rationale_by_option": {
+    "k1": "Drowsiness and weakness are not signs of mania.",
+    "k2": "Correct. Vomiting, diarrhea, tremor, drowsiness and muscle weakness are signs of lithium toxicity, and NSAIDs may raise lithium levels.",
+    "k3": "The client is drowsy but breathing is not described as slow, and lithium is the drug involved.",
+    "k4": "No rash, swelling or breathing problem is described.",
+    "a1": "With signs of toxicity, patients stop lithium and contact the provider.",
+    "a2": "Patients are taught to avoid dehydration.",
+    "a3": "Correct. Signs of toxicity are reported to the provider.",
+    "a4": "NSAIDs may increase lithium serum concentrations.",
+    "a5": "Correct. The label says to keep a normal diet with salt and stay hydrated.",
+    "m1": "Hearing does not reflect this condition.",
+    "m2": "Shoe size does not reflect this condition.",
+    "m3": "Correct. Toxicity is closely related to serum lithium concentrations.",
+    "m4": "Hair growth does not reflect this condition.",
+    "m5": "Correct. Tremor and drowsiness are signs of toxicity to watch."
+   },
+   "teaching_point": "Lithium plus fluid loss or NSAID: watch for toxicity.",
+   "references": [
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0205",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neuroleptic malignant syndrome",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client started an antipsychotic 4 days ago. Today the client is newly confused and agitated. Arms and legs are very stiff. Temperature 103.4 F, pulse 120.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Alcohol withdrawal"
+     },
+     {
+      "id": "k2",
+      "text": "Neuroleptic malignant syndrome"
+     },
+     {
+      "id": "k3",
+      "text": "Anticholinergic effects"
+     },
+     {
+      "id": "k4",
+      "text": "Tardive dyskinesia"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Report the findings to the RN and provider immediately"
+     },
+     {
+      "id": "a2",
+      "text": "Hold the next antipsychotic dose"
+     },
+     {
+      "id": "a3",
+      "text": "Cover the client with extra blankets"
+     },
+     {
+      "id": "a4",
+      "text": "Encourage the client to exercise"
+     },
+     {
+      "id": "a5",
+      "text": "Give the next antipsychotic dose on time"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Muscle rigidity"
+     },
+     {
+      "id": "m2",
+      "text": "Temperature"
+     },
+     {
+      "id": "m3",
+      "text": "Hearing"
+     },
+     {
+      "id": "m4",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m5",
+      "text": "Shoe size"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k2",
+    "actions": [
+     "a1",
+     "a2"
+    ],
+    "parameters": [
+     "m1",
+     "m2"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Fever, severe rigidity and new confusion on an antipsychotic point to neuroleptic malignant syndrome. The LPN/VN reports immediately, does not give the antipsychotic and watches temperature and rigidity.",
+   "rationale_by_option": {
+    "k1": "No alcohol use is described, and the antipsychotic is new.",
+    "k2": "Correct. Increased temperature, severe muscle rigidity, confusion and agitation are signs of neuroleptic malignant syndrome.",
+    "k3": "Anticholinergic effects are dry mouth, constipation, blurred vision and urinary retention.",
+    "k4": "Tardive dyskinesia shows as lip smacking, grimacing and twitching.",
+    "a1": "Correct. This is an emergency the provider must treat.",
+    "a2": "Correct. The antipsychotic should be discontinued immediately when signs occur.",
+    "a3": "Cooling, not warming, is part of care.",
+    "a4": "Exercise does not treat this emergency.",
+    "a5": "The antipsychotic should be discontinued when signs occur.",
+    "m1": "Correct. Severe muscle rigidity is a sign to watch.",
+    "m2": "Correct. Increased temperature is a sign to watch, and cooling is part of care.",
+    "m3": "Hearing does not reflect this condition.",
+    "m4": "Hair growth does not reflect this condition.",
+    "m5": "Shoe size does not reflect this condition."
+   },
+   "teaching_point": "Fever plus rigidity on an antipsychotic: report, hold.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.6 Antipsychotics",
+     "detail": "Neuroleptic malignant syndrome (increased temperature, severe muscle rigidity, confusion, agitation, elevated creatine phosphokinase, myoglobinuria, acute renal failure; stop the antipsychotic immediately; dantrolene and bromocriptine; hydration, cooling and close monitoring of vital signs and electrolytes); acute dystonia; clozapine agranulocytosis (ANC monitoring; report fever or sore throat immediately)",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0206",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client is on postoperative day 2. The client is anxious and restless, hands tremble and skin is sweaty. The client says there are bugs on the wall. Pulse 118, blood pressure 164/90. The spouse says the client drinks alcohol daily.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Hypoglycemia"
+     },
+     {
+      "id": "k2",
+      "text": "Alcohol withdrawal"
+     },
+     {
+      "id": "k3",
+      "text": "Incision infection"
+     },
+     {
+      "id": "k4",
+      "text": "Expected postoperative pain"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Let the client walk to the bathroom alone"
+     },
+     {
+      "id": "a2",
+      "text": "Report the withdrawal signs to the RN and provider"
+     },
+     {
+      "id": "a3",
+      "text": "Tell the client the bugs are real"
+     },
+     {
+      "id": "a4",
+      "text": "Give the prescribed benzodiazepine as ordered"
+     },
+     {
+      "id": "a5",
+      "text": "Turn up the television to distract the client"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Shoe size"
+     },
+     {
+      "id": "m2",
+      "text": "Tremor and hallucinations"
+     },
+     {
+      "id": "m3",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m4",
+      "text": "Hearing"
+     },
+     {
+      "id": "m5",
+      "text": "Pulse and blood pressure"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k2",
+    "actions": [
+     "a2",
+     "a4"
+    ],
+    "parameters": [
+     "m2",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Tremor, sweating, a fast pulse, high blood pressure and seeing insects after daily drinking point to alcohol withdrawal. The LPN/VN reports, gives the prescribed benzodiazepine and watches signs and vital signs.",
+   "rationale_by_option": {
+    "k1": "No glucose result is given, and hallucinations of insects fit withdrawal.",
+    "k2": "Correct. Anxiety, tremor, sweating, tachycardia, systolic hypertension and visual hallucinations of insects after daily drinking point to withdrawal.",
+    "k3": "Nothing is said about the incision, and the findings fit withdrawal.",
+    "k4": "Pain does not explain tremor and hallucinations.",
+    "a1": "The client is restless and tremulous, so walking alone is unsafe.",
+    "a2": "Correct. Nurses watch for withdrawal signs in clients treated for other problems and notify the provider.",
+    "a3": "Agreeing that hallucinations are real does not help the client.",
+    "a4": "Correct. Benzodiazepines treat agitation and help prevent progression to seizures, hallucinations or delirium tremens.",
+    "a5": "More noise adds stimulation.",
+    "m1": "Shoe size does not reflect this condition.",
+    "m2": "Correct. Tremor and hallucinations show how withdrawal is progressing.",
+    "m3": "Hair growth does not reflect this condition.",
+    "m4": "Hearing does not reflect this condition.",
+    "m5": "Correct. Tachycardia and systolic hypertension are physical signs of withdrawal."
+   },
+   "teaching_point": "Daily drinking stopped plus tremor and hallucinations: withdrawal.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0207",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Opioid overdose",
+   "subtopic": "",
+   "body_system": "neurological",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "During a home visit, a client who takes an opioid for pain cannot be awakened by voice or touch. Breathing is slow and shallow with a snoring noise. Lips are blue and pupils are pinpoint. Prescribed naloxone is in the home, and 911 has been called.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Opioid overdose"
+     },
+     {
+      "id": "k2",
+      "text": "Normal sleep"
+     },
+     {
+      "id": "k3",
+      "text": "Seizure"
+     },
+     {
+      "id": "k4",
+      "text": "Stroke"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Lay the client on their side"
+     },
+     {
+      "id": "a2",
+      "text": "Give the client coffee"
+     },
+     {
+      "id": "a3",
+      "text": "Leave the home to meet the ambulance"
+     },
+     {
+      "id": "a4",
+      "text": "Let the client sleep it off"
+     },
+     {
+      "id": "a5",
+      "text": "Give the prescribed naloxone"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Breathing"
+     },
+     {
+      "id": "m2",
+      "text": "Shoe size"
+     },
+     {
+      "id": "m3",
+      "text": "Hearing"
+     },
+     {
+      "id": "m4",
+      "text": "Responsiveness"
+     },
+     {
+      "id": "m5",
+      "text": "Hair growth"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a1",
+     "a5"
+    ],
+    "parameters": [
+     "m1",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "A client on an opioid who cannot be awakened, with slow breathing and pinpoint pupils, has signs of an overdose. Give naloxone, lay the client on their side, stay, and watch breathing and responsiveness.",
+   "rationale_by_option": {
+    "k1": "Correct. Inability to awaken, slow shallow breathing, a snoring noise, blue lips and pinpoint pupils are signs of overdose.",
+    "k2": "A sleeping person can be awakened.",
+    "k3": "No shaking or jerking is described.",
+    "k4": "Pinpoint pupils and slow breathing with an opioid point to overdose.",
+    "a1": "Correct. CDC says to lay the person on their side to prevent choking.",
+    "a2": "Coffee is not one of the CDC steps.",
+    "a3": "CDC says to stay with the person until help arrives.",
+    "a4": "An overdose needs naloxone and emergency help.",
+    "a5": "Correct. CDC says to give naloxone if available.",
+    "m1": "Correct. CDC says to try to keep the person breathing.",
+    "m2": "Shoe size does not reflect this condition.",
+    "m3": "Hearing does not reflect this condition.",
+    "m4": "Correct. Waking up shows a response to naloxone.",
+    "m5": "Hair growth does not reflect this condition."
+   },
+   "teaching_point": "Overdose: naloxone, side, stay.",
+   "references": [
+    {
+     "source": "CDC, What to Do If You Think Someone Is Overdosing (Stop Overdose; April 2, 2024)",
+     "detail": "Signs of an opioid overdose (cannot be awakened, slow or shallow breathing, gurgling or snoring noise, discolored nails or lips, pinpoint pupils); give naloxone if available and call 911; keep the person awake and breathing; lay them on their side; stay until help arrives",
+     "url": "https://www.cdc.gov/stop-overdose/response/index.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0208",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Stroke",
+   "subtopic": "",
+   "body_system": "neurological",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A long-term care resident was talking normally 20 minutes ago. Now speech is slurred, the right side of the face droops, the right arm drifts down and the resident lost balance when standing.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Opioid overdose"
+     },
+     {
+      "id": "k2",
+      "text": "Sepsis"
+     },
+     {
+      "id": "k3",
+      "text": "Stroke"
+     },
+     {
+      "id": "k4",
+      "text": "Hypoglycemia after a missed meal"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Help the resident walk alone to the bathroom"
+     },
+     {
+      "id": "a2",
+      "text": "Give the scheduled oral medicines now"
+     },
+     {
+      "id": "a3",
+      "text": "Wait an hour and check again"
+     },
+     {
+      "id": "a4",
+      "text": "Call for help immediately"
+     },
+     {
+      "id": "a5",
+      "text": "Report the time the signs were first seen"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m2",
+      "text": "Speech and facial symmetry"
+     },
+     {
+      "id": "m3",
+      "text": "Arm strength"
+     },
+     {
+      "id": "m4",
+      "text": "Hearing"
+     },
+     {
+      "id": "m5",
+      "text": "Shoe size"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a4",
+     "a5"
+    ],
+    "parameters": [
+     "m2",
+     "m3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Sudden slurred speech, a facial droop, arm weakness and loss of balance are BEFAST signs. Call for help immediately, report when the signs began and keep checking speech, face and arm strength.",
+   "rationale_by_option": {
+    "k1": "Breathing and pupils are not described, and the signs are one-sided.",
+    "k2": "No infection or fever is described.",
+    "k3": "Correct. Sudden slurred speech, a facial droop, one-sided arm weakness and loss of balance are BEFAST signs of a stroke.",
+    "k4": "No meal or glucose problem is described, and the signs are one-sided.",
+    "a1": "The resident lost balance and has one-sided weakness.",
+    "a2": "The ability to swallow needs to be assessed after a stroke.",
+    "a3": "Waiting delays stroke treatment.",
+    "a4": "Correct. The T in BEFAST means it is time to call for assistance immediately.",
+    "a5": "Correct. Stroke treatment depends on how much time has passed since the stroke began.",
+    "m1": "Hair growth does not reflect this condition.",
+    "m2": "Correct. Speech and the face are BEFAST checks.",
+    "m3": "Correct. A weak or numb arm is a BEFAST check.",
+    "m4": "Hearing does not reflect this condition.",
+    "m5": "Shoe size does not reflect this condition."
+   },
+   "teaching_point": "BEFAST signs: call now, note the time.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0209",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Bleeding on warfarin",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client who takes warfarin reports bleeding gums when brushing, new bruises on both arms and a black, tar-like stool yesterday. The client started aspirin for knee pain this week.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Allergic reaction"
+     },
+     {
+      "id": "k2",
+      "text": "Skin infection"
+     },
+     {
+      "id": "k3",
+      "text": "Constipation"
+     },
+     {
+      "id": "k4",
+      "text": "Bleeding related to warfarin"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Take a double dose of warfarin tomorrow"
+     },
+     {
+      "id": "a2",
+      "text": "Eat as many leafy greens as possible"
+     },
+     {
+      "id": "a3",
+      "text": "Reinforce taking no aspirin unless the provider advises it"
+     },
+     {
+      "id": "a4",
+      "text": "Wait until the next visit to report"
+     },
+     {
+      "id": "a5",
+      "text": "Report the bleeding signs to the RN and provider"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m2",
+      "text": "Shoe size"
+     },
+     {
+      "id": "m3",
+      "text": "Hearing"
+     },
+     {
+      "id": "m4",
+      "text": "Stool color"
+     },
+     {
+      "id": "m5",
+      "text": "Bruising and gum bleeding"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k4",
+    "actions": [
+     "a3",
+     "a5"
+    ],
+    "parameters": [
+     "m4",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Bleeding gums, new bruises and a tar-like stool on warfarin, with new aspirin, point to bleeding. The LPN/VN reports, reinforces avoiding aspirin unless advised and watches for bleeding signs.",
+   "rationale_by_option": {
+    "k1": "No rash, swelling or breathing problem is described.",
+    "k2": "No signs of infection are described.",
+    "k3": "A black, tar-like stool is a sign of bleeding.",
+    "k4": "Correct. Bleeding gums, unusual bruising and tar black stools are signs of bleeding on the label.",
+    "a1": "The label says not to take a double dose.",
+    "a2": "The label advises avoiding drastic diet changes such as large amounts of leafy greens.",
+    "a3": "Correct. The label says not to take other drugs, including aspirin, except on a physician's advice.",
+    "a4": "Signs of bleeding are reported, not held.",
+    "a5": "Correct. Patients report signs of bleeding.",
+    "m1": "Hair growth does not reflect this condition.",
+    "m2": "Shoe size does not reflect this condition.",
+    "m3": "Hearing does not reflect this condition.",
+    "m4": "Correct. Red or tar black stools are a sign of bleeding.",
+    "m5": "Correct. Unusual bruising and bleeding gums are signs of bleeding."
+   },
+   "teaching_point": "Warfarin plus bleeding signs: report.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0210",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Compartment syndrome",
+   "subtopic": "",
+   "body_system": "musculoskeletal",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client has a new long leg cast. The client reports pain that is getting worse and is not relieved by the prescribed pain medicine. The toes are pale and cool, the client reports tingling, and the toes are hard to move.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Cellulitis"
+     },
+     {
+      "id": "k2",
+      "text": "Compartment syndrome"
+     },
+     {
+      "id": "k3",
+      "text": "Pressure injury on the heel"
+     },
+     {
+      "id": "k4",
+      "text": "Expected cast discomfort"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Continue neurovascular checks"
+     },
+     {
+      "id": "a2",
+      "text": "Tell the client the tingling is expected"
+     },
+     {
+      "id": "a3",
+      "text": "Ask the client to walk on the cast"
+     },
+     {
+      "id": "a4",
+      "text": "Alert the provider immediately"
+     },
+     {
+      "id": "a5",
+      "text": "Give another pain pill and recheck tomorrow"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Sensation and movement of the toes"
+     },
+     {
+      "id": "m3",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m4",
+      "text": "Pain"
+     },
+     {
+      "id": "m5",
+      "text": "Shoe size"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k2",
+    "actions": [
+     "a1",
+     "a4"
+    ],
+    "parameters": [
+     "m2",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Worsening pain with pale, cool, tingling toes that are hard to move under a cast points to compartment syndrome. Alert the provider immediately and keep checking the five Ps.",
+   "rationale_by_option": {
+    "k1": "No redness or warmth is described; the toes are pale and cool.",
+    "k2": "Correct. Worsening pain not relieved by medicine with pale, cool, tingling toes that are hard to move points to compartment syndrome.",
+    "k3": "No skin breakdown is described.",
+    "k4": "Pain that worsens despite medicine with neurovascular changes is not expected.",
+    "a1": "Correct. Neurovascular checks for the five Ps continue.",
+    "a2": "Tingling is a neurovascular change to report.",
+    "a3": "Walking does not address the problem.",
+    "a4": "Correct. OpenStax says nurses must alert the treating provider immediately.",
+    "a5": "Waiting delays care for compartment syndrome.",
+    "m1": "Hearing does not reflect this condition.",
+    "m2": "Correct. Paresthesia and paralysis are among the five Ps.",
+    "m3": "Hair growth does not reflect this condition.",
+    "m4": "Correct. Pain is one of the five Ps.",
+    "m5": "Shoe size does not reflect this condition."
+   },
+   "teaching_point": "Cast plus worsening pain and changes: alert now.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 13.3 Bone Fractures",
+     "detail": "Neurovascular checks for the 5 Ps (pain, pallor, pulselessness, paresthesia, paralysis); compartment syndrome (diminished distal pulses, swelling and taut skin, numbness or tingling, difficulty moving; alert the provider immediately)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/13-3-bone-fractures"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0211",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypoglycemia",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A resident with diabetes who takes insulin ate little breakfast. At 1030 the resident is sweaty, shaky and confused. Fingerstick glucose is 56 mg/dL. The resident can swallow. Hypoglycemia orders are on file.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Stroke"
+     },
+     {
+      "id": "k2",
+      "text": "Hyperglycemia"
+     },
+     {
+      "id": "k3",
+      "text": "Hypoglycemia"
+     },
+     {
+      "id": "k4",
+      "text": "Sepsis"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Have the resident lie down and sleep"
+     },
+     {
+      "id": "a2",
+      "text": "Give the scheduled insulin"
+     },
+     {
+      "id": "a3",
+      "text": "Give fast-acting carbohydrate as the orders direct"
+     },
+     {
+      "id": "a4",
+      "text": "Wait until lunch to give food"
+     },
+     {
+      "id": "a5",
+      "text": "Recheck the glucose as the orders direct"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Mental status"
+     },
+     {
+      "id": "m3",
+      "text": "Blood glucose"
+     },
+     {
+      "id": "m4",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m5",
+      "text": "Shoe size"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a3",
+     "a5"
+    ],
+    "parameters": [
+     "m2",
+     "m3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Sweating, shakiness and confusion with a low glucose are signs of hypoglycemia. The LPN/VN treats per the written orders, rechecks and watches mental status.",
+   "rationale_by_option": {
+    "k1": "The signs fit a low glucose, not one-sided weakness.",
+    "k2": "The glucose is low, not high.",
+    "k3": "Correct. Sweating, shakiness and confusion with a low glucose after a small meal are signs of hypoglycemia.",
+    "k4": "No infection or fever is described.",
+    "a1": "Sleeping does not treat a low glucose.",
+    "a2": "Insulin would lower the glucose further.",
+    "a3": "Correct. The resident can swallow, so fast-acting carbohydrate is given as the orders direct.",
+    "a4": "Waiting delays treatment.",
+    "a5": "Correct. The glucose is rechecked to see if treatment worked.",
+    "m1": "Hearing does not reflect this condition.",
+    "m2": "Correct. Confusion is a sign of hypoglycemia that should clear with treatment.",
+    "m3": "Correct. Glucose shows whether treatment worked.",
+    "m4": "Hair growth does not reflect this condition.",
+    "m5": "Shoe size does not reflect this condition."
+   },
+   "teaching_point": "Low glucose: treat per orders, recheck.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0212",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Worsening heart failure",
+   "subtopic": "",
+   "body_system": "cardiovascular",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with heart failure says they can only sleep sitting up in a chair. Crackles are heard in the lung bases. Ankles are more swollen than last week. Weight is up from the last visit.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Worsening heart failure"
+     },
+     {
+      "id": "k2",
+      "text": "Stroke"
+     },
+     {
+      "id": "k3",
+      "text": "Pneumonia"
+     },
+     {
+      "id": "k4",
+      "text": "Dehydration"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Lay the client flat to rest"
+     },
+     {
+      "id": "a2",
+      "text": "Wait for the next routine visit"
+     },
+     {
+      "id": "a3",
+      "text": "Encourage extra fluids"
+     },
+     {
+      "id": "a4",
+      "text": "Place the client in high Fowler position"
+     },
+     {
+      "id": "a5",
+      "text": "Report the findings to the RN and provider"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Shoe size"
+     },
+     {
+      "id": "m2",
+      "text": "Hearing"
+     },
+     {
+      "id": "m3",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m4",
+      "text": "Daily weight"
+     },
+     {
+      "id": "m5",
+      "text": "Breath sounds"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a4",
+     "a5"
+    ],
+    "parameters": [
+     "m4",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Orthopnea, crackles, worse edema and weight gain point to worsening heart failure. The LPN/VN reports, positions the client upright and watches weight and breath sounds.",
+   "rationale_by_option": {
+    "k1": "Correct. Orthopnea, crackles in the bases, edema and weight gain are signs of heart failure.",
+    "k2": "No one-sided weakness or speech change is described.",
+    "k3": "No fever or sputum is described.",
+    "k4": "Weight gain and edema point to fluid excess, not dehydration.",
+    "a1": "Lying flat worsens orthopnea.",
+    "a2": "Waiting delays care.",
+    "a3": "Extra fluid would add to fluid overload.",
+    "a4": "Correct. High Fowler position relieves dyspnea.",
+    "a5": "Correct. These changes are reported.",
+    "m1": "Shoe size does not reflect this condition.",
+    "m2": "Hearing does not reflect this condition.",
+    "m3": "Hair growth does not reflect this condition.",
+    "m4": "Correct. Weight gain reflects fluid retention.",
+    "m5": "Correct. Crackles reflect fluid in the lungs."
+   },
+   "teaching_point": "Orthopnea, crackles, weight up: report.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 12.3 Heart Failure",
+     "detail": "Clinical manifestations (dyspnea, orthopnea, crackles, edema, fatigue, weight gain); weighing after the client voids in the morning in the same garments; daily weights and intake and output with diuretics; sodium restriction; high Fowler position to relieve dyspnea",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/12-3-heart-failure"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-NGN-0213",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postoperative urine output falling",
+   "subtopic": "",
+   "body_system": "renal_urinary",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client is on the first day after surgery. Review the record. Which finding should the LPN/VN report first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Urine output at 0800"
+     },
+     {
+      "id": "o2",
+      "text": "Falling urine output with a rising pulse"
+     },
+     {
+      "id": "o3",
+      "text": "The client's request for a warm blanket at noon"
+     },
+     {
+      "id": "o4",
+      "text": "Dry incision dressing"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Urine output has fallen at each check while the pulse has risen. A low urine output after surgery is reported promptly.",
+   "rationale_by_option": {
+    "o1": "The 0800 output is the starting point, not the concern.",
+    "o2": "Correct. Open RN says a low urine output after surgery should be reported promptly, and the pulse is rising as output falls.",
+    "o3": "A request for a blanket is not the priority.",
+    "o4": "A dry dressing is an expected finding."
+   },
+   "teaching_point": "Falling output after surgery: report.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Intake and Output and Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Urine output",
+          "Pulse",
+          "BP"
+         ],
+         "rows": [
+          [
+           "0800",
+           "60 mL/hour",
+           "84",
+           "124/76"
+          ],
+          [
+           "1000",
+           "35 mL/hour",
+           "92",
+           "118/72"
+          ],
+          [
+           "1200",
+           "20 mL/hour",
+           "104",
+           "106/68"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "1200",
+        "text": "Incision dressing dry. Client asks for a warm blanket."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0214",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dehydration in a toddler",
+   "subtopic": "",
+   "body_system": "gastrointestinal",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A toddler has had vomiting and diarrhea. Review the parent's log. For each finding, specify whether it is a sign of dehydration.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "No wet diaper since morning"
+     },
+     {
+      "id": "r2",
+      "text": "No tears when crying"
+     },
+     {
+      "id": "r3",
+      "text": "Watched a favorite show"
+     },
+     {
+      "id": "r4",
+      "text": "Less energy"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of dehydration"
+     },
+     {
+      "id": "c2",
+      "text": "Not a sign of dehydration"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Over the log, the toddler went from usual wet diapers to none, with less energy, a dry mouth and no tears. These are signs of dehydration, a reason to see a doctor right away.",
+   "rationale_by_option": {
+    "r1": "Sign of dehydration. NIDDK lists urinating less or no wet diapers.",
+    "r2": "Sign of dehydration. NIDDK lists no tears when crying.",
+    "r3": "Not a sign of dehydration.",
+    "r4": "Sign of dehydration. NIDDK lists lack of energy."
+   },
+   "teaching_point": "Fewer diapers, no tears, less energy: dehydration.",
+   "references": [
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Signs of dehydration in an infant or young child; when a child should see a doctor right away",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Parent's Log",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Day",
+          "Findings"
+         ],
+         "rows": [
+          [
+           "Day 1",
+           "Wet diapers as usual. Playing."
+          ],
+          [
+           "Day 2",
+           "Fewer wet diapers. Less energy."
+          ],
+          [
+           "Day 3",
+           "No wet diaper since morning. Mouth dry. No tears when crying. Watched a favorite show."
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0215",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Newborn jaundice spreading",
+   "subtopic": "",
+   "body_system": "gastrointestinal",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A breastfed newborn is seen at home. Review the record. Which finding should the LPN/VN report?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Pink skin and breastfeeding well on day 1"
+     },
+     {
+      "id": "o2",
+      "text": "Jaundice spreading with fewer diapers and hard to wake"
+     },
+     {
+      "id": "o3",
+      "text": "Yellow color on the face only, on day 2"
+     },
+     {
+      "id": "o4",
+      "text": "Dry umbilical cord stump noted at the day 3 home visit"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Jaundice first appears on the face, then the chest and abdomen. Spreading jaundice with fewer wet diapers and difficulty waking is reported.",
+   "rationale_by_option": {
+    "o1": "These are reassuring early findings.",
+    "o2": "Correct. Jaundice is spreading down the body, and fewer wet diapers and difficulty waking are signs to report.",
+    "o3": "This is an earlier finding; the concern is the spread and the new signs.",
+    "o4": "A dry cord is not a concern."
+   },
+   "teaching_point": "Spreading yellow plus poor feeding: report.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 24.2 Care of Common Problems in the Newborn",
+     "detail": "Newborn hypoglycemia (risk factors, signs, feeding on cues, skin-to-skin contact, treatment); hyperbilirubinemia (developmental and pathologic jaundice, signs, kernicterus, phototherapy nursing care)",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Day",
+          "Findings"
+         ],
+         "rows": [
+          [
+           "Day 1",
+           "Pink skin. Breastfeeding well."
+          ],
+          [
+           "Day 2",
+           "Yellow color on the face."
+          ],
+          [
+           "Day 3",
+           "Yellow color on the face, chest and abdomen. Fewer wet diapers. Hard to wake for feedings. Cord dry."
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0216",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "RSV in a young infant worsening",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A 2-month-old infant with RSV is watched in the clinic. Review the record. Which findings show the infant is getting worse?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Wearing a striped onesie"
+     },
+     {
+      "id": "o2",
+      "text": "Took a full bottle at 0900"
+     },
+     {
+      "id": "o3",
+      "text": "Rising respiratory rate"
+     },
+     {
+      "id": "o4",
+      "text": "Less feeding over time"
+     },
+     {
+      "id": "o5",
+      "text": "Pauses in breathing"
+     },
+     {
+      "id": "o6",
+      "text": "Nasal flaring"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Fast breathing, less feeding, nasal flaring and pauses in breathing show a young infant with RSV is getting worse and needs medical attention.",
+   "rationale_by_option": {
+    "o1": "Clothing is not a sign.",
+    "o2": "This is an earlier, reassuring finding.",
+    "o3": "Correct. Tachypnea is one of the first signs of respiratory distress.",
+    "o4": "Correct. Eating or drinking less is an RSV symptom in young infants.",
+    "o5": "Correct. Apnea is an RSV symptom in young infants.",
+    "o6": "Correct. Nasal flaring is accessory muscle use."
+   },
+   "teaching_point": "Watch breathing and feeding in infants with RSV.",
+   "references": [
+    {
+     "source": "CDC, RSV in Infants and Young Children (last reviewed February 20, 2026)",
+     "detail": "Symptoms in very young infants (irritability, decreased activity, eating or drinking less, apnea); bronchiolitis and pneumonia; higher risk for premature and younger infants; when to seek care",
+     "url": "https://www.cdc.gov/rsv/infants-young-children/index.html"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 15.6 Respiration",
+     "detail": "Signs of respiratory distress (tachypnea and dyspnea first; accessory muscle use such as nasal flaring)",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Resp",
+          "SpO2",
+          "Feeding"
+         ],
+         "rows": [
+          [
+           "0900",
+           "44",
+           "97%",
+           "Took full bottle"
+          ],
+          [
+           "1000",
+           "58",
+           "95%",
+           "Took half bottle"
+          ],
+          [
+           "1100",
+           "68",
+           "92%",
+           "Refused bottle"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "1100",
+        "text": "Nasal flaring. Pauses in breathing seen twice. Wearing a striped onesie."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0217",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Sepsis developing",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "An older adult resident with a urinary tract infection has vital signs every 4 hours. Review the record. Which trends are signs of sepsis?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Rising respiratory rate"
+     },
+     {
+      "id": "o2",
+      "text": "Rising temperature"
+     },
+     {
+      "id": "o3",
+      "text": "New confusion"
+     },
+     {
+      "id": "o4",
+      "text": "Rising pulse"
+     },
+     {
+      "id": "o5",
+      "text": "Oriented at 0400"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Rising temperature, pulse and breathing with new confusion in an older adult with an infection are signs of sepsis and are reported immediately.",
+   "rationale_by_option": {
+    "o1": "Correct. A high respiratory rate is a common sign of sepsis.",
+    "o2": "Correct. Hyperthermia is a common sign of sepsis.",
+    "o3": "Correct. Changes in mental status are a common sign of sepsis.",
+    "o4": "Correct. Tachycardia is a common sign of sepsis.",
+    "o5": "Being oriented is the baseline."
+   },
+   "teaching_point": "Vitals climbing plus confusion: report.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Temp",
+          "Pulse",
+          "Resp",
+          "Mental status"
+         ],
+         "rows": [
+          [
+           "0400",
+           "99.0 F",
+           "84",
+           "18",
+           "Oriented"
+          ],
+          [
+           "0800",
+           "100.6 F",
+           "102",
+           "22",
+           "Oriented"
+          ],
+          [
+           "1200",
+           "101.9 F",
+           "118",
+           "28",
+           "Confused"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0218",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postpartum checks",
+   "subtopic": "",
+   "body_system": "reproductive",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client gave birth vaginally this morning. Review the postpartum checks. For each finding, specify whether it is expected or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Boggy fundus deviated to the right"
+     },
+     {
+      "id": "r2",
+      "text": "Heavy lochia with clots"
+     },
+     {
+      "id": "r3",
+      "text": "Pulse rising with lower blood pressure"
+     },
+     {
+      "id": "r4",
+      "text": "Firm fundus at 0900"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c2",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The fundus changed from firm and midline to boggy and deviated, with heavier bleeding and a rising pulse, and the client has not voided. These point to atony and hemorrhage.",
+   "rationale_by_option": {
+    "r1": "Needs follow-up. A boggy fundus and deviation from midline require further assessment.",
+    "r2": "Needs follow-up. An increase in lochia is a hallmark sign of possible hemorrhage.",
+    "r3": "Needs follow-up. Tachycardia and hypotension can be signs of hypovolemia.",
+    "r4": "Expected. A firm, midline fundus is the expected finding."
+   },
+   "teaching_point": "Compare each check with the last.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 18.4 Nursing Care During the Fourth Stage of Labor",
+     "detail": "Fundal assessment (firm, midline); boggy or deviated fundus; bladder distention and uterine involution; lochia and signs of hemorrhage",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
+    },
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 21.2 Postpartum Hemorrhage",
+     "detail": "Causes (uterine atony most common); risk factors; boggy fundus; full bladder; signs of hypovolemia; fundal massage first; emptying the bladder; oxytocin first-line; quantified blood loss",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Postpartum Checks",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Fundus",
+          "Lochia",
+          "Pulse",
+          "BP",
+          "Bladder"
+         ],
+         "rows": [
+          [
+           "0900",
+           "Firm, midline, at umbilicus",
+           "Moderate",
+           "80",
+           "122/74",
+           "Voided"
+          ],
+          [
+           "1000",
+           "Firm, midline",
+           "Moderate",
+           "82",
+           "120/74",
+           "No void"
+          ],
+          [
+           "1100",
+           "Boggy, deviated to right",
+           "Heavy, clots",
+           "104",
+           "108/66",
+           "No void"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0219",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Blood pressure rising in pregnancy",
+   "subtopic": "",
+   "body_system": "reproductive",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client's prenatal records are reviewed at 34 weeks. Which finding should the LPN/VN report?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "High blood pressure with protein and headaches at week 34"
+     },
+     {
+      "id": "o2",
+      "text": "Active fetal movement reported by the client at the week 34 visit"
+     },
+     {
+      "id": "o3",
+      "text": "Negative protein at week 26"
+     },
+     {
+      "id": "o4",
+      "text": "Blood pressure at week 26"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The blood pressure has risen to high readings with new proteinuria and headaches, signs of preeclampsia to report to the provider.",
+   "rationale_by_option": {
+    "o1": "Correct. High blood pressure with proteinuria and headaches in the second half of pregnancy points to preeclampsia.",
+    "o2": "Active fetal movement is reassuring.",
+    "o3": "This is an earlier, normal finding.",
+    "o4": "This is an earlier, normal finding."
+   },
+   "teaching_point": "Rising BP plus protein plus symptoms: report.",
+   "references": [
+    {
+     "source": "OpenStax, Maternal Newborn Nursing (published June 26, 2024), section 12.2 Conditions Limited to Pregnancy",
+     "detail": "Preeclampsia signs; preeclampsia with severe features and magnesium sulfate; magnesium monitoring and toxicity; calcium gluconate antidote; eclampsia seizure precautions",
+     "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Prenatal Visits",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Week",
+          "BP",
+          "Urine protein",
+          "Weight"
+         ],
+         "rows": [
+          [
+           "26",
+           "114/70",
+           "Negative",
+           "148 lb"
+          ],
+          [
+           "30",
+           "128/80",
+           "Negative",
+           "152 lb"
+          ],
+          [
+           "34",
+           "150/98",
+           "Positive",
+           "158 lb"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Week",
+          "Findings"
+         ],
+         "rows": [
+          [
+           "34",
+           "Reports headaches this week. Fetal movement active."
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0220",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Pressure injury stages",
+   "subtopic": "",
+   "body_system": "integumentary",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A resident's sacral skin is checked each day. Review the record. For each day, specify the stage that matches the finding.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Day 1"
+     },
+     {
+      "id": "r2",
+      "text": "Day 3"
+     },
+     {
+      "id": "r3",
+      "text": "Day 5"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Stage 1"
+     },
+     {
+      "id": "c2",
+      "text": "Stage 2"
+     },
+     {
+      "id": "c3",
+      "text": "Stage 3"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 3,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The injury progressed from nonblanchable redness on intact skin to partial-thickness loss to full-thickness loss. Each change is reported.",
+   "rationale_by_option": {
+    "r1": "Stage 1. Intact skin with nonblanchable erythema.",
+    "r2": "Stage 2. Partial-thickness skin loss with exposed dermis.",
+    "r3": "Stage 3. Full-thickness skin loss."
+   },
+   "teaching_point": "Know the stages by depth.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 28.3 Pressure Injury",
+     "detail": "Pressure injury stages (stage 1 nonblanchable erythema of intact skin; stage 2 partial thickness with exposed dermis; stage 3 full thickness; stage 4 exposed or palpable fascia, muscle, tendon, ligament, cartilage or bone; unstageable; deep tissue injury); prevention (repositioning, offloading heels with a pillow, no donut cushions); Braden Scale",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/28-3-pressure-injury"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Skin Checks",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Day",
+          "Findings"
+         ],
+         "rows": [
+          [
+           "Day 1",
+           "Skin intact. Red area that does not blanch when pressed."
+          ],
+          [
+           "Day 3",
+           "Shallow open area with a pink wound bed. No slough."
+          ],
+          [
+           "Day 5",
+           "Full-thickness skin loss with fat visible. No bone or tendon seen."
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0221",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "COPD exacerbation",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A client with COPD is seen at home on three days. Review the record. Which changes are signs of an exacerbation?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "More shortness of breath"
+     },
+     {
+      "id": "o2",
+      "text": "Watching television"
+     },
+     {
+      "id": "o3",
+      "text": "Usual breathing on Monday"
+     },
+     {
+      "id": "o4",
+      "text": "More sputum"
+     },
+     {
+      "id": "o5",
+      "text": "Change of sputum to yellow-green"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Increased dyspnea, increased sputum volume and purulent sputum are signs of a COPD exacerbation to report.",
+   "rationale_by_option": {
+    "o1": "Correct. Increased dyspnea is a sign of an exacerbation.",
+    "o2": "Watching television is not a sign.",
+    "o3": "Monday is the baseline.",
+    "o4": "Correct. Increased sputum volume is a sign of an exacerbation.",
+    "o5": "Correct. Purulent sputum is a sign of an exacerbation."
+   },
+   "teaching_point": "More breathless, more sputum, purulent: exacerbation.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 11.5 Disorders of the Lower Respiratory System: Chronic Obstructive Pulmonary Disease",
+     "detail": "Tripod positioning and pursed lip breathing as signs of distress; SpO2 targets set with respiratory therapy and the provider; signs of elevated CO2 after oxygen is started; energy conservation (activity pacing); high-calorie foods; acute exacerbation signs (more dyspnea, more sputum, purulent sputum); influenza and pneumococcal vaccines; smoking cessation",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/11-5-disorders-of-the-lower-respiratory-system-chronic-obstructive-pulmonary-disease"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Day",
+          "Findings"
+         ],
+         "rows": [
+          [
+           "Monday",
+           "Usual shortness of breath with long walks. Small amount of white sputum."
+          ],
+          [
+           "Wednesday",
+           "Short of breath walking to the kitchen. More sputum."
+          ],
+          [
+           "Friday",
+           "Short of breath at rest. Large amount of yellow-green sputum. Watching television."
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0222",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Lithium toxicity developing",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client who takes lithium has a stomach virus. Review the record. Which finding is most important to report?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Fine hand tremor that is usual for the client"
+     },
+     {
+      "id": "o2",
+      "text": "Two loose stools on the first day"
+     },
+     {
+      "id": "o3",
+      "text": "Coarse tremor, drowsiness and unsteadiness after fluid loss"
+     },
+     {
+      "id": "o4",
+      "text": "A request on the third day for a book from the hospital library"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Fluid loss over days, then a coarse tremor, drowsiness and unsteadiness, point to rising lithium levels and are reported.",
+   "rationale_by_option": {
+    "o1": "A fine tremor is the client's baseline; the change to coarse is the concern.",
+    "o2": "This is an earlier, milder finding.",
+    "o3": "Correct. Diarrhea, vomiting, coarse tremor, drowsiness and lack of coordination are signs of lithium toxicity.",
+    "o4": "This is not a sign."
+   },
+   "teaching_point": "Fluid loss plus new symptoms on lithium: report.",
+   "references": [
+    {
+     "source": "DailyMed, lithium carbonate capsules label (Glenmark Pharmaceuticals; revised 11/2022)",
+     "detail": "Boxed warning (toxicity is closely related to serum lithium concentrations); 5.1 lithium toxicity; 5.3 hyponatremia; 7.1 interactions (NSAIDs and diuretics raise lithium levels); 17 counseling (signs of toxicity: diarrhea, vomiting, tremor, lack of coordination, drowsiness, weakness; normal diet with salt; stay hydrated)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=049902a9-3af1-4863-994e-15f36e7a9793"
+    },
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.4 Mood Stabilizer - Lithium",
+     "detail": "Small margin between therapeutic and toxic doses; signs of toxicity; for toxicity notify the primary health care provider, withhold lithium and encourage fluids; NSAIDs increase lithium levels",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lithium carbonate"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Day",
+          "Findings"
+         ],
+         "rows": [
+          [
+           "Day 1",
+           "Loose stools twice. Fine hand tremor, usual for the client."
+          ],
+          [
+           "Day 2",
+           "Vomiting and diarrhea several times. Drinking little."
+          ],
+          [
+           "Day 3",
+           "Coarse hand tremor. Drowsy. Unsteady walking. Asked for a library book."
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0223",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PSY",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Alcohol withdrawal progressing",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client who drinks alcohol daily was admitted for surgery. Review the record. For each finding, specify whether it is a sign of alcohol withdrawal.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Could not sleep"
+     },
+     {
+      "id": "r2",
+      "text": "Hands tremble"
+     },
+     {
+      "id": "r3",
+      "text": "Seeing insects on the floor"
+     },
+     {
+      "id": "r4",
+      "text": "Clean incision"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of withdrawal"
+     },
+     {
+      "id": "c2",
+      "text": "Not a sign of withdrawal"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Insomnia and tremor, then sweating and seeing insects, show withdrawal progressing. Signs are reported so treatment can start.",
+   "rationale_by_option": {
+    "r1": "Sign of withdrawal. Insomnia is an early sign.",
+    "r2": "Sign of withdrawal. Tremor is a sign.",
+    "r3": "Sign of withdrawal. Withdrawal hallucinations are typically visual and commonly involve insects or animals.",
+    "r4": "Not a sign of withdrawal. A clean incision is expected."
+   },
+   "teaching_point": "Know the progression of withdrawal.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 14.3 Withdrawal Management/Detoxification",
+     "detail": "Signs of alcohol withdrawal (anxiety, restlessness, insomnia, tremor, diaphoresis, tachycardia, systolic hypertension, nausea and vomiting); hallucinations and seizures; delirium tremens as an emergency; the CIWA-Ar scale; benzodiazepines by protocol; IV thiamine to prevent Wernicke encephalopathy; fall risk",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Day",
+          "Findings"
+         ],
+         "rows": [
+          [
+           "Day 1",
+           "Calm. Incision clean."
+          ],
+          [
+           "Day 2",
+           "Anxious, could not sleep, hands tremble."
+          ],
+          [
+           "Day 3",
+           "Sweating. Says there are insects on the floor. Incision clean."
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0224",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Bruising on warfarin",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client takes warfarin. Review the home health notes. Which finding should the LPN/VN report?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Many unexplained bruises and bleeding gums in week 3"
+     },
+     {
+      "id": "o2",
+      "text": "A small bruise from bumping a table"
+     },
+     {
+      "id": "o3",
+      "text": "No bruising during the first week"
+     },
+     {
+      "id": "o4",
+      "text": "Planting tomatoes in the garden during the third week"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Bruising that becomes frequent and unexplained, with bleeding gums, is a sign of bleeding on warfarin and is reported.",
+   "rationale_by_option": {
+    "o1": "Correct. Unusual bruising and bleeding gums from brushing are signs of bleeding on the label.",
+    "o2": "A small bruise with a known cause is less of a concern than many unexplained ones.",
+    "o3": "This is the baseline.",
+    "o4": "This is not a sign."
+   },
+   "teaching_point": "Unexplained bruising plus gum bleeding: report.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Week",
+          "Findings"
+         ],
+         "rows": [
+          [
+           "1",
+           "No bruising. Takes warfarin as prescribed."
+          ],
+          [
+           "2",
+           "Small bruise on the forearm from bumping a table."
+          ],
+          [
+           "3",
+           "Many new bruises the client cannot explain. Gums bleed when brushing. Planted tomatoes."
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "PN-NGN-0225",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Dizziness on standing with furosemide",
+   "subtopic": "",
+   "body_system": "cardiovascular",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client started furosemide this week. Review the record. Which teaching should the LPN/VN reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Drink less fluid in the morning"
+     },
+     {
+      "id": "o2",
+      "text": "Skip the furosemide when feeling dizzy"
+     },
+     {
+      "id": "o3",
+      "text": "Stand up quickly to get it over with"
+     },
+     {
+      "id": "o4",
+      "text": "Get up slowly from lying or sitting"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The blood pressure falls and the pulse rises from lying to standing, and the client is dizzy on rising. The label says getting up slowly usually manages this.",
+   "rationale_by_option": {
+    "o1": "Cutting fluids is not the label's advice for postural dizziness.",
+    "o2": "Medicine changes come from the provider.",
+    "o3": "Standing quickly makes postural dizziness worse.",
+    "o4": "Correct. The label says the postural hypotension that sometimes occurs can usually be managed by getting up slowly."
+   },
+   "teaching_point": "Dizzy on standing: get up slowly.",
+   "references": [
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:furosemide"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Orthostatic Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Position",
+          "BP",
+          "Pulse"
+         ],
+         "rows": [
+          [
+           "Lying",
+           "128/78",
+           "76"
+          ],
+          [
+           "Sitting",
+           "118/74",
+           "84"
+          ],
+          [
+           "Standing",
+           "104/68",
+           "96"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "1000",
+        "text": "Client reports feeling dizzy when getting out of bed in the morning."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
