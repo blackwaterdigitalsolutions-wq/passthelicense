@@ -1,0 +1,4055 @@
+{
+ "items": [
+  {
+   "item_id": "RN-NGN-0101",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hyperkalemia",
+   "subtopic": "",
+   "body_system": "renal_urinary",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with kidney failure missed two dialysis treatments. The client reports weak, heavy legs. The cardiac monitor shows tall, peaked T waves. Serum potassium is 6.8 mEq/L.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Hypokalemia"
+     },
+     {
+      "id": "k2",
+      "text": "Hypernatremia"
+     },
+     {
+      "id": "k3",
+      "text": "Hyperkalemia"
+     },
+     {
+      "id": "k4",
+      "text": "Hypocalcemia"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Give an oral potassium supplement"
+     },
+     {
+      "id": "a2",
+      "text": "Offer a banana for a snack"
+     },
+     {
+      "id": "a3",
+      "text": "Give a potassium-sparing diuretic"
+     },
+     {
+      "id": "a4",
+      "text": "Give the prescribed IV insulin"
+     },
+     {
+      "id": "a5",
+      "text": "Start continuous cardiac monitoring"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Heart rhythm"
+     },
+     {
+      "id": "m2",
+      "text": "Visual acuity"
+     },
+     {
+      "id": "m3",
+      "text": "Serum potassium level"
+     },
+     {
+      "id": "m4",
+      "text": "Hearing"
+     },
+     {
+      "id": "m5",
+      "text": "Pupil size"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a4",
+     "a5"
+    ],
+    "parameters": [
+     "m1",
+     "m3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Kidney failure, muscle weakness and peaked T waves point to hyperkalemia. The nurse keeps the client on continuous telemetry and gives treatments such as IV insulin as prescribed, then follows the heart rhythm and serum potassium.",
+   "rationale_by_option": {
+    "k1": "The potassium level is high, not low.",
+    "k2": "Hypernatremia is a sodium imbalance; this client's potassium is high.",
+    "k3": "Correct. Kidney failure is a cause of hyperkalemia, and muscle weakness with tall, peaked T waves are signs of it.",
+    "k4": "Hypocalcemia shows paresthesia, tetany and a prolonged QT interval rather than peaked T waves.",
+    "a1": "Oral potassium supplements are a cause of hyperkalemia.",
+    "a2": "Dietary potassium is restricted in hyperkalemia.",
+    "a3": "Potassium-sparing diuretics are a cause of hyperkalemia.",
+    "a4": "Correct. IV insulin promotes cellular uptake of potassium.",
+    "a5": "Correct. The nurse closely monitors cardiovascular function, typically with continuous telemetry.",
+    "m1": "Correct. Tall, peaked T waves, a widened QRS complex and bradycardia are ECG changes of hyperkalemia.",
+    "m2": "Visual acuity does not reflect potassium.",
+    "m3": "Correct. The expected outcome is a normalized serum potassium level.",
+    "m4": "Hearing does not reflect potassium.",
+    "m5": "Pupil size does not reflect potassium."
+   },
+   "teaching_point": "High potassium: telemetry, prescribed IV insulin, watch the rhythm and the level.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Hyperkalemia (causes including kidney failure and potassium-sparing diuretics; peaked T waves, widened QRS, muscle weakness, flaccid paralysis; continuous telemetry; IV insulin, potassium binders, loop diuretics, dietary restriction, hemodialysis); hypocalcemia (paresthesia, muscle cramps, tetany, seizures, Chvostek and Trousseau signs, prolonged QT; IV calcium gluconate; seizure precautions with suction at the bedside); hyponatremia (headache, confusion, seizures; limit water intake; too-fast correction can cause osmotic demyelination syndrome)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0102",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypocalcemia after thyroidectomy",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client had a total thyroidectomy yesterday. The client reports tingling around the lips and in the fingertips. When the nurse taps the facial nerve in front of the ear, the facial muscles twitch.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Hypercalcemia"
+     },
+     {
+      "id": "k2",
+      "text": "Thyroid storm"
+     },
+     {
+      "id": "k3",
+      "text": "Hypokalemia"
+     },
+     {
+      "id": "k4",
+      "text": "Hypocalcemia"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Hold the prescribed calcium"
+     },
+     {
+      "id": "a2",
+      "text": "Tell the client tingling is expected"
+     },
+     {
+      "id": "a3",
+      "text": "Give IV calcium as prescribed"
+     },
+     {
+      "id": "a4",
+      "text": "Restrict foods high in calcium"
+     },
+     {
+      "id": "a5",
+      "text": "Start seizure precautions"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Cardiac rhythm"
+     },
+     {
+      "id": "m2",
+      "text": "Pedal pulses on both sides"
+     },
+     {
+      "id": "m3",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m4",
+      "text": "Hearing"
+     },
+     {
+      "id": "m5",
+      "text": "Breathing and airway"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k4",
+    "actions": [
+     "a3",
+     "a5"
+    ],
+    "parameters": [
+     "m1",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Tingling of the lips and fingers and a positive Chvostek sign after thyroid surgery mean hypocalcemia. Calcium is given as prescribed with seizure precautions, and the nurse watches the cardiac rhythm and the airway.",
+   "rationale_by_option": {
+    "k1": "A positive Chvostek sign indicates low calcium, not high calcium.",
+    "k2": "Thyroid storm shows fever, tachycardia, agitation and confusion, not tingling and facial twitching.",
+    "k3": "Facial twitching when the facial nerve is tapped is a sign of low calcium, not low potassium.",
+    "k4": "Correct. Hypoparathyroidism may develop after thyroid surgery, and tingling of the lips and fingers with a positive Chvostek sign indicates hypocalcemia.",
+    "a1": "Calcium is the treatment for this imbalance.",
+    "a2": "Tingling of the lips and fingers is a sign of hypocalcemia and is not ignored.",
+    "a3": "Correct. IV calcium replacement, such as calcium gluconate, treats hypocalcemia.",
+    "a4": "Increased dietary calcium is part of hypocalcemia care.",
+    "a5": "Correct. Seizure precautions are the main nursing intervention for hypocalcemia, with suction equipment within reach.",
+    "m1": "Correct. The nurse monitors cardiac rhythm, because hypocalcemia can prolong the QT interval.",
+    "m2": "Pedal pulses do not reflect calcium.",
+    "m3": "Hair growth does not reflect calcium.",
+    "m4": "Hearing does not reflect calcium.",
+    "m5": "Correct. Severe deficits can paralyze breathing muscles, so the nurse is ready to support the airway."
+   },
+   "teaching_point": "After thyroidectomy, tingling and a positive Chvostek sign mean low calcium.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 21.3 Thyroid and Parathyroid Disorders",
+     "detail": "Thyroid storm (triggers such as infection, trauma or abrupt stopping of antithyroid medication; fever, tachycardia, agitation, confusion or delirium; antithyroid medications, cooling blankets and telemetry; ICU care); hypoparathyroidism after thyroid surgery (tingling of the fingers, toes or lips, muscle twitching and spasms, Chvostek and Trousseau signs; calcium, cardiac rhythm monitoring, seizure precautions and preparation for airway support)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/21-3-thyroid-and-parathyroid-disorders"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Hyperkalemia (causes including kidney failure and potassium-sparing diuretics; peaked T waves, widened QRS, muscle weakness, flaccid paralysis; continuous telemetry; IV insulin, potassium binders, loop diuretics, dietary restriction, hemodialysis); hypocalcemia (paresthesia, muscle cramps, tetany, seizures, Chvostek and Trousseau signs, prolonged QT; IV calcium gluconate; seizure precautions with suction at the bedside); hyponatremia (headache, confusion, seizures; limit water intake; too-fast correction can cause osmotic demyelination syndrome)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0103",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Thyroid storm",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with hyperthyroidism stopped taking methimazole two weeks ago and now has pneumonia. Temperature is 40.1 C (104.2 F), pulse 156/min and irregular, and blood pressure 168/90 mm Hg. The client is agitated and confused.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Thyroid storm"
+     },
+     {
+      "id": "k2",
+      "text": "Adrenal crisis"
+     },
+     {
+      "id": "k3",
+      "text": "Hypothyroidism"
+     },
+     {
+      "id": "k4",
+      "text": "Hypoglycemia"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Give levothyroxine as prescribed"
+     },
+     {
+      "id": "a2",
+      "text": "Apply a cooling blanket"
+     },
+     {
+      "id": "a3",
+      "text": "Cover the client with warm blankets"
+     },
+     {
+      "id": "a4",
+      "text": "Walk the client in the hallway"
+     },
+     {
+      "id": "a5",
+      "text": "Give antithyroid medication as prescribed"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Visual acuity"
+     },
+     {
+      "id": "m3",
+      "text": "Temperature"
+     },
+     {
+      "id": "m4",
+      "text": "Heart rate and rhythm"
+     },
+     {
+      "id": "m5",
+      "text": "Skin turgor on the forehead"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a2",
+     "a5"
+    ],
+    "parameters": [
+     "m3",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Fever, tachycardia, agitation and confusion after infection and stopping antithyroid medication point to thyroid storm, a medical emergency. Antithyroid medication and cooling are given, and temperature and heart rhythm are watched closely.",
+   "rationale_by_option": {
+    "k1": "Correct. Infection and abruptly stopping antithyroid medication can trigger thyroid storm, which shows fever, tachycardia, agitation and confusion.",
+    "k2": "Adrenal crisis causes low blood pressure; this client's blood pressure is high.",
+    "k3": "Hypothyroidism slows the body; this client has fever and a fast heart rate.",
+    "k4": "Hypoglycemia does not cause this fever and high blood pressure.",
+    "a1": "Thyroid hormone replacement would add to the excess hormone.",
+    "a2": "Correct. Cooling blankets are a supplemental therapy for thyroid storm.",
+    "a3": "Warming would worsen the hyperthermia.",
+    "a4": "Thyroid storm is a medical emergency that needs ICU-level care, not activity.",
+    "a5": "Correct. Antithyroid medications decrease the creation and release of thyroid hormone.",
+    "m1": "Hearing does not guide thyroid storm care.",
+    "m2": "Visual acuity does not guide thyroid storm care.",
+    "m3": "Correct. The nurse monitors for hyperthermia.",
+    "m4": "Correct. The nurse monitors for tachycardia, and death from cardiac arrhythmias can occur, so telemetry is used.",
+    "m5": "Skin turgor does not guide thyroid storm care."
+   },
+   "teaching_point": "Thyroid storm: cool the client, antithyroid drugs, watch temperature and rhythm.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 21.3 Thyroid and Parathyroid Disorders",
+     "detail": "Thyroid storm (triggers such as infection, trauma or abrupt stopping of antithyroid medication; fever, tachycardia, agitation, confusion or delirium; antithyroid medications, cooling blankets and telemetry; ICU care); hypoparathyroidism after thyroid surgery (tingling of the fingers, toes or lips, muscle twitching and spasms, Chvostek and Trousseau signs; calcium, cardiac rhythm monitoring, seizure precautions and preparation for airway support)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/21-3-thyroid-and-parathyroid-disorders"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0104",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "SIADH",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with lung cancer reports nausea and a headache and is becoming lethargic. The client has gained 2 kg (4.4 lb) in 2 days, and the skin shows no edema. Urine output is low. Serum sodium is 121 mEq/L and serum osmolality is low.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Hypovolemia"
+     },
+     {
+      "id": "k2",
+      "text": "Hypernatremia"
+     },
+     {
+      "id": "k3",
+      "text": "SIADH"
+     },
+     {
+      "id": "k4",
+      "text": "Diabetes insipidus"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Hold the prescribed loop diuretic"
+     },
+     {
+      "id": "a2",
+      "text": "Start seizure precautions"
+     },
+     {
+      "id": "a3",
+      "text": "Restrict fluids as prescribed"
+     },
+     {
+      "id": "a4",
+      "text": "Start a hypotonic IV infusion"
+     },
+     {
+      "id": "a5",
+      "text": "Encourage the client to drink more"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Pedal pulses on both sides"
+     },
+     {
+      "id": "m3",
+      "text": "Serum sodium level"
+     },
+     {
+      "id": "m4",
+      "text": "Daily weight"
+     },
+     {
+      "id": "m5",
+      "text": "Visual acuity"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a2",
+     "a3"
+    ],
+    "parameters": [
+     "m3",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Lung cancer, weight gain without edema, low urine output, low sodium and low serum osmolality fit SIADH. Fluids are restricted with seizure precautions, and the nurse follows the sodium level and daily weights.",
+   "rationale_by_option": {
+    "k1": "This client has gained weight from retained water.",
+    "k2": "The sodium level is low, not high.",
+    "k3": "Correct. Certain cancers can cause SIADH, which leads to excess body water, hyponatremia and low serum osmolality, with weight gain but no edema.",
+    "k4": "Diabetes insipidus causes large amounts of urine and a high serum osmolality.",
+    "a1": "Prescribed loop diuretics help eliminate the excess water.",
+    "a2": "Correct. Low sodium puts the client at risk for cerebral edema and seizures, so seizure precautions are started.",
+    "a3": "Correct. A fluid restriction is started to prevent more water from building up.",
+    "a4": "Hypotonic IV fluid is a cause of hyponatremia.",
+    "a5": "Extra water would lower the sodium further.",
+    "m1": "Hearing does not reflect water balance.",
+    "m2": "Pedal pulses do not reflect sodium.",
+    "m3": "Correct. Serum sodium is closely monitored, including to prevent a sodium rise that is too rapid.",
+    "m4": "Correct. Daily weights are part of SIADH care.",
+    "m5": "Visual acuity does not reflect water balance."
+   },
+   "teaching_point": "SIADH: restrict fluids, seizure precautions, follow sodium and weight.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 21.4 Pituitary Disorders",
+     "detail": "SIADH (causes; malaise, nausea and vomiting early, then lethargy, headache and seizures as sodium falls; low serum sodium and osmolality; fluid restriction, sodium chloride, loop diuretics; close monitoring of sodium to avoid a rapid rise; intake and output, daily weights, level of consciousness; seizure precautions); diabetes insipidus for contrast",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/21-4-pituitary-disorders"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Hyperkalemia (causes including kidney failure and potassium-sparing diuretics; peaked T waves, widened QRS, muscle weakness, flaccid paralysis; continuous telemetry; IV insulin, potassium binders, loop diuretics, dietary restriction, hemodialysis); hypocalcemia (paresthesia, muscle cramps, tetany, seizures, Chvostek and Trousseau signs, prolonged QT; IV calcium gluconate; seizure precautions with suction at the bedside); hyponatremia (headache, confusion, seizures; limit water intake; too-fast correction can cause osmotic demyelination syndrome)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0105",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Adrenal crisis",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client who has taken prednisone daily for years ran out 3 days ago. The client is now vomiting, reports abdominal pain and is confused. Blood pressure is 78/40 mm Hg and pulse 124/min. Fingerstick glucose is 52 mg/dL, sodium is low and potassium is high.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Cushing syndrome"
+     },
+     {
+      "id": "k2",
+      "text": "Adrenal crisis"
+     },
+     {
+      "id": "k3",
+      "text": "Diabetic ketoacidosis"
+     },
+     {
+      "id": "k4",
+      "text": "Thyroid storm"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Report to the provider immediately"
+     },
+     {
+      "id": "a2",
+      "text": "Give IV hydrocortisone as prescribed"
+     },
+     {
+      "id": "a3",
+      "text": "Give sliding-scale insulin"
+     },
+     {
+      "id": "a4",
+      "text": "Restrict IV fluid intake"
+     },
+     {
+      "id": "a5",
+      "text": "Hold all steroid medications until labs return"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m2",
+      "text": "Blood pressure"
+     },
+     {
+      "id": "m3",
+      "text": "Skin turgor on the forehead"
+     },
+     {
+      "id": "m4",
+      "text": "Hearing"
+     },
+     {
+      "id": "m5",
+      "text": "Blood glucose"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k2",
+    "actions": [
+     "a1",
+     "a2"
+    ],
+    "parameters": [
+     "m2",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Stopping long-term steroids, then vomiting, confusion, hypotension, hypoglycemia, low sodium and high potassium point to adrenal crisis. It is reported at once and treated with IV fluids, dextrose and hydrocortisone, with close watch on blood pressure and glucose.",
+   "rationale_by_option": {
+    "k1": "Cushing syndrome is too much cortisol, not this sudden collapse after stopping a steroid.",
+    "k2": "Correct. Abruptly stopping steroid therapy can cause adrenal crisis, with vomiting, abdominal pain, low blood pressure, altered mental status, hyponatremia, hyperkalemia and hypoglycemia.",
+    "k3": "DKA causes a high blood glucose; this glucose is low.",
+    "k4": "Thyroid storm causes fever and high blood pressure.",
+    "a1": "Correct. Adrenal crisis is an emergency and is reported to the provider immediately.",
+    "a2": "Correct. The crisis is first treated with IV fluids, dextrose and hydrocortisone.",
+    "a3": "Insulin would lower a blood glucose that is already low.",
+    "a4": "IV fluids are part of the first treatment.",
+    "a5": "Missing steroid doses caused the crisis, so steroids are not held.",
+    "m1": "Hair growth does not guide adrenal crisis care.",
+    "m2": "Correct. The nurse trends blood pressure to monitor hemodynamic stability.",
+    "m3": "Skin turgor does not guide adrenal crisis care.",
+    "m4": "Hearing does not guide adrenal crisis care.",
+    "m5": "Correct. Adrenal insufficiency predisposes to hypoglycemia."
+   },
+   "teaching_point": "Adrenal crisis: report now; IV fluids, dextrose and hydrocortisone.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 21.5 Adrenal Disorders",
+     "detail": "Adrenal crisis (abrupt stopping of steroid therapy, infection or trauma; nausea, vomiting, abdominal pain, hypotension and altered mental status; hyponatremia, hyperkalemia and hypoglycemia; IV fluids, dextrose and hydrocortisone; report to the provider immediately; alert bracelet and emergency hydrocortisone teaching; more glucocorticoid in high stress)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/21-5-adrenal-disorders"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0106",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Compartment syndrome",
+   "subtopic": "",
+   "body_system": "musculoskeletal",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with a fractured tibia reports numbness and 'pins and needles' in the toes of that leg. The pedal pulse is weaker than an hour ago. The lower leg is swollen with taut skin, and the client has trouble moving the toes.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Compartment syndrome"
+     },
+     {
+      "id": "k2",
+      "text": "Osteoporosis"
+     },
+     {
+      "id": "k3",
+      "text": "Muscular dystrophy"
+     },
+     {
+      "id": "k4",
+      "text": "Fat embolism syndrome"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Apply a heating pad to the leg"
+     },
+     {
+      "id": "a2",
+      "text": "Prepare for a possible fasciotomy"
+     },
+     {
+      "id": "a3",
+      "text": "Massage the leg to improve blood flow"
+     },
+     {
+      "id": "a4",
+      "text": "Notify the provider immediately"
+     },
+     {
+      "id": "a5",
+      "text": "Reassess the leg at the next routine check"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Sensation in the toes"
+     },
+     {
+      "id": "m3",
+      "text": "Bowel sounds"
+     },
+     {
+      "id": "m4",
+      "text": "Distal pulses"
+     },
+     {
+      "id": "m5",
+      "text": "Hair growth on the leg"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a2",
+     "a4"
+    ],
+    "parameters": [
+     "m2",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Numbness, a weakening pulse, taut swollen skin and trouble moving the toes after a fracture point to compartment syndrome. The provider is alerted immediately, a fasciotomy may be needed, and neurovascular checks continue.",
+   "rationale_by_option": {
+    "k1": "Correct. Diminished distal pulses, swelling and taut skin, numbness or tingling, and difficulty moving the extremity are signs of compartment syndrome.",
+    "k2": "Osteoporosis is low bone density and does not cause sudden numbness and a weak pulse.",
+    "k3": "Muscular dystrophy is a chronic disease, not a sudden change after a fracture.",
+    "k4": "Fat embolism causes shortness of breath, chest pain or neurological changes, not these leg findings.",
+    "a1": "Heat does not relieve the pressure in the compartment.",
+    "a2": "Correct. In severe cases, a fasciotomy, an incision into the skin and fascia, is needed to relieve the pressure.",
+    "a3": "Massage does not relieve the pressure in the compartment.",
+    "a4": "Correct. The nurse must alert the treating provider immediately.",
+    "a5": "Without quick intervention the limb is at risk of necrosis, so waiting is unsafe.",
+    "m1": "Hearing is not part of a neurovascular check.",
+    "m2": "Correct. Numbness or tingling may mean nerve damage.",
+    "m3": "Bowel sounds are not part of a neurovascular check.",
+    "m4": "Correct. Weak pulses may mean the extremity is not getting enough blood.",
+    "m5": "Hair growth is not part of a neurovascular check."
+   },
+   "teaching_point": "Fracture plus numbness, weak pulse and taut skin: think compartment syndrome.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 13.3 Bone Fractures",
+     "detail": "Neurovascular checks for the 5 Ps; compartment syndrome (diminished distal pulses, swelling and taut skin, numbness or tingling, difficulty moving; alert the provider immediately; fasciotomy); fat embolism (most often 24 to 72 hours after a long-bone fracture; shortness of breath, chest pain or neurological changes; notify the provider, rapid response, oxygen)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/13-3-bone-fractures"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0107",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fat embolism",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client fractured the femur 36 hours ago. The client suddenly becomes short of breath and is newly confused. Oxygen saturation is 86% on room air and pulse is 118/min. Breath sounds are clear and equal. Fingerstick glucose is 104 mg/dL.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Compartment syndrome"
+     },
+     {
+      "id": "k2",
+      "text": "Pneumothorax"
+     },
+     {
+      "id": "k3",
+      "text": "Hypoglycemia"
+     },
+     {
+      "id": "k4",
+      "text": "Fat embolism"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Apply oxygen as needed"
+     },
+     {
+      "id": "a2",
+      "text": "Recheck the client in 2 hours"
+     },
+     {
+      "id": "a3",
+      "text": "Give a sedative for the confusion"
+     },
+     {
+      "id": "a4",
+      "text": "Notify the provider and rapid response team"
+     },
+     {
+      "id": "a5",
+      "text": "Have the client walk to improve breathing"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m3",
+      "text": "Skin turgor on the forehead"
+     },
+     {
+      "id": "m4",
+      "text": "Oxygen saturation"
+     },
+     {
+      "id": "m5",
+      "text": "Mental status"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k4",
+    "actions": [
+     "a1",
+     "a4"
+    ],
+    "parameters": [
+     "m4",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Sudden shortness of breath and confusion a day or more after a long-bone fracture point to fat embolism. The nurse notifies the provider and rapid response team, applies oxygen, and watches oxygenation and mental status.",
+   "rationale_by_option": {
+    "k1": "Compartment syndrome causes leg findings such as numbness and a weak pulse, not breathing trouble and confusion.",
+    "k2": "Pneumothorax causes decreased or absent breath sounds on the affected side; these are clear and equal.",
+    "k3": "104 mg/dL is not low; hypoglycemia is below 70 mg/dL.",
+    "k4": "Correct. Fat emboli most commonly develop in the days after a fracture, with higher risk after a long bone such as the femur, and cause shortness of breath and neurological changes.",
+    "a1": "Correct. Oxygen is applied as necessary after the team is called.",
+    "a2": "Waiting delays care for an emergency.",
+    "a3": "Confusion is a neurological change to report, not to sedate.",
+    "a4": "Correct. Priority actions include notifying the provider and calling a rapid response team if indicated.",
+    "a5": "Walking would not treat the embolism or the low oxygen.",
+    "m1": "Hearing does not guide this care.",
+    "m2": "Hair growth does not guide this care.",
+    "m3": "Skin turgor does not guide this care.",
+    "m4": "Correct. Shortness of breath is a sign to monitor closely.",
+    "m5": "Correct. Neurological changes are a sign to monitor closely."
+   },
+   "teaching_point": "After a long-bone fracture, sudden dyspnea and confusion: think fat embolism.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 13.3 Bone Fractures",
+     "detail": "Neurovascular checks for the 5 Ps; compartment syndrome (diminished distal pulses, swelling and taut skin, numbness or tingling, difficulty moving; alert the provider immediately; fasciotomy); fat embolism (most often 24 to 72 hours after a long-bone fracture; shortness of breath, chest pain or neurological changes; notify the provider, rapid response, oxygen)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/13-3-bone-fractures"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 11.6 Disorders of the Lower Respiratory System: Pneumothorax",
+     "detail": "Pneumothorax signs (sudden dyspnea, chest pain worse with movement, fast breathing, low oxygen saturation, fast heart rate, unequal chest expansion, decreased or absent breath sounds, subcutaneous emphysema); tension pneumothorax (low blood pressure, cyanosis, tracheal deviation; immediate needle decompression); three-sided occlusive dressing for an open chest wound",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/11-6-disorders-of-the-lower-respiratory-system-pneumothorax"
+    },
+    {
+     "source": "American Diabetes Association, Low Blood Glucose (Hypoglycemia)",
+     "detail": "Low blood glucose is when levels fall below 70 mg/dL; 15/15 rule",
+     "url": "https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0108",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute hemolytic transfusion reaction",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "Ten minutes into a unit of packed red blood cells, the client reports low back pain and chills. Temperature has risen from 37.0 C (98.6 F) to 38.4 C (101.1 F). Pulse is 118/min and blood pressure 92/54 mm Hg. The urine is dark.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Acute hemolytic reaction"
+     },
+     {
+      "id": "k2",
+      "text": "Transfusion circulatory overload"
+     },
+     {
+      "id": "k3",
+      "text": "Allergic reaction"
+     },
+     {
+      "id": "k4",
+      "text": "Febrile reaction"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Stop the transfusion"
+     },
+     {
+      "id": "a2",
+      "text": "Discard the blood bag"
+     },
+     {
+      "id": "a3",
+      "text": "Give diphenhydramine and continue"
+     },
+     {
+      "id": "a4",
+      "text": "Slow the transfusion rate"
+     },
+     {
+      "id": "a5",
+      "text": "Start new tubing with normal saline"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Blood pressure"
+     },
+     {
+      "id": "m2",
+      "text": "Urine color and amount"
+     },
+     {
+      "id": "m3",
+      "text": "Pupil size"
+     },
+     {
+      "id": "m4",
+      "text": "Skin turgor on the forehead"
+     },
+     {
+      "id": "m5",
+      "text": "Hearing"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a1",
+     "a5"
+    ],
+    "parameters": [
+     "m1",
+     "m2"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Back pain, fever, hypotension, tachycardia and dark urine early in a transfusion point to an acute hemolytic reaction. The nurse stops the transfusion, keeps the vein open with normal saline through new tubing, notifies the provider, and monitors vital signs and urine.",
+   "rationale_by_option": {
+    "k1": "Correct. An ABO mismatch causes an acute hemolytic reaction with low back pain, fever, low blood pressure and dark urine.",
+    "k2": "Circulatory overload shows shortness of breath and coarse lung sounds.",
+    "k3": "An allergic reaction shows itching and hives and often only needs diphenhydramine.",
+    "k4": "A febrile reaction is a temperature rise without back pain, low blood pressure and dark urine.",
+    "a1": "Correct. The first action is to stop the transfusion.",
+    "a2": "The bag and tubing are sent to the blood bank for testing.",
+    "a3": "Diphenhydramine is for an allergic reaction, and this transfusion must not continue.",
+    "a4": "The transfusion is stopped, not slowed.",
+    "a5": "Correct. New IV tubing primed with normal saline keeps the vein open.",
+    "m1": "Correct. Low blood pressure and shock are serious signs of this reaction, so vital signs are monitored.",
+    "m2": "Correct. Dark or blood-tinged urine is a sign of this reaction, and a urine specimen is sent.",
+    "m3": "Pupil size does not guide transfusion reaction care.",
+    "m4": "Skin turgor does not guide transfusion reaction care.",
+    "m5": "Hearing does not guide transfusion reaction care."
+   },
+   "teaching_point": "Back pain, fever and dark urine during blood: stop it, saline through new tubing.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 16.7 Blood Products and Transfusion Principles",
+     "detail": "Transfusion reactions (acute hemolytic from ABO mismatch with low back pain, fever, hypotension, shock and dark urine; febrile; allergic; TACO with shortness of breath and coarse lung sounds; TRALI); nursing actions (stop the transfusion, new tubing primed with normal saline to keep the vein open, notify the provider, stay with the client, blood and urine specimens, return the bag and tubing to the blood bank); two-nurse verification; assessments early in the transfusion",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/16-7-blood-products-and-transfusion-principles"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0109",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Pulmonary embolism",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "Two days after a knee replacement, a client suddenly becomes short of breath and anxious and reports sharp chest pain that is worse with a deep breath. Pulse is 122/min and oxygen saturation 89% on room air. The right calf is swollen, warm and red.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Anaphylaxis"
+     },
+     {
+      "id": "k2",
+      "text": "Pneumonia"
+     },
+     {
+      "id": "k3",
+      "text": "Pulmonary embolism"
+     },
+     {
+      "id": "k4",
+      "text": "Myocardial infarction"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Apply supplemental oxygen"
+     },
+     {
+      "id": "a2",
+      "text": "Walk the client in the hall"
+     },
+     {
+      "id": "a3",
+      "text": "Raise the head of the bed to high Fowler"
+     },
+     {
+      "id": "a4",
+      "text": "Massage the swollen calf"
+     },
+     {
+      "id": "a5",
+      "text": "Lay the client flat"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Visual acuity"
+     },
+     {
+      "id": "m3",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m4",
+      "text": "Heart rate"
+     },
+     {
+      "id": "m5",
+      "text": "Oxygen saturation"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a1",
+     "a3"
+    ],
+    "parameters": [
+     "m4",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Sudden dyspnea, anxiety, pleuritic chest pain and tachycardia with a swollen, warm calf after surgery point to pulmonary embolism. The client sits in high Fowler position with supplemental oxygen, and the nurse does not massage the leg.",
+   "rationale_by_option": {
+    "k1": "Nothing here points to an allergen.",
+    "k2": "Nothing here points to an infection, and this began suddenly.",
+    "k3": "Correct. Sudden shortness of breath, anxiety, chest pain sharper with inhalation and tachycardia, with signs of a DVT in the calf, fit pulmonary embolism.",
+    "k4": "The pain is sharp and worse with breathing, and the calf shows a DVT, which points to a clot in the lung.",
+    "a1": "Correct. Supplemental oxygen is given for suspected pulmonary embolism.",
+    "a2": "Walking does not treat the sudden hypoxia; the client needs oxygen and high Fowler position.",
+    "a3": "Correct. High Fowler position is used for suspected pulmonary embolism.",
+    "a4": "The nurse avoids massaging or rubbing the affected extremity.",
+    "a5": "High Fowler position is used instead.",
+    "m1": "Hearing does not guide this care.",
+    "m2": "Visual acuity does not guide this care.",
+    "m3": "Hair growth does not guide this care.",
+    "m4": "Correct. Tachycardia is a sign of pulmonary embolism.",
+    "m5": "Correct. Pulmonary embolism may cause hypoxia."
+   },
+   "teaching_point": "Sudden dyspnea and pleuritic pain after surgery: high Fowler and oxygen.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 16.6 Thrombotic Disorder",
+     "detail": "DVT signs (pain, swelling, warmth and redness of one leg); pulmonary embolism signs (sudden shortness of breath, anxiety, chest pain sharper with inhalation, tachycardia, cough with possible bloody sputum); supplemental oxygen and high Fowler position; avoid massaging the leg; CT pulmonary angiography; blood thinners first-line",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/16-6-thrombotic-disorder"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0110",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Open chest wound",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client arrives with a stab wound to the right chest. A sucking sound is heard from the wound with each breath. The client is short of breath, breath sounds are decreased on the right, oxygen saturation is 88% and pulse is 124/min.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Pulmonary embolism"
+     },
+     {
+      "id": "k2",
+      "text": "Anaphylaxis"
+     },
+     {
+      "id": "k3",
+      "text": "Open pneumothorax"
+     },
+     {
+      "id": "k4",
+      "text": "Asthma attack"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Administer oxygen"
+     },
+     {
+      "id": "a2",
+      "text": "Leave the wound open to air"
+     },
+     {
+      "id": "a3",
+      "text": "Tape the dressing on all four sides"
+     },
+     {
+      "id": "a4",
+      "text": "Tape an occlusive dressing on three sides"
+     },
+     {
+      "id": "a5",
+      "text": "Give oral fluids for comfort"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Breath sounds on the right"
+     },
+     {
+      "id": "m2",
+      "text": "Hearing"
+     },
+     {
+      "id": "m3",
+      "text": "Pupil size"
+     },
+     {
+      "id": "m4",
+      "text": "Oxygen saturation"
+     },
+     {
+      "id": "m5",
+      "text": "Skin turgor on the forehead"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a1",
+     "a4"
+    ],
+    "parameters": [
+     "m1",
+     "m4"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "A sucking chest wound with dyspnea and decreased breath sounds on that side is a pneumothorax. A temporary occlusive dressing is taped on three sides and oxygen is given. Low blood pressure, cyanosis or tracheal deviation would point to tension pneumothorax.",
+   "rationale_by_option": {
+    "k1": "A pulmonary embolism does not cause a sucking chest wound.",
+    "k2": "Anaphylaxis follows an allergen, not a stab wound.",
+    "k3": "Correct. A penetrating wound lets air into the pleural space, causing dyspnea and decreased breath sounds on the affected side.",
+    "k4": "An asthma attack does not cause one-sided decreased breath sounds and a chest wound.",
+    "a1": "Correct. The nurse may need to administer oxygen.",
+    "a2": "An open wound keeps letting air in.",
+    "a3": "Taping all four sides would not let air escape on exhalation.",
+    "a4": "Correct. An occlusive dressing taped on three edges seals the wound on inhalation and lets air escape from the pleural space on exhalation.",
+    "a5": "Fluids by mouth do not treat the pneumothorax.",
+    "m1": "Correct. Decreased or absent breath sounds are found on the affected side, so the nurse keeps assessing them.",
+    "m2": "Hearing does not guide this care.",
+    "m3": "Pupil size does not guide this care.",
+    "m4": "Correct. Pneumothorax decreases oxygen saturation.",
+    "m5": "Skin turgor does not guide this care."
+   },
+   "teaching_point": "Sucking chest wound: occlusive dressing taped on three sides.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 11.6 Disorders of the Lower Respiratory System: Pneumothorax",
+     "detail": "Pneumothorax signs (sudden dyspnea, chest pain worse with movement, fast breathing, low oxygen saturation, fast heart rate, unequal chest expansion, decreased or absent breath sounds, subcutaneous emphysema); tension pneumothorax (low blood pressure, cyanosis, tracheal deviation; immediate needle decompression); three-sided occlusive dressing for an open chest wound",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/11-6-disorders-of-the-lower-respiratory-system-pneumothorax"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0111",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neutropenia with infection",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client receiving chemotherapy has a low neutrophil count. The client reports a sore throat. Temperature is 38.5 C (101.3 F), and there are new mouth ulcers.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Low platelet count (thrombocytopenia)"
+     },
+     {
+      "id": "k2",
+      "text": "Iron deficiency anemia"
+     },
+     {
+      "id": "k3",
+      "text": "Infection with neutropenia"
+     },
+     {
+      "id": "k4",
+      "text": "Polycythemia"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Use neutropenic precautions"
+     },
+     {
+      "id": "a2",
+      "text": "Place fresh flowers in the room"
+     },
+     {
+      "id": "a3",
+      "text": "Share a room with another client"
+     },
+     {
+      "id": "a4",
+      "text": "Offer a fresh fruit salad"
+     },
+     {
+      "id": "a5",
+      "text": "Perform meticulous hand hygiene"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Neutrophil count"
+     },
+     {
+      "id": "m2",
+      "text": "Hearing"
+     },
+     {
+      "id": "m3",
+      "text": "Temperature"
+     },
+     {
+      "id": "m4",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m5",
+      "text": "Visual acuity"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k3",
+    "actions": [
+     "a1",
+     "a5"
+    ],
+    "parameters": [
+     "m1",
+     "m3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Fever, sore throat and mouth ulcers in a client with neutropenia are signs of infection. Neutropenic precautions and meticulous hand hygiene protect the client, and the nurse follows the temperature and neutrophil count.",
+   "rationale_by_option": {
+    "k1": "Thrombocytopenia is a low platelet count and shows bleeding, not fever.",
+    "k2": "Iron deficiency anemia does not explain a fever with a sore throat.",
+    "k3": "Correct. Fever, sore throat and mouth ulcers are signs of infection in a client with neutropenia.",
+    "k4": "Polycythemia is too many red blood cells.",
+    "a1": "Correct. Clients with neutropenia are placed on neutropenic, or reverse, precautions.",
+    "a2": "Fresh flowers are avoided because of Aspergillus fungi.",
+    "a3": "Clients with neutropenia are usually given their own room.",
+    "a4": "Fresh fruit is avoided to prevent foodborne contaminants.",
+    "a5": "Correct. Meticulous hand hygiene reduces infection.",
+    "m1": "Correct. The nurse monitors neutrophil counts and reports a decline to the provider.",
+    "m2": "Hearing does not guide neutropenia care.",
+    "m3": "Correct. Temperature is monitored routinely.",
+    "m4": "Hair growth does not guide neutropenia care.",
+    "m5": "Visual acuity does not guide neutropenia care."
+   },
+   "teaching_point": "Neutropenia: own room, precautions, hand hygiene; no flowers or fresh fruit.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 16.5 Neutropenia",
+     "detail": "Signs of infection (fever, sore throat, mouth ulcers); monitoring temperature and neutrophil counts and notifying the provider of decline; private room; neutropenic precautions; meticulous hand hygiene; no fresh flowers, fresh fruit or uncooked meats; masks for staff and visitors; antibiotics as prescribed",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/16-5-neutropenia"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0112",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Magnesium sulfate toxicity",
+   "subtopic": "",
+   "body_system": "reproductive",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client with preeclampsia is receiving IV magnesium sulfate. The client is drowsy. Patellar reflexes are absent and respirations are 10/min.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Magnesium toxicity"
+     },
+     {
+      "id": "k2",
+      "text": "Eclampsia"
+     },
+     {
+      "id": "k3",
+      "text": "Placental abruption"
+     },
+     {
+      "id": "k4",
+      "text": "Hypoglycemia"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Have IV calcium gluconate ready"
+     },
+     {
+      "id": "a2",
+      "text": "Hold further magnesium doses"
+     },
+     {
+      "id": "a3",
+      "text": "Encourage the client to rest quietly"
+     },
+     {
+      "id": "a4",
+      "text": "Give a second loading dose"
+     },
+     {
+      "id": "a5",
+      "text": "Increase the magnesium rate"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Respiratory rate"
+     },
+     {
+      "id": "m2",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m3",
+      "text": "Patellar reflexes"
+     },
+     {
+      "id": "m4",
+      "text": "Skin turgor on the forehead"
+     },
+     {
+      "id": "m5",
+      "text": "Hearing"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k1",
+    "actions": [
+     "a1",
+     "a2"
+    ],
+    "parameters": [
+     "m1",
+     "m3"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Absent patellar reflexes, slow breathing and drowsiness during magnesium sulfate are signs of toxicity. Further doses are held, IV calcium gluconate is ready, and reflexes and respirations are checked before every dose.",
+   "rationale_by_option": {
+    "k1": "Correct. Loss of deep tendon reflexes and respiratory depression are signs of magnesium toxicity.",
+    "k2": "Eclampsia is a seizure; this client is drowsy with absent reflexes.",
+    "k3": "Placental abruption does not cause absent reflexes and slow breathing.",
+    "k4": "Nothing points to low blood glucose.",
+    "a1": "Correct. IV calcium gluconate is the antidote and is kept readily available.",
+    "a2": "Correct. If the patellar reflex is absent, no further doses are given until it returns.",
+    "a3": "Drowsiness here may be CNS depression from magnesium, not a need for rest.",
+    "a4": "More magnesium would worsen the toxicity.",
+    "a5": "More magnesium would worsen the toxicity.",
+    "m1": "Correct. Respirations should be at least 16 breaths/minute before each dose.",
+    "m2": "Hair growth does not guide magnesium therapy.",
+    "m3": "Correct. Disappearance of the patellar reflex is a sign of the onset of magnesium intoxication.",
+    "m4": "Skin turgor does not guide magnesium therapy.",
+    "m5": "Hearing does not guide magnesium therapy."
+   },
+   "teaching_point": "Magnesium: check reflexes and respirations; calcium gluconate is the antidote.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Health Promotion (WisTech Open; the page shows no date), section 19.5 High Blood Pressure Disorders of Pregnancy",
+     "detail": "Magnesium sulfate to prevent or control seizures in preeclampsia; toxicity (loss of deep tendon reflexes, respiratory paralysis, altered cardiac conduction); respirations of at least 16 breaths/minute and a patellar reflex before each dose, holding further doses if the reflex is absent; urine output of at least 30 mL/hour; IV calcium gluconate readily available as the antidote; severe headache, blurred vision and epigastric pain as signs of preeclampsia",
+     "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/19-5-high-blood-pressure-disorders-of-pregnancy/"
+    },
+    {
+     "source": "DailyMed, magnesium sulfate in water for injection label (WG Critical Care, LLC; revised June 2026)",
+     "detail": "Prevention and control of seizures in preeclampsia and eclampsia; disappearance of the patellar reflex as a sign of the onset of magnesium intoxication; respiratory depression; safe dosage shown by a present patellar reflex and respirations of approximately 16 breaths or more per minute; an injectable calcium salt immediately available; caution in renal impairment",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=752f55bb-c4ca-4545-94b3-3deea66888d4"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "16 breaths",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:magnesium sulfate"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0113",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Digoxin toxicity",
+   "subtopic": "",
+   "body_system": "cardiovascular",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "An older client takes digoxin and furosemide. The client reports no appetite, nausea and seeing things with a yellow-green tint. Apical pulse is 48/min and irregular. Serum potassium is 3.1 mEq/L.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Gastroenteritis"
+     },
+     {
+      "id": "k2",
+      "text": "Digoxin toxicity"
+     },
+     {
+      "id": "k3",
+      "text": "Hyperkalemia"
+     },
+     {
+      "id": "k4",
+      "text": "Myocardial infarction"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Encourage a low-potassium diet"
+     },
+     {
+      "id": "a2",
+      "text": "Give the next dose early"
+     },
+     {
+      "id": "a3",
+      "text": "Hold the digoxin dose"
+     },
+     {
+      "id": "a4",
+      "text": "Place the client on a cardiac monitor"
+     },
+     {
+      "id": "a5",
+      "text": "Give the digoxin with food"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Hearing"
+     },
+     {
+      "id": "m2",
+      "text": "Serum potassium level"
+     },
+     {
+      "id": "m3",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m4",
+      "text": "Skin turgor on the forehead"
+     },
+     {
+      "id": "m5",
+      "text": "Serum digoxin level"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k2",
+    "actions": [
+     "a3",
+     "a4"
+    ],
+    "parameters": [
+     "m2",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Anorexia, nausea, color vision changes and a slow, irregular pulse in an older client with low potassium point to digoxin toxicity. Digoxin is held, the client goes on a cardiac monitor, and the digoxin and potassium levels are checked.",
+   "rationale_by_option": {
+    "k1": "Gastroenteritis does not explain the visual changes and slow, irregular pulse.",
+    "k2": "Correct. Anorexia, nausea, visual changes and arrhythmias are signs of digoxin toxicity, and low potassium and older age predispose to it.",
+    "k3": "The potassium level is low, not high.",
+    "k4": "Visual color changes and nausea with a slow, irregular pulse fit digoxin toxicity.",
+    "a1": "Low potassium predisposes to toxicity, and hypokalemia is corrected.",
+    "a2": "More digoxin would worsen the toxicity.",
+    "a3": "Correct. Digoxin is stopped when toxicity is suspected.",
+    "a4": "Correct. The client is placed on a cardiac monitor.",
+    "a5": "Food does not prevent toxicity.",
+    "m1": "Hearing does not guide digoxin care.",
+    "m2": "Correct. Hypokalemia predisposes to toxicity and is corrected.",
+    "m3": "Hair growth does not guide digoxin care.",
+    "m4": "Skin turgor does not guide digoxin care.",
+    "m5": "Correct. The serum digoxin level is checked when toxicity is suspected; toxicity is usually seen above 2 ng/mL."
+   },
+   "teaching_point": "Nausea, vision changes and a slow pulse on digoxin: hold it, check the level.",
+   "references": [
+    {
+     "source": "DailyMed, digoxin tablets label (Hikma Pharmaceuticals USA; repackaged by Major Pharmaceuticals; revised June 2024)",
+     "detail": "Signs of toxicity (anorexia, nausea, vomiting, visual changes, cardiac arrhythmias); hypokalemia, hypomagnesemia, hypercalcemia, renal impairment and advanced age predispose to toxicity; toxicity usually with levels greater than 2 ng/mL; check the serum digoxin level when toxicity is suspected; stop digoxin and place the client on a cardiac monitor; correct hypokalemia; Digoxin Immune Fab for symptomatic arrhythmias; amiodarone and verapamil raise digoxin levels; teaching to report nausea, vomiting, confusion, weakness or visual disturbances",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48cad559-c17b-4d41-a154-e664e958c1c0"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 ng/mL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:digoxin"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0114",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neuroleptic malignant syndrome",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client started haloperidol 5 days ago. Temperature is 40.2 C (104.4 F). The client has severe muscle rigidity and is confused and agitated. Creatine phosphokinase is elevated and the urine is dark brown.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Anticholinergic side effects of the drug"
+     },
+     {
+      "id": "k2",
+      "text": "Tardive dyskinesia"
+     },
+     {
+      "id": "k3",
+      "text": "Acute dystonia"
+     },
+     {
+      "id": "k4",
+      "text": "Neuroleptic malignant syndrome"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Apply warm blankets"
+     },
+     {
+      "id": "a2",
+      "text": "Begin cooling measures"
+     },
+     {
+      "id": "a3",
+      "text": "Restrict all fluids"
+     },
+     {
+      "id": "a4",
+      "text": "Withhold the antipsychotic"
+     },
+     {
+      "id": "a5",
+      "text": "Give the next antipsychotic dose"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Visual acuity"
+     },
+     {
+      "id": "m2",
+      "text": "Temperature"
+     },
+     {
+      "id": "m3",
+      "text": "Hearing"
+     },
+     {
+      "id": "m4",
+      "text": "Hair growth"
+     },
+     {
+      "id": "m5",
+      "text": "Serum electrolytes"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k4",
+    "actions": [
+     "a2",
+     "a4"
+    ],
+    "parameters": [
+     "m2",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "High temperature, severe rigidity, confusion and dark urine after starting an antipsychotic point to neuroleptic malignant syndrome. The antipsychotic is stopped at once, and care includes hydration, cooling and close monitoring of vital signs and electrolytes.",
+   "rationale_by_option": {
+    "k1": "Anticholinergic effects are dry mouth, constipation, blurred vision and urinary retention.",
+    "k2": "Tardive dyskinesia is a movement disorder that develops over time.",
+    "k3": "Acute dystonia is involuntary muscle contraction without high fever and kidney signs.",
+    "k4": "Correct. Increased temperature, severe muscular rigidity, confusion, agitation, elevated creatine phosphokinase and myoglobinuria are signs of neuroleptic malignant syndrome.",
+    "a1": "Warming would worsen the fever.",
+    "a2": "Correct. Cooling is a nursing intervention for this syndrome.",
+    "a3": "Adequate hydration is a nursing intervention for this syndrome.",
+    "a4": "Correct. The antipsychotic is discontinued immediately when signs occur.",
+    "a5": "The antipsychotic is stopped, not continued.",
+    "m1": "Visual acuity does not guide this care.",
+    "m2": "Correct. Close monitoring of vital signs is part of care.",
+    "m3": "Hearing does not guide this care.",
+    "m4": "Hair growth does not guide this care.",
+    "m5": "Correct. Close monitoring of serum electrolytes is part of care."
+   },
+   "teaching_point": "Fever and rigidity on an antipsychotic: stop the drug, cool, hydrate.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.6 Antipsychotics",
+     "detail": "Neuroleptic malignant syndrome (increased temperature, severe muscle rigidity, confusion, agitation, elevated creatine phosphokinase, myoglobinuria, acute renal failure; stop the antipsychotic immediately; dantrolene and bromocriptine; hydration, cooling and close monitoring of vital signs and electrolytes); acute dystonia; clozapine agranulocytosis (ANC monitoring; report fever or sore throat immediately)",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0115",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Bowel obstruction",
+   "subtopic": "",
+   "body_system": "gastrointestinal",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "bowtie",
+   "is_trend": false,
+   "stem": "A client who had abdominal surgery years ago has cramping abdominal pain, a distended abdomen, vomiting and frequent belching. The client has not passed gas in 2 days.",
+   "instructions": "Choose the condition the client is most likely experiencing, 2 actions to take and 2 parameters to monitor.",
+   "exhibit_refs": [],
+   "layout": {
+    "condition": [
+     {
+      "id": "k1",
+      "text": "Appendicitis"
+     },
+     {
+      "id": "k2",
+      "text": "Diverticulitis"
+     },
+     {
+      "id": "k3",
+      "text": "Viral gastroenteritis"
+     },
+     {
+      "id": "k4",
+      "text": "Bowel obstruction"
+     }
+    ],
+    "actions": [
+     {
+      "id": "a1",
+      "text": "Apply a heating pad to the abdomen"
+     },
+     {
+      "id": "a2",
+      "text": "Encourage a large high-fiber meal to stimulate the bowel"
+     },
+     {
+      "id": "a3",
+      "text": "Insert an NG tube to suction as prescribed"
+     },
+     {
+      "id": "a4",
+      "text": "Advance the diet to regular foods"
+     },
+     {
+      "id": "a5",
+      "text": "Keep the client NPO"
+     }
+    ],
+    "parameters": [
+     {
+      "id": "m1",
+      "text": "Skin turgor on the forehead"
+     },
+     {
+      "id": "m2",
+      "text": "Hearing"
+     },
+     {
+      "id": "m3",
+      "text": "Abdominal distention"
+     },
+     {
+      "id": "m4",
+      "text": "Pupil size"
+     },
+     {
+      "id": "m5",
+      "text": "Passing of gas"
+     }
+    ]
+   },
+   "key": {
+    "condition": "k4",
+    "actions": [
+     "a3",
+     "a5"
+    ],
+    "parameters": [
+     "m3",
+     "m5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "target",
+   "max_points": 5,
+   "ui_constraints": {
+    "condition": 1,
+    "actions": 2,
+    "parameters": 2
+   },
+   "rationale_overall": "Cramping pain, distention, vomiting, belching and no gas point to a bowel obstruction. Care can include bowel rest (nothing by mouth), IV fluids and an NG tube to suction, and surgery may be needed if the tube does not help or tissue death is suspected.",
+   "rationale_by_option": {
+    "k1": "Appendicitis causes right lower quadrant or periumbilical pain.",
+    "k2": "Diverticulitis is inflammation of diverticula, not a blockage that stops gas.",
+    "k3": "Viral gastroenteritis causes watery diarrhea, not an inability to pass gas.",
+    "k4": "Correct. Abdominal distention, pain or cramping, inability to pass gas, vomiting and frequent belching are symptoms of an intestinal obstruction.",
+    "a1": "Heat does not relieve the blockage.",
+    "a2": "The client is kept NPO for bowel rest, not fed.",
+    "a3": "Correct. Treatment may include an NG tube attached to suction.",
+    "a4": "The client is kept NPO for bowel rest, not advanced to regular foods.",
+    "a5": "Correct. Bowel rest (nothing by mouth) is part of care until the provider reassesses.",
+    "m1": "Skin turgor does not guide this care.",
+    "m2": "Hearing does not guide this care.",
+    "m3": "Correct. Abdominal distention is a symptom of the obstruction, so it is followed.",
+    "m4": "Pupil size does not guide this care.",
+    "m5": "Correct. Passing gas shows the bowel is working again; diet orders are not upgraded until the client passes gas."
+   },
+   "teaching_point": "Bowel obstruction: NG tube to suction and NPO until the provider reassesses.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 19.5 Disorders of the Lower GI System",
+     "detail": "Intestinal obstruction (abdominal distention, pain or cramping, inability to pass gas, vomiting, belching; NG tube to suction; diet not upgraded until gas is passed; surgery if the tube does not relieve symptoms or there are signs of tissue death); peritonitis signs (rebound tenderness, rigid abdomen)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/19-5-disorders-of-the-lower-gi-system"
+    },
+    {
+     "source": "NIDDK, Symptoms and Causes of Viral Gastroenteritis (last reviewed May 2018)",
+     "detail": "Symptoms of viral gastroenteritis: watery diarrhea, abdominal pain or cramping, nausea or vomiting, sometimes fever",
+     "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/symptoms-causes"
+    },
+    {
+     "source": "MedlinePlus, Intestinal obstruction and Ileus (National Library of Medicine; reviewed 4/27/2026)",
+     "detail": "Bowel rest (nothing by mouth) and IV fluids; NG decompression to suction out fluid and gas; surgery if the tube does not relieve symptoms or tissue death",
+     "url": "https://medlineplus.gov/ency/article/000260.htm"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-NGN-0116",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hyperkalemia: rising potassium",
+   "subtopic": "",
+   "body_system": "renal_urinary",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client with kidney failure takes spironolactone. Review the record. Which finding should the nurse report first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Rising potassium with peaked T waves"
+     },
+     {
+      "id": "o2",
+      "text": "Sodium within the normal range"
+     },
+     {
+      "id": "o3",
+      "text": "Mild thirst reported on the first morning"
+     },
+     {
+      "id": "o4",
+      "text": "Blood pressure steady over three days"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Potassium has risen each day in a client with kidney failure on a potassium-sparing diuretic, and now there are peaked T waves and muscle weakness. These are signs of hyperkalemia, which calls for close cardiac monitoring and treatment.",
+   "rationale_by_option": {
+    "o1": "Correct. Potassium-sparing diuretics and kidney failure cause hyperkalemia, and peaked T waves with muscle weakness are signs of it.",
+    "o2": "The sodium level is normal.",
+    "o3": "Thirst on the first morning is not the most urgent finding.",
+    "o4": "A steady blood pressure is not the concern."
+   },
+   "teaching_point": "Rising potassium plus peaked T waves: report first.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Hyperkalemia (causes including kidney failure and potassium-sparing diuretics; peaked T waves, widened QRS, muscle weakness, flaccid paralysis; continuous telemetry; IV insulin, potassium binders, loop diuretics, dietary restriction, hemodialysis); hypocalcemia (paresthesia, muscle cramps, tetany, seizures, Chvostek and Trousseau signs, prolonged QT; IV calcium gluconate; seizure precautions with suction at the bedside); hyponatremia (headache, confusion, seizures; limit water intake; too-fast correction can cause osmotic demyelination syndrome)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Labs and Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Day",
+          "Potassium",
+          "Sodium",
+          "BP"
+         ],
+         "rows": [
+          [
+           "Day 1",
+           "4.9 mEq/L",
+           "138 mEq/L",
+           "142/86 mm Hg"
+          ],
+          [
+           "Day 2",
+           "5.6 mEq/L",
+           "137 mEq/L",
+           "140/84 mm Hg"
+          ],
+          [
+           "Day 3",
+           "6.4 mEq/L",
+           "138 mEq/L",
+           "138/84 mm Hg"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "0900",
+        "text": "Day 3: client says legs feel weak. Monitor shows tall, peaked T waves."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0117",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Thyroidectomy: falling calcium",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client had a total thyroidectomy this morning. Review the nurses' notes. For each finding, specify whether it is a sign of hypocalcemia or expected after a thyroidectomy.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Tingling around the lips and in the fingers"
+     },
+     {
+      "id": "r2",
+      "text": "Hand cramps"
+     },
+     {
+      "id": "r3",
+      "text": "Facial twitching when the facial nerve is tapped"
+     },
+     {
+      "id": "r4",
+      "text": "Need for lifelong thyroid hormone replacement"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of hypocalcemia"
+     },
+     {
+      "id": "c2",
+      "text": "Expected after thyroidectomy"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Tingling that spreads from the lips to the fingers, hand cramps and a positive Chvostek sign over these hours point to hypocalcemia from parathyroid injury. Lifelong thyroid hormone replacement is expected after a total thyroidectomy.",
+   "rationale_by_option": {
+    "r1": "Sign of hypocalcemia. Numbness or tingling in the toes, fingers or lips is a symptom of low calcium after thyroid surgery.",
+    "r2": "Sign of hypocalcemia. Muscle twitching, cramping and spasms result from low calcium.",
+    "r3": "Sign of hypocalcemia. A positive Chvostek sign indicates hypocalcemia.",
+    "r4": "Expected after thyroidectomy. Clients who have a thyroidectomy need lifelong thyroid hormone replacement."
+   },
+   "teaching_point": "After thyroidectomy: tingling, cramps and Chvostek mean low calcium.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 21.3 Thyroid and Parathyroid Disorders",
+     "detail": "Thyroid storm (triggers such as infection, trauma or abrupt stopping of antithyroid medication; fever, tachycardia, agitation, confusion or delirium; antithyroid medications, cooling blankets and telemetry; ICU care); hypoparathyroidism after thyroid surgery (tingling of the fingers, toes or lips, muscle twitching and spasms, Chvostek and Trousseau signs; calcium, cardiac rhythm monitoring, seizure precautions and preparation for airway support)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/21-3-thyroid-and-parathyroid-disorders"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Hyperkalemia (causes including kidney failure and potassium-sparing diuretics; peaked T waves, widened QRS, muscle weakness, flaccid paralysis; continuous telemetry; IV insulin, potassium binders, loop diuretics, dietary restriction, hemodialysis); hypocalcemia (paresthesia, muscle cramps, tetany, seizures, Chvostek and Trousseau signs, prolonged QT; IV calcium gluconate; seizure precautions with suction at the bedside); hyponatremia (headache, confusion, seizures; limit water intake; too-fast correction can cause osmotic demyelination syndrome)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "1200",
+        "text": "Awake, voice clear. No tingling."
+       },
+       {
+        "time": "1600",
+        "text": "Reports tingling around the lips."
+       },
+       {
+        "time": "2000",
+        "text": "Tingling in the fingers and cramps in the hands. Facial muscles twitch when the facial nerve is tapped. Asks whether thyroid pills will be needed for life."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0118",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Thyroid storm: developing",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A client with hyperthyroidism and a urinary tract infection has vital signs every 2 hours. Review the record. Which trends are signs of thyroid storm?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Rising blood pressure"
+     },
+     {
+      "id": "o2",
+      "text": "Rising heart rate"
+     },
+     {
+      "id": "o3",
+      "text": "New confusion"
+     },
+     {
+      "id": "o4",
+      "text": "Rising temperature"
+     },
+     {
+      "id": "o5",
+      "text": "Oxygen saturation in the 90s"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Infection can trigger thyroid storm. Rising temperature, heart rate and blood pressure with agitation turning to confusion are signs of it, and thyroid storm is a medical emergency that requires ICU-level care.",
+   "rationale_by_option": {
+    "o1": "Correct. The nurse monitors for hypertension.",
+    "o2": "Correct. The nurse monitors for tachycardia.",
+    "o3": "Correct. Confusion or delirium is a symptom of thyroid storm.",
+    "o4": "Correct. The nurse monitors for hyperthermia.",
+    "o5": "The oxygen saturation stayed steady."
+   },
+   "teaching_point": "Hyperthyroid client with infection: rising temp, pulse and BP plus confusion.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 21.3 Thyroid and Parathyroid Disorders",
+     "detail": "Thyroid storm (triggers such as infection, trauma or abrupt stopping of antithyroid medication; fever, tachycardia, agitation, confusion or delirium; antithyroid medications, cooling blankets and telemetry; ICU care); hypoparathyroidism after thyroid surgery (tingling of the fingers, toes or lips, muscle twitching and spasms, Chvostek and Trousseau signs; calcium, cardiac rhythm monitoring, seizure precautions and preparation for airway support)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/21-3-thyroid-and-parathyroid-disorders"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Temp",
+          "Pulse",
+          "BP",
+          "SpO2",
+          "Mental status"
+         ],
+         "rows": [
+          [
+           "0800",
+           "37.8 C",
+           "104/min",
+           "138/80 mm Hg",
+           "97%",
+           "Anxious"
+          ],
+          [
+           "1000",
+           "38.9 C",
+           "128/min",
+           "156/86 mm Hg",
+           "97%",
+           "Agitated"
+          ],
+          [
+           "1200",
+           "40.0 C",
+           "150/min",
+           "170/92 mm Hg",
+           "96%",
+           "Confused"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0119",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "SIADH: falling sodium",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": true,
+   "stem": "A client with a head injury is being treated for low sodium. Review the record. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The client's findings are most consistent with {s1}, and the nurse should {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "worsening SIADH"
+      },
+      {
+       "id": "a2",
+       "text": "diabetes insipidus"
+      },
+      {
+       "id": "a3",
+       "text": "dehydration"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "start seizure precautions"
+      },
+      {
+       "id": "b2",
+       "text": "encourage extra oral fluids"
+      },
+      {
+       "id": "b3",
+       "text": "start a hypotonic IV infusion"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Sodium falling day by day with rising weight, falling urine output and headache turning to lethargy points to worsening SIADH. As sodium falls, lethargy, headache and seizures may occur, so seizure precautions, a fluid restriction and close sodium monitoring are needed.",
+   "rationale_by_option": {
+    "a1": "Correct. Central nervous system disturbances can cause SIADH, with water retention and a falling sodium level.",
+    "a2": "Diabetes insipidus causes large urine volumes and water loss; this client is retaining water.",
+    "a3": "The client's weight is rising and urine output is falling, so the client is not dry.",
+    "b1": "Correct. Low sodium puts the client at risk for cerebral edema and seizures, so seizure precautions are started.",
+    "b2": "Extra water would lower the sodium further.",
+    "b3": "Hypotonic IV fluid is a cause of hyponatremia."
+   },
+   "teaching_point": "SIADH worsening: sodium down, weight up, lethargy; seizure precautions.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 21.4 Pituitary Disorders",
+     "detail": "SIADH (causes; malaise, nausea and vomiting early, then lethargy, headache and seizures as sodium falls; low serum sodium and osmolality; fluid restriction, sodium chloride, loop diuretics; close monitoring of sodium to avoid a rapid rise; intake and output, daily weights, level of consciousness; seizure precautions); diabetes insipidus for contrast",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/21-4-pituitary-disorders"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Hyperkalemia (causes including kidney failure and potassium-sparing diuretics; peaked T waves, widened QRS, muscle weakness, flaccid paralysis; continuous telemetry; IV insulin, potassium binders, loop diuretics, dietary restriction, hemodialysis); hypocalcemia (paresthesia, muscle cramps, tetany, seizures, Chvostek and Trousseau signs, prolonged QT; IV calcium gluconate; seizure precautions with suction at the bedside); hyponatremia (headache, confusion, seizures; limit water intake; too-fast correction can cause osmotic demyelination syndrome)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Daily Record",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Day",
+          "Sodium",
+          "Weight",
+          "Urine output",
+          "Mental status"
+         ],
+         "rows": [
+          [
+           "Day 1",
+           "130 mEq/L",
+           "70.0 kg",
+           "900 mL",
+           "Mild headache"
+          ],
+          [
+           "Day 2",
+           "126 mEq/L",
+           "71.1 kg",
+           "700 mL",
+           "Nauseated"
+          ],
+          [
+           "Day 3",
+           "122 mEq/L",
+           "72.0 kg",
+           "550 mL",
+           "Lethargic"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0120",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Adrenal insufficiency: illness at home",
+   "subtopic": "",
+   "body_system": "endocrine",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client with adrenal insufficiency has the flu with fever and vomiting and could not keep down the hydrocortisone tablets. A home health nurse reviews the record. Which problem is the priority?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Mild dehydration from the flu"
+     },
+     {
+      "id": "o2",
+      "text": "Anxiety about being ill at home"
+     },
+     {
+      "id": "o3",
+      "text": "Adrenal crisis developing at home"
+     },
+     {
+      "id": "o4",
+      "text": "Side effects of hydrocortisone tablets"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Fever and vomiting raise the need for glucocorticoid while the client cannot keep the tablets down. Falling blood pressure, falling glucose, rising pulse and new confusion point to adrenal crisis, which is reported immediately.",
+   "rationale_by_option": {
+    "o1": "Falling blood pressure, hypoglycemia and new confusion are more than mild dehydration.",
+    "o2": "Confusion with falling blood pressure and glucose is physical, not anxiety.",
+    "o3": "Correct. Infection and missed steroid doses can cause adrenal crisis, with falling blood pressure, hypoglycemia and altered mental status. It is an emergency and is reported to the provider immediately.",
+    "o4": "The client has missed the tablets, not taken too much."
+   },
+   "teaching_point": "Adrenal insufficiency plus illness and missed doses: watch for adrenal crisis.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 21.5 Adrenal Disorders",
+     "detail": "Adrenal crisis (abrupt stopping of steroid therapy, infection or trauma; nausea, vomiting, abdominal pain, hypotension and altered mental status; hyponatremia, hyperkalemia and hypoglycemia; IV fluids, dextrose and hydrocortisone; report to the provider immediately; alert bracelet and emergency hydrocortisone teaching; more glucocorticoid in high stress)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/21-5-adrenal-disorders"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "BP",
+          "Pulse",
+          "Glucose",
+          "Mental status"
+         ],
+         "rows": [
+          [
+           "0900",
+           "118/76 mm Hg",
+           "92/min",
+           "96 mg/dL",
+           "Alert"
+          ],
+          [
+           "1300",
+           "96/60 mm Hg",
+           "112/min",
+           "72 mg/dL",
+           "Tired"
+          ],
+          [
+           "1700",
+           "80/44 mm Hg",
+           "126/min",
+           "58 mg/dL",
+           "Confused"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0121",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fracture: neurovascular checks over a shift",
+   "subtopic": "",
+   "body_system": "musculoskeletal",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client with a fractured tibia has neurovascular checks every 2 hours. Review the record. For each finding at 1600, specify whether it is expected or needs immediate follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Weak pedal pulse"
+     },
+     {
+      "id": "r2",
+      "text": "Numbness and pins and needles"
+     },
+     {
+      "id": "r3",
+      "text": "Swelling with taut skin"
+     },
+     {
+      "id": "r4",
+      "text": "Toes pink"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Needs immediate follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c2",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "A pulse that weakens, sensation that changes to numbness, harder toe movement and taut swollen skin over a shift point to compartment syndrome. The provider must be alerted immediately because the limb is at risk of necrosis.",
+   "rationale_by_option": {
+    "r1": "Needs immediate follow-up. Diminished distal pulses are a sign of compartment syndrome.",
+    "r2": "Needs immediate follow-up. Numbness or a pins and needles feeling is a sign of compartment syndrome.",
+    "r3": "Needs immediate follow-up. Swelling and taut skin are signs of compartment syndrome.",
+    "r4": "Expected. A pale, blue or purple tone would indicate compromised blood flow; pink is the expected color."
+   },
+   "teaching_point": "Weakening pulse, numbness and taut skin: alert the provider now.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 13.3 Bone Fractures",
+     "detail": "Neurovascular checks for the 5 Ps; compartment syndrome (diminished distal pulses, swelling and taut skin, numbness or tingling, difficulty moving; alert the provider immediately; fasciotomy); fat embolism (most often 24 to 72 hours after a long-bone fracture; shortness of breath, chest pain or neurological changes; notify the provider, rapid response, oxygen)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/13-3-bone-fractures"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Neurovascular Checks",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Pain",
+          "Pedal pulse",
+          "Color",
+          "Sensation",
+          "Toe movement",
+          "Leg"
+         ],
+         "rows": [
+          [
+           "1200",
+           "4/10",
+           "Strong",
+           "Pink",
+           "Normal",
+           "Full",
+           "Mild swelling"
+          ],
+          [
+           "1400",
+           "6/10",
+           "Present",
+           "Pink",
+           "Tingling",
+           "Full",
+           "Swollen"
+          ],
+          [
+           "1600",
+           "6/10",
+           "Weak",
+           "Pink",
+           "Numb, pins and needles",
+           "Difficult",
+           "Swollen, taut skin"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0122",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fat embolism after femur fracture",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client is in skeletal traction for a fractured femur. Review the nurses' notes. Which finding should the nurse act on first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "New confusion with dyspnea"
+     },
+     {
+      "id": "o2",
+      "text": "Pain controlled on the first evening"
+     },
+     {
+      "id": "o3",
+      "text": "Asking for water during the night"
+     },
+     {
+      "id": "o4",
+      "text": "Strong pedal pulses"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Fat emboli are a risk in the days after a long-bone fracture such as the femur. New confusion with shortness of breath and a falling oxygen saturation is acted on first.",
+   "rationale_by_option": {
+    "o1": "Correct. Neurological changes and shortness of breath after a long-bone fracture are signs of fat embolism. The nurse notifies the provider, calls a rapid response team if indicated and applies oxygen.",
+    "o2": "Controlled pain is an expected finding.",
+    "o3": "Thirst at night is not urgent.",
+    "o4": "Strong pulses are an expected finding."
+   },
+   "teaching_point": "Long-bone fracture plus new confusion and dyspnea: act now.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 13.3 Bone Fractures",
+     "detail": "Neurovascular checks for the 5 Ps; compartment syndrome (diminished distal pulses, swelling and taut skin, numbness or tingling, difficulty moving; alert the provider immediately; fasciotomy); fat embolism (most often 24 to 72 hours after a long-bone fracture; shortness of breath, chest pain or neurological changes; notify the provider, rapid response, oxygen)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/13-3-bone-fractures"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "2000",
+        "text": "Day 1. Pain controlled. Alert and oriented. Breathing unlabored, SpO2 97%."
+       },
+       {
+        "time": "0200",
+        "text": "Day 2. Sleeping, wakes easily. SpO2 96%. Asks for water."
+       },
+       {
+        "time": "0600",
+        "text": "Day 2. Restless and does not know where they are. Short of breath, SpO2 87%. Pedal pulses strong."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0123",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Transfusion reaction: actions",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A client is receiving a unit of packed red blood cells. Review the record. Which actions should the nurse take now?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Stop the transfusion"
+     },
+     {
+      "id": "o2",
+      "text": "Discard the blood bag"
+     },
+     {
+      "id": "o3",
+      "text": "Send the blood bag and tubing to the blood bank"
+     },
+     {
+      "id": "o4",
+      "text": "Notify the provider"
+     },
+     {
+      "id": "o5",
+      "text": "Restart the transfusion at a slower rate"
+     },
+     {
+      "id": "o6",
+      "text": "Prime new tubing with normal saline to keep the vein open"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Fever, tachycardia, falling blood pressure, back pain and dark urine early in a transfusion point to an acute hemolytic reaction. The nurse stops it, keeps the vein open with normal saline through new tubing, notifies the provider, stays with the client and sends the bag and tubing to the blood bank.",
+   "rationale_by_option": {
+    "o1": "Correct. The first action for a reaction is to stop the transfusion.",
+    "o2": "The bag is sent for testing, not thrown away.",
+    "o3": "Correct. The used blood bag and IV tubing are sent to the blood bank for testing.",
+    "o4": "Correct. The nurse notifies the provider.",
+    "o5": "The transfusion is not restarted after these signs.",
+    "o6": "Correct. New IV tubing primed with normal saline keeps the vein open."
+   },
+   "teaching_point": "Reaction during blood: stop, new saline tubing, notify, send the bag back.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 16.7 Blood Products and Transfusion Principles",
+     "detail": "Transfusion reactions (acute hemolytic from ABO mismatch with low back pain, fever, hypotension, shock and dark urine; febrile; allergic; TACO with shortness of breath and coarse lung sounds; TRALI); nursing actions (stop the transfusion, new tubing primed with normal saline to keep the vein open, notify the provider, stay with the client, blood and urine specimens, return the bag and tubing to the blood bank); two-nurse verification; assessments early in the transfusion",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/16-7-blood-products-and-transfusion-principles"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Temp",
+          "Pulse",
+          "BP"
+         ],
+         "rows": [
+          [
+           "1000",
+           "36.9 C",
+           "82/min",
+           "126/78 mm Hg"
+          ],
+          [
+           "1005",
+           "37.4 C",
+           "96/min",
+           "118/72 mm Hg"
+          ],
+          [
+           "1012",
+           "38.3 C",
+           "114/min",
+           "96/58 mm Hg"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "1012",
+        "text": "Client reports low back pain and chills. Urine in the bag is dark."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0124",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Circulatory overload during transfusion",
+   "subtopic": "",
+   "body_system": "cardiovascular",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "An older client with heart failure is receiving a second unit of packed red blood cells. Review the record. Which complication is most likely?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Fluid overload (TACO)"
+     },
+     {
+      "id": "o2",
+      "text": "Febrile reaction"
+     },
+     {
+      "id": "o3",
+      "text": "Acute hemolytic reaction"
+     },
+     {
+      "id": "o4",
+      "text": "Allergic reaction"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Rising blood pressure and breathing rate, falling oxygen saturation and coarse crackles during a second unit in a client with heart failure point to transfusion-associated circulatory overload.",
+   "rationale_by_option": {
+    "o1": "Correct. Circulatory overload happens when fluid volume exceeds what the client can handle, with shortness of breath and coarse lung sounds. Clients with heart failure may receive a diuretic such as furosemide.",
+    "o2": "A febrile reaction is a rise in temperature.",
+    "o3": "An acute hemolytic reaction causes low blood pressure, fever and back pain.",
+    "o4": "An allergic reaction causes itching and hives."
+   },
+   "teaching_point": "Heart failure plus blood: rising BP, crackles and dyspnea mean overload.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 16.7 Blood Products and Transfusion Principles",
+     "detail": "Transfusion reactions (acute hemolytic from ABO mismatch with low back pain, fever, hypotension, shock and dark urine; febrile; allergic; TACO with shortness of breath and coarse lung sounds; TRALI); nursing actions (stop the transfusion, new tubing primed with normal saline to keep the vein open, notify the provider, stay with the client, blood and urine specimens, return the bag and tubing to the blood bank); two-nurse verification; assessments early in the transfusion",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/16-7-blood-products-and-transfusion-principles"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "BP",
+          "Pulse",
+          "Resp",
+          "SpO2",
+          "Lungs"
+         ],
+         "rows": [
+          [
+           "1300",
+           "134/78 mm Hg",
+           "84/min",
+           "18/min",
+           "96%",
+           "Clear"
+          ],
+          [
+           "1400",
+           "150/88 mm Hg",
+           "96/min",
+           "24/min",
+           "93%",
+           "Crackles at bases"
+          ],
+          [
+           "1500",
+           "162/94 mm Hg",
+           "104/min",
+           "30/min",
+           "89%",
+           "Coarse crackles"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0125",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Pulmonary embolism after surgery",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A client had hip surgery 3 days ago. Review the record. Which findings support a pulmonary embolism?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Blood-streaked sputum"
+     },
+     {
+      "id": "o2",
+      "text": "Temperature unchanged"
+     },
+     {
+      "id": "o3",
+      "text": "New tachycardia"
+     },
+     {
+      "id": "o4",
+      "text": "Sudden shortness of breath"
+     },
+     {
+      "id": "o5",
+      "text": "Chest pain sharper with inhalation"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "After surgery, a swollen, warm calf followed by sudden dyspnea, pleuritic chest pain, bloody sputum, tachycardia and anxiety supports a pulmonary embolism. The nurse gives supplemental oxygen and raises the head of the bed to high Fowler position.",
+   "rationale_by_option": {
+    "o1": "Correct. A cough with possible bloody sputum is a symptom of pulmonary embolism.",
+    "o2": "An unchanged temperature does not support the diagnosis.",
+    "o3": "Correct. Tachycardia is a symptom of pulmonary embolism.",
+    "o4": "Correct. Sudden shortness of breath is a symptom of pulmonary embolism.",
+    "o5": "Correct. Chest pain that is sharper with inhalation is a symptom of pulmonary embolism."
+   },
+   "teaching_point": "Sudden dyspnea, pleuritic pain and tachycardia after surgery: think PE.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 16.6 Thrombotic Disorder",
+     "detail": "DVT signs (pain, swelling, warmth and redness of one leg); pulmonary embolism signs (sudden shortness of breath, anxiety, chest pain sharper with inhalation, tachycardia, cough with possible bloody sputum); supplemental oxygen and high Fowler position; avoid massaging the leg; CT pulmonary angiography; blood thinners first-line",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/16-6-thrombotic-disorder"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Pulse",
+          "Resp",
+          "SpO2",
+          "Temp"
+         ],
+         "rows": [
+          [
+           "0800",
+           "82/min",
+           "16/min",
+           "97%",
+           "37.0 C"
+          ],
+          [
+           "0900",
+           "86/min",
+           "18/min",
+           "96%",
+           "37.0 C"
+          ],
+          [
+           "1000",
+           "120/min",
+           "28/min",
+           "90%",
+           "37.1 C"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "1000",
+        "text": "Sudden shortness of breath. Sharp chest pain when breathing in. Coughed up blood-streaked sputum. Very anxious. Left calf swollen and warm."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0126",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neutropenia: counts and fever",
+   "subtopic": "",
+   "body_system": "hematologic_immune",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client is receiving chemotherapy. Review the record. For each finding on day 10, specify whether it needs follow-up or needs no action.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Temperature now elevated"
+     },
+     {
+      "id": "r2",
+      "text": "Neutrophil count still falling"
+     },
+     {
+      "id": "r3",
+      "text": "New mouth ulcers and sore throat"
+     },
+     {
+      "id": "r4",
+      "text": "Visitors masking and cleaning hands"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Needs follow-up"
+     },
+     {
+      "id": "c2",
+      "text": "Needs no action"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "A falling neutrophil count followed by fever, sore throat and mouth ulcers signals infection in a client with neutropenia. Masks and hand hygiene by visitors are expected precautions.",
+   "rationale_by_option": {
+    "r1": "Needs follow-up. Fever is a sign of infection.",
+    "r2": "Needs follow-up. The nurse monitors neutrophil counts for trends and notifies the provider of a decline.",
+    "r3": "Needs follow-up. Sore throat and mouth ulcers are signs of infection.",
+    "r4": "Needs no action. Masks for visitors and meticulous hand hygiene are expected neutropenic precautions."
+   },
+   "teaching_point": "Neutropenia: report a falling count and any fever or sore throat.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 16.5 Neutropenia",
+     "detail": "Signs of infection (fever, sore throat, mouth ulcers); monitoring temperature and neutrophil counts and notifying the provider of decline; private room; neutropenic precautions; meticulous hand hygiene; no fresh flowers, fresh fruit or uncooked meats; masks for staff and visitors; antibiotics as prescribed",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/16-5-neutropenia"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Daily Record",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Day",
+          "Temp",
+          "Neutrophils",
+          "Mouth"
+         ],
+         "rows": [
+          [
+           "Day 1",
+           "36.8 C",
+           "Normal",
+           "Moist, intact"
+          ],
+          [
+           "Day 7",
+           "37.1 C",
+           "Low",
+           "Moist, intact"
+          ],
+          [
+           "Day 10",
+           "38.6 C",
+           "Very low",
+           "New ulcers"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "1100",
+        "text": "Day 10. Client says throat is sore. Visitors wear masks and clean their hands at the door."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0127",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Magnesium sulfate: hourly checks",
+   "subtopic": "",
+   "body_system": "reproductive",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": true,
+   "stem": "A client with preeclampsia is receiving IV magnesium sulfate. Review the hourly checks. For each finding at 1300, specify whether it is a sign of magnesium toxicity.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Absent patellar reflex"
+     },
+     {
+      "id": "r2",
+      "text": "Respirations of 11/min"
+     },
+     {
+      "id": "r3",
+      "text": "Hard to rouse"
+     },
+     {
+      "id": "r4",
+      "text": "Blood pressure of 148/94 mm Hg"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sign of magnesium toxicity"
+     },
+     {
+      "id": "c2",
+      "text": "Not a sign of magnesium toxicity"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Reflexes that fade to absent, slowing respirations and deepening drowsiness are signs of magnesium toxicity. Further doses are held and IV calcium gluconate is kept readily available.",
+   "rationale_by_option": {
+    "r1": "Sign of magnesium toxicity. Disappearance of the patellar reflex signals the onset of magnesium intoxication.",
+    "r2": "Sign of magnesium toxicity. Respirations should be at least 16 breaths/minute before each dose.",
+    "r3": "Sign of magnesium toxicity. Magnesium can cause central nervous system depression.",
+    "r4": "Not a sign of magnesium toxicity. The blood pressure is from preeclampsia; magnesium is given to prevent seizures."
+   },
+   "teaching_point": "Magnesium: falling reflexes, respirations and alertness mean toxicity.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Health Promotion (WisTech Open; the page shows no date), section 19.5 High Blood Pressure Disorders of Pregnancy",
+     "detail": "Magnesium sulfate to prevent or control seizures in preeclampsia; toxicity (loss of deep tendon reflexes, respiratory paralysis, altered cardiac conduction); respirations of at least 16 breaths/minute and a patellar reflex before each dose, holding further doses if the reflex is absent; urine output of at least 30 mL/hour; IV calcium gluconate readily available as the antidote; severe headache, blurred vision and epigastric pain as signs of preeclampsia",
+     "url": "https://wtcs.pressbooks.pub/healthpromo/chapter/19-5-high-blood-pressure-disorders-of-pregnancy/"
+    },
+    {
+     "source": "DailyMed, magnesium sulfate in water for injection label (WG Critical Care, LLC; revised June 2026)",
+     "detail": "Prevention and control of seizures in preeclampsia and eclampsia; disappearance of the patellar reflex as a sign of the onset of magnesium intoxication; respiratory depression; safe dosage shown by a present patellar reflex and respirations of approximately 16 breaths or more per minute; an injectable calcium salt immediately available; caution in renal impairment",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=752f55bb-c4ca-4545-94b3-3deea66888d4"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "16 breaths",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:magnesium sulfate"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Hourly Checks",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "BP",
+          "Resp",
+          "Patellar reflex",
+          "Level of consciousness"
+         ],
+         "rows": [
+          [
+           "1100",
+           "152/98 mm Hg",
+           "18/min",
+           "2+",
+           "Alert"
+          ],
+          [
+           "1200",
+           "150/96 mm Hg",
+           "15/min",
+           "1+",
+           "Drowsy"
+          ],
+          [
+           "1300",
+           "148/94 mm Hg",
+           "11/min",
+           "Absent",
+           "Hard to rouse"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0128",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Digoxin: toxicity at home",
+   "subtopic": "",
+   "body_system": "cardiovascular",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": true,
+   "stem": "A home health nurse visits an older client who takes digoxin and furosemide. Review the visit notes. Which trends suggest digoxin toxicity?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Regular pulse of 74/min on Monday"
+     },
+     {
+      "id": "o2",
+      "text": "Falling potassium"
+     },
+     {
+      "id": "o3",
+      "text": "Slowing, irregular pulse"
+     },
+     {
+      "id": "o4",
+      "text": "Loss of appetite with nausea and vomiting"
+     },
+     {
+      "id": "o5",
+      "text": "Yellow-green color vision"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "A pulse that slows and becomes irregular, nausea and vomiting, yellow-green vision and a falling potassium on a diuretic point to digoxin toxicity. The serum digoxin level is checked, and the client is placed on a cardiac monitor.",
+   "rationale_by_option": {
+    "o1": "A regular pulse of 74/min on Monday was the baseline.",
+    "o2": "Correct. Hypokalemia predisposes to digoxin toxicity.",
+    "o3": "Correct. Cardiac arrhythmias are a sign of digoxin toxicity.",
+    "o4": "Correct. Anorexia, nausea and vomiting are signs of digoxin toxicity.",
+    "o5": "Correct. Visual changes, such as color vision with a yellow-green tint, are signs of digoxin toxicity."
+   },
+   "teaching_point": "Digoxin plus a diuretic: slowing pulse, nausea, yellow vision, low K.",
+   "references": [
+    {
+     "source": "DailyMed, digoxin tablets label (Hikma Pharmaceuticals USA; repackaged by Major Pharmaceuticals; revised June 2024)",
+     "detail": "Signs of toxicity (anorexia, nausea, vomiting, visual changes, cardiac arrhythmias); hypokalemia, hypomagnesemia, hypercalcemia, renal impairment and advanced age predispose to toxicity; toxicity usually with levels greater than 2 ng/mL; check the serum digoxin level when toxicity is suspected; stop digoxin and place the client on a cardiac monitor; correct hypokalemia; Digoxin Immune Fab for symptomatic arrhythmias; amiodarone and verapamil raise digoxin levels; teaching to report nausea, vomiting, confusion, weakness or visual disturbances",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48cad559-c17b-4d41-a154-e664e958c1c0"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:digoxin"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Visit Notes",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Visit",
+          "Apical pulse",
+          "Appetite",
+          "Vision",
+          "Potassium"
+         ],
+         "rows": [
+          [
+           "Monday",
+           "74/min, regular",
+           "Good",
+           "No change",
+           "4.2 mEq/L"
+          ],
+          [
+           "Wednesday",
+           "62/min, regular",
+           "Poor, nauseated",
+           "No change",
+           "3.6 mEq/L"
+          ],
+          [
+           "Friday",
+           "50/min, irregular",
+           "Not eating, vomited",
+           "Sees a yellow-green tint",
+           "3.2 mEq/L"
+          ]
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0129",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neuroleptic malignant syndrome: developing",
+   "subtopic": "",
+   "body_system": "mental_health",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": true,
+   "stem": "A client started an antipsychotic 4 days ago. Review the record. Which condition is most likely developing?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Acute dystonic reaction"
+     },
+     {
+      "id": "o2",
+      "text": "Anticholinergic side effects of the drug"
+     },
+     {
+      "id": "o3",
+      "text": "Tardive dyskinesia"
+     },
+     {
+      "id": "o4",
+      "text": "Neuroleptic malignant syndrome"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A rising temperature with severe rigidity, confusion, agitation and elevated creatine phosphokinase days after starting an antipsychotic points to neuroleptic malignant syndrome. The drug is stopped, and care includes hydration, cooling and close monitoring.",
+   "rationale_by_option": {
+    "o1": "Acute dystonia is involuntary muscle contraction without a rising fever.",
+    "o2": "Anticholinergic effects are dry mouth, constipation, blurred vision and urinary retention.",
+    "o3": "Tardive dyskinesia develops over time and does not cause fever.",
+    "o4": "Correct. Increased temperature, severe muscular rigidity, confusion, agitation and elevated creatine phosphokinase are signs of neuroleptic malignant syndrome. The antipsychotic is stopped immediately."
+   },
+   "teaching_point": "New antipsychotic plus rising fever and rigidity: think NMS.",
+   "references": [
+    {
+     "source": "Open RN, Nursing: Mental Health and Community Concepts, 2nd edition (WisTech Open; copyright 2025), section 6.6 Antipsychotics",
+     "detail": "Neuroleptic malignant syndrome (increased temperature, severe muscle rigidity, confusion, agitation, elevated creatine phosphokinase, myoglobinuria, acute renal failure; stop the antipsychotic immediately; dantrolene and bromocriptine; hydration, cooling and close monitoring of vital signs and electrolytes); acute dystonia; clozapine agranulocytosis (ANC monitoring; report fever or sore throat immediately)",
+     "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "Temp",
+          "Pulse",
+          "BP"
+         ],
+         "rows": [
+          [
+           "Day 3 0800",
+           "37.4 C",
+           "88/min",
+           "128/80 mm Hg"
+          ],
+          [
+           "Day 4 0800",
+           "38.6 C",
+           "108/min",
+           "146/90 mm Hg"
+          ],
+          [
+           "Day 4 1600",
+           "39.8 C",
+           "122/min",
+           "158/96 mm Hg"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "1600",
+        "text": "Day 4. Muscles very stiff, confused and agitated. Creatine phosphokinase elevated."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "item_id": "RN-NGN-0130",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Tension pneumothorax after chest trauma",
+   "subtopic": "",
+   "body_system": "respiratory",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": true,
+   "stem": "A client was brought in after a car crash with chest injuries. Review the record. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The findings are most consistent with {s1}, and the nurse should anticipate {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "tension pneumothorax"
+      },
+      {
+       "id": "a2",
+       "text": "pulmonary embolism"
+      },
+      {
+       "id": "a3",
+       "text": "pneumonia"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "immediate needle decompression"
+      },
+      {
+       "id": "b2",
+       "text": "a chest x-ray tomorrow"
+      },
+      {
+       "id": "b3",
+       "text": "oral antibiotics"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Falling blood pressure and oxygen saturation, rising pulse and breathing, absent breath sounds on one side, tracheal deviation and cyanosis after chest trauma point to tension pneumothorax, which needs immediate needle decompression.",
+   "rationale_by_option": {
+    "a1": "Correct. Absent breath sounds on one side, subcutaneous emphysema, low blood pressure, cyanosis and tracheal deviation fit tension pneumothorax.",
+    "a2": "A pulmonary embolism does not shift the trachea or cause absent breath sounds on one side.",
+    "a3": "Pneumonia does not cause this rapid collapse with tracheal deviation.",
+    "b1": "Correct. Tension pneumothorax is treated with immediate needle decompression.",
+    "b2": "Waiting risks decompensation and death.",
+    "b3": "Antibiotics do not relieve the trapped air."
+   },
+   "teaching_point": "Trauma plus tracheal shift, absent sounds and falling BP: needle decompression.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 11.6 Disorders of the Lower Respiratory System: Pneumothorax",
+     "detail": "Pneumothorax signs (sudden dyspnea, chest pain worse with movement, fast breathing, low oxygen saturation, fast heart rate, unequal chest expansion, decreased or absent breath sounds, subcutaneous emphysema); tension pneumothorax (low blood pressure, cyanosis, tracheal deviation; immediate needle decompression); three-sided occlusive dressing for an open chest wound",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/11-6-disorders-of-the-lower-respiratory-system-pneumothorax"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ],
+   "exhibit": {
+    "tabs": [
+     {
+      "tab": "Vital Signs",
+      "version": 1,
+      "entries": [
+       {
+        "table": {
+         "columns": [
+          "Time",
+          "BP",
+          "Pulse",
+          "Resp",
+          "SpO2"
+         ],
+         "rows": [
+          [
+           "1400",
+           "128/80 mm Hg",
+           "104/min",
+           "24/min",
+           "94%"
+          ],
+          [
+           "1415",
+           "104/66 mm Hg",
+           "124/min",
+           "32/min",
+           "88%"
+          ],
+          [
+           "1430",
+           "82/50 mm Hg",
+           "140/min",
+           "38/min",
+           "80%"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "tab": "Nurses' Notes",
+      "version": 1,
+      "entries": [
+       {
+        "time": "1430",
+        "text": "Absent breath sounds on the left. Trachea shifted to the right. Lips cyanotic. Crackling under the skin of the chest."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
