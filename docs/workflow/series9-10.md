@@ -59,8 +59,13 @@ prefixes:
 - Series 9: `incoming/S9_Batch_N.csv` on `s9-batch-N`, Line `Series 9`, IDs
   `S9-001` onward. Series 10: `incoming/S10_Batch_N.csv` on `s10-batch-N`,
   Line `Series 10`, IDs `S10-001` onward. Batch N matches the file name;
-  Section `F1`-`F4` of that exam. One ID sequence per exam across all its
-  functions, continuing merged and pending work.
+  Section `F1`-`F4` of that exam.
+- ID blocks (#1684-#1692, like PTCB): batch N owns IDs `(N-1)01` to `N00` of
+  its exam (S9 batch 2 starts at `S9-101`, S10 batch 4 at `S10-301`), whatever
+  the bank or other open batches hold. A batch holds at most 100 rows and
+  starts at the first ID of its block with no gaps. Batches are built off main
+  in parallel and merge in any order; the validator (`id_block` in
+  `scripts/banks.py`) checks each one against its own block.
 - The file name decides the bank (`scripts/banks.py`): one file never mixes
   the two exams. The master plan first proposed a shared `S910_` prefix; setup
   split it because one file prefix maps to one bank everywhere in the pipeline.

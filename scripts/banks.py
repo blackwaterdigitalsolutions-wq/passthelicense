@@ -148,11 +148,13 @@ EXAMS['S9'] = {
     'name': 'Series 9', 'state_bank': None, 'general_bank': 'S9_Bank.csv',
     'lines': {'Series 9': 'S9'}, 'general_id': re.compile(r'^(S9)-(\d{3})$'),
     'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2', 'F3', 'F4'),
+    'id_block': 100,  # validate_wave: batch N owns S9-(N-1)01 to S9-N00, so batches merge in any order
 }
 EXAMS['S10'] = {
     'name': 'Series 10', 'state_bank': None, 'general_bank': 'S10_Bank.csv',
     'lines': {'Series 10': 'S10'}, 'general_id': re.compile(r'^(S10)-(\d{3})$'),
     'headers': SECURITIES_HEADERS, 'sections': ('F1', 'F2', 'F3', 'F4'),
+    'id_block': 100,  # validate_wave: batch N owns S10-(N-1)01 to S10-N00, so batches merge in any order
 }
 DEFAULT_EXAM = 'LH'
 EXAMS['NASAA'] = {
