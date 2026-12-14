@@ -1,0 +1,5342 @@
+{
+ "items": [
+  {
+   "item_id": "RN-0901",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Septic shock",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A 54-year-old client is in septic shock. Which initial mean arterial pressure (MAP) target does the 2026 Surviving Sepsis Campaign guideline recommend?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "55 mm Hg"
+     },
+     {
+      "id": "o2",
+      "text": "75 mm Hg"
+     },
+     {
+      "id": "o3",
+      "text": "85 mm Hg"
+     },
+     {
+      "id": "o4",
+      "text": "65 mm Hg"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For adults with septic shock, the 2026 guideline recommends an initial MAP target of 65 mm Hg.",
+   "rationale_by_option": {
+    "o1": "This is below the recommended initial target of 65 mm Hg.",
+    "o2": "The guideline recommends 65 mm Hg.",
+    "o3": "The guideline recommends 65 mm Hg.",
+    "o4": "Correct. For adults with septic shock, the guideline recommends an initial MAP target of 65 mm Hg."
+   },
+   "teaching_point": "Septic shock: initial MAP target 65 mm Hg.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page published 03/23/2026)",
+     "detail": "Recommendations on initial resuscitation (at least 30 mL/kg IV crystalloid in the first 3 hr; balanced crystalloids), MAP targets (65 mm Hg; 60-65 mm Hg at 65 years or older), blood cultures before antimicrobials, antimicrobial timing, lactate and norepinephrine as first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "65 mm Hg",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-0902",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Septic shock",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A 78-year-old client is in septic shock. The nurse reviews the 2026 Surviving Sepsis Campaign guideline.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "For adults with septic shock who are {s1}, the guideline suggests an initial MAP range of {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "65 years old or older"
+      },
+      {
+       "id": "a2",
+       "text": "80 years old or older"
+      },
+      {
+       "id": "a3",
+       "text": "50 years old or older"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "60-65 mm Hg"
+      },
+      {
+       "id": "b2",
+       "text": "70-75 mm Hg"
+      },
+      {
+       "id": "b3",
+       "text": "80-85 mm Hg"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "For adults with septic shock 65 years old or older, the guideline suggests an initial MAP range of 60-65 mm Hg. For other adults with septic shock, it recommends an initial MAP target of 65 mm Hg.",
+   "rationale_by_option": {
+    "a1": "Correct. The suggestion applies to adults with septic shock 65 years old or older.",
+    "a2": "The guideline's age cutoff for this suggestion is 65 years.",
+    "a3": "The guideline's age cutoff for this suggestion is 65 years.",
+    "b1": "Correct. The guideline suggests an initial MAP range of 60-65 mm Hg for this group.",
+    "b2": "The guideline suggests 60-65 mm Hg.",
+    "b3": "The guideline suggests 60-65 mm Hg."
+   },
+   "teaching_point": "Septic shock at 65 or older: MAP 60-65 mm Hg.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page published 03/23/2026)",
+     "detail": "Recommendations on initial resuscitation (at least 30 mL/kg IV crystalloid in the first 3 hr; balanced crystalloids), MAP targets (65 mm Hg; 60-65 mm Hg at 65 years or older), blood cultures before antimicrobials, antimicrobial timing, lactate and norepinephrine as first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "65 years",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "60-65 mm Hg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "65 or older",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-0903",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Initial resuscitation",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "A client who weighs 70 kg has sepsis-induced hypoperfusion. Using the 2026 Surviving Sepsis Campaign suggestion for initial IV crystalloid, what is the minimum volume the client should receive in the first 3 hours? Round to the nearest whole number.",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "mL",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 2100,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "The guideline suggests at least 30 mL/kg of IV crystalloid in the first 3 hr for adults with sepsis-induced hypoperfusion or septic shock. 30 mL/kg x 70 kg = 2100 mL.",
+   "rationale_by_option": {},
+   "teaching_point": "At least 30 mL/kg of crystalloid in the first 3 hours.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page published 03/23/2026)",
+     "detail": "Recommendations on initial resuscitation (at least 30 mL/kg IV crystalloid in the first 3 hr; balanced crystalloids), MAP targets (65 mm Hg; 60-65 mm Hg at 65 years or older), blood cultures before antimicrobials, antimicrobial timing, lactate and norepinephrine as first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "30 mL/kg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3 hr",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "2100 mL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-0904",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Initial resuscitation",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with probable sepsis has prescriptions for blood cultures and an IV antimicrobial. The antimicrobial is ready now. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Hold the antimicrobial until the culture results return."
+     },
+     {
+      "id": "o2",
+      "text": "Draw the blood cultures, then give the antimicrobial now."
+     },
+     {
+      "id": "o3",
+      "text": "Skip the blood cultures because treatment is already started."
+     },
+     {
+      "id": "o4",
+      "text": "Give the antimicrobial now and draw cultures tomorrow."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The guideline recommends collecting blood cultures as soon as possible and ideally before antimicrobial therapy. For probable or definite sepsis, antimicrobial therapy is given immediately, ideally within 1 hr of recognition.",
+   "rationale_by_option": {
+    "o1": "Antimicrobials are given immediately, ideally within 1 hr of recognition; waiting for results delays them.",
+    "o2": "Correct. Blood cultures are collected as soon as possible and ideally before antimicrobial therapy, which is given immediately.",
+    "o3": "Blood cultures are still collected, ideally before the antimicrobial.",
+    "o4": "Cultures are collected as soon as possible and ideally before the antimicrobial, not a day later."
+   },
+   "teaching_point": "Cultures first if they cause no delay, then antimicrobials right away.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page published 03/23/2026)",
+     "detail": "Recommendations on initial resuscitation (at least 30 mL/kg IV crystalloid in the first 3 hr; balanced crystalloids), MAP targets (65 mm Hg; 60-65 mm Hg at 65 years or older), blood cultures before antimicrobials, antimicrobial timing, lactate and norepinephrine as first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 hr",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-0905",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Septic shock",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client in septic shock needs a vasopressor. Which drug should the nurse expect as first-line under the 2026 guideline?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Norepinephrine"
+     },
+     {
+      "id": "o2",
+      "text": "Dopamine"
+     },
+     {
+      "id": "o3",
+      "text": "Dopamine or epinephrine"
+     },
+     {
+      "id": "o4",
+      "text": "Selepressin"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For adults with septic shock, the guideline recommends norepinephrine as the first-line agent over dopamine, epinephrine or selepressin.",
+   "rationale_by_option": {
+    "o1": "Correct. The guideline recommends norepinephrine as the first-line agent for adults with septic shock.",
+    "o2": "The guideline recommends norepinephrine over dopamine as the first-line agent.",
+    "o3": "The guideline recommends norepinephrine over dopamine and epinephrine as the first-line agent.",
+    "o4": "The guideline recommends norepinephrine over selepressin as the first-line agent."
+   },
+   "teaching_point": "Septic shock: norepinephrine first.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page published 03/23/2026)",
+     "detail": "Recommendations on initial resuscitation (at least 30 mL/kg IV crystalloid in the first 3 hr; balanced crystalloids), MAP targets (65 mm Hg; 60-65 mm Hg at 65 years or older), blood cultures before antimicrobials, antimicrobial timing, lactate and norepinephrine as first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-0906",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Antimicrobial timing",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each adult client, select the antimicrobial timing the 2026 Surviving Sepsis Campaign guideline calls for.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Definite septic shock"
+     },
+     {
+      "id": "r2",
+      "text": "Probable sepsis without shock"
+     },
+     {
+      "id": "r3",
+      "text": "Possible sepsis without shock"
+     },
+     {
+      "id": "r4",
+      "text": "Possible septic shock"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Immediately, ideally within 1 hour of recognition"
+     },
+     {
+      "id": "c2",
+      "text": "Rapid investigation first; within 3 hours if concern for infection persists"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Antimicrobials are given immediately, ideally within 1 hr of recognition, for possible, probable or definite septic shock and for probable or definite sepsis without shock. For possible sepsis without shock, the guideline suggests a time-limited course of rapid investigation and, if concern for infection persists, antimicrobials within 3 hours from when sepsis was first suspected.",
+   "rationale_by_option": {
+    "r1": "Immediately, ideally within 1 hr: this applies to possible, probable or definite septic shock.",
+    "r2": "Immediately, ideally within 1 hr: this applies to probable or definite sepsis without shock.",
+    "r3": "Rapid investigation first: for possible sepsis without shock, antimicrobials follow within 3 hours of suspicion if concern persists.",
+    "r4": "Immediately, ideally within 1 hr: this applies to possible, probable or definite septic shock."
+   },
+   "teaching_point": "Shock or probable sepsis: within 1 hour. Possible sepsis: investigate, then within 3 hours.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page published 03/23/2026)",
+     "detail": "Recommendations on initial resuscitation (at least 30 mL/kg IV crystalloid in the first 3 hr; balanced crystalloids), MAP targets (65 mm Hg; 60-65 mm Hg at 65 years or older), blood cultures before antimicrobials, antimicrobial timing, lactate and norepinephrine as first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 hr",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3 hours",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 hour",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-0907",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Initial resuscitation",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is caring for an adult with probable sepsis. Which actions match the 2026 Surviving Sepsis Campaign guideline?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Use 0.9% saline in preference to balanced crystalloids."
+     },
+     {
+      "id": "o2",
+      "text": "Plan dopamine as the first-line vasopressor if needed."
+     },
+     {
+      "id": "o3",
+      "text": "Give the prescribed antimicrobial immediately."
+     },
+     {
+      "id": "o4",
+      "text": "Collect blood cultures as soon as possible."
+     },
+     {
+      "id": "o5",
+      "text": "Measure blood lactate."
+     },
+     {
+      "id": "o6",
+      "text": "Use balanced crystalloids for initial fluids."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "For sepsis, the guideline suggests measuring blood lactate and using balanced crystalloids over 0.9% saline, recommends collecting blood cultures as soon as possible and ideally before antimicrobials, and recommends antimicrobials immediately for probable or definite sepsis. Norepinephrine is the first-line vasopressor.",
+   "rationale_by_option": {
+    "o1": "The guideline suggests balanced crystalloids over 0.9% saline.",
+    "o2": "The guideline recommends norepinephrine as the first-line vasopressor, over dopamine.",
+    "o3": "Correct. For probable sepsis, antimicrobials are given immediately, ideally within 1 hr of recognition.",
+    "o4": "Correct. Blood cultures are collected as soon as possible, ideally before antimicrobials.",
+    "o5": "Correct. The guideline suggests measuring blood lactate.",
+    "o6": "Correct. The guideline suggests balanced crystalloids over 0.9% saline."
+   },
+   "teaching_point": "Lactate, cultures, balanced crystalloids, early antimicrobials.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page published 03/23/2026)",
+     "detail": "Recommendations on initial resuscitation (at least 30 mL/kg IV crystalloid in the first 3 hr; balanced crystalloids), MAP targets (65 mm Hg; 60-65 mm Hg at 65 years or older), blood cultures before antimicrobials, antimicrobial timing, lactate and norepinephrine as first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "0.9%",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1 hr",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-0908",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Medical emergencies",
+   "subtopic": "Choking",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "An adult in the dining room is severely choking and cannot speak or cough. Under the 2025 AHA guidelines, how should the nurse start?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "With 2 breaths"
+     },
+     {
+      "id": "o2",
+      "text": "With 5 back blows"
+     },
+     {
+      "id": "o3",
+      "text": "With 5 abdominal thrusts"
+     },
+     {
+      "id": "o4",
+      "text": "With 5 chest compressions"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For adult and pediatric patients with severe foreign body airway obstruction, rescuers give alternating cycles of 5 back blows and 5 abdominal thrusts, starting with back blows.",
+   "rationale_by_option": {
+    "o1": "Severe choking in a responsive adult is treated with back blows and abdominal thrusts, starting with back blows.",
+    "o2": "Correct. Rescuers give alternating cycles of 5 back blows and 5 abdominal thrusts, starting with back blows.",
+    "o3": "The 2025 guidelines start with back blows, then alternate with abdominal thrusts.",
+    "o4": "Severe choking in a responsive adult is treated with back blows and abdominal thrusts."
+   },
+   "teaching_point": "Severe choking: 5 back blows, then 5 abdominal thrusts, repeat.",
+   "references": [
+    {
+     "source": "American Heart Association, 2025 AHA Guidelines for CPR and ECC: Top Things to Know (published October 22, 2025)",
+     "detail": "Severe foreign body airway obstruction in adults and children (alternating cycles of 5 back blows and 5 abdominal thrusts, starting with back blows); infant compressions (heel of one hand or two-thumb technique; two-finger technique eliminated); naloxone",
+     "url": "https://professional.heart.org/en/science-news/2025-aha-guidelines-for-cpr-and-ecc/top-things-to-know"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "5 back blows",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "5 abdominal thrusts",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "AHA2025"
+   ]
+  },
+  {
+   "item_id": "RN-0909",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Medical emergencies",
+   "subtopic": "Choking",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A nurse is reviewing the 2025 AHA steps for a severely choking 8-year-old child.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The nurse gives {s1}, then {s2}, and keeps alternating the two.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "5 back blows"
+      },
+      {
+       "id": "a2",
+       "text": "5 abdominal thrusts"
+      },
+      {
+       "id": "a3",
+       "text": "5 chest compressions"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "5 abdominal thrusts"
+      },
+      {
+       "id": "b2",
+       "text": "2 rescue breaths"
+      },
+      {
+       "id": "b3",
+       "text": "5 chest thrusts"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "For both adult and pediatric patients with severe foreign body airway obstruction, rescuers give alternating cycles of 5 back blows and 5 abdominal thrusts, starting with back blows. For infants, back blows alternate with chest thrusts.",
+   "rationale_by_option": {
+    "a1": "Correct. The cycles start with back blows.",
+    "a2": "Abdominal thrusts come second; the cycles start with back blows.",
+    "a3": "Severe choking in a responsive child is treated with back blows and abdominal thrusts.",
+    "b1": "Correct. Back blows alternate with abdominal thrusts for adults and children.",
+    "b2": "Rescue breaths are not part of the alternating cycle for a responsive choking child.",
+    "b3": "Chest thrusts alternate with back blows for infants; children receive abdominal thrusts."
+   },
+   "teaching_point": "Child or adult: back blows, then abdominal thrusts.",
+   "references": [
+    {
+     "source": "American Heart Association, 2025 AHA Guidelines for CPR and ECC: Top Things to Know (published October 22, 2025)",
+     "detail": "Severe foreign body airway obstruction in adults and children (alternating cycles of 5 back blows and 5 abdominal thrusts, starting with back blows); infant compressions (heel of one hand or two-thumb technique; two-finger technique eliminated); naloxone",
+     "url": "https://professional.heart.org/en/science-news/2025-aha-guidelines-for-cpr-and-ecc/top-things-to-know"
+    },
+    {
+     "source": "American Heart Association, 2025 Guidelines Updates: Infant CPR Anytime (KJ-2004, 4/26)",
+     "detail": "Infant choking (alternate 5 back blows and 5 chest thrusts until the object comes out or the infant becomes unresponsive; heel-of-1-hand chest thrusts); infant compressions (2 thumb-encircling hands or heel of 1 hand; 2-finger technique no longer recommended)",
+     "url": "https://cpr.heart.org/en/-/media/CPR-Files/Courses-and-Kits/CPR-Anytime/Infant-CPR-Anytime/KJ2004-2025-GL-Update-Infant-CPR-Anytime_260407_FINAL.pdf?sc_lang=en"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "5 back blows",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "5 abdominal thrusts",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "AHA2025"
+   ]
+  },
+  {
+   "item_id": "RN-0910",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Medical emergencies",
+   "subtopic": "Choking",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A responsive infant is severely choking. Which technique should the nurse use?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Two-finger chest compressions"
+     },
+     {
+      "id": "o2",
+      "text": "Back blows alternating with chest thrusts"
+     },
+     {
+      "id": "o3",
+      "text": "Abdominal thrusts alone, repeated until the object comes out"
+     },
+     {
+      "id": "o4",
+      "text": "Back blows alternating with abdominal thrusts"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For an infant who is severely choking, the rescuer alternates 5 back blows and 5 chest thrusts until the object comes out or the infant becomes unresponsive, using the heel of one hand for chest thrusts.",
+   "rationale_by_option": {
+    "o1": "The two-finger technique is no longer recommended, and a responsive choking infant receives back blows and chest thrusts.",
+    "o2": "Correct. For an infant who is severely choking, alternate between 5 back blows and 5 chest thrusts until the object comes out or the infant becomes unresponsive.",
+    "o3": "Infants receive back blows alternating with chest thrusts, not abdominal thrusts.",
+    "o4": "Abdominal thrusts are for adults and children; infants receive chest thrusts."
+   },
+   "teaching_point": "Choking infant: back blows and chest thrusts, never abdominal thrusts.",
+   "references": [
+    {
+     "source": "American Heart Association, 2025 Guidelines Updates: Infant CPR Anytime (KJ-2004, 4/26)",
+     "detail": "Infant choking (alternate 5 back blows and 5 chest thrusts until the object comes out or the infant becomes unresponsive; heel-of-1-hand chest thrusts); infant compressions (2 thumb-encircling hands or heel of 1 hand; 2-finger technique no longer recommended)",
+     "url": "https://cpr.heart.org/en/-/media/CPR-Files/Courses-and-Kits/CPR-Anytime/Infant-CPR-Anytime/KJ2004-2025-GL-Update-Infant-CPR-Anytime_260407_FINAL.pdf?sc_lang=en"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "5 back blows",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "5 chest thrusts",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "AHA2025"
+   ]
+  },
+  {
+   "item_id": "RN-0911",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Medical emergencies",
+   "subtopic": "Infant CPR",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is giving chest compressions to an infant. Which technique follows the 2025 AHA guidelines?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Two hands stacked on the chest, as for an adult"
+     },
+     {
+      "id": "o2",
+      "text": "Two fingers only"
+     },
+     {
+      "id": "o3",
+      "text": "The two-thumb technique"
+     },
+     {
+      "id": "o4",
+      "text": "One fingertip pressed below the nipple line"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For infants, compressions use either the heel of one hand or the two-thumb technique. The 2-finger technique may not provide adequate depth and is no longer recommended.",
+   "rationale_by_option": {
+    "o1": "Infant compressions use the two-thumb technique or the heel of one hand.",
+    "o2": "The two-finger technique may not give adequate depth and is no longer recommended.",
+    "o3": "Correct. Infant compressions use the two-thumb technique or the heel of one hand.",
+    "o4": "A single fingertip is not one of the recommended infant techniques."
+   },
+   "teaching_point": "Infant CPR: two thumbs encircling, or heel of one hand.",
+   "references": [
+    {
+     "source": "American Heart Association, 2025 Guidelines Updates: Infant CPR Anytime (KJ-2004, 4/26)",
+     "detail": "Infant choking (alternate 5 back blows and 5 chest thrusts until the object comes out or the infant becomes unresponsive; heel-of-1-hand chest thrusts); infant compressions (2 thumb-encircling hands or heel of 1 hand; 2-finger technique no longer recommended)",
+     "url": "https://cpr.heart.org/en/-/media/CPR-Files/Courses-and-Kits/CPR-Anytime/Infant-CPR-Anytime/KJ2004-2025-GL-Update-Infant-CPR-Anytime_260407_FINAL.pdf?sc_lang=en"
+    },
+    {
+     "source": "American Heart Association, 2025 AHA Guidelines for CPR and ECC: Top Things to Know (published October 22, 2025)",
+     "detail": "Severe foreign body airway obstruction in adults and children (alternating cycles of 5 back blows and 5 abdominal thrusts, starting with back blows); infant compressions (heel of one hand or two-thumb technique; two-finger technique eliminated); naloxone",
+     "url": "https://professional.heart.org/en/science-news/2025-aha-guidelines-for-cpr-and-ecc/top-things-to-know"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "AHA2025"
+   ]
+  },
+  {
+   "item_id": "RN-0912",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Medical emergencies",
+   "subtopic": "Choking",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is teaching parents what to do if their infant is severely choking. Which instructions are correct?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give abdominal thrusts between the back blows."
+     },
+     {
+      "id": "o2",
+      "text": "Alternate back blows with chest thrusts."
+     },
+     {
+      "id": "o3",
+      "text": "Give chest thrusts with the heel of one hand."
+     },
+     {
+      "id": "o4",
+      "text": "Keep going until the object comes out or the infant becomes unresponsive."
+     },
+     {
+      "id": "o5",
+      "text": "Give chest thrusts with two fingers."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "For an infant who is severely choking, alternate between 5 back blows and 5 chest thrusts until the object comes out or the infant becomes unresponsive. Use the heel-of-1-hand technique for chest thrusts.",
+   "rationale_by_option": {
+    "o1": "Infants receive chest thrusts, not abdominal thrusts.",
+    "o2": "Correct. Back blows alternate with chest thrusts for a choking infant.",
+    "o3": "Correct. Chest thrusts use the heel-of-1-hand technique.",
+    "o4": "Correct. The cycles continue until the object comes out or the infant becomes unresponsive.",
+    "o5": "Chest thrusts use the heel of one hand; the 2-finger technique is no longer recommended for compressions."
+   },
+   "teaching_point": "Infant choking: back blows and heel-of-hand chest thrusts.",
+   "references": [
+    {
+     "source": "American Heart Association, 2025 Guidelines Updates: Infant CPR Anytime (KJ-2004, 4/26)",
+     "detail": "Infant choking (alternate 5 back blows and 5 chest thrusts until the object comes out or the infant becomes unresponsive; heel-of-1-hand chest thrusts); infant compressions (2 thumb-encircling hands or heel of 1 hand; 2-finger technique no longer recommended)",
+     "url": "https://cpr.heart.org/en/-/media/CPR-Files/Courses-and-Kits/CPR-Anytime/Infant-CPR-Anytime/KJ2004-2025-GL-Update-Infant-CPR-Anytime_260407_FINAL.pdf?sc_lang=en"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "5 back blows",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "5 chest thrusts",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "AHA2025"
+   ]
+  },
+  {
+   "item_id": "RN-0913",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Hypovolemic shock",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client is bleeding after a traumatic injury. Which findings are manifestations of hypovolemic shock?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Bradycardia"
+     },
+     {
+      "id": "o2",
+      "text": "Decreased urine output"
+     },
+     {
+      "id": "o3",
+      "text": "Tachycardia"
+     },
+     {
+      "id": "o4",
+      "text": "Hypotension"
+     },
+     {
+      "id": "o5",
+      "text": "Warm, flushed skin"
+     },
+     {
+      "id": "o6",
+      "text": "Confusion or agitation"
+     },
+     {
+      "id": "o7",
+      "text": "Cool skin"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o6",
+     "o7"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "In hypovolemic shock, the client has tachycardia and hypotension, is often confused or agitated because of the lack of blood flow to the brain, has cool skin because blood is diverted to the vital organs, and has a drop in urine output.",
+   "rationale_by_option": {
+    "o1": "Hypovolemic shock brings tachycardia, not bradycardia.",
+    "o2": "Correct. Urine output drops in hypovolemic shock.",
+    "o3": "Correct. Tachycardia is a manifestation of hypovolemic shock.",
+    "o4": "Correct. Hypotension is a manifestation of hypovolemic shock.",
+    "o5": "The skin is cool because blood is diverted to vital organs.",
+    "o6": "Correct. Confusion or agitation results from lack of blood flow to the brain.",
+    "o7": "Correct. The skin is cool as blood is diverted to vital organs."
+   },
+   "teaching_point": "Hypovolemic shock: fast pulse, low BP, confused, cool, low urine.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Absolute and relative hypovolemia; risk factors; clinical manifestations (tachycardia, hypotension, confusion or agitation, cool skin, low urine output, narrowed pulse pressure, prolonged capillary refill, thirst); Table 23.4 early and advanced signs; volume resuscitation and blood products",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0914",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Hypovolemic shock",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding in a client with hypovolemic shock, select whether it fits the early stage or the advanced stage.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Blood pressure slightly low to normal"
+     },
+     {
+      "id": "r2",
+      "text": "Low blood pressure"
+     },
+     {
+      "id": "r3",
+      "text": "Heart rate normal to slightly high"
+     },
+     {
+      "id": "r4",
+      "text": "High heart rate"
+     },
+     {
+      "id": "r5",
+      "text": "ABG shows hypoxia and metabolic acidosis"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Early"
+     },
+     {
+      "id": "c2",
+      "text": "Advanced"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Early hypovolemic shock may show a blood pressure that is slightly low to normal or slightly elevated and a heart rate that is normal to slightly high. Advanced shock shows low blood pressure, a high heart rate, prolonged capillary refill and an ABG with hypoxia and metabolic acidosis.",
+   "rationale_by_option": {
+    "r1": "Early: blood pressure is slightly low to normal or slightly elevated.",
+    "r2": "Advanced: low blood pressure.",
+    "r3": "Early: heart rate is normal to slightly high.",
+    "r4": "Advanced: high heart rate.",
+    "r5": "Advanced: the ABG shows hypoxia and metabolic acidosis."
+   },
+   "teaching_point": "Vital signs can look near normal early in shock.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Absolute and relative hypovolemia; risk factors; clinical manifestations (tachycardia, hypotension, confusion or agitation, cool skin, low urine output, narrowed pulse pressure, prolonged capillary refill, thirst); Table 23.4 early and advanced signs; volume resuscitation and blood products",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0915",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Hypovolemic shock",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client is in hypovolemic shock. Which position should the nurse use?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Sitting upright in high Fowler's position"
+     },
+     {
+      "id": "o2",
+      "text": "Prone with the head turned to one side"
+     },
+     {
+      "id": "o3",
+      "text": "Lying flat with the legs elevated"
+     },
+     {
+      "id": "o4",
+      "text": "Side-lying, knees drawn up"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "In hypovolemic shock, the client is positioned lying flat with the legs elevated.",
+   "rationale_by_option": {
+    "o1": "The client in hypovolemic shock is positioned flat with the legs elevated.",
+    "o2": "The client in hypovolemic shock is positioned flat with the legs elevated.",
+    "o3": "Correct. The client is positioned lying flat with the legs elevated.",
+    "o4": "The client in hypovolemic shock is positioned flat with the legs elevated."
+   },
+   "teaching_point": "Hypovolemic shock: flat, legs up.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Absolute and relative hypovolemia; risk factors; clinical manifestations (tachycardia, hypotension, confusion or agitation, cool skin, low urine output, narrowed pulse pressure, prolonged capillary refill, thirst); Table 23.4 early and advanced signs; volume resuscitation and blood products",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0916",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Hypovolemic shock",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "A client has had heavy vaginal bleeding for several hours. The client is agitated, the skin is cool, the heart rate is 126 beats per minute and the blood pressure is 84/62 mm Hg. Urine output has dropped.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "hypovolemic shock"
+      },
+      {
+       "id": "a2",
+       "text": "fluid volume excess"
+      },
+      {
+       "id": "a3",
+       "text": "heat exhaustion"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "tachycardia and hypotension after blood loss"
+      },
+      {
+       "id": "b2",
+       "text": "agitation alone"
+      },
+      {
+       "id": "b3",
+       "text": "the time of day"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "In hypovolemic shock, tachycardia and hypotension develop, the client is often confused or agitated because of the lack of blood flow to the brain, the skin is cool and urine output drops.",
+   "rationale_by_option": {
+    "a1": "Correct. Blood loss with tachycardia, hypotension, agitation, cool skin and low urine output fits hypovolemic shock.",
+    "a2": "Fluid volume excess shows hypertension, bounding pulses and crackles, not hypotension after bleeding.",
+    "a3": "Heat exhaustion follows heat exposure; this client is bleeding.",
+    "b1": "Correct. Tachycardia and hypotension after visible blood loss point to hypovolemic shock.",
+    "b2": "Agitation alone does not show the cause; the vital signs after blood loss do.",
+    "b3": "The time of day does not show shock."
+   },
+   "teaching_point": "Bleeding plus fast pulse and low BP: hypovolemic shock.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Absolute and relative hypovolemia; risk factors; clinical manifestations (tachycardia, hypotension, confusion or agitation, cool skin, low urine output, narrowed pulse pressure, prolonged capillary refill, thirst); Table 23.4 early and advanced signs; volume resuscitation and blood products",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0917",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Hypovolemic shock",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client is in hypovolemic shock from blood loss. Which treatment should the nurse anticipate in addition to IV fluids?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A low-sodium diet"
+     },
+     {
+      "id": "o2",
+      "text": "A diuretic"
+     },
+     {
+      "id": "o3",
+      "text": "Blood products"
+     },
+     {
+      "id": "o4",
+      "text": "An oral fluid limit"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Blood products are used when shock is caused by blood loss.",
+   "rationale_by_option": {
+    "o1": "A low-sodium diet is used for fluid excess, not shock.",
+    "o2": "A diuretic would remove more fluid from a client who has lost volume.",
+    "o3": "Correct. Blood products are used when shock is caused by blood loss.",
+    "o4": "Limiting fluids would worsen the low vascular volume."
+   },
+   "teaching_point": "Shock from blood loss: fluids and blood products.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Absolute and relative hypovolemia; risk factors; clinical manifestations (tachycardia, hypotension, confusion or agitation, cool skin, low urine output, narrowed pulse pressure, prolonged capillary refill, thirst); Table 23.4 early and advanced signs; volume resuscitation and blood products",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0918",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Sepsis and shock",
+   "subtopic": "Hypovolemic shock",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A client had major surgery this morning. Highlight the findings in the nursing note that suggest hypovolemic shock.",
+   "instructions": "Click to highlight the findings of hypovolemic shock.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nursing note:"
+     },
+     {
+      "id": "h1",
+      "text": "Client says they are very thirsty."
+     },
+     {
+      "id": "h2",
+      "text": "Skin is cool to touch."
+     },
+     {
+      "id": "h3",
+      "text": "Capillary refill is prolonged."
+     },
+     {
+      "id": "h4",
+      "text": "Pulse pressure has narrowed."
+     },
+     {
+      "id": "h5",
+      "text": "Incision is dry and intact."
+     },
+     {
+      "id": "h6",
+      "text": "Client is confused about where they are."
+     },
+     {
+      "id": "h7",
+      "text": "Lungs are clear."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Manifestations of hypovolemic shock include thirst, cool skin, prolonged capillary refill, a narrowed pulse pressure and confusion or agitation from reduced blood flow to the brain.",
+   "rationale_by_option": {
+    "h1": "Correct. Clients may complain of thirst.",
+    "h2": "Correct. The skin is cool as blood is diverted to vital organs.",
+    "h3": "Correct. Capillary refill may be extended from low vascular volume.",
+    "h4": "Correct. A narrowed pulse pressure is listed with hypovolemic shock.",
+    "h5": "A dry, intact incision is an expected finding.",
+    "h6": "Correct. Confusion results from reduced blood flow to the brain.",
+    "h7": "Clear lungs are an expected finding."
+   },
+   "teaching_point": "Shock: thirsty, cool, slow refill, narrow pulse pressure, confused.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Absolute and relative hypovolemia; risk factors; clinical manifestations (tachycardia, hypotension, confusion or agitation, cool skin, low urine output, narrowed pulse pressure, prolonged capillary refill, thirst); Table 23.4 early and advanced signs; volume resuscitation and blood products",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0919",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Stroke",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is teaching a community group the BEFAST signs of stroke. Which items belong in the teaching?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Time to call for help immediately"
+     },
+     {
+      "id": "o2",
+      "text": "Face that looks uneven"
+     },
+     {
+      "id": "o3",
+      "text": "Arm that is weak or numb"
+     },
+     {
+      "id": "o4",
+      "text": "Speech that is slurred"
+     },
+     {
+      "id": "o5",
+      "text": "Balance problems"
+     },
+     {
+      "id": "o6",
+      "text": "Eye or vision changes"
+     },
+     {
+      "id": "o7",
+      "text": "Fever with chills"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 6,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "BEFAST stands for Balance, Eyes, Face, Arm, Speech and Time, the last meaning it is time to call for assistance immediately.",
+   "rationale_by_option": {
+    "o1": "Correct. T stands for time to call for assistance immediately.",
+    "o2": "Correct. F stands for face.",
+    "o3": "Correct. A stands for arm.",
+    "o4": "Correct. S stands for speech.",
+    "o5": "Correct. B stands for balance.",
+    "o6": "Correct. E stands for eyes.",
+    "o7": "Fever is not part of BEFAST."
+   },
+   "teaching_point": "BEFAST: balance, eyes, face, arm, speech, time.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0920",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Stroke",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's face suddenly droops on one side and the client's speech is slurred. What should the nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give the client a glass of water to test swallowing."
+     },
+     {
+      "id": "o2",
+      "text": "Let the client rest and dim the lights in the room."
+     },
+     {
+      "id": "o3",
+      "text": "Call for help immediately using the stroke response."
+     },
+     {
+      "id": "o4",
+      "text": "Recheck the client in 30 minutes to see if it resolves."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Treating a stroke is time-sensitive and is often summed up as 'time is brain'. The T in BEFAST stands for time to call for assistance immediately.",
+   "rationale_by_option": {
+    "o1": "Swallowing is assessed before oral intake; giving water now risks aspiration and delays help.",
+    "o2": "Rest delays the call for help that stroke signs require.",
+    "o3": "Correct. Treating a stroke is time-sensitive ('time is brain'); the T in BEFAST is time to call for assistance immediately.",
+    "o4": "Waiting delays treatment of a time-sensitive emergency."
+   },
+   "teaching_point": "Stroke signs: call for help now.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0921",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Stroke",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client has homonymous hemianopsia after a stroke. How should the nurse approach the client?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "From any side, without making eye contact"
+     },
+     {
+      "id": "o2",
+      "text": "From behind the client"
+     },
+     {
+      "id": "o3",
+      "text": "From the side where vision is intact"
+     },
+     {
+      "id": "o4",
+      "text": "From the side where the client cannot see"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For a client with homonymous hemianopsia, the nurse approaches the client on the side where visual perception is intact.",
+   "rationale_by_option": {
+    "o1": "Approach on the side where visual perception is intact.",
+    "o2": "Approach on the side where visual perception is intact, not from behind.",
+    "o3": "Correct. Approach a client with a decreased field of vision on the side where visual perception is intact.",
+    "o4": "Approaching from the side of vision loss means the client may not see the nurse."
+   },
+   "teaching_point": "Hemianopsia: approach on the seeing side.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0922",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Stroke",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client received IV alteplase for an acute ischemic stroke. Which precautions should the nurse put in place?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Bleeding precautions"
+     },
+     {
+      "id": "o2",
+      "text": "Neutropenic precautions"
+     },
+     {
+      "id": "o3",
+      "text": "Seizure precautions only"
+     },
+     {
+      "id": "o4",
+      "text": "Contact precautions"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "If a client received tPA (alteplase) or is on anticoagulants, the nurse implements bleeding precautions.",
+   "rationale_by_option": {
+    "o1": "Correct. If a client received alteplase (tPA) or is on anticoagulants, the nurse implements bleeding precautions.",
+    "o2": "Neutropenic precautions are for low white cell counts, not alteplase.",
+    "o3": "Seizure precautions do not address the main risk after alteplase.",
+    "o4": "Contact precautions are for infection transmission, not alteplase."
+   },
+   "teaching_point": "After tPA: bleeding precautions.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0923",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Stroke",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's stroke-like symptoms went away after an hour. The client asks why the team is concerned. What should the nurse explain?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "It is a warning sign of a stroke that may be coming."
+     },
+     {
+      "id": "o2",
+      "text": "It only matters if the symptoms come back twice."
+     },
+     {
+      "id": "o3",
+      "text": "It means a stroke has already caused lasting damage."
+     },
+     {
+      "id": "o4",
+      "text": "Symptoms that resolve fully do not need any follow-up."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Transient ischemic attacks are warning signs of an impending stroke, and with prompt diagnosis and treatment a stroke can be prevented.",
+   "rationale_by_option": {
+    "o1": "Correct. TIAs are considered warning signs of an impending stroke, and prompt diagnosis and treatment can prevent a stroke.",
+    "o2": "A single TIA is a warning sign; prompt treatment can prevent a stroke.",
+    "o3": "A TIA is a warning sign of an impending stroke.",
+    "o4": "TIAs are warning signs of an impending stroke and need prompt diagnosis and treatment."
+   },
+   "teaching_point": "TIA: a warning sign; act promptly.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0924",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Stroke",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is teaching about the two main types of stroke. Which statement is correct?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A hemorrhagic stroke is caused by a blocked cerebral or carotid artery."
+     },
+     {
+      "id": "o2",
+      "text": "An ischemic stroke is most often caused by a fall that hits the head."
+     },
+     {
+      "id": "o3",
+      "text": "A hemorrhagic stroke is caused only by an anticoagulant drug."
+     },
+     {
+      "id": "o4",
+      "text": "An ischemic stroke is caused by a blocked cerebral or carotid artery."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "An ischemic stroke is caused by blockage or occlusion of a cerebral or carotid artery. The most common cause of hemorrhagic stroke is hypertension.",
+   "rationale_by_option": {
+    "o1": "Blockage of a cerebral or carotid artery causes an ischemic stroke.",
+    "o2": "An ischemic stroke is caused by blockage or occlusion of a cerebral or carotid artery.",
+    "o3": "The most common cause of hemorrhagic stroke is hypertension.",
+    "o4": "Correct. An ischemic stroke is caused by blockage or occlusion of a cerebral or carotid artery."
+   },
+   "teaching_point": "Ischemic: blocked artery. Hemorrhagic: most often hypertension.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0925",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Stroke",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client with dysphagia after a stroke is starting a meal tray. Which aspiration precautions should the nurse use?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Turn on the television to keep the client company."
+     },
+     {
+      "id": "o2",
+      "text": "Skip the swallowing assessment to save time."
+     },
+     {
+      "id": "o3",
+      "text": "Reduce distractions in the room."
+     },
+     {
+      "id": "o4",
+      "text": "Supervise the client while eating."
+     },
+     {
+      "id": "o5",
+      "text": "Collaborate with speech therapy."
+     },
+     {
+      "id": "o6",
+      "text": "Leave the client alone to eat at their own pace."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The nurse assesses and monitors the ability to swallow and implements aspiration precautions for dysphagia, including supervised eating, reduced distractions and collaboration with speech therapy.",
+   "rationale_by_option": {
+    "o1": "Distractions are reduced during meals.",
+    "o2": "The nurse assesses and monitors the ability to swallow.",
+    "o3": "Correct. Distractions are reduced.",
+    "o4": "Correct. Eating is supervised.",
+    "o5": "Correct. The nurse collaborates with speech therapy.",
+    "o6": "The client is supervised while eating."
+   },
+   "teaching_point": "Dysphagia: supervise, quiet room, speech therapy.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0926",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Increased intracranial pressure",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client has increased intracranial pressure. How should the nurse position the head of the bed?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Elevated 30 degrees"
+     },
+     {
+      "id": "o2",
+      "text": "Upright"
+     },
+     {
+      "id": "o3",
+      "text": "Flat, with the head on a pillow"
+     },
+     {
+      "id": "o4",
+      "text": "Lowered with the feet raised"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For increased ICP, the head of the bed is elevated 30 degrees, which can help venous drainage and decrease ICP, and the neck is kept midline to help venous drainage from the head.",
+   "rationale_by_option": {
+    "o1": "Correct. Elevating the head of the bed 30 degrees can help venous drainage and decrease ICP.",
+    "o2": "The recommended elevation is 30 degrees.",
+    "o3": "A flat position does not help venous drainage from the head.",
+    "o4": "Lowering the head does not help venous drainage from the head."
+   },
+   "teaching_point": "Raised ICP: head of bed 30 degrees, neck midline.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Clinical manifestations of increased ICP (headache, nausea, vomiting, altered mental status, pupillary changes, Cushing's triad, posturing); Table 17.1 nursing care (head of bed 30 degrees, avoid Valsalva and straining, seizure precautions)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "30 degrees",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0927",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Increased intracranial pressure",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which findings are clinical manifestations of increased intracranial pressure?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Headache"
+     },
+     {
+      "id": "o2",
+      "text": "Tachycardia"
+     },
+     {
+      "id": "o3",
+      "text": "Pupillary changes"
+     },
+     {
+      "id": "o4",
+      "text": "Vomiting"
+     },
+     {
+      "id": "o5",
+      "text": "Narrowed pulse pressure"
+     },
+     {
+      "id": "o6",
+      "text": "Altered mental status"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Clinical manifestations of increased ICP include headaches, nausea, vomiting, altered mental status and visual disturbances such as pupillary changes. Increased ICP can also cause Cushing's triad: widened pulse pressure, bradycardia and irregular breathing.",
+   "rationale_by_option": {
+    "o1": "Correct. Headache is a manifestation of increased ICP.",
+    "o2": "Cushing's triad includes bradycardia, not tachycardia.",
+    "o3": "Correct. Pupillary changes can occur with increased ICP.",
+    "o4": "Correct. Nausea and vomiting are manifestations of increased ICP.",
+    "o5": "Cushing's triad includes a widened, not narrowed, pulse pressure.",
+    "o6": "Correct. Altered mental status is a manifestation of increased ICP."
+   },
+   "teaching_point": "Raised ICP: headache, vomiting, mental changes, pupils.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Clinical manifestations of increased ICP (headache, nausea, vomiting, altered mental status, pupillary changes, Cushing's triad, posturing); Table 17.1 nursing care (head of bed 30 degrees, avoid Valsalva and straining, seizure precautions)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0928",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Increased intracranial pressure",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each vital sign change, select whether it is part of Cushing's triad.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Widened pulse pressure"
+     },
+     {
+      "id": "r2",
+      "text": "Bradycardia"
+     },
+     {
+      "id": "r3",
+      "text": "Irregular breathing pattern"
+     },
+     {
+      "id": "r4",
+      "text": "Tachycardia"
+     },
+     {
+      "id": "r5",
+      "text": "Narrowed pulse pressure"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Part of Cushing's triad"
+     },
+     {
+      "id": "c2",
+      "text": "Not part of Cushing's triad"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Increased ICP may change the vital signs in a pattern called Cushing's triad: widened pulse pressure, bradycardia and an irregular breathing pattern.",
+   "rationale_by_option": {
+    "r1": "Part of the triad: widened pulse pressure.",
+    "r2": "Part of the triad: bradycardia.",
+    "r3": "Part of the triad: irregular breathing patterns.",
+    "r4": "Not part: the triad includes bradycardia.",
+    "r5": "Not part: the triad includes a widened pulse pressure."
+   },
+   "teaching_point": "Cushing's triad: wide pulse pressure, slow pulse, irregular breathing.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Clinical manifestations of increased ICP (headache, nausea, vomiting, altered mental status, pupillary changes, Cushing's triad, posturing); Table 17.1 nursing care (head of bed 30 degrees, avoid Valsalva and straining, seizure precautions)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0929",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Increased intracranial pressure",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with increased intracranial pressure has not had a bowel movement for two days. Which action should the nurse take?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give the prescribed stool softener."
+     },
+     {
+      "id": "o2",
+      "text": "Give a large-volume enema now."
+     },
+     {
+      "id": "o3",
+      "text": "Limit the client's fluid intake."
+     },
+     {
+      "id": "o4",
+      "text": "Encourage the client to bear down hard."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Valsalva maneuvers are avoided in increased ICP, and stool softeners or laxatives are used to avoid bowel straining. Avoiding or minimizing straining, coughing or bearing down reduces the risk of increases in ICP.",
+   "rationale_by_option": {
+    "o1": "Correct. Stool softeners or laxatives are used to avoid bowel straining, a Valsalva maneuver that can raise ICP.",
+    "o2": "The goal is to avoid straining; a stool softener is the safer prescribed choice.",
+    "o3": "Limiting fluids does not prevent straining.",
+    "o4": "Bearing down raises the risk of increases in ICP."
+   },
+   "teaching_point": "Raised ICP: avoid straining; use stool softeners.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Clinical manifestations of increased ICP (headache, nausea, vomiting, altered mental status, pupillary changes, Cushing's triad, posturing); Table 17.1 nursing care (head of bed 30 degrees, avoid Valsalva and straining, seizure precautions)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0930",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Increased intracranial pressure",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each description, select the type of posturing.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "The limbs extend"
+     },
+     {
+      "id": "r2",
+      "text": "The limbs flex"
+     },
+     {
+      "id": "r3",
+      "text": "The limbs go limp"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Decerebrate"
+     },
+     {
+      "id": "c2",
+      "text": "Decorticate"
+     },
+     {
+      "id": "c3",
+      "text": "Flaccid"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 3,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Decerebrate posturing causes the limbs to extend. Decorticate posturing causes the limbs to flex. Flaccid posturing means the limbs are limp.",
+   "rationale_by_option": {
+    "r1": "Decerebrate posturing causes the limbs to extend.",
+    "r2": "Decorticate posturing causes the limbs to flex.",
+    "r3": "Flaccid posturing: the limbs are limp."
+   },
+   "teaching_point": "Decerebrate extends; decorticate flexes; flaccid is limp.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Clinical manifestations of increased ICP (headache, nausea, vomiting, altered mental status, pupillary changes, Cushing's triad, posturing); Table 17.1 nursing care (head of bed 30 degrees, avoid Valsalva and straining, seizure precautions)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0931",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Increased intracranial pressure",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Why does the nurse keep the neck of a client with increased intracranial pressure in a midline position?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "To stop the client talking"
+     },
+     {
+      "id": "o2",
+      "text": "To make it easier to suction the mouth"
+     },
+     {
+      "id": "o3",
+      "text": "To keep the client's IV line from kinking"
+     },
+     {
+      "id": "o4",
+      "text": "To help venous drainage from the head"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "In increased ICP, the neck is kept midline to facilitate venous drainage from the head, and the head of the bed is elevated 30 degrees.",
+   "rationale_by_option": {
+    "o1": "The purpose is venous drainage, not limiting conversation.",
+    "o2": "The purpose is venous drainage, not suctioning.",
+    "o3": "The purpose is venous drainage, not protecting the IV line.",
+    "o4": "Correct. Keeping the neck midline facilitates venous drainage from the head."
+   },
+   "teaching_point": "Neck midline helps drain the head.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Clinical manifestations of increased ICP (headache, nausea, vomiting, altered mental status, pupillary changes, Cushing's triad, posturing); Table 17.1 nursing care (head of bed 30 degrees, avoid Valsalva and straining, seizure precautions)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "30 degrees",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0932",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Seizures",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client in bed starts a tonic-clonic seizure. Which actions should the nurse take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Record the start and end times."
+     },
+     {
+      "id": "o2",
+      "text": "Remove eyeglasses and nearby hazards."
+     },
+     {
+      "id": "o3",
+      "text": "Hold the client's arms down to stop the movements."
+     },
+     {
+      "id": "o4",
+      "text": "Loosen constrictive clothing."
+     },
+     {
+      "id": "o5",
+      "text": "Turn the client on their side."
+     },
+     {
+      "id": "o6",
+      "text": "Place a padded tongue blade between the teeth."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "During a seizure, the nurse turns the client on their side, loosens constrictive clothing, removes eyeglasses and hazards, records the start and end times and does not restrain the client or put anything into the mouth.",
+   "rationale_by_option": {
+    "o1": "Correct. The start and end times of the seizure are recorded.",
+    "o2": "Correct. Eyeglasses and hazards are removed.",
+    "o3": "The client is not restrained, and the nurse does not try to stop the movements.",
+    "o4": "Correct. Constrictive clothing is loosened.",
+    "o5": "Correct. The client is turned on their side.",
+    "o6": "Nothing is inserted into the mouth."
+   },
+   "teaching_point": "Seizure: side, loosen, time it; no restraint, nothing in the mouth.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0933",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Seizures",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is supervising a UAP during a client's seizure. Which action by the UAP requires the nurse to intervene?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Moving a bedside table and chair away from the bed"
+     },
+     {
+      "id": "o2",
+      "text": "Noting the time the seizure started"
+     },
+     {
+      "id": "o3",
+      "text": "Placing a pillow under the client's head"
+     },
+     {
+      "id": "o4",
+      "text": "Trying to put a finger in the client's mouth"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "During a seizure, hazards are removed, a pillow is placed under the head and the client is turned on their side. No one places fingers or a barrier into the mouth of a client who is seizing.",
+   "rationale_by_option": {
+    "o1": "Removing hazards is correct during a seizure.",
+    "o2": "Recording the start time is correct during a seizure.",
+    "o3": "A pillow under the head is correct during a seizure.",
+    "o4": "Correct. Never place fingers in the mouth of a client who is seizing."
+   },
+   "teaching_point": "Never put anything, including fingers, in a seizing client's mouth.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0934",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Seizures",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's seizure has continued for more than five minutes. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give oral fluids once the jaw relaxes."
+     },
+     {
+      "id": "o2",
+      "text": "Wait for it to end, then document it."
+     },
+     {
+      "id": "o3",
+      "text": "Restrain the arms to protect the IV site."
+     },
+     {
+      "id": "o4",
+      "text": "Call for emergency assistance right away."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A seizure lasting more than five minutes is an emergency (status epilepticus). The nurse calls for emergency assistance and notifies the primary health care provider, and IV lorazepam, diazepam or midazolam may be given as prescribed.",
+   "rationale_by_option": {
+    "o1": "Nothing is given by mouth during a seizure.",
+    "o2": "A seizure lasting more than five minutes is an emergency.",
+    "o3": "The client is not restrained during a seizure.",
+    "o4": "Correct. A seizure lasting more than five minutes is status epilepticus, an emergency: call for emergency assistance and notify the primary health care provider."
+   },
+   "teaching_point": "Seizure over five minutes: emergency.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "five minutes",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0935",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Seizures",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A nurse is reviewing the definition of status epilepticus.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "Status epilepticus is a seizure lasting more than {s1}, or two or more sequential seizures without {s2} between them.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "five minutes"
+      },
+      {
+       "id": "a2",
+       "text": "one minute"
+      },
+      {
+       "id": "a3",
+       "text": "thirty minutes"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "full recovery of consciousness"
+      },
+      {
+       "id": "b2",
+       "text": "a change in vital signs"
+      },
+      {
+       "id": "b3",
+       "text": "a period of sleep"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Status epilepticus refers to a seizure lasting more than five minutes, or two or more sequential seizures without full recovery of consciousness between them. The nurse calls for emergency assistance and notifies the primary health care provider.",
+   "rationale_by_option": {
+    "a1": "Correct. Status epilepticus is a seizure lasting more than five minutes.",
+    "a2": "The definition uses more than five minutes.",
+    "a3": "The definition uses more than five minutes; waiting longer delays emergency care.",
+    "b1": "Correct. The seizures occur without full recovery of consciousness between them.",
+    "b2": "The definition is about recovery of consciousness, not vital signs.",
+    "b3": "The definition is about recovery of consciousness, not sleep."
+   },
+   "teaching_point": "Status epilepticus: more than five minutes, or back-to-back without waking.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "five minutes",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0936",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Seizures",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is setting up seizure precautions for a newly admitted client. Which actions are appropriate?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep oxygen equipment at the bedside."
+     },
+     {
+      "id": "o2",
+      "text": "Keep suction equipment at the bedside."
+     },
+     {
+      "id": "o3",
+      "text": "Tape a tongue blade to the head of the bed."
+     },
+     {
+      "id": "o4",
+      "text": "Keep the bed in the lowest position."
+     },
+     {
+      "id": "o5",
+      "text": "Pad the side rails if agency policy calls for it."
+     },
+     {
+      "id": "o6",
+      "text": "Apply wrist restraints while the client sleeps."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "For seizure precautions, oxygen and suction equipment should be readily accessible at the bedside, the bed kept in the lowest position, and padded side rails used if agency policy calls for them.",
+   "rationale_by_option": {
+    "o1": "Correct. Oxygen equipment should be readily accessible at the bedside.",
+    "o2": "Correct. Suction equipment should be readily accessible at the bedside.",
+    "o3": "Nothing is inserted into the mouth during a seizure.",
+    "o4": "Correct. The bed is kept in the lowest position.",
+    "o5": "Correct. Padded side rails may be used based on agency policy.",
+    "o6": "Clients are not restrained during a seizure."
+   },
+   "teaching_point": "Seizure precautions: oxygen, suction, low bed, padded rails per policy.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0937",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Seizures",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's tonic-clonic seizure has just ended, and the client is drowsy and confused. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Wake the client fully every few minutes to orient."
+     },
+     {
+      "id": "o2",
+      "text": "Keep the client on their side and let them rest."
+     },
+     {
+      "id": "o3",
+      "text": "Leave the client alone so they can sleep."
+     },
+     {
+      "id": "o4",
+      "text": "Sit the client up and offer a drink of water."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "After a seizure, the nurse keeps the client on their side to prevent aspiration, ensures the airway is open, allows the client to rest and reorients the client.",
+   "rationale_by_option": {
+    "o1": "The client is allowed to rest and is reoriented.",
+    "o2": "Correct. After the seizure, the client is kept on their side to prevent aspiration, with an open airway, and allowed to rest.",
+    "o3": "The client is kept on their side to prevent aspiration, not left unattended.",
+    "o4": "The client is kept on their side to prevent aspiration; nothing is offered by mouth while drowsy and confused."
+   },
+   "teaching_point": "After a seizure: side-lying, airway, rest, reorient.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0938",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Neurologic emergencies",
+   "subtopic": "Seizures",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A client had a seizure. Which details should the nurse document?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "How long the client took to return to a preseizure state"
+     },
+     {
+      "id": "o2",
+      "text": "The client's food choices for lunch"
+     },
+     {
+      "id": "o3",
+      "text": "The number of visitors at the bedside"
+     },
+     {
+      "id": "o4",
+      "text": "The name of the UAP who reported it"
+     },
+     {
+      "id": "o5",
+      "text": "What the nurse observed during the seizure"
+     },
+     {
+      "id": "o6",
+      "text": "The time the seizure started and ended"
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "Seizure documentation includes the time of onset, the duration of the active seizure, observations made during the seizure and the time it takes to return to a preseizure state.",
+   "rationale_by_option": {
+    "o1": "Correct. The time to return to a preseizure state is documented.",
+    "o2": "Meal choices are not part of seizure documentation.",
+    "o3": "Visitor numbers are not part of seizure documentation.",
+    "o4": "This is not one of the seizure details listed for documentation.",
+    "o5": "Correct. Observations made during the seizure are documented.",
+    "o6": "Correct. Start and end times are recorded."
+   },
+   "teaching_point": "Document start, end, what was seen and recovery time.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0939",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Environmental emergencies",
+   "subtopic": "Heat illness",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse at an outdoor work site assesses several workers. For each finding, select the heat illness it is listed under by CDC NIOSH.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Confusion and slurred speech"
+     },
+     {
+      "id": "r2",
+      "text": "Seizures"
+     },
+     {
+      "id": "r3",
+      "text": "Loss of consciousness"
+     },
+     {
+      "id": "r4",
+      "text": "Headache, nausea and dizziness"
+     },
+     {
+      "id": "r5",
+      "text": "Thirst and decreased urine output"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Heat stroke"
+     },
+     {
+      "id": "c2",
+      "text": "Heat exhaustion"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "CDC NIOSH lists heat stroke symptoms as confusion, altered mental status, slurred speech, loss of consciousness, hot dry skin or profuse sweating, seizures and very high body temperature. Heat exhaustion symptoms include headache, nausea, dizziness, weakness, irritability, thirst, heavy sweating, elevated body temperature and decreased urine output.",
+   "rationale_by_option": {
+    "r1": "Heat stroke: confusion, altered mental status and slurred speech.",
+    "r2": "Heat stroke: seizures.",
+    "r3": "Heat stroke: loss of consciousness.",
+    "r4": "Heat exhaustion: headache, nausea and dizziness.",
+    "r5": "Heat exhaustion: thirst and decreased urine output."
+   },
+   "teaching_point": "Mental changes, seizures or coma in the heat: heat stroke.",
+   "references": [
+    {
+     "source": "CDC NIOSH, Heat-related Illnesses (last reviewed March 3, 2026)",
+     "detail": "Symptoms and first aid for heat stroke, heat exhaustion and heat cramps",
+     "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0940",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Environmental emergencies",
+   "subtopic": "Heat illness",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A worker in the heat is confused and has very hot skin. Which first aid actions does CDC NIOSH list for heat stroke?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Call 911 for emergency medical care."
+     },
+     {
+      "id": "o2",
+      "text": "Give the worker salt tablets."
+     },
+     {
+      "id": "o3",
+      "text": "Place cold wet cloths or ice on the head, neck, armpits and groin."
+     },
+     {
+      "id": "o4",
+      "text": "Move the worker to a shaded, cool area."
+     },
+     {
+      "id": "o5",
+      "text": "Stay with the worker until help arrives."
+     },
+     {
+      "id": "o6",
+      "text": "Leave the worker alone in a quiet room to rest."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "For heat stroke, call 911, stay with the worker until emergency medical services arrive, move the worker to a shaded, cool area, remove outer clothing and cool the worker quickly: cold water or ice bath if possible, wet skin, cold wet cloths or ice on the head, neck, armpits and groin, and circulating air.",
+   "rationale_by_option": {
+    "o1": "Correct. Call 911 for emergency medical care.",
+    "o2": "CDC NIOSH advises avoiding salt tablets.",
+    "o3": "Correct. Cold wet cloths or ice go on the head, neck, armpits and groin.",
+    "o4": "Correct. Move the worker to a shaded, cool area and remove outer clothing.",
+    "o5": "Correct. Stay with the worker until emergency medical services arrive.",
+    "o6": "The worker is not left alone; someone stays until help arrives."
+   },
+   "teaching_point": "Heat stroke: call 911, stay, move to shade, cool fast.",
+   "references": [
+    {
+     "source": "CDC NIOSH, Heat-related Illnesses (last reviewed March 3, 2026)",
+     "detail": "Symptoms and first aid for heat stroke, heat exhaustion and heat cramps",
+     "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0941",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Environmental emergencies",
+   "subtopic": "Heat illness",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A worker has heavy sweating, dizziness and thirst after working in the heat. Which first aid actions does CDC NIOSH list for heat exhaustion?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Remove the worker from the hot area and give liquids to drink."
+     },
+     {
+      "id": "o2",
+      "text": "Encourage frequent sips of cool water."
+     },
+     {
+      "id": "o3",
+      "text": "Cool the worker with cold compresses."
+     },
+     {
+      "id": "o4",
+      "text": "Take the worker for medical evaluation."
+     },
+     {
+      "id": "o5",
+      "text": "Have the worker keep working until the shift ends."
+     },
+     {
+      "id": "o6",
+      "text": "Remove unnecessary clothing, including shoes and socks."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "For heat exhaustion, take the worker to a clinic or emergency room for evaluation (call 911 if care is unavailable), have someone stay with the worker, remove the worker from the hot area, give liquids, remove unnecessary clothing, cool with cold compresses and encourage frequent sips of cool water.",
+   "rationale_by_option": {
+    "o1": "Correct. Remove the worker from the hot area and give liquids.",
+    "o2": "Correct. Encourage frequent sips of cool water.",
+    "o3": "Correct. Cool the worker with cold compresses or have them wash the head, face and neck with cold water.",
+    "o4": "Correct. Take the worker to a clinic or emergency room for evaluation and treatment.",
+    "o5": "The worker is removed from the hot area.",
+    "o6": "Correct. Remove unnecessary clothing, including shoes and socks."
+   },
+   "teaching_point": "Heat exhaustion: out of the heat, fluids, cool, get checked.",
+   "references": [
+    {
+     "source": "CDC NIOSH, Heat-related Illnesses (last reviewed March 3, 2026)",
+     "detail": "Symptoms and first aid for heat stroke, heat exhaustion and heat cramps",
+     "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0942",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Environmental emergencies",
+   "subtopic": "Heat illness",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A worker has painful leg cramps after working in the heat. Which advice does CDC NIOSH give?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Drink water and have a snack or sports drink."
+     },
+     {
+      "id": "o2",
+      "text": "Avoid all fluids until the cramps stop."
+     },
+     {
+      "id": "o3",
+      "text": "Keep working to stretch out the muscles."
+     },
+     {
+      "id": "o4",
+      "text": "Take salt tablets with a large glass of water."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For heat cramps, the worker drinks water and has a snack or a drink that replaces carbohydrates and electrolytes, such as a sports drink, avoids salt tablets, and gets medical help if the cramps do not subside within 1 hour.",
+   "rationale_by_option": {
+    "o1": "Correct. Drink water and have a snack or a drink that replaces carbohydrates and electrolytes, such as a sports drink.",
+    "o2": "Fluids are part of the first aid for heat cramps.",
+    "o3": "This is not part of the CDC NIOSH first aid for heat cramps.",
+    "o4": "CDC NIOSH advises avoiding salt tablets."
+   },
+   "teaching_point": "Heat cramps: water plus a snack or sports drink; no salt tablets.",
+   "references": [
+    {
+     "source": "CDC NIOSH, Heat-related Illnesses (last reviewed March 3, 2026)",
+     "detail": "Symptoms and first aid for heat stroke, heat exhaustion and heat cramps",
+     "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 hour",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0943",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Environmental emergencies",
+   "subtopic": "Heat illness",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A worker with heat cramps asks when to get medical help. What should the nurse tell the worker, based on CDC NIOSH?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "If the cramps do not subside within 1 hour"
+     },
+     {
+      "id": "o2",
+      "text": "Only if the cramps last more than 1 day"
+     },
+     {
+      "id": "o3",
+      "text": "Never, because heat cramps always go away on their own"
+     },
+     {
+      "id": "o4",
+      "text": "Only if the cramps come back next week"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "CDC NIOSH advises getting medical help for heat cramps if the cramps do not subside within 1 hour, along with other listed reasons.",
+   "rationale_by_option": {
+    "o1": "Correct. CDC NIOSH says to get medical help if cramps do not subside within 1 hour.",
+    "o2": "CDC NIOSH says to get help if cramps do not subside within 1 hour, not a day.",
+    "o3": "CDC NIOSH lists times to get medical help for heat cramps.",
+    "o4": "CDC NIOSH says to get help if cramps do not subside within 1 hour."
+   },
+   "teaching_point": "Heat cramps lasting over an hour: get medical help.",
+   "references": [
+    {
+     "source": "CDC NIOSH, Heat-related Illnesses (last reviewed March 3, 2026)",
+     "detail": "Symptoms and first aid for heat stroke, heat exhaustion and heat cramps",
+     "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 hour",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0944",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Medical emergencies",
+   "subtopic": "Anaphylaxis",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is teaching a client how to use an epinephrine auto-injector. Where should the client inject it?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Into the back of the hand"
+     },
+     {
+      "id": "o2",
+      "text": "Into a vein in the arm"
+     },
+     {
+      "id": "o3",
+      "text": "Into the buttock"
+     },
+     {
+      "id": "o4",
+      "text": "Into the outer thigh"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The epinephrine auto-injector is injected intramuscularly or subcutaneously into the anterolateral aspect of the thigh, through clothing if necessary. It is not injected intravenously or into the buttocks, digits, hands or feet.",
+   "rationale_by_option": {
+    "o1": "The label says not to inject into digits, hands or feet.",
+    "o2": "The label says not to inject intravenously.",
+    "o3": "The label says not to inject into the buttocks.",
+    "o4": "Correct. Inject intramuscularly or subcutaneously into the anterolateral aspect of the thigh, through clothing if necessary."
+   },
+   "teaching_point": "Epinephrine auto-injector: outer thigh, through clothes if needed.",
+   "references": [
+    {
+     "source": "DailyMed label, epinephrine injection, USP auto-injector 0.3 mg and 0.15 mg (Viatris Specialty LLC; label updated February 15, 2023)",
+     "detail": "Indication (emergency treatment of allergic reactions, Type I, including anaphylaxis); administration (intramuscular or subcutaneous injection into the anterolateral thigh, through clothing if necessary; not intravenously, not into buttocks, digits, hands or feet); seek immediate medical or hospital care; second injection if symptoms continue or come back; caution with heart disease; adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:epinephrine"
+   ]
+  },
+  {
+   "item_id": "RN-0945",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Medical emergencies",
+   "subtopic": "Anaphylaxis",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which routes or sites does the epinephrine auto-injector label say to avoid?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The buttocks"
+     },
+     {
+      "id": "o2",
+      "text": "The fingers"
+     },
+     {
+      "id": "o3",
+      "text": "The anterolateral thigh"
+     },
+     {
+      "id": "o4",
+      "text": "Intravenous injection"
+     },
+     {
+      "id": "o5",
+      "text": "The feet"
+     },
+     {
+      "id": "o6",
+      "text": "Through clothing over the thigh"
+     },
+     {
+      "id": "o7",
+      "text": "The hands"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o5",
+     "o7"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The label says to inject into the anterolateral aspect of the thigh, through clothing if necessary, and not to inject intravenously or into the buttocks, digits, hands or feet.",
+   "rationale_by_option": {
+    "o1": "Correct. Do not inject into the buttocks.",
+    "o2": "Correct. Do not inject into digits.",
+    "o3": "The anterolateral thigh is the injection site.",
+    "o4": "Correct. Do not inject intravenously.",
+    "o5": "Correct. Do not inject into the feet.",
+    "o6": "The label allows injection through clothing if necessary.",
+    "o7": "Correct. Do not inject into the hands."
+   },
+   "teaching_point": "Thigh only: never IV, buttock, fingers, hands or feet.",
+   "references": [
+    {
+     "source": "DailyMed label, epinephrine injection, USP auto-injector 0.3 mg and 0.15 mg (Viatris Specialty LLC; label updated February 15, 2023)",
+     "detail": "Indication (emergency treatment of allergic reactions, Type I, including anaphylaxis); administration (intramuscular or subcutaneous injection into the anterolateral thigh, through clothing if necessary; not intravenously, not into buttocks, digits, hands or feet); seek immediate medical or hospital care; second injection if symptoms continue or come back; caution with heart disease; adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:epinephrine"
+   ]
+  },
+  {
+   "item_id": "RN-0946",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Medical emergencies",
+   "subtopic": "Anaphylaxis",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client used an epinephrine auto-injector for a reaction to a bee sting and now feels better. What should the nurse advise?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Take an antacid and recheck in an hour."
+     },
+     {
+      "id": "o2",
+      "text": "Seek immediate medical or hospital care."
+     },
+     {
+      "id": "o3",
+      "text": "Call the primary health care provider next week."
+     },
+     {
+      "id": "o4",
+      "text": "Rest at home; no more care is needed."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "In conjunction with giving epinephrine, the patient should seek immediate medical or hospital care. A second injection can be used if symptoms continue or come back.",
+   "rationale_by_option": {
+    "o1": "The label says to seek immediate medical or hospital care.",
+    "o2": "Correct. With the use of epinephrine, the patient should seek immediate medical or hospital care.",
+    "o3": "The label says to seek immediate medical or hospital care, not to wait.",
+    "o4": "The label says to seek immediate medical or hospital care after using epinephrine."
+   },
+   "teaching_point": "After epinephrine: get medical care right away.",
+   "references": [
+    {
+     "source": "DailyMed label, epinephrine injection, USP auto-injector 0.3 mg and 0.15 mg (Viatris Specialty LLC; label updated February 15, 2023)",
+     "detail": "Indication (emergency treatment of allergic reactions, Type I, including anaphylaxis); administration (intramuscular or subcutaneous injection into the anterolateral thigh, through clothing if necessary; not intravenously, not into buttocks, digits, hands or feet); seek immediate medical or hospital care; second injection if symptoms continue or come back; caution with heart disease; adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:epinephrine"
+   ]
+  },
+  {
+   "item_id": "RN-0947",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Medical emergencies",
+   "subtopic": "Anaphylaxis",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with a food allergy asks when a second epinephrine auto-injector may be used. What should the nurse say?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Only after a phone call to the primary health care provider"
+     },
+     {
+      "id": "o2",
+      "text": "Never; one dose is the limit"
+     },
+     {
+      "id": "o3",
+      "text": "If symptoms continue or come back"
+     },
+     {
+      "id": "o4",
+      "text": "Only on the next day, if the rash remains"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The label says a second epinephrine auto-injector can be used if symptoms continue or come back, and the patient should seek immediate medical or hospital care.",
+   "rationale_by_option": {
+    "o1": "The label does not require a phone call first; it allows a second injection if symptoms continue or come back.",
+    "o2": "The label allows a second injection if symptoms continue or come back.",
+    "o3": "Correct. The label says a second injection can be used if symptoms continue or come back.",
+    "o4": "The label allows a second injection when symptoms continue or come back, not a day later."
+   },
+   "teaching_point": "Symptoms continue or return: second dose.",
+   "references": [
+    {
+     "source": "DailyMed label, epinephrine injection, USP auto-injector 0.3 mg and 0.15 mg (Viatris Specialty LLC; label updated February 15, 2023)",
+     "detail": "Indication (emergency treatment of allergic reactions, Type I, including anaphylaxis); administration (intramuscular or subcutaneous injection into the anterolateral thigh, through clothing if necessary; not intravenously, not into buttocks, digits, hands or feet); seek immediate medical or hospital care; second injection if symptoms continue or come back; caution with heart disease; adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:epinephrine"
+   ]
+  },
+  {
+   "item_id": "RN-0948",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Environmental emergencies",
+   "subtopic": "Burns",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client arrives with large burns from a house fire. Which assessment should the nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Airway patency"
+     },
+     {
+      "id": "o2",
+      "text": "Burn wound depth"
+     },
+     {
+      "id": "o3",
+      "text": "Pain level"
+     },
+     {
+      "id": "o4",
+      "text": "Percent of body surface burned"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "For burns, airway, breathing and circulation take priority, followed by fluid resuscitation, with the airway first.",
+   "rationale_by_option": {
+    "o1": "Correct. For burns, airway, breathing and circulation take priority, followed by fluid resuscitation; airway patency comes first.",
+    "o2": "Burn depth is assessed after the airway.",
+    "o3": "Pain is assessed after the airway.",
+    "o4": "Body surface area is estimated after the airway."
+   },
+   "teaching_point": "Burns: airway first.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 14.2 Burns",
+     "detail": "Priorities (airway, breathing, circulation, then fluid resuscitation); burn depth (first-, second- and third-degree); fluid loss and shifts; signs of infection; Rule of Nines",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/14-2-burns"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0949",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Environmental emergencies",
+   "subtopic": "Burns",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each burn description, select the burn depth.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Affects only the epidermis; dry, with no blisters"
+     },
+     {
+      "id": "r2",
+      "text": "Involves the epidermis and dermis; red, blistered and wet"
+     },
+     {
+      "id": "r3",
+      "text": "Involves the epidermis, dermis and subcutaneous structures; leathery, with no pain at the site"
+     },
+     {
+      "id": "r4",
+      "text": "Partial thickness; usually moderately to severely painful"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "First-degree"
+     },
+     {
+      "id": "c2",
+      "text": "Second-degree"
+     },
+     {
+      "id": "c3",
+      "text": "Third-degree"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "A first-degree burn affects only the epidermis. A second-degree burn is a partial-thickness burn of the epidermis and dermis with erythema, blisters, a wet appearance and moderate to severe pain. A third-degree burn involves the epidermis, dermis and subcutaneous structures, can look white, black or brown and dry or leathery, and typically causes no pain at the site.",
+   "rationale_by_option": {
+    "r1": "First-degree: affects only the epidermis and is dry without blisters.",
+    "r2": "Second-degree: a partial-thickness burn of the epidermis and dermis with erythema, blisters and a wet appearance.",
+    "r3": "Third-degree: involves the epidermis, dermis and subcutaneous structures; it can look dry or leathery, and there is typically no pain from the site.",
+    "r4": "Second-degree: a partial-thickness burn that is usually moderately to severely painful."
+   },
+   "teaching_point": "Third-degree burns may not hurt at the site.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 14.2 Burns",
+     "detail": "Priorities (airway, breathing, circulation, then fluid resuscitation); burn depth (first-, second- and third-degree); fluid loss and shifts; signs of infection; Rule of Nines",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/14-2-burns"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0950",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Environmental emergencies",
+   "subtopic": "Burns",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is assessing a client's burn wound. Which findings are common signs of infection?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Decreasing redness at the edges"
+     },
+     {
+      "id": "o2",
+      "text": "Pink, moist granulation tissue"
+     },
+     {
+      "id": "o3",
+      "text": "Yellow, foul-smelling discharge"
+     },
+     {
+      "id": "o4",
+      "text": "Fever"
+     },
+     {
+      "id": "o5",
+      "text": "Increased erythema"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Common signs of burn wound infection include fever, increased erythema and yellow, foul-smelling discharge.",
+   "rationale_by_option": {
+    "o1": "Decreasing redness is not a sign of infection.",
+    "o2": "This is not one of the infection signs listed.",
+    "o3": "Correct. Yellow, foul-smelling discharge is a common sign of infection.",
+    "o4": "Correct. Fever is a common sign of infection.",
+    "o5": "Correct. Increased erythema is a common sign of infection."
+   },
+   "teaching_point": "Burn infection: fever, more redness, yellow foul drainage.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 14.2 Burns",
+     "detail": "Priorities (airway, breathing, circulation, then fluid resuscitation); burn depth (first-, second- and third-degree); fluid loss and shifts; signs of infection; Rule of Nines",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/14-2-burns"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0951",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Environmental emergencies",
+   "subtopic": "Burns",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "What is the Rule of Nines used for in burn care?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Grading the client's pain on a scale"
+     },
+     {
+      "id": "o2",
+      "text": "Choosing the right dressing type for each burn wound"
+     },
+     {
+      "id": "o3",
+      "text": "Estimating the percent of body surface area burned"
+     },
+     {
+      "id": "o4",
+      "text": "Deciding how often to turn the client in bed"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The Rule of Nines is used to estimate the total body surface area (TBSA) burned.",
+   "rationale_by_option": {
+    "o1": "The Rule of Nines estimates body surface area, not pain.",
+    "o2": "The Rule of Nines estimates body surface area, not dressing type.",
+    "o3": "Correct. The Rule of Nines estimates the total body surface area burned.",
+    "o4": "The Rule of Nines estimates body surface area, not turning schedules."
+   },
+   "teaching_point": "Rule of Nines: estimates burned body surface area.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 14.2 Burns",
+     "detail": "Priorities (airway, breathing, circulation, then fluid resuscitation); burn depth (first-, second- and third-degree); fluid loss and shifts; signs of infection; Rule of Nines",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/14-2-burns"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0952",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Fluid balance",
+   "subtopic": "Fluid volume deficit",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which findings should the nurse expect in a client with hypovolemia?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Flat neck veins"
+     },
+     {
+      "id": "o2",
+      "text": "Jugular venous distension"
+     },
+     {
+      "id": "o3",
+      "text": "Tachycardia"
+     },
+     {
+      "id": "o4",
+      "text": "Dark, concentrated urine"
+     },
+     {
+      "id": "o5",
+      "text": "Poor skin turgor"
+     },
+     {
+      "id": "o6",
+      "text": "Crackles in the lungs"
+     },
+     {
+      "id": "o7",
+      "text": "Hypotension"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o4",
+     "o5",
+     "o7"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Findings of hypovolemia include hypotension, tachycardia, tachypnea, fever, flat neck veins, poor skin turgor, dry skin and mucous membranes, oliguria, dark concentrated urine and increased urine specific gravity.",
+   "rationale_by_option": {
+    "o1": "Correct. Flat neck veins are a finding of hypovolemia.",
+    "o2": "Jugular venous distension is a finding of hypervolemia.",
+    "o3": "Correct. Tachycardia is a finding of hypovolemia.",
+    "o4": "Correct. Dark, concentrated urine is a finding of hypovolemia.",
+    "o5": "Correct. Poor skin turgor is a finding of hypovolemia.",
+    "o6": "Crackles are a finding of hypervolemia.",
+    "o7": "Correct. Hypotension is a finding of hypovolemia."
+   },
+   "teaching_point": "Fluid deficit: low BP, fast pulse, flat neck veins, dark urine.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0953",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Fluid balance",
+   "subtopic": "Fluid volume excess",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which findings should the nurse expect in a client with hypervolemia?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Bounding pulses"
+     },
+     {
+      "id": "o2",
+      "text": "Jugular venous distension"
+     },
+     {
+      "id": "o3",
+      "text": "Flat neck veins"
+     },
+     {
+      "id": "o4",
+      "text": "Crackles in the lungs"
+     },
+     {
+      "id": "o5",
+      "text": "Poor skin turgor"
+     },
+     {
+      "id": "o6",
+      "text": "Pitting edema"
+     },
+     {
+      "id": "o7",
+      "text": "Weight gain"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o6",
+     "o7"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Findings of hypervolemia include hypertension, bounding pulses, weight gain, crackles in the lungs, dyspnea, cough, pitting edema and jugular venous distension.",
+   "rationale_by_option": {
+    "o1": "Correct. Bounding pulses are a finding of hypervolemia.",
+    "o2": "Correct. Jugular venous distension is a finding of hypervolemia.",
+    "o3": "Flat neck veins are a finding of hypovolemia.",
+    "o4": "Correct. Crackles are a finding of hypervolemia.",
+    "o5": "Poor skin turgor is a finding of hypovolemia.",
+    "o6": "Correct. Pitting edema is a finding of hypervolemia.",
+    "o7": "Correct. Weight gain is a finding of hypervolemia."
+   },
+   "teaching_point": "Fluid excess: bounding pulse, weight gain, crackles, JVD, edema.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0954",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid balance",
+   "subtopic": "Fluid volume imbalance",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, select whether it suggests hypovolemia or hypervolemia.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Flat neck veins"
+     },
+     {
+      "id": "r2",
+      "text": "Crackles in the lungs"
+     },
+     {
+      "id": "r3",
+      "text": "Oliguria with dark urine"
+     },
+     {
+      "id": "r4",
+      "text": "Bounding pulses"
+     },
+     {
+      "id": "r5",
+      "text": "Increased urine specific gravity"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Hypovolemia"
+     },
+     {
+      "id": "c2",
+      "text": "Hypervolemia"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Hypovolemia shows flat neck veins, oliguria, dark concentrated urine and increased urine specific gravity. Hypervolemia shows bounding pulses, crackles, jugular venous distension, weight gain and pitting edema.",
+   "rationale_by_option": {
+    "r1": "Hypovolemia: flat neck veins.",
+    "r2": "Hypervolemia: crackles in the lungs.",
+    "r3": "Hypovolemia: oliguria and dark, concentrated urine.",
+    "r4": "Hypervolemia: bounding pulses.",
+    "r5": "Hypovolemia: increased urine specific gravity."
+   },
+   "teaching_point": "Flat veins and dark urine: deficit. Crackles and bounding pulse: excess.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0955",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Fluid balance",
+   "subtopic": "Fluid volume excess",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with hypervolemia receives a prescribed diuretic. Which monitoring should the nurse include?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Electrolytes, urine output and lung function"
+     },
+     {
+      "id": "o2",
+      "text": "Hearing tests once each day before every meal"
+     },
+     {
+      "id": "o3",
+      "text": "Only the client's mood and sleep pattern"
+     },
+     {
+      "id": "o4",
+      "text": "Only the client's daily calorie intake"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Hypervolemia is treated by limiting fluid and sodium and with oral or IV diuretics. The nurse monitors the client closely for electrolyte imbalances and monitors urine output and lung functioning.",
+   "rationale_by_option": {
+    "o1": "Correct. The nurse monitors closely for electrolyte imbalances and monitors urine output and lung functioning.",
+    "o2": "Daily hearing tests are not part of the listed diuretic monitoring.",
+    "o3": "Mood and sleep do not show the response to a diuretic.",
+    "o4": "Calorie intake does not show the response to a diuretic."
+   },
+   "teaching_point": "Diuretics: watch electrolytes, urine output and lungs.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0956",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Fluid balance",
+   "subtopic": "IV fluids",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each IV solution, select its tonicity.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "0.9% normal saline"
+     },
+     {
+      "id": "r2",
+      "text": "Lactated Ringer's solution"
+     },
+     {
+      "id": "r3",
+      "text": "0.45% normal saline"
+     },
+     {
+      "id": "r4",
+      "text": "3% normal saline"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Isotonic"
+     },
+     {
+      "id": "c2",
+      "text": "Hypotonic"
+     },
+     {
+      "id": "c3",
+      "text": "Hypertonic"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "0.9% normal saline and Lactated Ringer's solution are isotonic. 0.45% normal saline is hypotonic. 3% normal saline is hypertonic.",
+   "rationale_by_option": {
+    "r1": "Isotonic: 0.9% normal saline.",
+    "r2": "Isotonic: Lactated Ringer's solution.",
+    "r3": "Hypotonic: 0.45% normal saline.",
+    "r4": "Hypertonic: 3% normal saline."
+   },
+   "teaching_point": "0.9% and LR isotonic; 0.45% hypotonic; 3% hypertonic.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals (Ernstmeyer and Christman, eds.; WisTech Open), section 15.3 Intravenous Solutions (LibreTexts copy of the Open RN text)",
+     "detail": "Table 15.3: isotonic (0.9% NaCl, lactated Ringer's), hypotonic (0.45% NaCl) and hypertonic (3% NaCl) solutions and their nursing cautions (hypervolemia with heart failure or renal failure; hypovolemia, hypotension or confusion; respiratory distress)",
+     "url": "https://med.libretexts.org/Bookshelves/Nursing/Nursing_Fundamentals_(OpenRN)/15:_Fluids_and_Electrolytes/15.03:_Intravenous_Solutions"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "0.9%",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "0.45%",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "3%",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0957",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid balance",
+   "subtopic": "IV fluids",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with heart failure is receiving 0.9% normal saline. Which risk should the nurse monitor for most closely?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Bleeding"
+     },
+     {
+      "id": "o2",
+      "text": "Fluid overload"
+     },
+     {
+      "id": "o3",
+      "text": "Hypothermia"
+     },
+     {
+      "id": "o4",
+      "text": "Low blood glucose"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Isotonic solutions such as 0.9% normal saline and Lactated Ringer's are used with caution in clients at risk of fluid overload, such as those with congestive heart failure or kidney failure.",
+   "rationale_by_option": {
+    "o1": "Bleeding is not the listed caution for isotonic saline.",
+    "o2": "Correct. Isotonic fluids are used with caution in clients at risk of fluid overload, such as those with heart failure or kidney failure.",
+    "o3": "Hypothermia is not the listed caution for isotonic saline.",
+    "o4": "Low blood glucose is not the listed caution for isotonic saline."
+   },
+   "teaching_point": "Isotonic fluid plus heart failure: watch for overload.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals (Ernstmeyer and Christman, eds.; WisTech Open), section 15.3 Intravenous Solutions (LibreTexts copy of the Open RN text)",
+     "detail": "Table 15.3: isotonic (0.9% NaCl, lactated Ringer's), hypotonic (0.45% NaCl) and hypertonic (3% NaCl) solutions and their nursing cautions (hypervolemia with heart failure or renal failure; hypovolemia, hypotension or confusion; respiratory distress)",
+     "url": "https://med.libretexts.org/Bookshelves/Nursing/Nursing_Fundamentals_(OpenRN)/15:_Fluids_and_Electrolytes/15.03:_Intravenous_Solutions"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "0.9%",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0958",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid balance",
+   "subtopic": "IV fluids",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client is receiving 3% normal saline. Which assessment is most important during the infusion?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Skin color"
+     },
+     {
+      "id": "o2",
+      "text": "Pupil size"
+     },
+     {
+      "id": "o3",
+      "text": "Lung sounds"
+     },
+     {
+      "id": "o4",
+      "text": "Bowel sounds"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Hypertonic saline such as 3% normal saline is contraindicated in renal failure and is given slowly and cautiously to prevent pulmonary edema; the nurse monitors for associated respiratory distress.",
+   "rationale_by_option": {
+    "o1": "Skin color does not show the main risk of hypertonic saline.",
+    "o2": "Pupil size does not show the main risk of hypertonic saline.",
+    "o3": "Correct. Hypertonic saline is given slowly and cautiously to prevent pulmonary edema, so lung sounds are monitored.",
+    "o4": "Bowel sounds do not show the main risk of hypertonic saline."
+   },
+   "teaching_point": "Hypertonic saline: go slowly; watch the lungs.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals (Ernstmeyer and Christman, eds.; WisTech Open), section 15.3 Intravenous Solutions (LibreTexts copy of the Open RN text)",
+     "detail": "Table 15.3: isotonic (0.9% NaCl, lactated Ringer's), hypotonic (0.45% NaCl) and hypertonic (3% NaCl) solutions and their nursing cautions (hypervolemia with heart failure or renal failure; hypovolemia, hypotension or confusion; respiratory distress)",
+     "url": "https://med.libretexts.org/Bookshelves/Nursing/Nursing_Fundamentals_(OpenRN)/15:_Fluids_and_Electrolytes/15.03:_Intravenous_Solutions"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "3%",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0959",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid balance",
+   "subtopic": "IV fluids",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client is receiving 0.45% normal saline. Which finding should the nurse report?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Clear lungs"
+     },
+     {
+      "id": "o2",
+      "text": "New confusion"
+     },
+     {
+      "id": "o3",
+      "text": "Steady weight"
+     },
+     {
+      "id": "o4",
+      "text": "Moist mouth"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Hypotonic solutions such as 0.45% normal saline are given slowly and cautiously to prevent cardiovascular collapse and increased intracranial pressure from cerebral edema. The nurse monitors for hypovolemia, hypotension and confusion.",
+   "rationale_by_option": {
+    "o1": "Clear lungs are an expected finding.",
+    "o2": "Correct. With hypotonic fluids, the nurse monitors for hypovolemia, hypotension and confusion.",
+    "o3": "A steady weight is not a warning sign.",
+    "o4": "Moist mucous membranes are expected with adequate hydration."
+   },
+   "teaching_point": "Hypotonic fluid: watch for confusion and low BP.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals (Ernstmeyer and Christman, eds.; WisTech Open), section 15.3 Intravenous Solutions (LibreTexts copy of the Open RN text)",
+     "detail": "Table 15.3: isotonic (0.9% NaCl, lactated Ringer's), hypotonic (0.45% NaCl) and hypertonic (3% NaCl) solutions and their nursing cautions (hypervolemia with heart failure or renal failure; hypovolemia, hypotension or confusion; respiratory distress)",
+     "url": "https://med.libretexts.org/Bookshelves/Nursing/Nursing_Fundamentals_(OpenRN)/15:_Fluids_and_Electrolytes/15.03:_Intravenous_Solutions"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "0.45%",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0960",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Fluid balance",
+   "subtopic": "Fluid volume deficit",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with hypovolemia is receiving IV fluids. Which finding shows the treatment is working?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Steadily decreasing urine output"
+     },
+     {
+      "id": "o2",
+      "text": "Moist mucous membranes"
+     },
+     {
+      "id": "o3",
+      "text": "Darker urine"
+     },
+     {
+      "id": "o4",
+      "text": "Skin that stays tented when pinched"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Signs that hypovolemia is improving include moist mucous membranes, normal capillary refill and improved skin turgor.",
+   "rationale_by_option": {
+    "o1": "Decreasing urine output (oliguria) is a finding of hypovolemia.",
+    "o2": "Correct. Moist mucous membranes, normal capillary refill and improved skin turgor show improvement.",
+    "o3": "Dark, concentrated urine is a sign of ongoing hypovolemia.",
+    "o4": "Tented skin shows poor turgor, a sign of ongoing hypovolemia."
+   },
+   "teaching_point": "Moist membranes and better turgor: fluid deficit improving.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0961",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Endocrine emergencies",
+   "subtopic": "Hyperglycemic crises",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with type 1 diabetes who uses intensive insulin therapy has the flu and is not eating. The client asks about the basal insulin. What should the nurse say?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Take half of the basal dose every other day."
+     },
+     {
+      "id": "o2",
+      "text": "Switch to taking insulin only when urinating often."
+     },
+     {
+      "id": "o3",
+      "text": "Stop the basal insulin until you can eat again."
+     },
+     {
+      "id": "o4",
+      "text": "Keep taking the basal insulin even if not eating."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Individuals treated with intensive insulin therapy should not stop or hold their basal insulin, even if not eating.",
+   "rationale_by_option": {
+    "o1": "The ADA says not to stop or hold basal insulin.",
+    "o2": "The ADA says not to stop or hold basal insulin.",
+    "o3": "The ADA says not to stop or hold basal insulin, even when not eating.",
+    "o4": "Correct. People on intensive insulin therapy should not stop or hold their basal insulin, even if not eating."
+   },
+   "teaching_point": "Sick day: never stop basal insulin.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Hyperglycemic crises: risk factors and precipitating medications; outpatient management of mild DKA and when to seek immediate care; basal insulin during illness",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-0962",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Endocrine emergencies",
+   "subtopic": "Hyperglycemic crises",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client is managing mild diabetic ketoacidosis at home with the primary health care provider's plan. Which situations call for immediate care?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The client's ketone readings are falling."
+     },
+     {
+      "id": "o2",
+      "text": "The client has new confusion."
+     },
+     {
+      "id": "o3",
+      "text": "The client cannot keep down oral fluids."
+     },
+     {
+      "id": "o4",
+      "text": "The client has ongoing vomiting."
+     },
+     {
+      "id": "o5",
+      "text": "The client is drinking noncaloric fluids well."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Mild DKA may be managed at home only when the person is hemodynamically and cognitively intact and able to tolerate oral hydration. Immediate care is needed if the person cannot tolerate oral hydration, has ongoing vomiting or has altered mental status.",
+   "rationale_by_option": {
+    "o1": "Falling ketones suggest improvement, not a reason for immediate care.",
+    "o2": "Correct. Altered mental status calls for immediate care.",
+    "o3": "Correct. Inability to tolerate oral hydration calls for immediate care.",
+    "o4": "Correct. Ongoing vomiting calls for immediate care.",
+    "o5": "Tolerating oral hydration is part of safe home management."
+   },
+   "teaching_point": "Home DKA plan: vomiting, can't drink or confused means go in now.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Hyperglycemic crises: risk factors and precipitating medications; outpatient management of mild DKA and when to seek immediate care; basal insulin during illness",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-0963",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Endocrine emergencies",
+   "subtopic": "Hyperglycemic crises",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with type 2 diabetes may have hyperosmolar hyperglycemic state (HHS). Where does the ADA say the client should be evaluated?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "At home with telehealth checks"
+     },
+     {
+      "id": "o2",
+      "text": "At the next routine clinic visit"
+     },
+     {
+      "id": "o3",
+      "text": "At an urgent care visit within a week"
+     },
+     {
+      "id": "o4",
+      "text": "In the inpatient setting, immediately"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Suspected HHS should be immediately evaluated and treated in the inpatient setting.",
+   "rationale_by_option": {
+    "o1": "Suspected HHS is evaluated and treated in the inpatient setting, not at home.",
+    "o2": "Suspected HHS needs immediate inpatient evaluation, not a routine visit.",
+    "o3": "Suspected HHS needs immediate inpatient evaluation.",
+    "o4": "Correct. Suspected HHS should be immediately evaluated and treated in the inpatient setting."
+   },
+   "teaching_point": "Suspected HHS: inpatient, now.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Hyperglycemic crises: risk factors and precipitating medications; outpatient management of mild DKA and when to seek immediate care; basal insulin during illness",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  }
+ ]
+}
