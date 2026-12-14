@@ -1624,11 +1624,11 @@
         ["First", "Gown", "Gloves"],
         ["Next", "Mask or respirator", "Goggles or face shield"],
         ["Next", "Goggles or face shield", "Gown"],
-        ["Last", "Gloves", "Mask or respirator, after leaving the room"]
+        ["Last", "Gloves", "Mask before leaving; respirator after leaving, door closed"]
       ], "cards": ["FC-RN-131", "FC-RN-132"]},
       {"type": "table", "title": "Hand hygiene (CDC)", "span": 2, "head": ["Method", "When", "How long"], "rows": [
         ["Alcohol-based hand sanitizer", "Preferred in most clinical situations, unless hands are visibly soiled", "Rub all surfaces until dry, about 20 seconds"],
-        ["Soap and water", "Hands visibly soiled, before eating, after the restroom, C. difficile or norovirus outbreaks", "At least 15 seconds"]
+        ["Soap and water", "Hands visibly soiled, before eating, after the restroom, during C. difficile or norovirus outbreaks", "At least 15 seconds"]
       ], "cards": ["FC-RN-128", "FC-RN-129"]}
     ],
     "sections": [
@@ -1640,18 +1640,18 @@
       ]],
       ["Isolation details", [
         ["FC-RN-124", "Only when medically necessary; on Droplet the client wears a mask, on Airborne if possible."],
-        ["FC-RN-125", "Nursing homes: gown and gloves for high-contact care with wounds, devices or an MDRO."],
+        ["FC-RN-125", "Nursing homes: gown and gloves for high-contact care with wounds, indwelling devices or an MDRO, when Contact Precautions do not apply."],
         ["FC-RN-126", "Dressing, bathing, transfers, toileting, linens, device and wound care."],
         ["FC-RN-127", "None; residents still join group activities."],
         ["FC-RN-130", "Before client contact or aseptic tasks; after body fluids, contact or glove removal."],
         ["FC-RN-133", "Right after removing all PPE, and between steps if hands get contaminated."]
       ]],
       ["Sharps and exposure (OSHA)", [
-        ["FC-RN-134", "Not allowed unless required; then one-handed or with a device."],
+        ["FC-RN-134", "Not allowed unless no alternative is feasible or a specific medical or dental procedure requires it; then one-handed or by device."],
         ["FC-RN-135", "Closable, puncture resistant, leakproof, labeled or color-coded."],
         ["FC-RN-136", "Sharps containers, self-sheathing needles, needleless systems."],
         ["FC-RN-137", "Change how a task is done, such as no two-handed recapping."],
-        ["FC-RN-138", "Blood or other infectious material on eyes, mouth, mucous membranes, broken skin, or parenteral."]
+        ["FC-RN-138", "Eye, mouth, mucous membrane, broken skin or parenteral contact with blood or other potentially infectious material."]
       ]]
     ]
   },
@@ -1735,11 +1735,11 @@
         ["First", "Gown", "Gloves"],
         ["Next", "Mask or respirator", "Goggles or face shield"],
         ["Next", "Goggles or face shield", "Gown"],
-        ["Last", "Gloves", "Mask or respirator, after leaving the room"]
+        ["Last", "Gloves", "Mask before leaving; respirator after leaving, door closed"]
       ], "cards": ["FC-PN-131", "FC-PN-132"]},
       {"type": "table", "title": "Hand hygiene (CDC)", "span": 2, "head": ["Method", "When", "How long"], "rows": [
         ["Alcohol-based hand sanitizer", "Preferred in most clinical situations, unless hands are visibly soiled", "Rub all surfaces until dry, about 20 seconds"],
-        ["Soap and water", "Hands visibly soiled, before eating, after the restroom, C. difficile or norovirus outbreaks", "At least 15 seconds"]
+        ["Soap and water", "Hands visibly soiled, before eating, after the restroom, during C. difficile or norovirus outbreaks", "At least 15 seconds"]
       ], "cards": ["FC-PN-128", "FC-PN-129"]}
     ],
     "sections": [
@@ -1751,18 +1751,18 @@
       ]],
       ["Isolation details", [
         ["FC-PN-124", "Only when medically necessary; on Droplet the client wears a mask, on Airborne if possible."],
-        ["FC-PN-125", "Nursing homes: gown and gloves for high-contact care with wounds, devices or an MDRO."],
+        ["FC-PN-125", "Nursing homes: gown and gloves for high-contact care with wounds, indwelling devices or an MDRO, when Contact Precautions do not apply."],
         ["FC-PN-126", "Dressing, bathing, transfers, toileting, linens, device and wound care."],
         ["FC-PN-127", "None; residents still join group activities."],
         ["FC-PN-130", "Before client contact or aseptic tasks; after body fluids, contact or glove removal."],
         ["FC-PN-133", "Right after removing all PPE, and between steps if hands get contaminated."]
       ]],
       ["Sharps and exposure (OSHA)", [
-        ["FC-PN-134", "Not allowed unless required; then one-handed or with a device."],
+        ["FC-PN-134", "Not allowed unless no alternative is feasible or a specific medical or dental procedure requires it; then one-handed or by device."],
         ["FC-PN-135", "Closable, puncture resistant, leakproof, labeled or color-coded."],
         ["FC-PN-136", "Sharps containers, self-sheathing needles, needleless systems."],
         ["FC-PN-137", "Change how a task is done, such as no two-handed recapping."],
-        ["FC-PN-138", "Blood or other infectious material on eyes, mouth, mucous membranes, broken skin, or parenteral."]
+        ["FC-PN-138", "Eye, mouth, mucous membrane, broken skin or parenteral contact with blood or other potentially infectious material."]
       ]]
     ]
   },
