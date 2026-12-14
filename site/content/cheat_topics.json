@@ -1628,7 +1628,7 @@
       ], "cards": ["FC-RN-131", "FC-RN-132"]},
       {"type": "table", "title": "Hand hygiene (CDC)", "span": 2, "head": ["Method", "When", "How long"], "rows": [
         ["Alcohol-based hand sanitizer", "Preferred in most clinical situations, unless hands are visibly soiled", "Rub all surfaces until dry, about 20 seconds"],
-        ["Soap and water", "Hands visibly soiled, before eating, after the restroom, during C. difficile or norovirus outbreaks", "At least 15 seconds"]
+        ["Soap and water", "Hands visibly soiled, before eating, after the restroom, caring for suspected or confirmed C. difficile or norovirus during an outbreak", "At least 15 seconds"]
       ], "cards": ["FC-RN-128", "FC-RN-129"]}
     ],
     "sections": [
@@ -1739,7 +1739,7 @@
       ], "cards": ["FC-PN-131", "FC-PN-132"]},
       {"type": "table", "title": "Hand hygiene (CDC)", "span": 2, "head": ["Method", "When", "How long"], "rows": [
         ["Alcohol-based hand sanitizer", "Preferred in most clinical situations, unless hands are visibly soiled", "Rub all surfaces until dry, about 20 seconds"],
-        ["Soap and water", "Hands visibly soiled, before eating, after the restroom, during C. difficile or norovirus outbreaks", "At least 15 seconds"]
+        ["Soap and water", "Hands visibly soiled, before eating, after the restroom, caring for suspected or confirmed C. difficile or norovirus during an outbreak", "At least 15 seconds"]
       ], "cards": ["FC-PN-128", "FC-PN-129"]}
     ],
     "sections": [
