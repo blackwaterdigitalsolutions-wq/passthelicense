@@ -1,0 +1,4646 @@
+{
+ "items": [
+  {
+   "item_id": "RN-0801",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Potassium",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's serum potassium is 6.1 mEq/L (3.5-5.0 mEq/L). Which assessment should the nurse perform first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Test the client for Chvostek's sign at the cheek."
+     },
+     {
+      "id": "o2",
+      "text": "Ask the client about thirst and a dry, sticky mouth."
+     },
+     {
+      "id": "o3",
+      "text": "Ask the client about recent constipation."
+     },
+     {
+      "id": "o4",
+      "text": "Check the client's cardiac rhythm on the ECG."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The potassium is above the stated range. Signs and symptoms of hyperkalemia are generally cardiac in nature and include ECG abnormalities, which may progress to cardiac dysrhythmias and cardiac arrest, so the cardiac rhythm is checked first.",
+   "rationale_by_option": {
+    "o1": "Chvostek's sign is a classic sign of acute hypocalcemia, not hyperkalemia.",
+    "o2": "Severe thirst and sticky mucous membranes are signs of hypernatremia, not hyperkalemia.",
+    "o3": "Constipation is a sign of hypercalcemia; it is not the priority with a high potassium level.",
+    "o4": "Correct. Signs of hyperkalemia are generally cardiac in nature, and ECG abnormalities may progress to dysrhythmias and cardiac arrest."
+   },
+   "teaching_point": "High potassium: check the heart rhythm first.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0802",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Potassium",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client's serum potassium is 6.3 mEq/L (3.5-5.0 mEq/L). Which findings are signs of hyperkalemia?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Muscle cramping"
+     },
+     {
+      "id": "o2",
+      "text": "Diarrhea"
+     },
+     {
+      "id": "o3",
+      "text": "Severe thirst with sticky mucous membranes"
+     },
+     {
+      "id": "o4",
+      "text": "Irritability"
+     },
+     {
+      "id": "o5",
+      "text": "ECG abnormalities"
+     },
+     {
+      "id": "o6",
+      "text": "Constipation with increased urination"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs and symptoms of hyperkalemia are generally cardiac in nature and include irritability, cramping, diarrhea and ECG abnormalities.",
+   "rationale_by_option": {
+    "o1": "Correct. Cramping is listed with hyperkalemia.",
+    "o2": "Correct. Diarrhea is listed with hyperkalemia.",
+    "o3": "Severe thirst and sticky mucous membranes are signs of hypernatremia.",
+    "o4": "Correct. Irritability is listed with hyperkalemia.",
+    "o5": "Correct. ECG abnormalities are listed with hyperkalemia and may progress to dysrhythmias.",
+    "o6": "Constipation and increased urination are signs of hypercalcemia."
+   },
+   "teaching_point": "Hyperkalemia: irritability, cramping, diarrhea, ECG changes.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0803",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Potassium",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client's serum potassium is 2.9 mEq/L (3.5-5.0 mEq/L). Which findings should the nurse expect?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Lethargy"
+     },
+     {
+      "id": "o2",
+      "text": "Arrhythmias"
+     },
+     {
+      "id": "o3",
+      "text": "Numbness and tingling of the lips"
+     },
+     {
+      "id": "o4",
+      "text": "Weakness"
+     },
+     {
+      "id": "o5",
+      "text": "A thready pulse"
+     },
+     {
+      "id": "o6",
+      "text": "Severe thirst"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs and symptoms of hypokalemia include weakness, arrhythmias, lethargy and a thready pulse.",
+   "rationale_by_option": {
+    "o1": "Correct. Lethargy is a sign of hypokalemia.",
+    "o2": "Correct. Arrhythmias are a sign of hypokalemia.",
+    "o3": "Numbness and tingling of the lips are signs of hypocalcemia.",
+    "o4": "Correct. Weakness is a sign of hypokalemia.",
+    "o5": "Correct. A thready pulse is a sign of hypokalemia.",
+    "o6": "Severe thirst is a sign of hypernatremia."
+   },
+   "teaching_point": "Hypokalemia: weak, lethargic, thready pulse, arrhythmias.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0804",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Potassium",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client admitted with vomiting has a serum potassium of 3.0 mEq/L (3.5-5.0 mEq/L). Which action should the nurse plan?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Have the client keep both legs elevated on pillows."
+     },
+     {
+      "id": "o2",
+      "text": "Place the client on continuous telemetry monitoring."
+     },
+     {
+      "id": "o3",
+      "text": "Check the client for Trousseau's sign every shift."
+     },
+     {
+      "id": "o4",
+      "text": "Encourage foods and drinks that are low in potassium."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Signs of hypokalemia include arrhythmias, and clients with hypokalemia should be placed on continuous telemetry monitoring.",
+   "rationale_by_option": {
+    "o1": "Leg elevation does not address the risk of arrhythmias from a low potassium level.",
+    "o2": "Correct. Clients with hypokalemia should be placed on continuous telemetry monitoring, because low potassium causes arrhythmias.",
+    "o3": "Trousseau's sign is a sign of hypocalcemia, not hypokalemia.",
+    "o4": "A low-potassium diet would not help a client whose potassium is already low."
+   },
+   "teaching_point": "Low potassium: continuous telemetry.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0805",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Sodium",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's serum sodium is 124 mEq/L (136-145 mEq/L), and the client has a headache and new confusion. For which complication should the nurse monitor most closely?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tetany"
+     },
+     {
+      "id": "o2",
+      "text": "Constipation"
+     },
+     {
+      "id": "o3",
+      "text": "Seizures"
+     },
+     {
+      "id": "o4",
+      "text": "Diarrhea"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Symptoms of hyponatremia are headache, confusion, seizures and coma. Altered sodium levels often cause neurological symptoms because water moves into brain cells and causes them to swell.",
+   "rationale_by_option": {
+    "o1": "Tetany is linked with low calcium or low magnesium, not low sodium.",
+    "o2": "Constipation is a sign of hypercalcemia, not hyponatremia.",
+    "o3": "Correct. Symptoms of hyponatremia are headache, confusion, seizures and coma, from water moving into brain cells and causing them to swell.",
+    "o4": "Diarrhea is a sign of hyperkalemia, not hyponatremia."
+   },
+   "teaching_point": "Low sodium: headache, confusion, then seizures and coma.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0806",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Electrolyte imbalances",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse reviews findings for several clients. For each finding, select the electrolyte imbalance it most closely matches.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Severe thirst and sticky mucous membranes"
+     },
+     {
+      "id": "r2",
+      "text": "Involuntary twitching of facial muscles when the facial nerve is tapped"
+     },
+     {
+      "id": "r3",
+      "text": "Hyporeflexia with bradycardia"
+     },
+     {
+      "id": "r4",
+      "text": "Constipation with skeletal muscle weakness"
+     },
+     {
+      "id": "r5",
+      "text": "Numbness and tingling of the lips, hands and feet"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Hypernatremia"
+     },
+     {
+      "id": "c2",
+      "text": "Hypocalcemia"
+     },
+     {
+      "id": "c3",
+      "text": "Hypermagnesemia"
+     },
+     {
+      "id": "c4",
+      "text": "Hypercalcemia"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Hypernatremia brings severe thirst and sticky mucous membranes. Hypocalcemia brings paresthesias, muscle cramps, tetany and Chvostek's sign. Hypermagnesemia brings bradycardia, a weak and thready pulse, hyporeflexia and muscle weakness. Hypercalcemia brings nausea, vomiting, constipation, increased thirst or urination and skeletal muscle weakness.",
+   "rationale_by_option": {
+    "r1": "Hypernatremia: severe thirst and sticky mucous membranes are listed signs.",
+    "r2": "Hypocalcemia: this is Chvostek's sign, a classic sign of acute hypocalcemia.",
+    "r3": "Hypermagnesemia: bradycardia and hyporeflexia are listed signs.",
+    "r4": "Hypercalcemia: constipation and skeletal muscle weakness are listed symptoms.",
+    "r5": "Hypocalcemia: paresthesias of the lips, tongue, hands and feet are listed signs."
+   },
+   "teaching_point": "Match the finding to the imbalance.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0807",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Calcium",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's total serum calcium is 7.6 mg/dL (8.6-10.2 mg/dL). How should the nurse check for Trousseau's sign?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Inflate a BP cuff above systolic pressure and watch the hand."
+     },
+     {
+      "id": "o2",
+      "text": "Have the client stand with eyes closed and feet together, and watch for swaying."
+     },
+     {
+      "id": "o3",
+      "text": "Tap the tendon below the kneecap and watch the leg."
+     },
+     {
+      "id": "o4",
+      "text": "Tap the facial nerve in front of the ear and watch the face."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Trousseau's sign is a classic sign of acute hypocalcemia: a hand spasm caused by inflating a blood pressure cuff above the client's systolic pressure. Chvostek's sign is twitching of facial muscles when the facial nerve is tapped.",
+   "rationale_by_option": {
+    "o1": "Correct. Trousseau's sign is a hand spasm caused by inflating a blood pressure cuff to a level above the client's systolic pressure.",
+    "o2": "Swaying with eyes closed is not Trousseau's sign.",
+    "o3": "Tapping the knee tests a deep tendon reflex, not Trousseau's sign.",
+    "o4": "Tapping the facial nerve checks Chvostek's sign, the other classic sign of acute hypocalcemia."
+   },
+   "teaching_point": "Trousseau: cuff above systolic, hand spasm.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0808",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Magnesium",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client's serum magnesium is 3.6 mg/dL (1.6-2.6 mg/dL). Which findings should the nurse expect?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Lethargy"
+     },
+     {
+      "id": "o2",
+      "text": "Chvostek's sign"
+     },
+     {
+      "id": "o3",
+      "text": "Bradycardia"
+     },
+     {
+      "id": "o4",
+      "text": "Hyperactive reflexes"
+     },
+     {
+      "id": "o5",
+      "text": "Muscle weakness"
+     },
+     {
+      "id": "o6",
+      "text": "Hyporeflexia"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs and symptoms of hypermagnesemia include bradycardia, a weak and thready pulse, lethargy, tremors, hyporeflexia, muscle weakness and cardiac arrest. Some of the first signs are muscle weakness and decreased reflexes, and the client is placed on continuous telemetry monitoring.",
+   "rationale_by_option": {
+    "o1": "Correct. Lethargy is a sign of hypermagnesemia.",
+    "o2": "Chvostek's sign is a classic sign of acute hypocalcemia.",
+    "o3": "Correct. Bradycardia is a sign of hypermagnesemia.",
+    "o4": "Hypermagnesemia brings slow, not hyperactive, reflexes.",
+    "o5": "Correct. Muscle weakness is a sign of hypermagnesemia and among the first signs.",
+    "o6": "Correct. Hyporeflexia is a sign of hypermagnesemia; decreased reflexes are among the first signs."
+   },
+   "teaching_point": "High magnesium: slow heart, slow reflexes, weakness.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0809",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Potassium",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "A client's laboratory results: sodium 139 mEq/L (136-145 mEq/L), potassium 6.4 mEq/L (3.5-5.0 mEq/L), total calcium 9.1 mg/dL (8.6-10.2 mg/dL).",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "cardiac dysrhythmias"
+      },
+      {
+       "id": "a2",
+       "text": "seizures"
+      },
+      {
+       "id": "a3",
+       "text": "tetany"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the potassium level"
+      },
+      {
+       "id": "b2",
+       "text": "the sodium level"
+      },
+      {
+       "id": "b3",
+       "text": "the calcium level"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Only the potassium is outside its stated range. Signs of hyperkalemia are generally cardiac in nature, and ECG abnormalities may progress to cardiac dysrhythmias and cardiac arrest.",
+   "rationale_by_option": {
+    "a1": "Correct. As hyperkalemia worsens, ECG abnormalities may progress to cardiac dysrhythmias and cardiac arrest.",
+    "a2": "Seizures are linked with sodium imbalances, and the sodium is within the stated range.",
+    "a3": "Tetany is linked with low calcium, and the calcium is within the stated range.",
+    "b1": "Correct. The potassium is above the stated range, and hyperkalemia is generally cardiac in nature.",
+    "b2": "The sodium is within the stated range.",
+    "b3": "The calcium is within the stated range."
+   },
+   "teaching_point": "High potassium: risk of dysrhythmias and arrest.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0810",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Potassium",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with a serum potassium of 6.6 mEq/L (3.5-5.0 mEq/L) has a prescription for IV calcium gluconate. The client asks why. Which explanation should the nurse give?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "It helps keep the extra potassium from affecting the heart muscle."
+     },
+     {
+      "id": "o2",
+      "text": "It replaces calcium that the high potassium level has used up."
+     },
+     {
+      "id": "o3",
+      "text": "It treats the muscle cramps that come with a high potassium level."
+     },
+     {
+      "id": "o4",
+      "text": "It makes the kidneys remove potassium from the body more quickly."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "In hyperkalemia, IV calcium gluconate may be given to prevent excess potassium from affecting cardiac muscle, because hyperkalemia can progress to dysrhythmias and cardiac arrest.",
+   "rationale_by_option": {
+    "o1": "Correct. IV calcium gluconate may be given to prevent excess potassium from affecting cardiac muscle.",
+    "o2": "The prescription is not to replace calcium; it is given to protect the heart from the excess potassium.",
+    "o3": "Calcium gluconate is given to protect cardiac muscle, not to treat cramping.",
+    "o4": "Calcium gluconate is given to protect cardiac muscle, not to remove potassium through the kidneys."
+   },
+   "teaching_point": "Calcium gluconate in hyperkalemia protects the heart.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0811",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Arterial blood gases",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who received opioids after surgery has these arterial blood gas results: pH 7.30 (7.35-7.45), PaCO2 52 mm Hg (35-45 mm Hg), HCO3 25 mEq/L (22-26 mEq/L). How should the nurse interpret them?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Partially compensated respiratory alkalosis"
+     },
+     {
+      "id": "o2",
+      "text": "Uncompensated respiratory acidosis"
+     },
+     {
+      "id": "o3",
+      "text": "Uncompensated metabolic acidosis"
+     },
+     {
+      "id": "o4",
+      "text": "Fully compensated respiratory acidosis"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Check the pH first (low means acidosis), then the PaCO2 (high, opposite to the pH, so respiratory), then the HCO3 (normal, so uncompensated). Decreased ventilation from opioids is a cause of respiratory acidosis, which develops when carbon dioxide builds up in the body.",
+   "rationale_by_option": {
+    "o1": "A low pH is acidosis, not alkalosis.",
+    "o2": "Correct. The pH is low (acidosis), the PaCO2 is high in the opposite direction (respiratory), and the HCO3 is normal, so the body is not yet compensating.",
+    "o3": "A metabolic cause would show a low HCO3 moving in the same direction as the pH; here the HCO3 is normal.",
+    "o4": "In full compensation the pH is back within the normal range; here it is still low."
+   },
+   "teaching_point": "ROME: Respiratory Opposite, Metabolic Equal.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0812",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Arterial blood gases",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client having a panic attack is breathing rapidly. Arterial blood gas results: pH 7.51 (7.35-7.45), PaCO2 30 mm Hg (35-45 mm Hg), HCO3 24 mEq/L (22-26 mEq/L). How should the nurse interpret them?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Uncompensated respiratory acidosis"
+     },
+     {
+      "id": "o2",
+      "text": "Partially compensated metabolic acidosis"
+     },
+     {
+      "id": "o3",
+      "text": "Uncompensated respiratory alkalosis"
+     },
+     {
+      "id": "o4",
+      "text": "Uncompensated metabolic alkalosis"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The pH is high and the PaCO2 is low (opposite), which points to a respiratory alkalosis; the normal HCO3 shows no compensation. Respiratory alkalosis is caused by hyperventilation, which can occur with anxiety and panic attacks.",
+   "rationale_by_option": {
+    "o1": "A high pH is alkalosis, not acidosis.",
+    "o2": "A high pH is alkalosis, and the HCO3 is normal.",
+    "o3": "Correct. The pH is high (alkalosis), the PaCO2 is low in the opposite direction (respiratory), and the HCO3 is normal, so there is no compensation yet.",
+    "o4": "A metabolic alkalosis would show a high HCO3; here the HCO3 is normal."
+   },
+   "teaching_point": "Hyperventilation blows off CO2: respiratory alkalosis.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0813",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Arterial blood gases",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A client has had nasogastric suction for several days. Arterial blood gas results: pH 7.49 (7.35-7.45), PaCO2 44 mm Hg (35-45 mm Hg), HCO3 32 mEq/L (22-26 mEq/L).",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The results show {s1}, which is most likely caused by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "metabolic alkalosis"
+      },
+      {
+       "id": "a2",
+       "text": "respiratory alkalosis"
+      },
+      {
+       "id": "a3",
+       "text": "metabolic acidosis"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the nasogastric suctioning"
+      },
+      {
+       "id": "b2",
+       "text": "anxiety and hyperventilation"
+      },
+      {
+       "id": "b3",
+       "text": "severe diarrhea"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "The pH and HCO3 are both high (Metabolic Equal), and the PaCO2 is normal, so this is an uncompensated metabolic alkalosis. Prolonged vomiting or nasogastric suctioning can cause metabolic alkalosis.",
+   "rationale_by_option": {
+    "a1": "Correct. The pH is high and the HCO3 is high in the same direction, so the cause is metabolic.",
+    "a2": "A respiratory alkalosis would show a low PaCO2; here the PaCO2 is normal.",
+    "a3": "A high pH is alkalosis, not acidosis.",
+    "b1": "Correct. Prolonged vomiting or nasogastric suctioning can cause metabolic alkalosis.",
+    "b2": "Hyperventilation causes respiratory alkalosis, with a low PaCO2.",
+    "b3": "Severe diarrhea causes bicarbonate loss and metabolic acidosis."
+   },
+   "teaching_point": "NG suction or vomiting: metabolic alkalosis.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0814",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Arterial blood gases",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each client, select the acid-base imbalance the client is most at risk for.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Opioid overdose with slow, shallow breathing"
+     },
+     {
+      "id": "r2",
+      "text": "Hyperventilation during a panic attack"
+     },
+     {
+      "id": "r3",
+      "text": "Diabetic ketoacidosis"
+     },
+     {
+      "id": "r4",
+      "text": "Severe diarrhea for several days"
+     },
+     {
+      "id": "r5",
+      "text": "Prolonged vomiting"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Respiratory acidosis"
+     },
+     {
+      "id": "c2",
+      "text": "Respiratory alkalosis"
+     },
+     {
+      "id": "c3",
+      "text": "Metabolic acidosis"
+     },
+     {
+      "id": "c4",
+      "text": "Metabolic alkalosis"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c3",
+     "r5": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Respiratory acidosis develops when carbon dioxide builds up, as with decreased ventilation from opioids or sedatives. Respiratory alkalosis is caused by hyperventilation. Diabetic ketoacidosis and severe diarrhea cause metabolic acidosis. Prolonged vomiting or nasogastric suctioning can cause metabolic alkalosis.",
+   "rationale_by_option": {
+    "r1": "Respiratory acidosis: decreased ventilation from opioids lets carbon dioxide build up.",
+    "r2": "Respiratory alkalosis: hyperventilation can occur with anxiety and panic attacks.",
+    "r3": "Metabolic acidosis: diabetic ketoacidosis is a common cause.",
+    "r4": "Metabolic acidosis: severe diarrhea causes bicarbonate loss.",
+    "r5": "Metabolic alkalosis: prolonged vomiting can cause it."
+   },
+   "teaching_point": "Know the common cause of each acid-base imbalance.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0815",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Arterial blood gases",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with long-standing chronic obstructive pulmonary disease (COPD) has these results: pH 7.36 (7.35-7.45), PaCO2 58 mm Hg (35-45 mm Hg), HCO3 32 mEq/L (22-26 mEq/L). How should the nurse interpret them?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Fully compensated respiratory acidosis"
+     },
+     {
+      "id": "o2",
+      "text": "Uncompensated metabolic alkalosis"
+     },
+     {
+      "id": "o3",
+      "text": "Partially compensated respiratory acidosis"
+     },
+     {
+      "id": "o4",
+      "text": "Uncompensated respiratory acidosis"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The PaCO2 is high, as in the respiratory acidosis that COPD often causes, and the HCO3 is high because the kidneys retain it. The pH is back within the normal range, so the imbalance is fully compensated.",
+   "rationale_by_option": {
+    "o1": "Correct. COPD often causes chronic respiratory acidosis that is fully compensated by the kidneys retaining HCO3, which brings the pH back to normal.",
+    "o2": "An uncompensated imbalance has an abnormal pH; this pH is within the normal range.",
+    "o3": "Partial compensation means the pH is not yet back to normal; this pH is within the normal range.",
+    "o4": "An uncompensated imbalance has an abnormal pH; this pH is within the normal range, and the HCO3 has risen."
+   },
+   "teaching_point": "pH normal with both other values abnormal: fully compensated.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0816",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Arterial blood gases",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A nurse reviews the histories of several clients. Which clients are most at risk for metabolic acidosis?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A client with diabetic ketoacidosis"
+     },
+     {
+      "id": "o2",
+      "text": "A client with severe diarrhea"
+     },
+     {
+      "id": "o3",
+      "text": "A client with an opioid overdose"
+     },
+     {
+      "id": "o4",
+      "text": "A client having a panic attack"
+     },
+     {
+      "id": "o5",
+      "text": "A client with prolonged vomiting"
+     },
+     {
+      "id": "o6",
+      "text": "A client on long-term nasogastric suction"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "A common cause of metabolic acidosis is diabetic ketoacidosis; severe diarrhea causes it through bicarbonate loss. Vomiting and nasogastric suctioning cause metabolic alkalosis.",
+   "rationale_by_option": {
+    "o1": "Correct. Diabetic ketoacidosis is a common cause of metabolic acidosis.",
+    "o2": "Correct. Severe diarrhea causes bicarbonate loss and metabolic acidosis.",
+    "o3": "Decreased ventilation from opioids causes respiratory acidosis.",
+    "o4": "Hyperventilation with a panic attack causes respiratory alkalosis.",
+    "o5": "Prolonged vomiting can cause metabolic alkalosis.",
+    "o6": "Nasogastric suctioning can cause metabolic alkalosis."
+   },
+   "teaching_point": "Metabolic acidosis: DKA, severe diarrhea.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0817",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Blood glucose monitoring",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who takes insulin has a bedside blood glucose of 62 mg/dL. The client is awake, shaky and able to swallow. What should the nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give the scheduled insulin dose."
+     },
+     {
+      "id": "o2",
+      "text": "Recheck the blood glucose in one hour."
+     },
+     {
+      "id": "o3",
+      "text": "Call the primary health care provider."
+     },
+     {
+      "id": "o4",
+      "text": "Give the client glucose by mouth."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Glucose is the preferred treatment for the conscious individual with glucose below 70 mg/dL. For most people, 15 g of carbohydrate is ingested, and the treatment is repeated after 15 minutes if hypoglycemia persists. Insulin is held and the hypoglycemia protocol started.",
+   "rationale_by_option": {
+    "o1": "Insulin is held for low blood glucose; giving it would lower the glucose further.",
+    "o2": "Waiting an hour delays treatment; the ADA recheck comes after treatment is given.",
+    "o3": "Treatment comes first under the hypoglycemia protocol; calling delays it.",
+    "o4": "Correct. Glucose is the preferred treatment for the conscious client with glucose below 70 mg/dL."
+   },
+   "teaching_point": "Awake and low: treat by mouth now.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "15 g",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "15 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-0818",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Blood glucose monitoring",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A conscious client has a blood glucose of 65 mg/dL. The nurse follows the ADA guidance for most adults.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The nurse gives {s1} of carbohydrate, preferably glucose, and repeats the treatment if hypoglycemia persists {s2} after the first treatment.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "15 g"
+      },
+      {
+       "id": "a2",
+       "text": "5 g"
+      },
+      {
+       "id": "a3",
+       "text": "50 g"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "15 minutes"
+      },
+      {
+       "id": "b2",
+       "text": "60 minutes"
+      },
+      {
+       "id": "b3",
+       "text": "4 hours"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Glucose is the preferred treatment for the conscious individual with glucose below 70 mg/dL. For most individuals, 15 g of carbohydrate should be ingested, and fifteen minutes after the initial treatment it is repeated if hypoglycemia persists.",
+   "rationale_by_option": {
+    "a1": "Correct. For most individuals, 15 g of carbohydrate should be ingested.",
+    "a2": "The ADA amount for most individuals is 15 g of carbohydrate.",
+    "a3": "The ADA amount for most individuals is 15 g of carbohydrate.",
+    "b1": "Correct. Fifteen minutes after initial treatment, the treatment is repeated if hypoglycemia persists.",
+    "b2": "Waiting this long leaves low blood glucose untreated; the ADA recheck is at 15 minutes.",
+    "b3": "Waiting this long leaves low blood glucose untreated; the ADA recheck is at 15 minutes."
+   },
+   "teaching_point": "15 g, then recheck in 15 minutes.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "15 g",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "fifteen minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "Fifteen minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "15 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-0819",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Blood glucose monitoring",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse is classifying hypoglycemia events for clients with diabetes using the ADA classification. For each event, select the level.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Glucose 66 mg/dL; client alert and treats self"
+     },
+     {
+      "id": "r2",
+      "text": "Glucose 50 mg/dL; client alert and treats self"
+     },
+     {
+      "id": "r3",
+      "text": "Client confused and unable to treat self; needs help from another person"
+     },
+     {
+      "id": "r4",
+      "text": "Glucose 58 mg/dL; client alert and treats self"
+     },
+     {
+      "id": "r5",
+      "text": "Glucose 41 mg/dL; client alert and treats self"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Level 1"
+     },
+     {
+      "id": "c2",
+      "text": "Level 2"
+     },
+     {
+      "id": "c3",
+      "text": "Level 3"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The ADA classifies hypoglycemia as level 1 (glucose below 70 mg/dL and at or above 54 mg/dL), level 2 (glucose below 54 mg/dL) and level 3 (a severe event with altered mental and/or physical status that needs assistance for treatment, irrespective of glucose level).",
+   "rationale_by_option": {
+    "r1": "Level 1: glucose below 70 mg/dL and at or above 54 mg/dL.",
+    "r2": "Level 2: glucose below 54 mg/dL.",
+    "r3": "Level 3: a severe event with altered mental or physical status needing assistance, whatever the glucose level.",
+    "r4": "Level 1: glucose below 70 mg/dL and at or above 54 mg/dL.",
+    "r5": "Level 2: glucose below 54 mg/dL."
+   },
+   "teaching_point": "Below 70: level 1. Below 54: level 2. Needs help: level 3.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "54 mg/dL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-0820",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Blood glucose monitoring",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A client with diabetes who takes insulin skipped lunch. Highlight the findings in the nursing note that are symptoms of hypoglycemia listed by the ADA.",
+   "instructions": "Click to highlight the findings of hypoglycemia.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nursing note:"
+     },
+     {
+      "id": "h1",
+      "text": "Client says they feel shaky."
+     },
+     {
+      "id": "h2",
+      "text": "Skin is sweaty."
+     },
+     {
+      "id": "h3",
+      "text": "Is irritable with the staff."
+     },
+     {
+      "id": "h4",
+      "text": "Lung sounds are clear."
+     },
+     {
+      "id": "h5",
+      "text": "Is confused about the day."
+     },
+     {
+      "id": "h6",
+      "text": "Reports feeling hungry."
+     },
+     {
+      "id": "h7",
+      "text": "Abdomen is soft."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h5",
+     "h6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The ADA lists symptoms of hypoglycemia including, but not limited to, shakiness, irritability, confusion, tachycardia, sweating and hunger.",
+   "rationale_by_option": {
+    "h1": "Correct. Shakiness is a listed symptom.",
+    "h2": "Correct. Sweating is a listed symptom.",
+    "h3": "Correct. Irritability is a listed symptom.",
+    "h4": "Clear lung sounds are not a symptom of hypoglycemia.",
+    "h5": "Correct. Confusion is a listed symptom.",
+    "h6": "Correct. Hunger is a listed symptom.",
+    "h7": "A soft abdomen is not a symptom of hypoglycemia."
+   },
+   "teaching_point": "Hypoglycemia: shaky, sweaty, irritable, confused, hungry, fast heart.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-0821",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Blood glucose monitoring",
+   "subtopic": "Hypoglycemia",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which client should the nurse expect to have glucagon prescribed?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A client with gout who takes a medication daily"
+     },
+     {
+      "id": "o2",
+      "text": "A client with type 1 diabetes who takes insulin"
+     },
+     {
+      "id": "o3",
+      "text": "A client with hypertension and no diabetes"
+     },
+     {
+      "id": "o4",
+      "text": "A client with prediabetes managed by diet and exercise"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Glucagon should be prescribed for all individuals taking insulin or at high risk for hypoglycemia, and preparations that do not have to be reconstituted are preferred.",
+   "rationale_by_option": {
+    "o1": "Glucagon is prescribed for people taking insulin or at high risk for hypoglycemia, which does not describe this client.",
+    "o2": "Correct. The ADA says glucagon should be prescribed for all individuals taking insulin or at high risk for hypoglycemia.",
+    "o3": "Glucagon is prescribed for people taking insulin or at high risk for hypoglycemia, which does not describe this client.",
+    "o4": "Glucagon is prescribed for people taking insulin or at high risk for hypoglycemia; diet and exercise alone do not place this client in either group."
+   },
+   "teaching_point": "Takes insulin: has glucagon prescribed.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-0822",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Blood glucose monitoring",
+   "subtopic": "Point-of-care testing",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is checking a client's blood glucose with a glucometer. Which actions are correct?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Clean the skin with an alcohol wipe and let the site dry."
+     },
+     {
+      "id": "o2",
+      "text": "Keep the hand warm and in a dependent position."
+     },
+     {
+      "id": "o3",
+      "text": "Wipe away the first drop of blood and use the second drop."
+     },
+     {
+      "id": "o4",
+      "text": "Make sure the glucometer has been calibrated per agency policy."
+     },
+     {
+      "id": "o5",
+      "text": "Puncture the skin while the alcohol is still wet."
+     },
+     {
+      "id": "o6",
+      "text": "Use the first drop of blood for the sample."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "For a fingerstick check, the nurse confirms the glucometer was calibrated per agency policy, keeps the hand warm and dependent, cleans the skin with alcohol, lets the site dry, punctures the skin, wipes away the first drop and uses the second drop.",
+   "rationale_by_option": {
+    "o1": "Correct. The skin is cleaned with an alcohol wipe and the site allowed to dry before the puncture.",
+    "o2": "Correct. Keeping the hand warm and dependent helps blood flow.",
+    "o3": "Correct. The first drop is wiped away and the second drop used.",
+    "o4": "Correct. The glucometer is calibrated per agency policy.",
+    "o5": "The site is allowed to dry before the puncture.",
+    "o6": "The first drop is wiped away; the second drop is used."
+   },
+   "teaching_point": "Let the alcohol dry; use the second drop.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0823",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Immediate postoperative assessment",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client arrives on the surgical unit after general anesthesia. Which assessment should the nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Check the incision dressing for drainage."
+     },
+     {
+      "id": "o2",
+      "text": "Check whether the client has voided since returning from surgery."
+     },
+     {
+      "id": "o3",
+      "text": "Rate the client's pain on a pain scale."
+     },
+     {
+      "id": "o4",
+      "text": "Check that the airway is patent and breathing adequate."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "After surgery, close monitoring of the client's airway, vital signs and recovery indicators takes precedence. The respiratory system receives priority as nurses closely monitor for adequate gas exchange.",
+   "rationale_by_option": {
+    "o1": "The dressing is checked, but the airway and breathing come first.",
+    "o2": "Voiding is checked later; the airway and breathing come first.",
+    "o3": "Pain is assessed, but the airway and breathing come first.",
+    "o4": "Correct. Close monitoring of the airway takes precedence, and the respiratory system receives priority."
+   },
+   "teaching_point": "After surgery: airway and breathing first.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0824",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Hemorrhage",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client returned from surgery four hours ago. Which findings suggest postoperative hemorrhage?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Cold, clammy skin"
+     },
+     {
+      "id": "o2",
+      "text": "Heart rate of 118 beats per minute"
+     },
+     {
+      "id": "o3",
+      "text": "Blood pressure at the client's baseline"
+     },
+     {
+      "id": "o4",
+      "text": "Blood pressure lower than the client's baseline"
+     },
+     {
+      "id": "o5",
+      "text": "Warm, dry skin"
+     },
+     {
+      "id": "o6",
+      "text": "Heart rate of 64 beats per minute"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of postoperative hemorrhage include a decreased blood pressure from baseline with tachycardia, and cold, clammy skin.",
+   "rationale_by_option": {
+    "o1": "Correct. Cold, clammy skin is a sign of hemorrhage.",
+    "o2": "Correct. Tachycardia with a lower blood pressure is a sign of hemorrhage.",
+    "o3": "Hemorrhage brings a blood pressure below the client's baseline.",
+    "o4": "Correct. A decreased blood pressure from baseline is a sign of hemorrhage.",
+    "o5": "Hemorrhage brings cold, clammy skin, not warm, dry skin.",
+    "o6": "This is not tachycardia, which goes with hemorrhage."
+   },
+   "teaching_point": "Bleeding: BP down from baseline, pulse up, cold clammy skin.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0825",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Wound complications",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with an abdominal incision coughs and says, \"Something gave way.\" The nurse sees a loop of bowel through the incision. What should the nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Have the client cough to check the incision."
+     },
+     {
+      "id": "o2",
+      "text": "Help the client sit upright in bed."
+     },
+     {
+      "id": "o3",
+      "text": "Cover the wound with a sterile saline dressing."
+     },
+     {
+      "id": "o4",
+      "text": "Gently press the bowel back into the wound with sterile gloves."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Evisceration is protrusion of internal organs through a dehisced incision. The nurse covers the open wound with a sterile nonadherent or saline dressing, places the client in a low Fowler's position, advises the client to limit movement and avoid coughing, keeps the client NPO and notifies the surgeon immediately.",
+   "rationale_by_option": {
+    "o1": "Coughing increases wound stress, and the client is advised to avoid it.",
+    "o2": "The client is placed in a low Fowler's position to reduce tension on the wound.",
+    "o3": "Correct. The open wound is covered with a sterile nonadherent or saline dressing to protect the underlying tissues until the surgeon assesses it.",
+    "o4": "The protruding organ is covered and protected for the surgeon, not pushed back in."
+   },
+   "teaching_point": "Evisceration: cover with sterile saline dressing, low Fowler's, call the surgeon.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0826",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Wound complications",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client's abdominal incision has separated, exposing the tissue under it. Which actions should the nurse take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Encourage the client to walk in the hall."
+     },
+     {
+      "id": "o2",
+      "text": "Place the client in a low Fowler's position."
+     },
+     {
+      "id": "o3",
+      "text": "Keep the client NPO."
+     },
+     {
+      "id": "o4",
+      "text": "Cover the wound with a sterile nonadherent or saline dressing."
+     },
+     {
+      "id": "o5",
+      "text": "Notify the surgeon immediately."
+     },
+     {
+      "id": "o6",
+      "text": "Advise the client to limit movement and avoid coughing."
+     },
+     {
+      "id": "o7",
+      "text": "Leave the wound open to air until the surgeon arrives."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Dehiscence is separation of the surgical wound edges, exposing underlying tissues. The nurse notifies the surgeon immediately, covers the wound with a sterile nonadherent or saline dressing, places the client in a low Fowler's position, advises the client to limit movement and avoid coughing, and keeps the client NPO.",
+   "rationale_by_option": {
+    "o1": "Walking increases wound stress; the client is advised to limit movement.",
+    "o2": "Correct. A low Fowler's position reduces tension on the wound.",
+    "o3": "Correct. The client is kept NPO in preparation for possible surgery.",
+    "o4": "Correct. A sterile nonadherent or saline dressing protects the underlying tissues.",
+    "o5": "Correct. The surgeon is notified immediately for evaluation and intervention.",
+    "o6": "Correct. Movement and coughing increase wound stress.",
+    "o7": "The open wound is covered with a sterile dressing, not left open."
+   },
+   "teaching_point": "Dehiscence: cover, low Fowler's, NPO, call the surgeon.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0827",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Urinary retention",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client has not voided since surgery and the lower abdomen looks distended. What should the nurse do first?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give a prescribed diuretic."
+     },
+     {
+      "id": "o2",
+      "text": "Document the finding and recheck next shift."
+     },
+     {
+      "id": "o3",
+      "text": "Scan the bladder per agency policy."
+     },
+     {
+      "id": "o4",
+      "text": "Restrict the client's oral fluids."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Signs of urinary retention include being unable to void after surgery and bladder distention. The nurse performs bladder scanning per agency policy, catheterizes the client as needed to relieve retention, and helps the client sit to void if orders allow.",
+   "rationale_by_option": {
+    "o1": "A diuretic adds urine to a bladder that may not be emptying.",
+    "o2": "Waiting leaves possible retention unassessed.",
+    "o3": "Correct. Being unable to void and bladder distention are signs of urinary retention; the nurse performs bladder scanning per agency policy.",
+    "o4": "Restricting fluids does not assess or relieve retention."
+   },
+   "teaching_point": "Can't void and distended: scan the bladder.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0828",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Paralytic ileus",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "A nurse is assessing a client on the second day after abdominal surgery. Highlight the findings that suggest a paralytic ileus.",
+   "instructions": "Click to highlight the findings of paralytic ileus.",
+   "exhibit_refs": [],
+   "layout": {
+    "segments": [
+     {
+      "text": "Assessment:"
+     },
+     {
+      "id": "h1",
+      "text": "Bowel sounds absent in all four quadrants."
+     },
+     {
+      "id": "h2",
+      "text": "Has not passed flatus or stool."
+     },
+     {
+      "id": "h3",
+      "text": "Abdomen distended and painful."
+     },
+     {
+      "id": "h4",
+      "text": "Vomited once this morning."
+     },
+     {
+      "id": "h5",
+      "text": "Incision edges well approximated."
+     },
+     {
+      "id": "h6",
+      "text": "Voiding without difficulty."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Paralytic ileus is temporary paralysis of the intestines, leading to absent bowel sounds and inability to pass flatus or stool. Signs include absent bowel sounds, no flatus or stool, abdominal distension and pain, and nausea and vomiting.",
+   "rationale_by_option": {
+    "h1": "Correct. Absent bowel sounds are a sign of paralytic ileus.",
+    "h2": "Correct. No flatus or stool is a sign of paralytic ileus.",
+    "h3": "Correct. Abdominal distension and pain are signs of paralytic ileus.",
+    "h4": "Correct. Nausea and vomiting are signs of paralytic ileus.",
+    "h5": "Approximated incision edges are an expected finding.",
+    "h6": "Voiding without difficulty is an expected finding."
+   },
+   "teaching_point": "Ileus: no bowel sounds, no flatus, distension, vomiting.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0829",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Paralytic ileus",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client has a paralytic ileus after surgery. Which actions should the nurse expect to carry out?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give IV fluids as prescribed."
+     },
+     {
+      "id": "o2",
+      "text": "Keep the client NPO."
+     },
+     {
+      "id": "o3",
+      "text": "Insert a nasogastric tube to suction as prescribed."
+     },
+     {
+      "id": "o4",
+      "text": "Offer clear liquids by mouth each hour."
+     },
+     {
+      "id": "o5",
+      "text": "Offer a high-fiber snack to restart the bowel."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "For paralytic ileus, the nurse initiates nasogastric suction as prescribed to decompress the stomach and intestines, keeps the client NPO and gives IV fluids to maintain hydration as indicated.",
+   "rationale_by_option": {
+    "o1": "Correct. IV fluids maintain hydration.",
+    "o2": "Correct. The client is kept NPO.",
+    "o3": "Correct. A nasogastric tube with suction decompresses the stomach and intestines.",
+    "o4": "The client is kept NPO, so nothing is given by mouth.",
+    "o5": "The client is kept NPO, so nothing is given by mouth."
+   },
+   "teaching_point": "Ileus: NG suction, NPO, IV fluids.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0830",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Respiratory complications",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse is teaching a client after surgery how to prevent atelectasis and pneumonia. Which instruction should the nurse give?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Cough and deep breathe or use the incentive spirometer."
+     },
+     {
+      "id": "o2",
+      "text": "Avoid deep breaths because they will pull on the incision."
+     },
+     {
+      "id": "o3",
+      "text": "Lie flat in one position to protect the incision."
+     },
+     {
+      "id": "o4",
+      "text": "Stay in bed until the incision has fully healed."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "To prevent atelectasis and pneumonia, the nurse teaches coughing and deep breathing or use of the incentive spirometer, if prescribed, encourages frequent position changes, and helps the client out of bed to ambulate as soon as possible.",
+   "rationale_by_option": {
+    "o1": "Correct. The nurse teaches the client to cough and deep breathe or use the incentive spirometer, if prescribed.",
+    "o2": "Deep breathing is encouraged to expand the lungs and move secretions.",
+    "o3": "Frequent position changes help postural drainage and lung expansion.",
+    "o4": "Ambulating as soon as possible promotes ventilation and prevents atelectasis and pneumonia."
+   },
+   "teaching_point": "Cough, deep breathe, move, walk early.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0831",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Venous thromboembolism",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which interventions may be prescribed to prevent deep vein thrombosis after surgery?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Bed rest until discharge"
+     },
+     {
+      "id": "o2",
+      "text": "Keeping the legs still"
+     },
+     {
+      "id": "o3",
+      "text": "Anticoagulant therapy"
+     },
+     {
+      "id": "o4",
+      "text": "Early ambulation"
+     },
+     {
+      "id": "o5",
+      "text": "Anti-embolism stockings"
+     },
+     {
+      "id": "o6",
+      "text": "Sequential compression devices"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Prophylactic interventions for preventing clots and DVT may include anticoagulant therapy, sequential compression devices, anti-embolism stockings and early ambulation. Signs of DVT include unilateral redness, warmth, edema and possible calf pain.",
+   "rationale_by_option": {
+    "o1": "Bed rest works against early ambulation, which helps prevent DVT.",
+    "o2": "Keeping the legs still works against early ambulation, which helps prevent DVT.",
+    "o3": "Correct. Anticoagulant therapy is a DVT prevention measure.",
+    "o4": "Correct. Early ambulation is a DVT prevention measure.",
+    "o5": "Correct. Anti-embolism stockings are a DVT prevention measure.",
+    "o6": "Correct. Sequential compression devices are a DVT prevention measure."
+   },
+   "teaching_point": "DVT prevention: anticoagulant, SCDs, stockings, walking.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0832",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Hypothermia",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A nurse is caring for several clients after surgery. Which clients are at the greatest risk for hypothermia?",
+   "instructions": "Select 2.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "An older adult after a long surgery"
+     },
+     {
+      "id": "o2",
+      "text": "A young adult after a brief procedure"
+     },
+     {
+      "id": "o3",
+      "text": "A middle-aged adult after a brief procedure"
+     },
+     {
+      "id": "o4",
+      "text": "A middle-aged adult awake after local anesthesia only"
+     },
+     {
+      "id": "o5",
+      "text": "A child after a long surgery"
+     },
+     {
+      "id": "o6",
+      "text": "A young adult with a fever before a brief procedure"
+     }
+    ],
+    "select": 2
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 2,
+   "ui_constraints": {
+    "select": 2
+   },
+   "rationale_overall": "Clients who were in surgery for a long period of time are at risk for hypothermia, especially children and older adults.",
+   "rationale_by_option": {
+    "o1": "Correct. Clients in surgery for a long time are at risk for hypothermia, especially older adults.",
+    "o2": "A brief procedure in a young adult carries less risk than a long surgery in a child or older adult.",
+    "o3": "A brief procedure carries less risk than a long surgery in a child or older adult.",
+    "o4": "Clients in a long surgery, especially children and older adults, are the ones at highest risk.",
+    "o5": "Correct. Clients in surgery for a long time are at risk for hypothermia, especially children.",
+    "o6": "A brief procedure carries less risk than a long surgery in a child or older adult."
+   },
+   "teaching_point": "Long surgery plus a child or older adult: watch for hypothermia.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0833",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Postoperative care",
+   "subtopic": "Postoperative complications",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each postoperative finding, select the complication it most closely matches.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Absent bowel sounds and no flatus or stool"
+     },
+     {
+      "id": "r2",
+      "text": "Blood pressure below baseline, heart rate 120, cold and clammy skin"
+     },
+     {
+      "id": "r3",
+      "text": "Wound edges separated with underlying tissue exposed"
+     },
+     {
+      "id": "r4",
+      "text": "Internal organs protruding through the incision"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Paralytic ileus"
+     },
+     {
+      "id": "c2",
+      "text": "Hemorrhage"
+     },
+     {
+      "id": "c3",
+      "text": "Dehiscence"
+     },
+     {
+      "id": "c4",
+      "text": "Evisceration"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Paralytic ileus shows absent bowel sounds and no flatus or stool. Hemorrhage shows a blood pressure below baseline with tachycardia and cold, clammy skin. Dehiscence is separation of wound edges; evisceration is protrusion of organs through the dehisced incision.",
+   "rationale_by_option": {
+    "r1": "Paralytic ileus: absent bowel sounds and no flatus or stool.",
+    "r2": "Hemorrhage: a decreased blood pressure from baseline with tachycardia and cold, clammy skin.",
+    "r3": "Dehiscence: separation of the surgical wound edges, exposing underlying tissues.",
+    "r4": "Evisceration: protrusion of internal organs through a dehisced incision."
+   },
+   "teaching_point": "Match each finding to its postoperative complication.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0834",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Enteral tubes",
+   "subtopic": "Verifying placement",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's nasogastric feeding tube was just inserted. How should the nurse confirm initial placement before the first feeding?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Obtain a prescribed X-ray of the tube."
+     },
+     {
+      "id": "o2",
+      "text": "Check the pH of the tube aspirate."
+     },
+     {
+      "id": "o3",
+      "text": "Inject air and listen over the stomach."
+     },
+     {
+      "id": "o4",
+      "text": "Aspirate contents from the tube."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The placement of an enteral tube is immediately verified after insertion by an X-ray. The whoosh test and aspirating GI contents are unreliable and should no longer be used to verify placement.",
+   "rationale_by_option": {
+    "o1": "Correct. Placement of an enteral tube is verified immediately after insertion by an X-ray.",
+    "o2": "Bedside pH testing can help show whether a tube has become dislocated, but initial placement is verified by X-ray.",
+    "o3": "The whoosh test is unreliable and should no longer be used to verify placement.",
+    "o4": "Aspirating GI contents is unreliable and should no longer be used to verify placement."
+   },
+   "teaching_point": "New feeding tube: X-ray confirms placement.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Verifying placement (X-ray; unreliable bedside methods); checking placement before use; head of bed elevation; gastric residual volume; flushing; signs of possible aspiration; Salem Sump tubes",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0835",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Enteral tubes",
+   "subtopic": "Aspiration",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "During a continuous tube feeding, a client starts coughing and becomes short of breath. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Slow the feeding rate and recheck the client's breathing next hour."
+     },
+     {
+      "id": "o2",
+      "text": "Flush the tube with water, then keep the feeding running."
+     },
+     {
+      "id": "o3",
+      "text": "Stop the feeding and notify the primary health care provider."
+     },
+     {
+      "id": "o4",
+      "text": "Lower the head of the bed and keep the feeding running."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "If a client shows respiratory signs of possible aspiration, the nurse immediately notifies the primary health care provider and withholds enteral feedings and medications until tube placement is verified.",
+   "rationale_by_option": {
+    "o1": "Slowing the rate still delivers feeding during signs of possible aspiration.",
+    "o2": "Flushing and continuing the feeding ignores signs of possible aspiration.",
+    "o3": "Correct. With respiratory signs of possible aspiration, the nurse immediately notifies the primary health care provider and withholds feedings and medications until placement is verified.",
+    "o4": "The head of the bed is kept raised unless contraindicated; lowering it raises the risk of aspiration."
+   },
+   "teaching_point": "Coughing or dyspnea during a feeding: stop, call, verify placement.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Verifying placement (X-ray; unreliable bedside methods); checking placement before use; head of bed elevation; gastric residual volume; flushing; signs of possible aspiration; Salem Sump tubes",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0836",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Enteral tubes",
+   "subtopic": "Tube feeding care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is caring for a client receiving tube feedings. Which actions are correct?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Document each placement check."
+     },
+     {
+      "id": "o2",
+      "text": "Lay the client flat while the feeding runs."
+     },
+     {
+      "id": "o3",
+      "text": "Use bedside pH testing of aspirate to help check for a dislocated tube."
+     },
+     {
+      "id": "o4",
+      "text": "Use the whoosh test to confirm placement."
+     },
+     {
+      "id": "o5",
+      "text": "Keep the head of the bed raised unless contraindicated."
+     },
+     {
+      "id": "o6",
+      "text": "Check tube placement before every use."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Tube placement is checked before every use and documented, and bedside visualization or pH testing of aspirate can help show whether the tube has become dislocated. The head of the bed is kept raised unless contraindicated. The whoosh test is unreliable.",
+   "rationale_by_option": {
+    "o1": "Correct. Placement checks are documented.",
+    "o2": "The head of the bed is kept raised, not flat, during feedings.",
+    "o3": "Correct. Bedside visualization or pH testing of tube aspirate can help determine whether the tube has become dislocated.",
+    "o4": "The whoosh test is unreliable and should no longer be used.",
+    "o5": "Correct. The head of the bed is raised unless contraindicated.",
+    "o6": "Correct. Placement is checked before every use."
+   },
+   "teaching_point": "Check placement before each use; keep the head of the bed up.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Verifying placement (X-ray; unreliable bedside methods); checking placement before use; head of bed elevation; gastric residual volume; flushing; signs of possible aspiration; Salem Sump tubes",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0837",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Enteral tubes",
+   "subtopic": "Verifying placement",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client has a nasogastric tube that was confirmed by X-ray yesterday. When should the nurse check placement?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Only when the tube is first inserted"
+     },
+     {
+      "id": "o2",
+      "text": "Once a day, at the start of the day shift"
+     },
+     {
+      "id": "o3",
+      "text": "Only if the client reports nausea"
+     },
+     {
+      "id": "o4",
+      "text": "Before every use, including feedings"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "After X-ray confirmation, tube placement is checked before every use and documented, including before feedings and medications, because a tube can become dislocated.",
+   "rationale_by_option": {
+    "o1": "After the initial X-ray, placement still needs checking because the tube can become dislocated.",
+    "o2": "Placement is checked before every use, not once a day.",
+    "o3": "Placement is checked routinely, not only when symptoms appear.",
+    "o4": "Correct. Tube placement is checked before every use, including before feedings and medications."
+   },
+   "teaching_point": "Check placement before every use.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Verifying placement (X-ray; unreliable bedside methods); checking placement before use; head of bed elevation; gastric residual volume; flushing; signs of possible aspiration; Salem Sump tubes",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0838",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Enteral tubes",
+   "subtopic": "Gastric decompression",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client needs gastric decompression. Which tube should the nurse expect to be used?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A urinary catheter placed through the client's nose"
+     },
+     {
+      "id": "o2",
+      "text": "A large-bore, double-lumen tube with a vent"
+     },
+     {
+      "id": "o3",
+      "text": "A small-bore, single-lumen feeding tube"
+     },
+     {
+      "id": "o4",
+      "text": "A small-bore tube placed past the stomach"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A Salem Sump is a large-bore, double-lumen nasogastric tube with a vent, used for gastric decompression.",
+   "rationale_by_option": {
+    "o1": "Gastric decompression uses a Salem Sump, a large-bore, double-lumen tube with a vent.",
+    "o2": "Correct. A Salem Sump is a large-bore, double-lumen tube with a vent used for gastric decompression.",
+    "o3": "Gastric decompression uses a Salem Sump, a large-bore, double-lumen tube with a vent.",
+    "o4": "Gastric decompression uses a Salem Sump, a large-bore, double-lumen tube with a vent."
+   },
+   "teaching_point": "Decompression: large-bore, double-lumen Salem Sump.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Verifying placement (X-ray; unreliable bedside methods); checking placement before use; head of bed elevation; gastric residual volume; flushing; signs of possible aspiration; Salem Sump tubes",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0839",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Drainage system care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A UAP is helping a client with a chest tube walk to a chair. Where should the drainage system be kept?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Upright and below the chest"
+     },
+     {
+      "id": "o2",
+      "text": "On the client's lap"
+     },
+     {
+      "id": "o3",
+      "text": "Laid on its side on the floor"
+     },
+     {
+      "id": "o4",
+      "text": "Hung on the bed rail above the chest"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The chest drainage system is kept upright and below the client's chest to prevent fluid from flowing back into the chest.",
+   "rationale_by_option": {
+    "o1": "Correct. The system is kept upright and below the chest to prevent fluid from flowing back into the chest.",
+    "o2": "On the lap the system may be level with the chest; it is kept upright and below the chest.",
+    "o3": "The system is kept upright, not on its side.",
+    "o4": "Above the chest, fluid can flow back into the chest."
+   },
+   "teaching_point": "Chest drainage: upright and below the chest.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0840",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Drainage system care",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A nurse sees continuous bubbling in the water seal chamber of a client's chest drainage system. What does this most likely mean?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The client's lung has re-expanded."
+     },
+     {
+      "id": "o2",
+      "text": "The suction is working as expected."
+     },
+     {
+      "id": "o3",
+      "text": "The water seal is filling with drainage."
+     },
+     {
+      "id": "o4",
+      "text": "There may be an air leak in the system."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Tidaling is expected in the water seal chamber, but continuous bubbling there may indicate a leak. Constant, gentle bubbling is expected in the suction control chamber when it is connected to suction.",
+   "rationale_by_option": {
+    "o1": "Re-expansion of the lung can stop tidaling; it does not cause continuous bubbling.",
+    "o2": "Constant, gentle bubbling is expected in the suction control chamber, not the water seal chamber.",
+    "o3": "Continuous bubbling in the water seal chamber may indicate a leak; it is not a sign of normal filling.",
+    "o4": "Correct. There should not be continuous bubbling in the water seal chamber, because it may indicate a leak."
+   },
+   "teaching_point": "Continuous bubbles in the water seal: look for a leak.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0841",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Drainage system care",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse checks a client's chest drainage system, which is connected to suction. For each finding, select whether it is expected or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Tidaling in the water seal chamber"
+     },
+     {
+      "id": "r2",
+      "text": "Continuous bubbling in the water seal chamber"
+     },
+     {
+      "id": "r3",
+      "text": "Constant, gentle bubbling in the suction control chamber"
+     },
+     {
+      "id": "r4",
+      "text": "System upright and below the client's chest"
+     },
+     {
+      "id": "r5",
+      "text": "Drainage system hung above the client's chest"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Tidaling should be seen in the water seal chamber, and constant, gentle bubbling is expected in the suction control chamber when connected to suction. Continuous bubbling in the water seal chamber may indicate a leak. The system is kept upright and below the chest.",
+   "rationale_by_option": {
+    "r1": "Expected: tidaling should be seen in the water seal chamber.",
+    "r2": "Needs follow-up: continuous bubbling in the water seal chamber may indicate a leak.",
+    "r3": "Expected: constant, gentle bubbling is expected in the suction control chamber when it is connected to suction.",
+    "r4": "Expected: the system is kept upright and below the chest.",
+    "r5": "Needs follow-up: above the chest, fluid can flow back into the chest."
+   },
+   "teaching_point": "Water seal: tidaling yes, continuous bubbling no.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0842",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Emergencies",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's chest tube tubing comes apart from the drainage system. What should the nurse use right away?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A syringe to aspirate air from the tubing"
+     },
+     {
+      "id": "o2",
+      "text": "The bedside container of sterile water or saline"
+     },
+     {
+      "id": "o3",
+      "text": "A sterile dressing taped over the insertion site"
+     },
+     {
+      "id": "o4",
+      "text": "A new drainage system from central supply"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The bedside equipment for a chest tube includes a small container of sterile water or saline to create a temporary water seal if the tubing becomes disconnected from the drainage system.",
+   "rationale_by_option": {
+    "o1": "Aspirating the tubing does not restore the water seal.",
+    "o2": "Correct. A small container of sterile water or saline is kept at the bedside to create a temporary water seal if the tubing becomes disconnected.",
+    "o3": "A dressing over the insertion site is for a tube that comes out of the chest, not for a disconnection from the drainage system.",
+    "o4": "Getting a new system takes time; the water seal is created right away with the bedside container."
+   },
+   "teaching_point": "Disconnected tubing: temporary water seal in sterile water or saline.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0843",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Emergencies",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's chest tube comes out of the chest. What should the nurse do immediately?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Clamp the end of the tube that came out."
+     },
+     {
+      "id": "o2",
+      "text": "Tape a dressing over the site and call the primary health care provider."
+     },
+     {
+      "id": "o3",
+      "text": "Place the end of the tube that came out into a container of sterile water."
+     },
+     {
+      "id": "o4",
+      "text": "Push the tube back in through the insertion site and secure it with tape."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "If the chest tube becomes dislodged from the chest, the nurse follows agency policy, which typically includes immediately taping a dressing over the insertion site, and notifies the primary health care provider.",
+   "rationale_by_option": {
+    "o1": "Clamping the tube that came out does nothing for the open insertion site.",
+    "o2": "Correct. The nurse immediately tapes a dressing over the insertion site, following agency policy, and notifies the primary health care provider.",
+    "o3": "A water seal in sterile water is for tubing disconnected from the drainage system, not a tube out of the chest.",
+    "o4": "The immediate action is to tape a dressing over the insertion site and notify the primary health care provider, not to reinsert the tube."
+   },
+   "teaching_point": "Tube out of the chest: cover the site, call the primary health care provider.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0844",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Drainage system care",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is setting up the room for a client with a new chest tube. Which items should be at the bedside?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tape"
+     },
+     {
+      "id": "o2",
+      "text": "Rubber-tipped clamps"
+     },
+     {
+      "id": "o3",
+      "text": "A tourniquet"
+     },
+     {
+      "id": "o4",
+      "text": "A urinary catheter kit"
+     },
+     {
+      "id": "o5",
+      "text": "Sterile gauze pads and petroleum gauze"
+     },
+     {
+      "id": "o6",
+      "text": "A small container of sterile water or saline"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Bedside equipment for a client with a chest tube includes rubber-tipped clamps, sterile gauze pads and/or petroleum gauze and tape, and a small container of sterile water or saline to create a temporary water seal if the tubing becomes disconnected.",
+   "rationale_by_option": {
+    "o1": "Correct. Tape is kept at the bedside.",
+    "o2": "Correct. Rubber-tipped clamps are kept at the bedside.",
+    "o3": "A tourniquet is not part of the chest tube bedside equipment.",
+    "o4": "A urinary catheter kit is not part of the chest tube bedside equipment.",
+    "o5": "Correct. Sterile gauze pads and petroleum gauze are kept at the bedside.",
+    "o6": "Correct. Sterile water or saline is kept to create a temporary water seal."
+   },
+   "teaching_point": "Chest tube bedside: clamps, gauze, tape, sterile water.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0845",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Drainage system care",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is supervising care of a client with a chest tube. Which actions need correction?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Hanging the drainage system on the bed rail above the chest"
+     },
+     {
+      "id": "o2",
+      "text": "Keeping the drainage system upright below the chest"
+     },
+     {
+      "id": "o3",
+      "text": "Clamping the chest tube routinely during care"
+     },
+     {
+      "id": "o4",
+      "text": "Checking for tidaling in the water seal chamber"
+     },
+     {
+      "id": "o5",
+      "text": "Stripping the chest tube tubing"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Routine clamping of a chest tube is not recommended because of the risk of tension pneumothorax, and the tubing is not stripped because that can cause high intraluminal pressures and a life-threatening pneumothorax. The system is kept upright and below the chest.",
+   "rationale_by_option": {
+    "o1": "Correct. Above the chest, fluid can flow back into the chest.",
+    "o2": "This is correct care: the system stays upright and below the chest.",
+    "o3": "Correct. Routine clamping is not recommended because of the risk of tension pneumothorax.",
+    "o4": "This is correct care: tidaling should be seen in the water seal chamber.",
+    "o5": "Correct. Stripping can cause high intraluminal pressures and a life-threatening pneumothorax."
+   },
+   "teaching_point": "Do not clamp routinely; do not strip.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0846",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest tubes",
+   "subtopic": "Drainage system care",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse notes that tidaling has stopped in a client's water seal chamber. Which explanations are possible?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The tubing may not be patent."
+     },
+     {
+      "id": "o2",
+      "text": "The suction control chamber is bubbling gently."
+     },
+     {
+      "id": "o3",
+      "text": "The system is placed below the chest."
+     },
+     {
+      "id": "o4",
+      "text": "The system may not be working properly."
+     },
+     {
+      "id": "o5",
+      "text": "The client's lung may have re-expanded."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "If tidaling is not occurring, the system may not be working properly, the tubing may not be patent, or the client's lung may have re-expanded.",
+   "rationale_by_option": {
+    "o1": "Correct. Absent tidaling may mean the tubing is not patent.",
+    "o2": "Gentle bubbling in the suction control chamber is expected with suction.",
+    "o3": "Keeping the system below the chest is correct care, not a reason tidaling stops.",
+    "o4": "Correct. Absent tidaling may mean the system is not working properly.",
+    "o5": "Correct. Absent tidaling may mean the lung has re-expanded."
+   },
+   "teaching_point": "No tidaling: check the system and tubing; the lung may be re-expanded.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Ernstmeyer and Christman, eds.; WisTech Open; published May 1, 2023), section 6.3 Nursing Responsibilities for Clients with Chest Tube Drainage Systems",
+     "detail": "Drainage system kept upright and below the chest; tidaling and bubbling in the water seal chamber; suction control chamber; equipment at the bedside; disconnection; dislodgement; no routine clamping; no stripping; drainage to report",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0847",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "Pulse oximetry",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which factors can affect the accuracy of a pulse oximeter reading, according to the FDA?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The client's eye color"
+     },
+     {
+      "id": "o2",
+      "text": "Skin pigmentation"
+     },
+     {
+      "id": "o3",
+      "text": "Poor circulation"
+     },
+     {
+      "id": "o4",
+      "text": "Skin temperature"
+     },
+     {
+      "id": "o5",
+      "text": "Current tobacco use"
+     },
+     {
+      "id": "o6",
+      "text": "Fingernail polish"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The FDA lists several factors that can affect the accuracy of a pulse oximeter reading, including poor circulation, skin pigmentation, skin thickness, skin temperature, current tobacco use and fingernail polish.",
+   "rationale_by_option": {
+    "o1": "Eye color is not among the factors the FDA lists.",
+    "o2": "Correct. Skin pigmentation is a listed factor.",
+    "o3": "Correct. Poor circulation is a listed factor.",
+    "o4": "Correct. Skin temperature is a listed factor.",
+    "o5": "Correct. Current tobacco use is a listed factor.",
+    "o6": "Correct. Fingernail polish is a listed factor."
+   },
+   "teaching_point": "Pulse oximetry can be off with poor circulation, pigmentation, cold skin, tobacco, polish.",
+   "references": [
+    {
+     "source": "FDA, FDA Brief: FDA Warns About Limitations and Accuracy of Pulse Oximeters (February 19, 2021)",
+     "detail": "Factors that can affect the accuracy of a pulse oximeter reading; not relying solely on pulse oximeter measurements; symptoms to watch for",
+     "url": "https://www.fda.gov/news-events/fda-brief/fda-brief-fda-warns-about-limitations-and-accuracy-pulse-oximeters"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0848",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "Pulse oximetry",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's pulse oximeter reads 96%, but the client is short of breath and the lips look bluish. What should the nurse do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Trust the oximeter reading and keep monitoring."
+     },
+     {
+      "id": "o2",
+      "text": "Act on the symptoms rather than the reading alone."
+     },
+     {
+      "id": "o3",
+      "text": "Move the probe and record the higher of two readings."
+     },
+     {
+      "id": "o4",
+      "text": "Paint the client's fingernails to improve the reading."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "While pulse oximeters are useful for estimating blood oxygen levels, they have limitations that can cause inaccurate readings, and measurements should not be relied on alone. Shortness of breath and bluish coloring of the face, lips or nails need attention.",
+   "rationale_by_option": {
+    "o1": "Pulse oximeters have limits, and readings should not be relied on alone.",
+    "o2": "Correct. The FDA warns that pulse oximeters can give inaccurate readings; shortness of breath and bluish lips call for action.",
+    "o3": "Recording a reading does not address the symptoms.",
+    "o4": "Fingernail polish can affect accuracy; it does not improve the reading."
+   },
+   "teaching_point": "Treat the client, not the oximeter number.",
+   "references": [
+    {
+     "source": "FDA, FDA Brief: FDA Warns About Limitations and Accuracy of Pulse Oximeters (February 19, 2021)",
+     "detail": "Factors that can affect the accuracy of a pulse oximeter reading; not relying solely on pulse oximeter measurements; symptoms to watch for",
+     "url": "https://www.fda.gov/news-events/fda-brief/fda-brief-fda-warns-about-limitations-and-accuracy-pulse-oximeters"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0849",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "MRI safety",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with a pacemaker is scheduled for an MRI. What should the nurse confirm before the exam?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "That the client has not had anything to eat since midnight"
+     },
+     {
+      "id": "o2",
+      "text": "That the client's blood glucose is normal"
+     },
+     {
+      "id": "o3",
+      "text": "That the pacemaker is MR Safe or MR Conditional"
+     },
+     {
+      "id": "o4",
+      "text": "That the client has voided in the last hour"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Implanted devices include artificial joints, stents, cochlear implants and pacemakers. Clients with implanted medical devices should not receive an MRI unless the device has been positively identified as MR Safe or MR Conditional, because the scan can heat the device and surrounding tissue.",
+   "rationale_by_option": {
+    "o1": "Fasting does not address the risk of an implanted device in the scanner.",
+    "o2": "Blood glucose does not address the risk of an implanted device in the scanner.",
+    "o3": "Correct. Clients with implanted devices should not have an MRI unless the device has been positively identified as MR Safe or MR Conditional.",
+    "o4": "Voiding does not address the risk of an implanted device in the scanner."
+   },
+   "teaching_point": "Implant plus MRI: confirm MR Safe or MR Conditional first.",
+   "references": [
+    {
+     "source": "FDA, MRI (Magnetic Resonance Imaging): Benefits and Risks (content current as of 12/09/2017)",
+     "detail": "Projectile risk and screening of people and objects; implanted devices (MR Safe or MR Conditional); heating and burns; loud noise and ear protection; gadolinium-based contrast agents; claustrophobia",
+     "url": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0850",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "MRI safety",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A nurse is preparing a client for an MRI. Which risks does the FDA list for MRI?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Hair loss from the magnetic field"
+     },
+     {
+      "id": "o2",
+      "text": "Heating of implanted devices and nearby tissue"
+     },
+     {
+      "id": "o3",
+      "text": "Claustrophobia inside the scanner"
+     },
+     {
+      "id": "o4",
+      "text": "Magnetic objects becoming projectiles"
+     },
+     {
+      "id": "o5",
+      "text": "Hypoglycemia from the magnetic field"
+     },
+     {
+      "id": "o6",
+      "text": "Loud noise that may harm hearing without ear protection"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o3",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The FDA lists MRI risks including magnetic objects becoming projectiles, heating that could lead to burns, loud noises that may harm hearing without ear protection, side effects of gadolinium-based contrast agents and claustrophobia.",
+   "rationale_by_option": {
+    "o1": "Hair loss is not among the MRI risks the FDA lists.",
+    "o2": "Correct. Radiofrequency energy can heat the body and implanted devices, which could lead to burns.",
+    "o3": "Correct. Some clients find the scanner uncomfortably small and experience claustrophobia.",
+    "o4": "Correct. The strong magnetic field attracts magnetic objects that can become projectiles.",
+    "o5": "Hypoglycemia is not among the MRI risks the FDA lists.",
+    "o6": "Correct. The scanner makes loud knocking noises that may harm hearing without adequate ear protection."
+   },
+   "teaching_point": "MRI risks: projectiles, heat, noise, contrast, claustrophobia.",
+   "references": [
+    {
+     "source": "FDA, MRI (Magnetic Resonance Imaging): Benefits and Risks (content current as of 12/09/2017)",
+     "detail": "Projectile risk and screening of people and objects; implanted devices (MR Safe or MR Conditional); heating and burns; loud noise and ear protection; gadolinium-based contrast agents; claustrophobia",
+     "url": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0851",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "MRI safety",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A visitor is about to walk into the MRI scanner room with a magnetic metal object in a pocket. Why should the nurse stop the visitor?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The object may make the images too dark to read."
+     },
+     {
+      "id": "o2",
+      "text": "The object may set off the scanner room's fire alarm system."
+     },
+     {
+      "id": "o3",
+      "text": "The object may make the scan run much longer."
+     },
+     {
+      "id": "o4",
+      "text": "The object may be pulled into the magnet as a projectile."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The strong, static magnetic field attracts magnetic objects, which may damage the scanner or injure the client or staff if they become projectiles. Careful screening of people and objects entering the MR environment is critical.",
+   "rationale_by_option": {
+    "o1": "The FDA risk named for magnetic objects is that they become projectiles.",
+    "o2": "The FDA risk named for magnetic objects is that they become projectiles.",
+    "o3": "The FDA risk named for magnetic objects is that they become projectiles.",
+    "o4": "Correct. The strong magnetic field attracts magnetic objects, which can become projectiles and injure the client or staff."
+   },
+   "teaching_point": "Screen every object entering the MRI room.",
+   "references": [
+    {
+     "source": "FDA, MRI (Magnetic Resonance Imaging): Benefits and Risks (content current as of 12/09/2017)",
+     "detail": "Projectile risk and screening of people and objects; implanted devices (MR Safe or MR Conditional); heating and burns; loud noise and ear protection; gadolinium-based contrast agents; claustrophobia",
+     "url": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0852",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "Orthostatic blood pressure",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "A nurse is measuring a client's orthostatic blood pressure using the CDC STEADI procedure.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "The nurse has the client lie down for {s1}, measures blood pressure and pulse, has the client stand, and repeats the measurements after standing {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "5 minutes"
+      },
+      {
+       "id": "a2",
+       "text": "1 minute"
+      },
+      {
+       "id": "a3",
+       "text": "30 minutes"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "1 and 3 minutes"
+      },
+      {
+       "id": "b2",
+       "text": "10 and 20 minutes"
+      },
+      {
+       "id": "b3",
+       "text": "30 seconds only"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Have the client lie down for 5 minutes, measure blood pressure and pulse, have the client stand, then repeat the measurements after standing 1 and 3 minutes.",
+   "rationale_by_option": {
+    "a1": "Correct. The client lies down for 5 minutes before the first measurement.",
+    "a2": "The CDC procedure has the client lie down for 5 minutes.",
+    "a3": "The CDC procedure has the client lie down for 5 minutes.",
+    "b1": "Correct. Measurements are repeated after standing 1 and 3 minutes.",
+    "b2": "The CDC procedure repeats measurements after standing 1 and 3 minutes.",
+    "b3": "The CDC procedure repeats measurements after standing 1 and 3 minutes."
+   },
+   "teaching_point": "Lie 5 minutes; stand and recheck at 1 and 3 minutes.",
+   "references": [
+    {
+     "source": "CDC STEADI, Assessment: Measuring Orthostatic Blood Pressure (2017)",
+     "detail": "Procedure (lie down 5 minutes; measure; stand; repeat after standing 1 and 3 minutes) and abnormal result (a drop in BP of 20 mm Hg or more, or in diastolic BP of 10 mm Hg or more, or lightheadedness or dizziness)",
+     "url": "https://cdc.gov/steadi/media/pdfs/steadi-assessment-measuringbp-508.pdf"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "5 minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3 minutes",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "1",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0853",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "Orthostatic blood pressure",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's blood pressure is 144/82 mm Hg lying down and 120/80 mm Hg after standing 3 minutes. The client has no dizziness. How should the nurse interpret this?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Normal, because the diastolic pressure barely changed on standing"
+     },
+     {
+      "id": "o2",
+      "text": "Abnormal, because any change on standing is abnormal"
+     },
+     {
+      "id": "o3",
+      "text": "Abnormal, because the blood pressure dropped by 24 mm Hg"
+     },
+     {
+      "id": "o4",
+      "text": "Normal, because the client has no dizziness"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A drop in BP of 20 mm Hg or more, or in diastolic BP of 10 mm Hg or more, or lightheadedness or dizziness, is considered abnormal.",
+   "rationale_by_option": {
+    "o1": "A drop in BP of 20 mm Hg or more is abnormal even when the diastolic pressure is stable.",
+    "o2": "Only a drop of the size the CDC names, or symptoms, is abnormal.",
+    "o3": "Correct. A drop in BP of 20 mm Hg or more is considered abnormal.",
+    "o4": "A drop in BP of 20 mm Hg or more is abnormal even without symptoms."
+   },
+   "teaching_point": "Drop of 20 systolic or 10 diastolic, or dizziness: abnormal.",
+   "references": [
+    {
+     "source": "CDC STEADI, Assessment: Measuring Orthostatic Blood Pressure (2017)",
+     "detail": "Procedure (lie down 5 minutes; measure; stand; repeat after standing 1 and 3 minutes) and abnormal result (a drop in BP of 20 mm Hg or more, or in diastolic BP of 10 mm Hg or more, or lightheadedness or dizziness)",
+     "url": "https://cdc.gov/steadi/media/pdfs/steadi-assessment-measuringbp-508.pdf"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "20 mm Hg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "10 mm Hg",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0854",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diagnostic tests",
+   "subtopic": "Orthostatic blood pressure",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "A nurse measured orthostatic blood pressure for several clients. For each result (lying, then standing), select whether it is abnormal.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "136/78 then 114/76 mm Hg; no symptoms"
+     },
+     {
+      "id": "r2",
+      "text": "128/84 then 124/72 mm Hg; no symptoms"
+     },
+     {
+      "id": "r3",
+      "text": "122/76 then 118/74 mm Hg; client reports dizziness"
+     },
+     {
+      "id": "r4",
+      "text": "130/80 then 126/78 mm Hg; no symptoms"
+     },
+     {
+      "id": "r5",
+      "text": "118/70 then 122/72 mm Hg; no symptoms"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Abnormal"
+     },
+     {
+      "id": "c2",
+      "text": "Not abnormal"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "A drop in BP of 20 mm Hg or more, or in diastolic BP of 10 mm Hg or more, or lightheadedness or dizziness, is considered abnormal.",
+   "rationale_by_option": {
+    "r1": "Abnormal: the BP drop meets the drop of 20 mm Hg or more.",
+    "r2": "Abnormal: the diastolic BP drop meets the drop of 10 mm Hg or more.",
+    "r3": "Abnormal: dizziness on standing is considered abnormal.",
+    "r4": "Not abnormal: the drops are small and there are no symptoms.",
+    "r5": "Not abnormal: the pressure rose slightly and there are no symptoms."
+   },
+   "teaching_point": "Check the size of each drop and ask about dizziness.",
+   "references": [
+    {
+     "source": "CDC STEADI, Assessment: Measuring Orthostatic Blood Pressure (2017)",
+     "detail": "Procedure (lie down 5 minutes; measure; stand; repeat after standing 1 and 3 minutes) and abnormal result (a drop in BP of 20 mm Hg or more, or in diastolic BP of 10 mm Hg or more, or lightheadedness or dizziness)",
+     "url": "https://cdc.gov/steadi/media/pdfs/steadi-assessment-measuringbp-508.pdf"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "20 mm Hg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "10 mm Hg",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-0855",
+   "exam": "RN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Laboratory values",
+   "subtopic": "Calcium",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client's total serum calcium is 7.4 mg/dL (8.6-10.2 mg/dL). Which serious effect should the nurse watch for?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Thirst"
+     },
+     {
+      "id": "o2",
+      "text": "Hyporeflexia"
+     },
+     {
+      "id": "o3",
+      "text": "Constipation"
+     },
+     {
+      "id": "o4",
+      "text": "Seizures"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Seizures are one of the most common serious effects of a low calcium level. Other signs of hypocalcemia include paresthesias, muscle cramps, tetany and positive Chvostek's and Trousseau's signs.",
+   "rationale_by_option": {
+    "o1": "Severe thirst is a sign of hypernatremia.",
+    "o2": "Hyporeflexia is a sign of hypermagnesemia.",
+    "o3": "Constipation is a sign of hypercalcemia.",
+    "o4": "Correct. Seizures are one of the most common serious effects of a low calcium level."
+   },
+   "teaching_point": "Low calcium: watch for seizures.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  }
+ ]
+}
