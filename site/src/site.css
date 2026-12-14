@@ -1853,6 +1853,9 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .nclex-ack h2{margin:0 0 8px;font-size:20px}
 .nclex-ack p{margin:0 0 14px}
 .nclex-tm{margin-top:28px;color:var(--muted)}
+/* NCLEX cheat sheets (#1603): the banner is web-page chrome like the page head, so it does not print; the printed
+   sheet's footer carries 'not clinical advice' and the trademark line instead. */
+@media print{.cs-page .nclex-banner{display:none!important}}
 .ngn-legal{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
 .ngn-legal-line{margin:0;font-size:14px;color:var(--muted)}
 .ngn-report{margin-top:8px}

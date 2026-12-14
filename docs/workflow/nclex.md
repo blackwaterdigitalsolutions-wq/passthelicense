@@ -458,6 +458,21 @@ shared exam page (progress box, weak spots, side column):
   case study counts.
 - Test: `scripts/test_ngn_exam_page_browser.cjs`.
 
+#### Cheat sheets (#1603)
+
+- Main sheets `nclex-rn` and `nclex-pn` live in `site/content/cheat_sheets.json`. The topic sheets live in
+  `site/content/cheat_topics.json`: `<exam>-lab-values`, `<exam>-acid-base-vitals-glucose` and
+  `<exam>-medications`.
+- The PN deck mirrors the RN deck card for card, so the PN sheets are the RN sheets with `FC-PN-` IDs. Keep the
+  two in step.
+- Every line restates a card, so a sheet can only cover what the decks cover. The topic sheets for delegation and
+  scope, isolation precautions, NGN item types, the clinical judgment steps and medication math wait for their
+  cards: flashcards 3 (#1601) and 4 (#1602). Medication math has no cards yet.
+- NCLEX sheets carry the #1571 notices. The banner sits above the sheet on the web page and doesn't print. "Not
+  clinical advice" and the trademark line sit in the printed footer.
+- While the exams are hidden, the sheets are hidden previews: noindex, off the hub and the sitemap, and linked only
+  from the hidden exam page. They join the hub at launch with no code change.
+
 #### Accessibility (#1570)
 
 Target: WCAG 2.2 AA in light and dark themes. How the screens meet it:
