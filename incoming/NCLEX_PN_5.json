@@ -1,0 +1,2836 @@
+{
+ "items": [
+  {
+   "item_id": "PN-0401",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Medication administration",
+   "subtopic": "Client identification",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Before giving an oral medication, which pair of identifiers should the LPN/VN use to confirm the client's identity?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Room number and bed number"
+     },
+     {
+      "id": "o2",
+      "text": "Date of birth and diagnosis"
+     },
+     {
+      "id": "o3",
+      "text": "Full name and room number"
+     },
+     {
+      "id": "o4",
+      "text": "Full name and date of birth"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Use at least two identifiers, such as full name and date of birth. Never use the room number.",
+   "rationale_by_option": {
+    "o1": "A room number is never used as an identifier.",
+    "o2": "A diagnosis is not one of the identifiers used; full name and date of birth are the usual pair.",
+    "o3": "A room number is never used as an identifier.",
+    "o4": "Correct. Full name and date of birth are the two identifiers most commonly used."
+   },
+   "teaching_point": "Two identifiers, never the room number.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 15.2 Basic Concepts of Administering Medications",
+     "detail": "Six rights; three checks; at least two patient identifiers, never the room number; checking allergies; listening to and verifying a client's concerns before giving a drug; never crushing enteric-coated, sustained-release or long-acting drugs; documenting immediately after administration",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/15-2-basic-concepts-of-administering-medications/"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 11.1 Rights of Medication Administration",
+     "detail": "Rights of medication administration; at least two patient identifiers (full name and date of birth; not the room number); three checkpoints; the right to refuse, with the refusal documented and the prescribing provider notified; documentation after administration",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/11-1-rights-of-medication-administration"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "two identifiers",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0402",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Medication administration",
+   "subtopic": "Client concerns",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "While the LPN/VN prepares to give morning medications, the client says, \"That white pill isn't one I usually take.\" What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Have the client take the pill now and ask about it at the next dose"
+     },
+     {
+      "id": "o2",
+      "text": "Give the medication, since the prescription was checked earlier"
+     },
+     {
+      "id": "o3",
+      "text": "Hold that medication and verify the prescription before giving it"
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client the pharmacy sometimes changes how a pill looks"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "When a client questions a medication, listen, hold it and verify the prescription before giving it.",
+   "rationale_by_option": {
+    "o1": "The concern is explored before the drug is given, not after.",
+    "o2": "A client's concern is a reason to recheck before giving the drug.",
+    "o3": "Correct. Listen to the client's concern, hold the drug and verify the prescription before giving it.",
+    "o4": "Reassuring the client without checking could let an error reach the client."
+   },
+   "teaching_point": "Client questions a pill: stop and verify.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 15.2 Basic Concepts of Administering Medications",
+     "detail": "Six rights; three checks; at least two patient identifiers, never the room number; checking allergies; listening to and verifying a client's concerns before giving a drug; never crushing enteric-coated, sustained-release or long-acting drugs; documenting immediately after administration",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/15-2-basic-concepts-of-administering-medications/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0403",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Medication administration",
+   "subtopic": "Crushing medications",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client has trouble swallowing pills. One of the client's prescribed medications is an extended-release tablet. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Skip the extended-release tablet and document that it was given"
+     },
+     {
+      "id": "o2",
+      "text": "Crush the extended-release tablet and mix it into a spoonful of applesauce"
+     },
+     {
+      "id": "o3",
+      "text": "Cut the extended-release tablet into small pieces before giving"
+     },
+     {
+      "id": "o4",
+      "text": "Report the swallowing problem so the prescriber can change the form"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Never crush or split extended-release, sustained-release or enteric-coated medications. Report so the prescriber can change the form or route.",
+   "rationale_by_option": {
+    "o1": "Documenting a drug that was not given is a documentation error, and the dose is missed.",
+    "o2": "Extended-release tablets should never be crushed.",
+    "o3": "Extended-release tablets should not be split or crushed.",
+    "o4": "Correct. Extended-release tablets are not crushed; the provider is notified when a change in form or route is needed."
+   },
+   "teaching_point": "Extended release: never crush or split.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 15.2 Basic Concepts of Administering Medications",
+     "detail": "Six rights; three checks; at least two patient identifiers, never the room number; checking allergies; listening to and verifying a client's concerns before giving a drug; never crushing enteric-coated, sustained-release or long-acting drugs; documenting immediately after administration",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/15-2-basic-concepts-of-administering-medications/"
+    },
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0404",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Medication administration",
+   "subtopic": "Refusal",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "After the LPN/VN explains a prescribed medication and its purpose, the client still refuses to take it. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Hide the medication in the client's food at the next meal"
+     },
+     {
+      "id": "o2",
+      "text": "Throw the medication away and give it at the next scheduled time"
+     },
+     {
+      "id": "o3",
+      "text": "Tell the client the medication must be taken as prescribed"
+     },
+     {
+      "id": "o4",
+      "text": "Document the refusal and report it so the prescriber is notified"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A client may refuse a medication after education. Document the refusal and report it so the prescriber is notified.",
+   "rationale_by_option": {
+    "o1": "Hiding a drug in food overrides the client's right to refuse.",
+    "o2": "The refusal must be documented and reported, not just skipped.",
+    "o3": "After education, the client has the right to refuse.",
+    "o4": "Correct. Clients have the right to refuse; the refusal is documented and the prescribing provider notified."
+   },
+   "teaching_point": "Respect the refusal, document it, report it.",
+   "references": [
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 11.1 Rights of Medication Administration",
+     "detail": "Rights of medication administration; at least two patient identifiers (full name and date of birth; not the room number); three checkpoints; the right to refuse, with the refusal documented and the prescribing provider notified; documentation after administration",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/11-1-rights-of-medication-administration"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0405",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Medication administration",
+   "subtopic": "Rights and checks",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN observes a newly hired LPN/VN giving medications. For each action, select whether it is safe or unsafe.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Checks the client's full name and date of birth"
+     },
+     {
+      "id": "r2",
+      "text": "Documents the medications before giving them"
+     },
+     {
+      "id": "r3",
+      "text": "Checks the client's allergies before giving a new drug"
+     },
+     {
+      "id": "r4",
+      "text": "Identifies the client by the room number on the door"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Safe"
+     },
+     {
+      "id": "c2",
+      "text": "Unsafe"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Safe administration uses two identifiers, checks allergies and documents right after the drug is given.",
+   "rationale_by_option": {
+    "r1": "Full name and date of birth are an accepted pair of identifiers.",
+    "r2": "Documentation is done right after the drug is given, so the record is accurate and repeat doses are avoided.",
+    "r3": "Checking for a documented allergy is part of safe administration.",
+    "r4": "A room number is never used as an identifier."
+   },
+   "teaching_point": "Identify, check, give, then document.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 15.2 Basic Concepts of Administering Medications",
+     "detail": "Six rights; three checks; at least two patient identifiers, never the room number; checking allergies; listening to and verifying a client's concerns before giving a drug; never crushing enteric-coated, sustained-release or long-acting drugs; documenting immediately after administration",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/15-2-basic-concepts-of-administering-medications/"
+    },
+    {
+     "source": "OpenStax, Clinical Nursing Skills (published June 26, 2024), section 11.1 Rights of Medication Administration",
+     "detail": "Rights of medication administration; at least two patient identifiers (full name and date of birth; not the room number); three checkpoints; the right to refuse, with the refusal documented and the prescribing provider notified; documentation after administration",
+     "url": "https://openstax.org/books/clinical-nursing-skills/pages/11-1-rights-of-medication-administration"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "two identifiers",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0406",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Anticoagulants",
+   "subtopic": "Warfarin",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching for a client who takes warfarin. Which findings should the client report to the provider?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Red or black, tarry stools"
+     },
+     {
+      "id": "o2",
+      "text": "Bleeding gums after brushing the teeth"
+     },
+     {
+      "id": "o3",
+      "text": "Dry skin on the hands"
+     },
+     {
+      "id": "o4",
+      "text": "A better appetite than usual"
+     },
+     {
+      "id": "o5",
+      "text": "Nosebleeds"
+     },
+     {
+      "id": "o6",
+      "text": "Red or dark brown urine"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Warfarin's label tells clients to report any unusual bleeding, such as bleeding gums, nosebleeds, red or dark brown urine, red or black stools and unusual bruising.",
+   "rationale_by_option": {
+    "o1": "Correct. Red or tar black stools are a bleeding sign listed on the label.",
+    "o2": "Correct. Gum bleeding is a bleeding sign listed on the label.",
+    "o3": "Dry skin is not a bleeding sign.",
+    "o4": "Appetite is not a bleeding sign.",
+    "o5": "Correct. Nosebleeds are a bleeding sign listed on the label.",
+    "o6": "Correct. Red or dark brown urine is a bleeding sign listed on the label."
+   },
+   "teaching_point": "Warfarin: report any unusual bleeding.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "PN-0407",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Anticoagulants",
+   "subtopic": "Warfarin",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client taking warfarin asks about diet. Which response by the LPN/VN reinforces the teaching?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Eat a large salad every day to help the warfarin work better"
+     },
+     {
+      "id": "o2",
+      "text": "Stop eating all green, leafy vegetables while you are taking warfarin"
+     },
+     {
+      "id": "o3",
+      "text": "Take an herbal supplement for energy, since herbs are natural"
+     },
+     {
+      "id": "o4",
+      "text": "Eat a normal, balanced diet and keep your vitamin K intake steady"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Clients on warfarin keep vitamin K intake consistent and avoid drastic changes in diet.",
+   "rationale_by_option": {
+    "o1": "Large amounts of leafy green vegetables are a drastic change the label says to avoid.",
+    "o2": "The goal is a steady intake, not cutting out these foods.",
+    "o3": "Herbal products are not taken except on the provider's advice.",
+    "o4": "Correct. The label advises a normal, balanced diet with a consistent intake of vitamin K."
+   },
+   "teaching_point": "Warfarin: steady vitamin K, no drastic diet changes.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "PN-0408",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Anticoagulants",
+   "subtopic": "Warfarin",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who takes warfarin at 1700 realizes at 2100 that the dose was missed. Which instruction should the LPN/VN reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Take it now, since it is still the same day, and do not double tomorrow"
+     },
+     {
+      "id": "o2",
+      "text": "Take tonight's dose now and another dose before bedtime tonight to catch up"
+     },
+     {
+      "id": "o3",
+      "text": "Skip tonight's dose and stop the warfarin until your next INR test"
+     },
+     {
+      "id": "o4",
+      "text": "Skip tonight's dose and take a double dose tomorrow at the usual time"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "A missed warfarin dose is taken as soon as possible the same day. Never double up the next day.",
+   "rationale_by_option": {
+    "o1": "Correct. The label says to take a missed dose as soon as possible on the same day, but not to double the next day.",
+    "o2": "Two doses in one evening is a double dose.",
+    "o3": "Warfarin is not stopped without the provider's direction.",
+    "o4": "The label says not to take a double dose the next day."
+   },
+   "teaching_point": "Missed warfarin: same day yes, double dose never.",
+   "references": [
+    {
+     "source": "DailyMed label, warfarin sodium tablets (REMEDYREPACK; revised 11/2026)",
+     "detail": "Boxed warning (bleeding risk); dosage (target INR, INR monitoring); warnings (tissue necrosis, purple toes, botanicals); patient counseling (vitamin K, bleeding signs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:warfarin"
+   ]
+  },
+  {
+   "item_id": "PN-0409",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Diuretics",
+   "subtopic": "Furosemide",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "A client takes furosemide. Which 3 findings should the LPN/VN recognize as warning signs of fluid or electrolyte imbalance from excessive diuresis?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Swelling in the ankles"
+     },
+     {
+      "id": "o2",
+      "text": "Dry mouth and thirst"
+     },
+     {
+      "id": "o3",
+      "text": "Weight gain"
+     },
+     {
+      "id": "o4",
+      "text": "Weakness"
+     },
+     {
+      "id": "o5",
+      "text": "Increased appetite"
+     },
+     {
+      "id": "o6",
+      "text": "Muscle cramps"
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o2",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "The furosemide label lists dry mouth, thirst, weakness, lethargy, drowsiness, restlessness and muscle pains or cramps as warning signs of fluid or electrolyte imbalance.",
+   "rationale_by_option": {
+    "o1": "Ankle swelling is not a listed sign of imbalance from diuresis.",
+    "o2": "Correct. Dry mouth and thirst are listed signs of imbalance.",
+    "o3": "Weight gain is not a listed sign of imbalance from diuresis.",
+    "o4": "Correct. Weakness is a listed sign of imbalance.",
+    "o5": "Appetite is not a listed sign of imbalance.",
+    "o6": "Correct. Muscle pains or cramps are a listed sign of imbalance."
+   },
+   "teaching_point": "Diuretic: watch for thirst, weakness and cramps.",
+   "references": [
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:furosemide"
+   ]
+  },
+  {
+   "item_id": "PN-0410",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Diuretics",
+   "subtopic": "Furosemide",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who started furosemide says, \"I get dizzy when I stand up.\" Which instruction should the LPN/VN reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Stand up fast to get it over with"
+     },
+     {
+      "id": "o2",
+      "text": "Stop the medication until the dizziness ends"
+     },
+     {
+      "id": "o3",
+      "text": "Get up slowly from lying or sitting"
+     },
+     {
+      "id": "o4",
+      "text": "Drink a glass of wine to help you relax"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Furosemide can cause orthostatic hypotension; getting up slowly helps.",
+   "rationale_by_option": {
+    "o1": "Standing quickly makes postural dizziness worse.",
+    "o2": "The medication is not stopped without the provider's direction.",
+    "o3": "Correct. Postural hypotension can usually be managed by getting up slowly.",
+    "o4": "Alcohol can make orthostatic hypotension worse."
+   },
+   "teaching_point": "Diuretic dizziness: rise slowly.",
+   "references": [
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:furosemide"
+   ]
+  },
+  {
+   "item_id": "PN-0411",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Diuretics",
+   "subtopic": "Furosemide",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client receiving furosemide tells the LPN/VN, \"My ears have been ringing since yesterday.\" What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Suggest ear drops from home to stop the ringing"
+     },
+     {
+      "id": "o2",
+      "text": "Tell the client ringing is expected and harmless"
+     },
+     {
+      "id": "o3",
+      "text": "Report the ringing in the ears to the RN"
+     },
+     {
+      "id": "o4",
+      "text": "Give the next dose early"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Furosemide can cause tinnitus and hearing loss. New ringing in the ears is reported.",
+   "rationale_by_option": {
+    "o1": "Ear drops do not address possible ototoxicity.",
+    "o2": "Ringing in the ears can signal ototoxicity and is not dismissed.",
+    "o3": "Correct. Tinnitus and hearing impairment are reported adverse effects of furosemide.",
+    "o4": "Doses are given as prescribed, not early."
+   },
+   "teaching_point": "Furosemide plus ringing ears: report.",
+   "references": [
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:furosemide"
+   ]
+  },
+  {
+   "item_id": "PN-0412",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Cardiovascular medications",
+   "subtopic": "Lisinopril",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who takes lisinopril has new swelling of the lips and tongue. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Apply ice to the lips and give the next dose at the usual time"
+     },
+     {
+      "id": "o2",
+      "text": "Tell the client to drink extra water to help the swelling go down"
+     },
+     {
+      "id": "o3",
+      "text": "Document the swelling and recheck the client at the end of the shift"
+     },
+     {
+      "id": "o4",
+      "text": "Hold the next dose and report the swelling to the RN right away"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Swelling of the face, lips, tongue or throat on lisinopril may be angioedema. Hold the drug and report immediately.",
+   "rationale_by_option": {
+    "o1": "No more lisinopril is given until the prescriber is consulted.",
+    "o2": "The label says to report signs of angioedema immediately.",
+    "o3": "Angioedema is reported immediately, not at the end of the shift.",
+    "o4": "Correct. Swelling of the lips or tongue can be angioedema; the label says to report it immediately and take no more drug until the prescriber is consulted."
+   },
+   "teaching_point": "ACE inhibitor plus lip or tongue swelling: hold and report now.",
+   "references": [
+    {
+     "source": "DailyMed label, lisinopril tablets (Solco Healthcare, repackaged by Bryant Ranch Prepack; revised 9/2025)",
+     "detail": "Boxed warning (fetal toxicity); warnings: angioedema, hypotension, hyperkalemia; adverse reactions; drug interactions (lithium, NSAIDs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0b068b4-1e55-446b-912b-3534e9e6fb75"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lisinopril"
+   ]
+  },
+  {
+   "item_id": "PN-0413",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Cardiovascular medications",
+   "subtopic": "Lisinopril",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching for a client starting lisinopril. Which client statement shows understanding?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "I'll take a potassium supplement every day to help protect my heart muscle."
+     },
+     {
+      "id": "o2",
+      "text": "I'll stop this medicine if I get lightheaded and not tell anyone."
+     },
+     {
+      "id": "o3",
+      "text": "I'll use a potassium salt substitute instead of table salt from now on."
+     },
+     {
+      "id": "o4",
+      "text": "I won't use a salt substitute with potassium unless my provider says so."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o4"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Lisinopril can raise potassium. Avoid potassium salt substitutes and supplements unless the provider approves them.",
+   "rationale_by_option": {
+    "o1": "Potassium supplements raise the risk of hyperkalemia with lisinopril.",
+    "o2": "Lightheadedness is reported, especially in the first few days.",
+    "o3": "Potassium salt substitutes raise the risk of hyperkalemia with lisinopril.",
+    "o4": "Correct. The label tells clients not to use potassium-containing salt substitutes without consulting the physician."
+   },
+   "teaching_point": "Lisinopril: no potassium salt substitutes without approval.",
+   "references": [
+    {
+     "source": "DailyMed label, lisinopril tablets (Solco Healthcare, repackaged by Bryant Ranch Prepack; revised 9/2025)",
+     "detail": "Boxed warning (fetal toxicity); warnings: angioedema, hypotension, hyperkalemia; adverse reactions; drug interactions (lithium, NSAIDs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0b068b4-1e55-446b-912b-3534e9e6fb75"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lisinopril"
+   ]
+  },
+  {
+   "item_id": "PN-0414",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Antidiabetic medications",
+   "subtopic": "Metformin",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client starting metformin reports an upset stomach. Which instruction should the LPN/VN reinforce?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Take each dose of metformin with a meal"
+     },
+     {
+      "id": "o2",
+      "text": "Skip doses on days your stomach hurts"
+     },
+     {
+      "id": "o3",
+      "text": "Take metformin at bedtime with water only"
+     },
+     {
+      "id": "o4",
+      "text": "Take metformin on an empty stomach"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Metformin is taken with meals to lessen stomach upset.",
+   "rationale_by_option": {
+    "o1": "Correct. Taking metformin with meals helps lessen an upset stomach.",
+    "o2": "Doses are taken as prescribed; ongoing problems are reported.",
+    "o3": "Metformin is taken with meals, not at bedtime on its own.",
+    "o4": "Taking it without food makes stomach upset more likely."
+   },
+   "teaching_point": "Metformin with meals.",
+   "references": [
+    {
+     "source": "DailyMed label, metformin hydrochloride tablets (A-S Medication Solutions; revised 7/2025)",
+     "detail": "Boxed warning (lactic acidosis); dosing in renal impairment and with iodinated contrast; warnings (vitamin B12, hypoglycemia with insulin or secretagogues); adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bb62088f-e9af-4644-9f57-cb90bab0f199"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metformin"
+   ]
+  },
+  {
+   "item_id": "PN-0415",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Antidiabetic medications",
+   "subtopic": "Metformin",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "Which 3 symptoms should a client who takes metformin be taught to stop the drug and report to the provider?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Feeling more rested than usual"
+     },
+     {
+      "id": "o2",
+      "text": "Mild stomach upset after a meal"
+     },
+     {
+      "id": "o3",
+      "text": "Trouble breathing"
+     },
+     {
+      "id": "o4",
+      "text": "Unusual sleepiness"
+     },
+     {
+      "id": "o5",
+      "text": "A better appetite"
+     },
+     {
+      "id": "o6",
+      "text": "Feeling very weak and tired"
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "The metformin label tells clients to stop the drug and call the provider for signs of lactic acidosis, such as feeling very weak and tired, trouble breathing and unusual sleepiness.",
+   "rationale_by_option": {
+    "o1": "This is not a sign of lactic acidosis.",
+    "o2": "Upset stomach is a common side effect, lessened by taking the drug with meals.",
+    "o3": "Correct. Trouble breathing can be a sign of lactic acidosis.",
+    "o4": "Correct. Unusual sleepiness can be a sign of lactic acidosis.",
+    "o5": "This is not a sign of lactic acidosis.",
+    "o6": "Correct. Feeling very weak and tired can be a sign of lactic acidosis."
+   },
+   "teaching_point": "Metformin: weak, short of breath, sleepy means stop and call.",
+   "references": [
+    {
+     "source": "DailyMed label, metformin hydrochloride tablets (A-S Medication Solutions; revised 7/2025)",
+     "detail": "Boxed warning (lactic acidosis); dosing in renal impairment and with iodinated contrast; warnings (vitamin B12, hypoglycemia with insulin or secretagogues); adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bb62088f-e9af-4644-9f57-cb90bab0f199"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metformin"
+   ]
+  },
+  {
+   "item_id": "PN-0416",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Antidiabetic medications",
+   "subtopic": "Metformin",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who takes metformin is scheduled for a CT scan with iodinated contrast tomorrow. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give the metformin as usual, since contrast does not affect metformin"
+     },
+     {
+      "id": "o2",
+      "text": "Tell the client to stop all medications the night before the CT scan is done"
+     },
+     {
+      "id": "o3",
+      "text": "Report the scan and the metformin to the RN so the prescription is reviewed"
+     },
+     {
+      "id": "o4",
+      "text": "Double tomorrow's metformin dose to make up for any dose held for the scan"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "The metformin label says to stop metformin at the time of or before an iodinated contrast procedure in some clients: those with an eGFR between 30 and 60, a history of liver disease, alcoholism or heart failure, or who will get contrast into an artery. The prescriber decides, so the LPN/VN makes sure the prescriber knows.",
+   "rationale_by_option": {
+    "o1": "Contrast can matter: the label says metformin is stopped at the time of or before iodinated contrast imaging in some clients.",
+    "o2": "Only the prescriber decides which drugs to hold.",
+    "o3": "Correct. The label says metformin is stopped at the time of or before iodinated contrast imaging in some clients, so the prescriber needs to know and decides.",
+    "o4": "Doses are never doubled to make up for a held dose."
+   },
+   "teaching_point": "Metformin and contrast: flag it.",
+   "references": [
+    {
+     "source": "DailyMed label, metformin hydrochloride tablets (A-S Medication Solutions; revised 7/2025)",
+     "detail": "Boxed warning (lactic acidosis); dosing in renal impairment and with iodinated contrast; warnings (vitamin B12, hypoglycemia with insulin or secretagogues); adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=bb62088f-e9af-4644-9f57-cb90bab0f199"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "eGFR between 30 and 60",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metformin"
+   ]
+  },
+  {
+   "item_id": "PN-0417",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Thyroid medications",
+   "subtopic": "Levothyroxine",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching for a client starting levothyroxine who also takes a calcium supplement.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "Take levothyroxine once a day {s1}, with a full glass of water. Take the calcium supplement {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "on an empty stomach before breakfast"
+      },
+      {
+       "id": "a2",
+       "text": "with a large breakfast"
+      },
+      {
+       "id": "a3",
+       "text": "at bedtime with a snack"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "at least 4 hours apart from it"
+      },
+      {
+       "id": "b2",
+       "text": "at the same time as it"
+      },
+      {
+       "id": "b3",
+       "text": "right after it"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Levothyroxine is taken once daily on an empty stomach before breakfast, and not within 4 hours of calcium, iron or antacids.",
+   "rationale_by_option": {
+    "a1": "Correct. The label says to take it once daily, preferably on an empty stomach before breakfast, with a full glass of water.",
+    "a2": "The label advises an empty stomach before breakfast, not a large meal.",
+    "a3": "The label advises taking it before breakfast on an empty stomach.",
+    "b1": "Correct. The label says not to take levothyroxine within 4 hours of calcium or iron supplements or antacids.",
+    "b2": "The label says not to take levothyroxine within 4 hours of calcium.",
+    "b3": "Calcium taken right after levothyroxine is within the window the label says to avoid."
+   },
+   "teaching_point": "Levothyroxine: empty stomach, apart from calcium and iron.",
+   "references": [
+    {
+     "source": "DailyMed label, levothyroxine sodium tablets (Accord Healthcare; revised 6/2024)",
+     "detail": "Boxed warning (not for obesity or weight loss); administration; TSH monitoring; adverse reactions (overtreatment); drugs that reduce absorption",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6233381-3043-4e9a-aaa6-a6b105e5142b"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "once daily",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "4 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:levothyroxine"
+   ]
+  },
+  {
+   "item_id": "PN-0418",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Thyroid medications",
+   "subtopic": "Levothyroxine",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "A client takes levothyroxine. Which findings should the LPN/VN recognize as possible signs that the dose is too high?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Chest pain"
+     },
+     {
+      "id": "o2",
+      "text": "Feeling cold all the time"
+     },
+     {
+      "id": "o3",
+      "text": "Rapid or irregular heartbeat"
+     },
+     {
+      "id": "o4",
+      "text": "Slow heart rate"
+     },
+     {
+      "id": "o5",
+      "text": "Nervousness"
+     },
+     {
+      "id": "o6",
+      "text": "Trouble sleeping"
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of too much levothyroxine include rapid or irregular heartbeat, chest pain, nervousness, irritability, tremor and sleeplessness. These are reported.",
+   "rationale_by_option": {
+    "o1": "Correct. Chest pain is listed among signs to report.",
+    "o2": "Feeling cold is not one of the signs of too much thyroid hormone listed.",
+    "o3": "Correct. Over-treatment can raise the heart rate.",
+    "o4": "Too much levothyroxine raises the heart rate.",
+    "o5": "Correct. Nervousness is listed among signs to report.",
+    "o6": "Correct. Sleeplessness is listed among signs to report."
+   },
+   "teaching_point": "Too much thyroid hormone: fast heart, nervous, sleepless.",
+   "references": [
+    {
+     "source": "DailyMed label, levothyroxine sodium tablets (Accord Healthcare; revised 6/2024)",
+     "detail": "Boxed warning (not for obesity or weight loss); administration; TSH monitoring; adverse reactions (overtreatment); drugs that reduce absorption",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6233381-3043-4e9a-aaa6-a6b105e5142b"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:levothyroxine"
+   ]
+  },
+  {
+   "item_id": "PN-0419",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Cardiovascular medications",
+   "subtopic": "Digoxin",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The LPN/VN makes a home visit to a client who takes digoxin. For each finding, select whether it should be reported to the RN.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Nausea and loss of appetite for 2 days"
+     },
+     {
+      "id": "r2",
+      "text": "New changes in vision"
+     },
+     {
+      "id": "r3",
+      "text": "Heart rate slower than the client's usual rate"
+     },
+     {
+      "id": "r4",
+      "text": "No new symptoms and the usual heart rate"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Report to the RN"
+     },
+     {
+      "id": "c2",
+      "text": "No report needed"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Signs of digoxin toxicity include anorexia, nausea, vomiting, visual changes and arrhythmias; a slowing heart rate may be an early sign.",
+   "rationale_by_option": {
+    "r1": "Anorexia and nausea are signs of digoxin toxicity.",
+    "r2": "Visual changes are a sign of digoxin toxicity.",
+    "r3": "Sinus bradycardia may be a sign of impending digoxin toxicity.",
+    "r4": "No new symptoms and a usual heart rate do not suggest toxicity."
+   },
+   "teaching_point": "Digoxin: nausea, vision changes or a slow pulse, report.",
+   "references": [
+    {
+     "source": "DailyMed label, digoxin tablets (Amneal Pharmaceuticals of New York; revised 7/2025)",
+     "detail": "Warnings (sinus bradycardia, heart block, toxicity risk factors); serum digoxin concentrations and sampling time; signs of toxicity; drug interactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfac7f13-28be-423d-9389-9089da29da17"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:digoxin"
+   ]
+  },
+  {
+   "item_id": "PN-0420",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Cardiovascular medications",
+   "subtopic": "Digoxin",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client takes digoxin and furosemide. Today's potassium result is 3.1 mEq/L, which the report flags as low. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Report the low potassium to the RN before the next digoxin dose"
+     },
+     {
+      "id": "o2",
+      "text": "Hold the furosemide and give extra digoxin instead"
+     },
+     {
+      "id": "o3",
+      "text": "Give the digoxin and recheck the potassium in a week"
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client to eat less fruit until the next blood test is drawn"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Hypokalemia predisposes to digoxin toxicity. A low potassium in a client on digoxin, especially with a diuretic, is reported.",
+   "rationale_by_option": {
+    "o1": "Correct. Low potassium increases the risk of digoxin toxicity, so it is reported before the next dose.",
+    "o2": "Drugs are not changed without a prescription.",
+    "o3": "Low potassium raises the risk of toxicity now, not in a week.",
+    "o4": "Low potassium is reported, not handled with diet changes by the LPN/VN."
+   },
+   "teaching_point": "Low potassium plus digoxin: report.",
+   "references": [
+    {
+     "source": "DailyMed label, digoxin tablets (Amneal Pharmaceuticals of New York; revised 7/2025)",
+     "detail": "Warnings (sinus bradycardia, heart block, toxicity risk factors); serum digoxin concentrations and sampling time; signs of toxicity; drug interactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfac7f13-28be-423d-9389-9089da29da17"
+    },
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:digoxin",
+    "DAILYMED:furosemide"
+   ]
+  },
+  {
+   "item_id": "PN-0421",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Cardiovascular medications",
+   "subtopic": "Metoprolol",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who takes metoprolol says, \"It makes me tired, so I'm going to quit taking it.\" Which response should the LPN/VN give?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Please don't stop it on your own; talk with your provider first."
+     },
+     {
+      "id": "o2",
+      "text": "That's fine; you can stop it today since you feel tired."
+     },
+     {
+      "id": "o3",
+      "text": "Just take it every other day instead to cut down on the tiredness."
+     },
+     {
+      "id": "o4",
+      "text": "Take half a tablet from now on; that will help the tiredness."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Metoprolol is not stopped suddenly. Tiredness is reported, and any stop is done gradually as the provider directs.",
+   "rationale_by_option": {
+    "o1": "Correct. Stopping metoprolol suddenly can worsen myocardial ischemia; the dose is reduced gradually under the provider's direction.",
+    "o2": "Abrupt cessation can worsen myocardial ischemia.",
+    "o3": "Doses are taken regularly and continuously, as directed.",
+    "o4": "Dose changes come from the provider."
+   },
+   "teaching_point": "Beta blocker: never stop suddenly.",
+   "references": [
+    {
+     "source": "DailyMed label, metoprolol tartrate tablets (Sun Pharmaceutical Industries; rev. 01/2024)",
+     "detail": "2.1 administration; 5.1 abrupt cessation; 5.2 heart failure; 5.3 bronchospastic disease; 5.6 hypoglycemia; 6.1 adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ae551f6-b6cc-46df-b3d7-eb2963295e0a"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metoprolol"
+   ]
+  },
+  {
+   "item_id": "PN-0422",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Cardiovascular medications",
+   "subtopic": "Metoprolol",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client with diabetes takes insulin and metoprolol. Which early warning sign of hypoglycemia may metoprolol hide?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Feeling hungry"
+     },
+     {
+      "id": "o2",
+      "text": "Feeling sleepy"
+     },
+     {
+      "id": "o3",
+      "text": "A fast heartbeat"
+     },
+     {
+      "id": "o4",
+      "text": "Feeling confused or foggy"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Beta-blockers such as metoprolol can mask tachycardia as a warning sign of hypoglycemia.",
+   "rationale_by_option": {
+    "o1": "Hunger is not the warning sign the label says beta-blockers can mask.",
+    "o2": "Sleepiness is not the warning sign the label says beta-blockers can mask.",
+    "o3": "Correct. Beta-blockers may prevent early warning signs of hypoglycemia such as tachycardia.",
+    "o4": "Confusion is not the warning sign the label says beta-blockers can mask."
+   },
+   "teaching_point": "Beta blockers can hide the fast heartbeat of a low.",
+   "references": [
+    {
+     "source": "DailyMed label, metoprolol tartrate tablets (Sun Pharmaceutical Industries; rev. 01/2024)",
+     "detail": "2.1 administration; 5.1 abrupt cessation; 5.2 heart failure; 5.3 bronchospastic disease; 5.6 hypoglycemia; 6.1 adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ae551f6-b6cc-46df-b3d7-eb2963295e0a"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metoprolol"
+   ]
+  },
+  {
+   "item_id": "PN-0423",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Cardiovascular medications",
+   "subtopic": "Nitroglycerin",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching for a client prescribed sublingual nitroglycerin for angina.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [],
+   "layout": {
+    "text": "At the first sign of chest pain, sit down and let one tablet dissolve {s1}. If the pain is not better {s2} after the first tablet, call 911. While waiting for help, you may take one more tablet every 5 minutes, up to {s3} tablets in all.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "under your tongue"
+      },
+      {
+       "id": "a2",
+       "text": "after chewing it"
+      },
+      {
+       "id": "a3",
+       "text": "after swallowing it"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "5 minutes"
+      },
+      {
+       "id": "b2",
+       "text": "30 minutes"
+      },
+      {
+       "id": "b3",
+       "text": "2 hours"
+      }
+     ],
+     "s3": [
+      {
+       "id": "c1",
+       "text": "three"
+      },
+      {
+       "id": "c2",
+       "text": "five"
+      },
+      {
+       "id": "c3",
+       "text": "six"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1",
+     "s3": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 3,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Sublingual nitroglycerin: sit down and let one tablet dissolve under the tongue. If the pain is not better 5 minutes after the first tablet, call 911. A tablet may be repeated every 5 minutes, with no more than three tablets in 15 minutes.",
+   "rationale_by_option": {
+    "a1": "Correct. The tablet dissolves under the tongue or in the buccal pouch.",
+    "a2": "The tablet is not chewed.",
+    "a3": "The tablet is not swallowed.",
+    "b1": "Correct. MedlinePlus advises calling 911 if chest pain does not improve 5 minutes after the first dose.",
+    "b2": "Waiting this long delays emergency care.",
+    "b3": "Waiting this long delays emergency care.",
+    "c1": "Correct. The label says no more than three tablets are recommended within a 15-minute period.",
+    "c2": "The label recommends no more than three tablets within a 15-minute period.",
+    "c3": "The label recommends no more than three tablets within a 15-minute period."
+   },
+   "teaching_point": "Not better 5 minutes after the first tablet: call 911.",
+   "references": [
+    {
+     "source": "DailyMed label, nitroglycerin sublingual tablets (Glenmark Pharmaceuticals, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "One tablet under the tongue or in the buccal pouch at the first sign of an attack; dissolve without swallowing; one more tablet every 5 minutes; no more than three tablets in 15 minutes; seek prompt medical attention if chest pain persists after three tablets; sit down when taking it; headache; original glass container; do not use with PDE-5 inhibitors",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    },
+    {
+     "source": "MedlinePlus, Angina - when you have chest pain (National Library of Medicine; reviewed 8/5/2024)",
+     "detail": "Sit or lie down to use nitroglycerin; tablet under the tongue or between cheek and gum; wait 5 minutes after the first dose and call 911 if symptoms do not improve, get worse or return",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000088.htm"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "5 minutes",
+     "refs": [
+      0,
+      2
+     ]
+    },
+    {
+     "value": "three tablets",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "15 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:nitroglycerin"
+   ]
+  },
+  {
+   "item_id": "PN-0424",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Communication and Documentation"
+   ],
+   "topic": "Cardiovascular medications",
+   "subtopic": "Nitroglycerin",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client being taught about sublingual nitroglycerin says, \"I also take sildenafil.\" What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Report it so the prescriber knows before nitroglycerin is used"
+     },
+     {
+      "id": "o2",
+      "text": "Tell the client the two drugs work well together for the heart"
+     },
+     {
+      "id": "o3",
+      "text": "Document the sildenafil use and finish the teaching session"
+     },
+     {
+      "id": "o4",
+      "text": "Tell the client to take the sildenafil right before nitroglycerin"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Nitroglycerin is not used with PDE-5 inhibitors like sildenafil; report the combination.",
+   "rationale_by_option": {
+    "o1": "Correct. Nitroglycerin is not used with PDE-5 inhibitors such as sildenafil because of the risk of severe hypotension.",
+    "o2": "Together they can cause severe hypotension, syncope or myocardial ischemia.",
+    "o3": "Documentation alone leaves a dangerous combination unaddressed.",
+    "o4": "Taking them together risks severe hypotension."
+   },
+   "teaching_point": "Nitroglycerin plus sildenafil: report it.",
+   "references": [
+    {
+     "source": "DailyMed label, nitroglycerin sublingual tablets (Glenmark Pharmaceuticals, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "One tablet under the tongue or in the buccal pouch at the first sign of an attack; dissolve without swallowing; one more tablet every 5 minutes; no more than three tablets in 15 minutes; seek prompt medical attention if chest pain persists after three tablets; sit down when taking it; headache; original glass container; do not use with PDE-5 inhibitors",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:nitroglycerin"
+   ]
+  },
+  {
+   "item_id": "PN-0425",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Cardiovascular medications",
+   "subtopic": "Nitroglycerin",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "How should a client store sublingual nitroglycerin tablets?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "In the original glass bottle, tightly capped"
+     },
+     {
+      "id": "o2",
+      "text": "In a plastic pill box with other medicines"
+     },
+     {
+      "id": "o3",
+      "text": "In a sunny window so they are easy to see and reach"
+     },
+     {
+      "id": "o4",
+      "text": "Loose in a pocket so they are always close"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Keep sublingual nitroglycerin in the original glass container, tightly capped and protected from light.",
+   "rationale_by_option": {
+    "o1": "Correct. The tablets are kept in the original glass container and capped tightly after each use.",
+    "o2": "The tablets stay in their original container, not a pill box.",
+    "o3": "The tablets are kept in their original container and protected from light.",
+    "o4": "The tablets stay in their original container."
+   },
+   "teaching_point": "Original glass bottle, cap on.",
+   "references": [
+    {
+     "source": "DailyMed label, nitroglycerin sublingual tablets (Glenmark Pharmaceuticals, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "One tablet under the tongue or in the buccal pouch at the first sign of an attack; dissolve without swallowing; one more tablet every 5 minutes; no more than three tablets in 15 minutes; seek prompt medical attention if chest pain persists after three tablets; sit down when taking it; headache; original glass container; do not use with PDE-5 inhibitors",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:nitroglycerin"
+   ]
+  },
+  {
+   "item_id": "PN-0426",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Bone health medications",
+   "subtopic": "Alendronate",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "select_n",
+   "is_trend": false,
+   "stem": "The LPN/VN reinforces teaching for a client starting alendronate. Which 3 instructions should the LPN/VN include?",
+   "instructions": "Select 3.",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Take it when you first get up, with a full glass of plain water"
+     },
+     {
+      "id": "o2",
+      "text": "Take it at bedtime so you sleep through any upset stomach"
+     },
+     {
+      "id": "o3",
+      "text": "Wait before eating, drinking or taking other medicines"
+     },
+     {
+      "id": "o4",
+      "text": "Lie down for a while after taking it"
+     },
+     {
+      "id": "o5",
+      "text": "Stay upright and do not lie down after taking it"
+     },
+     {
+      "id": "o6",
+      "text": "Take it with orange juice or coffee"
+     }
+    ],
+    "select": 3
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "option",
+   "max_points": 3,
+   "ui_constraints": {
+    "select": 3
+   },
+   "rationale_overall": "Alendronate is taken on arising with plain water; the client stays upright and waits at least 30 minutes before food, drink or other medication.",
+   "rationale_by_option": {
+    "o1": "Correct. It is taken on arising with a full glass of plain water only.",
+    "o2": "It is taken when the client first gets up, not at bedtime.",
+    "o3": "Correct. The label says to wait at least 30 minutes before the first food, beverage or medication.",
+    "o4": "Lying down after a dose raises the risk of upper GI problems.",
+    "o5": "Correct. The label says not to lie down for at least 30 minutes.",
+    "o6": "Only plain water is used."
+   },
+   "teaching_point": "Alendronate: morning, plain water, upright, wait.",
+   "references": [
+    {
+     "source": "DailyMed label, alendronate sodium tablets (Amneal Pharmaceuticals of New York; revised 2/2021)",
+     "detail": "Administration instructions; contraindications; warnings (upper GI reactions, osteonecrosis of the jaw, atypical femur fractures); calcium and vitamin D",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c23fb7fe-c6b9-4f77-bde7-992222b589d3"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "30 minutes",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:alendronate"
+   ]
+  },
+  {
+   "item_id": "PN-0427",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Anti-infectives",
+   "subtopic": "Amoxicillin",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Before the first dose of prescribed amoxicillin, the client says, \"I broke out in hives the last time I took penicillin.\" What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give the dose with a glass of milk to prevent a reaction"
+     },
+     {
+      "id": "o2",
+      "text": "Hold the dose and report the allergy history to the RN"
+     },
+     {
+      "id": "o3",
+      "text": "Give half the dose and watch for hives over the next hour"
+     },
+     {
+      "id": "o4",
+      "text": "Give the dose, since amoxicillin is not a penicillin"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Amoxicillin is a penicillin-class drug. A history of reaction to penicillins is reported before any dose.",
+   "rationale_by_option": {
+    "o1": "Milk does not prevent an allergic reaction.",
+    "o2": "Correct. Allergies are checked before giving a drug, and amoxicillin is contraindicated after a serious reaction to penicillins.",
+    "o3": "Dose changes are not a way to test for an allergy.",
+    "o4": "Amoxicillin is a penicillin-class drug."
+   },
+   "teaching_point": "Penicillin allergy history: hold and report.",
+   "references": [
+    {
+     "source": "DailyMed label, amoxicillin capsules (REMEDYREPACK; revised 8/2025)",
+     "detail": "Contraindications; warnings (anaphylaxis, C. difficile, rash in mononucleosis); patient counseling",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=82c0c5d1-df2d-4352-bd12-99f955af569e"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 15.2 Basic Concepts of Administering Medications",
+     "detail": "Six rights; three checks; at least two patient identifiers, never the room number; checking allergies; listening to and verifying a client's concerns before giving a drug; never crushing enteric-coated, sustained-release or long-acting drugs; documenting immediately after administration",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/15-2-basic-concepts-of-administering-medications/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:amoxicillin"
+   ]
+  },
+  {
+   "item_id": "PN-0428",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Teaching and Learning"
+   ],
+   "topic": "Anti-infectives",
+   "subtopic": "Amoxicillin",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client taking amoxicillin says, \"I feel better, so I'm going to save the rest of the pills.\" Which response by the LPN/VN reinforces the teaching?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Take every dose as directed, even though you feel better now."
+     },
+     {
+      "id": "o2",
+      "text": "Save the pills and take them the next time you start to feel sick."
+     },
+     {
+      "id": "o3",
+      "text": "Take the rest all at once so you finish them sooner."
+     },
+     {
+      "id": "o4",
+      "text": "That's fine, since you only need it while you feel sick."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Take antibiotics exactly as directed and finish the course, even after feeling better.",
+   "rationale_by_option": {
+    "o1": "Correct. The label says to take it exactly as directed even when feeling better, since skipping doses can lead to resistance.",
+    "o2": "Leftover antibiotics are not saved for later illnesses; the full course is taken now.",
+    "o3": "Doses are taken as directed, not all at once.",
+    "o4": "Stopping early may make the drug less effective and increase resistance."
+   },
+   "teaching_point": "Finish the antibiotic course.",
+   "references": [
+    {
+     "source": "DailyMed label, amoxicillin capsules (REMEDYREPACK; revised 8/2025)",
+     "detail": "Contraindications; warnings (anaphylaxis, C. difficile, rash in mononucleosis); patient counseling",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=82c0c5d1-df2d-4352-bd12-99f955af569e"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:amoxicillin"
+   ]
+  },
+  {
+   "item_id": "PN-0429",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Problem-solving Process"
+   ],
+   "topic": "Anti-infectives",
+   "subtopic": "Amoxicillin",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "A client who finished a course of amoxicillin 3 weeks ago now has frequent watery, bloody stools and cramps. What should the LPN/VN do?",
+   "instructions": "",
+   "exhibit_refs": [],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Tell the client the antibiotic is out of the system by now"
+     },
+     {
+      "id": "o2",
+      "text": "Tell the client to restart the leftover amoxicillin pills at home"
+     },
+     {
+      "id": "o3",
+      "text": "Report the findings to the provider or RN as soon as possible"
+     },
+     {
+      "id": "o4",
+      "text": "Suggest an over-the-counter antidiarrheal and fluids at home"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Watery, bloody stools during or after antibiotics can be C. difficile infection and are reported, even weeks later.",
+   "rationale_by_option": {
+    "o1": "The label warns this can happen even months after the last dose.",
+    "o2": "Restarting the antibiotic is not appropriate and needs a prescription.",
+    "o3": "Correct. Watery and bloody stools can be C. difficile diarrhea, which can start weeks to months after the last dose.",
+    "o4": "These findings need the provider, not home treatment."
+   },
+   "teaching_point": "Bloody diarrhea after antibiotics: report.",
+   "references": [
+    {
+     "source": "DailyMed label, amoxicillin capsules (REMEDYREPACK; revised 8/2025)",
+     "detail": "Contraindications; warnings (anaphylaxis, C. difficile, rash in mononucleosis); patient counseling",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=82c0c5d1-df2d-4352-bd12-99f955af569e"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:amoxicillin"
+   ]
+  },
+  {
+   "item_id": "PN-0430",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Tablets",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Lisinopril 20 mg by mouth daily is prescribed. The tablets on hand are 10 mg each. How many tablets should the LPN/VN give?",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "tablets",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 2,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Desired over have times quantity: 20 mg divided by 10 mg, times 1 tablet, equals 2 tablets.",
+   "rationale_by_option": {},
+   "teaching_point": "Check that the units match before you divide.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "DailyMed label, lisinopril tablets (Solco Healthcare, repackaged by Bryant Ranch Prepack; revised 9/2025)",
+     "detail": "Boxed warning (fetal toxicity); warnings: angioedema, hypotension, hyperkalemia; adverse reactions; drug interactions (lithium, NSAIDs)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0b068b4-1e55-446b-912b-3534e9e6fb75"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 tablets",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:lisinopril"
+   ]
+  },
+  {
+   "item_id": "PN-0431",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Tablets",
+   "difficulty": 1,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Furosemide 60 mg by mouth is prescribed. The tablets on hand are 20 mg each. How many tablets should the LPN/VN give?",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "tablets",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 3,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Desired over have times quantity: 60 mg divided by 20 mg, times 1 tablet, equals 3 tablets.",
+   "rationale_by_option": {},
+   "teaching_point": "Desired over have times quantity.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "3 tablets",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:furosemide"
+   ]
+  },
+  {
+   "item_id": "PN-0432",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Oral liquids",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Amoxicillin oral suspension 400 mg is prescribed. The bottle is labeled 250 mg per 5 mL. How many mL should the LPN/VN give? Round to the nearest tenth.",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "mL",
+    "rounding": "tenth"
+   },
+   "key": {
+    "answer": 8,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Desired over have times quantity: 400 mg divided by 250 mg, times 5 mL, equals 8 mL.",
+   "rationale_by_option": {},
+   "teaching_point": "Round oral liquids to the nearest tenth.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "8 mL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0433",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Weight-based doses",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "A child who weighs 44 lb is prescribed a medication at 15 mg/kg by mouth for one dose. Use 1 kg = 2.2 lb. How many mg should the dose be?",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "mg",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 300,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Convert the weight first: 44 lb divided by 2.2 equals 20 kg. Then 15 mg/kg times 20 kg equals 300 mg.",
+   "rationale_by_option": {},
+   "teaching_point": "Convert pounds to kilograms before you multiply.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "20 kg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "300 mg",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "PN-0434",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Unit conversions",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Levothyroxine 0.1 mg by mouth daily is prescribed. The tablets on hand are 50 mcg each. Use 1 mg = 1,000 mcg. How many tablets should the LPN/VN give?",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "tablets",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 2,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Convert first: 0.1 mg times 1,000 equals 100 mcg. Then 100 mcg divided by 50 mcg, times 1 tablet, equals 2 tablets.",
+   "rationale_by_option": {},
+   "teaching_point": "Make the units match before you calculate.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "DailyMed label, levothyroxine sodium tablets (Accord Healthcare; revised 6/2024)",
+     "detail": "Boxed warning (not for obesity or weight loss); administration; TSH monitoring; adverse reactions (overtreatment); drugs that reduce absorption",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a6233381-3043-4e9a-aaa6-a6b105e5142b"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "100 mcg",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "2 tablets",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:levothyroxine"
+   ]
+  },
+  {
+   "item_id": "PN-0435",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Scored tablets",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Metoprolol tartrate 37.5 mg by mouth is prescribed. The tablets on hand are scored 25 mg tablets. How many tablets should the LPN/VN give? Round to the nearest tenth.",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "tablets",
+    "rounding": "tenth"
+   },
+   "key": {
+    "answer": 1.5,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Desired over have times quantity: 37.5 mg divided by 25 mg, times 1 tablet, equals 1.5 tablets. A scored tablet can be given as a half.",
+   "rationale_by_option": {},
+   "teaching_point": "Only scored tablets are split, and never extended-release ones.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "DailyMed label, metoprolol tartrate tablets (Sun Pharmaceutical Industries; rev. 01/2024)",
+     "detail": "2.1 administration; 5.1 abrupt cessation; 5.2 heart failure; 5.3 bronchospastic disease; 5.6 hypoglycemia; 6.1 adverse reactions",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6ae551f6-b6cc-46df-b3d7-eb2963295e0a"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1.5",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:metoprolol"
+   ]
+  },
+  {
+   "item_id": "PN-0436",
+   "exam": "PN",
+   "case_id": null,
+   "case_step": null,
+   "ncjmm_function": null,
+   "client_need": "PT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Dosage calculation",
+   "subtopic": "Capsules",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "Amoxicillin 1,000 mg by mouth is prescribed. The capsules on hand are 500 mg each. How many capsules should the LPN/VN give?",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [],
+   "layout": {
+    "units": "capsules",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 2,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Desired over have times quantity: 1,000 mg divided by 500 mg, times 1 capsule, equals 2 capsules.",
+   "rationale_by_option": {},
+   "teaching_point": "Capsules are given as whole units; they cannot be divided.",
+   "references": [
+    {
+     "source": "OpenStax, Pharmacology for Nurses (Barbour-Taylor, Mueller, Paris and Weaver; published May 29, 2024), section 2.4 Dosage Calculations",
+     "detail": "Formula method (desired over have times quantity), weight-based dosing (2.2 lb = 1 kg), rounding",
+     "url": "https://openstax.org/books/pharmacology/pages/2-4-dosage-calculations"
+    },
+    {
+     "source": "DailyMed label, amoxicillin capsules (REMEDYREPACK; revised 8/2025)",
+     "detail": "Contraindications; warnings (anaphylaxis, C. difficile, rash in mononucleosis); patient counseling",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=82c0c5d1-df2d-4352-bd12-99f955af569e"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "2 capsules",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:amoxicillin"
+   ]
+  }
+ ]
+}
