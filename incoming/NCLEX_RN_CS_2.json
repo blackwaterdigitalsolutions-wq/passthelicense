@@ -1,0 +1,5998 @@
+{
+ "cases": [
+  {
+   "case_id": "RN-CS-021",
+   "exam": "RN",
+   "title": "Acute ischemic stroke",
+   "setting": "Emergency department, then medical-surgical unit",
+   "client_summary": "A 68-year-old client is brought to the emergency department by their spouse after sudden trouble with balance and speech.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0905",
+       "text": "Spouse reports the client suddenly lost their balance while walking at 0840. Speech is slurred. The left side of the face droops. The left arm drifts down when both arms are raised. Client says part of their vision is missing. Client is alert and follows commands. Skin warm and dry."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0905",
+          "168/94",
+          "84",
+          "18",
+          "97% room air",
+          "98.4 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0915",
+       "text": "Stroke alert. CT of the head now. Nothing by mouth until a swallow screen is done. Neurologic checks as prescribed. IV alteplase per stroke protocol if prescribed after the CT is reviewed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0905",
+       "text": "Spouse reports the client suddenly lost their balance while walking at 0840. Speech is slurred. The left side of the face droops. The left arm drifts down when both arms are raised. Client says part of their vision is missing. Client is alert and follows commands. Skin warm and dry."
+      },
+      {
+       "time": "1300",
+       "text": "Transferred to the medical-surgical unit. IV alteplase was given in the emergency department. Speech clearer. Left facial droop less marked. Left arm drift unchanged. Client does not notice the nurse who enters on the left side. Swallow screen not yet done."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0905",
+       "text": "Spouse reports the client suddenly lost their balance while walking at 0840. Speech is slurred. The left side of the face droops. The left arm drifts down when both arms are raised. Client says part of their vision is missing. Client is alert and follows commands. Skin warm and dry."
+      },
+      {
+       "time": "1300",
+       "text": "Transferred to the medical-surgical unit. IV alteplase was given in the emergency department. Speech clearer. Left facial droop less marked. Left arm drift unchanged. Client does not notice the nurse who enters on the left side. Swallow screen not yet done."
+      },
+      {
+       "time": "1700",
+       "text": "Speech clear. Left facial droop barely visible. Left arm still drifts down when both arms are raised. Client is now drowsy and hard to wake."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-021-1",
+    "RN-CS-021-2",
+    "RN-CS-021-3",
+    "RN-CS-021-4",
+    "RN-CS-021-5",
+    "RN-CS-021-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-022",
+   "exam": "RN",
+   "title": "Tonic-clonic seizure and status epilepticus",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 34-year-old client with a seizure disorder is admitted for observation after a seizure at home.",
+   "client_need_tags": [
+    "SIPC",
+    "PA",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Client admitted for observation after a seizure at home. Alert and oriented. Seizure precautions in place."
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Seizure precautions. Oxygen and suction equipment at the bedside. Bed in the lowest position. Lorazepam IV as prescribed for a seizure lasting more than five minutes. Notify the primary health care provider of any seizure."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Client admitted for observation after a seizure at home. Alert and oriented. Seizure precautions in place."
+      },
+      {
+       "time": "1420",
+       "text": "Client cried out, became rigid and then had jerking of all four limbs while sitting in the bedside chair. Unresponsive. Eyeglasses on. Over-bed table pushed against the chair. Shirt buttoned tightly at the neck. Oxygen and suction equipment at the bedside."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Client admitted for observation after a seizure at home. Alert and oriented. Seizure precautions in place."
+      },
+      {
+       "time": "1420",
+       "text": "Client cried out, became rigid and then had jerking of all four limbs while sitting in the bedside chair. Unresponsive. Eyeglasses on. Over-bed table pushed against the chair. Shirt buttoned tightly at the neck. Oxygen and suction equipment at the bedside."
+      },
+      {
+       "time": "1427",
+       "text": "Jerking of all four limbs continues; seizure started at 1420. Client on the floor on a pad, turned to the side. Saliva at the corner of the mouth. Unresponsive."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 4,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Client admitted for observation after a seizure at home. Alert and oriented. Seizure precautions in place."
+      },
+      {
+       "time": "1420",
+       "text": "Client cried out, became rigid and then had jerking of all four limbs while sitting in the bedside chair. Unresponsive. Eyeglasses on. Over-bed table pushed against the chair. Shirt buttoned tightly at the neck. Oxygen and suction equipment at the bedside."
+      },
+      {
+       "time": "1427",
+       "text": "Jerking of all four limbs continues; seizure started at 1420. Client on the floor on a pad, turned to the side. Saliva at the corner of the mouth. Unresponsive."
+      },
+      {
+       "time": "1450",
+       "text": "Seizure stopped at 1429 after IV lorazepam. Client lying on their side. Breathing regular and airway clear. Drowsy but opens eyes to voice. Confused about where they are."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-022-1",
+    "RN-CS-022-2",
+    "RN-CS-022-3",
+    "RN-CS-022-4",
+    "RN-CS-022-5",
+    "RN-CS-022-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-023",
+   "exam": "RN",
+   "title": "Hypoglycemia in a client with type 1 diabetes",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 45-year-old client with type 1 diabetes is being treated for cellulitis and becomes shaky before lunch.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1130",
+       "text": "Client with type 1 diabetes admitted yesterday with cellulitis of the right lower leg. Received scheduled rapid-acting insulin at 0730 and ate only a few bites of breakfast. Now shaky, sweating and irritable. Says they feel hungry. Alert and able to swallow. Right lower leg red and warm."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Bedside glucose"
+        ],
+        "rows": [
+         [
+          "1130",
+          "128/76",
+          "112",
+          "18",
+          "58 mg/dL"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "For low blood glucose: 15 g of glucose gel by mouth if able to swallow. Glucagon as prescribed if the client cannot swallow safely. Bedside glucose before meals and at bedtime. Rapid-acting insulin with meals as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1130",
+       "text": "Client with type 1 diabetes admitted yesterday with cellulitis of the right lower leg. Received scheduled rapid-acting insulin at 0730 and ate only a few bites of breakfast. Now shaky, sweating and irritable. Says they feel hungry. Alert and able to swallow. Right lower leg red and warm."
+      },
+      {
+       "time": "1146",
+       "text": "15 g of glucose gel given by mouth at 1131. Bedside glucose at 1146 is 64 mg/dL. Client still shaky and sweating."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "1130",
+       "text": "Client with type 1 diabetes admitted yesterday with cellulitis of the right lower leg. Received scheduled rapid-acting insulin at 0730 and ate only a few bites of breakfast. Now shaky, sweating and irritable. Says they feel hungry. Alert and able to swallow. Right lower leg red and warm."
+      },
+      {
+       "time": "1146",
+       "text": "15 g of glucose gel given by mouth at 1131. Bedside glucose at 1146 is 64 mg/dL. Client still shaky and sweating."
+      },
+      {
+       "time": "1215",
+       "text": "Second 15 g of glucose gel given at 1147. Bedside glucose at 1202 is 96 mg/dL. Client no longer shaky or sweating. Eating lunch."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-023-1",
+    "RN-CS-023-2",
+    "RN-CS-023-3",
+    "RN-CS-023-4",
+    "RN-CS-023-5",
+    "RN-CS-023-6"
+   ],
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "case_id": "RN-CS-024",
+   "exam": "RN",
+   "title": "Diabetic ketoacidosis",
+   "setting": "Emergency department",
+   "client_summary": "A 22-year-old client with type 1 diabetes comes to the emergency department after a day of vomiting with the flu.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2030",
+       "text": "Client with type 1 diabetes has had the flu with vomiting since yesterday. Stopped taking their basal insulin because they were not eating. Deep, rapid, labored breathing. Fruity breath odor. Very thirsty and urinating often. Drowsy but answers questions."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "2045",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Blood glucose",
+          "486 mg/dL",
+          "70-99 mg/dL (fasting)"
+         ],
+         [
+          "Urine ketones",
+          "Positive",
+          "Negative"
+         ],
+         [
+          "Arterial pH",
+          "7.21",
+          "7.35-7.45"
+         ],
+         [
+          "PaCO2",
+          "30 mm Hg",
+          "35-45 mm Hg"
+         ],
+         [
+          "HCO3",
+          "12 mEq/L",
+          "22-26 mEq/L"
+         ],
+         [
+          "Potassium",
+          "5.8 mEq/L",
+          "3.5-5.0 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2050",
+       "text": "IV fluids as prescribed. IV insulin infusion per protocol. Continuous cardiac monitoring. Hourly bedside glucose. Repeat potassium and arterial blood gases as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "2030",
+       "text": "Client with type 1 diabetes has had the flu with vomiting since yesterday. Stopped taking their basal insulin because they were not eating. Deep, rapid, labored breathing. Fruity breath odor. Very thirsty and urinating often. Drowsy but answers questions."
+      },
+      {
+       "time": "0300",
+       "text": "Breathing easier and no longer labored. Fruity breath odor gone. Alert and oriented. Tolerating sips of water."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "2045",
+         "0245",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Blood glucose",
+          "486 mg/dL",
+          "220 mg/dL",
+          "70-99 mg/dL (fasting)"
+         ],
+         [
+          "Urine ketones",
+          "Positive",
+          "Trace",
+          "Negative"
+         ],
+         [
+          "Arterial pH",
+          "7.21",
+          "7.36",
+          "7.35-7.45"
+         ],
+         [
+          "PaCO2",
+          "30 mm Hg",
+          "40 mm Hg",
+          "35-45 mm Hg"
+         ],
+         [
+          "HCO3",
+          "12 mEq/L",
+          "22 mEq/L",
+          "22-26 mEq/L"
+         ],
+         [
+          "Potassium",
+          "5.8 mEq/L",
+          "4.3 mEq/L",
+          "3.5-5.0 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-024-1",
+    "RN-CS-024-2",
+    "RN-CS-024-3",
+    "RN-CS-024-4",
+    "RN-CS-024-5",
+    "RN-CS-024-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    },
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Hyperglycemic crises: risk factors and precipitating medications; outpatient management of mild DKA and when to seek immediate care; basal insulin during illness",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "case_id": "RN-CS-025",
+   "exam": "RN",
+   "title": "Hyperkalemia with chronic kidney disease",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 63-year-old client with chronic kidney disease is admitted with fatigue and muscle cramps.",
+   "client_need_tags": [
+    "PA",
+    "PPT",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client with chronic kidney disease admitted with fatigue. Reports muscle cramping and loose stools for two days. Irritable. Takes an ACE inhibitor at home. Lungs clear. Skin intact."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "0630",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Potassium",
+          "6.6 mEq/L",
+          "3.5-5.0 mEq/L"
+         ],
+         [
+          "Sodium",
+          "138 mEq/L",
+          "136-145 mEq/L"
+         ],
+         [
+          "BUN",
+          "62 mg/dL",
+          "8-20 mg/dL"
+         ],
+         [
+          "Creatinine",
+          "4.1 mg/dL",
+          "0.7-1.3 mg/dL"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0715",
+       "text": "Continuous cardiac monitoring. Calcium gluconate IV now. Regular insulin IV with dextrose IV now. Sodium polystyrene sulfonate as prescribed. Bedside glucose every hour for 4 hours. Low-potassium diet. Repeat potassium at 1030."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client with chronic kidney disease admitted with fatigue. Reports muscle cramping and loose stools for two days. Irritable. Takes an ACE inhibitor at home. Lungs clear. Skin intact."
+      },
+      {
+       "time": "1100",
+       "text": "Cardiac rhythm regular on the monitor. Cramping has eased. Bedside glucose at 1000 is 104 mg/dL."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "0630",
+         "1030",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Potassium",
+          "6.6 mEq/L",
+          "5.1 mEq/L",
+          "3.5-5.0 mEq/L"
+         ],
+         [
+          "Sodium",
+          "138 mEq/L",
+          "139 mEq/L",
+          "136-145 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-025-1",
+    "RN-CS-025-2",
+    "RN-CS-025-3",
+    "RN-CS-025-4",
+    "RN-CS-025-5",
+    "RN-CS-025-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-026",
+   "exam": "RN",
+   "title": "Fluid volume excess with chronic kidney disease",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 59-year-old client with chronic kidney disease is admitted with shortness of breath and swollen ankles.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client with chronic kidney disease reports shortness of breath and swollen ankles. Has a cough. Crackles in both lung bases. Neck veins distended while sitting up. Pitting edema in both ankles. Pulses bounding. Alert and oriented."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Weight"
+        ],
+        "rows": [
+         [
+          "0800",
+          "172/98",
+          "96",
+          "24",
+          "93% room air",
+          "Up 3 kg since last week"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0830",
+       "text": "Furosemide IV as prescribed. Fluid restriction. Sodium-restricted diet. Strict intake and output. Daily weight. Basic metabolic panel in the morning. 0.9% sodium chloride IV at 100 mL/hour."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client with chronic kidney disease reports shortness of breath and swollen ankles. Has a cough. Crackles in both lung bases. Neck veins distended while sitting up. Pitting edema in both ankles. Pulses bounding. Alert and oriented."
+      },
+      {
+       "time": "1600",
+       "text": "Urine output has increased since 0900. Breathing easier. Crackles at the right base only. Ankle edema slightly less. Client reports muscle weakness."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "Day 2, 0600",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Potassium",
+          "3.2 mEq/L",
+          "3.5-5.0 mEq/L"
+         ],
+         [
+          "Sodium",
+          "137 mEq/L",
+          "136-145 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-026-1",
+    "RN-CS-026-2",
+    "RN-CS-026-3",
+    "RN-CS-026-4",
+    "RN-CS-026-5",
+    "RN-CS-026-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals (Ernstmeyer and Christman, eds.; WisTech Open), section 15.3 Intravenous Solutions (LibreTexts copy of the Open RN text)",
+     "detail": "Table 15.3: isotonic (0.9% NaCl, lactated Ringer's), hypotonic (0.45% NaCl) and hypertonic (3% NaCl) solutions and their nursing cautions (hypervolemia with heart failure or renal failure; hypovolemia, hypotension or confusion; respiratory distress)",
+     "url": "https://med.libretexts.org/Bookshelves/Nursing/Nursing_Fundamentals_(OpenRN)/15:_Fluids_and_Electrolytes/15.03:_Intravenous_Solutions"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-027",
+   "exam": "RN",
+   "title": "Paralytic ileus after abdominal surgery",
+   "setting": "Surgical unit",
+   "client_summary": "A 70-year-old client is in the second day after a bowel resection.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "BCC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "text": "Day 2, 0800. Second day after a bowel resection. Abdomen distended and painful. Bowel sounds absent in all four quadrants. Has not passed flatus or stool. Nauseated and vomited twice overnight. Incision edges approximated. Lungs clear."
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "text": "Day 2, 0830. Nothing by mouth. Insert a nasogastric tube for decompression and connect to suction. IV fluids as prescribed. Ambulate in the hall as tolerated."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "text": "Day 2, 0800. Second day after a bowel resection. Abdomen distended and painful. Bowel sounds absent in all four quadrants. Has not passed flatus or stool. Nauseated and vomited twice overnight. Incision edges approximated. Lungs clear."
+      },
+      {
+       "text": "Day 4, 0800. Nasogastric tube to suction since Day 2. Client reports feeling weak."
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "Day 4, 0600",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Arterial pH",
+          "7.49",
+          "7.35-7.45"
+         ],
+         [
+          "PaCO2",
+          "44 mm Hg",
+          "35-45 mm Hg"
+         ],
+         [
+          "HCO3",
+          "32 mEq/L",
+          "22-26 mEq/L"
+         ],
+         [
+          "Potassium",
+          "3.2 mEq/L",
+          "3.5-5.0 mEq/L"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "text": "Day 2, 0800. Second day after a bowel resection. Abdomen distended and painful. Bowel sounds absent in all four quadrants. Has not passed flatus or stool. Nauseated and vomited twice overnight. Incision edges approximated. Lungs clear."
+      },
+      {
+       "text": "Day 4, 0800. Nasogastric tube to suction since Day 2. Client reports feeling weak."
+      },
+      {
+       "text": "Day 6, 0900. Bowel sounds present in all four quadrants. Passed flatus this morning. Abdomen soft and not distended. No nausea or vomiting since Day 3. Incision edges approximated."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-027-1",
+    "RN-CS-027-2",
+    "RN-CS-027-3",
+    "RN-CS-027-4",
+    "RN-CS-027-5",
+    "RN-CS-027-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Verifying placement (X-ray; unreliable bedside methods); checking placement before use; head of bed elevation; gastric residual volume; flushing; signs of possible aspiration; Salem Sump tubes",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-028",
+   "exam": "RN",
+   "title": "Hypovolemia from vomiting and diarrhea",
+   "setting": "Emergency department",
+   "client_summary": "A 41-year-old client comes to the emergency department after three days of vomiting and diarrhea.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client has had vomiting and diarrhea for three days. Dizzy when standing. Mouth and lips dry. Skin turgor poor. Neck veins flat while lying down. Urine dark and scant."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1000",
+          "92/58",
+          "118",
+          "22",
+          "100.6 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Test",
+         "1015",
+         "Reference range"
+        ],
+        "rows": [
+         [
+          "Sodium",
+          "147 mEq/L",
+          "136-145 mEq/L"
+         ],
+         [
+          "Potassium",
+          "3.1 mEq/L",
+          "3.5-5.0 mEq/L"
+         ],
+         [
+          "Urine specific gravity",
+          "1.034",
+          "1.002-1.030"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1030",
+       "text": "0.9% sodium chloride 1,000 mL IV over 4 hours. Continuous cardiac monitoring. Potassium chloride IV as prescribed. Strict intake and output. Antiemetic as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client has had vomiting and diarrhea for three days. Dizzy when standing. Mouth and lips dry. Skin turgor poor. Neck veins flat while lying down. Urine dark and scant."
+      },
+      {
+       "time": "1800",
+       "text": "Mouth moist. Skin turgor improved. Urine lighter yellow. Client still dizzy when standing."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-028-1",
+    "RN-CS-028-2",
+    "RN-CS-028-3",
+    "RN-CS-028-4",
+    "RN-CS-028-5",
+    "RN-CS-028-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "item_id": "RN-CS-021-1",
+   "exam": "RN",
+   "case_id": "RN-CS-021",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute ischemic stroke",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0905. Highlight the findings that are BEFAST signs of a stroke.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0905:"
+     },
+     {
+      "id": "h1",
+      "text": "Suddenly lost their balance while walking."
+     },
+     {
+      "id": "h2",
+      "text": "Speech is slurred."
+     },
+     {
+      "id": "h3",
+      "text": "The left side of the face droops."
+     },
+     {
+      "id": "h4",
+      "text": "The left arm drifts down when both arms are raised."
+     },
+     {
+      "id": "h5",
+      "text": "Part of their vision is missing."
+     },
+     {
+      "id": "h6",
+      "text": "Alert and follows commands."
+     },
+     {
+      "id": "h7",
+      "text": "Skin warm and dry."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "BEFAST stands for Balance, Eyes, Face, Arm, Speech and Time, the last meaning it is time to call for assistance immediately. Sudden loss of balance, vision loss, facial droop, arm drift and slurred speech are all BEFAST signs.",
+   "rationale_by_option": {
+    "h1": "Correct. B stands for balance.",
+    "h2": "Correct. S stands for speech.",
+    "h3": "Correct. F stands for face.",
+    "h4": "Correct. A stands for arm.",
+    "h5": "Correct. E stands for eyes.",
+    "h6": "Being alert and following commands is not a BEFAST sign.",
+    "h7": "Warm, dry skin is not a BEFAST sign."
+   },
+   "teaching_point": "BEFAST: balance, eyes, face, arm, speech, time.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-021-2",
+   "exam": "RN",
+   "case_id": "RN-CS-021",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute ischemic stroke",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding in the Nurses' Notes at 0905, select the BEFAST letter it matches.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Suddenly lost their balance"
+     },
+     {
+      "id": "r2",
+      "text": "Part of their vision is missing"
+     },
+     {
+      "id": "r3",
+      "text": "The left side of the face droops"
+     },
+     {
+      "id": "r4",
+      "text": "The left arm drifts down"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "B (Balance)"
+     },
+     {
+      "id": "c2",
+      "text": "E (Eyes)"
+     },
+     {
+      "id": "c3",
+      "text": "F (Face)"
+     },
+     {
+      "id": "c4",
+      "text": "A (Arm)"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3",
+     "r4": "c4"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "BEFAST stands for Balance, Eyes, Face, Arm, Speech and Time.",
+   "rationale_by_option": {
+    "r1": "B: balance.",
+    "r2": "E: eyes.",
+    "r3": "F: face.",
+    "r4": "A: arm."
+   },
+   "teaching_point": "Match each finding to its BEFAST letter.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-021-3",
+   "exam": "RN",
+   "case_id": "RN-CS-021",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute ischemic stroke",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 0905. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "an acute stroke"
+      },
+      {
+       "id": "a2",
+       "text": "a seizure"
+      },
+      {
+       "id": "a3",
+       "text": "hypovolemic shock"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the sudden facial droop, arm drift and slurred speech"
+      },
+      {
+       "id": "b2",
+       "text": "the warm, dry skin"
+      },
+      {
+       "id": "b3",
+       "text": "the oxygen saturation"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Sudden balance loss, vision loss, facial droop, arm drift and slurred speech are BEFAST signs. Treating a stroke is time-sensitive and is often summed up as 'time is brain'.",
+   "rationale_by_option": {
+    "a1": "Correct. Sudden facial droop, arm drift and slurred speech are BEFAST signs of a stroke.",
+    "a2": "The client is alert and follows commands, and the notes describe no seizure activity.",
+    "a3": "The findings are BEFAST signs of a stroke, not signs of shock.",
+    "b1": "Correct. These are BEFAST signs of a stroke.",
+    "b2": "Warm, dry skin is not a BEFAST sign.",
+    "b3": "The oxygen saturation is not a BEFAST sign."
+   },
+   "teaching_point": "BEFAST signs together point to a stroke.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-021-4",
+   "exam": "RN",
+   "case_id": "RN-CS-021",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute ischemic stroke",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 0915. For each action, specify whether it is indicated or contraindicated for this client now.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Call for assistance immediately through the stroke alert"
+     },
+     {
+      "id": "r2",
+      "text": "Keep the client from eating or drinking until the swallow screen"
+     },
+     {
+      "id": "r3",
+      "text": "Give the client sips of water to take a home medicine"
+     },
+     {
+      "id": "r4",
+      "text": "Wait to see whether the symptoms go away before acting"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Stroke care is time-sensitive ('time is brain'), so the nurse calls for assistance immediately. The nurse assesses and monitors the ability to swallow, and the orders hold all oral intake until the swallow screen.",
+   "rationale_by_option": {
+    "r1": "Indicated. The T in BEFAST is time to call for assistance immediately; treating a stroke is time-sensitive.",
+    "r2": "Indicated. The orders say nothing by mouth until the swallow screen, and the nurse assesses the ability to swallow.",
+    "r3": "Contraindicated. The ability to swallow is assessed first, and the orders say nothing by mouth until the swallow screen.",
+    "r4": "Contraindicated. Waiting delays care for a time-sensitive emergency."
+   },
+   "teaching_point": "Stroke: act now; nothing by mouth until the swallow is checked.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-021-5",
+   "exam": "RN",
+   "case_id": "RN-CS-021",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute ischemic stroke",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1300. Which actions should the nurse take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Approach the client from the left side."
+     },
+     {
+      "id": "o2",
+      "text": "Give oral medicines with water before the swallow screen."
+     },
+     {
+      "id": "o3",
+      "text": "Implement bleeding precautions."
+     },
+     {
+      "id": "o4",
+      "text": "Keep the client from eating or drinking until the swallow screen is done."
+     },
+     {
+      "id": "o5",
+      "text": "Continue neurologic checks as prescribed."
+     },
+     {
+      "id": "o6",
+      "text": "Approach the client from the right side."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o3",
+     "o4",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "A client who received tPA (alteplase) needs bleeding precautions. For a client with loss of part of the visual field, the nurse approaches on the side where visual perception is intact. The nurse assesses the ability to swallow before oral intake.",
+   "rationale_by_option": {
+    "o1": "The client does not notice people on the left; approach on the side where visual perception is intact.",
+    "o2": "The ability to swallow is assessed first, and the orders say nothing by mouth until the screen.",
+    "o3": "Correct. The client received alteplase (tPA), so the nurse implements bleeding precautions.",
+    "o4": "Correct. The orders hold oral intake until the swallow screen, and the nurse assesses the ability to swallow.",
+    "o5": "Correct. Neurologic checks are part of the orders.",
+    "o6": "Correct. The client does not notice people on the left, so the nurse approaches on the side where visual perception is intact."
+   },
+   "teaching_point": "After tPA: bleeding precautions; approach on the seeing side; swallow screen first.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-021-6",
+   "exam": "RN",
+   "case_id": "RN-CS-021",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute ischemic stroke",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the Nurses' Notes at 1700 with the notes at 0905. For each finding, specify whether it has improved, has not changed or has declined.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Speech"
+     },
+     {
+      "id": "r2",
+      "text": "Left facial droop"
+     },
+     {
+      "id": "r3",
+      "text": "Left arm drift"
+     },
+     {
+      "id": "r4",
+      "text": "Level of consciousness"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "No change"
+     },
+     {
+      "id": "c3",
+      "text": "Declined"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Speech and facial droop have improved and arm drift is unchanged. The client has gone from alert to drowsy and hard to wake, a decline that the nurse reports at once, since stroke care is time-sensitive.",
+   "rationale_by_option": {
+    "r1": "Improved: speech was slurred and is now clear.",
+    "r2": "Improved: the droop is now barely visible.",
+    "r3": "No change: the left arm still drifts down.",
+    "r4": "Declined: the client was alert and is now drowsy and hard to wake, so the nurse reports this new change at once."
+   },
+   "teaching_point": "Compare each finding with the baseline; a drop in alertness is a decline.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BEFAST; ischemic and hemorrhagic stroke; time is brain; bleeding precautions after alteplase; swallowing and aspiration precautions; head of bed for increased ICP; homonymous hemianopsia and neglect; transient ischemic attacks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-022-1",
+   "exam": "RN",
+   "case_id": "RN-CS-022",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Tonic-clonic seizure and status epilepticus",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1420. Highlight the findings the nurse should act on right away to keep the client safe during the seizure.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1420:"
+     },
+     {
+      "id": "h1",
+      "text": "Sitting in the bedside chair."
+     },
+     {
+      "id": "h2",
+      "text": "Eyeglasses on."
+     },
+     {
+      "id": "h3",
+      "text": "Over-bed table pushed against the chair."
+     },
+     {
+      "id": "h4",
+      "text": "Shirt buttoned tightly at the neck."
+     },
+     {
+      "id": "h5",
+      "text": "Cried out before the seizure."
+     },
+     {
+      "id": "h6",
+      "text": "Oxygen and suction equipment at the bedside."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "During a seizure, the nurse eases the client to the floor, protects the head, loosens constrictive clothing, removes eyeglasses and removes hazards nearby.",
+   "rationale_by_option": {
+    "h1": "Correct. The nurse eases the client to the floor.",
+    "h2": "Correct. Eyeglasses are removed.",
+    "h3": "Correct. Hazards are removed from around the client.",
+    "h4": "Correct. Constrictive clothing is loosened.",
+    "h5": "Crying out has already happened; it is not something the nurse can change now.",
+    "h6": "Oxygen and suction at the bedside are in the Orders; they are not a hazard."
+   },
+   "teaching_point": "Seizure safety: to the floor, glasses off, hazards away, clothing loosened.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-022-2",
+   "exam": "RN",
+   "case_id": "RN-CS-022",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Tonic-clonic seizure and status epilepticus",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1427. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "text": "A seizure that started at 1420 and is still going at 1427 meets the definition of {s1}, which is {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "status epilepticus"
+      },
+      {
+       "id": "a2",
+       "text": "a postictal state"
+      },
+      {
+       "id": "a3",
+       "text": "an absence seizure"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "an emergency"
+      },
+      {
+       "id": "b2",
+       "text": "an expected finding"
+      },
+      {
+       "id": "b3",
+       "text": "safe to keep watching"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Status epilepticus is a seizure lasting more than five minutes, or two or more sequential seizures without full recovery of consciousness between them. It is an emergency: the nurse calls for emergency assistance and notifies the primary health care provider.",
+   "rationale_by_option": {
+    "a1": "Correct. Status epilepticus is a seizure lasting more than five minutes.",
+    "a2": "The postictal state comes after a seizure ends; this seizure is still going.",
+    "a3": "The client has jerking of all four limbs and is unresponsive; the length is what matters here.",
+    "b1": "Correct. A seizure lasting more than five minutes is an emergency.",
+    "b2": "A seizure lasting more than five minutes is an emergency, not an expected finding.",
+    "b3": "A seizure lasting more than five minutes is an emergency that needs emergency assistance."
+   },
+   "teaching_point": "Seizure over five minutes: status epilepticus, an emergency.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "five minutes",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-022-3",
+   "exam": "RN",
+   "case_id": "RN-CS-022",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Tonic-clonic seizure and status epilepticus",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1427. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "aspiration"
+      },
+      {
+       "id": "a2",
+       "text": "hypoglycemia"
+      },
+      {
+       "id": "a3",
+       "text": "urinary retention"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "saliva in the mouth while unresponsive"
+      },
+      {
+       "id": "b2",
+       "text": "the eyeglasses"
+      },
+      {
+       "id": "b3",
+       "text": "being admitted for observation"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "During and after a seizure, the client is turned and kept on their side to prevent aspiration, and the airway is kept open.",
+   "rationale_by_option": {
+    "a1": "Correct. The client is kept on their side to prevent aspiration.",
+    "a2": "Nothing in the notes points to low blood glucose.",
+    "a3": "Nothing in the notes points to urinary retention.",
+    "b1": "Correct. An unresponsive client with saliva in the mouth is kept on their side to prevent aspiration.",
+    "b2": "The eyeglasses are a hazard to remove, not a sign of aspiration risk.",
+    "b3": "Admission for observation does not show aspiration risk."
+   },
+   "teaching_point": "Seizing and unresponsive: side-lying to prevent aspiration.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-022-4",
+   "exam": "RN",
+   "case_id": "RN-CS-022",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Tonic-clonic seizure and status epilepticus",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1427 and the Orders. For each action, specify whether it is indicated or contraindicated now.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Call for emergency assistance and notify the primary health care provider"
+     },
+     {
+      "id": "r2",
+      "text": "Give IV lorazepam as prescribed"
+     },
+     {
+      "id": "r3",
+      "text": "Keep the client turned on their side"
+     },
+     {
+      "id": "r4",
+      "text": "Hold the client's arms and legs still"
+     },
+     {
+      "id": "r5",
+      "text": "Place a padded tongue blade between the teeth"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "For status epilepticus, the nurse calls for emergency assistance, notifies the primary health care provider and gives IV lorazepam, diazepam or midazolam as prescribed. The client is kept on their side, is not restrained, and nothing is put into the mouth.",
+   "rationale_by_option": {
+    "r1": "Indicated. Status epilepticus is an emergency: call for emergency assistance and notify the primary health care provider.",
+    "r2": "Indicated. IV lorazepam, diazepam or midazolam may be given as prescribed for status epilepticus, and the orders cover a seizure over five minutes.",
+    "r3": "Indicated. Turning the client on their side helps prevent aspiration.",
+    "r4": "Contraindicated. The client is not restrained during a seizure.",
+    "r5": "Contraindicated. Nothing is put into the mouth of a client who is seizing."
+   },
+   "teaching_point": "Status epilepticus: get help, give the prescribed drug, side-lying; no restraint, nothing in the mouth.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-022-5",
+   "exam": "RN",
+   "case_id": "RN-CS-022",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Tonic-clonic seizure and status epilepticus",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1450. Which actions should the nurse take now?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 4
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep the client on their side."
+     },
+     {
+      "id": "o2",
+      "text": "Document the start and end times of the seizure."
+     },
+     {
+      "id": "o3",
+      "text": "Give the client a drink of water now."
+     },
+     {
+      "id": "o4",
+      "text": "Reorient the client."
+     },
+     {
+      "id": "o5",
+      "text": "Leave the client alone to sleep with the door closed."
+     },
+     {
+      "id": "o6",
+      "text": "Let the client rest."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "After a seizure, the nurse keeps the client on their side to prevent aspiration, keeps the airway open, lets the client rest, reorients the client and documents the start and end times and the time it takes to return to a preseizure state.",
+   "rationale_by_option": {
+    "o1": "Correct. After a seizure, the client is kept on their side to prevent aspiration.",
+    "o2": "Correct. The start and end times of the seizure are documented.",
+    "o3": "The client is drowsy and confused; nothing is given by mouth now.",
+    "o4": "Correct. The client is confused about place and is reoriented.",
+    "o5": "The client is kept on their side with an open airway; leaving them alone does not allow this.",
+    "o6": "Correct. The client is allowed to rest."
+   },
+   "teaching_point": "After the seizure: side-lying, rest, reorient, document.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-022-6",
+   "exam": "RN",
+   "case_id": "RN-CS-022",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Tonic-clonic seizure and status epilepticus",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the Nurses' Notes at 1450 with the notes at 1427. For each finding, specify whether it has improved or has not improved.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 4
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Seizure activity"
+     },
+     {
+      "id": "r2",
+      "text": "Responsiveness"
+     },
+     {
+      "id": "r3",
+      "text": "Airway"
+     },
+     {
+      "id": "r4",
+      "text": "Orientation to place (back to preseizure state)"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "Not improved"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The seizure has stopped, and the client is responding and breathing with a clear airway. Confusion remains, so the nurse reorients the client and documents the time it takes to return to a preseizure state.",
+   "rationale_by_option": {
+    "r1": "Improved: the seizure stopped at 1429.",
+    "r2": "Improved: the client was unresponsive and now opens their eyes to voice.",
+    "r3": "Improved: there was saliva at the mouth, and now breathing is regular and the airway is clear.",
+    "r4": "Not improved: the client was oriented at 0900 and is still confused about where they are at 1450, so the nurse keeps reorienting them."
+   },
+   "teaching_point": "Compare each finding with the last note.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Nursing actions during a seizure; seizure precautions; status epilepticus (seizure lasting more than five minutes); postictal care; documentation",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Table 17.15 nursing care during a seizure (turn on side, nothing in the mouth, oxygen and suction); documentation; a seizure lasting more than five minutes is an emergency",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-023-1",
+   "exam": "RN",
+   "case_id": "RN-CS-023",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypoglycemia in a client with type 1 diabetes",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 1130. Highlight the findings that are symptoms of hypoglycemia.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes and Vital Signs, 1130:"
+     },
+     {
+      "id": "h1",
+      "text": "Shaky."
+     },
+     {
+      "id": "h2",
+      "text": "Sweating."
+     },
+     {
+      "id": "h3",
+      "text": "Irritable."
+     },
+     {
+      "id": "h4",
+      "text": "Feels hungry."
+     },
+     {
+      "id": "h5",
+      "text": "Pulse 112."
+     },
+     {
+      "id": "h6",
+      "text": "Right lower leg red and warm."
+     },
+     {
+      "id": "h7",
+      "text": "Alert and able to swallow."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Symptoms of hypoglycemia include shakiness, irritability, confusion, tachycardia, sweating and hunger.",
+   "rationale_by_option": {
+    "h1": "Correct. Shakiness is a symptom of hypoglycemia.",
+    "h2": "Correct. Sweating is a symptom of hypoglycemia.",
+    "h3": "Correct. Irritability is a symptom of hypoglycemia.",
+    "h4": "Correct. Hunger is a symptom of hypoglycemia.",
+    "h5": "Correct. Tachycardia is a symptom of hypoglycemia.",
+    "h6": "Redness and warmth are findings of the cellulitis, not of hypoglycemia.",
+    "h7": "Being alert and able to swallow guides the treatment route; it is not a symptom."
+   },
+   "teaching_point": "Hypoglycemia: shaky, sweaty, irritable, hungry, fast pulse.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-023-2",
+   "exam": "RN",
+   "case_id": "RN-CS-023",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypoglycemia in a client with type 1 diabetes",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The nurse reviews the bedside glucose of 58 mg/dL at 1130. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "Using the ADA classification, this is {s1} hypoglycemia, and because the client is alert and can swallow, the preferred treatment is {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "level 1"
+      },
+      {
+       "id": "a2",
+       "text": "level 2"
+      },
+      {
+       "id": "a3",
+       "text": "level 3"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "glucose by mouth"
+      },
+      {
+       "id": "b2",
+       "text": "glucagon"
+      },
+      {
+       "id": "b3",
+       "text": "the next insulin dose"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "The ADA classifies level 1 hypoglycemia as glucose below 70 mg/dL and at or above 54 mg/dL, and level 2 as below 54 mg/dL. Glucose is the preferred treatment for the conscious individual with glucose below 70 mg/dL.",
+   "rationale_by_option": {
+    "a1": "Correct. Level 1 is a glucose below 70 mg/dL and at or above 54 mg/dL.",
+    "a2": "Level 2 is a glucose below 54 mg/dL.",
+    "a3": "Level 3 is a severe event with altered mental or physical status that needs assistance; this client is alert.",
+    "b1": "Correct. Glucose is the preferred treatment for the conscious individual with glucose below 70 mg/dL.",
+    "b2": "The orders give glucagon if the client cannot swallow safely; this client can swallow.",
+    "b3": "Insulin would lower the glucose further."
+   },
+   "teaching_point": "58 mg/dL and alert: level 1, treat with glucose by mouth.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "54 mg/dL",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-023-3",
+   "exam": "RN",
+   "case_id": "RN-CS-023",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypoglycemia in a client with type 1 diabetes",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 1130. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "hypoglycemia"
+      },
+      {
+       "id": "a2",
+       "text": "diabetic ketoacidosis"
+      },
+      {
+       "id": "a3",
+       "text": "sepsis"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "a glucose of 58 mg/dL with shakiness and sweating"
+      },
+      {
+       "id": "b2",
+       "text": "the redness of the right leg"
+      },
+      {
+       "id": "b3",
+       "text": "the respiratory rate"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Hypoglycemia is a blood glucose below 70 mg/dL. Its symptoms include shakiness, sweating, irritability, hunger and tachycardia.",
+   "rationale_by_option": {
+    "a1": "Correct. A glucose below 70 mg/dL with shakiness and sweating is hypoglycemia.",
+    "a2": "DKA occurs with severe hyperglycemia, not a low glucose.",
+    "a3": "The findings match low blood glucose; the leg redness is the known cellulitis.",
+    "b1": "Correct. Hypoglycemia is a glucose below 70 mg/dL, and shakiness and sweating are symptoms.",
+    "b2": "The leg redness is a finding of the cellulitis.",
+    "b3": "The respiratory rate does not show the cause of these symptoms."
+   },
+   "teaching_point": "Low glucose plus symptoms: hypoglycemia.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-023-4",
+   "exam": "RN",
+   "case_id": "RN-CS-023",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypoglycemia in a client with type 1 diabetes",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders. For each action, specify whether it is indicated or not indicated now.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Give 15 g of glucose by mouth"
+     },
+     {
+      "id": "r2",
+      "text": "Recheck the bedside glucose 15 minutes after the treatment"
+     },
+     {
+      "id": "r3",
+      "text": "Give the next rapid-acting insulin dose now"
+     },
+     {
+      "id": "r4",
+      "text": "Give glucagon now"
+     },
+     {
+      "id": "r5",
+      "text": "Wait an hour to see whether the glucose rises on its own"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Not indicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "For a conscious client with glucose below 70 mg/dL, the nurse gives 15 g of carbohydrate, preferably glucose, and rechecks the glucose 15 minutes later, repeating the treatment if hypoglycemia persists. Glucagon is for a client who cannot swallow safely.",
+   "rationale_by_option": {
+    "r1": "Indicated. For most individuals, 15 g of carbohydrate is ingested, and glucose is the preferred treatment.",
+    "r2": "Indicated. The glucose is rechecked 15 minutes after the carbohydrate is taken.",
+    "r3": "Not indicated. Insulin would lower the glucose further.",
+    "r4": "Not indicated. The orders give glucagon if the client cannot swallow safely, and this client is alert and can swallow.",
+    "r5": "Not indicated. Waiting leaves the hypoglycemia untreated; the recheck comes 15 minutes after treatment."
+   },
+   "teaching_point": "15 g glucose, recheck in 15 minutes.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "15 minutes",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-023-5",
+   "exam": "RN",
+   "case_id": "RN-CS-023",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypoglycemia in a client with type 1 diabetes",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1146. What should the nurse do now?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give another 15 g of glucose by mouth."
+     },
+     {
+      "id": "o2",
+      "text": "Wait another hour, then check the glucose."
+     },
+     {
+      "id": "o3",
+      "text": "Give the client's lunchtime insulin dose now."
+     },
+     {
+      "id": "o4",
+      "text": "Give glucagon by injection right away."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Fifteen minutes after the initial treatment, the treatment is repeated if hypoglycemia persists. The steps are repeated until the glucose is at least 70 mg/dL.",
+   "rationale_by_option": {
+    "o1": "Correct. Fifteen minutes after the first treatment the glucose is still below 70 mg/dL, so the treatment is repeated.",
+    "o2": "The treatment is repeated now, because hypoglycemia persists 15 minutes after the first treatment.",
+    "o3": "Insulin would lower the glucose further.",
+    "o4": "The client is alert and can swallow; the orders give glucagon if the client cannot swallow safely."
+   },
+   "teaching_point": "Still below 70 after 15 minutes: treat again.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "Fifteen minutes",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "15 minutes",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-023-6",
+   "exam": "RN",
+   "case_id": "RN-CS-023",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypoglycemia in a client with type 1 diabetes",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1215. For each finding, specify whether it shows the hypoglycemia has resolved or still needs treatment.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Bedside glucose 96 mg/dL"
+     },
+     {
+      "id": "r2",
+      "text": "No longer shaky"
+     },
+     {
+      "id": "r3",
+      "text": "No longer sweating"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows the hypoglycemia has resolved"
+     },
+     {
+      "id": "c2",
+      "text": "Still needs treatment"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 3,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The 15 g treatment is repeated until the glucose is at least 70 mg/dL. A glucose of 96 mg/dL and the end of shakiness and sweating show that the hypoglycemia has resolved.",
+   "rationale_by_option": {
+    "r1": "Resolved: the glucose is now at least 70 mg/dL.",
+    "r2": "Resolved: shakiness, a symptom of hypoglycemia, has gone.",
+    "r3": "Resolved: sweating, a symptom of hypoglycemia, has gone."
+   },
+   "teaching_point": "Glucose back above 70 and symptoms gone: resolved.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-024-1",
+   "exam": "RN",
+   "case_id": "RN-CS-024",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetic ketoacidosis",
+   "subtopic": "recognize cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 2030. Highlight the findings that are consistent with diabetic ketoacidosis (DKA).",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 2030:"
+     },
+     {
+      "id": "h1",
+      "text": "Deep, rapid, labored breathing."
+     },
+     {
+      "id": "h2",
+      "text": "Fruity breath odor."
+     },
+     {
+      "id": "h3",
+      "text": "Very thirsty."
+     },
+     {
+      "id": "h4",
+      "text": "Urinating often."
+     },
+     {
+      "id": "h5",
+      "text": "Vomiting since yesterday."
+     },
+     {
+      "id": "h6",
+      "text": "Answers questions."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of DKA include deep and labored breathing (Kussmaul respirations) and a fruity breath odor. The ADA lists polyuria, polydipsia, weight loss, vomiting, dehydration and change in cognitive state as the presentation of DKA.",
+   "rationale_by_option": {
+    "h1": "Correct. Deep, labored breathing (Kussmaul respirations) is a sign of DKA.",
+    "h2": "Correct. A fruity breath odor is a sign of DKA.",
+    "h3": "Correct. Polydipsia (excessive thirst) is part of the presentation of DKA.",
+    "h4": "Correct. Polyuria (excessive urination) is part of the presentation of DKA.",
+    "h5": "Correct. Vomiting is part of the presentation of DKA.",
+    "h6": "Answering questions shows the client can still respond; it is not a sign of DKA."
+   },
+   "teaching_point": "DKA: Kussmaul breathing, fruity breath, thirst, polyuria, vomiting.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    },
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Hyperglycemic crises: risk factors and precipitating medications; outpatient management of mild DKA and when to seek immediate care; basal insulin during illness",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-024-2",
+   "exam": "RN",
+   "case_id": "RN-CS-024",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetic ketoacidosis",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The nurse reviews the Laboratory Results at 2045. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The arterial blood gases show {s1}, which is consistent with {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "metabolic acidosis"
+      },
+      {
+       "id": "a2",
+       "text": "respiratory acidosis"
+      },
+      {
+       "id": "a3",
+       "text": "metabolic alkalosis"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "diabetic ketoacidosis"
+      },
+      {
+       "id": "b2",
+       "text": "an opioid overdose"
+      },
+      {
+       "id": "b3",
+       "text": "prolonged nasogastric suction"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Using ROME (Respiratory Opposite, Metabolic Equal), a low pH with a low HCO3 is metabolic acidosis; the low PaCO2 shows the respiratory system compensating. Ketones cause metabolic acidosis in DKA.",
+   "rationale_by_option": {
+    "a1": "Correct. The pH is low and the HCO3 is low, moving in the same direction (metabolic), and the low PaCO2 shows the lungs compensating.",
+    "a2": "In respiratory acidosis the PaCO2 is high; here it is low.",
+    "a3": "In alkalosis the pH is high; here it is low.",
+    "b1": "Correct. Diabetic ketoacidosis is a common cause of metabolic acidosis, and ketones cause the acidosis.",
+    "b2": "Decreased breathing from opioids causes respiratory acidosis.",
+    "b3": "Nasogastric suction can cause metabolic alkalosis."
+   },
+   "teaching_point": "Low pH, low HCO3: metabolic acidosis, as in DKA.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-024-3",
+   "exam": "RN",
+   "case_id": "RN-CS-024",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetic ketoacidosis",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Laboratory Results at 2045. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "cardiac dysrhythmias"
+      },
+      {
+       "id": "a2",
+       "text": "tetany"
+      },
+      {
+       "id": "a3",
+       "text": "hypoglycemic seizures"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the potassium level"
+      },
+      {
+       "id": "b2",
+       "text": "the PaCO2"
+      },
+      {
+       "id": "b3",
+       "text": "the urine ketones"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "DKA is associated with elevated potassium levels that can cause life-threatening cardiac arrhythmias. As hyperkalemia worsens, ECG abnormalities may progress to cardiac dysrhythmias and cardiac arrest.",
+   "rationale_by_option": {
+    "a1": "Correct. DKA is associated with elevated potassium levels that can cause life-threatening cardiac arrhythmias.",
+    "a2": "Tetany is a sign of low calcium, which is not reported here.",
+    "a3": "The glucose is very high, not low.",
+    "b1": "Correct. The potassium is above the stated range; hyperkalemia can progress to cardiac dysrhythmias and cardiac arrest.",
+    "b2": "The low PaCO2 shows the lungs compensating for the acidosis.",
+    "b3": "Ketones show ketoacidosis; the potassium is the value that threatens the heart rhythm."
+   },
+   "teaching_point": "DKA with high potassium: watch the heart rhythm.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-024-4",
+   "exam": "RN",
+   "case_id": "RN-CS-024",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetic ketoacidosis",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 2050. For each action, specify whether it is indicated or not indicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Start continuous cardiac monitoring"
+     },
+     {
+      "id": "r2",
+      "text": "Give IV fluids as prescribed"
+     },
+     {
+      "id": "r3",
+      "text": "Start the IV insulin infusion per protocol"
+     },
+     {
+      "id": "r4",
+      "text": "Advise the client to skip insulin until they are eating again"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Not indicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "DKA is typically treated with insulin drips, IV fluids and medicines to restore electrolyte and pH balance. Because DKA is associated with elevated potassium and arrhythmias, the heart rhythm is monitored. People treated with intensive insulin therapy should not stop or hold their basal insulin even if not eating.",
+   "rationale_by_option": {
+    "r1": "Indicated. DKA is associated with elevated potassium that can cause life-threatening arrhythmias, and the orders include monitoring.",
+    "r2": "Indicated. DKA is typically treated with insulin drips, IV fluids and medicines to restore electrolyte and pH balance.",
+    "r3": "Indicated. DKA is typically treated with insulin drips, IV fluids and medicines to restore electrolyte and pH balance.",
+    "r4": "Not indicated. The ADA says people on intensive insulin therapy should not stop or hold basal insulin even if not eating."
+   },
+   "teaching_point": "DKA: fluids, IV insulin, cardiac monitoring.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    },
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Hyperglycemic crises: risk factors and precipitating medications; outpatient management of mild DKA and when to seek immediate care; basal insulin during illness",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-024-5",
+   "exam": "RN",
+   "case_id": "RN-CS-024",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Teaching/Learning"
+   ],
+   "topic": "Diabetic ketoacidosis",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The client is improving. The nurse begins sick-day teaching. Which instructions should the nurse include?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Drink plenty of fluids to prevent dehydration."
+     },
+     {
+      "id": "o2",
+      "text": "Wait until vomiting has lasted a week before calling for help."
+     },
+     {
+      "id": "o3",
+      "text": "Check for ketones when you have symptoms and are ill."
+     },
+     {
+      "id": "o4",
+      "text": "Get care right away if you cannot keep fluids down."
+     },
+     {
+      "id": "o5",
+      "text": "Do not stop or hold basal insulin, even if you are not eating."
+     },
+     {
+      "id": "o6",
+      "text": "Stop all insulin when you are not able to eat."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The ADA advises not stopping or holding basal insulin even if not eating, measuring ketones in the presence of symptoms and precipitating factors, and seeking immediate care for inability to tolerate oral hydration, ongoing vomiting or altered mental status. Sick-day guidance also includes drinking plenty of fluids.",
+   "rationale_by_option": {
+    "o1": "Correct. Sick-day guidance includes drinking plenty of fluids to prevent dehydration.",
+    "o2": "Ongoing vomiting is a reason to seek immediate care.",
+    "o3": "Correct. People should measure ketones in the presence of symptoms and possible precipitating factors.",
+    "o4": "Correct. Being unable to tolerate oral hydration is a reason to seek immediate care.",
+    "o5": "Correct. People on intensive insulin therapy should not stop or hold basal insulin, even if not eating.",
+    "o6": "Basal insulin is not stopped or held, even when not eating."
+   },
+   "teaching_point": "Sick days: keep basal insulin, check ketones, drink fluids, get help if fluids won't stay down.",
+   "references": [
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Hyperglycemic crises: risk factors and precipitating medications; outpatient management of mild DKA and when to seek immediate care; basal insulin during illness",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-024-6",
+   "exam": "RN",
+   "case_id": "RN-CS-024",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Diabetic ketoacidosis",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the Laboratory Results at 0245 with those at 2045. For each result, specify whether it has improved or has not improved.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Arterial pH"
+     },
+     {
+      "id": "r2",
+      "text": "HCO3"
+     },
+     {
+      "id": "r3",
+      "text": "Potassium"
+     },
+     {
+      "id": "r4",
+      "text": "Urine ketones"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "Not improved"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The acidosis is resolving (pH and HCO3 back within the stated ranges), the potassium is back within its range, and the ketones are falling. The breathing and breath odor in the notes have improved too.",
+   "rationale_by_option": {
+    "r1": "Improved: the pH has risen into the stated range.",
+    "r2": "Improved: the HCO3 has risen into the stated range.",
+    "r3": "Improved: the potassium has fallen into the stated range.",
+    "r4": "Improved: ketones have fallen from positive to trace."
+   },
+   "teaching_point": "pH, HCO3, potassium and ketones all moving back toward normal.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    },
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (below 70 mg/dL; signs; 15-15 rule; glucagon for a client who cannot swallow); DKA and HHS (Table 7.5a signs including Kussmaul respirations, fruity breath odor and hyperkalemia; treatment with insulin drips, IV fluids and electrolyte replacement); sick-day guidance",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-025-1",
+   "exam": "RN",
+   "case_id": "RN-CS-025",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hyperkalemia with chronic kidney disease",
+   "subtopic": "recognize cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0700. Highlight the findings that are signs of hyperkalemia or that raise the client's risk for it.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0700:"
+     },
+     {
+      "id": "h1",
+      "text": "Chronic kidney disease."
+     },
+     {
+      "id": "h2",
+      "text": "Muscle cramping."
+     },
+     {
+      "id": "h3",
+      "text": "Loose stools for two days."
+     },
+     {
+      "id": "h4",
+      "text": "Irritable."
+     },
+     {
+      "id": "h5",
+      "text": "Takes an ACE inhibitor at home."
+     },
+     {
+      "id": "h6",
+      "text": "Lungs clear."
+     },
+     {
+      "id": "h7",
+      "text": "Skin intact."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Hyperkalemia can be caused by kidney failure or kidney dysfunction, and ACE inhibitors are listed as a cause. Signs of hyperkalemia include irritability, cramping, diarrhea and ECG abnormalities.",
+   "rationale_by_option": {
+    "h1": "Correct. Kidney failure is a cause of hyperkalemia.",
+    "h2": "Correct. Cramping is a sign of hyperkalemia.",
+    "h3": "Correct. Diarrhea is a sign of hyperkalemia.",
+    "h4": "Correct. Irritability is a sign of hyperkalemia.",
+    "h5": "Correct. ACE inhibitors are listed as a cause of hyperkalemia.",
+    "h6": "Clear lungs are an expected finding.",
+    "h7": "Intact skin is an expected finding."
+   },
+   "teaching_point": "Hyperkalemia: kidney disease and ACE inhibitors raise risk; cramping, diarrhea, irritability are signs.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-025-2",
+   "exam": "RN",
+   "case_id": "RN-CS-025",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hyperkalemia with chronic kidney disease",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is a risk factor for hyperkalemia or a sign of hyperkalemia.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Chronic kidney disease"
+     },
+     {
+      "id": "r2",
+      "text": "ACE inhibitor at home"
+     },
+     {
+      "id": "r3",
+      "text": "Muscle cramping"
+     },
+     {
+      "id": "r4",
+      "text": "Loose stools"
+     },
+     {
+      "id": "r5",
+      "text": "Irritability"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Risk factor"
+     },
+     {
+      "id": "c2",
+      "text": "Sign"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Causes of hyperkalemia include kidney dysfunction, excessive potassium intake and ACE inhibitors. Signs include irritability, cramping, diarrhea and ECG abnormalities.",
+   "rationale_by_option": {
+    "r1": "Risk factor: kidney dysfunction is a cause of hyperkalemia.",
+    "r2": "Risk factor: ACE inhibitors are listed as a cause of hyperkalemia.",
+    "r3": "Sign: cramping is a sign of hyperkalemia.",
+    "r4": "Sign: diarrhea is a sign of hyperkalemia.",
+    "r5": "Sign: irritability is a sign of hyperkalemia."
+   },
+   "teaching_point": "Sort causes from signs.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-025-3",
+   "exam": "RN",
+   "case_id": "RN-CS-025",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hyperkalemia with chronic kidney disease",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Laboratory Results at 0630. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "cardiac dysrhythmias"
+      },
+      {
+       "id": "a2",
+       "text": "seizures from low sodium"
+      },
+      {
+       "id": "a3",
+       "text": "tetany"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the potassium level"
+      },
+      {
+       "id": "b2",
+       "text": "the sodium level"
+      },
+      {
+       "id": "b3",
+       "text": "the creatinine level"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Signs and symptoms of hyperkalemia are generally cardiac in nature. As hyperkalemia worsens, ECG abnormalities may progress to cardiac dysrhythmias and cardiac arrest.",
+   "rationale_by_option": {
+    "a1": "Correct. As hyperkalemia worsens, ECG abnormalities may progress to cardiac dysrhythmias and cardiac arrest.",
+    "a2": "The sodium is within the stated range.",
+    "a3": "Tetany is a sign of low calcium, which is not reported here.",
+    "b1": "Correct. The potassium is above the stated range.",
+    "b2": "The sodium is within the stated range.",
+    "b3": "The creatinine reflects the kidney disease; the potassium is the value that threatens the heart rhythm."
+   },
+   "teaching_point": "High potassium: the heart is at risk.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-025-4",
+   "exam": "RN",
+   "case_id": "RN-CS-025",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hyperkalemia with chronic kidney disease",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 0715. For each prescribed medicine, select why it is given.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Calcium gluconate IV"
+     },
+     {
+      "id": "r2",
+      "text": "Regular insulin IV"
+     },
+     {
+      "id": "r3",
+      "text": "Dextrose IV with the insulin"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "To keep excess potassium from affecting cardiac muscle"
+     },
+     {
+      "id": "c2",
+      "text": "To push potassium into the cells"
+     },
+     {
+      "id": "c3",
+      "text": "To prevent low blood glucose"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 3,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "In hyperkalemia, IV calcium gluconate may be given to prevent excess potassium from affecting cardiac muscle. Insulin pushes potassium into cells, and supplemental IV dextrose prevents low blood glucose when insulin is used this way.",
+   "rationale_by_option": {
+    "r1": "IV calcium gluconate may be given to prevent excess potassium from affecting cardiac muscle.",
+    "r2": "Insulin may be given to push potassium into cells and decrease serum potassium levels.",
+    "r3": "The client often needs supplemental IV dextrose to prevent low blood glucose when insulin is used to lower potassium."
+   },
+   "teaching_point": "Calcium protects the heart; insulin moves potassium; dextrose prevents low glucose.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-025-5",
+   "exam": "RN",
+   "case_id": "RN-CS-025",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Hyperkalemia with chronic kidney disease",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which actions should the nurse take based on the Orders?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Start continuous cardiac monitoring."
+     },
+     {
+      "id": "o2",
+      "text": "Give the client's scheduled oral potassium supplement."
+     },
+     {
+      "id": "o3",
+      "text": "Give calcium gluconate IV as prescribed."
+     },
+     {
+      "id": "o4",
+      "text": "Hold the dextrose because the client has no diabetes."
+     },
+     {
+      "id": "o5",
+      "text": "Help the client choose low-potassium foods."
+     },
+     {
+      "id": "o6",
+      "text": "Check the bedside glucose every hour after the insulin."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "For hyperkalemia, the nurse follows the orders for cardiac monitoring, calcium gluconate, and insulin with dextrose, checks the glucose because insulin can cause low blood glucose, and supports decreased potassium intake. Oral or IV potassium supplements are a cause of hyperkalemia.",
+   "rationale_by_option": {
+    "o1": "Correct. The orders call for continuous cardiac monitoring, and hyperkalemia can progress to dysrhythmias.",
+    "o2": "Oral potassium supplements are a cause of hyperkalemia.",
+    "o3": "Correct. IV calcium gluconate may be given to prevent excess potassium from affecting cardiac muscle.",
+    "o4": "Dextrose is given with insulin to prevent low blood glucose, whether or not the client has diabetes.",
+    "o5": "Correct. Decreased potassium intake in the diet is helpful.",
+    "o6": "Correct. Insulin can cause low blood glucose, which is why dextrose is given and glucose is checked."
+   },
+   "teaching_point": "Monitor the heart, give the prescribed drugs, check glucose, cut potassium.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-025-6",
+   "exam": "RN",
+   "case_id": "RN-CS-025",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hyperkalemia with chronic kidney disease",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1100 and the Laboratory Results at 1030. Which findings show the treatment is having the desired effect?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The potassium has fallen from 6.6 to 5.1 mEq/L."
+     },
+     {
+      "id": "o2",
+      "text": "The cramping has eased."
+     },
+     {
+      "id": "o3",
+      "text": "The potassium is now within the reference range."
+     },
+     {
+      "id": "o4",
+      "text": "The bedside glucose at 1000 is 104 mg/dL."
+     },
+     {
+      "id": "o5",
+      "text": "The client takes an ACE inhibitor at home."
+     },
+     {
+      "id": "o6",
+      "text": "The cardiac rhythm is regular."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "The potassium is falling, the cramping has eased, the rhythm is regular and the glucose has not dropped below 70 mg/dL. The potassium is still just above the stated range, so monitoring continues.",
+   "rationale_by_option": {
+    "o1": "Correct. The potassium is falling.",
+    "o2": "Correct. Cramping, a sign of hyperkalemia, has eased.",
+    "o3": "The potassium of 5.1 mEq/L is still just above the stated range of 3.5-5.0 mEq/L, so it still needs monitoring.",
+    "o4": "Correct. The glucose has stayed above 70 mg/dL after the insulin, so the dextrose prevented low blood glucose.",
+    "o5": "The home ACE inhibitor is a risk factor, not a result of treatment.",
+    "o6": "Correct. The rhythm on the monitor is regular."
+   },
+   "teaching_point": "Better, but not yet in range: keep monitoring.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    },
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia; recommendation 6.15 (glucose preferred for the conscious individual with glucose <70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "70 mg/dL",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-026-1",
+   "exam": "RN",
+   "case_id": "RN-CS-026",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid volume excess with chronic kidney disease",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 0800. Highlight the findings that are consistent with hypervolemia.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes and Vital Signs, 0800:"
+     },
+     {
+      "id": "h1",
+      "text": "Shortness of breath."
+     },
+     {
+      "id": "h2",
+      "text": "Cough."
+     },
+     {
+      "id": "h3",
+      "text": "Crackles in both lung bases."
+     },
+     {
+      "id": "h4",
+      "text": "Neck veins distended."
+     },
+     {
+      "id": "h5",
+      "text": "Pitting edema in both ankles."
+     },
+     {
+      "id": "h6",
+      "text": "Pulses bounding."
+     },
+     {
+      "id": "h7",
+      "text": "Alert and oriented."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5",
+     "h6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 6,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Findings of hypervolemia include hypertension, bounding pulses, weight gain, crackles in the lungs, dyspnea, cough, pitting edema and jugular venous distension.",
+   "rationale_by_option": {
+    "h1": "Correct. Dyspnea is a finding of hypervolemia.",
+    "h2": "Correct. Cough is a finding of hypervolemia.",
+    "h3": "Correct. Crackles are a finding of hypervolemia.",
+    "h4": "Correct. Jugular venous distension is a finding of hypervolemia.",
+    "h5": "Correct. Pitting edema is a finding of hypervolemia.",
+    "h6": "Correct. Bounding pulses are a finding of hypervolemia.",
+    "h7": "Being alert and oriented is an expected finding."
+   },
+   "teaching_point": "Fluid excess: dyspnea, cough, crackles, JVD, edema, bounding pulses.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-026-2",
+   "exam": "RN",
+   "case_id": "RN-CS-026",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid volume excess with chronic kidney disease",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is consistent with hypervolemia or with hypovolemia.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Blood pressure 172/98"
+     },
+     {
+      "id": "r2",
+      "text": "Weight up 3 kg since last week"
+     },
+     {
+      "id": "r3",
+      "text": "Distended neck veins"
+     },
+     {
+      "id": "r4",
+      "text": "Flat neck veins"
+     },
+     {
+      "id": "r5",
+      "text": "Poor skin turgor"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Hypervolemia"
+     },
+     {
+      "id": "c2",
+      "text": "Hypovolemia"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Hypervolemia shows hypertension, bounding pulses, weight gain, crackles and jugular venous distension. Hypovolemia shows hypotension, flat neck veins, poor skin turgor and dry mucous membranes.",
+   "rationale_by_option": {
+    "r1": "Hypervolemia: hypertension is a finding of hypervolemia.",
+    "r2": "Hypervolemia: weight gain is a finding of hypervolemia.",
+    "r3": "Hypervolemia: jugular venous distension is a finding of hypervolemia.",
+    "r4": "Hypovolemia: flat neck veins are a finding of hypovolemia.",
+    "r5": "Hypovolemia: poor skin turgor is a finding of hypovolemia."
+   },
+   "teaching_point": "Distended veins and weight gain: excess. Flat veins and poor turgor: deficit.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-026-3",
+   "exam": "RN",
+   "case_id": "RN-CS-026",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid volume excess with chronic kidney disease",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 0800. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "hypervolemia"
+      },
+      {
+       "id": "a2",
+       "text": "hypovolemia"
+      },
+      {
+       "id": "a3",
+       "text": "hypoglycemia"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "crackles, distended neck veins and weight gain"
+      },
+      {
+       "id": "b2",
+       "text": "being alert and oriented"
+      },
+      {
+       "id": "b3",
+       "text": "the oxygen saturation alone"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Findings of hypervolemia include hypertension, bounding pulses, weight gain, crackles in the lungs, dyspnea, cough, pitting edema and jugular venous distension.",
+   "rationale_by_option": {
+    "a1": "Correct. Crackles, jugular venous distension and weight gain are findings of hypervolemia.",
+    "a2": "Hypovolemia shows flat neck veins and hypotension, not distended neck veins and hypertension.",
+    "a3": "Nothing in the record points to low blood glucose.",
+    "b1": "Correct. These are findings of hypervolemia.",
+    "b2": "Being alert and oriented is an expected finding.",
+    "b3": "The saturation alone does not show the cause; the crackles, neck veins and weight gain do."
+   },
+   "teaching_point": "Crackles, JVD and weight gain: hypervolemia.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-026-4",
+   "exam": "RN",
+   "case_id": "RN-CS-026",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid volume excess with chronic kidney disease",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 0830. For each action, specify whether it is indicated or contraindicated for this client.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Limit fluid intake"
+     },
+     {
+      "id": "r2",
+      "text": "Limit sodium intake"
+     },
+     {
+      "id": "r3",
+      "text": "Give the IV diuretic as prescribed"
+     },
+     {
+      "id": "r4",
+      "text": "Monitor urine output and lung sounds"
+     },
+     {
+      "id": "r5",
+      "text": "Encourage extra fluids to protect the kidneys"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Hypervolemia is treated by limiting fluid and sodium and with oral or IV diuretics. The nurse monitors closely for electrolyte imbalances and monitors urine output and lung functioning.",
+   "rationale_by_option": {
+    "r1": "Indicated. Hypervolemia is treated by limiting fluid.",
+    "r2": "Indicated. Hypervolemia is treated by limiting sodium.",
+    "r3": "Indicated. Oral or IV diuretics are used to treat hypervolemia.",
+    "r4": "Indicated. Urine output and lung functioning are monitored.",
+    "r5": "Contraindicated. Extra fluid would worsen the hypervolemia."
+   },
+   "teaching_point": "Fluid excess: limit fluid and sodium, diuretic, watch urine and lungs.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-026-5",
+   "exam": "RN",
+   "case_id": "RN-CS-026",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid volume excess with chronic kidney disease",
+   "subtopic": "take action",
+   "difficulty": 4,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Which order should the nurse clarify with the primary health care provider before carrying it out?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "The strict intake and output record"
+     },
+     {
+      "id": "o2",
+      "text": "The daily weight, measured on the same scale"
+     },
+     {
+      "id": "o3",
+      "text": "The 0.9% sodium chloride IV at 100 mL/hour"
+     },
+     {
+      "id": "o4",
+      "text": "The sodium-restricted diet with meals"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Isotonic fluids such as 0.9% sodium chloride are used with caution in clients at risk of fluid overload, such as those with heart failure or kidney failure, and the nurse monitors closely for hypervolemia. A continuous infusion for a client who already has hypervolemia is questioned before it is started.",
+   "rationale_by_option": {
+    "o1": "Intake and output help track the response to treatment.",
+    "o2": "A daily weight helps track the fluid excess.",
+    "o3": "Correct. Isotonic fluids such as 0.9% sodium chloride are used with caution in clients at risk of fluid overload, such as those with kidney failure, and this client already has hypervolemia.",
+    "o4": "Limiting sodium is part of treating hypervolemia."
+   },
+   "teaching_point": "Hypervolemia plus kidney disease: question the IV fluid order.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals (Ernstmeyer and Christman, eds.; WisTech Open), section 15.3 Intravenous Solutions (LibreTexts copy of the Open RN text)",
+     "detail": "Table 15.3: isotonic (0.9% NaCl, lactated Ringer's), hypotonic (0.45% NaCl) and hypertonic (3% NaCl) solutions and their nursing cautions (hypervolemia with heart failure or renal failure; hypovolemia, hypotension or confusion; respiratory distress)",
+     "url": "https://med.libretexts.org/Bookshelves/Nursing/Nursing_Fundamentals_(OpenRN)/15:_Fluids_and_Electrolytes/15.03:_Intravenous_Solutions"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-026-6",
+   "exam": "RN",
+   "case_id": "RN-CS-026",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Fluid volume excess with chronic kidney disease",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1600 and the Laboratory Results the next morning. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Breathing easier"
+     },
+     {
+      "id": "r2",
+      "text": "Crackles at the right base only"
+     },
+     {
+      "id": "r3",
+      "text": "Ankle edema slightly less"
+     },
+     {
+      "id": "r4",
+      "text": "Potassium 3.2 mEq/L with muscle weakness"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Dyspnea, crackles and edema are improving with treatment. With diuretics, the nurse monitors closely for electrolyte imbalances; a potassium below the stated range with weakness needs follow-up, since potassium-wasting diuretics are a cause of hypokalemia.",
+   "rationale_by_option": {
+    "r1": "Shows improvement: dyspnea has eased.",
+    "r2": "Shows improvement: crackles have decreased.",
+    "r3": "Shows improvement: edema has decreased.",
+    "r4": "Needs follow-up: the potassium is below the stated range, and weakness is a sign of hypokalemia. Diuretic therapy calls for close monitoring for electrolyte imbalances."
+   },
+   "teaching_point": "Fluid better, but watch the potassium on diuretics.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-027-1",
+   "exam": "RN",
+   "case_id": "RN-CS-027",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Paralytic ileus after abdominal surgery",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes on Day 2. Highlight the findings that suggest a paralytic ileus.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, Day 2, 0800:"
+     },
+     {
+      "id": "h1",
+      "text": "Abdomen distended and painful."
+     },
+     {
+      "id": "h2",
+      "text": "Bowel sounds absent in all four quadrants."
+     },
+     {
+      "id": "h3",
+      "text": "Has not passed flatus or stool."
+     },
+     {
+      "id": "h4",
+      "text": "Nauseated and vomited twice overnight."
+     },
+     {
+      "id": "h5",
+      "text": "Incision edges approximated."
+     },
+     {
+      "id": "h6",
+      "text": "Lungs clear."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of paralytic ileus include absent bowel sounds, no flatus or stool, abdominal distension and pain, and nausea and vomiting.",
+   "rationale_by_option": {
+    "h1": "Correct. Abdominal distension and pain are signs of paralytic ileus.",
+    "h2": "Correct. Absent bowel sounds are a sign of paralytic ileus.",
+    "h3": "Correct. No flatus or stool is a sign of paralytic ileus.",
+    "h4": "Correct. Nausea and vomiting are signs of paralytic ileus.",
+    "h5": "Approximated incision edges are an expected finding.",
+    "h6": "Clear lungs are an expected finding."
+   },
+   "teaching_point": "Ileus: no bowel sounds, no flatus, distension, vomiting.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-027-2",
+   "exam": "RN",
+   "case_id": "RN-CS-027",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Paralytic ileus after abdominal surgery",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Orders on Day 2. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The findings are most consistent with {s1}, and the nasogastric tube ordered is a {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "paralytic ileus"
+      },
+      {
+       "id": "a2",
+       "text": "wound dehiscence"
+      },
+      {
+       "id": "a3",
+       "text": "urinary retention"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "large-bore, double-lumen Salem Sump with a vent"
+      },
+      {
+       "id": "b2",
+       "text": "small-bore feeding tube"
+      },
+      {
+       "id": "b3",
+       "text": "tube placed past the stomach"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Paralytic ileus shows absent bowel sounds, no flatus or stool, distension and pain, and nausea and vomiting. It is managed with nasogastric suction to decompress the stomach and intestines, nothing by mouth and IV fluids. A Salem Sump is a large-bore, double-lumen nasogastric tube with a vent, used for gastric decompression.",
+   "rationale_by_option": {
+    "a1": "Correct. Absent bowel sounds, no flatus or stool, distension and vomiting are signs of paralytic ileus.",
+    "a2": "The incision edges are approximated, so there is no sign of dehiscence.",
+    "a3": "Nothing in the notes describes trouble voiding.",
+    "b1": "Correct. Gastric decompression uses a Salem Sump, a large-bore, double-lumen tube with a vent.",
+    "b2": "A small-bore tube is used for feeding, not decompression.",
+    "b3": "Decompression of the stomach uses a Salem Sump in the stomach."
+   },
+   "teaching_point": "Ileus: decompress with a Salem Sump.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Verifying placement (X-ray; unreliable bedside methods); checking placement before use; head of bed elevation; gastric residual volume; flushing; signs of possible aspiration; Salem Sump tubes",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-027-3",
+   "exam": "RN",
+   "case_id": "RN-CS-027",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Paralytic ileus after abdominal surgery",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Laboratory Results on Day 4. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely experiencing {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "metabolic alkalosis"
+      },
+      {
+       "id": "a2",
+       "text": "respiratory acidosis"
+      },
+      {
+       "id": "a3",
+       "text": "metabolic acidosis"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the high pH and high HCO3 with a normal PaCO2"
+      },
+      {
+       "id": "b2",
+       "text": "the normal PaCO2 alone"
+      },
+      {
+       "id": "b3",
+       "text": "the potassium alone"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Using ROME (Respiratory Opposite, Metabolic Equal), a high pH with a high HCO3 and a normal PaCO2 is an uncompensated metabolic alkalosis. Prolonged vomiting or nasogastric suctioning can cause metabolic alkalosis.",
+   "rationale_by_option": {
+    "a1": "Correct. The pH and HCO3 are both high (Metabolic Equal) and the PaCO2 is normal. Prolonged vomiting or nasogastric suctioning can cause metabolic alkalosis.",
+    "a2": "In respiratory acidosis the pH is low and the PaCO2 is high.",
+    "a3": "In metabolic acidosis the pH is low.",
+    "b1": "Correct. A high pH with a high HCO3 and a normal PaCO2 is an uncompensated metabolic alkalosis.",
+    "b2": "The PaCO2 is normal, so it does not explain the high pH.",
+    "b3": "The potassium does not show the acid-base state."
+   },
+   "teaching_point": "NG suction or vomiting: metabolic alkalosis.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.5 Acid-Base Balance",
+     "detail": "Interpreting arterial blood gases (pH, PaCO2, HCO3; ROME); causes of respiratory and metabolic acidosis and alkalosis; compensation",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-5-acid-base-balance/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-027-4",
+   "exam": "RN",
+   "case_id": "RN-CS-027",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Paralytic ileus after abdominal surgery",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse reviews the potassium of 3.2 mEq/L on Day 4. Which actions should the nurse plan?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Assess for arrhythmias and a thready pulse."
+     },
+     {
+      "id": "o2",
+      "text": "Start a low-potassium diet."
+     },
+     {
+      "id": "o3",
+      "text": "Place the client on continuous telemetry monitoring."
+     },
+     {
+      "id": "o4",
+      "text": "Give IV potassium by IV push."
+     },
+     {
+      "id": "o5",
+      "text": "Give IV potassium as prescribed by infusion."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of hypokalemia include weakness, arrhythmias, lethargy and a thready pulse, and clients with hypokalemia are placed on continuous telemetry monitoring. Potassium is never given by IV push, and giving IV potassium too quickly can cause cardiac arrest.",
+   "rationale_by_option": {
+    "o1": "Correct. Signs of hypokalemia include weakness, arrhythmias, lethargy and a thready pulse.",
+    "o2": "The potassium is already low; the client is also kept from eating.",
+    "o3": "Correct. Clients with hypokalemia should be placed on continuous telemetry monitoring.",
+    "o4": "Potassium must never be given by IV push because it can immediately stop the heart.",
+    "o5": "Correct. IV potassium is given as prescribed by infusion, never by IV push."
+   },
+   "teaching_point": "Low potassium: telemetry, infuse (never push), watch for arrhythmias.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-027-5",
+   "exam": "RN",
+   "case_id": "RN-CS-027",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "BCC",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Paralytic ileus after abdominal surgery",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders. For each action on Day 4, specify whether the nurse should do it or not do it.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Keep the client from eating or drinking"
+     },
+     {
+      "id": "r2",
+      "text": "Keep the nasogastric tube connected to suction as prescribed"
+     },
+     {
+      "id": "r3",
+      "text": "Give IV fluids as prescribed"
+     },
+     {
+      "id": "r4",
+      "text": "Offer clear liquids by mouth each hour"
+     },
+     {
+      "id": "r5",
+      "text": "Offer a high-fiber snack to restart the bowel"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Do"
+     },
+     {
+      "id": "c2",
+      "text": "Do not do"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "For paralytic ileus, the nurse maintains nasogastric suction as prescribed to decompress the stomach and intestines, keeps the client NPO and gives IV fluids to maintain hydration.",
+   "rationale_by_option": {
+    "r1": "Do. The client is kept NPO.",
+    "r2": "Do. Nasogastric suction decompresses the stomach and intestines.",
+    "r3": "Do. IV fluids maintain hydration.",
+    "r4": "Do not do. The client is kept NPO.",
+    "r5": "Do not do. The client is kept NPO."
+   },
+   "teaching_point": "Ileus: NG suction, NPO, IV fluids.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-027-6",
+   "exam": "RN",
+   "case_id": "RN-CS-027",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Paralytic ileus after abdominal surgery",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the Nurses' Notes on Day 6 with the notes on Day 2. For each finding, specify whether it has improved or has not changed.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Bowel sounds"
+     },
+     {
+      "id": "r2",
+      "text": "Flatus"
+     },
+     {
+      "id": "r3",
+      "text": "Abdominal distension"
+     },
+     {
+      "id": "r4",
+      "text": "Nausea and vomiting"
+     },
+     {
+      "id": "r5",
+      "text": "Incision edges"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "No change"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Returning bowel sounds, passing flatus, a soft abdomen and no vomiting show the ileus is resolving; these are the reverse of its signs. The incision is unchanged and as expected.",
+   "rationale_by_option": {
+    "r1": "Improved: bowel sounds were absent and are now present.",
+    "r2": "Improved: the client was not passing flatus and now has.",
+    "r3": "Improved: the abdomen was distended and is now soft.",
+    "r4": "Improved: there has been no nausea or vomiting since Day 3.",
+    "r5": "No change: the edges were approximated on Day 2 and still are, an expected finding."
+   },
+   "teaching_point": "Bowel sounds and flatus back: ileus resolving.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Postoperative priorities (airway, respiratory system); coughing, deep breathing and incentive spirometer; early ambulation; DVT prevention; hemorrhage; wound dehiscence and evisceration; urinary retention; paralytic ileus; nausea and vomiting; hypothermia",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-028-1",
+   "exam": "RN",
+   "case_id": "RN-CS-028",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypovolemia from vomiting and diarrhea",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 1000. Highlight the findings that are consistent with hypovolemia.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes and Vital Signs, 1000:"
+     },
+     {
+      "id": "h1",
+      "text": "Mouth and lips dry."
+     },
+     {
+      "id": "h2",
+      "text": "Skin turgor poor."
+     },
+     {
+      "id": "h3",
+      "text": "Neck veins flat while lying down."
+     },
+     {
+      "id": "h4",
+      "text": "Urine dark and scant."
+     },
+     {
+      "id": "h5",
+      "text": "Blood pressure 92/58."
+     },
+     {
+      "id": "h6",
+      "text": "Pulse 118."
+     },
+     {
+      "id": "h7",
+      "text": "Vomiting and diarrhea for three days."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5",
+     "h6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 6,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Findings of hypovolemia include hypotension, tachycardia, tachypnea, fever, flat neck veins, poor skin turgor, dry skin and mucous membranes, oliguria, dark concentrated urine and increased urine specific gravity.",
+   "rationale_by_option": {
+    "h1": "Correct. Dry mucous membranes are a finding of hypovolemia.",
+    "h2": "Correct. Poor skin turgor is a finding of hypovolemia.",
+    "h3": "Correct. Flat neck veins are a finding of hypovolemia.",
+    "h4": "Correct. Dark, concentrated urine and oliguria are findings of hypovolemia.",
+    "h5": "Correct. Hypotension is a finding of hypovolemia.",
+    "h6": "Correct. Tachycardia is a finding of hypovolemia.",
+    "h7": "Vomiting and diarrhea are the history that led here; they are the cause rather than a finding of hypovolemia."
+   },
+   "teaching_point": "Hypovolemia: dry, poor turgor, flat neck veins, dark urine, low BP, fast pulse.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-028-2",
+   "exam": "RN",
+   "case_id": "RN-CS-028",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypovolemia from vomiting and diarrhea",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Laboratory Results. For each finding, select the problem it points to.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Flat neck veins"
+     },
+     {
+      "id": "r2",
+      "text": "Urine specific gravity 1.034"
+     },
+     {
+      "id": "r3",
+      "text": "Sodium 147 mEq/L"
+     },
+     {
+      "id": "r4",
+      "text": "Potassium 3.1 mEq/L"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Hypovolemia"
+     },
+     {
+      "id": "c2",
+      "text": "Hypernatremia"
+     },
+     {
+      "id": "c3",
+      "text": "Hypokalemia"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Vomiting and diarrhea cause hypovolemia, can cause hypokalemia, and cause hypernatremia through excess water loss.",
+   "rationale_by_option": {
+    "r1": "Hypovolemia: flat neck veins are a finding of hypovolemia.",
+    "r2": "Hypovolemia: increased urine specific gravity is a finding of hypovolemia.",
+    "r3": "Hypernatremia: the sodium is above the stated range; hypernatremia is typically caused by excess water loss from lack of fluid intake, vomiting or diarrhea.",
+    "r4": "Hypokalemia: the potassium is below the stated range; excessive vomiting and diarrhea can cause hypokalemia."
+   },
+   "teaching_point": "One history, three problems: volume, sodium, potassium.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-028-3",
+   "exam": "RN",
+   "case_id": "RN-CS-028",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypovolemia from vomiting and diarrhea",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Laboratory Results at 1015. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Laboratory Results",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as evidenced by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "cardiac arrhythmias"
+      },
+      {
+       "id": "a2",
+       "text": "fluid overload"
+      },
+      {
+       "id": "a3",
+       "text": "hyperkalemia"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the potassium level"
+      },
+      {
+       "id": "b2",
+       "text": "the urine specific gravity"
+      },
+      {
+       "id": "b3",
+       "text": "the temperature"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Signs of hypokalemia include weakness, arrhythmias, lethargy and a thready pulse, and clients with hypokalemia are placed on continuous telemetry monitoring.",
+   "rationale_by_option": {
+    "a1": "Correct. Signs of hypokalemia include arrhythmias.",
+    "a2": "The client has a fluid deficit, not an excess.",
+    "a3": "The potassium is low, not high.",
+    "b1": "Correct. The potassium is below the stated range, and hypokalemia causes arrhythmias.",
+    "b2": "The specific gravity reflects the fluid deficit, not the heart rhythm risk.",
+    "b3": "The temperature does not show the risk to the heart rhythm."
+   },
+   "teaching_point": "Low potassium: arrhythmia risk.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    },
+    {
+     "source": "ABIM Laboratory Test Reference Ranges, January 2026",
+     "detail": "Adult reference ranges for the values given in the stem (house lab table, site/content/nclex_labs.json)",
+     "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-028-4",
+   "exam": "RN",
+   "case_id": "RN-CS-028",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypovolemia from vomiting and diarrhea",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 1030. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Give the 0.9% sodium chloride infusion as prescribed"
+     },
+     {
+      "id": "r2",
+      "text": "Start continuous cardiac monitoring"
+     },
+     {
+      "id": "r3",
+      "text": "Give potassium chloride by IV push to raise the level quickly"
+     },
+     {
+      "id": "r4",
+      "text": "Measure intake and output"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Isotonic solutions such as 0.9% sodium chloride are given for fluid volume deficit. Clients with hypokalemia are placed on continuous telemetry monitoring, and potassium is never given by IV push.",
+   "rationale_by_option": {
+    "r1": "Indicated. 0.9% sodium chloride is an isotonic solution, used to replace lost fluid volume.",
+    "r2": "Indicated. Clients with hypokalemia are placed on continuous telemetry monitoring.",
+    "r3": "Contraindicated. Potassium must never be given by IV push because it can immediately stop the heart.",
+    "r4": "Indicated. Intake and output show how the fluid deficit responds."
+   },
+   "teaching_point": "Isotonic fluid, telemetry, never push potassium.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.3 Electrolyte Imbalance",
+     "detail": "Table 10.7 potassium imbalances (ECG findings); Table 10.9 calcium imbalances; nursing care (telemetry for hypokalemia and hypermagnesemia)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (WisTech Open, 2024), section 15.4 Electrolytes",
+     "detail": "Sodium, potassium, calcium and magnesium imbalances: signs and symptoms and nursing points (IV potassium never by IV push; calcium gluconate)",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-028-5",
+   "exam": "RN",
+   "case_id": "RN-CS-028",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypovolemia from vomiting and diarrhea",
+   "subtopic": "take action",
+   "difficulty": 2,
+   "bloom_level": "apply",
+   "item_type": "calc_fib",
+   "is_trend": false,
+   "stem": "The nurse prepares the infusion from the Orders at 1030: 0.9% sodium chloride 1,000 mL IV over 4 hours. At what rate should the nurse set the pump? Round to the nearest whole number.",
+   "instructions": "Enter the number only.",
+   "exhibit_refs": [
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "units": "mL/hour",
+    "rounding": "whole"
+   },
+   "key": {
+    "answer": 250,
+    "tolerance": 0
+   },
+   "scoring_model": "dichotomous",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "numeric": true
+   },
+   "rationale_overall": "Rate = volume / time = 1,000 mL / 4 hours = 250 mL/hour.",
+   "rationale_by_option": {},
+   "teaching_point": "Volume divided by hours gives mL/hour.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "250 mL/hour",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-028-6",
+   "exam": "RN",
+   "case_id": "RN-CS-028",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hypovolemia from vomiting and diarrhea",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse compares the Nurses' Notes at 1800 with the notes at 1000. For each finding, specify whether it has improved or has not changed.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Mouth"
+     },
+     {
+      "id": "r2",
+      "text": "Skin turgor"
+     },
+     {
+      "id": "r3",
+      "text": "Urine color"
+     },
+     {
+      "id": "r4",
+      "text": "Dizziness when standing"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Improved"
+     },
+     {
+      "id": "c2",
+      "text": "No change"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Signs that hypovolemia is improving include moist mucous membranes, normal capillary refill and improved skin turgor. Clear, lighter-colored urine is another sign of improvement. Dizziness on standing has not changed yet.",
+   "rationale_by_option": {
+    "r1": "Improved: moist mucous membranes show hypovolemia improving.",
+    "r2": "Improved: better skin turgor shows hypovolemia improving.",
+    "r3": "Improved: clear, lighter-colored urine is a sign that hypovolemia is improving.",
+    "r4": "No change: the client is still dizzy when standing, so the nurse keeps assessing and helps the client up."
+   },
+   "teaching_point": "Moist mouth and better turgor: improving.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia findings; Table 10.5 hypervolemia findings; Table 10.6 treatment (fluid and sodium restriction, diuretics, monitoring); Table 10.4 isotonic, hypotonic and hypertonic IV fluids and cautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  }
+ ]
+}
