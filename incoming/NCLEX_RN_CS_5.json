@@ -1,0 +1,5959 @@
+{
+ "cases": [
+  {
+   "case_id": "RN-CS-081",
+   "exam": "RN",
+   "title": "Septic shock from pneumonia",
+   "setting": "Medical intensive care unit",
+   "client_summary": "A 58-year-old client admitted with pneumonia becomes confused and hypotensive early the next morning.",
+   "client_need_tags": [
+    "PA",
+    "PPT",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client admitted overnight with pneumonia. Now newly confused and does not know the date. Shaking chills. Breathing fast. Skin warm and sweaty, with cool, pale hands and feet. Productive cough with yellow sputum. Urine output has dropped since midnight."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0700",
+          "84/48",
+          "60",
+          "124",
+          "28",
+          "39.2 C",
+          "91% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0715",
+       "text": "Blood cultures. Broad-spectrum antimicrobials IV as prescribed. Serum lactate. IV crystalloid bolus as prescribed. Strict intake and output."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client admitted overnight with pneumonia. Now newly confused and does not know the date. Shaking chills. Breathing fast. Skin warm and sweaty, with cool, pale hands and feet. Productive cough with yellow sputum. Urine output has dropped since midnight."
+      },
+      {
+       "time": "0930",
+       "text": "Two IV crystalloid boluses completed as prescribed. Blood pressure remains low. Client still confused. Primary health care provider at the bedside."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0700",
+          "84/48",
+          "60",
+          "124",
+          "28",
+          "39.2 C",
+          "91% on 2 L/min oxygen"
+         ],
+         [
+          "0930",
+          "86/50",
+          "62",
+          "120",
+          "26",
+          "38.8 C",
+          "93% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client admitted overnight with pneumonia. Now newly confused and does not know the date. Shaking chills. Breathing fast. Skin warm and sweaty, with cool, pale hands and feet. Productive cough with yellow sputum. Urine output has dropped since midnight."
+      },
+      {
+       "time": "0930",
+       "text": "Two IV crystalloid boluses completed as prescribed. Blood pressure remains low. Client still confused. Primary health care provider at the bedside."
+      },
+      {
+       "time": "1200",
+       "text": "Norepinephrine infusing as prescribed. Client more alert and knows the date. Urine output rising. Skin warmer."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 3,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0700",
+          "84/48",
+          "60",
+          "124",
+          "28",
+          "39.2 C",
+          "91% on 2 L/min oxygen"
+         ],
+         [
+          "0930",
+          "86/50",
+          "62",
+          "120",
+          "26",
+          "38.8 C",
+          "93% on 2 L/min oxygen"
+         ],
+         [
+          "1200",
+          "104/62",
+          "76",
+          "104",
+          "22",
+          "38.1 C",
+          "95% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-081-1",
+    "RN-CS-081-2",
+    "RN-CS-081-3",
+    "RN-CS-081-4",
+    "RN-CS-081-5",
+    "RN-CS-081-6"
+   ],
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page, published March 23, 2026)",
+     "detail": "Blood cultures as soon as possible, ideally before antimicrobials; antimicrobials immediately, ideally within 1 hr of recognition, for septic shock; at least 30 mL/kg IV crystalloid in the first 3 hr for sepsis-induced hypoperfusion or septic shock; measure blood lactate; initial MAP target of 65 mm Hg; norepinephrine as the first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "case_id": "RN-CS-082",
+   "exam": "RN",
+   "title": "Hemorrhagic shock after a motor vehicle crash",
+   "setting": "Emergency department",
+   "client_summary": "A 41-year-old client arrives by ambulance after a motor vehicle crash with abdominal pain.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "Restrained driver in a motor vehicle crash. Anxious and restless. Says, 'I'm so thirsty.' Pain in the left upper abdomen. Skin cool, clammy and pale. Capillary refill slow. Bleeding scalp laceration. Abrasions on both forearms."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1500",
+          "88/56",
+          "67",
+          "128",
+          "26",
+          "36.2 C",
+          "95% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "Restrained driver in a motor vehicle crash. Anxious and restless. Says, 'I'm so thirsty.' Pain in the left upper abdomen. Skin cool, clammy and pale. Capillary refill slow. Bleeding scalp laceration. Abrasions on both forearms."
+      },
+      {
+       "time": "1530",
+       "text": "Two large-bore IV lines placed. Warmed crystalloid running as prescribed. Direct pressure held on the scalp wound. Client lying flat with legs raised. Indwelling urinary catheter placed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "1500",
+       "text": "Restrained driver in a motor vehicle crash. Anxious and restless. Says, 'I'm so thirsty.' Pain in the left upper abdomen. Skin cool, clammy and pale. Capillary refill slow. Bleeding scalp laceration. Abrasions on both forearms."
+      },
+      {
+       "time": "1530",
+       "text": "Two large-bore IV lines placed. Warmed crystalloid running as prescribed. Direct pressure held on the scalp wound. Client lying flat with legs raised. Indwelling urinary catheter placed."
+      },
+      {
+       "time": "1630",
+       "text": "Warmed blood products given as prescribed. Client calmer and answers questions clearly. Urine output rising. Capillary refill faster. Lungs clear. Client shivering and says they feel cold."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1500",
+          "88/56",
+          "67",
+          "128",
+          "26",
+          "36.2 C",
+          "95% room air"
+         ],
+         [
+          "1630",
+          "112/70",
+          "84",
+          "102",
+          "20",
+          "36.6 C",
+          "97% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-082-1",
+    "RN-CS-082-2",
+    "RN-CS-082-3",
+    "RN-CS-082-4",
+    "RN-CS-082-5",
+    "RN-CS-082-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-083",
+   "exam": "RN",
+   "title": "Neurogenic shock after a cervical spinal cord injury",
+   "setting": "Trauma intensive care unit",
+   "client_summary": "A 19-year-old client is admitted after a diving injury to the neck.",
+   "client_need_tags": [
+    "PA",
+    "SIPC",
+    "PPT"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Client dove into a shallow pond. Arrived on a backboard with a cervical collar. Reports neck pain. Cannot move the legs. Skin warm and dry on the legs. Small abrasion on the forehead. Breath sounds clear."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1400",
+          "82/46",
+          "58",
+          "48",
+          "16",
+          "35.9 C",
+          "96% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1415",
+       "text": "Maintain spinal immobilization. IV fluids as prescribed. Vasopressor as prescribed. Atropine IV as prescribed for bradycardia. Warming blanket. DVT prevention as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1400",
+       "text": "Client dove into a shallow pond. Arrived on a backboard with a cervical collar. Reports neck pain. Cannot move the legs. Skin warm and dry on the legs. Small abrasion on the forehead. Breath sounds clear."
+      },
+      {
+       "time": "1500",
+       "text": "IV fluids given as prescribed, then a vasopressor started. Atropine given as prescribed. Client now reports shortness of breath. Crackles at both lung bases."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1400",
+          "82/46",
+          "58",
+          "48",
+          "16",
+          "35.9 C",
+          "96% room air"
+         ],
+         [
+          "1500",
+          "100/62",
+          "75",
+          "64",
+          "22",
+          "36.4 C",
+          "92% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-083-1",
+    "RN-CS-083-2",
+    "RN-CS-083-3",
+    "RN-CS-083-4",
+    "RN-CS-083-5",
+    "RN-CS-083-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.4 Neurogenic Shock",
+     "detail": "Spinal cord injury to the cervical or upper thoracic spine; low blood pressure and low heart rate as hallmark findings; skin warm at first; immobilize the spine; fluids, then vasopressors, watching for fluid overload; atropine for bradycardia; prevent aspiration pneumonia, foot drop and DVT; slow rewarming when unstable",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-4-neurogenic-shock"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-084",
+   "exam": "RN",
+   "title": "Anaphylaxis during an IV antibiotic",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 45-year-old client develops itching and wheezing minutes after an IV antibiotic is started.",
+   "client_need_tags": [
+    "PA",
+    "PPT",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "IV antibiotic started at 0950. Client reports itching and says the throat feels tight. Skin flushed with raised hives on the chest. Lips and eyelids swollen. Wheezing and coughing. IV site without redness. Alert and oriented."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1000",
+          "86/52",
+          "63",
+          "122",
+          "28",
+          "37.0 C",
+          "89% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1001",
+       "text": "Epinephrine IM as prescribed. Stop the antibiotic. Oxygen. IV fluid bolus as prescribed. Antihistamine and corticosteroid IV as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "IV antibiotic started at 0950. Client reports itching and says the throat feels tight. Skin flushed with raised hives on the chest. Lips and eyelids swollen. Wheezing and coughing. IV site without redness. Alert and oriented."
+      },
+      {
+       "time": "1100",
+       "text": "Epinephrine given at 1003 as prescribed. Infusion stopped. Oxygen and IV fluids given. Hives fading. Wheezing gone. Breathing easier. Teaching about the epinephrine auto-injector started for discharge."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "MAP",
+         "Pulse",
+         "Resp",
+         "Temp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "1000",
+          "86/52",
+          "63",
+          "122",
+          "28",
+          "37.0 C",
+          "89% room air"
+         ],
+         [
+          "1100",
+          "118/74",
+          "89",
+          "96",
+          "18",
+          "37.0 C",
+          "97% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-084-1",
+    "RN-CS-084-2",
+    "RN-CS-084-3",
+    "RN-CS-084-4",
+    "RN-CS-084-5",
+    "RN-CS-084-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 24.7 Anaphylaxis",
+     "detail": "Mild, moderate and severe signs (pruritus; wheezing, cough and airway edema; bronchospasm, severe dyspnea, laryngeal edema, cyanosis, hypotension); stop the medication or allergen; airway, oxygen and IV fluids; epinephrine; antihistamines and corticosteroids may be given; auto-injector and medical alert teaching; call 911 after anaphylaxis",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/24-7-anaphylaxis"
+    },
+    {
+     "source": "DailyMed, epinephrine injection auto-injector label (Viatris Specialty LLC; updated February 15, 2023)",
+     "detail": "Emergency treatment of allergic reactions (Type I) including anaphylaxis; inject into the anterolateral aspect of the thigh, through clothing if necessary; do not inject intravenously or into buttocks, digits, hands or feet; seek immediate medical or hospital care after use",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:epinephrine"
+   ]
+  },
+  {
+   "case_id": "RN-CS-085",
+   "exam": "RN",
+   "title": "Acute stroke in the emergency department",
+   "setting": "Emergency department",
+   "client_summary": "A 68-year-old client is brought to the emergency department with sudden right-sided weakness.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0915",
+       "text": "Client brought in by a family member. Right side of the face droops. Right arm drifts down when raised. Speech slurred. Unsteady when standing. Says vision is blurry in one eye. Family member says the client was normal at breakfast and the symptoms started suddenly. Wears glasses."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0915",
+          "168/94",
+          "88",
+          "18",
+          "97% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0915",
+       "text": "Client brought in by a family member. Right side of the face droops. Right arm drifts down when raised. Speech slurred. Unsteady when standing. Says vision is blurry in one eye. Family member says the client was normal at breakfast and the symptoms started suddenly. Wears glasses."
+      },
+      {
+       "time": "0945",
+       "text": "CT scan without contrast done. Primary health care provider reviewing results. Client coughs when sipping water offered by the family member."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0915",
+       "text": "Client brought in by a family member. Right side of the face droops. Right arm drifts down when raised. Speech slurred. Unsteady when standing. Says vision is blurry in one eye. Family member says the client was normal at breakfast and the symptoms started suddenly. Wears glasses."
+      },
+      {
+       "time": "0945",
+       "text": "CT scan without contrast done. Primary health care provider reviewing results. Client coughs when sipping water offered by the family member."
+      },
+      {
+       "time": "1300",
+       "text": "Speech clearer. Arm drift less. Client now harder to wake and confused about where they are."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-085-1",
+    "RN-CS-085-2",
+    "RN-CS-085-3",
+    "RN-CS-085-4",
+    "RN-CS-085-5",
+    "RN-CS-085-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BE FAST warning signs; call 911; timing of IV alteplase; CT without contrast as the first test, to check for hemorrhage; focused neurological assessments and the NIH Stroke Scale; assess swallowing and aspiration precautions with supervised eating; quiet environment with the head of the bed raised; bed rails to prevent falls",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-086",
+   "exam": "RN",
+   "title": "Increased intracranial pressure after a head injury",
+   "setting": "Neurological intensive care unit",
+   "client_summary": "A 50-year-old client is in the neurological intensive care unit after a fall with a head injury.",
+   "client_need_tags": [
+    "PA",
+    "RRP",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2000",
+       "text": "Day 1 after a fall from a ladder with a head injury. Client is harder to arouse than at 1600. Right pupil larger than the left and slow to react. Breathing irregular. Sutured scalp laceration clean. Moves all limbs."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp"
+        ],
+        "rows": [
+         [
+          "1600",
+          "128/76",
+          "84",
+          "16"
+         ],
+         [
+          "2000",
+          "168/72",
+          "54",
+          "10, irregular"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "2015",
+       "text": "Head of bed elevated as prescribed. Stool softener as prescribed. Seizure precautions. Measures to prevent fever. Neurological checks as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "2000",
+       "text": "Day 1 after a fall from a ladder with a head injury. Client is harder to arouse than at 1600. Right pupil larger than the left and slow to react. Breathing irregular. Sutured scalp laceration clean. Moves all limbs."
+      },
+      {
+       "time": "0800",
+       "text": "Day 2. Client asks for help with a bowel movement and has been straining."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "2000",
+       "text": "Day 1 after a fall from a ladder with a head injury. Client is harder to arouse than at 1600. Right pupil larger than the left and slow to react. Breathing irregular. Sutured scalp laceration clean. Moves all limbs."
+      },
+      {
+       "time": "0800",
+       "text": "Day 2. Client asks for help with a bowel movement and has been straining."
+      },
+      {
+       "time": "1200",
+       "text": "Day 3. Client awake and follows commands. Pupils equal and reactive. Breathing regular. Now harder to wake again after a nap, and the pulse is slowing."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-086-1",
+    "RN-CS-086-2",
+    "RN-CS-086-3",
+    "RN-CS-086-4",
+    "RN-CS-086-5",
+    "RN-CS-086-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Signs of increased intracranial pressure (altered mental status and level of consciousness, pupillary changes, Cushing's triad of widened pulse pressure, bradycardia and irregular breathing); elevate the head of the bed; avoid Valsalva maneuvers with stool softeners; prevent fever; seizure precautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-087",
+   "exam": "RN",
+   "title": "Chest trauma with a chest tube",
+   "setting": "Surgical intensive care unit",
+   "client_summary": "A 63-year-old client has a left chest tube after a fall with a hemothorax.",
+   "client_need_tags": [
+    "RRP",
+    "PA",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Day 1 after a left chest tube was placed for a hemothorax from a fall. Fluid level in the water seal chamber rises and falls with breathing. Continuous bubbling in the water seal chamber since 0730. Drainage in the collection chamber cloudy. Drainage system hanging below the chest. Dressing dry."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0800",
+          "126/78",
+          "92",
+          "20",
+          "95% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Day 1 after a left chest tube was placed for a hemothorax from a fall. Fluid level in the water seal chamber rises and falls with breathing. Continuous bubbling in the water seal chamber since 0730. Drainage in the collection chamber cloudy. Drainage system hanging below the chest. Dressing dry."
+      },
+      {
+       "time": "1000",
+       "text": "Tubing found clamped after transport to radiology. Client reports sudden worsening shortness of breath."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0800",
+          "126/78",
+          "92",
+          "20",
+          "95% on 2 L/min oxygen"
+         ],
+         [
+          "1000",
+          "88/50",
+          "134",
+          "32",
+          "86% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Day 1 after a left chest tube was placed for a hemothorax from a fall. Fluid level in the water seal chamber rises and falls with breathing. Continuous bubbling in the water seal chamber since 0730. Drainage in the collection chamber cloudy. Drainage system hanging below the chest. Dressing dry."
+      },
+      {
+       "time": "1000",
+       "text": "Tubing found clamped after transport to radiology. Client reports sudden worsening shortness of breath."
+      },
+      {
+       "time": "1030",
+       "text": "Clamp removed. Primary health care provider at the bedside. Fluid level in the water seal chamber rising and falling again. Breathing easier. Breath sounds heard on the left. Bubbling in the water seal chamber continues."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 3,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0800",
+          "126/78",
+          "92",
+          "20",
+          "95% on 2 L/min oxygen"
+         ],
+         [
+          "1000",
+          "88/50",
+          "134",
+          "32",
+          "86% on 2 L/min oxygen"
+         ],
+         [
+          "1030",
+          "118/72",
+          "104",
+          "24",
+          "93% on 2 L/min oxygen"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-087-1",
+    "RN-CS-087-2",
+    "RN-CS-087-3",
+    "RN-CS-087-4",
+    "RN-CS-087-5",
+    "RN-CS-087-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Chippewa Valley Technical College; the page shows no date), section 6.3 Nursing Responsibilities for Clients With Chest Tube Drainage Systems",
+     "detail": "Tidaling in the water seal chamber is expected; continuous bubbling may mean a leak; cloudy drainage may mean infection; keep the system below the chest; routine clamping is not recommended because of the risk of tension pneumothorax; tachycardia and hypotension may mean tension pneumothorax; sterile water or saline at the bedside for a temporary water seal",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "RN-CS-088",
+   "exam": "RN",
+   "title": "Acute coronary syndrome in a client taking tadalafil",
+   "setting": "Emergency department",
+   "client_summary": "A 61-year-old client comes to the emergency department with chest pressure that started while shoveling snow.",
+   "client_need_tags": [
+    "PA",
+    "PPT",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0630",
+       "text": "Client arrived by car with chest pressure that started at 0550 while shoveling snow. Says it feels like something heavy sitting on the chest. Pain spreads to the jaw. Short of breath. Cold sweat. Nauseated. Took tadalafil last night. Lives with a spouse."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2"
+        ],
+        "rows": [
+         [
+          "0630",
+          "148/90",
+          "104",
+          "22",
+          "95% room air"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0635",
+       "text": "Stat ECG. Aspirin as prescribed. Oxygen per agency protocol. Troponin. Cardiology consult."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0630",
+       "text": "Client arrived by car with chest pressure that started at 0550 while shoveling snow. Says it feels like something heavy sitting on the chest. Pain spreads to the jaw. Short of breath. Cold sweat. Nauseated. Took tadalafil last night. Lives with a spouse."
+      },
+      {
+       "time": "0645",
+       "text": "Client asks for a nitroglycerin tablet from home for the pain. Primary health care provider notified about the tadalafil."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "RN-CS-088-1",
+    "RN-CS-088-2",
+    "RN-CS-088-3",
+    "RN-CS-088-4",
+    "RN-CS-088-5",
+    "RN-CS-088-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    },
+    {
+     "source": "DailyMed, nitroglycerin sublingual tablets label (Glenmark Pharmaceuticals, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "One tablet under the tongue at the first sign of an attack, repeated every 5 minutes; no more than three tablets in 15 minutes; seek prompt medical attention if pain persists after three tablets; contraindicated with PDE-5 inhibitors; sit down when taking it",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+    }
+   ],
+   "status": "draft",
+   "author_id": "claude",
+   "checked_by": "",
+   "checked_date": "",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:nitroglycerin"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "item_id": "RN-CS-081-1",
+   "exam": "RN",
+   "case_id": "RN-CS-081",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Septic shock from pneumonia",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0700. Highlight the findings that are signs of sepsis.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0700:"
+     },
+     {
+      "id": "h1",
+      "text": "Newly confused and does not know the date."
+     },
+     {
+      "id": "h2",
+      "text": "Shaking chills."
+     },
+     {
+      "id": "h3",
+      "text": "Breathing fast."
+     },
+     {
+      "id": "h4",
+      "text": "Skin warm and sweaty, with cool, pale hands and feet."
+     },
+     {
+      "id": "h5",
+      "text": "Productive cough with yellow sputum."
+     },
+     {
+      "id": "h6",
+      "text": "Admitted overnight with pneumonia."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Common signs of sepsis include changes in mental status, a high respiratory rate, tachycardia and a high or low temperature, sometimes with shaking chills. The skin may be warm and sweaty with cool, pale limbs.",
+   "rationale_by_option": {
+    "h1": "Correct. A change in mental status is a sign of sepsis.",
+    "h2": "Correct. Fever with shaking and chills can occur in sepsis.",
+    "h3": "Correct. A high respiratory rate is a sign of sepsis.",
+    "h4": "Correct. Warm, sweaty skin with cool, pale limbs is described in sepsis.",
+    "h5": "The cough points to the source of infection, not to sepsis itself.",
+    "h6": "The admitting diagnosis is the likely source, not a sign of sepsis."
+   },
+   "teaching_point": "Sepsis: new confusion, fast breathing, fast pulse, fever or low temperature.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-081-2",
+   "exam": "RN",
+   "case_id": "RN-CS-081",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Septic shock from pneumonia",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 0930. For each finding, specify what it most supports.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "New confusion"
+     },
+     {
+      "id": "r2",
+      "text": "Fast breathing"
+     },
+     {
+      "id": "r3",
+      "text": "Fever with shaking chills"
+     },
+     {
+      "id": "r4",
+      "text": "Low blood pressure that continues after IV fluids"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Sepsis"
+     },
+     {
+      "id": "c2",
+      "text": "Septic shock"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Sepsis shows changes in mental status, a high respiratory rate, tachycardia and fever or low temperature. Septic shock is low blood pressure despite adequate IV fluid administration.",
+   "rationale_by_option": {
+    "r1": "Sepsis: a change in mental status is a common sign of sepsis.",
+    "r2": "Sepsis: a high respiratory rate is a common sign of sepsis.",
+    "r3": "Sepsis: fever with shaking and chills can occur in sepsis.",
+    "r4": "Septic shock: septic shock is low blood pressure despite adequate IV fluids."
+   },
+   "teaching_point": "Low blood pressure despite fluids means septic shock.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-081-3",
+   "exam": "RN",
+   "case_id": "RN-CS-081",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Septic shock from pneumonia",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 0930. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "poor tissue perfusion"
+      },
+      {
+       "id": "a2",
+       "text": "fluid volume overload"
+      },
+      {
+       "id": "a3",
+       "text": "hypoglycemia"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "a mean arterial pressure below 65 mm Hg after IV fluids"
+      },
+      {
+       "id": "b2",
+       "text": "the productive cough"
+      },
+      {
+       "id": "b3",
+       "text": "the shaking chills"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "MAP is the best indicator of cell perfusion. The initial MAP target in septic shock is 65 mm Hg, and this client's MAP stays below it after IV fluids.",
+   "rationale_by_option": {
+    "a1": "Correct. A MAP of 65 mm Hg or higher shows adequate perfusion, and this client's MAP stays below it.",
+    "a2": "Nothing in the record points to fluid overload.",
+    "a3": "Nothing in the record points to low blood glucose.",
+    "b1": "Correct. The initial MAP target in septic shock is 65 mm Hg, and the client's MAP is below it after fluids.",
+    "b2": "The cough points to the source of infection.",
+    "b3": "Chills are a sign of sepsis but do not measure perfusion."
+   },
+   "teaching_point": "Septic shock: MAP below 65 mm Hg after fluids means poor perfusion.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page, published March 23, 2026)",
+     "detail": "Blood cultures as soon as possible, ideally before antimicrobials; antimicrobials immediately, ideally within 1 hr of recognition, for septic shock; at least 30 mL/kg IV crystalloid in the first 3 hr for sepsis-induced hypoperfusion or septic shock; measure blood lactate; initial MAP target of 65 mm Hg; norepinephrine as the first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "65 mm Hg",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-081-4",
+   "exam": "RN",
+   "case_id": "RN-CS-081",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Septic shock from pneumonia",
+   "subtopic": "generate solutions",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders written at 0715. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Draw blood cultures before the first antimicrobial dose if it causes no delay"
+     },
+     {
+      "id": "r2",
+      "text": "Give the antimicrobial right away"
+     },
+     {
+      "id": "r3",
+      "text": "Give IV crystalloid as prescribed"
+     },
+     {
+      "id": "r4",
+      "text": "Draw the serum lactate"
+     },
+     {
+      "id": "r5",
+      "text": "Hold the antimicrobial until culture results return"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "In septic shock the guideline calls for blood cultures as soon as possible, ideally before antimicrobials, antimicrobials immediately, ideally within 1 hour, at least 30 mL/kg of IV crystalloid in the first 3 hours, and a blood lactate.",
+   "rationale_by_option": {
+    "r1": "Indicated. Blood cultures are collected as soon as possible, ideally before antimicrobial therapy.",
+    "r2": "Indicated. In septic shock, antimicrobials are given immediately, ideally within 1 hour of recognition.",
+    "r3": "Indicated. At least 30 mL/kg of IV crystalloid in the first 3 hours is suggested for septic shock.",
+    "r4": "Indicated. Measuring blood lactate is suggested in sepsis and septic shock.",
+    "r5": "Contraindicated. Antimicrobials are given immediately in septic shock, not held for culture results."
+   },
+   "teaching_point": "Septic shock: cultures, antimicrobials now, fluids, lactate.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page, published March 23, 2026)",
+     "detail": "Blood cultures as soon as possible, ideally before antimicrobials; antimicrobials immediately, ideally within 1 hr of recognition, for septic shock; at least 30 mL/kg IV crystalloid in the first 3 hr for sepsis-induced hypoperfusion or septic shock; measure blood lactate; initial MAP target of 65 mm Hg; norepinephrine as the first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "1 hour",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "30 mL/kg",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "value": "3 hours",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-081-5",
+   "exam": "RN",
+   "case_id": "RN-CS-081",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Septic shock from pneumonia",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "Blood pressure stays low after the IV fluids. Which medication should the nurse anticipate?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "A dopamine infusion first"
+     },
+     {
+      "id": "o2",
+      "text": "A furosemide IV push"
+     },
+     {
+      "id": "o3",
+      "text": "A norepinephrine infusion"
+     },
+     {
+      "id": "o4",
+      "text": "A metoprolol IV push"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o3"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Fluids come first, followed by vasopressors. Norepinephrine is recommended as the first-line vasopressor over dopamine and epinephrine.",
+   "rationale_by_option": {
+    "o1": "Norepinephrine is recommended as the first-line agent over dopamine.",
+    "o2": "A diuretic would lower volume further in a client with low blood pressure.",
+    "o3": "Correct. Norepinephrine is the first-line vasopressor in septic shock.",
+    "o4": "A beta blocker would not raise a low blood pressure."
+   },
+   "teaching_point": "First-line vasopressor in septic shock: norepinephrine.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page, published March 23, 2026)",
+     "detail": "Blood cultures as soon as possible, ideally before antimicrobials; antimicrobials immediately, ideally within 1 hr of recognition, for septic shock; at least 30 mL/kg IV crystalloid in the first 3 hr for sepsis-induced hypoperfusion or septic shock; measure blood lactate; initial MAP target of 65 mm Hg; norepinephrine as the first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-081-6",
+   "exam": "RN",
+   "case_id": "RN-CS-081",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Septic shock from pneumonia",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 1200. For each finding, specify whether it shows improvement or no improvement.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "MAP now above 65 mm Hg"
+     },
+     {
+      "id": "r2",
+      "text": "More alert and knows the date"
+     },
+     {
+      "id": "r3",
+      "text": "Urine output rising"
+     },
+     {
+      "id": "r4",
+      "text": "Temperature still above normal"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "No improvement"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "The MAP has reached the initial target of 65 mm Hg, mental status has improved and urine output is rising. The fever shows the infection is still being treated.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. The MAP has reached the initial target of 65 mm Hg.",
+    "r2": "Shows improvement. A change in mental status was a sign of sepsis and has eased.",
+    "r3": "Shows improvement. Rising urine output shows better perfusion.",
+    "r4": "No improvement. The client still has a fever, a sign of the ongoing infection."
+   },
+   "teaching_point": "MAP at target, clearer thinking and more urine show improvement.",
+   "references": [
+    {
+     "source": "Society of Critical Care Medicine, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026 (guideline page, published March 23, 2026)",
+     "detail": "Blood cultures as soon as possible, ideally before antimicrobials; antimicrobials immediately, ideally within 1 hr of recognition, for septic shock; at least 30 mL/kg IV crystalloid in the first 3 hr for sepsis-induced hypoperfusion or septic shock; measure blood lactate; initial MAP target of 65 mm Hg; norepinephrine as the first-line vasopressor",
+     "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.3 Septic Shock",
+     "detail": "Signs of sepsis (changes in mental status, high respiratory rate, tachycardia, hypo- or hyperthermia; warm skin with cool, pale limbs); septic shock as low blood pressure despite adequate IV fluids; cultures before antibiotics; fluids then vasopressors; norepinephrine first-line; target MAP of 65 mm Hg",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "65 mm Hg",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "SSC2026"
+   ]
+  },
+  {
+   "item_id": "RN-CS-082-1",
+   "exam": "RN",
+   "case_id": "RN-CS-082",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hemorrhagic shock after a motor vehicle crash",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1500. Highlight the findings that are signs of hypovolemic shock.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1500:"
+     },
+     {
+      "id": "h1",
+      "text": "Anxious and restless."
+     },
+     {
+      "id": "h2",
+      "text": "Says, 'I'm so thirsty.'"
+     },
+     {
+      "id": "h3",
+      "text": "Skin cool, clammy and pale."
+     },
+     {
+      "id": "h4",
+      "text": "Capillary refill slow."
+     },
+     {
+      "id": "h5",
+      "text": "Abrasions on both forearms."
+     },
+     {
+      "id": "h6",
+      "text": "Restrained driver."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Anxiety and thirst are early findings of hypovolemic shock. Cool, clammy or pale skin and prolonged capillary refill are advanced findings.",
+   "rationale_by_option": {
+    "h1": "Correct. Anxiety from decreased perfusion to brain cells is the most common early finding.",
+    "h2": "Correct. Thirst is an early finding.",
+    "h3": "Correct. Cool, clammy or pale skin is an advanced finding.",
+    "h4": "Correct. Prolonged capillary refill is an advanced finding.",
+    "h5": "Abrasions are minor injuries, not signs of shock.",
+    "h6": "Seat belt use is history, not a sign of shock."
+   },
+   "teaching_point": "Hypovolemic shock: anxiety, thirst, cool clammy skin, slow capillary refill.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-082-2",
+   "exam": "RN",
+   "case_id": "RN-CS-082",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hemorrhagic shock after a motor vehicle crash",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is an early or an advanced finding of hypovolemic shock.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Anxiety"
+     },
+     {
+      "id": "r2",
+      "text": "Thirst"
+     },
+     {
+      "id": "r3",
+      "text": "Low blood pressure with a high heart rate"
+     },
+     {
+      "id": "r4",
+      "text": "Cool, clammy, pale skin"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Early finding"
+     },
+     {
+      "id": "c2",
+      "text": "Advanced finding"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Early hypovolemic shock may show anxiety, thirst and near-normal blood pressure. Advanced shock shows low blood pressure with a high heart rate, prolonged capillary refill, confusion and cool, clammy or pale skin.",
+   "rationale_by_option": {
+    "r1": "Early finding: anxiety from decreased perfusion to brain cells is the most common early finding.",
+    "r2": "Early finding: thirst is an early finding.",
+    "r3": "Advanced finding: low blood pressure with a high heart rate and respiratory rate is an advanced finding.",
+    "r4": "Advanced finding: cool, clammy or pale skin is an advanced finding."
+   },
+   "teaching_point": "Early: anxiety and thirst. Advanced: low BP, fast pulse, cool clammy skin.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-082-3",
+   "exam": "RN",
+   "case_id": "RN-CS-082",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hemorrhagic shock after a motor vehicle crash",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 1500. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client's findings are most consistent with {s1} caused by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "hypovolemic shock"
+      },
+      {
+       "id": "a2",
+       "text": "neurogenic shock"
+      },
+      {
+       "id": "a3",
+       "text": "septic shock"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "internal bleeding from the abdominal injury"
+      },
+      {
+       "id": "b2",
+       "text": "a spinal cord injury"
+      },
+      {
+       "id": "b3",
+       "text": "an infection"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Hemorrhage, external or internal, causes hypovolemic shock. After a crash, abdominal pain with low blood pressure, a high heart rate and cool, clammy skin point to hypovolemic shock from internal bleeding.",
+   "rationale_by_option": {
+    "a1": "Correct. Low blood pressure with a high heart rate, cool, clammy skin and thirst after trauma fit hypovolemic shock.",
+    "a2": "Neurogenic shock causes low blood pressure with a low heart rate, and this client's heart rate is high.",
+    "a3": "Nothing in the record points to infection.",
+    "b1": "Correct. Internal hemorrhage is a cause of hypovolemic shock, and the client has abdominal pain after a crash.",
+    "b2": "Nothing in the record points to a spinal cord injury.",
+    "b3": "Nothing in the record points to an infection."
+   },
+   "teaching_point": "Trauma plus low BP and fast pulse: think hemorrhage.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-082-4",
+   "exam": "RN",
+   "case_id": "RN-CS-082",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hemorrhagic shock after a motor vehicle crash",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Lay the client flat with the legs raised"
+     },
+     {
+      "id": "r2",
+      "text": "Place the client in Trendelenburg position"
+     },
+     {
+      "id": "r3",
+      "text": "Insert large-bore IV catheters"
+     },
+     {
+      "id": "r4",
+      "text": "Give warmed blood products as prescribed"
+     },
+     {
+      "id": "r5",
+      "text": "Keep the client warm"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "For hypovolemic shock, the client lies flat with the legs raised, large-bore IV access is placed, isotonic crystalloids and warmed blood products are given, and the client is kept warm.",
+   "rationale_by_option": {
+    "r1": "Indicated. Lying flat with the legs raised increases venous return without impairing breathing.",
+    "r2": "Contraindicated. Raising the legs while lying flat is used instead, because it does not impair breathing as Trendelenburg can.",
+    "r3": "Indicated. Large-bore catheters allow rapid fluid and blood replacement.",
+    "r4": "Indicated. Blood is warmed to prevent hypothermia.",
+    "r5": "Indicated. Keeping the client warm matters because cold increases the risk of acidosis."
+   },
+   "teaching_point": "Flat with legs up, big IVs, warm blood, keep warm.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-082-5",
+   "exam": "RN",
+   "case_id": "RN-CS-082",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Hemorrhagic shock after a motor vehicle crash",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1530. Which actions should the nurse take next?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Listen to the lungs for signs of fluid overload."
+     },
+     {
+      "id": "o2",
+      "text": "Keep firm pressure on the bleeding scalp wound."
+     },
+     {
+      "id": "o3",
+      "text": "Delay all fluids until blood arrives."
+     },
+     {
+      "id": "o4",
+      "text": "Raise the head of the bed to sit the client up."
+     },
+     {
+      "id": "o5",
+      "text": "Measure urine output every hour."
+     },
+     {
+      "id": "o6",
+      "text": "Reassess mental status often."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o5",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "During hypovolemic shock care, the nurse assesses urine output hourly, controls bleeding with direct pressure, checks mental status, gives isotonic fluids rapidly and watches for pulmonary edema.",
+   "rationale_by_option": {
+    "o1": "Correct. The nurse watches for pulmonary edema during rapid fluids and reports breathing changes.",
+    "o2": "Correct. Bleeding is stopped with direct pressure.",
+    "o3": "Isotonic crystalloids are given rapidly; fluids are not delayed.",
+    "o4": "The client lies flat with the legs raised.",
+    "o5": "Correct. Hourly urine output is a nursing assessment in hypovolemia.",
+    "o6": "Correct. A decreased anxiety level is an important indicator of perfusion to the brain."
+   },
+   "teaching_point": "Hourly urine, pressure on bleeding, mental status, lungs.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-082-6",
+   "exam": "RN",
+   "case_id": "RN-CS-082",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Hemorrhagic shock after a motor vehicle crash",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 1630. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Calmer and answers questions clearly"
+     },
+     {
+      "id": "r2",
+      "text": "Urine output rising"
+     },
+     {
+      "id": "r3",
+      "text": "Capillary refill faster"
+     },
+     {
+      "id": "r4",
+      "text": "Lungs clear"
+     },
+     {
+      "id": "r5",
+      "text": "Shivering and feels cold"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Less anxiety, rising urine output and faster capillary refill show better perfusion, and clear lungs show no fluid overload. A client who feels cold needs warming, because cold raises the chance of acidosis.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Decreasing anxiety indicates improved brain perfusion.",
+    "r2": "Shows improvement. Urine output reflects kidney perfusion.",
+    "r3": "Shows improvement. Prolonged capillary refill was a sign of shock.",
+    "r4": "Shows improvement. Clear lungs show no sign of pulmonary edema from the fluids.",
+    "r5": "Needs follow-up. The client is kept warm, as a cold client has a greater chance of developing acidosis."
+   },
+   "teaching_point": "Calmer, more urine, faster refill: perfusion is improving. Keep the client warm.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-083-1",
+   "exam": "RN",
+   "case_id": "RN-CS-083",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurogenic shock after a cervical spinal cord injury",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes and Vital Signs at 1400. Highlight the findings that fit neurogenic shock.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Record at 1400:"
+     },
+     {
+      "id": "h1",
+      "text": "Blood pressure 82/46."
+     },
+     {
+      "id": "h2",
+      "text": "Pulse 48."
+     },
+     {
+      "id": "h3",
+      "text": "Skin warm on the legs."
+     },
+     {
+      "id": "h4",
+      "text": "Small abrasion on the forehead."
+     },
+     {
+      "id": "h5",
+      "text": "Breath sounds clear."
+     },
+     {
+      "id": "h6",
+      "text": "Arrived with a cervical collar."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 3,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Low blood pressure and a low heart rate are the hallmark findings of neurogenic shock, and the skin is warm at first.",
+   "rationale_by_option": {
+    "h1": "Correct. Low blood pressure is a hallmark finding.",
+    "h2": "Correct. A low heart rate is a hallmark finding.",
+    "h3": "Correct. The skin is warm at first in neurogenic shock.",
+    "h4": "A small abrasion is a minor injury.",
+    "h5": "Clear breath sounds are an expected finding.",
+    "h6": "The collar is a safety measure, not a sign of shock."
+   },
+   "teaching_point": "Neurogenic shock: low blood pressure with a low heart rate and warm skin.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.4 Neurogenic Shock",
+     "detail": "Spinal cord injury to the cervical or upper thoracic spine; low blood pressure and low heart rate as hallmark findings; skin warm at first; immobilize the spine; fluids, then vasopressors, watching for fluid overload; atropine for bradycardia; prevent aspiration pneumonia, foot drop and DVT; slow rewarming when unstable",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-4-neurogenic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-083-2",
+   "exam": "RN",
+   "case_id": "RN-CS-083",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurogenic shock after a cervical spinal cord injury",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify the type of shock it best fits.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Low blood pressure with a low heart rate"
+     },
+     {
+      "id": "r2",
+      "text": "Low blood pressure with a high heart rate"
+     },
+     {
+      "id": "r3",
+      "text": "Warm skin early on"
+     },
+     {
+      "id": "r4",
+      "text": "Thirst and anxiety early on"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Neurogenic shock"
+     },
+     {
+      "id": "c2",
+      "text": "Hypovolemic shock"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Neurogenic shock shows low blood pressure with a low heart rate and warm skin at first. Hypovolemic shock shows thirst and anxiety early, then low blood pressure with a high heart rate.",
+   "rationale_by_option": {
+    "r1": "Neurogenic shock: low blood pressure and a low heart rate are its hallmark findings.",
+    "r2": "Hypovolemic shock: low blood pressure with a high heart rate is an advanced finding of hypovolemic shock.",
+    "r3": "Neurogenic shock: the skin is warm at first.",
+    "r4": "Hypovolemic shock: thirst and anxiety are early findings of hypovolemic shock."
+   },
+   "teaching_point": "Low BP with a slow pulse points to neurogenic shock.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.4 Neurogenic Shock",
+     "detail": "Spinal cord injury to the cervical or upper thoracic spine; low blood pressure and low heart rate as hallmark findings; skin warm at first; immobilize the spine; fluids, then vasopressors, watching for fluid overload; atropine for bradycardia; prevent aspiration pneumonia, foot drop and DVT; slow rewarming when unstable",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-4-neurogenic-shock"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-083-3",
+   "exam": "RN",
+   "case_id": "RN-CS-083",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurogenic shock after a cervical spinal cord injury",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 1400. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely in neurogenic shock caused by {s1}, as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "a cervical spinal cord injury"
+      },
+      {
+       "id": "a2",
+       "text": "internal bleeding"
+      },
+      {
+       "id": "a3",
+       "text": "an infection"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "neck pain and leg weakness after a diving injury"
+      },
+      {
+       "id": "b2",
+       "text": "the small forehead abrasion"
+      },
+      {
+       "id": "b3",
+       "text": "clear breath sounds"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Neurogenic shock most commonly follows a spinal cord injury to the cervical vertebrae. Low blood pressure and a low heart rate are its hallmark findings.",
+   "rationale_by_option": {
+    "a1": "Correct. Neurogenic shock most commonly occurs after a spinal cord injury to the cervical vertebrae.",
+    "a2": "Bleeding causes hypovolemic shock with a high heart rate, and this heart rate is low.",
+    "a3": "Nothing in the record points to infection.",
+    "b1": "Correct. Neck pain and loss of leg movement after diving point to a cervical spinal cord injury.",
+    "b2": "A small abrasion does not cause shock.",
+    "b3": "Clear breath sounds are an expected finding."
+   },
+   "teaching_point": "Cervical cord injury can cause neurogenic shock.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.4 Neurogenic Shock",
+     "detail": "Spinal cord injury to the cervical or upper thoracic spine; low blood pressure and low heart rate as hallmark findings; skin warm at first; immobilize the spine; fluids, then vasopressors, watching for fluid overload; atropine for bradycardia; prevent aspiration pneumonia, foot drop and DVT; slow rewarming when unstable",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-4-neurogenic-shock"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.2 Hypovolemic Shock",
+     "detail": "Causes; early findings (anxiety or a change in mental status, thirst) and advanced findings (low blood pressure with high heart rate, prolonged capillary refill, cool, clammy or pale skin, confusion); legs raised, not Trendelenburg; large-bore IV access; isotonic crystalloids; warmed blood products; hourly urine output; keep warm; watch for pulmonary edema",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-083-4",
+   "exam": "RN",
+   "case_id": "RN-CS-083",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurogenic shock after a cervical spinal cord injury",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 1415. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Keep the spine immobilized"
+     },
+     {
+      "id": "r2",
+      "text": "Give IV fluids, then the vasopressor, as prescribed"
+     },
+     {
+      "id": "r3",
+      "text": "Give atropine as prescribed for the low heart rate"
+     },
+     {
+      "id": "r4",
+      "text": "Use the warming blanket to rewarm slowly"
+     },
+     {
+      "id": "r5",
+      "text": "Remove the cervical collar to examine the neck"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Care in neurogenic shock includes spinal immobilization, fluids followed by vasopressors, atropine for bradycardia and slow rewarming for hypothermia.",
+   "rationale_by_option": {
+    "r1": "Indicated. Initial therapy focuses on immobilizing the spine.",
+    "r2": "Indicated. Stabilization begins with fluids, followed by vasopressors.",
+    "r3": "Indicated. Atropine is used for bradycardia.",
+    "r4": "Indicated. Slow rewarming is indicated when the client is hemodynamically unstable.",
+    "r5": "Contraindicated. The spine is kept immobilized."
+   },
+   "teaching_point": "Immobilize, fluids then pressors, atropine, slow rewarming.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.4 Neurogenic Shock",
+     "detail": "Spinal cord injury to the cervical or upper thoracic spine; low blood pressure and low heart rate as hallmark findings; skin warm at first; immobilize the spine; fluids, then vasopressors, watching for fluid overload; atropine for bradycardia; prevent aspiration pneumonia, foot drop and DVT; slow rewarming when unstable",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-4-neurogenic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-083-5",
+   "exam": "RN",
+   "case_id": "RN-CS-083",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Neurogenic shock after a cervical spinal cord injury",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which ongoing care should the nurse include in the plan for this client?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Give DVT prevention as prescribed."
+     },
+     {
+      "id": "o2",
+      "text": "Let the collar loosen if the client finds it tight."
+     },
+     {
+      "id": "o3",
+      "text": "Take steps to prevent aspiration pneumonia."
+     },
+     {
+      "id": "o4",
+      "text": "Position the feet to prevent foot drop."
+     },
+     {
+      "id": "o5",
+      "text": "Watch for signs of fluid overload during fluids."
+     },
+     {
+      "id": "o6",
+      "text": "Use hot packs to rewarm the client quickly."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o3",
+     "o4",
+     "o5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Ongoing care in neurogenic shock includes preventing aspiration pneumonia, foot drop and DVT, watching for fluid overload and rewarming slowly.",
+   "rationale_by_option": {
+    "o1": "Correct. Care includes preventing DVT.",
+    "o2": "The spine is kept immobilized.",
+    "o3": "Correct. Care includes preventing aspiration pneumonia.",
+    "o4": "Correct. Care includes preventing foot drop.",
+    "o5": "Correct. The team watches for fluid overload while giving fluids.",
+    "o6": "Slow rewarming is indicated when the client is unstable."
+   },
+   "teaching_point": "Prevent DVT, aspiration and foot drop; watch fluids; rewarm slowly.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.4 Neurogenic Shock",
+     "detail": "Spinal cord injury to the cervical or upper thoracic spine; low blood pressure and low heart rate as hallmark findings; skin warm at first; immobilize the spine; fluids, then vasopressors, watching for fluid overload; atropine for bradycardia; prevent aspiration pneumonia, foot drop and DVT; slow rewarming when unstable",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-4-neurogenic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-083-6",
+   "exam": "RN",
+   "case_id": "RN-CS-083",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Neurogenic shock after a cervical spinal cord injury",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 1500. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Blood pressure higher"
+     },
+     {
+      "id": "r2",
+      "text": "Heart rate higher after atropine"
+     },
+     {
+      "id": "r3",
+      "text": "New shortness of breath"
+     },
+     {
+      "id": "r4",
+      "text": "Crackles at both lung bases"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Blood pressure and heart rate have improved. New shortness of breath with crackles may mean fluid overload, which often shows up as pulmonary edema and is watched for during fluid therapy.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Low blood pressure was a hallmark finding.",
+    "r2": "Shows improvement. Atropine is used for bradycardia.",
+    "r3": "Needs follow-up. The team watches for fluid overload during fluid therapy.",
+    "r4": "Needs follow-up. Fluid overload often shows up as pulmonary edema, so new lung findings during fluids are reported."
+   },
+   "teaching_point": "Better BP and pulse; new crackles need a report.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 23.4 Neurogenic Shock",
+     "detail": "Spinal cord injury to the cervical or upper thoracic spine; low blood pressure and low heart rate as hallmark findings; skin warm at first; immobilize the spine; fluids, then vasopressors, watching for fluid overload; atropine for bradycardia; prevent aspiration pneumonia, foot drop and DVT; slow rewarming when unstable",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-4-neurogenic-shock"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-084-1",
+   "exam": "RN",
+   "case_id": "RN-CS-084",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Anaphylaxis during an IV antibiotic",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1000. Highlight the findings that are signs of anaphylaxis.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 1000:"
+     },
+     {
+      "id": "h1",
+      "text": "Itching."
+     },
+     {
+      "id": "h2",
+      "text": "Skin flushed."
+     },
+     {
+      "id": "h3",
+      "text": "Raised hives on the chest."
+     },
+     {
+      "id": "h4",
+      "text": "Lips and eyelids swollen."
+     },
+     {
+      "id": "h5",
+      "text": "Wheezing and coughing."
+     },
+     {
+      "id": "h6",
+      "text": "IV site without redness."
+     },
+     {
+      "id": "h7",
+      "text": "Alert and oriented."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of anaphylaxis include pruritus, flushing, urticaria, angioedema, wheezing and cough, and in severe reactions bronchospasm, laryngeal edema, cyanosis and hypotension.",
+   "rationale_by_option": {
+    "h1": "Correct. Pruritus is a sign of anaphylaxis.",
+    "h2": "Correct. Flushing is a sign of anaphylaxis.",
+    "h3": "Correct. Urticaria (hives) is a sign of anaphylaxis.",
+    "h4": "Correct. Angioedema (swelling) is a sign of anaphylaxis.",
+    "h5": "Correct. Wheezing and cough are signs of anaphylaxis.",
+    "h6": "A clean IV site is an expected finding.",
+    "h7": "Being alert and oriented is an expected finding."
+   },
+   "teaching_point": "Anaphylaxis: itching, flushing, hives, swelling, wheezing.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 24.7 Anaphylaxis",
+     "detail": "Mild, moderate and severe signs (pruritus; wheezing, cough and airway edema; bronchospasm, severe dyspnea, laryngeal edema, cyanosis, hypotension); stop the medication or allergen; airway, oxygen and IV fluids; epinephrine; antihistamines and corticosteroids may be given; auto-injector and medical alert teaching; call 911 after anaphylaxis",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/24-7-anaphylaxis"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-084-2",
+   "exam": "RN",
+   "case_id": "RN-CS-084",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Anaphylaxis during an IV antibiotic",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify the level of reaction it is listed under.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Itching"
+     },
+     {
+      "id": "r2",
+      "text": "Wheezing and cough"
+     },
+     {
+      "id": "r3",
+      "text": "Edema of the airways"
+     },
+     {
+      "id": "r4",
+      "text": "Cyanosis with severe dyspnea"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Mild reaction"
+     },
+     {
+      "id": "c2",
+      "text": "Moderate reaction"
+     },
+     {
+      "id": "c3",
+      "text": "Severe reaction"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c3"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Mild anaphylactic reactions include pruritus. Moderate reactions can add wheezing, cough and airway edema. Severe reactions progress to bronchospasm, severe dyspnea, laryngeal edema, cyanosis and hypotension.",
+   "rationale_by_option": {
+    "r1": "Mild reaction: pruritus is listed with mild reactions.",
+    "r2": "Moderate reaction: wheezing and cough are listed with moderate reactions.",
+    "r3": "Moderate reaction: edema of the airways or larynx can occur in moderate reactions.",
+    "r4": "Severe reaction: severe dyspnea and cyanosis are listed with severe reactions."
+   },
+   "teaching_point": "Wheezing and airway swelling mean the reaction is moving past mild.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 24.7 Anaphylaxis",
+     "detail": "Mild, moderate and severe signs (pruritus; wheezing, cough and airway edema; bronchospasm, severe dyspnea, laryngeal edema, cyanosis, hypotension); stop the medication or allergen; airway, oxygen and IV fluids; epinephrine; antihistamines and corticosteroids may be given; auto-injector and medical alert teaching; call 911 after anaphylaxis",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/24-7-anaphylaxis"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-084-3",
+   "exam": "RN",
+   "case_id": "RN-CS-084",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Anaphylaxis during an IV antibiotic",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 1000. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is experiencing {s1}, most likely caused by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "anaphylaxis"
+      },
+      {
+       "id": "a2",
+       "text": "an asthma attack from exercise"
+      },
+      {
+       "id": "a3",
+       "text": "a phlebitis reaction"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "the IV antibiotic started minutes earlier"
+      },
+      {
+       "id": "b2",
+       "text": "walking in the hallway"
+      },
+      {
+       "id": "b3",
+       "text": "irritation at the IV site"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Signs of anaphylaxis that begin soon after a new IV medication point to the medication as the cause. Medications are a common trigger.",
+   "rationale_by_option": {
+    "a1": "Correct. Flushing, hives, angioedema, wheezing and low blood pressure after a new medication point to anaphylaxis.",
+    "a2": "The client has not been exercising, and the skin and swelling findings point to an allergic reaction.",
+    "a3": "The IV site has no redness.",
+    "b1": "Correct. Medications are a common cause of anaphylaxis, and the signs began after the antibiotic started.",
+    "b2": "Nothing in the record mentions walking.",
+    "b3": "The IV site has no redness."
+   },
+   "teaching_point": "New drug plus hives, swelling and wheezing: anaphylaxis.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 24.7 Anaphylaxis",
+     "detail": "Mild, moderate and severe signs (pruritus; wheezing, cough and airway edema; bronchospasm, severe dyspnea, laryngeal edema, cyanosis, hypotension); stop the medication or allergen; airway, oxygen and IV fluids; epinephrine; antihistamines and corticosteroids may be given; auto-injector and medical alert teaching; call 911 after anaphylaxis",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/24-7-anaphylaxis"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-084-4",
+   "exam": "RN",
+   "case_id": "RN-CS-084",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Anaphylaxis during an IV antibiotic",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 1001. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Stop the antibiotic infusion"
+     },
+     {
+      "id": "r2",
+      "text": "Give epinephrine into the outer thigh as prescribed"
+     },
+     {
+      "id": "r3",
+      "text": "Give oxygen"
+     },
+     {
+      "id": "r4",
+      "text": "Give the IV fluid bolus as prescribed"
+     },
+     {
+      "id": "r5",
+      "text": "Finish the antibiotic dose before treating the reaction"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "For anaphylaxis, the nurse stops the trigger, manages the airway, gives oxygen and IV fluids and gives epinephrine as prescribed into the anterolateral thigh. Antihistamines and corticosteroids may also be given.",
+   "rationale_by_option": {
+    "r1": "Indicated. The medication or other allergen is stopped or removed.",
+    "r2": "Indicated. Epinephrine is indicated in the emergency treatment of allergic reactions, including anaphylaxis, and is injected into the anterolateral thigh.",
+    "r3": "Indicated. Oxygen is given, especially with cyanosis, wheezing or dyspnea.",
+    "r4": "Indicated. IV fluids such as lactated Ringer's or normal saline are given.",
+    "r5": "Contraindicated. The medication that caused the reaction is stopped."
+   },
+   "teaching_point": "Stop the drug, epinephrine in the thigh, oxygen, fluids.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 24.7 Anaphylaxis",
+     "detail": "Mild, moderate and severe signs (pruritus; wheezing, cough and airway edema; bronchospasm, severe dyspnea, laryngeal edema, cyanosis, hypotension); stop the medication or allergen; airway, oxygen and IV fluids; epinephrine; antihistamines and corticosteroids may be given; auto-injector and medical alert teaching; call 911 after anaphylaxis",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/24-7-anaphylaxis"
+    },
+    {
+     "source": "DailyMed, epinephrine injection auto-injector label (Viatris Specialty LLC; updated February 15, 2023)",
+     "detail": "Emergency treatment of allergic reactions (Type I) including anaphylaxis; inject into the anterolateral aspect of the thigh, through clothing if necessary; do not inject intravenously or into buttocks, digits, hands or feet; seek immediate medical or hospital care after use",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:epinephrine"
+   ]
+  },
+  {
+   "item_id": "RN-CS-084-5",
+   "exam": "RN",
+   "case_id": "RN-CS-084",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Anaphylaxis during an IV antibiotic",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The nurse prepares to give epinephrine as prescribed. Where should it be injected?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Into the back of the hand"
+     },
+     {
+      "id": "o2",
+      "text": "Into the front outer thigh"
+     },
+     {
+      "id": "o3",
+      "text": "Into the upper outer buttock"
+     },
+     {
+      "id": "o4",
+      "text": "Directly into the IV line"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Epinephrine from an auto-injector is injected into the anterolateral aspect of the thigh, through clothing if necessary. It is not injected intravenously or into the buttocks, digits, hands or feet.",
+   "rationale_by_option": {
+    "o1": "The label says not to inject into the hands.",
+    "o2": "Correct. Epinephrine is injected into the anterolateral aspect of the thigh.",
+    "o3": "The label says not to inject into the buttocks.",
+    "o4": "The label says not to inject the auto-injector intravenously."
+   },
+   "teaching_point": "Epinephrine goes in the outer thigh.",
+   "references": [
+    {
+     "source": "DailyMed, epinephrine injection auto-injector label (Viatris Specialty LLC; updated February 15, 2023)",
+     "detail": "Emergency treatment of allergic reactions (Type I) including anaphylaxis; inject into the anterolateral aspect of the thigh, through clothing if necessary; do not inject intravenously or into buttocks, digits, hands or feet; seek immediate medical or hospital care after use",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:epinephrine"
+   ]
+  },
+  {
+   "item_id": "RN-CS-084-6",
+   "exam": "RN",
+   "case_id": "RN-CS-084",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "HPM",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Anaphylaxis during an IV antibiotic",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews discharge teaching. For each client statement, specify whether it shows understanding or needs more teaching.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "I will carry my auto-injector and show my family how to use it."
+     },
+     {
+      "id": "r2",
+      "text": "After I use it, I will call 911 and get to the hospital."
+     },
+     {
+      "id": "r3",
+      "text": "If I feel better after the shot, I can skip the hospital."
+     },
+     {
+      "id": "r4",
+      "text": "I will wear a medical alert bracelet."
+     },
+     {
+      "id": "r5",
+      "text": "I can inject it into my buttock if that is easier."
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows understanding"
+     },
+     {
+      "id": "c2",
+      "text": "Needs more teaching"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Teaching after anaphylaxis covers carrying the auto-injector and showing how to use it, injecting into the outer thigh, seeking immediate care or calling 911 after use, and wearing a medical alert bracelet.",
+   "rationale_by_option": {
+    "r1": "Shows understanding. Families are taught to show proper use of the auto-injector.",
+    "r2": "Shows understanding. After epinephrine, the client seeks immediate medical or hospital care.",
+    "r3": "Needs more teaching. Immediate medical or hospital care is needed after epinephrine is used.",
+    "r4": "Shows understanding. Clients may be advised to wear a medical alert bracelet.",
+    "r5": "Needs more teaching. The auto-injector is not injected into the buttocks."
+   },
+   "teaching_point": "Use it in the thigh, then get care right away.",
+   "references": [
+    {
+     "source": "DailyMed, epinephrine injection auto-injector label (Viatris Specialty LLC; updated February 15, 2023)",
+     "detail": "Emergency treatment of allergic reactions (Type I) including anaphylaxis; inject into the anterolateral aspect of the thigh, through clothing if necessary; do not inject intravenously or into buttocks, digits, hands or feet; seek immediate medical or hospital care after use",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 24.7 Anaphylaxis",
+     "detail": "Mild, moderate and severe signs (pruritus; wheezing, cough and airway edema; bronchospasm, severe dyspnea, laryngeal edema, cyanosis, hypotension); stop the medication or allergen; airway, oxygen and IV fluids; epinephrine; antihistamines and corticosteroids may be given; auto-injector and medical alert teaching; call 911 after anaphylaxis",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/24-7-anaphylaxis"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "911",
+     "refs": [
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:epinephrine"
+   ]
+  },
+  {
+   "item_id": "RN-CS-085-1",
+   "exam": "RN",
+   "case_id": "RN-CS-085",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute stroke in the emergency department",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0915. Highlight the findings that are stroke warning signs.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0915:"
+     },
+     {
+      "id": "h1",
+      "text": "Right side of the face droops."
+     },
+     {
+      "id": "h2",
+      "text": "Right arm drifts down when raised."
+     },
+     {
+      "id": "h3",
+      "text": "Speech slurred."
+     },
+     {
+      "id": "h4",
+      "text": "Unsteady when standing."
+     },
+     {
+      "id": "h5",
+      "text": "Vision blurry in one eye."
+     },
+     {
+      "id": "h6",
+      "text": "Brought in by a family member."
+     },
+     {
+      "id": "h7",
+      "text": "Wears glasses."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "BE FAST stands for Balance, Eyes, Face, Arm, Speech and Time. Sudden one-sided weakness, vision loss, trouble speaking and trouble walking are stroke warning signs.",
+   "rationale_by_option": {
+    "h1": "Correct. Face drooping is a stroke warning sign.",
+    "h2": "Correct. Arm drift or weakness is a stroke warning sign.",
+    "h3": "Correct. Abnormal speech is a stroke warning sign.",
+    "h4": "Correct. Trouble with balance is a stroke warning sign.",
+    "h5": "Correct. A sudden vision change is a stroke warning sign.",
+    "h6": "Who brought the client is not a sign.",
+    "h7": "Wearing glasses is a baseline detail, not a sudden change."
+   },
+   "teaching_point": "BE FAST: balance, eyes, face, arm, speech, time.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BE FAST warning signs; call 911; timing of IV alteplase; CT without contrast as the first test, to check for hemorrhage; focused neurological assessments and the NIH Stroke Scale; assess swallowing and aspiration precautions with supervised eating; quiet environment with the head of the bed raised; bed rails to prevent falls",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-085-2",
+   "exam": "RN",
+   "case_id": "RN-CS-085",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute stroke in the emergency department",
+   "subtopic": "analyze cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_cloze",
+   "is_trend": false,
+   "stem": "The nurse anticipates diagnostic testing. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "A CT scan without contrast is typically the {s1} test done for a suspected stroke, to check for {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "first"
+      },
+      {
+       "id": "a2",
+       "text": "last"
+      },
+      {
+       "id": "a3",
+       "text": "optional"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "hemorrhage"
+      },
+      {
+       "id": "b2",
+       "text": "infection"
+      },
+      {
+       "id": "b3",
+       "text": "a blood clot in the leg"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "slot",
+   "max_points": 2,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "A CT scan without contrast is typically the first test for a suspected stroke. It is done to determine if a hemorrhagic stroke is occurring.",
+   "rationale_by_option": {
+    "a1": "Correct. A CT scan without contrast is typically the first diagnostic test performed.",
+    "a2": "The CT scan is done first, not last.",
+    "a3": "The CT scan is a key first test, not optional.",
+    "b1": "Correct. The CT scan is done to determine if a hemorrhagic stroke is occurring.",
+    "b2": "The CT scan is not done to look for infection.",
+    "b3": "A leg clot is not what the head CT checks for."
+   },
+   "teaching_point": "Suspected stroke: noncontrast CT first, to look for bleeding.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BE FAST warning signs; call 911; timing of IV alteplase; CT without contrast as the first test, to check for hemorrhage; focused neurological assessments and the NIH Stroke Scale; assess swallowing and aspiration precautions with supervised eating; quiet environment with the head of the bed raised; bed rails to prevent falls",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-085-3",
+   "exam": "RN",
+   "case_id": "RN-CS-085",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute stroke in the emergency department",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0915. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "It is a priority to confirm {s1} because {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "when the symptoms began"
+      },
+      {
+       "id": "a2",
+       "text": "the client's eyeglass prescription"
+      },
+      {
+       "id": "a3",
+       "text": "what the client ate for breakfast"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "treatment with IV alteplase depends on the time since onset"
+      },
+      {
+       "id": "b2",
+       "text": "vision changes always come from glasses"
+      },
+      {
+       "id": "b3",
+       "text": "stroke care does not depend on timing"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Stroke care depends on timing: time is brain. IV alteplase is recommended only within a time window after stroke onset, so the time the symptoms began is a priority.",
+   "rationale_by_option": {
+    "a1": "Correct. Stroke treatment depends on timing, so the time symptoms began is key.",
+    "a2": "The glasses prescription does not guide emergency stroke treatment.",
+    "a3": "Breakfast details matter only for when the client was last normal.",
+    "b1": "Correct. IV alteplase is given within a time window after stroke onset.",
+    "b2": "A sudden vision change is a stroke warning sign.",
+    "b3": "Stroke care depends on timing: time is brain."
+   },
+   "teaching_point": "Time is brain: find out when symptoms started.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BE FAST warning signs; call 911; timing of IV alteplase; CT without contrast as the first test, to check for hemorrhage; focused neurological assessments and the NIH Stroke Scale; assess swallowing and aspiration precautions with supervised eating; quiet environment with the head of the bed raised; bed rails to prevent falls",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-085-4",
+   "exam": "RN",
+   "case_id": "RN-CS-085",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute stroke in the emergency department",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0945. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Perform focused neurological assessments"
+     },
+     {
+      "id": "r2",
+      "text": "Assess the client's ability to swallow"
+     },
+     {
+      "id": "r3",
+      "text": "Use aspiration precautions"
+     },
+     {
+      "id": "r4",
+      "text": "Raise the bed rails to prevent falls"
+     },
+     {
+      "id": "r5",
+      "text": "Let the family keep offering sips of water"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Stroke nursing care includes focused neurological assessments, assessing swallowing, aspiration precautions for dysphagia and fall prevention.",
+   "rationale_by_option": {
+    "r1": "Indicated. Focused neurological assessments are part of stroke care.",
+    "r2": "Indicated. The nurse assesses and monitors the ability to swallow.",
+    "r3": "Indicated. Aspiration precautions are used for dysphagia.",
+    "r4": "Indicated. Bed rails are raised to prevent falls.",
+    "r5": "Contraindicated. Coughing when drinking points to trouble swallowing, so aspiration precautions are used."
+   },
+   "teaching_point": "Neuro checks, swallow check, aspiration precautions, fall safety.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BE FAST warning signs; call 911; timing of IV alteplase; CT without contrast as the first test, to check for hemorrhage; focused neurological assessments and the NIH Stroke Scale; assess swallowing and aspiration precautions with supervised eating; quiet environment with the head of the bed raised; bed rails to prevent falls",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-085-5",
+   "exam": "RN",
+   "case_id": "RN-CS-085",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute stroke in the emergency department",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "Which actions should the nurse take while the client waits for the treatment decision?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Keep the client from eating or drinking until swallowing is assessed."
+     },
+     {
+      "id": "o2",
+      "text": "Assess the client with the NIH Stroke Scale as prescribed."
+     },
+     {
+      "id": "o3",
+      "text": "Keep the room quiet with the head of the bed raised as prescribed."
+     },
+     {
+      "id": "o4",
+      "text": "Monitor vital signs and check the pupils."
+     },
+     {
+      "id": "o5",
+      "text": "Help the client walk to the bathroom alone."
+     },
+     {
+      "id": "o6",
+      "text": "Turn on bright lights and the television to keep the client alert."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o3",
+     "o4"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "While stroke treatment is decided, the nurse provides a quiet room with the head of the bed raised, monitors vital signs and pupils, uses the NIH Stroke Scale, assesses swallowing and prevents falls.",
+   "rationale_by_option": {
+    "o1": "Correct. The ability to swallow is assessed, and aspiration precautions are used for dysphagia.",
+    "o2": "Correct. The NIH Stroke Scale is a standardized tool to assess stroke.",
+    "o3": "Correct. A quiet environment with the head of the bed raised is provided.",
+    "o4": "Correct. Vital signs and pupils are monitored.",
+    "o5": "The client is unsteady, and falls are prevented.",
+    "o6": "A quiet environment is provided."
+   },
+   "teaching_point": "Quiet room, neuro checks, NIHSS, swallow safety, fall safety.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BE FAST warning signs; call 911; timing of IV alteplase; CT without contrast as the first test, to check for hemorrhage; focused neurological assessments and the NIH Stroke Scale; assess swallowing and aspiration precautions with supervised eating; quiet environment with the head of the bed raised; bed rails to prevent falls",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-085-6",
+   "exam": "RN",
+   "case_id": "RN-CS-085",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Acute stroke in the emergency department",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 1300. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Speech clearer"
+     },
+     {
+      "id": "r2",
+      "text": "Arm drift less"
+     },
+     {
+      "id": "r3",
+      "text": "Harder to wake"
+     },
+     {
+      "id": "r4",
+      "text": "Confused about where they are"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c2",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Clearer speech and less arm drift are improvements. A new drop in level of consciousness and new confusion are changes found on focused neurological assessment and need a prompt report.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Abnormal speech was a stroke sign.",
+    "r2": "Shows improvement. Arm drift was a stroke sign.",
+    "r3": "Needs follow-up. A drop in level of consciousness is a change in neurological status that is reported.",
+    "r4": "Needs follow-up. New confusion is a change in neurological status that is reported."
+   },
+   "teaching_point": "A new drop in alertness needs a report right away.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.9 Cerebrovascular Accident",
+     "detail": "BE FAST warning signs; call 911; timing of IV alteplase; CT without contrast as the first test, to check for hemorrhage; focused neurological assessments and the NIH Stroke Scale; assess swallowing and aspiration precautions with supervised eating; quiet environment with the head of the bed raised; bed rails to prevent falls",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-086-1",
+   "exam": "RN",
+   "case_id": "RN-CS-086",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Increased intracranial pressure after a head injury",
+   "subtopic": "recognize cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 2000. Highlight the findings that are signs of increased intracranial pressure.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Record at 2000:"
+     },
+     {
+      "id": "h1",
+      "text": "Harder to arouse than at 1600."
+     },
+     {
+      "id": "h2",
+      "text": "Right pupil larger and slow to react."
+     },
+     {
+      "id": "h3",
+      "text": "Breathing irregular."
+     },
+     {
+      "id": "h4",
+      "text": "Pulse pressure wider than at 1600."
+     },
+     {
+      "id": "h5",
+      "text": "Pulse slower than at 1600."
+     },
+     {
+      "id": "h6",
+      "text": "Sutured scalp laceration clean."
+     },
+     {
+      "id": "h7",
+      "text": "Moves all limbs."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Signs of increased intracranial pressure include altered mental status and level of consciousness, pupillary changes and Cushing's triad: widened pulse pressure, bradycardia and irregular breathing.",
+   "rationale_by_option": {
+    "h1": "Correct. Altered level of consciousness is a sign of increased ICP.",
+    "h2": "Correct. Pupillary changes are a sign of increased ICP.",
+    "h3": "Correct. Irregular breathing is part of Cushing's triad.",
+    "h4": "Correct. Widened pulse pressure is part of Cushing's triad.",
+    "h5": "Correct. Bradycardia is part of Cushing's triad.",
+    "h6": "A clean laceration is an expected finding.",
+    "h7": "Moving all limbs is a reassuring finding."
+   },
+   "teaching_point": "Increased ICP: falling LOC, pupil changes, Cushing's triad.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Signs of increased intracranial pressure (altered mental status and level of consciousness, pupillary changes, Cushing's triad of widened pulse pressure, bradycardia and irregular breathing); elevate the head of the bed; avoid Valsalva maneuvers with stool softeners; prevent fever; seizure precautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-086-2",
+   "exam": "RN",
+   "case_id": "RN-CS-086",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Increased intracranial pressure after a head injury",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is part of Cushing's triad or another sign of increased intracranial pressure.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Widened pulse pressure"
+     },
+     {
+      "id": "r2",
+      "text": "Bradycardia"
+     },
+     {
+      "id": "r3",
+      "text": "Irregular breathing"
+     },
+     {
+      "id": "r4",
+      "text": "Pupillary changes"
+     },
+     {
+      "id": "r5",
+      "text": "Decreased level of consciousness"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Part of Cushing's triad"
+     },
+     {
+      "id": "c2",
+      "text": "Other sign of increased ICP"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Cushing's triad is widened pulse pressure, bradycardia and irregular breathing. Other signs of increased ICP include altered level of consciousness and pupillary changes.",
+   "rationale_by_option": {
+    "r1": "Part of Cushing's triad: widened pulse pressure.",
+    "r2": "Part of Cushing's triad: bradycardia.",
+    "r3": "Part of Cushing's triad: irregular breathing patterns.",
+    "r4": "Other sign of increased ICP: pupillary changes are another manifestation.",
+    "r5": "Other sign of increased ICP: altered mental status and level of consciousness are other manifestations."
+   },
+   "teaching_point": "Cushing's triad: wide pulse pressure, slow pulse, irregular breathing.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Signs of increased intracranial pressure (altered mental status and level of consciousness, pupillary changes, Cushing's triad of widened pulse pressure, bradycardia and irregular breathing); elevate the head of the bed; avoid Valsalva maneuvers with stool softeners; prevent fever; seizure precautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-086-3",
+   "exam": "RN",
+   "case_id": "RN-CS-086",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Increased intracranial pressure after a head injury",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 2000. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client's findings point to {s1}, as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "rising intracranial pressure"
+      },
+      {
+       "id": "a2",
+       "text": "a wound infection"
+      },
+      {
+       "id": "a3",
+       "text": "dehydration"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "a widened pulse pressure with bradycardia and irregular breathing"
+      },
+      {
+       "id": "b2",
+       "text": "the clean scalp laceration"
+      },
+      {
+       "id": "b3",
+       "text": "movement of all limbs"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Cushing's triad (widened pulse pressure, bradycardia and irregular breathing), with a falling level of consciousness and pupil changes, points to increased intracranial pressure.",
+   "rationale_by_option": {
+    "a1": "Correct. Cushing's triad with a falling level of consciousness and pupil changes points to rising ICP.",
+    "a2": "The laceration is clean.",
+    "a3": "Nothing in the record points to dehydration.",
+    "b1": "Correct. These three findings make up Cushing's triad.",
+    "b2": "A clean laceration is expected.",
+    "b3": "Moving all limbs is reassuring, not a sign of rising ICP."
+   },
+   "teaching_point": "Cushing's triad means ICP is rising.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Signs of increased intracranial pressure (altered mental status and level of consciousness, pupillary changes, Cushing's triad of widened pulse pressure, bradycardia and irregular breathing); elevate the head of the bed; avoid Valsalva maneuvers with stool softeners; prevent fever; seizure precautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-086-4",
+   "exam": "RN",
+   "case_id": "RN-CS-086",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Increased intracranial pressure after a head injury",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 2015. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Keep the head of the bed elevated as prescribed"
+     },
+     {
+      "id": "r2",
+      "text": "Give the stool softener as prescribed"
+     },
+     {
+      "id": "r3",
+      "text": "Use measures to prevent fever"
+     },
+     {
+      "id": "r4",
+      "text": "Use seizure precautions"
+     },
+     {
+      "id": "r5",
+      "text": "Lay the client flat for comfort"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Care for increased ICP includes elevating the head of the bed, avoiding Valsalva maneuvers with stool softeners, preventing fever and using seizure precautions.",
+   "rationale_by_option": {
+    "r1": "Indicated. The head of the bed is elevated.",
+    "r2": "Indicated. Stool softeners help avoid straining, a Valsalva maneuver.",
+    "r3": "Indicated. Measures to prevent fever are used.",
+    "r4": "Indicated. Seizure precautions are used.",
+    "r5": "Contraindicated. The head of the bed is kept elevated."
+   },
+   "teaching_point": "Head up, no straining, no fever, seizure precautions.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Signs of increased intracranial pressure (altered mental status and level of consciousness, pupillary changes, Cushing's triad of widened pulse pressure, bradycardia and irregular breathing); elevate the head of the bed; avoid Valsalva maneuvers with stool softeners; prevent fever; seizure precautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-086-5",
+   "exam": "RN",
+   "case_id": "RN-CS-086",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Increased intracranial pressure after a head injury",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes on day 2. Which action should the nurse take?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Hold the stool softener until day 4."
+     },
+     {
+      "id": "o2",
+      "text": "Give the stool softener as prescribed."
+     },
+     {
+      "id": "o3",
+      "text": "Encourage the client to bear down hard."
+     },
+     {
+      "id": "o4",
+      "text": "Lower the head of the bed to flat."
+     }
+    ]
+   },
+   "key": {
+    "correct": "o2"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Valsalva maneuvers are avoided with increased ICP. Stool softeners or laxatives help the client avoid straining.",
+   "rationale_by_option": {
+    "o1": "Straining is avoided now, so the softener is not held.",
+    "o2": "Correct. Stool softeners help the client avoid straining, a Valsalva maneuver that is avoided with increased ICP.",
+    "o3": "Bearing down is a Valsalva maneuver, which is avoided.",
+    "o4": "The head of the bed is kept elevated."
+   },
+   "teaching_point": "Increased ICP: prevent straining with a stool softener.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Signs of increased intracranial pressure (altered mental status and level of consciousness, pupillary changes, Cushing's triad of widened pulse pressure, bradycardia and irregular breathing); elevate the head of the bed; avoid Valsalva maneuvers with stool softeners; prevent fever; seizure precautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-086-6",
+   "exam": "RN",
+   "case_id": "RN-CS-086",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Increased intracranial pressure after a head injury",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes on day 3. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Follows commands"
+     },
+     {
+      "id": "r2",
+      "text": "Pupils equal and reactive"
+     },
+     {
+      "id": "r3",
+      "text": "Breathing regular"
+     },
+     {
+      "id": "r4",
+      "text": "Harder to wake again, with a slowing pulse"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Following commands, equal pupils and regular breathing show improvement. A new drop in level of consciousness with a slowing pulse are signs of increased ICP and need a prompt report.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Altered level of consciousness was a sign of increased ICP.",
+    "r2": "Shows improvement. Pupillary changes were a sign of increased ICP.",
+    "r3": "Shows improvement. Irregular breathing was part of Cushing's triad.",
+    "r4": "Needs follow-up. A falling level of consciousness and bradycardia are signs of increased ICP."
+   },
+   "teaching_point": "A falling LOC with a slowing pulse needs a report now.",
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.1 Intracranial Pressure Changes",
+     "detail": "Signs of increased intracranial pressure (altered mental status and level of consciousness, pupillary changes, Cushing's triad of widened pulse pressure, bradycardia and irregular breathing); elevate the head of the bed; avoid Valsalva maneuvers with stool softeners; prevent fever; seizure precautions",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-087-1",
+   "exam": "RN",
+   "case_id": "RN-CS-087",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest trauma with a chest tube",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0800. Highlight the findings that need follow-up.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0800:"
+     },
+     {
+      "id": "h1",
+      "text": "Fluid level in the water seal chamber rises and falls with breathing."
+     },
+     {
+      "id": "h2",
+      "text": "Continuous bubbling in the water seal chamber."
+     },
+     {
+      "id": "h3",
+      "text": "Drainage cloudy."
+     },
+     {
+      "id": "h4",
+      "text": "Drainage system hanging below the chest."
+     },
+     {
+      "id": "h5",
+      "text": "Dressing dry."
+     },
+     {
+      "id": "h6",
+      "text": "Chest tube placed for a hemothorax."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h2",
+     "h3"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 2,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Tidaling in the water seal chamber is expected. Continuous bubbling in the water seal chamber may indicate a leak, and cloudy drainage can be a sign of infection.",
+   "rationale_by_option": {
+    "h1": "Tidaling in the water seal chamber is expected.",
+    "h2": "Correct. Continuous bubbling in the water seal chamber may indicate a leak.",
+    "h3": "Correct. Cloudy drainage can be a sign of infection.",
+    "h4": "Keeping the system below the chest is expected and prevents backflow.",
+    "h5": "A dry dressing is an expected finding.",
+    "h6": "The reason for the tube is history, not a finding to follow up."
+   },
+   "teaching_point": "Tidaling is expected; continuous bubbling and cloudy drainage are not.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Chippewa Valley Technical College; the page shows no date), section 6.3 Nursing Responsibilities for Clients With Chest Tube Drainage Systems",
+     "detail": "Tidaling in the water seal chamber is expected; continuous bubbling may mean a leak; cloudy drainage may mean infection; keep the system below the chest; routine clamping is not recommended because of the risk of tension pneumothorax; tachycardia and hypotension may mean tension pneumothorax; sterile water or saline at the bedside for a temporary water seal",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-087-2",
+   "exam": "RN",
+   "case_id": "RN-CS-087",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "RRP",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest trauma with a chest tube",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it is expected or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Tidaling in the water seal chamber"
+     },
+     {
+      "id": "r2",
+      "text": "Continuous bubbling in the water seal chamber"
+     },
+     {
+      "id": "r3",
+      "text": "Cloudy drainage"
+     },
+     {
+      "id": "r4",
+      "text": "Drainage system kept below the chest"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Expected"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c2",
+     "r4": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Tidaling in the water seal chamber and a system kept below the chest are expected. Continuous bubbling may mean an air leak, and cloudy drainage may mean infection.",
+   "rationale_by_option": {
+    "r1": "Expected: tidaling should be seen in the water seal chamber.",
+    "r2": "Needs follow-up: continuous bubbling in the water seal chamber may indicate a leak.",
+    "r3": "Needs follow-up: cloudy drainage can be a sign of infection and is reported.",
+    "r4": "Expected: the system is kept below the chest to prevent backflow."
+   },
+   "teaching_point": "Bubbling all the time means look for a leak.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Chippewa Valley Technical College; the page shows no date), section 6.3 Nursing Responsibilities for Clients With Chest Tube Drainage Systems",
+     "detail": "Tidaling in the water seal chamber is expected; continuous bubbling may mean a leak; cloudy drainage may mean infection; keep the system below the chest; routine clamping is not recommended because of the risk of tension pneumothorax; tachycardia and hypotension may mean tension pneumothorax; sterile water or saline at the bedside for a temporary water seal",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-087-3",
+   "exam": "RN",
+   "case_id": "RN-CS-087",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest trauma with a chest tube",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 1000. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "text": "The client is most likely developing {s1}, as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "a tension pneumothorax"
+      },
+      {
+       "id": "a2",
+       "text": "a wound infection"
+      },
+      {
+       "id": "a3",
+       "text": "fluid volume overload"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "tachycardia and hypotension after the tube was clamped"
+      },
+      {
+       "id": "b2",
+       "text": "the dry dressing"
+      },
+      {
+       "id": "b3",
+       "text": "the cloudy drainage at 0800"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "If the client develops tachycardia or hypotension, a tension pneumothorax could be occurring. Routine clamping of a chest tube is not recommended because of the risk of a tension pneumothorax.",
+   "rationale_by_option": {
+    "a1": "Correct. Tachycardia and hypotension may mean a tension pneumothorax, and clamping carries that risk.",
+    "a2": "Infection does not explain the sudden low blood pressure after clamping.",
+    "a3": "Nothing in the record points to fluid overload.",
+    "b1": "Correct. Tachycardia and hypotension may mean a tension pneumothorax is occurring.",
+    "b2": "A dry dressing is expected.",
+    "b3": "Cloudy drainage points to infection, not the sudden change."
+   },
+   "teaching_point": "Clamped tube plus fast pulse and low BP: think tension pneumothorax.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Chippewa Valley Technical College; the page shows no date), section 6.3 Nursing Responsibilities for Clients With Chest Tube Drainage Systems",
+     "detail": "Tidaling in the water seal chamber is expected; continuous bubbling may mean a leak; cloudy drainage may mean infection; keep the system below the chest; routine clamping is not recommended because of the risk of tension pneumothorax; tachycardia and hypotension may mean tension pneumothorax; sterile water or saline at the bedside for a temporary water seal",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-087-4",
+   "exam": "RN",
+   "case_id": "RN-CS-087",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "SIPC",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest trauma with a chest tube",
+   "subtopic": "generate solutions",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each action in the chest tube plan of care, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Keep the drainage system below the chest"
+     },
+     {
+      "id": "r2",
+      "text": "Clamp the tube routinely during transport"
+     },
+     {
+      "id": "r3",
+      "text": "Check connections and the insertion site for a leak"
+     },
+     {
+      "id": "r4",
+      "text": "Report the cloudy drainage"
+     },
+     {
+      "id": "r5",
+      "text": "Keep sterile water or saline at the bedside"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c2",
+     "r3": "c1",
+     "r4": "c1",
+     "r5": "c1"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Chest tube care includes keeping the system below the chest, checking for leaks when bubbling is continuous, reporting cloudy drainage, keeping sterile water or saline at the bedside and avoiding routine clamping.",
+   "rationale_by_option": {
+    "r1": "Indicated. The system is kept below the chest to prevent backflow into the chest.",
+    "r2": "Contraindicated. Routine clamping is not recommended because of the risk of a tension pneumothorax.",
+    "r3": "Indicated. With continuous bubbling, the nurse checks connections and the insertion site.",
+    "r4": "Indicated. Cloudy drainage can be a sign of infection and is reported.",
+    "r5": "Indicated. Sterile water or saline is kept to make a temporary water seal if the tubing disconnects."
+   },
+   "teaching_point": "Below the chest, check leaks, report cloudy drainage, no routine clamping.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Chippewa Valley Technical College; the page shows no date), section 6.3 Nursing Responsibilities for Clients With Chest Tube Drainage Systems",
+     "detail": "Tidaling in the water seal chamber is expected; continuous bubbling may mean a leak; cloudy drainage may mean infection; keep the system below the chest; routine clamping is not recommended because of the risk of tension pneumothorax; tachycardia and hypotension may mean tension pneumothorax; sterile water or saline at the bedside for a temporary water seal",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-087-5",
+   "exam": "RN",
+   "case_id": "RN-CS-087",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Chest trauma with a chest tube",
+   "subtopic": "take action",
+   "difficulty": 4,
+   "bloom_level": "apply",
+   "item_type": "sata",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 1000. Which actions should the nurse take?",
+   "instructions": "Select all that apply.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "Notify the primary health care provider immediately."
+     },
+     {
+      "id": "o2",
+      "text": "Assess for decreased lung sounds and tracheal deviation."
+     },
+     {
+      "id": "o3",
+      "text": "Keep the tube clamped until the provider arrives."
+     },
+     {
+      "id": "o4",
+      "text": "Remove the clamp as soon as it is found."
+     },
+     {
+      "id": "o5",
+      "text": "Raise the drainage system above the chest."
+     },
+     {
+      "id": "o6",
+      "text": "Call for emergency help for the low oxygen saturation."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "o1",
+     "o2",
+     "o4",
+     "o6"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 4,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Tachycardia and hypotension after clamping may mean a tension pneumothorax. The nurse removes the clamp, notifies the primary health care provider immediately, gets emergency help for sudden dyspnea or low oxygen saturation and assesses lung sounds and the trachea.",
+   "rationale_by_option": {
+    "o1": "Correct. Tachycardia and hypotension may mean a tension pneumothorax, which needs prompt action.",
+    "o2": "Correct. Decreased or absent lung sounds and tracheal deviation need immediate notification or emergency help.",
+    "o3": "Clamping carries the risk of a tension pneumothorax.",
+    "o4": "Correct. Routine clamping carries a risk of tension pneumothorax, and the clamp was not part of the plan.",
+    "o5": "The system is kept below the chest to prevent backflow.",
+    "o6": "Correct. Emergency assistance is obtained for sudden dyspnea or an oxygen saturation less than 90%."
+   },
+   "teaching_point": "Unclamp, notify, get help, check lung sounds.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Chippewa Valley Technical College; the page shows no date), section 6.3 Nursing Responsibilities for Clients With Chest Tube Drainage Systems",
+     "detail": "Tidaling in the water seal chamber is expected; continuous bubbling may mean a leak; cloudy drainage may mean infection; keep the system below the chest; routine clamping is not recommended because of the risk of tension pneumothorax; tachycardia and hypotension may mean tension pneumothorax; sterile water or saline at the bedside for a temporary water seal",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "90%",
+     "refs": [
+      0
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-087-6",
+   "exam": "RN",
+   "case_id": "RN-CS-087",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PA",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Chest trauma with a chest tube",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 1030. For each finding, specify whether it shows improvement or needs follow-up.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 3
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 3
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Tidaling in the water seal chamber again"
+     },
+     {
+      "id": "r2",
+      "text": "Breathing easier"
+     },
+     {
+      "id": "r3",
+      "text": "Breath sounds heard on the left"
+     },
+     {
+      "id": "r4",
+      "text": "Bubbling in the water seal chamber continues"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows improvement"
+     },
+     {
+      "id": "c2",
+      "text": "Needs follow-up"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Tidaling, easier breathing and breath sounds on the left show improvement. Continuous bubbling still points to a possible leak that needs follow-up.",
+   "rationale_by_option": {
+    "r1": "Shows improvement. Tidaling should be seen in the water seal chamber.",
+    "r2": "Shows improvement. Worsening dyspnea has eased.",
+    "r3": "Shows improvement. Absent breath sounds would call for prompt action, and they are present.",
+    "r4": "Needs follow-up. Continuous bubbling may indicate a leak, so the nurse checks connections and reports it if it cannot be fixed."
+   },
+   "teaching_point": "Tidaling back and breathing easier; the leak still needs follow-up.",
+   "references": [
+    {
+     "source": "Open RN, Nursing Advanced Skills (Chippewa Valley Technical College; the page shows no date), section 6.3 Nursing Responsibilities for Clients With Chest Tube Drainage Systems",
+     "detail": "Tidaling in the water seal chamber is expected; continuous bubbling may mean a leak; cloudy drainage may mean infection; keep the system below the chest; routine clamping is not recommended because of the risk of tension pneumothorax; tachycardia and hypotension may mean tension pneumothorax; sterile water or saline at the bedside for a temporary water seal",
+     "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-088-1",
+   "exam": "RN",
+   "case_id": "RN-CS-088",
+   "case_step": 1,
+   "ncjmm_function": "recognize_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute coronary syndrome in a client taking tadalafil",
+   "subtopic": "recognize cues",
+   "difficulty": 2,
+   "bloom_level": "analyze",
+   "item_type": "highlight_text",
+   "is_trend": false,
+   "stem": "The nurse reviews the Nurses' Notes at 0630. Highlight the findings that are symptoms of a myocardial infarction.",
+   "instructions": "Click to highlight the findings.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "segments": [
+     {
+      "text": "Nurses' Notes, 0630:"
+     },
+     {
+      "id": "h1",
+      "text": "Feels like something heavy sitting on the chest."
+     },
+     {
+      "id": "h2",
+      "text": "Pain spreads to the jaw."
+     },
+     {
+      "id": "h3",
+      "text": "Short of breath."
+     },
+     {
+      "id": "h4",
+      "text": "Cold sweat."
+     },
+     {
+      "id": "h5",
+      "text": "Nauseated."
+     },
+     {
+      "id": "h6",
+      "text": "Arrived by car."
+     },
+     {
+      "id": "h7",
+      "text": "Lives with a spouse."
+     }
+    ]
+   },
+   "key": {
+    "correct": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5"
+    ]
+   },
+   "scoring_model": "plus_minus",
+   "scoring_unit": "item",
+   "max_points": 5,
+   "ui_constraints": {
+    "min_select": 1
+   },
+   "rationale_overall": "Symptoms of myocardial infarction include chest pain often described as heaviness or pressure, pain in the jaw, arms or shoulder, shortness of breath, a cold sweat and nausea.",
+   "rationale_by_option": {
+    "h1": "Correct. Angina is often described as heaviness or the feeling of something sitting on the chest.",
+    "h2": "Correct. Jaw pain is a symptom of MI.",
+    "h3": "Correct. Shortness of breath is a symptom of MI.",
+    "h4": "Correct. Diaphoresis, often described as a cold sweat, is a symptom of MI.",
+    "h5": "Correct. Nausea is a symptom of MI.",
+    "h6": "How the client arrived is not a symptom.",
+    "h7": "Who the client lives with is not a symptom."
+   },
+   "teaching_point": "MI: chest pressure, jaw pain, shortness of breath, cold sweat, nausea.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-088-2",
+   "exam": "RN",
+   "case_id": "RN-CS-088",
+   "case_step": 2,
+   "ncjmm_function": "analyze_cues",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute coronary syndrome in a client taking tadalafil",
+   "subtopic": "analyze cues",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "For each finding, specify whether it can be a symptom of myocardial infarction.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Fatigue and indigestion-type symptoms in a woman"
+     },
+     {
+      "id": "r2",
+      "text": "Pain in the arm or shoulder"
+     },
+     {
+      "id": "r3",
+      "text": "Lightheadedness"
+     },
+     {
+      "id": "r4",
+      "text": "Pain only at an IV site"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Can be a symptom of MI"
+     },
+     {
+      "id": "c2",
+      "text": "Not a symptom of MI"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "MI symptoms include chest pressure, shortness of breath, a cold sweat, nausea, weakness, lightheadedness and pain in the jaw, arms or shoulder. Women may only have fatigue and indigestion-type symptoms.",
+   "rationale_by_option": {
+    "r1": "Can be a symptom of MI: women may only have fatigue and indigestion-type symptoms.",
+    "r2": "Can be a symptom of MI: pain or discomfort in the jaw, arms or shoulder can occur.",
+    "r3": "Can be a symptom of MI: lightheadedness is listed among MI symptoms.",
+    "r4": "Not a symptom of MI: pain only at an IV site is local."
+   },
+   "teaching_point": "MI can look like fatigue and indigestion, especially in women.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-088-3",
+   "exam": "RN",
+   "case_id": "RN-CS-088",
+   "case_step": 3,
+   "ncjmm_function": "prioritize_hypotheses",
+   "client_need": "PA",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute coronary syndrome in a client taking tadalafil",
+   "subtopic": "prioritize hypotheses",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "dropdown_rationale",
+   "is_trend": false,
+   "stem": "The nurse reviews the record at 0630. Complete the sentence.",
+   "instructions": "Choose the option that best completes each blank.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "text": "The client is at highest risk for {s1} as shown by {s2}.",
+    "slots": {
+     "s1": [
+      {
+       "id": "a1",
+       "text": "myocardial infarction"
+      },
+      {
+       "id": "a2",
+       "text": "a muscle strain from shoveling"
+      },
+      {
+       "id": "a3",
+       "text": "a panic attack"
+      }
+     ],
+     "s2": [
+      {
+       "id": "b1",
+       "text": "chest pressure with a cold sweat and shortness of breath"
+      },
+      {
+       "id": "b2",
+       "text": "living with a spouse"
+      },
+      {
+       "id": "b3",
+       "text": "arriving by car"
+      }
+     ]
+    }
+   },
+   "key": {
+    "correct": {
+     "s1": "a1",
+     "s2": "b1"
+    },
+    "pairs": [
+     [
+      "s1",
+      "s2"
+     ]
+    ]
+   },
+   "scoring_model": "rationale",
+   "scoring_unit": "pair",
+   "max_points": 1,
+   "ui_constraints": {
+    "fill_all": true
+   },
+   "rationale_overall": "Chest pressure that spreads to the jaw, with shortness of breath, a cold sweat and nausea, are symptoms of myocardial infarction.",
+   "rationale_by_option": {
+    "a1": "Correct. Chest pressure with a cold sweat, shortness of breath and nausea are symptoms of MI.",
+    "a2": "A strain does not explain the cold sweat, nausea and shortness of breath.",
+    "a3": "These findings are symptoms of MI and are treated as cardiac until proven otherwise.",
+    "b1": "Correct. These are symptoms of MI.",
+    "b2": "Living arrangements are not a symptom.",
+    "b3": "How the client arrived is not a symptom."
+   },
+   "teaching_point": "Chest pressure plus cold sweat and dyspnea: treat as MI.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "item_id": "RN-CS-088-4",
+   "exam": "RN",
+   "case_id": "RN-CS-088",
+   "case_step": 4,
+   "ncjmm_function": "generate_solutions",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute coronary syndrome in a client taking tadalafil",
+   "subtopic": "generate solutions",
+   "difficulty": 4,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "The nurse reviews the Orders at 0635. For each action, specify whether it is indicated or contraindicated.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1
+    },
+    {
+     "tab": "Orders",
+     "version": 1
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "Obtain the stat ECG"
+     },
+     {
+      "id": "r2",
+      "text": "Give aspirin as prescribed"
+     },
+     {
+      "id": "r3",
+      "text": "Give oxygen per agency protocol"
+     },
+     {
+      "id": "r4",
+      "text": "Give sublingual nitroglycerin now"
+     },
+     {
+      "id": "r5",
+      "text": "Give morphine as the first-line treatment for the pain"
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Indicated"
+     },
+     {
+      "id": "c2",
+      "text": "Contraindicated"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2",
+     "r5": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 5,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Emergency care for suspected MI includes a stat ECG, aspirin and oxygen per protocol. Nitroglycerin is contraindicated with PDE-5 inhibitors such as tadalafil, and morphine is no longer first-line.",
+   "rationale_by_option": {
+    "r1": "Indicated. A stat ECG is obtained.",
+    "r2": "Indicated. Aspirin reduces the chance of clot formation.",
+    "r3": "Indicated. Oxygen is given based on oxygen saturation or agency protocol.",
+    "r4": "Contraindicated. Nitroglycerin is not used in clients taking PDE-5 inhibitors such as tadalafil.",
+    "r5": "Contraindicated. Morphine is no longer considered first-line treatment because of a higher risk of death and adverse outcomes."
+   },
+   "teaching_point": "ECG, aspirin, oxygen; no nitroglycerin after tadalafil.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    },
+    {
+     "source": "DailyMed, nitroglycerin sublingual tablets label (Glenmark Pharmaceuticals, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "One tablet under the tongue at the first sign of an attack, repeated every 5 minutes; no more than three tablets in 15 minutes; seek prompt medical attention if pain persists after three tablets; contraindicated with PDE-5 inhibitors; sit down when taking it",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:nitroglycerin"
+   ]
+  },
+  {
+   "item_id": "RN-CS-088-5",
+   "exam": "RN",
+   "case_id": "RN-CS-088",
+   "case_step": 5,
+   "ncjmm_function": "take_action",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Clinical Judgment"
+   ],
+   "topic": "Acute coronary syndrome in a client taking tadalafil",
+   "subtopic": "take action",
+   "difficulty": 3,
+   "bloom_level": "apply",
+   "item_type": "mc",
+   "is_trend": false,
+   "stem": "The client asks the nurse for a nitroglycerin tablet. Which response by the nurse is best?",
+   "instructions": "",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "options": [
+     {
+      "id": "o1",
+      "text": "'It's unsafe with tadalafil; I'm alerting your care team.'"
+     },
+     {
+      "id": "o2",
+      "text": "'Take a tablet now, and we will check your pain soon.'"
+     },
+     {
+      "id": "o3",
+      "text": "'Take a tablet now while you stand up and walk with me.'"
+     },
+     {
+      "id": "o4",
+      "text": "'You can take it if you wait until the tadalafil wears off.'"
+     }
+    ]
+   },
+   "key": {
+    "correct": "o1"
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "item",
+   "max_points": 1,
+   "ui_constraints": {
+    "select": 1
+   },
+   "rationale_overall": "Nitroglycerin is contraindicated in clients taking PDE-5 inhibitors such as tadalafil. The nurse withholds it and keeps the primary health care provider informed.",
+   "rationale_by_option": {
+    "o1": "Correct. Nitroglycerin is contraindicated with PDE-5 inhibitors such as tadalafil, and the primary health care provider is told.",
+    "o2": "Nitroglycerin is contraindicated after tadalafil.",
+    "o3": "Nitroglycerin is contraindicated after tadalafil, and it is taken seated.",
+    "o4": "The label lists PDE-5 inhibitors as a contraindication and gives no waiting rule."
+   },
+   "teaching_point": "No nitroglycerin with tadalafil.",
+   "references": [
+    {
+     "source": "DailyMed, nitroglycerin sublingual tablets label (Glenmark Pharmaceuticals, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "One tablet under the tongue at the first sign of an attack, repeated every 5 minutes; no more than three tablets in 15 minutes; seek prompt medical attention if pain persists after three tablets; contraindicated with PDE-5 inhibitors; sit down when taking it",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+    }
+   ],
+   "number_sources": [],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:nitroglycerin"
+   ]
+  },
+  {
+   "item_id": "RN-CS-088-6",
+   "exam": "RN",
+   "case_id": "RN-CS-088",
+   "case_step": 6,
+   "ncjmm_function": "evaluate_outcomes",
+   "client_need": "PPT",
+   "integrated_process": [
+    "Nursing Process"
+   ],
+   "topic": "Acute coronary syndrome in a client taking tadalafil",
+   "subtopic": "evaluate outcomes",
+   "difficulty": 3,
+   "bloom_level": "analyze",
+   "item_type": "matrix_mc",
+   "is_trend": false,
+   "stem": "Before discharge, the nurse teaches about nitroglycerin. For each client statement, specify whether it shows understanding or needs more teaching.",
+   "instructions": "For each row, select one.",
+   "exhibit_refs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 2
+    }
+   ],
+   "layout": {
+    "rows": [
+     {
+      "id": "r1",
+      "text": "I will sit down before I take a tablet."
+     },
+     {
+      "id": "r2",
+      "text": "I will take one tablet every five minutes, up to three tablets, and get help if the pain does not go away."
+     },
+     {
+      "id": "r3",
+      "text": "I will keep the tablets in their original container."
+     },
+     {
+      "id": "r4",
+      "text": "I can take nitroglycerin with my tadalafil if I need it."
+     }
+    ],
+    "columns": [
+     {
+      "id": "c1",
+      "text": "Shows understanding"
+     },
+     {
+      "id": "c2",
+      "text": "Needs more teaching"
+     }
+    ]
+   },
+   "key": {
+    "correct": {
+     "r1": "c1",
+     "r2": "c1",
+     "r3": "c1",
+     "r4": "c2"
+    }
+   },
+   "scoring_model": "zero_one",
+   "scoring_unit": "row",
+   "max_points": 4,
+   "ui_constraints": {
+    "one_per_row": true
+   },
+   "rationale_overall": "Nitroglycerin teaching: sit down, take one tablet every five minutes for up to three tablets, seek prompt medical attention if pain persists after three tablets, keep tablets in the original container and do not use it with PDE-5 inhibitors.",
+   "rationale_by_option": {
+    "r1": "Shows understanding. The client should sit down when taking sublingual nitroglycerin.",
+    "r2": "Shows understanding. The client takes one tablet every five minutes for a total of three tablets, and prompt medical attention is needed if the pain persists after three tablets.",
+    "r3": "Shows understanding. Tablets are stored in their original container and protected from light.",
+    "r4": "Needs more teaching. Nitroglycerin is not used with PDE-5 inhibitors such as tadalafil."
+   },
+   "teaching_point": "Sit, one tablet every five minutes, three at most, then get help.",
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 5.7 Coronary Artery Disease",
+     "detail": "Symptoms of myocardial infarction (pressure-like chest pain, shortness of breath, cold sweat, nausea, jaw, arm or shoulder pain; women may have only fatigue and indigestion-type symptoms); stat ECG; aspirin; nitroglycerin; oxygen per protocol; morphine no longer first-line; nitroglycerin teaching (one tablet every five minutes for a total of three doses, seated, original container)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-7-coronary-artery-disease/"
+    },
+    {
+     "source": "DailyMed, nitroglycerin sublingual tablets label (Glenmark Pharmaceuticals, repackaged by A-S Medication Solutions; revised 2/2026)",
+     "detail": "One tablet under the tongue at the first sign of an attack, repeated every 5 minutes; no more than three tablets in 15 minutes; seek prompt medical attention if pain persists after three tablets; contraindicated with PDE-5 inhibitors; sit down when taking it",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
+    }
+   ],
+   "number_sources": [
+    {
+     "value": "five minutes",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "one tablet",
+     "refs": [
+      0,
+      1
+     ]
+    },
+    {
+     "value": "three tablets",
+     "refs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:nitroglycerin"
+   ]
+  }
+ ]
+}
