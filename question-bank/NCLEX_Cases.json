@@ -6579,6 +6579,1287 @@
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
+  },
+  {
+   "case_id": "PN-CS-001",
+   "exam": "PN",
+   "title": "Low blood glucose in a long-term care resident",
+   "setting": "Long-term care facility",
+   "client_summary": "An 81-year-old resident with type 2 diabetes who takes insulin is found sweaty and confused midmorning.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1030",
+       "text": "Assistive personnel (AP) report that the resident ate only a few bites of breakfast. On check, the resident's skin is sweaty. Hands are shaky. Resident is confused about where they are and is irritable with staff. Lungs clear. No swelling in the ankles."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1030",
+          "136/80",
+          "104",
+          "20",
+          "97% room air",
+          "97.9 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Point-of-Care Testing",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Test",
+         "Result"
+        ],
+        "rows": [
+         [
+          "1035",
+          "Fingerstick glucose",
+          "54 mg/dL"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Hypoglycemia orders: if fingerstick glucose is below 70 mg/dL and the resident can swallow, give 15 g of fast-acting carbohydrate (for example, 4 ounces of juice) and recheck the glucose in 15 minutes. Repeat if still below 70 mg/dL. Notify the RN and the provider of each episode."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1030",
+       "text": "Assistive personnel (AP) report that the resident ate only a few bites of breakfast. On check, the resident's skin is sweaty. Hands are shaky. Resident is confused about where they are and is irritable with staff. Lungs clear. No swelling in the ankles."
+      },
+      {
+       "time": "1055",
+       "text": "Resident drank 4 ounces of juice at 1037. Alert and oriented. No longer shaky. Skin still sweaty. Resident says, 'I feel much better.'"
+      }
+     ]
+    },
+    {
+     "tab": "Point-of-Care Testing",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Test",
+         "Result"
+        ],
+        "rows": [
+         [
+          "1035",
+          "Fingerstick glucose",
+          "54 mg/dL"
+         ],
+         [
+          "1052",
+          "Fingerstick glucose",
+          "92 mg/dL"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-001-1",
+    "PN-CS-001-2",
+    "PN-CS-001-3",
+    "PN-CS-001-4",
+    "PN-CS-001-5",
+    "PN-CS-001-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 7.5 Diabetes Mellitus",
+     "detail": "Hypoglycemia (blood glucose below 70 mg/dL; confusion, hunger, shakiness, sweating, tachycardia, anxiety, irritability, dizziness, blurred vision); the 15-15 rule; glucagon when the client cannot swallow; daily foot inspection, shoes at all times, nail care; sick-day checks",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 19.2 Blood Glucose Monitoring",
+     "detail": "Timing of checks; cleaning and drying the site; first drop; glucometer calibration per agency policy; hypoglycemia signs and protocol",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/19-2-blood-glucose-monitoring/"
+    },
+    {
+     "source": "American Diabetes Association, 6. Glycemic Goals, Hypoglycemia, and Hyperglycemic Crises: Standards of Care in Diabetes-2026, Diabetes Care 49(Suppl 1):S132-S149 (published December 8, 2025)",
+     "detail": "Table 6.4 classification of hypoglycemia (level 1 below 70 mg/dL); recommendation 6.15 (glucose preferred for the conscious individual with glucose below 70 mg/dL; repeat after 15 minutes if hypoglycemia persists); hypoglycemia treatment text (15 g carbohydrate for most individuals); recommendation 6.16 (glucagon); hypoglycemia symptoms",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "ADA2026"
+   ]
+  },
+  {
+   "case_id": "PN-CS-002",
+   "exam": "PN",
+   "title": "Pressure injury in a long-term care resident",
+   "setting": "Long-term care facility",
+   "client_summary": "An 86-year-old resident who has been mostly in bed since a stroke has a red area on the sacrum.",
+   "client_need_tags": [
+    "BCC",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "AP reports a red area on the resident's sacrum. Skin over the sacrum is intact and red. The redness does not fade when pressed. Resident is incontinent of urine; the pad is wet. Resident cannot turn without help. Eats about half of each meal. Skin on the heels intact. Alert and answers questions. Lungs clear."
+      }
+     ]
+    },
+    {
+     "tab": "Skin Risk",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Date",
+         "Braden Scale total"
+        ],
+        "rows": [
+         [
+          "Admission",
+          "17"
+         ],
+         [
+          "Today",
+          "12"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0815",
+       "text": "Turn and reposition per facility schedule. Moisture barrier after each incontinence episode. Heels off the bed. Nutrition consult."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "AP reports a red area on the resident's sacrum. Skin over the sacrum is intact and red. The redness does not fade when pressed. Resident is incontinent of urine; the pad is wet. Resident cannot turn without help. Eats about half of each meal. Skin on the heels intact. Alert and answers questions. Lungs clear."
+      },
+      {
+       "time": "0900",
+       "text": "Seven days later. Shallow open area on the sacrum. The wound bed is pink and moist. No slough or eschar. Turning schedule posted; AP records turns as done."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-002-1",
+    "PN-CS-002-2",
+    "PN-CS-002-3",
+    "PN-CS-002-4",
+    "PN-CS-002-5",
+    "PN-CS-002-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 28.3 Pressure Injury",
+     "detail": "Pressure injury stages (stage 1 nonblanchable erythema of intact skin; stage 2 partial thickness with exposed dermis; stage 3 full thickness; stage 4 exposed or palpable fascia, muscle, tendon, ligament, cartilage or bone; unstageable; deep tissue injury); prevention (repositioning, offloading heels with a pillow, no donut cushions); Braden Scale",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/28-3-pressure-injury"
+    },
+    {
+     "source": "Open RN, Nursing Fundamentals 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2024), section 10.5 Braden Scale",
+     "detail": "Braden subscales and risk bands (lower score, higher risk); prevention: turning and repositioning, elevating heels or heel protectors, pillows between the knees, moisture barrier, checking incontinence pads, head of bed and shear, avoiding massage of pressure points, protein",
+     "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/10-5-braden-scale/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-003",
+   "exam": "PN",
+   "title": "Coughing during a tube feeding",
+   "setting": "Long-term care facility",
+   "client_summary": "A 79-year-old resident who receives tube feedings after a stroke starts coughing during a feeding.",
+   "client_need_tags": [
+    "RRP",
+    "BCC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1200",
+       "text": "Resident receives intermittent feedings through a gastrostomy tube. Tube placement checked per facility policy before the feeding. Head of bed at 45 degrees. Feeding started."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1150",
+          "128/76",
+          "80",
+          "16",
+          "96% room air",
+          "98.2 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1200",
+       "text": "Resident receives intermittent feedings through a gastrostomy tube. Tube placement checked per facility policy before the feeding. Head of bed at 45 degrees. Feeding started."
+      },
+      {
+       "time": "1215",
+       "text": "During the feeding, the resident begins coughing and appears short of breath. Head of bed at 45 degrees. Abdomen soft. No nausea reported. Tube marking unchanged at the insertion site."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1150",
+          "128/76",
+          "80",
+          "16",
+          "96% room air",
+          "98.2 F"
+         ],
+         [
+          "1215",
+          "134/80",
+          "102",
+          "28",
+          "89% room air",
+          "98.4 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "1200",
+       "text": "Resident receives intermittent feedings through a gastrostomy tube. Tube placement checked per facility policy before the feeding. Head of bed at 45 degrees. Feeding started."
+      },
+      {
+       "time": "1215",
+       "text": "During the feeding, the resident begins coughing and appears short of breath. Head of bed at 45 degrees. Abdomen soft. No nausea reported. Tube marking unchanged at the insertion site."
+      },
+      {
+       "time": "1300",
+       "text": "Feeding stopped at 1215 and RN notified. Head of bed kept at 45 degrees. Coughing has eased. Breathing appears easier."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 3,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "1150",
+          "128/76",
+          "80",
+          "16",
+          "96% room air",
+          "98.2 F"
+         ],
+         [
+          "1215",
+          "134/80",
+          "102",
+          "28",
+          "89% room air",
+          "98.4 F"
+         ],
+         [
+          "1300",
+          "130/78",
+          "88",
+          "20",
+          "94% room air",
+          "98.4 F"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-003-1",
+    "PN-CS-003-2",
+    "PN-CS-003-3",
+    "PN-CS-003-4",
+    "PN-CS-003-5",
+    "PN-CS-003-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.2 Basic Concepts of Enteral Tubes",
+     "detail": "Check tube placement before every use; head of bed at 30-45 degrees unless contraindicated; withhold feedings and notify the provider for respiratory symptoms of possible aspiration; flushing; signs of feeding intolerance (bloating, nausea, vomiting, diarrhea, cramping)",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-2-basic-concepts-of-enteral-tubes/"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 17.5 Checklist for NG Tube Enteral Feeding by Gravity With Irrigation",
+     "detail": "Verify the order; verify tube placement and measurement at the insertion site; flush with water before and after; do not let air enter the tube; slow or stop the feeding if not tolerated and report; keep the head of the bed at or above 30 degrees for at least one hour after the feeding",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-5-checklist-for-ng-tube-enteral-feeding-by-gravity-with-irrigation/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-004",
+   "exam": "PN",
+   "title": "Neurovascular changes after a leg fracture",
+   "setting": "Rehabilitation unit",
+   "client_summary": "A 58-year-old client in rehabilitation after a right lower leg fracture reports worsening leg pain.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Day 3 in the rehabilitation unit after a fracture of the right lower leg; long leg cast in place. Client reports pain in the right leg that is getting worse and not relieved by the prescribed pain medicine. Right toes are pale. Client reports numbness and tingling in the right foot. Right toes move only slightly. Right foot swollen. Left foot pink and warm."
+      }
+     ]
+    },
+    {
+     "tab": "Neurovascular Checks",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Site",
+         "Pedal pulse",
+         "Color",
+         "Sensation",
+         "Movement"
+        ],
+        "rows": [
+         [
+          "0700",
+          "Right foot",
+          "Weak",
+          "Pale",
+          "Numbness and tingling",
+          "Slight"
+         ],
+         [
+          "0700",
+          "Left foot",
+          "Strong",
+          "Pink",
+          "Intact",
+          "Full"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Day 3 in the rehabilitation unit after a fracture of the right lower leg; long leg cast in place. Client reports pain in the right leg that is getting worse and not relieved by the prescribed pain medicine. Right toes are pale. Client reports numbness and tingling in the right foot. Right toes move only slightly. Right foot swollen. Left foot pink and warm."
+      },
+      {
+       "time": "0930",
+       "text": "Provider saw the client at 0745. Cast split per the provider. Right toes now pink. Right foot still swollen. Client reports the tingling is gone and the pain is better. Toes move more easily."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-004-1",
+    "PN-CS-004-2",
+    "PN-CS-004-3",
+    "PN-CS-004-4",
+    "PN-CS-004-5",
+    "PN-CS-004-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 13.3 Bone Fractures",
+     "detail": "Neurovascular checks for the 5 Ps (pain, pallor, pulselessness, paresthesia, paralysis); compartment syndrome (diminished distal pulses, swelling and taut skin, numbness or tingling, difficulty moving; alert the provider immediately)",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/13-3-bone-fractures"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-005",
+   "exam": "PN",
+   "title": "Dizziness on standing during rehabilitation",
+   "setting": "Rehabilitation unit",
+   "client_summary": "A 74-year-old client in rehabilitation after a knee replacement reports dizziness when getting up.",
+   "client_need_tags": [
+    "RRP",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client in rehabilitation after knee replacement. Furosemide started 2 days ago. Client reports feeling dizzy when getting out of bed this morning and nearly fell. Wearing socks without grips. Alert and oriented. Walker at the bedside."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Position",
+         "BP",
+         "Pulse",
+         "Symptoms"
+        ],
+        "rows": [
+         [
+          "0810",
+          "Lying (after 5 minutes)",
+          "138/78",
+          "76",
+          "None"
+         ],
+         [
+          "0816",
+          "Standing, 1 minute",
+          "112/70",
+          "94",
+          "Dizzy"
+         ],
+         [
+          "0818",
+          "Standing, 3 minutes",
+          "114/72",
+          "92",
+          "Dizzy"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Orthostatic vital signs this morning. Fall precautions. Ambulate with assistance and walker. Furosemide as prescribed."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Client in rehabilitation after knee replacement. Furosemide started 2 days ago. Client reports feeling dizzy when getting out of bed this morning and nearly fell. Wearing socks without grips. Alert and oriented. Walker at the bedside."
+      },
+      {
+       "time": "1500",
+       "text": "Client walked to the bathroom with the LPN/VN using a gait belt and walker. Sat on the edge of the bed before standing. Wearing nonskid footwear. Denies dizziness. Client says they plan to walk to the bathroom alone tonight."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "Position",
+         "BP",
+         "Pulse",
+         "Symptoms"
+        ],
+        "rows": [
+         [
+          "0810",
+          "Lying (after 5 minutes)",
+          "138/78",
+          "76",
+          "None"
+         ],
+         [
+          "0816",
+          "Standing, 1 minute",
+          "112/70",
+          "94",
+          "Dizzy"
+         ],
+         [
+          "0818",
+          "Standing, 3 minutes",
+          "114/72",
+          "92",
+          "Dizzy"
+         ],
+         [
+          "1450",
+          "Lying (after 5 minutes)",
+          "134/78",
+          "74",
+          "None"
+         ],
+         [
+          "1456",
+          "Standing, 1 minute",
+          "130/76",
+          "82",
+          "None"
+         ],
+         [
+          "1458",
+          "Standing, 3 minutes",
+          "132/76",
+          "80",
+          "None"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-005-1",
+    "PN-CS-005-2",
+    "PN-CS-005-3",
+    "PN-CS-005-4",
+    "PN-CS-005-5",
+    "PN-CS-005-6"
+   ],
+   "references": [
+    {
+     "source": "CDC STEADI, Assessment: Measuring Orthostatic Blood Pressure (2017)",
+     "detail": "Procedure (lie down 5 minutes; measure; stand; repeat after standing 1 and 3 minutes) and abnormal result (a drop in BP of 20 mm Hg or more, or in diastolic BP of 10 mm Hg or more, or lightheadedness or dizziness)",
+     "url": "https://cdc.gov/steadi/media/pdfs/steadi-assessment-measuringbp-508.pdf"
+    },
+    {
+     "source": "Open RN, Nursing Assistant (WisTech Open, 2023), section 8.5 Assisting With Ambulation",
+     "detail": "Gait belt use and standing to the side and slightly behind; nonskid footwear; dangling before standing; locking wheelchair brakes; cane on the stronger side; helping a falling client to the floor (do not catch, protect the head, do not move them, notify the nurse)",
+     "url": "https://wtcs.pressbooks.pub/nurseassist/chapter/8-5-assisting-with-ambulation/"
+    },
+    {
+     "source": "DailyMed label, furosemide tablets (Leading Pharma; updated November 2022)",
+     "detail": "Boxed warning; warnings (hypokalemia, ototoxicity); precautions (orthostatic hypotension, glucose, uric acid, sulfonamide allergy, lab tests)",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN",
+    "DAILYMED:furosemide"
+   ]
+  },
+  {
+   "case_id": "PN-CS-006",
+   "exam": "PN",
+   "title": "Low urine output after surgery",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 66-year-old client is on the first day after abdominal surgery.",
+   "client_need_tags": [
+    "RRP",
+    "PA"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Postoperative day 1 after abdominal surgery. Client reports feeling thirsty. Mouth and lips dry. Urine in the catheter bag is dark and concentrated. Dressing dry and intact. Lung sounds clear. Client using incentive spirometer as taught."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0600",
+          "124/76",
+          "84",
+          "16",
+          "97% room air",
+          "98.6 F"
+         ],
+         [
+          "1000",
+          "102/64",
+          "112",
+          "20",
+          "96% room air",
+          "98.8 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Intake and Output",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Hour ending",
+         "Urine output"
+        ],
+        "rows": [
+         [
+          "0800",
+          "25 mL"
+         ],
+         [
+          "0900",
+          "20 mL"
+         ],
+         [
+          "1000",
+          "20 mL"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Postoperative day 1 after abdominal surgery. Client reports feeling thirsty. Mouth and lips dry. Urine in the catheter bag is dark and concentrated. Dressing dry and intact. Lung sounds clear. Client using incentive spirometer as taught."
+      },
+      {
+       "time": "1500",
+       "text": "IV fluid bolus given per provider order at 1130. Client reports less thirst. Urine lighter in color. Dressing dry and intact."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0600",
+          "124/76",
+          "84",
+          "16",
+          "97% room air",
+          "98.6 F"
+         ],
+         [
+          "1000",
+          "102/64",
+          "112",
+          "20",
+          "96% room air",
+          "98.8 F"
+         ],
+         [
+          "1500",
+          "120/74",
+          "88",
+          "16",
+          "97% room air",
+          "98.6 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Intake and Output",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Hour ending",
+         "Urine output"
+        ],
+        "rows": [
+         [
+          "0800",
+          "25 mL"
+         ],
+         [
+          "0900",
+          "20 mL"
+         ],
+         [
+          "1000",
+          "20 mL"
+         ],
+         [
+          "1400",
+          "45 mL"
+         ],
+         [
+          "1500",
+          "50 mL"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-006-1",
+    "PN-CS-006-2",
+    "PN-CS-006-3",
+    "PN-CS-006-4",
+    "PN-CS-006-5",
+    "PN-CS-006-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 2.5 Postoperative Nursing Care",
+     "detail": "Coughing and deep breathing, incentive spirometer and splinting; early ambulation; atelectasis and pneumonia signs; urinary retention; paralytic ileus; wound infection; dehiscence and evisceration (notify, low Fowler, NPO); hemorrhage and hypovolemia signs; report urine output under 30 mL/hour; respiratory rate under 12 breaths/minute",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/2-5-postoperative-nursing-care/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia signs (thirst, dry mucous membranes, poor skin turgor, oliguria, dark concentrated urine, tachycardia, hypotension); hypervolemia signs (weight gain, pitting edema, crackles, bounding pulses, JVD, hypertension, dyspnea); daily weights and intake and output; urine output of at least 30 mL/h",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-007",
+   "exam": "PN",
+   "title": "Worsening heart failure",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 72-year-old client is admitted with shortness of breath and swelling in the legs.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client admitted for heart failure. Reports having to sleep sitting up last night because breathing was hard when lying flat. Crackles in both lung bases. Swelling in both ankles and feet. Reports fatigue. Short of breath walking to the bathroom. Alert and oriented. Weight taken after voiding."
+      }
+     ]
+    },
+    {
+     "tab": "Daily Weights",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Date",
+         "Weight"
+        ],
+        "rows": [
+         [
+          "Hospital day 1",
+          "84.4 kg"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0800",
+       "text": "Daily weight before breakfast after voiding. Strict intake and output. Sodium-restricted diet. Furosemide as prescribed. Head of bed elevated."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0700",
+       "text": "Client admitted for heart failure. Reports having to sleep sitting up last night because breathing was hard when lying flat. Crackles in both lung bases. Swelling in both ankles and feet. Reports fatigue. Short of breath walking to the bathroom. Alert and oriented. Weight taken after voiding."
+      },
+      {
+       "time": "0700",
+       "text": "Third hospital day. Sleeping with one pillow. Fewer crackles in the lung bases. Ankle swelling decreased. Still short of breath walking to the bathroom. Weight taken after voiding, in the same gown."
+      }
+     ]
+    },
+    {
+     "tab": "Daily Weights",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Date",
+         "Weight"
+        ],
+        "rows": [
+         [
+          "Hospital day 1",
+          "84.4 kg"
+         ],
+         [
+          "Hospital day 2",
+          "83.5 kg"
+         ],
+         [
+          "Hospital day 3",
+          "82.7 kg"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-007-1",
+    "PN-CS-007-2",
+    "PN-CS-007-3",
+    "PN-CS-007-4",
+    "PN-CS-007-5",
+    "PN-CS-007-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 12.3 Heart Failure",
+     "detail": "Clinical manifestations (dyspnea, orthopnea, crackles, edema, fatigue, weight gain); weighing after the client voids in the morning in the same garments; daily weights and intake and output with diuretics; sodium restriction; high Fowler position to relieve dyspnea",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/12-3-heart-failure"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 10.2 Fluid Disturbances and Replacement",
+     "detail": "Table 10.3 hypovolemia signs (thirst, dry mucous membranes, poor skin turgor, oliguria, dark concentrated urine, tachycardia, hypotension); hypervolemia signs (weight gain, pitting edema, crackles, bounding pulses, JVD, hypertension, dyspnea); daily weights and intake and output; urine output of at least 30 mL/h",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-008",
+   "exam": "PN",
+   "title": "COPD exacerbation",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 69-year-old client with chronic obstructive pulmonary disease (COPD) is admitted with increased shortness of breath.",
+   "client_need_tags": [
+    "PA",
+    "RRP"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Client with COPD admitted with more shortness of breath over 3 days. Sitting on the edge of the bed leaning forward with hands on knees. Breathing out through pursed lips. Coughing up more sputum than usual; sputum is thick and yellow-green. Oxygen by nasal cannula as prescribed. Spouse at the bedside asks whether they can smoke on the patio."
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 1,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0900",
+          "142/84",
+          "104",
+          "26",
+          "87% on oxygen by nasal cannula",
+          "100.6 F"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0930",
+       "text": "Oxygen by nasal cannula to keep SpO2 within the target range set by the provider and respiratory therapy. Notify for SpO2 outside the target range. Sputum culture. Activity as tolerated."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Client with COPD admitted with more shortness of breath over 3 days. Sitting on the edge of the bed leaning forward with hands on knees. Breathing out through pursed lips. Coughing up more sputum than usual; sputum is thick and yellow-green. Oxygen by nasal cannula as prescribed. Spouse at the bedside asks whether they can smoke on the patio."
+      },
+      {
+       "time": "1400",
+       "text": "Resting in bed with the head raised. Less short of breath. Sputum less thick, still yellow-green. Ate small amounts of a high-calorie snack. Says, 'I'll do one thing, rest, then do the next.'"
+      }
+     ]
+    },
+    {
+     "tab": "Vital Signs",
+     "version": 2,
+     "entries": [
+      {
+       "table": {
+        "columns": [
+         "Time",
+         "BP",
+         "Pulse",
+         "Resp",
+         "SpO2",
+         "Temp"
+        ],
+        "rows": [
+         [
+          "0900",
+          "142/84",
+          "104",
+          "26",
+          "87% on oxygen by nasal cannula",
+          "100.6 F"
+         ],
+         [
+          "1400",
+          "134/80",
+          "92",
+          "20",
+          "90% on oxygen by nasal cannula",
+          "99.4 F"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-008-1",
+    "PN-CS-008-2",
+    "PN-CS-008-3",
+    "PN-CS-008-4",
+    "PN-CS-008-5",
+    "PN-CS-008-6"
+   ],
+   "references": [
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 11.5 Disorders of the Lower Respiratory System: Chronic Obstructive Pulmonary Disease",
+     "detail": "Tripod positioning and pursed lip breathing as signs of distress; SpO2 targets set with respiratory therapy and the provider; signs of elevated CO2 after oxygen is started; energy conservation (activity pacing); high-calorie foods; acute exacerbation signs (more dyspnea, more sputum, purulent sputum); influenza and pneumococcal vaccines; smoking cessation",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/11-5-disorders-of-the-lower-respiratory-system-chronic-obstructive-pulmonary-disease"
+    },
+    {
+     "source": "Open RN, Nursing Skills 2e (Ernstmeyer and Christman, eds.; WisTech Open, 2023), section 11.3 Oxygenation Equipment",
+     "detail": "Nasal cannula, simple mask, non-rebreather mask (reservoir bag inflated before use and never fully deflated) and Venturi mask; humidification; no smoking near oxygen; tubing pressure on the nose and ears",
+     "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/11-3-oxygenation-equipment/"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
+  },
+  {
+   "case_id": "PN-CS-009",
+   "exam": "PN",
+   "title": "Seizure precautions and a seizure",
+   "setting": "Medical-surgical unit",
+   "client_summary": "A 45-year-old client with a seizure disorder is admitted for medication adjustment.",
+   "client_need_tags": [
+    "RRP",
+    "SIPC"
+   ],
+   "tabs": [
+    {
+     "tab": "Nurses' Notes",
+     "version": 1,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client admitted with a history of seizures. Seizure precautions ordered. On entering the room, the LPN/VN notes the bed is in its highest position. Side rails padded per facility policy. Oxygen set up at the bedside. Suction equipment is not at the bedside. Call light within reach. Client resting quietly."
+      }
+     ]
+    },
+    {
+     "tab": "Orders",
+     "version": 1,
+     "entries": [
+      {
+       "time": "0900",
+       "text": "Seizure precautions. Neurological checks and vital signs after any seizure."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 2,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client admitted with a history of seizures. Seizure precautions ordered. On entering the room, the LPN/VN notes the bed is in its highest position. Side rails padded per facility policy. Oxygen set up at the bedside. Suction equipment is not at the bedside. Call light within reach. Client resting quietly."
+      },
+      {
+       "time": "1410",
+       "text": "LPN/VN found the client in bed having a generalized seizure with jerking of all limbs. Seizure started 1408."
+      }
+     ]
+    },
+    {
+     "tab": "Nurses' Notes",
+     "version": 3,
+     "entries": [
+      {
+       "time": "1000",
+       "text": "Client admitted with a history of seizures. Seizure precautions ordered. On entering the room, the LPN/VN notes the bed is in its highest position. Side rails padded per facility policy. Oxygen set up at the bedside. Suction equipment is not at the bedside. Call light within reach. Client resting quietly."
+      },
+      {
+       "time": "1410",
+       "text": "LPN/VN found the client in bed having a generalized seizure with jerking of all limbs. Seizure started 1408."
+      },
+      {
+       "time": "1430",
+       "text": "Seizure ended at 1411. Client lying on the side, breathing easily, drowsy and confused about where they are."
+      }
+     ]
+    }
+   ],
+   "item_ids": [
+    "PN-CS-009-1",
+    "PN-CS-009-2",
+    "PN-CS-009-3",
+    "PN-CS-009-4",
+    "PN-CS-009-5",
+    "PN-CS-009-6"
+   ],
+   "references": [
+    {
+     "source": "Open RN, Health Alterations (Ernstmeyer and Christman, eds.; WisTech Open; published September 1, 2024), section 9.7 Seizures and Epilepsy",
+     "detail": "Seizure first aid (ease to the floor, loosen clothing, nothing in the mouth, do not restrain, move furniture away, time the seizure); seizure precautions (bed in lowest position, oxygen and suction at the bedside); seizure lasting more than five minutes is an emergency; postictal care (side-lying, airway, vital signs, rest, reorientation)",
+     "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
+    },
+    {
+     "source": "OpenStax, Medical-Surgical Nursing (published October 16, 2024), section 17.5 Seizures",
+     "detail": "Nursing care during a seizure (remove hazards, let the body move freely, pillow under the head, turn to the side, nothing in the mouth, suction); a seizure lasting more than five minutes is an emergency; postictal care; documenting onset, duration and postictal state",
+     "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
+    }
+   ],
+   "status": "fact_checked",
+   "author_id": "claude",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-14",
+   "guideline_flags": [
+    "NCSBN_2026_PLAN"
+   ]
   }
  ]
 }
