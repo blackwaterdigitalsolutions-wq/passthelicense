@@ -2054,5 +2054,49 @@
         ["FC-PN-244", "Kidneys fail in under 2 days; urine output may drop to none."]
       ]]
     ]
+  },
+  "series-9-options-accounts": {
+    "exam": "series-9",
+    "title": "Options accounts: clocks and limits",
+    "blurb": "What a principal checks when an options account opens, the expiration-day exercise clock, position and exercise limits, and options margin.",
+    "figures": [
+      {"type": "table", "title": "Opening an options account", "span": 2, "head": ["Step", "What it is", "Timing or who"],
+        "rows": [
+          ["Account approval", "Written approval of the account", "Branch manager, ROP or sales supervisor; if neither, to one within 10 business days"],
+          ["Background verification", "Customer's background and financial facts", "Within 15 days of approval or a material change"],
+          ["Options agreement", "Customer agrees to be bound by FINRA options rules", "Within 15 days of approval"],
+          ["Uncovered writing statement", "Risks of uncovered writing", "At or before the first uncovered short option trade"],
+          ["Discretionary options", "Discretionary options account", "ROP or sales supervisor accepts in writing; a different ROP reviews"]
+        ], "cards": ["FC-SEC-889", "FC-SEC-890", "FC-SEC-891", "FC-SEC-892", "FC-SEC-894"]},
+      {"type": "steps", "title": "Expiration-day exercise clock", "shade": [1, 2], "shade_label": "Contrary exercise advice", "points": [["Firm cut-off", 0], ["5:30 p.m. decide", 0.5], ["7:30 p.m. advice ends", 1]],
+        "caption": "Holders decide by 5:30 p.m. ET on expiration day whether to exercise; members may submit contrary exercise advice until 7:30 p.m. ET. A firm sets its own earlier cut-off for customers' final decisions.", "cards": ["FC-SEC-865", "FC-SEC-901"]},
+      {"type": "table", "title": "Position and exercise limits", "head": ["Rule", "Limit"],
+        "rows": [
+          ["Position limit", "25,000 to 250,000 contracts on one side, by tier"],
+          ["Same side", "Long calls with short puts; short calls with long puts"],
+          ["Control", "Positions a person controls are combined"],
+          ["Exercise limit", "No more than the position limit in five consecutive business days"],
+          ["Large position report", "200 or more contracts, by close of the next business day"]
+        ], "cards": ["FC-SEC-861", "FC-SEC-862", "FC-SEC-899", "FC-SEC-863", "FC-SEC-864"]},
+      {"type": "table", "title": "Options margin (Rule 4210)", "head": ["Position", "Requirement"],
+        "rows": [
+          ["Long listed option, nine months or less", "Paid in full"],
+          ["Long listed option, over nine months", "At least 75% of market value"],
+          ["Uncovered equity option", "100% of option + 20% of underlying, less out-of-the-money amount; minimum value + 10%"],
+          ["Uncovered broad-based index option", "15% of the underlying instead of 20%; 10% minimum"]
+        ], "cards": ["FC-SEC-896", "FC-SEC-897", "FC-SEC-898"]}
+    ],
+    "sections": [
+      ["Who approves what", [
+        ["FC-SEC-888", "Supervises options; approves options and discretionary options accounts."],
+        ["FC-SEC-893", "Designated ROP approves accounts that miss the criteria and records why."],
+        ["FC-SEC-895", "ROP or sales supervisor runs an options branch, unless 3 or fewer reps under one."]
+      ]],
+      ["Disclosure and exercise", [
+        ["FC-SEC-908", "Before the ODD: general descriptions only, no recommendations or performance."],
+        ["FC-SEC-866", "OCC notices passed on first in-first out or by approved random pick."],
+        ["FC-SEC-900", "Over FINRA limits: FINRA may bar opening writing in the class."]
+      ]]
+    ]
   }
 }

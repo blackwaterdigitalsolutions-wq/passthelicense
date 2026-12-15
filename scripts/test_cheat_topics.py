@@ -102,10 +102,14 @@ class Build(unittest.TestCase):
         # NCLEX (#1603): built as hidden previews until launch (#1605, #1606): noindex and off the hub until then
         fields = json.loads((ROOT / 'site/content/fields.json').read_text())
         hidden = {x['slug'] for x in fields.get('exams', []) if x.get('engine') == 'ngn' and not x.get('live')}
+        # A securities exam's sheets build only once it is live, so one still hidden (Series 9 and 10 until #1698) is skipped
+        exams = json.loads((ROOT / 'site/content/exams.json').read_text())
+        sec_hidden = {x['slug'] for x in exams.get('securities_defs', []) if not x.get('live')}
         pages = []
         for slug, t in data.items():
             if slug.startswith('_') or t['exam'] == 'real-estate' or t['exam'].startswith('cdl-'): continue  # real estate: test_re.py (#919); CDL until launch #1365/#1377: test_cdl.py
             if t['exam'] == 'nmls-safe-mlo': continue  # NMLS until launch #1481: test_mlo.py (cards still merging)
+            if t['exam'] in sec_hidden: continue
             pages.append((slug, t))
             pages += [(x + slug[len(t['exam']):], dict(t, exam=x)) for x in t.get('also', [])]
         self.assertGreaterEqual(len(pages), 15)
