@@ -96,7 +96,9 @@ https://rules.sos.ga.gov/gac/120-2-33 2026-11-17
 https://rules.sos.ga.gov/gac/120-2-53 2026-11-17
 https://rules.sos.ga.gov/gac/120-2-8 2026-11-17
 https://sec.gov/files/ib_hedgefunds.pdf 2026-11-17
+https://stacks.cdc.gov/view/cdc/44621 2026-12-15
 https://tn.gov/revenue/title-and-registration/drive-insured-tennessee/why-you-should-have-insurance.html 2026-11-17
+https://www.ahrq.gov/patient-safety/settings/hospital/fall-prevention/toolkit/practices.html 2026-12-15
 https://www.akleg.gov/basis/statutes.asp#21.36.240 2026-11-27
 https://www.azica.gov/sites/default/files/media/Compliance-FAQ.pdf 2026-11-17
 https://www.bls.gov/cps/definitions.htm 2026-11-17
@@ -142,6 +144,16 @@ https://www.ecfr.gov/current/title-17/section-230.144 2026-11-17
 https://www.ecfr.gov/current/title-17/section-230.144A 2026-11-17
 https://www.ecfr.gov/current/title-17/section-240.17a-3 2026-11-17
 https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1023/subpart-B/section-1023.220 2026-11-17
+https://www.fda.gov/drugs/disposal-unused-medicines-what-you-should-know/drug-disposal-dispose-non-flush-list-medicine-trash 2026-12-15
+https://www.fda.gov/drugs/disposal-unused-medicines-what-you-should-know/drug-disposal-fdas-flush-list-certain-medicines 2026-12-15
+https://www.fda.gov/drugs/drug-approvals-and-databases/approved-drug-products-therapeutic-equivalence-evaluations-orange-book 2026-12-15
+https://www.fda.gov/drugs/drug-safety-and-availability/medication-errors-related-cder-regulated-drug-products 2026-12-15
+https://www.fda.gov/drugs/drug-safety-and-availability/risk-evaluation-and-mitigation-strategies-rems 2026-12-15
+https://www.fda.gov/drugs/drug-supply-chain-integrity/drug-supply-chain-security-act-dscsa 2026-12-15
+https://www.fda.gov/drugs/drug-supply-chain-security-act-dscsa/notify-fda-illegitimate-products 2026-12-15
+https://www.fda.gov/drugs/medication-errors-related-cder-regulated-drug-products/fda-name-differentiation-project 2026-12-15
+https://www.fda.gov/medical-devices/consumer-products/safely-using-sharps-needles-and-syringes-home-work-and-travel 2026-12-15
+https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program/reporting-serious-problems-fda 2026-12-15
 https://www.finra.org/about 2026-11-17
 https://www.finra.org/arbitration-mediation/about/arbitration-vs-mediation 2026-11-17
 https://www.finra.org/finra-data/fixed-income/corp-and-agency/glossary 2026-11-17
