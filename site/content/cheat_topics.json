@@ -2062,8 +2062,8 @@
     "figures": [
       {"type": "table", "title": "Opening an options account", "span": 2, "head": ["Step", "What it is", "Timing or who"],
         "rows": [
-          ["Account approval", "Written approval of the account", "Branch manager, ROP or sales supervisor; if neither, to one within 10 business days"],
-          ["Background verification", "Customer's background and financial facts", "Within 15 days of approval or a material change"],
+          ["Account approval", "Written approval of the account", "Branch manager, ROP or LP; if neither, to an ROP or LP within 10 business days"],
+          ["Background verification", "Customer's background and financial facts", "Natural persons: within 15 days of approval or of learning of a material change"],
           ["Options agreement", "Customer agrees to be bound by FINRA options rules", "Within 15 days of approval"],
           ["Uncovered writing statement", "Risks of uncovered writing", "At or before the first uncovered short option trade"],
           ["Discretionary options", "Discretionary options account", "ROP or sales supervisor accepts in writing; a different ROP reviews"]
@@ -2082,7 +2082,7 @@
         "rows": [
           ["Long listed option, nine months or less", "Paid in full"],
           ["Long listed option, over nine months", "At least 75% of market value"],
-          ["Uncovered equity option", "100% of option + 20% of underlying, less out-of-the-money amount; minimum value + 10%"],
+          ["Uncovered equity option", "100% of option + 20% of underlying, less out-of-the-money amount; minimum value + 10% (puts: of exercise price)"],
           ["Uncovered broad-based index option", "15% of the underlying instead of 20%; 10% minimum"]
         ], "cards": ["FC-SEC-896", "FC-SEC-897", "FC-SEC-898"]}
     ],
@@ -2095,7 +2095,7 @@
       ["Disclosure and exercise", [
         ["FC-SEC-908", "Before the ODD: general descriptions only, no recommendations or performance."],
         ["FC-SEC-866", "OCC notices passed on first in-first out or by approved random pick."],
-        ["FC-SEC-900", "Over FINRA limits: FINRA may bar opening writing in the class."]
+        ["FC-SEC-900", "Over FINRA limits: opening writing may be barred unless the resulting short is covered."]
       ]]
     ]
   }
