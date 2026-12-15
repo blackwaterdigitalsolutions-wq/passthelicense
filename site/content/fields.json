@@ -423,8 +423,8 @@
         "vendor": "NCSBN (delivered by Pearson VUE)"
       },
       "source_url": "https://www.nclex.com/test-plans.page",
-      "live": false,
-      "_note": "Setup #1563, master #1560, research docs/nclex-research.md. Hidden until launch #1605. NGN engine: items are JSON (site/ngn_items.py), not CSV. 85 to 150 items in 5 hours; the minimum-length exam is 52 content items + 3 case studies (18 items) + 15 unscored pretest items (2026 test plan, in effect Apr 1 2026 to Mar 31 2029). Section counts are the 52 content items at the test plan midpoints (18/13/9/9/9/16/12/14 percent)."
+      "live": true,
+      "_note": "Setup #1563, master #1560, research docs/nclex-research.md. Launched by #1605. NGN engine: items are JSON (site/ngn_items.py), not CSV. 85 to 150 items in 5 hours; the minimum-length exam is 52 content items + 3 case studies (18 items) + 15 unscored pretest items (2026 test plan, in effect Apr 1 2026 to Mar 31 2029). Section counts are the 52 content items at the test plan midpoints (18/13/9/9/9/16/12/14 percent)."
     },
     {
       "slug": "nclex-pn",
@@ -481,8 +481,8 @@
         "vendor": "NCSBN (delivered by Pearson VUE)"
       },
       "source_url": "https://www.nclex.com/test-plans.page",
-      "live": false,
-      "_note": "Setup #1563, master #1560, research docs/nclex-research.md. Hidden until launch #1606. NGN engine: items are JSON (site/ngn_items.py), not CSV. Same length and make-up as the RN exam. Section counts are the 52 content items at the 2026 PN test plan midpoints (21/13/9/12/10/13/12/10 percent). PN items stay inside LPN/VN scope."
+      "live": true,
+      "_note": "Setup #1563, master #1560, research docs/nclex-research.md. Launched by #1606. NGN engine: items are JSON (site/ngn_items.py), not CSV. Same length and make-up as the RN exam. Section counts are the 52 content items at the 2026 PN test plan midpoints (21/13/9/12/10/13/12/10 percent). PN items stay inside LPN/VN scope."
     }
   ],
   "families": [

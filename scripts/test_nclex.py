@@ -457,6 +457,8 @@ class Registry(Tmp):
         reg = json.loads((ROOT / 'site' / 'content' / 'fields.json').read_text())
         reg['exams'] = [x for x in reg['exams'] if x.get('engine') == 'ngn']
         reg['families'] = []
+        for x in reg['exams']:  # fixtures start hidden; both exams are live in production since #1605/#1606
+            x['live'] = False
         if edit:
             edit(reg)
         (content / 'fields.json').write_text(json.dumps(reg))
