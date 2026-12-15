@@ -256,6 +256,39 @@
     return add(el('div', {className: 'ngn-scroll', role: 'region', tabindex: '0', 'aria-label': caption}), tbl);
   }
 
+  /* Anonymous answer data for item calibration (issue #1607). Off unless the exam page says so (data-ngn-collect,
+     from the exam's collect_responses date in fields.json) and the server's RESPONSES_ENABLED switch is on.
+     One request per finished attempt: item ID and points out of the maximum for each answered item, under a
+     random attempt ID made fresh here (never stored, never reused). Nothing else about the visitor is sent.
+     Skipped when Global Privacy Control or Do Not Track is on, and, where the consent rules may apply
+     (ptlConsentRegion), unless consent.js has reported analytics consent (ptlAnalyticsConsent). */
+  var RESEARCH_MAX = 160;
+  function researchPayload(exam, mode, res, attempt) {
+    var items = [];
+    Object.keys(res || {}).sort().forEach(function (id) {
+      var r = res[id];
+      if (items.length >= RESEARCH_MAX || !r || id.slice(0, 3) !== exam + '-') return;
+      var p = Math.round(r.points), m = Math.round(r.max);
+      if (m >= 1 && p >= 0 && p <= m) items.push({id: id, p: p, m: m});
+    });
+    return items.length ? {attempt: attempt, exam: exam, mode: mode, items: items} : null;
+  }
+  function researchAllowed(w) {
+    if (!w) return false;
+    var n = w.navigator || {};
+    if (n.globalPrivacyControl === true || n.doNotTrack === '1' || w.doNotTrack === '1') return false;
+    if (w.ptlConsentRegion && w.ptlAnalyticsConsent !== true) return false;
+    return true;
+  }
+  function attemptId(w) {
+    var c = w && (w.crypto || w.msCrypto);
+    if (!c || typeof c.getRandomValues !== 'function') return null;
+    var b = new Uint8Array(16), out = '';
+    c.getRandomValues(b);
+    for (var i = 0; i < b.length; i++) out += ('0' + b[i].toString(16)).slice(-2);
+    return out;
+  }
+
   function mount(host, data, opts) {
     opts = opts || {};
     var R = root.PTL_NGN_RENDER, S = root.PTL_NGN_SCORE, C = root.PTL_NGN_CASE;
@@ -275,6 +308,15 @@
     function needName(code) { return needs[code] || code; }
     function maxOf(it) { return S.maxPoints(it); }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function sendResearch(mode, res) {  // fire and forget (#1607); never blocks or changes the results screen
+      if (!opts.collect || typeof fetch !== 'function' || !researchAllowed(root)) return;
+      var id = attemptId(root), body = id && researchPayload(exam, mode, res, id);
+      if (!body) return;
+      try {
+        fetch('/api/responses', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'omit',
+                                 keepalive: true, body: JSON.stringify(body)})['catch'](function () {});
+      } catch (e) {}
+    }
 
     /* ----- start screen ----- */
     function home(focusSel) {
@@ -529,6 +571,7 @@
           ids.forEach(function (id) { var r = run.res[id]; tally(slug, byId[id].client_need, !!r && r.points === r.max); });
         });
         addHistory(slug, rep.total.pct, rep.total.n, 'sim-' + run.form);
+        if (run.form === '85' || run.form === '150') sendResearch('sim' + run.form, run.res);
         showSimResults(rep, run, timedOut);
       }
       draw(false);
@@ -646,6 +689,7 @@
         var units = answered.map(function (it) { return {t: 'i', id: it.item_id}; });
         var rep = report(units, res, byId, caseById, exam, maxOf);
         addHistory(slug, rep.total.pct, rep.total.n, 'quiz');
+        sendResearch('quiz', res);
         quizResults(rep, 'Topic quiz results', 'items');
       }
       draw(false);
@@ -672,6 +716,7 @@
               if (last) {
                 var rep = report(list.map(function (c) { return {t: 'c', id: c.case_id}; }), res, byId, caseById, exam, maxOf);
                 addHistory(slug, rep.total.pct, rep.total.n, 'cases');
+                sendResearch('cases', res);
                 quizResults(rep, 'Case study results', 'items');
               } else { i++; draw(true); }
             }));
@@ -709,7 +754,8 @@
 
   var api = {mount: mount, forms: forms, buildForm: buildForm, report: report, filterPool: filterPool,
              calcPress: calcPress, clock: clock, rngFrom: rngFrom, isNgn: isNgn, ORDER: ORDER, BLUEPRINT: BLUEPRINT,
-             BODY_SYSTEMS: BODY_SYSTEMS};
+             BODY_SYSTEMS: BODY_SYSTEMS, researchPayload: researchPayload, researchAllowed: researchAllowed,
+             attemptId: attemptId};
   if (typeof module === 'object' && module && module.exports) { module.exports = api; return; }
   root.PTL_NGN_SIM = api;
 
@@ -723,7 +769,7 @@
       else { var src = document.getElementById(ref); if (src) data = JSON.parse(src.textContent); }
       if (!data) continue;
       hosts[h].textContent = '';
-      mount(hosts[h], data);
+      mount(hosts[h], data, {collect: hosts[h].getAttribute('data-ngn-collect') === '1'});
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

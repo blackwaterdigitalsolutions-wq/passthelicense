@@ -566,3 +566,7 @@ Every NCLEX page carries the strong disclaimer from #1571 (no licensed nurse rev
 not clinical advice; never use for patient care; may contain errors; no pass guarantee). Rationales
 end with a short practice-only line. Content must never read as clinical instructions to a real
 patient's care: write it as exam reasoning about a fictional client.
+
+## 11. Answer data for calibration (#1607)
+
+How the anonymous answer data for the adaptive exam is collected, switched on and read: `docs/workflow/nclex-responses.md`.

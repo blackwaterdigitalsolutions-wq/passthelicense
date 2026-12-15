@@ -20,4 +20,17 @@ with sqlite3.connect(":memory:") as db:
     db.executescript(migration)
     row = db.execute("SELECT sync_status, sync_attempts, sync_error, synced_at FROM subscribers").fetchone()
     assert row == ("pending", 0, None, None), row
-print("Fresh D1 schema and subscriber migration passed.")
+# Issue #1607: NCLEX answer data. Fresh schema and the migration both give the table; a repeat is ignored.
+responses = (root / "db/migrations/2026-12-15-item-responses.sql").read_text()
+for script in (schema, "CREATE TABLE hits (ip_hash TEXT, kind TEXT, at INTEGER);\n" + responses):
+    with sqlite3.connect(":memory:") as db:
+        db.executescript(script)
+        db.executescript(responses)  # safe to apply twice
+        ins = "INSERT OR IGNORE INTO item_responses (attempt_id, exam, mode, item_id, points, max_points) VALUES (?, ?, ?, ?, ?, ?)"
+        db.execute(ins, ("a" * 32, "RN", "quiz", "RN-0201", 1, 1))
+        db.execute(ins, ("a" * 32, "RN", "quiz", "RN-0201", 0, 1))
+        rows = db.execute("SELECT attempt_id, exam, mode, item_id, points, max_points, length(day) FROM item_responses").fetchall()
+        assert rows == [("a" * 32, "RN", "quiz", "RN-0201", 1, 1, 10)], rows
+        cols = [r[1] for r in db.execute("PRAGMA table_info(item_responses)")]
+        assert cols == ["id", "day", "attempt_id", "exam", "mode", "item_id", "points", "max_points"], cols
+print("Fresh D1 schema, subscriber migration and item_responses migration passed.")

@@ -43,6 +43,8 @@ function answerIn(sel) {
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
   const store = k => page.evaluate(key => JSON.parse(localStorage.getItem(key) || 'null'), k);
+  const posts = [];  // anonymous answer data (#1607): none unless the page turns collection on
+  page.on('request', r => { if (r.url().includes('/api/responses')) posts.push(r); });
   await page.goto(URL_);
   await page.locator('.ngn-sim-start').waitFor();
 
@@ -213,6 +215,43 @@ function answerIn(sel) {
   await p2.locator('.ngn-sim-go').click();
   await p2.locator('.ngn-calc-btn').click();
   assert.ok(await over() <= 0, `run fits 360px (${await over()})`);
+
+  // 11. Anonymous answer data (#1607): this preview page has no data-ngn-collect, so nothing was sent above.
+  //     Mounted with collect on, a finished topic quiz posts one attempt: a fresh 32-hex ID, the exam, the
+  //     mode and {id, p, m} per answered item, with no credentials; a second quiz gets a new ID.
+  assert.strictEqual(posts.length, 0, 'nothing sent while collection is off');
+  await p2.setViewportSize({width: 1280, height: 900});
+  await page.route('**/api/responses', r => r.fulfill({status: 200, contentType: 'application/json', body: '{"ok":true}'}));
+  const quizWithCollect = async () => {
+    await page.goto(URL_);
+    await page.locator('.ngn-sim-start').waitFor();
+    await page.evaluate(() => {
+      const host = document.querySelector('[data-ngn-sim]');
+      const data = JSON.parse(document.getElementById(host.getAttribute('data-ngn-sim')).textContent);
+      host.textContent = '';
+      window.PTL_NGN_SIM.mount(host, data, {collect: true});
+    });
+    await page.selectOption('#ngn-q-type', 'mc');
+    await page.locator('.ngn-quiz-go').click();
+    await page.evaluate(answerIn, '.ngn-quiz .ngn-stage');
+    await page.locator('.ngn-quiz .ngn-check').click();
+    const sent = page.waitForRequest(r => r.url().includes('/api/responses'));
+    await page.locator('.ngn-quiz .ngn-next').click();
+    const req = await sent;
+    assert.strictEqual(req.method(), 'POST');
+    assert.match(req.headers()['content-type'], /^application\/json/);
+    assert.ok(!req.headers().cookie, 'no cookies sent');
+    return req.postDataJSON();
+  };
+  const b1 = await quizWithCollect(), b2 = await quizWithCollect();
+  assert.deepStrictEqual(Object.keys(b1).sort(), ['attempt', 'exam', 'items', 'mode'], 'only these fields');
+  assert.match(b1.attempt, /^[0-9a-f]{32}$/);
+  assert.notStrictEqual(b1.attempt, b2.attempt, 'fresh attempt ID per attempt');
+  assert.strictEqual(b1.mode, 'quiz');
+  assert.strictEqual(b1.items.length, 1);
+  assert.deepStrictEqual(Object.keys(b1.items[0]).sort(), ['id', 'm', 'p']);
+  assert.ok(b1.items[0].id.startsWith(b1.exam + '-') && b1.items[0].p <= b1.items[0].m, 'item row');
+  assert.match(await page.locator('.ngn-report').innerText(), /Topic quiz results/, 'results still shown');
 
   assert.deepStrictEqual(errors, [], 'no page errors');
   await browser.close();
