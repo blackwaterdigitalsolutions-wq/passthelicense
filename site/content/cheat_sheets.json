@@ -1428,5 +1428,73 @@
       ["FC-PN-104", "The concentrate for injection, listed by name."],
       ["FC-PN-105", "Sodium chloride above 0.9%."]
     ]]
+  ],
+  "series-9": [
+    ["Opening options accounts", [
+      ["FC-SEC-888", "Principal who supervises options; approves options and discretionary options accounts."],
+      ["FC-SEC-889", "Branch manager, ROP or LP; if neither, to an ROP or LP within 10 business days."],
+      ["FC-SEC-890", "Natural persons: sent to verify within 15 days of approval or of learning of a material change."],
+      ["FC-SEC-891", "Due within 15 days of approval: FINRA options rules, plus clearing agency rules for cleared options."],
+      ["FC-SEC-300", "Risk disclosure: Characteristics and Risks of Standardized Options."],
+      ["FC-SEC-892", "Uncovered writing risks, given at or before the first uncovered short trade."],
+      ["FC-SEC-893", "Designated ROP approves accounts that miss the criteria and records why."],
+      ["FC-SEC-894", "ROP or sales supervisor accepts in writing; a different ROP reviews the basis."],
+      ["FC-SEC-895", "ROP or sales supervisor runs the branch, unless 3 or fewer reps under one."],
+      ["FC-SEC-070", "Written customer authorization plus firm acceptance."],
+      ["FC-SEC-071", "Customer picks security and amount; rep picks only time or price."],
+      ["FC-SEC-153", "Reg BI: weigh risks, rewards, costs, fit and excessive trading."]
+    ]],
+    ["Options margin", [
+      ["FC-SEC-896", "Listed option, 9 months or less: pay in full. Over 9 months: at least 75%."],
+      ["FC-SEC-897", "Listed: 100% of option + 20% of underlying, less OTM; minimum value + 10% (puts: of exercise price)."],
+      ["FC-SEC-898", "Uncovered listed broad index option: 15% of the underlying instead of 20%; 10% minimum."],
+      ["FC-SEC-468", "Call sold without the stock; maximum loss is theoretically unlimited."]
+    ]],
+    ["Limits, exercise and assignment", [
+      ["FC-SEC-861", "Most contracts on one side of the market: 25,000 to 250,000 by tier."],
+      ["FC-SEC-862", "Long calls + short puts; short calls + long puts."],
+      ["FC-SEC-899", "Positions a person controls are combined for limits."],
+      ["FC-SEC-863", "No exercising more than the limit in any five consecutive business days."],
+      ["FC-SEC-864", "200+ contracts reported by close of the next business day."],
+      ["FC-SEC-900", "Over FINRA limits: opening writing may be barred unless the resulting short is covered."],
+      ["FC-SEC-865", "Decide by 5:30 p.m. ET at expiration; contrary advice until 7:30 p.m."],
+      ["FC-SEC-901", "The firm's own earlier deadline for final exercise decisions."],
+      ["FC-SEC-866", "OCC notices passed on first in-first out or by approved random pick."],
+      ["FC-SEC-902", "Firm reports its allocation method; FINRA approves it first."],
+      ["FC-SEC-294", "Notice that the seller must fulfill the contract."]
+    ]],
+    ["Complaints, trade review and conduct", [
+      ["FC-SEC-903", "Any written grievance by or for a customer tied to options."],
+      ["FC-SEC-904", "Central file at the main office; branches forward within 30 days."],
+      ["FC-SEC-199", "Keep written complaints and action records at least 4 years."],
+      ["FC-SEC-803", "Complaint data due the 15th of the month after each quarter."],
+      ["FC-SEC-802", "Listed events reported promptly, within 30 calendar days of knowing."],
+      ["FC-SEC-905", "Investigate flagged trades; IB firms report new ones quarterly."],
+      ["FC-SEC-906", "Reports 50+ option contract trades for the firm or covered persons."],
+      ["FC-SEC-823", "Obvious error in price, size or security; may be broken or adjusted."],
+      ["FC-SEC-394", "Promising to protect a customer from losses is prohibited."]
+    ]],
+    ["Options communications", [
+      ["FC-SEC-907", "Every options retail piece except a completed worksheet: designated ROP first."],
+      ["FC-SEC-908", "Before the ODD: general descriptions only, no recommendations or performance."],
+      ["FC-SEC-909", "ODD first, all costs and risks, 60+ days of experience for annualized rates."],
+      ["FC-SEC-910", "Past recommendations: balanced, at least the latest 12 months, with the ODD."],
+      ["FC-SEC-001", "25 or fewer retail investors in 30 days."],
+      ["FC-SEC-002", "More than 25 retail investors in 30 days."]
+    ]],
+    ["Products, strategies and tax", [
+      ["FC-SEC-295", "Exercisable any time through expiration."],
+      ["FC-SEC-296", "Exercisable only in its exercise period on expiration."],
+      ["FC-SEC-298", "Based on an index value; settles in cash."],
+      ["FC-SEC-916", "Call: settlement value - exercise price; put: the reverse; x multiplier."],
+      ["FC-SEC-915", "Parties negotiate its terms under exchange rules; not standardized."],
+      ["FC-SEC-911", "Short call + short put, same strike; gain = premiums, upside unlimited."],
+      ["FC-SEC-912", "Short call and put, call strike above put strike; gain = net premium."],
+      ["FC-SEC-914", "Long stock + short call + long put: caps gain and loss."],
+      ["FC-SEC-917", "Not an equity option, such as a broad index option; 1256 contract."],
+      ["FC-SEC-918", "60% long-term, 40% short-term; open ones marked to market at year end."],
+      ["FC-SEC-919", "Call on stock held that meets IRS tests, not deep in the money."],
+      ["FC-SEC-841", "S&P 500 down 7% or 13% before 3:25 p.m.: 15-minute halt; 20%: day over."]
+    ]]
   ]
 }
