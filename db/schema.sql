@@ -30,3 +30,20 @@ CREATE TABLE IF NOT EXISTS hits (
   at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS hits_lookup ON hits (ip_hash, kind, at);
+-- NCLEX answer data for item calibration (issue #1607). One row per item answered in a finished practice
+-- exam, topic quiz or case study set. attempt_id is a random value made fresh for each finished attempt
+-- (not stored on the device, not linked to any other attempt or visitor); the day is the only time kept.
+-- No IP address, IP hash, name, email or answer text is stored. Existing databases get this table from
+-- db/migrations/2026-12-15-item-responses.sql.
+CREATE TABLE IF NOT EXISTS item_responses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  day TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d','now')),
+  attempt_id TEXT NOT NULL,
+  exam TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  item_id TEXT NOT NULL,
+  points INTEGER NOT NULL,
+  max_points INTEGER NOT NULL,
+  UNIQUE (attempt_id, item_id)
+);
+CREATE INDEX IF NOT EXISTS item_responses_item ON item_responses (item_id);
