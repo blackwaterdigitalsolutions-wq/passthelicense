@@ -133,7 +133,7 @@ class Series57(unittest.TestCase):
         write_csv(target / 'site/data/S57_Bank.csv', self.sample())
         with (target / 'site/data/SEC_Cards.csv').open('a', newline='') as fh:
             csv.DictWriter(fh, fieldnames=banks.CARD_SEC_HEADERS).writerow(
-                {'ID': 'FC-SEC-999', 'Exams': 'S57=F2', 'Term': 'Zz fixture trader term',
+                {'ID': 'FC-SEC-99999', 'Exams': 'S57=F2', 'Term': 'Zz fixture trader term',
                  'Definition': 'A temporary definition.', 'Also Known As': '', 'Related': '',
                  'Source': 'Official fixture', 'Source URL': 'https://www.finra.org', 'Source Type': 'Official guidance'})
         dist = target / 'site/dist'
