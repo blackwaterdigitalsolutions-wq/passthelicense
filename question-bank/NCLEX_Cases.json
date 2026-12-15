@@ -162,10 +162,10 @@
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a2e3c748-28ce-4c50-a182-721912919840"
     }
    ],
-   "status": "draft",
+   "status": "published",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN",
     "DAILYMED:furosemide"
@@ -289,10 +289,10 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-6-copd/"
     }
    ],
-   "status": "draft",
+   "status": "published",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
@@ -449,10 +449,10 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
     }
    ],
-   "status": "draft",
+   "status": "published",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
@@ -555,10 +555,10 @@
      "url": "https://doi.org/10.1016/j.jacc.2024.11.009"
     }
    ],
-   "status": "draft",
+   "status": "published",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN",
     "DAILYMED:nitroglycerin"
@@ -659,10 +659,10 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/5-11-deep-vein-thrombosis-2/"
     }
    ],
-   "status": "draft",
+   "status": "published",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
@@ -753,10 +753,10 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-5-asthma/"
     }
    ],
-   "status": "draft",
+   "status": "published",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN"
    ]
@@ -872,10 +872,10 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/6-7-pneumonia/"
     }
    ],
-   "status": "draft",
+   "status": "published",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN",
     "SSC2026"
@@ -996,10 +996,10 @@
      "url": "https://eguideline.guidelinecentral.com/i/1512419/76"
     }
    ],
-   "status": "draft",
+   "status": "published",
    "author_id": "claude",
-   "checked_by": "",
-   "checked_date": "",
+   "checked_by": "Muse",
+   "checked_date": "2026-12-13",
    "guideline_flags": [
     "NCSBN_2026_PLAN",
     "AHA_BP2025"
@@ -1207,7 +1207,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-13",
@@ -1355,7 +1355,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-13",
@@ -1499,7 +1499,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-2-hypovolemic-shock"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-13",
@@ -1643,7 +1643,7 @@
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=778ac6ae-6bcb-47a4-bcb3-8dd0da9f8836"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-13",
@@ -1748,7 +1748,7 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-13",
@@ -1866,7 +1866,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-1-intracranial-pressure-changes"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-13",
@@ -2043,7 +2043,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingadvancedskills/chapter/6-3-nursing-responsibilities-for-clients-with-chest-tube-drainage-systems/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-13",
@@ -2144,7 +2144,7 @@
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=532e30c4-cbda-4450-b0a0-e08601c202fb"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-13",
@@ -2260,7 +2260,7 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -2375,7 +2375,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -2494,7 +2494,7 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -2681,7 +2681,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/15-4-electrolytes/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -2829,7 +2829,7 @@
      "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -2959,7 +2959,7 @@
      "url": "https://med.libretexts.org/Bookshelves/Nursing/Nursing_Fundamentals_(OpenRN)/15:_Fluids_and_Electrolytes/15.03:_Intravenous_Solutions"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -3097,7 +3097,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-3-electrolyte-imbalance"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -3240,7 +3240,7 @@
      "url": "https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -3449,7 +3449,7 @@
      "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -3597,7 +3597,7 @@
      "url": "https://openstax.org/books/maternal-newborn-nursing/pages/18-4-nursing-care-during-the-fourth-stage-of-labor"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -3697,7 +3697,7 @@
      "url": "https://openstax.org/books/maternal-newborn-nursing/pages/16-4-nursing-interventions-based-on-fetal-heart-rate-and-uterine-contraction-patterns"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -3789,7 +3789,7 @@
      "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -3881,7 +3881,7 @@
      "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -4042,7 +4042,7 @@
      "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -4143,7 +4143,7 @@
      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -4262,7 +4262,7 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-7-seizures-and-epilepsy/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -4376,7 +4376,7 @@
      "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -4505,7 +4505,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -4586,7 +4586,7 @@
      "url": "https://openstax.org/books/psychiatric-mental-health/pages/15-1-schizophrenia"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -4700,7 +4700,7 @@
      "url": "https://www.cdc.gov/stop-overdose/response/index.html"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -4847,7 +4847,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -4935,7 +4935,7 @@
      "url": "https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5031,7 +5031,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5117,7 +5117,7 @@
      "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5215,7 +5215,7 @@
      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/viral-gastroenteritis/treatment"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5310,7 +5310,7 @@
      "url": "https://openstax.org/books/clinical-nursing-skills/pages/15-6-respiration"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5424,7 +5424,7 @@
      "url": "https://openstax.org/books/maternal-newborn-nursing/pages/12-2-conditions-limited-to-pregnancy"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5533,7 +5533,7 @@
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=73b8e5ab-86f8-44f8-b290-346acb81c9ae"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5617,7 +5617,7 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/7-5-diabetes-mellitus/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5676,7 +5676,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/15-4-abuse-and-neglect/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5813,7 +5813,7 @@
      "url": "https://openstax.org/books/maternal-newborn-nursing/pages/21-2-postpartum-hemorrhage"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5882,7 +5882,7 @@
      "url": "https://openstax.org/books/maternal-newborn-nursing/pages/24-2-care-of-common-problems-in-the-newborn"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -5964,7 +5964,7 @@
      "url": "https://www.nimh.nih.gov/sites/default/files/documents/research/research-conducted-at-nimh/asq-toolkit-materials/asq-tool/screening_tool_asq_nimh_toolkit_1.pdf"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -6066,7 +6066,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/14-3-withdrawal-management-and-detoxification/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -6154,7 +6154,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-4-mood-stabilizers/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -6247,7 +6247,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/6-6-antipsychotics/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -6306,7 +6306,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingmhcc/chapter/8-4-applying-the-nursing-process/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -6401,7 +6401,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/23-3-septic-shock"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -6460,7 +6460,7 @@
      "url": "https://www.cdc.gov/stop-overdose/response/index.html"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -6572,7 +6572,7 @@
      "url": "https://wtcs.pressbooks.pub/healthalts/chapter/9-9-cerebrovascular-accident/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -6728,7 +6728,7 @@
      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690178/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -6827,7 +6827,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingfundamentals/chapter/10-5-braden-scale/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -7017,7 +7017,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/17-5-checklist-for-ng-tube-enteral-feeding-by-gravity-with-irrigation/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -7112,7 +7112,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/13-3-bone-fractures"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -7292,7 +7292,7 @@
      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b5c6fcf4-fd37-4fee-8dac-1a3273d95ffe"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -7501,7 +7501,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -7623,7 +7623,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/10-2-fluid-disturbances-and-replacement"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -7761,7 +7761,7 @@
      "url": "https://wtcs.pressbooks.pub/nursingskills/chapter/11-3-oxygenation-equipment/"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",
@@ -7853,7 +7853,7 @@
      "url": "https://openstax.org/books/medical-surgical-nursing/pages/17-5-seizures"
     }
    ],
-   "status": "fact_checked",
+   "status": "published",
    "author_id": "claude",
    "checked_by": "Muse",
    "checked_date": "2026-12-14",

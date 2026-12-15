@@ -1826,5 +1826,233 @@
         ["FC-PN-183", "Allowed for treatment, payment and operations; most other uses need authorization."]
       ]]
     ]
+  },
+  "nclex-rn-clinical-judgment-ngn": {
+    "exam": "nclex-rn",
+    "title": "Clinical judgment, priorities and NGN items",
+    "blurb": "The six clinical judgment steps, how Next Generation NCLEX items are scored, the priority frameworks and the team communication tools.",
+    "figures": [
+      {"type": "table", "title": "The clinical judgment steps (NCSBN)", "span": 2, "head": ["Step", "Name", "What the nurse does"], "rows": [
+        ["First", "Recognize cues", "Picks out relevant information from sources such as history and vital signs"],
+        ["Second", "Analyze cues", "Connects the cues to the client's clinical presentation"],
+        ["Third", "Prioritize hypotheses", "Ranks possible explanations by urgency, likelihood, risk, difficulty and time"],
+        ["Fourth", "Generate solutions", "Sets expected outcomes and the interventions to reach them"],
+        ["Fifth", "Take action", "Carries out the solutions for the highest priority"],
+        ["Sixth", "Evaluate outcomes", "Compares observed outcomes with expected outcomes"]
+      ], "cards": ["FC-RN-185", "FC-RN-186", "FC-RN-187", "FC-RN-188", "FC-RN-189", "FC-RN-190"]},
+      {"type": "table", "title": "How NGN items are scored", "head": ["Method", "How it works"], "rows": [
+        ["0/1", "One point per correct response; nothing subtracted"],
+        ["+/-", "Plus 1 per correct pick, minus 1 per wrong pick; a negative total becomes 0"],
+        ["Rationale", "Points only when both responses in a linked pair are correct"],
+        ["Bow-tie", "5 targets, 1 point each, always 5 points"]
+      ], "cards": ["FC-RN-192", "FC-RN-193", "FC-RN-194", "FC-RN-195"]},
+      {"type": "table", "title": "Priority frameworks", "head": ["Framework", "Order"], "rows": [
+        ["ABCs", "Airway, breathing and circulation before other care"],
+        ["Maslow", "Physiological, then safety, love and belonging, esteem, self-actualization"],
+        ["CURE", "Critical, Urgent, Routine, Extras"]
+      ], "cards": ["FC-RN-196", "FC-RN-197", "FC-RN-198"]},
+      {"type": "table", "title": "Team communication (TeamSTEPPS)", "span": 2, "head": ["Tool", "Use"], "rows": [
+        ["SBAR", "Situation, Background, Assessment, Recommendation for critical information"],
+        ["I-PASS", "Handoff: Illness severity, Patient summary, Action list, Situation awareness, Synthesis by receiver"],
+        ["Check-back", "Closed loop: the sender confirms the receiver understood"],
+        ["Two-challenge rule", "Anyone can stop the line for an essential safety breach"],
+        ["DESC script", "Describe, Express concerns, Suggest alternatives, state Consequences"]
+      ], "cards": ["FC-RN-205", "FC-RN-209", "FC-RN-207", "FC-RN-210", "FC-RN-213"]}
+    ],
+    "sections": [
+      ["Clinical judgment", [
+        ["FC-RN-183", "NCSBN's six-step model; case study items follow its order."],
+        ["FC-RN-184", "Using nursing knowledge to find the priority concern and best solutions."],
+        ["FC-RN-191", "Six unfolding items on one client; the exam has three (18 items)."]
+      ]],
+      ["Priority clues", [
+        ["FC-RN-199", "Discomfort or significant safety risk; next after critical needs."],
+        ["FC-RN-200", "Sudden, severe onset; acute pain needs immediate assessment."],
+        ["FC-RN-201", "Slow onset; the body has often adjusted."],
+        ["FC-RN-202", "Happening now; usually comes before a risk problem."],
+        ["FC-RN-203", "No signs yet; at times it can outrank an actual problem."],
+        ["FC-RN-204", "Not expected in the illness; often needs immediate action."]
+      ]],
+      ["More team tools", [
+        ["FC-RN-206", "Announces important or critical information."],
+        ["FC-RN-208", "Passes information, authority and responsibility at care transitions."],
+        ["FC-RN-211", "Short session before the start: plan, roles, contingencies."],
+        ["FC-RN-212", "Watching teammates so mistakes are caught quickly."]
+      ]]
+    ]
+  },
+  "nclex-rn-emergencies": {
+    "exam": "nclex-rn",
+    "title": "Acute and emergency conditions",
+    "blurb": "The key signs of conditions that need fast recognition, grouped by body system, with the first actions the cards name.",
+    "figures": [
+      {"type": "table", "title": "Heart and lungs", "span": 2, "head": ["Condition", "Key signs"], "rows": [
+        ["Heart failure", "Short of breath, swollen feet and ankles, weight gain"],
+        ["Pulmonary embolism", "Sharp or stabbing chest pain, worse with deep breathing"],
+        ["Deep vein thrombosis", "Swollen, painful, warm, red leg or arm; can lead to a pulmonary embolism"],
+        ["Pneumothorax", "Sharp chest pain worse with a deep breath or cough"],
+        ["ARDS", "Short of breath and rapid breathing, usually 24 to 48 hours after a lung injury"],
+        ["Cardiac tamponade", "Faint heart sounds, bulging neck veins, low blood pressure"],
+        ["Unstable angina", "Sudden chest pain, worsening fast or at rest; treat right away"],
+        ["Myocardial infarction", "Chest pain or pressure over 20 minutes, may spread to arms, neck, jaw or back"]
+      ], "cards": ["FC-RN-214", "FC-RN-215", "FC-RN-216", "FC-RN-217", "FC-RN-219", "FC-RN-235", "FC-RN-237", "FC-RN-238"]},
+      {"type": "table", "title": "Hormones and glucose", "head": ["Condition", "Key signs or first step"], "rows": [
+        ["DKA", "Deep, rapid breathing; fruity breath"],
+        ["HHS", "Very high glucose without ketones; confusion"],
+        ["SIADH", "Water retention, low sodium; limit fluids first"],
+        ["Central DI", "Heavy urination, extreme thirst; desmopressin"],
+        ["Adrenal crisis", "Inject hydrocortisone right away"],
+        ["Myxedema coma", "Low temperature, slow breathing, low blood pressure"],
+        ["Thyroid storm", "Sudden worse hyperthyroid symptoms; hospital care"]
+      ], "cards": ["FC-RN-220", "FC-RN-221", "FC-RN-222", "FC-RN-223", "FC-RN-225", "FC-RN-228", "FC-RN-230"]},
+      {"type": "table", "title": "Brain, nerves and muscles", "head": ["Condition", "Key signs"], "rows": [
+        ["Stroke", "Clot or bleed; call 911 at the first signs"],
+        ["TIA", "Stroke-like signs up to 24 hours, most often 1 to 2"],
+        ["Increased ICP", "Headache, vomiting, less alert, vision changes"],
+        ["Myasthenic crisis", "Weak breathing muscles"],
+        ["Guillain-Barre", "Weakness from legs to arms; can affect breathing"],
+        ["Compartment syndrome", "Pain far worse than expected, numbness, pallor; surgery at once"]
+      ], "cards": ["FC-RN-244", "FC-RN-245", "FC-RN-246", "FC-RN-232", "FC-RN-233", "FC-RN-234"]},
+      {"type": "table", "title": "Abdomen, shock and pregnancy", "span": 2, "head": ["Condition", "Key signs"], "rows": [
+        ["Acute pancreatitis", "Upper belly pain to the back; amylase and lipase up"],
+        ["Peritonitis", "Very tender, board-like belly; emergency"],
+        ["Sepsis", "Fever or low temperature, fast heartbeat, confusion, low blood pressure"],
+        ["Hypovolemic shock", "Over 15 to 20 percent blood loss; cool, clammy skin"],
+        ["Anaphylaxis", "Wheezing, hives, face or tongue swelling; epinephrine now"],
+        ["Preeclampsia", "High blood pressure plus organ damage after week 20"],
+        ["Placental abruption", "Vaginal bleeding with painful contractions"],
+        ["Placenta previa", "Sudden vaginal bleeding; nothing in the vagina"]
+      ], "cards": ["FC-RN-239", "FC-RN-240", "FC-RN-247", "FC-RN-248", "FC-RN-249", "FC-RN-250", "FC-RN-251", "FC-RN-252"]}
+    ],
+    "sections": [
+      ["Chronic conditions behind the emergencies", [
+        ["FC-RN-218", "Hard to breathe; chronic bronchitis and emphysema; smoking."],
+        ["FC-RN-224", "Darker skin, weakness, fatigue, low blood pressure on standing."],
+        ["FC-RN-226", "High cortisol, usually from steroids; round face, purple stretch marks."],
+        ["FC-RN-227", "Cold, constipated, tired, dry skin, weight gain."],
+        ["FC-RN-229", "Heat sensitive, sweating, nervous, racing heart; often Graves."],
+        ["FC-RN-231", "Weakness worse with activity, better with rest; double vision, droopy lids."],
+        ["FC-RN-236", "Irregular atrial rhythm; clots can travel to the brain and cause a stroke."]
+      ]],
+      ["Also urgent", [
+        ["FC-RN-241", "Distention, cramping, vomiting, no gas passed."],
+        ["FC-RN-242", "Confusion and asterixis when the liver cannot clear ammonia."],
+        ["FC-RN-243", "Kidneys fail in under 2 days; urine output may drop to none."]
+      ]]
+    ]
+  },
+  "nclex-pn-clinical-judgment-ngn": {
+    "exam": "nclex-pn",
+    "title": "Clinical judgment, priorities and NGN items",
+    "blurb": "The six clinical judgment steps, how Next Generation NCLEX items are scored, the priority frameworks and the team communication tools.",
+    "figures": [
+      {"type": "table", "title": "The clinical judgment steps (NCSBN)", "span": 2, "head": ["Step", "Name", "What the nurse does"], "rows": [
+        ["First", "Recognize cues", "Picks out relevant information from sources such as history and vital signs"],
+        ["Second", "Analyze cues", "Connects the cues to the client's clinical presentation"],
+        ["Third", "Prioritize hypotheses", "Ranks possible explanations by urgency, likelihood, risk, difficulty and time"],
+        ["Fourth", "Generate solutions", "Sets expected outcomes and the interventions to reach them"],
+        ["Fifth", "Take action", "Carries out the solutions for the highest priority"],
+        ["Sixth", "Evaluate outcomes", "Compares observed outcomes with expected outcomes"]
+      ], "cards": ["FC-PN-186", "FC-PN-187", "FC-PN-188", "FC-PN-189", "FC-PN-190", "FC-PN-191"]},
+      {"type": "table", "title": "How NGN items are scored", "head": ["Method", "How it works"], "rows": [
+        ["0/1", "One point per correct response; nothing subtracted"],
+        ["+/-", "Plus 1 per correct pick, minus 1 per wrong pick; a negative total becomes 0"],
+        ["Rationale", "Points only when both responses in a linked pair are correct"],
+        ["Bow-tie", "5 targets, 1 point each, always 5 points"]
+      ], "cards": ["FC-PN-193", "FC-PN-194", "FC-PN-195", "FC-PN-196"]},
+      {"type": "table", "title": "Priority frameworks", "head": ["Framework", "Order"], "rows": [
+        ["ABCs", "Airway, breathing and circulation before other care"],
+        ["Maslow", "Physiological, then safety, love and belonging, esteem, self-actualization"],
+        ["CURE", "Critical, Urgent, Routine, Extras"]
+      ], "cards": ["FC-PN-197", "FC-PN-198", "FC-PN-199"]},
+      {"type": "table", "title": "Team communication (TeamSTEPPS)", "span": 2, "head": ["Tool", "Use"], "rows": [
+        ["SBAR", "Situation, Background, Assessment, Recommendation for critical information"],
+        ["I-PASS", "Handoff: Illness severity, Patient summary, Action list, Situation awareness, Synthesis by receiver"],
+        ["Check-back", "Closed loop: the sender confirms the receiver understood"],
+        ["Two-challenge rule", "Anyone can stop the line for an essential safety breach"],
+        ["DESC script", "Describe, Express concerns, Suggest alternatives, state Consequences"]
+      ], "cards": ["FC-PN-206", "FC-PN-210", "FC-PN-208", "FC-PN-211", "FC-PN-214"]}
+    ],
+    "sections": [
+      ["Clinical judgment", [
+        ["FC-PN-184", "NCSBN's six-step model; case study items follow its order."],
+        ["FC-PN-185", "Using nursing knowledge to find the priority concern and best solutions."],
+        ["FC-PN-192", "Six unfolding items on one client; the exam has three (18 items)."]
+      ]],
+      ["Priority clues", [
+        ["FC-PN-200", "Discomfort or significant safety risk; next after critical needs."],
+        ["FC-PN-201", "Sudden, severe onset; acute pain needs immediate assessment."],
+        ["FC-PN-202", "Slow onset; the body has often adjusted."],
+        ["FC-PN-203", "Happening now; usually comes before a risk problem."],
+        ["FC-PN-204", "No signs yet; at times it can outrank an actual problem."],
+        ["FC-PN-205", "Not expected in the illness; often needs immediate action."]
+      ]],
+      ["More team tools", [
+        ["FC-PN-207", "Announces important or critical information."],
+        ["FC-PN-209", "Passes information, authority and responsibility at care transitions."],
+        ["FC-PN-212", "Short session before the start: plan, roles, contingencies."],
+        ["FC-PN-213", "Watching teammates so mistakes are caught quickly."]
+      ]]
+    ]
+  },
+  "nclex-pn-emergencies": {
+    "exam": "nclex-pn",
+    "title": "Acute and emergency conditions",
+    "blurb": "The key signs of conditions that need fast recognition, grouped by body system, with the first actions the cards name.",
+    "figures": [
+      {"type": "table", "title": "Heart and lungs", "span": 2, "head": ["Condition", "Key signs"], "rows": [
+        ["Heart failure", "Short of breath, swollen feet and ankles, weight gain"],
+        ["Pulmonary embolism", "Sharp or stabbing chest pain, worse with deep breathing"],
+        ["Deep vein thrombosis", "Swollen, painful, warm, red leg or arm; can lead to a pulmonary embolism"],
+        ["Pneumothorax", "Sharp chest pain worse with a deep breath or cough"],
+        ["ARDS", "Short of breath and rapid breathing, usually 24 to 48 hours after a lung injury"],
+        ["Cardiac tamponade", "Faint heart sounds, bulging neck veins, low blood pressure"],
+        ["Unstable angina", "Sudden chest pain, worsening fast or at rest; treat right away"],
+        ["Myocardial infarction", "Chest pain or pressure over 20 minutes, may spread to arms, neck, jaw or back"]
+      ], "cards": ["FC-PN-215", "FC-PN-216", "FC-PN-217", "FC-PN-218", "FC-PN-220", "FC-PN-236", "FC-PN-238", "FC-PN-239"]},
+      {"type": "table", "title": "Hormones and glucose", "head": ["Condition", "Key signs or first step"], "rows": [
+        ["DKA", "Deep, rapid breathing; fruity breath"],
+        ["HHS", "Very high glucose without ketones; confusion"],
+        ["SIADH", "Water retention, low sodium; limit fluids first"],
+        ["Central DI", "Heavy urination, extreme thirst; desmopressin"],
+        ["Adrenal crisis", "Inject hydrocortisone right away"],
+        ["Myxedema coma", "Low temperature, slow breathing, low blood pressure"],
+        ["Thyroid storm", "Sudden worse hyperthyroid symptoms; hospital care"]
+      ], "cards": ["FC-PN-221", "FC-PN-222", "FC-PN-223", "FC-PN-224", "FC-PN-226", "FC-PN-229", "FC-PN-231"]},
+      {"type": "table", "title": "Brain, nerves and muscles", "head": ["Condition", "Key signs"], "rows": [
+        ["Stroke", "Clot or bleed; call 911 at the first signs"],
+        ["TIA", "Stroke-like signs up to 24 hours, most often 1 to 2"],
+        ["Increased ICP", "Headache, vomiting, less alert, vision changes"],
+        ["Myasthenic crisis", "Weak breathing muscles"],
+        ["Guillain-Barre", "Weakness from legs to arms; can affect breathing"],
+        ["Compartment syndrome", "Pain far worse than expected, numbness, pallor; surgery at once"]
+      ], "cards": ["FC-PN-245", "FC-PN-246", "FC-PN-247", "FC-PN-233", "FC-PN-234", "FC-PN-235"]},
+      {"type": "table", "title": "Abdomen, shock and pregnancy", "span": 2, "head": ["Condition", "Key signs"], "rows": [
+        ["Acute pancreatitis", "Upper belly pain to the back; amylase and lipase up"],
+        ["Peritonitis", "Very tender, board-like belly; emergency"],
+        ["Sepsis", "Fever or low temperature, fast heartbeat, confusion, low blood pressure"],
+        ["Hypovolemic shock", "Over 15 to 20 percent blood loss; cool, clammy skin"],
+        ["Anaphylaxis", "Wheezing, hives, face or tongue swelling; epinephrine now"],
+        ["Preeclampsia", "High blood pressure plus organ damage after week 20"],
+        ["Placental abruption", "Vaginal bleeding with painful contractions"],
+        ["Placenta previa", "Sudden vaginal bleeding; nothing in the vagina"]
+      ], "cards": ["FC-PN-240", "FC-PN-241", "FC-PN-248", "FC-PN-249", "FC-PN-250", "FC-PN-251", "FC-PN-252", "FC-PN-253"]}
+    ],
+    "sections": [
+      ["Chronic conditions behind the emergencies", [
+        ["FC-PN-219", "Hard to breathe; chronic bronchitis and emphysema; smoking."],
+        ["FC-PN-225", "Darker skin, weakness, fatigue, low blood pressure on standing."],
+        ["FC-PN-227", "High cortisol, usually from steroids; round face, purple stretch marks."],
+        ["FC-PN-228", "Cold, constipated, tired, dry skin, weight gain."],
+        ["FC-PN-230", "Heat sensitive, sweating, nervous, racing heart; often Graves."],
+        ["FC-PN-232", "Weakness worse with activity, better with rest; double vision, droopy lids."],
+        ["FC-PN-237", "Irregular atrial rhythm; clots can travel to the brain and cause a stroke."]
+      ]],
+      ["Also urgent", [
+        ["FC-PN-242", "Distention, cramping, vomiting, no gas passed."],
+        ["FC-PN-243", "Confusion and asterixis when the liver cannot clear ammonia."],
+        ["FC-PN-244", "Kidneys fail in under 2 days; urine output may drop to none."]
+      ]]
+    ]
   }
 }
