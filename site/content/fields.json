@@ -370,6 +370,7 @@
     },
     {
       "slug": "nclex-rn",
+      "collect_responses": "2026-12-15",
       "field": "healthcare",
       "name": "NCLEX-RN",
       "desc": "The licensing exam for registered nurses: Next Generation NCLEX item types, case studies and clinical judgment, built to the 2026 test plan.",
@@ -428,6 +429,7 @@
     },
     {
       "slug": "nclex-pn",
+      "collect_responses": "2026-12-15",
       "field": "healthcare",
       "name": "NCLEX-PN",
       "desc": "The licensing exam for practical and vocational nurses: Next Generation NCLEX item types, case studies and clinical judgment within PN scope, built to the 2026 test plan.",
