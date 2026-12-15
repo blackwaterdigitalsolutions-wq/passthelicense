@@ -2599,6 +2599,42 @@ FILES['study-plan.html'] = page('study-plan.html', 'Free Study Plan Generator fo
 
 # ---------------------------------------------------------------- legal
 upd = f"{TODAY.strftime('%B')} {TODAY.day}, {TODAY.year}"
+# Anonymous NCLEX answer data (issue #1607). An NGN exam's collect_responses date in fields.json turns on the
+# exam page's data-ngn-collect (ngn-sim.js then posts finished attempts to functions/api/responses.js, which also
+# needs RESPONSES_ENABLED=1 on the Pages project) and adds the matching Privacy Policy text, dated that day.
+# No date anywhere: the policy keeps saying quiz answers are not sent, and nothing is sent.
+def privacy_answer_text(since):
+    if not since:
+        return {'ANSWERS_SENT': 'Your quiz answers are processed in your browser and are not sent to us.',
+                'ANSWERS_SECTION': '', 'ANSWERS_SPAM': '', 'ANSWERS_RETENTION': ''}
+    return {
+        'ANSWERS_SENT': 'Your quiz answers are processed in your browser and are not sent to us, except the anonymous '
+                        'NCLEX answer data described below.',
+        'ANSWERS_SECTION': (
+            '    <h3>Anonymous NCLEX answer data</h3>\n'
+            '    <p>When you finish an NCLEX-RN or NCLEX-PN practice exam, topic quiz, or case study set, your browser sends us, '
+            'for each item you answered, the item ID and the points you earned out of the points possible. These are grouped '
+            'under a random attempt number that your browser makes for that one attempt and then discards: it is not saved on '
+            'your device and is not linked to any other attempt, to you, or to your device. We store the date (not the time) '
+            'with this data. We do not receive the answers you chose, and we do not store your name, email address, or IP '
+            'address with it. To limit abuse, each submission counts against the same daily IP hash described under Spam '
+            'prevention. We use this data only to measure how hard each item is, so we can improve the items and build a '
+            'practice exam that adapts to your answers. It is not sent if your browser has Global Privacy Control or Do Not '
+            'Track turned on, and in the European Economic Area, the United Kingdom, and Switzerland it is sent only if you '
+            'have accepted analytics in the consent message.</p>\n'),
+        'ANSWERS_SPAM': ', and on NCLEX answer data',
+        'ANSWERS_RETENTION': 'Anonymous NCLEX answer data is kept for as long as we use it to measure item difficulty. ',
+    }
+_RESPONSE_DATES = sorted(x['collect_responses'] for x in load_json('fields.json').get('exams', [])
+                         if x.get('engine') == 'ngn' and x.get('collect_responses'))
+for _d in _RESPONSE_DATES:
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', _d):
+        raise SystemExit(f'fields.json collect_responses must be a YYYY-MM-DD date, got {_d!r}')
+RESPONSES_SINCE = _RESPONSE_DATES[0] if _RESPONSE_DATES else ''
+if RESPONSES_SINCE:
+    _rs = datetime.date.fromisoformat(_RESPONSE_DATES[-1])
+    _old = datetime.datetime.strptime(LEGAL_UPDATED['privacy.html'], '%B %d, %Y').date()
+    if _rs > _old: LEGAL_UPDATED['privacy.html'] = f"{_rs.strftime('%B')} {_rs.day}, {_rs.year}"
 def legal(fname, label, title, desc, inner):
     body = body_template('legal.html', crumbs=crumbs('', [(None, label)]), label=e(label),
                          updated=LEGAL_UPDATED.get(fname, upd), inner=inner)
@@ -2640,19 +2676,11 @@ def nclex_notices():
 def nclex_footer():
     """Bottom of every NCLEX page: the trademark attribution."""
     return f'<p class="nclex-tm fine">{NCLEX_TM}</p>'
-_NGN_SLUGS = {x['slug'] for x in REGISTRY_EXAMS if x.get('engine') == 'ngn'}
-def nclex_study_page(slug, body):
-    """#1571 on NCLEX flashcard and glossary pages: the banner right under the page head. The pages pass
-    NCLEX_STUDY_FOOT as their end-of-page disclaimer (not clinical advice, trademark line)."""
-    if slug not in _NGN_SLUGS: return body
-    i = body.index('<div class="page-head">'); j = body.index('\n  </div>', i) + len('\n  </div>')
-    return body[:j] + '\n  ' + nclex_banner() + body[j:]
-NCLEX_STUDY_FOOT = '<p>Practice content, not clinical advice.</p>' + nclex_footer()
 
 legal('disclaimer.html', 'Disclaimer', 'Disclaimer | Pass the License', 'Pass the License is a study aid only and is not affiliated with any testing provider or regulator.',
       content('legal/disclaimer.html', CONTACT=CONTACT, fields_text=FIELDS_TEXT) + (nclex_legal_section() if NCLEX_LIVE else ''))
 legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'What Pass the License collects, how cookies, ads and analytics work, how long data is kept, and your privacy rights and choices.',
-      content('legal/privacy.html', CONTACT=CONTACT))
+      content('legal/privacy.html', CONTACT=CONTACT, **privacy_answer_text(RESPONSES_SINCE)))
 legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'The rules for using Pass the License: personal study use, our content, what is not allowed, no warranty, and limits on liability.',
       content('legal/terms.html', CONTACT=CONTACT) + (nclex_legal_section() if NCLEX_LIVE else ''))
 
@@ -2973,7 +3001,8 @@ def _ngn_page(x, f):
         f'<section class="block narrow" id="faqs"><h2>{nm} FAQs</h2>{faq_html(faqs)}</section>'
         '<section class="block narrow prose">' + nclex_legal_section() + nclex_footer() + '</section>')  # #1571
     quiz = (nclex_notices() +  # #1571: banner and one-time acknowledgement before the practice tool
-            f'<div class="ngn-sim-host" id="practice" data-ngn-sim="@{e(x["slug"])}" data-ngn-src="ngn-{e(x["slug"])}.js">'
+            f'<div class="ngn-sim-host" id="practice" data-ngn-sim="@{e(x["slug"])}" data-ngn-src="ngn-{e(x["slug"])}.js"'
+            + (' data-ngn-collect="1"' if x.get('collect_responses') else '') + '>'
             '<p class="quiz-loading" role="status">Loading practice... If it does not open, <a href="">reload this page</a>.</p>'
             '<noscript><p class="note">Turn on JavaScript to practice.</p></noscript></div>')
     crumb = field_crumb(f['slug']) + [(None, x['name'])]
@@ -3474,9 +3503,7 @@ for fd in FC_BUILT:
         states_json=e(json.dumps([{'c': c, 'n': STATE_NAMES.get(c, c), 'c_n': len(v['cards'])} for c, v in sorted(fd['states'].items(), key=lambda kv: STATE_NAMES.get(kv[0], kv[0]))],
                                  separators=(',', ':'))),
         practice_line=(f'Ready to test yourself? <a href="../{prac}">Take the {e(fd["name"])} practice test</a>.' if prac else ''),
-        disclaimer='<p>Independent study material. Pass the License is not affiliated with FINRA.</p>' if fd['securities']
-                   else NCLEX_STUDY_FOOT if fd['slug'] in _NGN_SLUGS else '')
-    body = nclex_study_page(fd['slug'], body)
+        disclaimer='<p>Independent study material. Pass the License is not affiliated with FINRA.</p>' if fd['securities'] else '')
     FILES[fd['page']] = page(fd['page'], ttl(f"{fd['name']} Flashcards"),
         f"Free {fd['name']} flashcards: {plural(len(fd['cards']), 'plain-English term-and-definition card')}. Flip, mark what you know, "
         f"and drill the ones you missed. Progress saves on your device.",
@@ -3535,6 +3562,7 @@ def _cs_topics(exam, fd):
     if gl:
         out += f'<p class="note">Need a definition? Look it up in the <a href="../{gl}">{"securities" if fd["securities"] else e(fd["name"])} glossary</a>.</p>'
     return out + '</nav>'
+_NGN_SLUGS = {x['slug'] for x in REGISTRY_EXAMS if x.get('engine') == 'ngn'}
 def _cs_nclex(fd, body):
     """NCLEX sheets (#1603) carry the #1571 notices: the disclaimer banner above the sheet on the web page, and the
     trademark attribution plus 'not clinical advice' in the sheet's footer, so it prints too."""
@@ -3686,9 +3714,7 @@ for gl in GLOSSARIES:
         topics_intro=('Grouped by each exam\'s content outline. Pick a term to jump to its definition.' if gl['securities']
                       else 'Grouped the way the exam content is organized. Pick a term to jump to its definition.'),
         next_links=''.join(nxt),
-        disclaimer='<p>Independent study material. Pass the License is not affiliated with FINRA or NASAA.</p>' if gl['securities']
-                   else NCLEX_STUDY_FOOT if gl['slug'] in _NGN_SLUGS else '')
-    body = nclex_study_page(gl['slug'], body)
+        disclaimer='<p>Independent study material. Pass the License is not affiliated with FINRA or NASAA.</p>' if gl['securities'] else '')
     FILES[gl['page']] = page(gl['page'], ttl(gl['title']),
         f"Plain-English {gl['name'].lower()} glossary: {plural(len(gl['items']), 'term')} defined, A to Z, each with a flashcard. Search by word or browse by topic.",
         body, 'glossary/index.html', [crumb_schema([('glossary/index.html', 'Glossary'), (gl['page'], gl['name'])]),
@@ -3900,8 +3926,9 @@ FILES[NGN_PRACTICE] = page(NGN_PRACTICE, 'NCLEX Practice Modes Preview | Pass th
     f'<script type="application/json" id="ngn-sim-data">{_sim_json}</script></div>', '', None, noindex=True)
 
 # Public NCLEX correction log (#1571): every fixed item from site/content/nclex_corrections.json, newest first.
-# Hidden with the other NCLEX pages until the NCLEX launch (#1605, #1606).
-HIDDEN_PAGES.add(NCLEX_CORRECTIONS)
+# Hidden with the other NCLEX pages until the NCLEX launch (#1605, #1606): public once either exam is live.
+if not any(x['live'] for x in REGISTRY_EXAMS if x['slug'] in ('nclex-rn', 'nclex-pn')):
+    HIDDEN_PAGES.add(NCLEX_CORRECTIONS)
 _ncx = load_json('nclex_corrections.json')['entries']
 for _c in _ncx:
     if set(_c) != {'date', 'item_id', 'change', 'pr'} or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', _c['date']) \
@@ -3920,7 +3947,7 @@ _ncx_body = ('<div class="wrap"><div class="single-column"><div class="page-head
     + nclex_legal_section() + nclex_footer() + '</div></div>')
 FILES[NCLEX_CORRECTIONS] = page(NCLEX_CORRECTIONS, 'NCLEX Correction Log | Pass the License',
     'Every correction to a Pass the License NCLEX practice item: the date, the item and what changed.',
-    _ncx_body, '', None, noindex=True)
+    _ncx_body, '', None, noindex=NCLEX_CORRECTIONS in HIDDEN_PAGES)
 
 FILES['404.html'] = page('404.html', 'Page not found | Pass the License', 'Page not found.', body, '', None, noindex=True)
 

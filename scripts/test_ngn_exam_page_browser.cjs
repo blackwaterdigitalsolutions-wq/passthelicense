@@ -1,10 +1,10 @@
 // Browser checks for the NCLEX exam pages (#1604): nclex-rn-practice-test.html and nclex-pn-practice-test.html.
-// Both pages are hidden (noindex) until launch, load their exam's bank (assets/ngn-<slug>.js) before the practice
+// Each page is hidden (noindex) until its exam's live flag is on (#1605, #1606), loads their exam's bank (assets/ngn-<slug>.js) before the practice
 // module, and carry the at-a-glance facts (fee change, retakes), the scoring explainer, the eight test plan
 // categories, the repeat-taker and international sections and the FAQs. With a bank in place (the sample items,
 // routed in here so the check does not depend on what is published), the practice modes run, a weak-spot link
 // from the progress box opens the topic quiz on that category, no ad sits inside the practice area, and the page
-// fits a 360px phone. The NCLEX flashcard, glossary and cheat sheet pages carry the same notices (#1571).
+// fits a 360px phone.
 // Run against a local build: python3 -m http.server 8765 --bind 127.0.0.1 --directory site/dist
 const assert = require('assert');
 const fs = require('fs');
@@ -17,6 +17,8 @@ const prev = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site/content
 const NEEDS = {MOC: 'Management of Care', SIPC: 'Safety and Infection Prevention and Control', HPM: 'Health Promotion and Maintenance',
                PSY: 'Psychosocial Integrity', BCC: 'Basic Care and Comfort', PPT: 'Pharmacological and Parenteral Therapies',
                RRP: 'Reduction of Risk Potential', PA: 'Physiological Adaptation'};
+const LIVE = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site/content/fields.json'), 'utf8'))
+  .exams.filter(x => x.engine === 'ngn').map(x => [x.slug, !!x.live]));
 const sample = {exam: 'RN', slug: 'nclex-rn', needs: NEEDS, items: prev.items.concat(prev.case_items), cases: [prev.case]};
 
 (async () => {
@@ -36,7 +38,8 @@ const sample = {exam: 'RN', slug: 'nclex-rn', needs: NEEDS, items: prev.items.co
   for (const [slug, name, other] of [['nclex-rn', 'NCLEX-RN', 'NCLEX-PN'], ['nclex-pn', 'NCLEX-PN', 'NCLEX-RN']]) {
     await page.goto(`${origin}/${slug}-practice-test.html`);
     await page.locator('.ngn-sim-start').waitFor();
-    assert.strictEqual(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex', `${slug} hidden until launch`);
+    assert.strictEqual(await page.locator('meta[name="robots"]').count() > 0 &&
+                       await page.locator('meta[name="robots"]').getAttribute('content') === 'noindex', !LIVE[slug], `${slug} noindex only until launch`);
     const srcs = await page.locator('script[src*="assets/ngn-"]').evaluateAll(ns => ns.map(n => n.getAttribute('src').replace(/\?.*/, '').replace(/^.*assets\//, '')));
     assert.deepStrictEqual(srcs, ['ngn-legal.js', 'ngn-score.js', 'ngn-render.js', 'ngn-case.js', `ngn-${slug}.js`, 'ngn-sim.js'], `${slug} script order`);
     assert.strictEqual(await page.locator('.nclex-banner').count(), 1, `${slug} disclaimer banner (#1571)`);
@@ -56,19 +59,6 @@ const sample = {exam: 'RN', slug: 'nclex-rn', needs: NEEDS, items: prev.items.co
     for (const a of await page.locator('#exam-facts a[target="_blank"], #scoring a, #retake a').evaluateAll(ns => ns.map(n => n.href)))
       assert.ok(a.startsWith('https://'), `official https source: ${a}`);
   }
-
-  // 1b. Every other NCLEX page carries the same notices (#1571): flashcards, glossary and the main cheat sheet. The
-  // banner sits right under the page head; the end of the page says not clinical advice and gives the trademark line.
-  for (const slug of ['nclex-rn', 'nclex-pn'])
-    for (const url of [`flashcards/${slug}.html`, `glossary/${slug}.html`, `cheat-sheets/${slug}.html`]) {
-      await page.goto(`${origin}/${url}`);
-      assert.strictEqual(await page.locator('.nclex-banner').count(), 1, `${url} disclaimer banner (#1571)`);
-      assert.match(await page.locator('.nclex-banner').textContent(), /not affiliated with or endorsed by NCSBN/, `${url} banner text`);
-      assert.match(await page.locator('main').innerText(), /not clinical advice/i, `${url} not clinical advice`);
-      assert.match(await page.locator('main').innerText(), /registered trademarks of NCSBN/, `${url} trademark line`);
-      if (!url.startsWith('cheat-sheets/'))
-        assert.ok(await page.locator('.page-head + .nclex-banner').count() === 1, `${url} banner under the page head`);
-    }
 
   // 2. With a bank: the practice modes run on this exam's items.
   await page.route('**/assets/ngn-nclex-rn.js*', r => r.fulfill({contentType: 'application/javascript',

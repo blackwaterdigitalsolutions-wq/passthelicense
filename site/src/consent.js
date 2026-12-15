@@ -29,6 +29,8 @@
   }
 
   function analytics(granted){
+    /* Read by ngn-sim.js before it sends anonymous NCLEX answer data (#1607). */
+    window.ptlAnalyticsConsent=!!granted;
     if(typeof window.gtag==='function'){
       window.gtag('consent','update',{analytics_storage:granted?'granted':'denied'});
     }
@@ -51,6 +53,7 @@
     if(!ok||!data)return;
     if(!data.gdprApplies){
       /* The CMP says the rules do not apply here: anyone the time zone guess held back starts now. */
+      window.ptlAnalyticsConsent=true;
       if(typeof window.ptlPosthogInit==='function')window.ptlPosthogInit();
       return;
     }

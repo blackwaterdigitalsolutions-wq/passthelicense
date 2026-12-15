@@ -157,4 +157,26 @@ eq(SIM.clock(5 * 3600 * 1000), '5:00:00', 'five hours');
 eq(SIM.clock(61500), '0:01:02', 'rounds up partial seconds');
 eq(SIM.clock(-5), '0:00:00', 'never negative');
 
+// Anonymous answer data (#1607): only answered items of this exam, whole points, capped at 160; nothing else.
+{
+  const res = {'RN-0002': {points: 1, max: 1}, 'RN-0001': {points: 2, max: 5}, 'PN-0001': {points: 1, max: 1},
+               'RN-CS-001-1': {points: 0, max: 2}, 'RN-0003': {points: 3, max: 1}, 'RN-0004': {points: 0, max: 0}};
+  const p = SIM.researchPayload('RN', 'quiz', res, 'f'.repeat(32));
+  eq(p, {attempt: 'f'.repeat(32), exam: 'RN', mode: 'quiz',
+         items: [{id: 'RN-0001', p: 2, m: 5}, {id: 'RN-0002', p: 1, m: 1}, {id: 'RN-CS-001-1', p: 0, m: 2}]}, 'payload');
+  eq(SIM.researchPayload('RN', 'quiz', {}, 'x'), null, 'nothing answered, nothing sent');
+  const many = {};
+  for (let k = 1; k <= 200; k++) many['PN-' + String(k).padStart(4, '0')] = {points: 1, max: 1};
+  eq(SIM.researchPayload('PN', 'sim150', many, 'a').items.length, 160, 'capped at 160 items');
+  ok(SIM.researchAllowed({navigator: {}}), 'allowed by default outside the consent regions');
+  ok(!SIM.researchAllowed({navigator: {globalPrivacyControl: true}}), 'Global Privacy Control stops it');
+  ok(!SIM.researchAllowed({navigator: {doNotTrack: '1'}}), 'Do Not Track stops it');
+  ok(!SIM.researchAllowed({navigator: {}, ptlConsentRegion: true}), 'consent region waits for consent');
+  ok(SIM.researchAllowed({navigator: {}, ptlConsentRegion: true, ptlAnalyticsConsent: true}), 'consent given');
+  ok(!SIM.researchAllowed({navigator: {}, ptlConsentRegion: true, ptlAnalyticsConsent: false}), 'consent refused');
+  ok(!SIM.researchAllowed(null), 'no window');
+  const a = SIM.attemptId({crypto: require('crypto').webcrypto}), b = SIM.attemptId({crypto: require('crypto').webcrypto});
+  ok(/^[0-9a-f]{32}$/.test(a) && a !== b, 'fresh 32-hex attempt id each time');
+  eq(SIM.attemptId({}), null, 'no crypto, no id (then nothing is sent)');
+}
 console.log(`ngn sim checks passed (${checks})`);
