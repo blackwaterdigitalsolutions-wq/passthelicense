@@ -229,6 +229,7 @@ function answerIn(sel) {
       const host = document.querySelector('[data-ngn-sim]');
       const data = JSON.parse(document.getElementById(host.getAttribute('data-ngn-sim')).textContent);
       host.textContent = '';
+      window.ptlAnalyticsConsent = true;  // CI runs in UTC, which counts as a possible consent region
       window.PTL_NGN_SIM.mount(host, data, {collect: true});
     });
     await page.selectOption('#ngn-q-type', 'mc');
