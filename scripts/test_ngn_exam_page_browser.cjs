@@ -4,7 +4,7 @@
 // categories, the repeat-taker and international sections and the FAQs. With a bank in place (the sample items,
 // routed in here so the check does not depend on what is published), the practice modes run, a weak-spot link
 // from the progress box opens the topic quiz on that category, no ad sits inside the practice area, and the page
-// fits a 360px phone.
+// fits a 360px phone. The NCLEX flashcard, glossary and cheat sheet pages carry the same notices (#1571).
 // Run against a local build: python3 -m http.server 8765 --bind 127.0.0.1 --directory site/dist
 const assert = require('assert');
 const fs = require('fs');
@@ -56,6 +56,19 @@ const sample = {exam: 'RN', slug: 'nclex-rn', needs: NEEDS, items: prev.items.co
     for (const a of await page.locator('#exam-facts a[target="_blank"], #scoring a, #retake a').evaluateAll(ns => ns.map(n => n.href)))
       assert.ok(a.startsWith('https://'), `official https source: ${a}`);
   }
+
+  // 1b. Every other NCLEX page carries the same notices (#1571): flashcards, glossary and the main cheat sheet. The
+  // banner sits right under the page head; the end of the page says not clinical advice and gives the trademark line.
+  for (const slug of ['nclex-rn', 'nclex-pn'])
+    for (const url of [`flashcards/${slug}.html`, `glossary/${slug}.html`, `cheat-sheets/${slug}.html`]) {
+      await page.goto(`${origin}/${url}`);
+      assert.strictEqual(await page.locator('.nclex-banner').count(), 1, `${url} disclaimer banner (#1571)`);
+      assert.match(await page.locator('.nclex-banner').textContent(), /not affiliated with or endorsed by NCSBN/, `${url} banner text`);
+      assert.match(await page.locator('main').innerText(), /not clinical advice/i, `${url} not clinical advice`);
+      assert.match(await page.locator('main').innerText(), /registered trademarks of NCSBN/, `${url} trademark line`);
+      if (!url.startsWith('cheat-sheets/'))
+        assert.ok(await page.locator('.page-head + .nclex-banner').count() === 1, `${url} banner under the page head`);
+    }
 
   // 2. With a bank: the practice modes run on this exam's items.
   await page.route('**/assets/ngn-nclex-rn.js*', r => r.fulfill({contentType: 'application/javascript',
