@@ -66,7 +66,7 @@ def fixture(target):
     with (target / 'site/data/SEC_Cards.csv').open('a', newline='') as f:
         w = csv.DictWriter(f, fieldnames=banks.CARD_SEC_HEADERS)
         for n, section in enumerate(banks.NASAA_SECTIONS['S63'], 1):
-            w.writerow({'ID': f'FC-SEC-{900+n}', 'Exams': f'S63={section}; S65=IV; S66=IV',
+            w.writerow({'ID': f'FC-SEC-{90000+n}', 'Exams': f'S63={section}; S65=IV; S66=IV',
                 'Term': f'NASAA fixture term {n}', 'Definition': 'Synthetic test definition.',
                 'Also Known As': '', 'Related': '', 'Source': 'NASAA fixture',
                 'Source URL': 'https://www.nasaa.org/exams/', 'Source Type': 'Official guidance'})
