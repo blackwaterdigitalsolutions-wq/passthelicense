@@ -197,6 +197,13 @@ function answerIn(sel) {
   assert.strictEqual(await page.locator('.ngn-feedback').count(), 1, 'quiz shows feedback');
   await page.locator('.ngn-quiz .ngn-next').click();
   assert.match(await page.locator('.ngn-report').innerText(), /Topic quiz results[\s\S]*on 1 item\./, 'quiz results');
+  // GA4 events (#1743): start and complete with a score band, and nothing that identifies answers or items.
+  const ga = await page.evaluate(() => (window.dataLayer || []).filter(a => a && a[0] === 'event').map(a => [a[1], a[2]]));
+  const qs = ga.filter(e => e[1].test_kind === 'quiz');
+  assert.deepStrictEqual(qs.map(e => e[0]), ['practice_test_start', 'practice_test_complete'], 'quiz start and complete events');
+  assert.match(qs[1][1].score_band, /^(0-49|50-59|60-69|70-79|80-89|90-100)$/, 'score band');
+  ga.forEach(e => assert.deepStrictEqual(Object.keys(e[1]).filter(k => !['exam_id', 'test_mode', 'test_kind', 'question_count', 'score_band'].includes(k)), [], 'only allowed event fields'));
+  assert.ok(ga.some(e => e[0] === 'practice_test_start' && /^sim-/.test(e[1].test_kind)), 'sim start event');
 
   // 9. Case study practice.
   await page.locator('.ngn-home').click();

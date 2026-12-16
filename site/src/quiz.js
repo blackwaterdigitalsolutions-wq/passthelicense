@@ -241,6 +241,10 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     c=[Math.min(c[0]+(ok?1:0),9999),Math.min(c[1]+1,9999)];t[sec]=c;
     try{localStorage.setItem(TKEY,JSON.stringify(o));}catch(e){}
   }
+  // GA4 practice-test events (#1743): exam id, mode, set kind, size and a 10-point score band only. No answers,
+  // no question ids, no raw score. gtag applies the page's consent mode (EEA/UK: cookieless until consent).
+  function band(p){if(!(p>=0))return '';if(p>=90)return '90-100';if(p<50)return '0-49';var b=Math.floor(p/10)*10;return b+'-'+(b+9);}
+  function track(name,p){try{if(typeof window.gtag==='function')window.gtag('event',name,p);}catch(e){}}
   function record(id,ok,ex,sec){var m=loadMissed(),i=m.indexOf(id);if(ok){if(i>-1)m.splice(i,1);}else if(i<0)m.push(id);saveMissed(m);tallyTopic(ex,sec,ok);}
 
   /* results-copy:start (pure helpers; scripts/test_results_copy.cjs runs this block as written)
@@ -889,6 +893,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       var lim=(mode==='exam'&&opts.timer!=='off')?allowance(list.length):0;
       var selected=scope||selectedLines();
       begin({qs:list.map(prep),i:0,mode:mode,lim:lim,el:0,history:historyScope(list,exam,selected,lim,outlineSection),kind:kind||'',scope:selected,scopeNote:note||''});
+      track('practice_test_start',{exam_id:exam,test_mode:mode,test_kind:kind||(fixedSec?'topic':'full'),question_count:list.length,exam_state:opts.state||''});
     }
     // runs a fresh or resumed test; a resumed one restarts the clock from the time already used
     function begin(st){
@@ -1052,6 +1057,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       if(run.mode==='exam') run.qs.forEach(function(x){record(x.src.id,x.pick===x.answer,exam,x.src.sec);});
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
       var pct=Math.round(correct/n*100);
+      track('practice_test_complete',{exam_id:exam,test_mode:run.mode,test_kind:run.kind||(fixedSec?'topic':'full'),question_count:n,score_band:band(pct),timed_out:!!timeup,exam_state:run.savedState||''});
       // Scope is captured at start and survives resume, rather than using today's setup selections.
       if(run.mode==='exam'&&(!fixedSec||outlineSection)){
         var entry=histKey(run.history)?Object.assign({},run.history):{exam:exam,st:(qs.filter(function(x){return x.src.st;})[0]||{src:{}}).src.st||''};
