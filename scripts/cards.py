@@ -141,10 +141,11 @@ def id_pattern(deck, kind):
     """Regex whose group(1) is the sequence key and group(2) the number."""
     if kind == 'state':
         return re.compile(r'^FC-' + deck + r'-([A-Z]{2})-(\d{3})$')
+    num = r'(\d{3}|[1-9]\d{3})'   # 001..999, then 1000..9999 (#1696: the SEC deck outgrew 999)
     if deck == 'SEC':
-        return re.compile(r'^FC-(SEC)-(\d{3})$')
+        return re.compile(r'^FC-(SEC)-' + num + '$')
     keys = '|'.join(re.escape(k) for k in banks.CARD_DECKS[deck]['lines'].values())
-    return re.compile(r'^FC-(' + keys + r')-(\d{3})$')
+    return re.compile(r'^FC-(' + keys + r')-' + num + '$')
 
 
 def id_fmt(deck, kind, key, n):
