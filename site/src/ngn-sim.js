@@ -218,7 +218,12 @@
     t[need] = [Math.min(c[0] + (ok ? 1 : 0), 9999), Math.min(c[1] + 1, 9999)];
     save('ptl-topics', o);
   }
+  // GA4 practice-test events (#1743): exam id, mode, set kind, size and a 10-point score band only. No answers,
+  // no question ids, no raw score. gtag applies the page's consent mode (EEA/UK: cookieless until consent).
+  function band(p) { if (!(p >= 0)) return ''; if (p >= 90) return '90-100'; if (p < 50) return '0-49'; var b = Math.floor(p / 10) * 10; return b + '-' + (b + 9); }
+  function track(name, p) { try { if (typeof window.gtag === 'function') window.gtag('event', name, p); } catch (e) {} }
   function addHistory(slug, p, n, mode) {
+    track('practice_test_complete', {exam_id: slug, test_mode: mode.indexOf('sim') === 0 ? 'exam' : 'practice', test_kind: mode, question_count: n, score_band: band(p)});
     var a = load('ptl-history', []);
     if (!Array.isArray(a)) a = [];
     a.push({exam: slug, d: localDate(), pct: p, n: n, mode: mode});
@@ -352,6 +357,7 @@
           var run = {v: 1, exam: exam, form: f.id, units: built.units, items: built.items, pos: 0, step: 0, res: {},
                      elapsed: 0, limit: f.minutes * 60000, at: now()};
           saveRun(run);
+          track('practice_test_start', {exam_id: slug, test_mode: 'exam', test_kind: 'sim-' + f.id, question_count: built.items});
           runSim(run);
         }));
         showShort();
@@ -642,6 +648,7 @@
     /* ----- topic quiz and case practice (practice mode: rationales after each item) ----- */
     function runQuiz(list) {
       stop();
+      track('practice_test_start', {exam_id: slug, test_mode: 'practice', test_kind: 'quiz', question_count: list.length});
       wrap.textContent = '';
       var box = el('section', {className: 'ngn-run ngn-quiz', 'aria-label': 'Topic quiz'});
       var counter = el('p', {className: 'ngn-counter', tabindex: '-1'});
@@ -697,6 +704,7 @@
 
     function runCases(list) {
       stop();
+      track('practice_test_start', {exam_id: slug, test_mode: 'practice', test_kind: 'cases', question_count: list.length});
       wrap.textContent = '';
       var box = el('section', {className: 'ngn-run ngn-cases', 'aria-label': 'Case study practice'});
       var counter = el('p', {className: 'ngn-counter', tabindex: '-1'});
