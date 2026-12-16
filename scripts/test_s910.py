@@ -190,7 +190,7 @@ class Series910(unittest.TestCase):
             w = csv.DictWriter(fh, fieldnames=banks.CARD_SEC_HEADERS)
             for prefix in EXAMS:
                 write_csv(target / f'site/data/{prefix}_Bank.csv', self.sample(prefix))
-                w.writerow({'ID': f'FC-SEC-99{len(prefix)}', 'Exams': f'{prefix}=F1', 'Term': f'Zz fixture {prefix} supervisor term',
+                w.writerow({'ID': f'FC-SEC-9999{len(prefix)}', 'Exams': f'{prefix}=F1', 'Term': f'Zz fixture {prefix} supervisor term',
                             'Definition': 'A temporary definition.', 'Also Known As': '', 'Related': '',
                             'Source': 'Official fixture', 'Source URL': 'https://www.finra.org', 'Source Type': 'Official guidance'})
         dist = target / 'site/dist'
