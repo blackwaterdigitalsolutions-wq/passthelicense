@@ -4236,6 +4236,10 @@ open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": [
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 open(os.path.join(DIST, '_redirects'), 'w').write(f'{OLD_RETAKE_URL} /{RETAKE_PAGE[:-5]} 301\n{OLD_RETAKE_URL}.html /{RETAKE_PAGE[:-5]} 301\n')  # #1052: old insurance-only URL (guide PDFs link it)
 open(os.path.join(DIST, 'ads.txt'), 'w').write(f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
+# IndexNow (#1742): Bing, Yandex and the other IndexNow engines fetch this file to confirm the key
+# that scripts/indexnow.py submits with. The key is public by design (it only proves site ownership).
+INDEXNOW_KEY = '10532570fb0ebe7e0726e7dfa843b33f'
+open(os.path.join(DIST, f'{INDEXNOW_KEY}.txt'), 'w').write(INDEXNOW_KEY + '\n')
 # CSP: Google's published lists for AdSense and GA4 (issue #277). Everything not listed stays blocked.
 # EEA/UK consent banner (issue #843): Google's Privacy & messaging CMP is injected by the AdSense
 # loader and loads its script, data and frames from fundingchoicesmessages.google.com. Without it the

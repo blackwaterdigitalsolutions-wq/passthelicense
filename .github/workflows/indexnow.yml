@@ -1,0 +1,72 @@
+name: IndexNow
+# Tell Bing, Yandex and the other IndexNow engines which pages are new or changed (#1742).
+# After each push to main: wait until Cloudflare Pages has deployed that commit, build the site the
+# same way, and send only the sitemap URLs whose page changed since the last successful run (the
+# hash manifest lives in the Actions cache). The first run, or a manual run with "all", sends every
+# sitemap URL. scripts/indexnow.py has the details.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Resubmit every sitemap URL'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  checks: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false   # queue: each run compares against the manifest the previous one saved
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for the Cloudflare Pages deploy of this commit
+        id: deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Submitting before the deploy finishes would send crawlers to the old pages.
+          for i in $(seq 1 60); do
+            c=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/check-runs?check_name=Cloudflare%20Pages" \
+                  --jq '[.check_runs[] | .conclusion // .status] | first // "missing"')
+            echo "Cloudflare Pages: $c"
+            case "$c" in
+              success) echo "deployed=true" >> "$GITHUB_OUTPUT"; exit 0 ;;
+              failure|cancelled|timed_out|action_required|skipped|neutral|stale) echo "deployed=false" >> "$GITHUB_OUTPUT"; exit 0 ;;
+            esac
+            sleep 30
+          done
+          echo "Deploy not confirmed after 30 minutes; skipping (the next push resubmits these changes)."
+          echo "deployed=false" >> "$GITHUB_OUTPUT"
+      - name: Build the site
+        if: steps.deploy.outputs.deployed == 'true'
+        run: cd site && python3 build.py > /tmp/build.log && tail -3 /tmp/build.log
+      - name: Restore the last manifest
+        if: steps.deploy.outputs.deployed == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow/manifest.json
+          key: indexnow-manifest-${{ github.sha }}
+          restore-keys: indexnow-manifest-
+      - name: Submit new and changed URLs
+        if: steps.deploy.outputs.deployed == 'true'
+        run: python3 scripts/indexnow.py --dist site/dist --manifest .indexnow/manifest.json ${{ inputs.all && '--all' || '' }}
+      - name: Save the manifest
+        if: steps.deploy.outputs.deployed == 'true' && success() && hashFiles('.indexnow/manifest.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow/manifest.json
+          key: indexnow-manifest-${{ github.sha }}-${{ github.run_attempt }}
