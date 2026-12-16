@@ -157,6 +157,18 @@ class Cards(unittest.TestCase):
         self.assertTrue(any('breaks sequence (next should be FC-L-002)' in e for e in errs))
         self.assertTrue(any('should start with FC-L-' in e for e in errs))
 
+    def test_four_digit_ids_after_999(self):  # #1696: the shared SEC deck passed FC-SEC-999
+        rx = cards.id_pattern('SEC', 'general')
+        for good in ('FC-SEC-001', 'FC-SEC-999', 'FC-SEC-1000', 'FC-SEC-9999'):
+            self.assertTrue(rx.match(good), good)
+        for bad in ('FC-SEC-01', 'FC-SEC-0999', 'FC-SEC-10000'):
+            self.assertFalse(rx.match(bad), bad)
+        self.assertEqual(rx.match('FC-SEC-1000').group(2), '1000')
+        self.assertEqual(cards.id_fmt('SEC', 'general', 'SEC', 1000), 'FC-SEC-1000')
+        self.assertEqual(cards.id_fmt('SEC', 'general', 'SEC', 7), 'FC-SEC-007')
+        self.assertTrue(cards.id_pattern('LH', 'general').match('FC-L-1000'))
+        self.assertFalse(cards.id_pattern('LH', 'state').match('FC-LH-CA-1000'))
+
     def test_topic_must_exist_in_question_bank(self):
         write('incoming/FC_LH_1.csv', G, [lh_row(Topic='Made Up Topic')])
         self.assertError('incoming/FC_LH_1.csv', 'is not a Life topic')
