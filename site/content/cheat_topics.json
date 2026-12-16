@@ -2098,5 +2098,127 @@
         ["FC-SEC-900", "Over FINRA limits: opening writing may be barred unless the resulting short is covered."]
       ]]
     ]
+  },
+  "nclex-rn-medication-math": {
+    "exam": "nclex-rn",
+    "title": "Medication math",
+    "blurb": "Safe dose writing, the conversions dose problems use, rounding rules, and IV pump and gravity drip rates. Sources: ISMP, The Joint Commission and Open RN Nursing Skills.",
+    "figures": [
+      {"type": "table", "title": "Write it this way", "span": 2, "head": ["Do not write", "Write", "Why"],
+        "rows": [
+          [".5 mg", "0.5 mg", "A missed decimal point reads as 5 mg"],
+          ["1.0 mg", "1 mg", "A missed decimal point reads as 10 mg"],
+          ["U or u", "unit", "Misread as 0 or 4 (tenfold or greater overdose) or as cc"],
+          ["IU", "units (ISMP) or International Unit (Joint Commission)", "Misread as IV or as 10"],
+          ["ug", "mcg", "Misread as mg"],
+          ["cc", "mL", "Misread as u (units)"]
+        ], "cards": ["FC-RN-253", "FC-RN-254", "FC-RN-255", "FC-RN-256", "FC-RN-257", "FC-RN-258"]},
+      {"type": "table", "title": "Conversions", "head": ["One", "Equals"],
+        "rows": [
+          ["Kilogram", "About 2.2 pounds (divide pounds by 2.2)"],
+          ["Gram", "1,000 mg"],
+          ["Milligram", "1,000 mcg"],
+          ["Liter", "1,000 mL"],
+          ["Teaspoon", "5 mL"],
+          ["Tablespoon", "15 mL, or 3 teaspoons"],
+          ["Fluid ounce", "30 mL"],
+          ["Cup", "240 mL, or 8 fluid ounces"]
+        ], "cards": ["FC-RN-264", "FC-RN-265", "FC-RN-266", "FC-RN-267", "FC-RN-268", "FC-RN-269", "FC-RN-270"]},
+      {"type": "table", "title": "Rounding", "head": ["Case", "Rule"],
+        "rows": [
+          ["Any calculation", "Do not round until the final answer; follow agency policy"],
+          ["Adult oral liquid, over 1 mL", "Typically to the tenth"],
+          ["Adult oral liquid, under 1 mL", "Typically to the hundredth"],
+          ["Drops per minute", "To the nearest whole number"]
+        ], "cards": ["FC-RN-261", "FC-RN-262", "FC-RN-263"]},
+      {"type": "table", "title": "IV rates", "span": 2, "head": ["Rate", "How it is figured"],
+        "rows": [
+          ["IV pump (mL/hr)", "Volume to infuse in mL over the time in hours"],
+          ["Gravity drip (gtt/min)", "mL x drop factor / minutes"],
+          ["Drop factor", "Drops per mL, printed on the tubing package: macrodrip 10, 12, 15 or 20 gtt/mL; microdrip 60 gtt/mL"],
+          ["Worked example", "500 mL over 4 hours with 60 gtt/mL tubing = 125 gtt/min"]
+        ], "cards": ["FC-RN-272", "FC-RN-273", "FC-RN-274"]}
+    ],
+    "sections": [
+      ["Setting up the problem", [
+        ["FC-RN-260", "Multiply by fractions equal to 1 so unwanted units cancel."],
+        ["FC-RN-271", "Convert weight to kg, then multiply by the dose per kg."],
+        ["FC-RN-264", "Divide pounds by 2.2 to get kilograms."]
+      ]],
+      ["Safe dose writing", [
+        ["FC-RN-259", "Joint Commission list: U, IU, Q.D., Q.O.D., trailing or missing leading zeros, MS, MSO4, MgSO4."],
+        ["FC-RN-253", "0.5 mg, never .5 mg."],
+        ["FC-RN-254", "1 mg, never 1.0 mg."],
+        ["FC-RN-255", "Write unit, never U."],
+        ["FC-RN-257", "Write mcg, never ug."],
+        ["FC-RN-258", "Write mL, never cc."]
+      ]],
+      ["Rounding and drips", [
+        ["FC-RN-261", "Round only the final answer, per agency policy."],
+        ["FC-RN-263", "Round drops per minute to a whole number."],
+        ["FC-RN-273", "Drops per mL, printed on the tubing package."]
+      ]]
+    ]
+  },
+  "nclex-pn-medication-math": {
+    "exam": "nclex-pn",
+    "title": "Medication math",
+    "blurb": "Safe dose writing, the conversions dose problems use, rounding rules, and IV pump and gravity drip rates. Sources: ISMP, The Joint Commission and Open RN Nursing Skills.",
+    "figures": [
+      {"type": "table", "title": "Write it this way", "span": 2, "head": ["Do not write", "Write", "Why"],
+        "rows": [
+          [".5 mg", "0.5 mg", "A missed decimal point reads as 5 mg"],
+          ["1.0 mg", "1 mg", "A missed decimal point reads as 10 mg"],
+          ["U or u", "unit", "Misread as 0 or 4 (tenfold or greater overdose) or as cc"],
+          ["IU", "units (ISMP) or International Unit (Joint Commission)", "Misread as IV or as 10"],
+          ["ug", "mcg", "Misread as mg"],
+          ["cc", "mL", "Misread as u (units)"]
+        ], "cards": ["FC-PN-254", "FC-PN-255", "FC-PN-256", "FC-PN-257", "FC-PN-258", "FC-PN-259"]},
+      {"type": "table", "title": "Conversions", "head": ["One", "Equals"],
+        "rows": [
+          ["Kilogram", "About 2.2 pounds (divide pounds by 2.2)"],
+          ["Gram", "1,000 mg"],
+          ["Milligram", "1,000 mcg"],
+          ["Liter", "1,000 mL"],
+          ["Teaspoon", "5 mL"],
+          ["Tablespoon", "15 mL, or 3 teaspoons"],
+          ["Fluid ounce", "30 mL"],
+          ["Cup", "240 mL, or 8 fluid ounces"]
+        ], "cards": ["FC-PN-265", "FC-PN-266", "FC-PN-267", "FC-PN-268", "FC-PN-269", "FC-PN-270", "FC-PN-271"]},
+      {"type": "table", "title": "Rounding", "head": ["Case", "Rule"],
+        "rows": [
+          ["Any calculation", "Do not round until the final answer; follow agency policy"],
+          ["Adult oral liquid, over 1 mL", "Typically to the tenth"],
+          ["Adult oral liquid, under 1 mL", "Typically to the hundredth"],
+          ["Drops per minute", "To the nearest whole number"]
+        ], "cards": ["FC-PN-262", "FC-PN-263", "FC-PN-264"]},
+      {"type": "table", "title": "IV rates", "span": 2, "head": ["Rate", "How it is figured"],
+        "rows": [
+          ["IV pump (mL/hr)", "Volume to infuse in mL over the time in hours"],
+          ["Gravity drip (gtt/min)", "mL x drop factor / minutes"],
+          ["Drop factor", "Drops per mL, printed on the tubing package: macrodrip 10, 12, 15 or 20 gtt/mL; microdrip 60 gtt/mL"],
+          ["Worked example", "500 mL over 4 hours with 60 gtt/mL tubing = 125 gtt/min"]
+        ], "cards": ["FC-PN-273", "FC-PN-274", "FC-PN-275"]}
+    ],
+    "sections": [
+      ["Setting up the problem", [
+        ["FC-PN-261", "Multiply by fractions equal to 1 so unwanted units cancel."],
+        ["FC-PN-272", "Convert weight to kg, then multiply by the dose per kg."],
+        ["FC-PN-265", "Divide pounds by 2.2 to get kilograms."]
+      ]],
+      ["Safe dose writing", [
+        ["FC-PN-260", "Joint Commission list: U, IU, Q.D., Q.O.D., trailing or missing leading zeros, MS, MSO4, MgSO4."],
+        ["FC-PN-254", "0.5 mg, never .5 mg."],
+        ["FC-PN-255", "1 mg, never 1.0 mg."],
+        ["FC-PN-256", "Write unit, never U."],
+        ["FC-PN-258", "Write mcg, never ug."],
+        ["FC-PN-259", "Write mL, never cc."]
+      ]],
+      ["Rounding and drips", [
+        ["FC-PN-262", "Round only the final answer, per agency policy."],
+        ["FC-PN-264", "Round drops per minute to a whole number."],
+        ["FC-PN-274", "Drops per mL, printed on the tubing package."]
+      ]]
+    ]
   }
 }
