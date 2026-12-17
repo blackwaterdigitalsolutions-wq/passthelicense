@@ -536,7 +536,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         '<div class="card"><div class="score"><div class="ringwrap"><div class="ring" data-r="ring"><div data-r="pct"></div></div><span class="ringkey" aria-hidden="true"><i></i>'+STUDY_TARGET+'% study target</span></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl>'+
           '<details class="secondary results-notes" data-r="rnotes"><summary>About this score</summary><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></details></div></div></div>'+
         '<div class="actions gap results-actions"><button type="button" class="btn" data-act="review-go" data-r="reviewgo"></button><button type="button" class="btn ghost" data-act="retry">Retry missed questions</button>'+
-          '<p class="results-links"><button type="button" class="linkbtn" data-act="copyscore">Copy my score</button><button type="button" class="linkbtn" data-act="again">Start over</button></p></div>'+
+          '<p class="results-links"><button type="button" class="linkbtn" data-act="copyscore">Copy my score</button><button type="button" class="linkbtn" data-act="again">Start over</button></p>'+
+          // #1747: share buttons, filled by share.js once the score line exists
+          '<div class="results-links share-row" data-r="sharerow"></div></div>'+
         // #1624: the ad sits below Review missed / Retry missed, so the next step is right under the score
         '<div class="ad-slot" data-ad="results"></div>'+
         '<p class="results-jump" data-r="topicjump"><button type="button" class="linkbtn" data-act="topics-go">Jump to topic scores and drills</button></p>'+
@@ -1112,6 +1114,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       });
       run.shareLine=shareLine({pct:pct,n:n,noun:res.noun,items:qs.map(function(x){return x.src;}),states:STATES,scope:run.scope});
       r('copystatus').textContent='';r('sharebox').hidden=true;r('rnotes').open=false;
+      if(window.PTL_SHARE)window.PTL_SHARE.render(r('sharerow'),{text:run.shareLine,url:window.PTL_SHARE.pageUrl(document,location),exam:exam});
       var ro=r('rofficial'); ro.textContent=res.official;
       if(official&&official.src&&safeUrl(official.url)){
         var a=document.createElement('a');a.href=safeUrl(official.url);a.target='_blank';a.rel='nofollow noopener';a.textContent=official.src;

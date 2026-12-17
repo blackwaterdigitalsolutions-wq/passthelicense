@@ -168,6 +168,14 @@ function answerIn(sel) {
   const topics = (await store('ptl-topics'))['ngn-practice-preview'];
   assert.strictEqual(Object.values(topics).reduce((a, c) => a + c[1], 0), 8, 'weak-spot tallies for the 8 scored items');
 
+  // 5a. Share your score (#1747): the share row under the report, with the NCLEX line and no score in the URL.
+  const sh = await page.evaluate(() => { const row = document.querySelector('.ngn-report .share-row');
+    const x = row && row.querySelector('[data-share=x]');
+    return row ? {label: row.getAttribute('aria-label'), x: x.getAttribute('href'), n: row.querySelectorAll('[data-share]').length} : null; });
+  assert.ok(sh && sh.label === 'Share your score' && sh.n >= 3, 'share row on the practice exam results: ' + JSON.stringify(sh));
+  assert.match(new URL(sh.x).searchParams.get('text'), /^I earned \d+% of the points on an? \d+-item NCLEX-(RN|PN) practice exam at passthelicense\.com$/);
+  assert.ok(!/\?/.test(new URL(sh.x).searchParams.get('url')), 'shared URL has no query string');
+
   // 6. Time runs out.
   await page.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [SKEY, Object.assign({}, run, {elapsed: run.limit - 1500})]);
   await page.reload();

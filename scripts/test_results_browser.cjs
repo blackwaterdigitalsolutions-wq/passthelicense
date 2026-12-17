@@ -55,6 +55,29 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   assert.match(await page.locator('[data-r=copystatus]').innerText(),/Copying was blocked|Copied: /);
   assert.ok(!bad.test(await page.locator('[data-r=sharebox]').inputValue()+await page.locator('[data-r=copystatus]').innerText()));
   await shot('copy-score-clipboard-denied');
+  // 1c. issue #1747: share buttons. X and Facebook links carry the page URL with no query string; the score is
+  //     only in the X text. Each click sends a share_score GA4 event with the channel and no score.
+  const shr=await page.evaluate(()=>{const row=document.querySelector('[data-v=results] [data-r=sharerow]');
+    return {role:row.getAttribute('role'),label:row.getAttribute('aria-label'),items:[...row.querySelectorAll('[data-share]')].map(a=>({ch:a.getAttribute('data-share'),text:a.textContent,href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel'),h:Math.round(a.getBoundingClientRect().height)}))};});
+  assert.equal(shr.role,'group');assert.equal(shr.label,'Share your score');
+  const byCh=Object.fromEntries(shr.items.map(i=>[i.ch,i]));
+  assert.ok(byCh.x&&byCh.facebook&&byCh.link,JSON.stringify(shr.items));
+  const pageUrl=await page.evaluate(()=>{const c=document.querySelector('link[rel=canonical]');return c?c.href.split('?')[0]:location.origin+location.pathname;});
+  assert.equal(new URL(byCh.x.href).searchParams.get('url'),pageUrl);
+  assert.equal(new URL(byCh.x.href).searchParams.get('text'),'I scored 0% on a 10-question Life practice exam at passthelicense.com');
+  assert.equal(new URL(byCh.facebook.href).searchParams.get('u'),pageUrl);
+  assert.ok(!/\?/.test(pageUrl),'shared URL has no query string: '+pageUrl);
+  for(const ch of ['x','facebook']){assert.equal(byCh[ch].target,'_blank');assert.equal(byCh[ch].rel,'noopener');}
+  for(const i of shr.items)assert.ok(i.h>=24,'share target at least 24px tall: '+JSON.stringify(i));
+  await page.evaluate(()=>{window.__ev=[];window.gtag=function(){window.__ev.push([].slice.call(arguments));};
+    document.querySelectorAll('[data-r=sharerow] a').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));});
+  await page.locator('[data-r=sharerow] [data-share=x]').click();
+  await page.locator('[data-r=sharerow] [data-share=link]').click();
+  await page.locator('[data-r=sharerow] .share-status').filter({hasText:/Link copied|Copying was blocked/}).waitFor();
+  const ev=await page.evaluate(()=>window.__ev);
+  assert.deepEqual(ev.map(e=>[e[0],e[1],e[2].share_channel]),[['event','share_score','x'],['event','share_score','link']],JSON.stringify(ev));
+  assert.ok(ev.every(e=>!('score' in e[2])&&!('pct' in e[2])),'no score in the event');
+  await shot('share-row');
   // 2. missed-question retry from that attempt
   if(await page.locator('[data-act=retry]').isVisible()){
     await page.locator('[data-act=retry]').click();
