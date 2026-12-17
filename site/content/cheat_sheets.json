@@ -1496,5 +1496,70 @@
       ["FC-SEC-919", "Call on stock held that meets IRS tests, not deep in the money."],
       ["FC-SEC-841", "S&P 500 down 7% or 13% before 3:25 p.m.: 15-minute halt; 20%: day over."]
     ]]
+  ],
+  "series-10": [
+    ["Registration, CE and Form U4/U5", [
+      ["FC-SEC-422", "Register in the category that matches the functions performed."],
+      ["FC-SEC-428", "Firm verifies Form U4 within 30 calendar days after filing."],
+      ["FC-SEC-801", "Form U5 filed within 30 days of employment end; individual's copy within 30 days."],
+      ["FC-SEC-804", "Regulatory Element done annually by December 31, per registration category."],
+      ["FC-SEC-448", "Fingerprints sent promptly with Form U4; still missing after 30 days, registration generally inactive."]
+    ]],
+    ["Supervision and reporting", [
+      ["FC-SEC-697", "Office where key functions happen, such as order execution, custody or final new-account approval."],
+      ["FC-SEC-699", "OSJs and supervising branches inspected yearly; other branches at least every three years."],
+      ["FC-SEC-701", "Supervisors may not supervise themselves or report to someone they supervise."],
+      ["FC-SEC-702", "Designated principal tests supervisory procedures; senior management is told at least annually."],
+      ["FC-SEC-802", "Listed events reported to FINRA promptly, within 30 calendar days of knowing."]
+    ]],
+    ["Outside activity, gifts and contributions", [
+      ["FC-SEC-390", "Deal away from the firm: prior written notice of the deal, role and any pay."],
+      ["FC-SEC-392", "Outside work or business: prior written notice, in the form the firm requires."],
+      ["FC-SEC-452", "Ordinary cap of $300 per recipient per year for business-related gifts."],
+      ["FC-SEC-934", "MSRB G-20: $300 per person per year when related to municipal activities."],
+      ["FC-SEC-456", "Covered contribution generally bars business with the municipal entity for two years."],
+      ["FC-SEC-455", "MFP may give up to $250 per official per election if able to vote for that official."]
+    ]],
+    ["Customer accounts and protection", [
+      ["FC-SEC-055", "Deceased owner's interest passes to surviving owners, not through probate."],
+      ["FC-SEC-070", "Written customer authorization plus firm acceptance."],
+      ["FC-SEC-071", "Customer picks security and amount; rep picks only time or price."],
+      ["FC-SEC-976", "Time and price discretion ends at day's close unless a dated, signed instruction says otherwise."],
+      ["FC-SEC-079", "Adult the firm may contact about account concerns; no trading authority."],
+      ["FC-SEC-949", "Hold notice to authorized parties and trusted contact within two business days."],
+      ["FC-SEC-344", "Protects customers of failed members up to $500,000, including $250,000 cash; not market losses."]
+    ]],
+    ["AML, reporting and privacy", [
+      ["FC-SEC-085", "Independent AML testing generally required annually."],
+      ["FC-SEC-727", "Each 25% owner of a legal entity customer, plus one person with significant control."],
+      ["FC-SEC-728", "Broker-dealer files a SAR on suspicious activity of at least $5,000."],
+      ["FC-SEC-729", "SAR within 30 days of first detecting facts; up to 60 days total if no suspect."],
+      ["FC-SEC-734", "Affected individuals notified as soon as practicable, within 30 days."]
+    ]],
+    ["Sales practices and new issues", [
+      ["FC-SEC-160", "Recommendation must match the particular customer's profile."],
+      ["FC-SEC-393", "Using a customer's funds or securities for an unauthorized purpose is barred."],
+      ["FC-SEC-394", "Promising a customer protection from loss is prohibited."],
+      ["FC-SEC-397", "Broker-dealer employees and certain portfolio managers may not buy new issues."],
+      ["FC-SEC-775", "Allocating IPO shares to an officer or director of a current or likely banking client."],
+      ["FC-SEC-409", "Controlling person: up to the greater of $1,000,000 or three times the profit or loss avoided."]
+    ]],
+    ["Trading rules", [
+      ["FC-SEC-739", "Before a short sale, borrow, arrange to borrow, or reasonably believe it can be borrowed; document it."],
+      ["FC-SEC-741", "Fails of 10,000+ shares and 0.5%+ of shares outstanding for five straight settlement days."],
+      ["FC-SEC-745", "Down 10% from prior close: short sales at or below the best bid blocked that day and the next."],
+      ["FC-SEC-746", "Every equity sell order marked long, short or short exempt."],
+      ["FC-SEC-751", "May not trade same side for itself at a price that would fill a held customer order."],
+      ["FC-SEC-757", "No trading or quotes in a security during a halt, except as the LULD Plan allows."],
+      ["FC-SEC-761", "Buy-in notice to the failing seller by 12:00 noon ET, two business days before."],
+      ["FC-SEC-842", "Stock at its band for 15 seconds: five-minute pause."]
+    ]],
+    ["Communications", [
+      ["FC-SEC-001", "25 or fewer retail investors in any 30-calendar-day period."],
+      ["FC-SEC-002", "More than 25 retail investors in any 30-calendar-day period."],
+      ["FC-SEC-006", "Qualified supervisor approves before a retail communication is used or filed, with exceptions."],
+      ["FC-SEC-007", "Present benefits and risks honestly; give a sound basis for evaluating."],
+      ["FC-SEC-737", "New member: for one year, files public-media retail communications 10 business days before use."]
+    ]]
   ]
 }
