@@ -1,0 +1,82 @@
+title: SIE vs Series 7: Which Exam Comes First? | Pass the License
+h1: SIE vs Series 7: Which Exam Comes First?
+mark: Which Exam Comes First?
+stage: Getting started
+order: 9
+updated: 2026-12-18
+summary: How the SIE and the Series 7 compare on questions, time, passing score, fees and sponsorship, and why you need both for the General Securities Representative registration.
+description: SIE or Series 7? Compare the FINRA exams on questions, time, passing score, fees and sponsorship, and see which one to take first.
+quick: The SIE is the entry exam. Anyone 18 or older can take it, with no firm needed, and a pass is valid for four years. The Series 7 is the qualification exam for the General Securities Representative registration, and you must be sponsored by a firm to sit for it. FINRA lists the SIE as the Series 7 corequisite, so you need to pass both. Most people take the SIE first because it needs no sponsor.
+cover: compare
+short: SIE vs Series 7
+related: sie-vs-series-6, series-57-vs-series-7, which-securities-exam
+---
+If you are headed for a career selling securities, the SIE and the Series 7 are the two exams you will hear about most. They are not rivals. You need both for the General Securities Representative registration, and this guide shows how they differ and why the order matters.
+
+## The short version
+
+- **The SIE** tests how the securities industry works. FINRA says it is open to anyone 18 or older and that you do not need to be with a firm to take it. A passing result is valid for four years.
+- **The Series 7** is the General Securities Representative exam. FINRA says you must be associated with and sponsored by a FINRA member firm or another applicable SRO member firm to sit for it.
+- **Together:** FINRA lists the SIE as the corequisite of the Series 7. You must pass both to get the General Securities Representative registration.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>SIE</th><th>Series 7</th></tr>
+<tr><td>Questions</td><td>75</td><td>125</td></tr>
+<tr><td>Time</td><td>1 hr 45 min</td><td>3 hr 45 min</td></tr>
+<tr><td>Passing score</td><td>70</td><td>72</td></tr>
+<tr><td>Fee</td><td>$100</td><td>$395</td></tr>
+<tr><td>Firm needed to sit</td><td>No</td><td>Yes</td></tr>
+</table>
+@@
+From FINRA's exam pages, checked December 2026. Fees and rules can change, so confirm on FINRA before you register.
+:::
+
+## What each exam covers
+
+The SIE is a broad exam on the industry. FINRA's outline splits it into four areas:
+
+- Knowledge of capital markets (12 questions)
+- Understanding products and their risks (33 questions)
+- Understanding trading, customer accounts and prohibited activities (23 questions)
+- Overview of the regulatory framework (7 questions)
+
+The Series 7 goes deep on the work a representative does with customers. Its outline has four functions:
+
+- Seeking business from customers (9 questions)
+- Opening accounts after reviewing a customer's financial profile and goals (11 questions)
+- Providing investment information, making recommendations, transferring assets and maintaining accounts (91 questions)
+- Taking and processing customer orders and instructions (14 questions)
+
+FINRA lists corporate securities, mutual funds, ETFs, REITs, options on mortgage-backed securities, government securities, direct participation programs, municipal securities and hedge funds among the products the registration covers.
+
+## How they differ
+
+The SIE asks what things are and how the industry works. The Series 7 asks what you would recommend, to whom, and how you would process the order. The Series 7 is also much longer: 125 questions over 3 hours and 45 minutes, against 75 questions over 1 hour and 45 minutes, and it needs a 72 instead of a 70.
+
+FINRA does not list a pass rate on its exam pages, so we do not quote one.
+
+## Which one first?
+
+Because the SIE is a corequisite, you can take the two in either order, and a SIE pass stays valid for four years. Many people take the SIE first because it does not need a sponsor, so they can start before a firm hires them. Passing the SIE alone does not register you or let you sell securities. You still need the Series 7 and a firm.
+
+## Who needs which
+
+- **You are not with a firm yet.** Start with the SIE. It needs no sponsor.
+- **A firm has agreed to sponsor you for the General Securities Representative registration.** You need the Series 7 as well as the SIE. Ask the firm how it wants you to schedule them.
+- **Your role covers only mutual funds, variable annuities and a short list of related products.** Ask whether the Series 6 fits instead. Our [SIE vs Series 6 guide](/guides/sie-vs-series-6) explains it.
+- **You will work on a trading desk.** Ask about the Series 57. See [Series 57 vs Series 7](/guides/series-57-vs-series-7).
+- **You are not sure.** Your firm's compliance department knows which registration your role needs. Ask before you pay for an exam.
+
+> **Bottom line.** Take the SIE to start now. Take the Series 7 when a firm sponsors you for the General Securities Representative registration. You need both.
+
+## Next steps
+
+- Try a free [SIE practice test](/sie-practice-test) or [Series 7 practice test](/series-7-practice-test).
+- To see how a FINRA registration works from start to finish, read [how to get securities registered](/guides/how-to-get-securities-registered).
+- Not sure which exam fits your job? Read [which securities exam you need](/guides/which-securities-exam).
+
+## Sources
+
+All exam facts are from FINRA: the [SIE exam page](https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam), the [Series 7 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series7), the [SIE content outline](https://www.finra.org/sites/default/files/2025-10/SIE_Content_Outline.pdf) and the [Series 7 content outline](https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf). Checked December 2026.
