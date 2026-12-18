@@ -246,6 +246,17 @@
   function option(value, text) { var o = el('option', {value: value}, text); return o; }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 
+  /* #1747: the score line a visitor can share. Says what was measured, never pass, fail or readiness (#297).
+     kind: 'exam' for a full practice exam, otherwise a topic quiz or case study set. */
+  function shareText(exam, pct, n, kind) {
+    var name = 'NCLEX-' + exam;
+    if (kind === 'exam') {
+      var art = /^(8|11$|18$)/.test(String(n)) ? 'an ' : 'a ';
+      return 'I earned ' + pct + '% of the points on ' + art + n + '-item ' + name + ' practice exam at passthelicense.com';
+    }
+    return 'I earned ' + pct + '% of the points on ' + plural(n, name + ' practice item', name + ' practice items') + ' at passthelicense.com';
+  }
+
   function resultTable(caption, head, rows) {
     var tbl = el('table', {className: 'ngn-rtable'}), tr = el('tr');
     add(tbl, el('caption', null, caption));
@@ -583,6 +594,14 @@
       draw(false);
     }
 
+    function shareRow(text) {  // #1747: share buttons from share.js; nothing when it is not loaded
+      var S = root.PTL_SHARE;
+      if (!S) return null;
+      var row = el('div', {className: 'results-links share-row ngn-share'});
+      S.render(row, {text: text, url: S.pageUrl(document, location), exam: slug});
+      return row;
+    }
+
     function showSimResults(rep, run, timedOut) {
       wrap.textContent = '';
       var box = el('section', {className: 'ngn-report', 'aria-labelledby': 'ngn-report-h'});
@@ -604,6 +623,7 @@
       }
       add(box, el('p', {className: 'muted ngn-disclaimer'}, 'This is a practice readout of this form, not a prediction. The ' +
                   'real NCLEX is computer adaptive and decides pass or fail differently, so we do not estimate your chance of passing.'),
+          shareRow(shareText(exam, rep.total.pct, /^[0-9]+$/.test(String(run.form)) ? run.form : rep.items, 'exam')),
           btn('Back to practice options', 'btn ngn-home', function () { home('#ngn-sim-h'); }));
       wrap.appendChild(box);
       h.focus();
@@ -747,7 +767,8 @@
         add(box, resultTable('By clinical judgment step', ['Step', 'Items', 'Points', 'Percent'],
           rep.byStep.map(function (o) { return [STEP_NAMES[o.step], String(o.n), o.points + ' of ' + o.max, o.pct + '%']; })));
       }
-      add(box, btn('Back to practice options', 'btn ngn-home', function () { home('#ngn-quiz-h'); }));
+      add(box, shareRow(shareText(exam, rep.total.pct, rep.total.n, 'quiz')),
+          btn('Back to practice options', 'btn ngn-home', function () { home('#ngn-quiz-h'); }));
       wrap.appendChild(box);
       h.focus();
     }
@@ -760,7 +781,7 @@
     return {element: wrap};
   }
 
-  var api = {mount: mount, forms: forms, buildForm: buildForm, report: report, filterPool: filterPool,
+  var api = {mount: mount, forms: forms, shareText: shareText, buildForm: buildForm, report: report, filterPool: filterPool,
              calcPress: calcPress, clock: clock, rngFrom: rngFrom, isNgn: isNgn, ORDER: ORDER, BLUEPRINT: BLUEPRINT,
              BODY_SYSTEMS: BODY_SYSTEMS, researchPayload: researchPayload, researchAllowed: researchAllowed,
              attemptId: attemptId};

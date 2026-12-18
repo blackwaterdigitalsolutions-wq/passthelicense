@@ -837,6 +837,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     col_study = ''.join(f'<a href="{p}{h}">{e(t)}</a>' for h, t in study_nav())
     if RESOURCES_LIVE: col_study += f'<a href="{p}resources.html">Recommended courses</a>'
     qjs = _quiz_scripts(body, p) if ('data-quiz' in body or 'data-sample' in body) else ''
+    if 'data-quiz' in body or 'data-ngn-sim' in body:  # share your score on the results screen (#1747)
+        qjs += f'<script defer src="{p}assets/share.js"></script>\n'
     if 'data-progress' in body:  # Your progress / weak spots (#1132, #1138): before quiz.js so ?topic= reaches the quiz
         qjs += f'<script defer src="{p}assets/progress.js"></script>\n'
     if 'data-study-layout' in body:
@@ -4011,6 +4013,10 @@ for _ngn_js in ('ngn-legal.js', 'ngn-score.js', 'ngn-render.js', 'ngn-case.js', 
         _ngn_src = _fh.read()
     with open(os.path.join(DIST, 'assets', _ngn_js), 'w', encoding='utf-8') as _fh:
         _fh.write(jsmin.minify(_ngn_src))
+with open(os.path.join(SRC, 'share.js'), encoding='utf-8') as _fh:  # share your score (#1747)
+    _sh_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'share.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_sh_src))
 with open(os.path.join(SRC, 'planner.js'), encoding='utf-8') as _fh:  # study plan generator (issue #848)
     _pl_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'planner.js'), 'w', encoding='utf-8') as _fh:
