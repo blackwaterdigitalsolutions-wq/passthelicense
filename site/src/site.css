@@ -1395,6 +1395,14 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .plan-items{margin:8px 0 0;padding-left:34px}
 .plan-items li{margin:0 0 4px}
 .plan-exam{margin:18px 0 0;font-weight:700}
+.plan-wk-sum{margin:0 0 10px;font-size:15px;color:var(--muted)}
+.plan-time h3{font-size:18px;margin:22px 0 6px}
+.plan-time-note{margin:0 0 8px;font-size:15px;color:var(--muted)}
+.plan-time-table{width:100%;border-collapse:collapse;font-size:15px}
+.plan-time-table th,.plan-time-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.plan-time-table th:first-child{text-align:left;font-weight:600}
+.plan-time-table thead th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid var(--line-strong)}
+.plan-time-table tfoot th,.plan-time-table tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--line-strong)}
 .plan-how{margin:0 0 14px;padding-left:20px}
 .plan-how li{margin:0 0 8px}
 .rail-plan{margin:14px 0 0;font-weight:700}
@@ -1427,6 +1435,13 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
   [data-planner] .plan-items a{text-decoration:none;font-weight:700;color:#1d2b6b!important}
   [data-planner] .plan-rest .plan-items li{color:#525b78!important}
   [data-planner] .plan-exam{margin:8px 0 0;padding:4px 8px;font-size:9pt;background-color:#ffe14d!important;color:#141b3d!important;border-radius:3px}
+  [data-planner] .plan-wk-sum{margin:0 0 3px;font-size:7.6pt;color:#525b78!important}
+  [data-planner] .plan-time{break-inside:avoid}
+  [data-planner] .plan-time h3{margin:6px 0 2px;font-size:9pt;color:#1d2b6b!important}
+  [data-planner] .plan-time-note{margin:0 0 3px;font-size:7.4pt;color:#525b78!important}
+  [data-planner] .plan-time-table{font-size:7.8pt}
+  [data-planner] .plan-time-table th,[data-planner] .plan-time-table td{padding:1.5pt 5pt;border-bottom:.5pt solid #d9deea!important;color:#141b3d!important}
+  [data-planner] .plan-time-table a{text-decoration:none;color:#1d2b6b!important}
   [data-planner] .plan-print-foot{display:block!important;margin:6px 0 0;font-size:7pt;color:#525b78!important;border-top:1pt solid #1d2b6b!important;padding-top:3px}
 }
 /* Printable cheat sheets (issue #850). Screen: one readable column on a phone, two from 900px.
