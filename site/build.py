@@ -273,7 +273,10 @@ def guide_page(slug):
 COMPARE_GUIDES = [('sie-vs-series-6', 'SIE vs Series 6', {'SIE', 'S6'}),
                   ('series-65-vs-series-66', 'Series 65 vs Series 66', {'S65', 'S66'}),
                   ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty', {'life-health', 'property-casualty'}),
-                  ('series-57-vs-series-7', 'Series 57 vs Series 7', {'S57', 'S7'})]  # #1345, linked at launch #1346
+                  ('series-57-vs-series-7', 'Series 57 vs Series 7', {'S57', 'S7'}),  # #1345, linked at launch #1346
+                  ('sie-vs-series-7', 'SIE vs Series 7', {'SIE', 'S7'}),  # #1748
+                  ('series-6-vs-series-7', 'Series 6 vs Series 7', {'S6', 'S7'}),
+                  ('series-63-vs-series-65-vs-series-66', 'Series 63 vs 65 vs 66', {'S63', 'S65', 'S66'})]
 
 # Issue #1153: the 2027 tax quick reference in the study rails of the exams that test tax rules most.
 TAX_GUIDE, TAX_GUIDE_KEYS = '2027-tax-reference-guide', {'series-7', 'series-66', 'life-health'}
@@ -287,7 +290,7 @@ def compare_note(key, p=''):
     """'Deciding between exams?' note for an exam page, or '' when no live guide compares it."""
     links = [f'<a href="{p}{guide_page(slug)}">{name}</a>' for slug, name, keys in COMPARE_GUIDES
              if key in keys and guide_page(slug)]
-    return f'<p class="note">Deciding between exams? Read {" and ".join(links)}.</p>' if links else ''
+    return f'<p class="note">Deciding between exams? Read {", ".join(links[:-1]) + (", and " if len(links) > 2 else " and ") + links[-1] if len(links) > 1 else links[0]}.</p>' if links else ''
 SAMPLE_ID = 'L-073'  # insurance question shown in the home page hero
 # Issue #612: one hero sample per field, so a securities visitor is not shown an insurance question.
 # A field whose sample ID is missing from its bank falls back to that bank's first question.
@@ -3836,6 +3839,9 @@ _lic_sec_guides = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in
      (guide_page('which-securities-exam'), 'Which securities exam do you need?'),                          # #1059
      (guide_page('sie-vs-series-6'), 'SIE vs Series 6'),
      (guide_page('series-65-vs-series-66'), 'Series 65 vs Series 66'),
+     (guide_page('sie-vs-series-7'), 'SIE vs Series 7'),
+     (guide_page('series-6-vs-series-7'), 'Series 6 vs Series 7'),
+     (guide_page('series-63-vs-series-65-vs-series-66'), 'Series 63 vs 65 vs 66'),
      (NASAA_PATHS_PAGE if len({d['prefix'] for d in LIVE_SECURITIES} & {'S63', 'S65', 'S66'}) == 3 else '', 'Series 66, or Series 63 and 65?'),
      (RETAKE_PAGE + '#securities', 'FINRA and NASAA retake rules')] if h)
 lbody = body_template('get_licensed.html', crumbs=crumbs('', [(None, 'Get licensed')]),

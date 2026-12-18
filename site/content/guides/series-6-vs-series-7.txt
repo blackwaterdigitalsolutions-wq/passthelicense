@@ -1,0 +1,72 @@
+title: Series 6 vs Series 7: Which Exam Do You Need? | Pass the License
+h1: Series 6 vs Series 7: Which Exam Do You Need?
+mark: Which Exam Do You Need?
+stage: Getting started
+order: 10
+updated: 2026-12-18
+summary: How the Series 6 and Series 7 compare on products, questions, time, passing score and fees, and which one fits the work you do.
+description: Series 6 or Series 7? Compare the FINRA exams on products you can sell, questions, time, passing score and fees, and see which one fits your role.
+quick: The Series 6 lets you sell a short list of products: mutual funds, variable annuities, variable life insurance, unit investment trusts and municipal fund securities. The Series 7 covers all of those and more, including stocks, bonds and options. Both need the SIE and a sponsoring firm. If your job is limited to the Series 6 products, the 6 is shorter and cheaper. If you will sell the full range, you need the 7.
+cover: compare
+short: Series 6 vs Series 7
+related: sie-vs-series-6, sie-vs-series-7, which-securities-exam
+---
+The Series 6 and Series 7 are both FINRA representative exams, and both start with the SIE. The difference is how much you are allowed to sell once you pass. This guide compares them so you can ask your firm the right question.
+
+## The short version
+
+- **The Series 6** is the Investment Company and Variable Contracts Products Representative exam. FINRA lists mutual funds (closed-end funds only on the initial offering), variable annuities, variable life insurance, unit investment trusts and municipal fund securities such as 529 plans.
+- **The Series 7** is the General Securities Representative exam. FINRA lists corporate securities, mutual funds, ETFs, REITs, government securities, direct participation programs, municipal securities and hedge funds, among others.
+- **Both need the SIE.** FINRA lists it as the corequisite for each, so you pass the SIE and the Series 6, or the SIE and the Series 7.
+- **Both need a firm.** You must be associated with and sponsored by a FINRA member firm or another applicable SRO member firm to sit for either exam.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>Series 6</th><th>Series 7</th></tr>
+<tr><td>Questions</td><td>50</td><td>125</td></tr>
+<tr><td>Time</td><td>1 hr 30 min</td><td>3 hr 45 min</td></tr>
+<tr><td>Passing score</td><td>70</td><td>72</td></tr>
+<tr><td>Fee</td><td>$100</td><td>$395</td></tr>
+<tr><td>Corequisite</td><td>SIE</td><td>SIE</td></tr>
+</table>
+@@
+From FINRA's exam pages, checked December 2026. Fees and rules can change, so confirm on FINRA before you register.
+:::
+
+## What each exam covers
+
+Both exams use the same four functions, but they weigh them differently. Questions per function, Series 6 then Series 7:
+
+- Seeking business from customers: 12 and 9
+- Opening accounts: 8 and 11
+- Investment information, recommendations and records: 25 and 91
+- Transaction instructions and processing: 5 and 14
+
+The Series 6 spends half its questions on the mutual fund and variable product rules that its registration covers. The Series 7 puts most of its weight, 91 of 125 questions, on recommendations across the whole product list, including stocks, bonds, municipal securities and options.
+
+## How they differ
+
+The Series 6 is a narrower exam with a shorter clock and a lower fee. The Series 7 is the broad license. A Series 6 does not let you sell stocks, bonds or options. For those you need the Series 7. FINRA notes that Series 7 holders registered on or after November 7, 2011 can only sell municipal securities to and buy them from customers, and need the Series 52 for other municipal activities.
+
+FINRA does not list pass rates on its exam pages, so we do not quote any.
+
+## Who needs which
+
+- **You sell insurance and want to offer variable annuities or variable life.** The Series 6 covers both. Check with your firm and your state.
+- **You will work mostly with mutual funds, 529 plans and variable products.** Ask whether the Series 6 is enough for the role.
+- **You will recommend stocks, bonds, options and other products to customers.** You need the Series 7.
+- **You want the widest range of products.** The Series 7 is the exam. Some people take the Series 6 first for a narrow role, then add the 7 later. Ask your firm what it will sponsor.
+- **You are not sure.** Your firm's compliance department knows which registration your role needs. Ask before you pay for an exam.
+
+> **Bottom line.** The Series 6 is the shorter exam for a short product list. The Series 7 is the longer exam for everything. Your role and your firm decide which one you need, and both come after the SIE.
+
+## Next steps
+
+- Try a free [Series 6 practice test](/series-6-practice-test) or [Series 7 practice test](/series-7-practice-test).
+- If you have not taken the SIE yet, read [SIE vs Series 7](/guides/sie-vs-series-7) or [SIE vs Series 6](/guides/sie-vs-series-6).
+- Not sure which exam fits? Read [which securities exam you need](/guides/which-securities-exam).
+
+## Sources
+
+All exam facts are from FINRA: the [Series 6 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series6), the [Series 7 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series7), the [Series 6 content outline](https://www.finra.org/sites/default/files/Series_6_Content_Outline.pdf) and the [Series 7 content outline](https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf). Checked December 2026.

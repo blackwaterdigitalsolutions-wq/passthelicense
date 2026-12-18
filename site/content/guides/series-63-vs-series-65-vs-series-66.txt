@@ -1,0 +1,75 @@
+title: Series 63 vs Series 65 vs Series 66: Which Do You Need? | Pass the License
+h1: Series 63 vs Series 65 vs Series 66: Which Do You Need?
+mark: Which Do You Need?
+stage: Getting started
+order: 11
+updated: 2026-12-18
+summary: The three NASAA state exams side by side on questions, time, passing score, fees and requirements, with links to the deeper comparisons.
+description: Series 63, 65 or 66? Compare the three NASAA state exams on questions, time, passing score, fees and corequisites, and see which fits your role.
+quick: The Series 63 covers state law for broker-dealer agents. The Series 65 covers investment adviser representatives. The Series 66 covers both in one exam, but FINRA lists the Series 7 as a corequisite. Which path fits depends on your job, your firm and your state, so confirm with your state regulator before you pay for an exam.
+cover: compare
+short: Series 63 vs 65 vs 66
+related: series-65-vs-series-66, series-57-vs-series-7, which-securities-exam
+---
+Three exams cover state securities law: the Series 63, the Series 65 and the Series 66. They overlap, and the one you need depends on the job. This guide puts the three side by side. For the longer discussion of the one-exam or two-exam question, see [Series 66, or Series 63 and Series 65](/series-66-or-63-and-65).
+
+## The short version
+
+- **The Series 63** is the Uniform Securities State Law Examination. It covers state law for broker-dealer agents.
+- **The Series 65** is the Investment Advisers Law Examination. It stands on its own. FINRA lists no corequisite.
+- **The Series 66** qualifies the holder as a representative of both a broker-dealer and an investment adviser. FINRA lists the Series 7 as a corequisite, with the SIE.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>Series 63</th><th>Series 65</th><th>Series 66</th></tr>
+<tr><td>Scored questions</td><td>60</td><td>130</td><td>100</td></tr>
+<tr><td>Unscored questions</td><td>5</td><td>10</td><td>10</td></tr>
+<tr><td>Time</td><td>1 hr 15 min</td><td>3 hours</td><td>2 hr 30 min</td></tr>
+<tr><td>Passing score</td><td>43 correct</td><td>92 correct</td><td>73 correct</td></tr>
+<tr><td>Fee</td><td>$147</td><td>$187</td><td>$177</td></tr>
+<tr><td>Also needed</td><td>Nothing</td><td>Nothing</td><td>Series 7 (and SIE)</td></tr>
+</table>
+@@
+From NASAA and FINRA, checked December 2026. Confirm fees and rules before you register.
+:::
+
+## What each exam covers
+
+The Series 63 is organized around state securities law: investment adviser and broker-dealer regulation, agents and representatives, securities and issuers, remedies, communications with customers and ethical practices. Its heaviest areas are ethical practices (15 questions), communications with customers and prospects (12) and broker-dealer agent rules (8).
+
+The Series 65 and Series 66 share four sections but weigh them differently. Questions per section, Series 65 then Series 66:
+
+- Economic factors and business information: 20 and 8
+- Investment vehicle characteristics: 32 and 17
+- Client recommendations and strategies: 39 and 30
+- Laws, regulations and guidelines, including unethical practices: 39 and 45
+
+## Combining the exams
+
+NASAA's exam FAQ says the Series 66 counts as passing both the Series 63 and the Series 65 for registration purposes. The two-exam route and the one-exam route compare like this:
+
+- **Series 63 plus Series 65:** 190 scored questions, 4 hours and 15 minutes of exam time, and $334 in exam fees. No Series 7 is required.
+- **Series 66 alone:** 100 scored questions, 2 hours and 30 minutes and $177, plus the Series 7 and SIE, which have their own fees and need a sponsoring firm.
+
+Question counts and fees say nothing about difficulty, and the Series 66 path adds exams. Individual states can differ, so ask your state regulator which exams it accepts.
+
+## Who needs which
+
+- **You will sell securities as a broker-dealer agent.** Ask about the Series 63 (state law) together with a FINRA exam such as the Series 7.
+- **You will give investment advice and not sell through a broker-dealer.** The Series 65 is the exam built for that role.
+- **You will do both jobs and the Series 7 is already part of your plan.** The Series 66 covers both capacities in one exam.
+- **You are not with a firm.** The Series 63 and Series 65 do not need a Series 7, and NASAA's exam FAQ says no sponsor is needed to sit for them.
+- **You are not sure.** Your firm or state regulator can tell you which exams your registration needs.
+
+> **Bottom line.** The 63 is the broker-dealer agent state law exam, the 65 is the investment adviser exam, and the 66 combines them but comes with the Series 7. Confirm with your state before you commit.
+
+## Next steps
+
+- Try a free [Series 63 practice test](/series-63-practice-test), [Series 65 practice test](/series-65-practice-test) or [Series 66 practice test](/series-66-practice-test).
+- Read the two-exam comparison in [Series 65 vs Series 66](/guides/series-65-vs-series-66).
+- If you also need a FINRA exam, read [SIE vs Series 7](/guides/sie-vs-series-7).
+
+## Sources
+
+NASAA: the [Series 63 exam page](https://www.nasaa.org/exams/general-exam-information/series-63-exam-content-outline/), the [Series 63 outline](https://www.nasaa.org/wp-content/uploads/2023/02/Series-63-Outline-June-2023.pdf), the [Series 65 outline](https://www.nasaa.org/wp-content/uploads/2023/02/Series-65-Outline-June-2023.pdf), the [Series 66 outline](https://www.nasaa.org/wp-content/uploads/2023/02/Series-66-Outline-June-2023.pdf) and the [Exams FAQ](https://www.nasaa.org/wp-content/uploads/2022/04/Exams-FAQ-PRINTABLE.pdf). FINRA: the [Series 63 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series63), [Series 65 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series65) and [Series 66 exam page](https://www.finra.org/registration-exams-ce/qualification-exams/series66). Checked December 2026.
