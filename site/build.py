@@ -2595,7 +2595,7 @@ def _plan_exams():
     return [e_ for e_ in out if e_['topics']]
 PLAN_EXAMS = _plan_exams()
 body = body_template('study_plan.html', crumbs=crumbs('', [(None, 'Study plan')]), p='')
-FILES['study-plan.html'] = page('study-plan.html', 'Study Plan and Study Hours Calculator for Your Licensing Exam | Pass the License',
+FILES['study-plan.html'] = page('study-plan.html', 'Study Plan and Study Hours Calculator for Licensing Exams | Pass the License',
     'Pick your exam, exam date and hours a day to get a day-by-day study plan, your total study hours and how they split across the exam outline. No account needed.',
     body, 'study-plan.html', [crumb_schema([('study-plan.html', 'Study plan')])])
 
