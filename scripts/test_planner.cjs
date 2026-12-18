@@ -122,4 +122,57 @@ assert.deepEqual(P.allocate(3, [5, 1, 1]), [1, 1, 1]);
   assert.deepEqual(c.byTopic, {a: 2, b: 1});
   assert.equal(c.total, 3);
 }
+// hours and the time summary (#1752)
+{
+  const plan = P.buildPlan(base({topics: mkTopics(4, {0: {w: 30}, 1: {w: 10}, 2: {w: 10}, 3: {w: 50}}), exam: d('2027-01-15'), perWeek: 6, hours: 3}));
+  assert.equal(plan.hours, 3);
+  assert.equal(plan.counts.hours, plan.counts.study * 3);
+  const sum = P.timeSummary(plan, mkTopics(4, {0: {w: 30}, 1: {w: 10}, 2: {w: 10}, 3: {w: 50}}));
+  assert.equal(sum.total, plan.counts.study * 3);
+  // every study hour lands on a topic or on tests, and the weeks add up to the same total
+  const topicHours = sum.topics.reduce((a, t) => a + t.hours, 0);
+  assert.ok(Math.abs(topicHours + sum.tests.hours - sum.total) < 1e-9);
+  assert.ok(Math.abs(sum.weeks.reduce((a, w) => a + w.hours, 0) - sum.total) < 1e-9);
+  assert.equal(sum.weeks.reduce((a, w) => a + w.study, 0), plan.counts.study);
+  assert.equal(sum.weeks.reduce((a, w) => a + w.rest, 0), plan.counts.rest);
+  assert.equal(sum.weeks.length, Math.ceil(plan.days.length / 7));
+  assert.ok(sum.weeks.every(w => w.study + w.rest <= 7));
+  // outline shares come from the weights and sum to 1; the biggest topic gets the most time
+  assert.deepEqual(sum.topics.map(t => t.share), [0.3, 0.1, 0.1, 0.5]);
+  assert.ok(sum.topics[3].hours > sum.topics[0].hours && sum.topics[0].hours > sum.topics[1].hours);
+  assert.ok(sum.topics.every(t => t.days >= 1));
+  assert.ok(sum.tests.days >= 2); // at least one practice test plus the final review
+  assert.equal(sum.weeks[sum.weeks.length - 1].final, true);
+  assert.ok(sum.weeks.some(w => w.practice > 0));
+  // learn and review days name the topics they cover; rest, practice and final days name none
+  assert.ok(plan.days.every(x => (x.kind === 'learn' || x.kind === 'review') ? x.topics.length > 0 : x.topics.length === 0));
+}
+{
+  // unknown or missing hours fall back to the default
+  assert.equal(P.buildPlan(base()).hours, P.DEFAULT_HOURS);
+  assert.equal(P.buildPlan(base({hours: 99})).hours, P.DEFAULT_HOURS);
+  assert.equal(P.buildPlan(base({hours: '3'})).hours, P.DEFAULT_HOURS);
+  assert.ok(P.HOURS.indexOf(P.DEFAULT_HOURS) >= 0 && P.DEFAULT_HOURS >= 2 && P.DEFAULT_HOURS <= 3);
+  assert.equal(P.hrs(2.5), '2.5');
+  assert.equal(P.hrs(12), '12');
+  assert.equal(P.hrs(1.25 * 7), '8.8');
+  assert.equal(P.hrs(1500), '1,500');
+}
+{
+  // fewer days than topics: a day shares its hours between its topics
+  const tops = mkTopics(10);
+  const plan = P.buildPlan(base({topics: tops, exam: d('2026-12-05'), hours: 2}));
+  const sum = P.timeSummary(plan, tops);
+  assert.ok(plan.days.some(x => x.topics.length > 1));
+  assert.ok(Math.abs(sum.topics.reduce((a, t) => a + t.hours, 0) + sum.tests.hours - sum.total) < 1e-9);
+  assert.ok(sum.topics.some(t => t.hours > 0 && t.hours < 2));
+}
+{
+  // a one-day plan is all review: no topic hours
+  const plan = P.buildPlan(base({exam: d('2026-12-02'), hours: 4}));
+  const sum = P.timeSummary(plan, mkTopics(6));
+  assert.equal(sum.total, 4);
+  assert.equal(sum.tests.hours, 4);
+  assert.ok(sum.topics.every(t => t.hours === 0));
+}
 console.log('planner tests OK');
