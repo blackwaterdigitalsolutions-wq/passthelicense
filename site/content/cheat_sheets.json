@@ -1510,7 +1510,7 @@
       ["FC-SEC-699", "OSJs and supervising branches inspected yearly; other branches at least every three years."],
       ["FC-SEC-701", "Supervisors may not supervise themselves or report to someone they supervise."],
       ["FC-SEC-702", "Designated principal tests supervisory procedures; senior management is told at least annually."],
-      ["FC-SEC-802", "Listed events reported to FINRA promptly, within 30 calendar days of knowing."]
+      ["FC-SEC-802", "Listed events reported to FINRA promptly, within 30 calendar days of knowing or when they should have known."]
     ]],
     ["Outside activity, gifts and contributions", [
       ["FC-SEC-390", "Deal away from the firm: prior written notice of the deal, role and any pay."],
@@ -1524,17 +1524,17 @@
       ["FC-SEC-055", "Deceased owner's interest passes to surviving owners, not through probate."],
       ["FC-SEC-070", "Written customer authorization plus firm acceptance."],
       ["FC-SEC-071", "Customer picks security and amount; rep picks only time or price."],
-      ["FC-SEC-976", "Time and price discretion ends at day's close unless a dated, signed instruction says otherwise."],
+      ["FC-SEC-976", "Time and price discretion ends at day's close unless a dated, signed instruction; institutional GTC not-held orders exempt."],
       ["FC-SEC-079", "Adult the firm may contact about account concerns; no trading authority."],
-      ["FC-SEC-949", "Hold notice to authorized parties and trusted contact within two business days."],
+      ["FC-SEC-949", "Hold notice to authorized parties and trusted contact within two business days, except those unavailable or believed involved."],
       ["FC-SEC-344", "Protects customers of failed members up to $500,000, including $250,000 cash; not market losses."]
     ]],
     ["AML, reporting and privacy", [
       ["FC-SEC-085", "Independent AML testing generally required annually."],
-      ["FC-SEC-727", "Each 25% owner of a legal entity customer, plus one person with significant control."],
+      ["FC-SEC-727", "Each 25%-or-more owner of a legal entity customer, plus one person with significant control."],
       ["FC-SEC-728", "Broker-dealer files a SAR on suspicious activity of at least $5,000."],
       ["FC-SEC-729", "SAR within 30 days of first detecting facts; up to 60 days total if no suspect."],
-      ["FC-SEC-734", "Affected individuals notified as soon as practicable, within 30 days."]
+      ["FC-SEC-734", "After learning sensitive customer information was likely misused: notify affected individuals ASAP, within 30 days."]
     ]],
     ["Sales practices and new issues", [
       ["FC-SEC-160", "Recommendation must match the particular customer's profile."],
@@ -1547,9 +1547,9 @@
     ["Trading rules", [
       ["FC-SEC-739", "Before a short sale, borrow, arrange to borrow, or reasonably believe it can be borrowed; document it."],
       ["FC-SEC-741", "Fails of 10,000+ shares and 0.5%+ of shares outstanding for five straight settlement days."],
-      ["FC-SEC-745", "Down 10% from prior close: short sales at or below the best bid blocked that day and the next."],
+      ["FC-SEC-745", "Down 10% or more from prior close: short sales at or below the best bid blocked that day and the next."],
       ["FC-SEC-746", "Every equity sell order marked long, short or short exempt."],
-      ["FC-SEC-751", "May not trade same side for itself at a price that would fill a held customer order."],
+      ["FC-SEC-751", "May not trade same side for itself at a price that would fill a held customer order, unless it then fills that order."],
       ["FC-SEC-757", "No trading or quotes in a security during a halt, except as the LULD Plan allows."],
       ["FC-SEC-761", "Buy-in notice to the failing seller by 12:00 noon ET, two business days before."],
       ["FC-SEC-842", "Stock at its band for 15 seconds: five-minute pause."]
