@@ -1,0 +1,57 @@
+title: PTCB vs ExCPT: Which Pharmacy Tech Exam? | Pass the License
+h1: PTCB vs ExCPT: Which Pharmacy Tech Exam Should You Take?
+mark: Which Pharmacy Tech Exam Should You Take?
+stage: Getting started
+order: 13
+updated: 2026-12-19
+summary: How the PTCB exam (PTCE) and NHA's ExCPT compare on questions, time, eligibility and renewal, and how to check which one your state accepts.
+description: PTCB PTCE or ExCPT? Compare the two pharmacy technician certification exams on questions, time, eligibility and renewal, and check what your state accepts.
+quick: The PTCE from PTCB and the ExCPT from NHA are the two national pharmacy technician certification exams. Both certify you as a CPhT and renew every two years with 20 hours of continuing education. The PTCE has 90 questions (80 scored) and the ExCPT lists 100 scored questions. Many state boards name both, but wording differs by state, so check your board first.
+cover: compare
+track: healthcare
+short: PTCB vs ExCPT
+---
+Two national organizations certify pharmacy technicians. PTCB runs the Pharmacy Technician Certification Exam (PTCE). The National Healthcareer Association (NHA) runs the ExCPT. Both lead to the CPhT credential. This guide compares what each one asks of you. Your state board of pharmacy decides which exam counts where you work, so start there.
+
+## The short version
+
+- **PTCB (PTCE).** A 90-question exam, with 80 scored questions and 10 unscored ones. A passing score is a scaled 1,400 on a 1,000 to 1,600 scale.
+- **NHA (ExCPT).** NHA's test plan lists 100 scored items and 20 pretest items in 2 hours and 10 minutes. NHA describes it as a 100-question exam.
+- **Both renew every two years** and need 20 hours of continuing education, including 1 hour of pharmacy law and 1 hour of patient safety.
+- **State rules decide.** Some state boards name both exams. Others name PTCB or a board-approved equivalent, or allow a board-approved training program instead. Check your state before you register.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>PTCB (PTCE)</th><th>NHA (ExCPT)</th></tr>
+<tr><td>Questions</td><td>90 (80 scored)</td><td>100 scored plus 20 pretest</td></tr>
+<tr><td>Time</td><td>110 minutes</td><td>2 hours 10 minutes</td></tr>
+<tr><td>Fee</td><td>$129</td><td>Set when you schedule</td></tr>
+<tr><td>Eligibility</td><td>Recognized training program, or 500 hours of work experience</td><td>High school diploma or GED, a training program, or 1 year and 1,200 hours of supervised work</td></tr>
+<tr><td>Renewal</td><td>Every 2 years, 20 CE hours</td><td>Every 2 years, 20 CE hours</td></tr>
+</table>
+@@
+From PTCB's guidebook and NHA's ExCPT page and test plan, checked December 2026. NHA does not list a fee on its exam page, so confirm it when you schedule.
+:::
+
+## What each exam covers
+
+The ExCPT test plan lists five areas, by item count out of 100: Dispensing Process (43), Role, Responsibilities and General Duties (15), Laws (15), Medication and Patient Safety and Quality Assurance (14), and Drug and Drug Therapy (13). The PTCE follows PTCB's own outline, which our [PTCE practice test](/ptcb-ptce-practice-test) is weighted to match. Both tests cover the same kind of work: dispensing, law, drugs, safety and technician duties.
+
+## How to choose
+
+- **Check your state board first.** If your board names only one exam, take that one. Our [pharmacy technician rules by state](/pharmacy-technician-practice-tests#states) link to each board.
+- **Look at who is hiring you.** Some employers prefer one credential. Ask before you pay.
+- **Look at eligibility.** The PTCE needs a PTCB-recognized program or 500 hours of work. The ExCPT also accepts a high school diploma or GED, or a training program completed in the last 5 years.
+- **If your state names both,** pick the one that fits your schedule and budget, and use the study materials built for that exam.
+
+> **Bottom line.** Both exams lead to the CPhT credential and renew the same way. Your state board and your employer decide which one to take, so check them before you register.
+
+## Next steps
+
+- Try a free [PTCB PTCE practice test](/ptcb-ptce-practice-test).
+- Our practice questions follow the PTCE outline. We do not offer ExCPT practice questions.
+
+## Sources
+
+PTCB facts are from the [PTCB guidebook, CPhT program](https://myaccount.ptcb.org/guidebook/ptcb-certified-pharmacy-technician-cpht-program), the [PTCB CPhT page](https://myaccount.ptcb.org/credentials/certified-pharmacy-technician) and the [PTCB recertification policy](https://myaccount.ptcb.org/guidebook/maintaining-ptcb-certifications?print=1). ExCPT facts are from [NHA's pharmacy technician page](https://nhanow.com/certifications/pharmacy-technician) and the [2023 ExCPT test plan](https://info.nhanow.com/hubfs/Test%20Plans/2023%20ExCPT%20Test%20Plan.pdf). Checked December 2026.

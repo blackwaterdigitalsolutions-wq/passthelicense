@@ -1,0 +1,73 @@
+title: NCLEX-RN vs NCLEX-PN: Which Exam Do You Need? | Pass the License
+h1: NCLEX-RN vs NCLEX-PN: Which Exam Do You Need?
+mark: Which Exam Do You Need?
+stage: Getting started
+order: 11
+updated: 2026-12-19
+summary: How the NCLEX-RN and NCLEX-PN compare on length, time, fees, test plan, pass rates and the scope of practice each one tests.
+description: NCLEX-RN or NCLEX-PN? Compare the two NCSBN exams on length, time, fees, test plan categories and pass rates, and see which one matches your program.
+quick: The NCLEX-RN licenses registered nurses and the NCLEX-PN licenses practical and vocational nurses. Both use the same adaptive format: 85 to 150 questions in 5 hours. They differ in the test plan and in scope of practice. The RN tests assessing, delegating and planning care. The PN tests collecting data, reinforcing teaching and contributing to the plan of care. You take the one that matches your nursing program.
+cover: compare
+track: healthcare
+short: NCLEX-RN vs NCLEX-PN
+---
+The NCLEX-RN and the NCLEX-PN are two separate licensing exams from the National Council of State Boards of Nursing (NCSBN). They are built the same way. What changes is the level of nursing practice each one tests. This guide lays out the differences so you know what to study.
+
+## The short version
+
+- **The NCLEX-RN** is the exam for registered nurse licensure.
+- **The NCLEX-PN** is the exam for practical nurse and vocational nurse licensure.
+- **Which one you take follows your program.** You sit the exam that matches the nursing program you completed, and your state board of nursing decides whether you are eligible. Check with your board before you register.
+- **Both are adaptive.** The computer picks each question based on your earlier answers, and stops once it is confident you are above or below the passing standard.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>NCLEX-RN</th><th>NCLEX-PN</th></tr>
+<tr><td>Questions</td><td>85 to 150</td><td>85 to 150</td></tr>
+<tr><td>Time</td><td>5 hours, breaks included</td><td>5 hours, breaks included</td></tr>
+<tr><td>Fee</td><td>$200</td><td>$200</td></tr>
+<tr><td>Fee from Feb 1, 2027</td><td>$350</td><td>$350</td></tr>
+<tr><td>2025 first-time, U.S.-educated pass rate</td><td>86.7%</td><td>86.6%</td></tr>
+</table>
+@@
+From NCSBN's 2026 test plans, April 2026 Candidate Bulletin and 2025 NCLEX statistics. The fee change applies to registrations completed on or after February 1, 2027. Confirm everything on NCSBN before you register.
+:::
+
+## What each exam covers
+
+Both test plans group questions into the same kind of categories, with a percentage range for each. The biggest gap is in the first category: the RN calls it Management of Care and the PN calls it Coordinated Care.
+
+- Management of Care (RN) or Coordinated Care (PN): 15-21% and 18-24%
+- Safety and Infection Prevention and Control: 10-16% for both
+- Health Promotion and Maintenance: 6-12% for both
+- Psychosocial Integrity: 6-12% and 9-15%
+- Basic Care and Comfort: 6-12% and 7-13%
+- Pharmacological and Parenteral Therapies (RN) or Pharmacological Therapies (PN): 13-19% and 10-16%
+- Reduction of Risk Potential: 9-15% for both
+- Physiological Adaptation: 11-17% and 7-13%
+
+A single exam can land a few points away from these ranges because the length varies from candidate to candidate.
+
+## How they differ in practice
+
+The question formats match, including the Next Generation NCLEX case studies. The difference is the scope of practice behind the right answer. In RN questions the nurse assesses, evaluates, titrates, delegates and supervises, and starts the plan of care. In PN questions the nurse collects data, reinforces teaching, contributes to the plan of care, assists with care, and recognizes and reports changes. An answer that is correct for an RN can be wrong on the PN exam because it goes beyond that scope.
+
+## Who takes which
+
+- **You finished a registered nursing program (ADN or BSN).** The NCLEX-RN is your exam.
+- **You finished a practical or vocational nursing program.** The NCLEX-PN is your exam.
+- **You plan to start as a practical nurse and become an RN later.** Expect to take the NCLEX-PN now and the NCLEX-RN after you finish an RN program.
+- **You trained outside the United States.** Your board of nursing sets the steps before you can test. Check there first.
+- **You are not sure.** Ask your program or your state board of nursing. Do not pay for an exam you are not eligible for.
+
+> **Bottom line.** Same format, same length, same fee. The RN exam tests the broader scope, and the PN exam tests the practical nurse's scope. Your nursing program decides which one you take.
+
+## Next steps
+
+- Try a free [NCLEX-RN practice test](/nclex-rn-practice-test) or [NCLEX-PN practice test](/nclex-pn-practice-test).
+- These are educational practice questions. They do not predict an official result.
+
+## Sources
+
+All exam facts are from NCSBN: the [2026 NCLEX-RN test plan](https://www.nclex.com/files/2026_rn_test-plan.pdf), the [2026 NCLEX-PN test plan](https://www.nclex.com/files/2026_pn_test-plan.pdf), the [April 2026 Candidate Bulletin](https://nclex.com/files/NCLEX_Examination_Candidate_Bulletin_April_2026.pdf), the [fee change notice](https://ncsbn.org/news/nclex-fee-changes-feb1) and the [2025 NCLEX Examination Statistics](https://ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf). Checked December 2026.
