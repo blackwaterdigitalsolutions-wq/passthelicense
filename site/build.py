@@ -276,7 +276,13 @@ COMPARE_GUIDES = [('sie-vs-series-6', 'SIE vs Series 6', {'SIE', 'S6'}),
                   ('series-57-vs-series-7', 'Series 57 vs Series 7', {'S57', 'S7'}),  # #1345, linked at launch #1346
                   ('sie-vs-series-7', 'SIE vs Series 7', {'SIE', 'S7'}),  # #1748
                   ('series-6-vs-series-7', 'Series 6 vs Series 7', {'S6', 'S7'}),
-                  ('series-63-vs-series-65-vs-series-66', 'Series 63 vs 65 vs 66', {'S63', 'S65', 'S66'})]
+                  ('series-63-vs-series-65-vs-series-66', 'Series 63 vs 65 vs 66', {'S63', 'S65', 'S66'}),
+                  # #1749 (comparison pages batch 2): keys are exam slugs, registry family slugs or 'real-estate'
+                  ('real-estate-salesperson-vs-broker', 'Real estate salesperson vs broker', {'real-estate'}),
+                  ('nclex-rn-vs-nclex-pn', 'NCLEX-RN vs NCLEX-PN', {'nclex-rn', 'nclex-pn'}),
+                  ('cdl-class-a-vs-class-b', 'CDL Class A vs Class B', {'cdl', 'cdl-general-knowledge', 'cdl-combination', 'cdl-air-brakes'}),
+                  ('excpt-vs-ptce', 'PTCB vs ExCPT', {'pharmacy-technician', 'ptcb-ptce'}),
+                  ('safe-mlo-test-vs-state-license', 'SAFE MLO test vs state license', {'nmls', 'nmls-safe-mlo'})]
 
 # Issue #1153: the 2027 tax quick reference in the study rails of the exams that test tax rules most.
 TAX_GUIDE, TAX_GUIDE_KEYS = '2027-tax-reference-guide', {'series-7', 'series-66', 'life-health'}
@@ -285,6 +291,11 @@ def tax_rail(key, p=''):
     """Rail link to the tax quick reference for the exams in TAX_GUIDE_KEYS, or '' when it is not live."""
     return (f'<p class="rail-plan"><a href="{p}{guide_page(TAX_GUIDE)}">2027 tax quick reference</a></p>'
             if key in TAX_GUIDE_KEYS and guide_page(TAX_GUIDE) else '')
+
+def _cmp_block(key):
+    """Comparison-guide note as its own section, for registry exam pages (#1749); '' when no live guide compares the exam."""
+    n = compare_note(key)
+    return f'<section class="block narrow">{n}</section>' if n else ''
 
 def compare_note(key, p=''):
     """'Deciding between exams?' note for an exam page, or '' when no live guide compares it."""
@@ -3000,7 +3011,8 @@ def _ngn_page(x, f):
         'single items feel easier. When you are scoring well, take a full practice exam: like the real one it has a 5-hour '
         'clock, an on-screen calculator and no going back, and it saves your place if you need to stop.</p>'
         f'<p>Studying for the {"NCLEX-PN" if other == "PN" else "NCLEX-RN"} instead? Its items are written for '
-        f'{"practical and vocational nurse" if other == "PN" else "registered nurse"} scope, so use that exam&#39;s page.</p>'
+        f'{"practical and vocational nurse" if other == "PN" else "registered nurse"} scope, so use that exam&#39;s page.</p>' +
+        compare_note(x['slug']) +  # #1749: NCLEX-RN vs NCLEX-PN guide
         '<p>Independent study material. NCLEX, NCLEX-RN and NCLEX-PN are registered trademarks of NCSBN, which is not affiliated '
         'with Pass the License.</p></section>'
         f'<section class="block narrow" id="faqs"><h2>{nm} FAQs</h2>{faq_html(faqs)}</section>'
@@ -3038,7 +3050,7 @@ for _f in REGISTRY_FIELDS:
         if _x['kind'] == 'national':
             _reg_page(_x, _f, _x['page'], f"{_x['name']} practice test",
                 f"Free {_x['name']} practice: {plural(len(_x['qs']), 'question')}, each with an explanation and its source.",
-                _crumb, _x['slug'], f"q-{_x['slug']}.js", 'General', _reg_spec(_x), '',
+                _crumb, _x['slug'], f"q-{_x['slug']}.js", 'General', _reg_spec(_x), _cmp_block(_x['slug']),
                 ttl(f"Free {_x['name']} Practice Test"), _reg_meta(_x))
             continue
         _states = sorted(_x['states'], key=lambda c: STATE_NAMES[c])
@@ -3052,7 +3064,7 @@ for _f in REGISTRY_FIELDS:
                    f'{_mine}<div class="tlist">{_grid}</div></section>')
         _reg_page(_x, _f, _x['page'], f"{_x['name']} practice test",
             f"Free {_x['name']} practice: {plural(len(_x['qs']), 'general question')} here, plus state law on each state page.",
-            _crumb, _x['slug'], f"q-{_x['slug']}.js", 'General', _reg_spec(_x), _sblock.replace('{p}', ''),
+            _crumb, _x['slug'], f"q-{_x['slug']}.js", 'General', _reg_spec(_x), _sblock.replace('{p}', '') + _cmp_block(_x['slug']),
             ttl(f"Free {_x['name']} Practice Test"), f"Free {_x['name']} practice test: general questions here and your state's law on its state page.")
         for c in _states:
             _sq, _nm, _path = _x['states'][c], STATE_NAMES[c], _reg_state_page(_x, c)
@@ -3169,7 +3181,7 @@ for _fam in REGISTRY_FAMILIES:
     _intro = _fam_copy(_fam, 'hub_intro')
     _blocks = ((f'<section class="block narrow hub-intro"><p>{e(_intro)}</p></section>' if _intro else '') +
                f'<section class="block" id="tests"><h2>{e(_fam_copy(_fam, "tests_h2", short=_short))}</h2><p class="sub">{e(_fam_copy(_fam, "pass_note"))}</p>'
-               f'<div class="tlist">{_tests}</div>{_fam_soon(_fam)}</section>' + _fam_chart(_fam, '') +
+               f'<div class="tlist">{_tests}</div>{_fam_soon(_fam)}</section>' + _cmp_block(_fam['slug']) + _fam_chart(_fam, '') +
                f'<section class="block" id="states"><h2>{e(_short)} rules by state</h2><p class="sub">{e(_fam_copy(_fam, "states_sub"))}</p>'
                f'{_mine}<div class="tlist">{_grid}</div></section>' + _fam_federal(_fam) +
                (f'<section class="block narrow" id="faqs"><h2>{e(_short)} FAQs</h2>{faq_html(_hub_faqs)}</section>' if _hub_faqs else ''))
@@ -3842,6 +3854,7 @@ _lic_sec_guides = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in
      (guide_page('sie-vs-series-7'), 'SIE vs Series 7'),
      (guide_page('series-6-vs-series-7'), 'Series 6 vs Series 7'),
      (guide_page('series-63-vs-series-65-vs-series-66'), 'Series 63 vs 65 vs 66'),
+     (guide_page('series-24-vs-series-9-and-10'), 'Series 24 vs Series 9 and 10'),  # #1219, linked from the list in #1749
      (NASAA_PATHS_PAGE if len({d['prefix'] for d in LIVE_SECURITIES} & {'S63', 'S65', 'S66'}) == 3 else '', 'Series 66, or Series 63 and 65?'),
      (RETAKE_PAGE + '#securities', 'FINRA and NASAA retake rules')] if h)
 lbody = body_template('get_licensed.html', crumbs=crumbs('', [(None, 'Get licensed')]),

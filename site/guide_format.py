@@ -41,7 +41,8 @@ are placeholders for Trevor's edits; a live guide may not contain any.
 import html, re, datetime
 
 STAGES = ['Getting started', 'Studying', 'Exam week', 'After the exam']
-TRACKS = {'insurance': 'Insurance', 'securities': 'Securities', 'real-estate': 'Real estate'}  # 'general' shows under every track
+TRACKS = {'insurance': 'Insurance', 'securities': 'Securities', 'real-estate': 'Real estate',
+          'healthcare': 'Healthcare', 'transportation': 'Transportation', 'mortgage': 'Mortgage'}  # last three: #1749  # 'general' shows under every track
 
 
 def track_for(g):

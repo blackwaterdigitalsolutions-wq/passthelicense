@@ -1,0 +1,68 @@
+title: NMLS SAFE MLO Test vs State License Requirements | Pass the License
+h1: NMLS SAFE MLO Test vs State License Requirements
+mark: State License Requirements
+stage: Getting started
+order: 14
+updated: 2026-12-19
+summary: Passing the SAFE MLO test is one step toward a mortgage loan originator license. This guide separates what the national test covers from what your state still requires.
+description: The NMLS SAFE MLO test is national, but the license is issued by your state. See what the test covers, what the state adds, and how to check your own state.
+quick: The SAFE MLO test is one national exam with 120 questions in 190 minutes, and you need 75 percent to pass. Passing it does not give you a license. Each state issues the license and also needs 20 hours of pre-licensing education, a background check and credit report, and proof of financial responsibility. Your state agency lists anything extra.
+cover: compare
+track: mortgage
+short: SAFE MLO test vs state license
+---
+People often mix up the exam and the license. The SAFE MLO test is the national exam. The license is a separate credential that your state regulator issues. This guide shows where one ends and the other begins.
+
+## The short version
+
+- **The test is national.** The SAFE MLO National Test with Uniform State Content is the same exam in every state. It has 120 questions, 115 scored and 5 unscored, and you get 190 minutes. The federal SAFE Act sets the passing score at 75 percent.
+- **The license is state-by-state.** A state license is issued by your state regulator. Federal law says a loan originator must register in the Nationwide Multistate Licensing System and Registry (NMLS) and hold a valid state license, unless a federal registration applies instead.
+- **The test is one requirement of several.** The SAFE Act also asks for pre-licensing education, a criminal background check, a credit report, and a showing of financial responsibility, character and general fitness.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>SAFE MLO test</th><th>State license</th></tr>
+<tr><td>Who sets it</td><td>NMLS, under the federal SAFE Act</td><td>Your state regulator</td></tr>
+<tr><td>Same in every state?</td><td>Yes</td><td>No, the state adds its own rules</td></tr>
+<tr><td>Questions and time</td><td>120 questions, 190 minutes</td><td>Not a test</td></tr>
+<tr><td>Passing score</td><td>75% or better</td><td>Not a test</td></tr>
+<tr><td>Fee</td><td>$110, rising to $120 on March 1, 2027</td><td>Set by each state</td></tr>
+<tr><td>Education</td><td>Not tested here</td><td>At least 20 hours before licensing</td></tr>
+</table>
+@@
+From the NMLS Resource Center and 12 U.S.C. 5104, checked December 2026. Confirm the current fee on NMLS before you pay.
+:::
+
+## What the test covers
+
+One exam serves every state. NMLS publishes the content outline, and the Uniform State Content is part of the same test, so there is no separate state test to schedule. You can practice for it with our [NMLS SAFE MLO practice test](/nmls-safe-mlo-practice-test).
+
+## What your state adds
+
+The SAFE Act sets a floor that each state must meet. Your state regulator may ask for more. At the federal level, the license depends on:
+
+- **Education.** At least 20 hours of NMLS-approved pre-licensing education: 3 hours of federal law, 3 of ethics (fraud, consumer protection and fair lending) and 2 on nontraditional mortgage lending. Beyond that, the electives make up the rest.
+- **Background.** Fingerprints sent to the FBI for a criminal history check, and an independent credit report.
+- **Fitness.** A felony within the last 7 years bars you. A felony involving fraud, dishonesty, breach of trust or money laundering bars you at any time.
+- **Financial protection.** A net worth or surety bond requirement, or payment into a state fund.
+- **Renewal.** State licenses renew at least once a year, with continuing education.
+
+State agencies, fees and extras are listed on our [NMLS rules by state](/nmls-practice-tests#states) pages.
+
+## Retakes and expiry
+
+If you fail the test, you wait 30 days before you try again. After three failures in a row, the wait is 180 days. A passing result stays valid until you go 5 years without a valid state license or federal registration.
+
+## How to plan it
+
+1. Find your state regulator on our [state pages](/nmls-practice-tests#states) and read its list of requirements.
+2. Take the NMLS-approved pre-licensing education.
+3. Practice, then pass the SAFE MLO test.
+4. Submit your application, background check and credit report through NMLS.
+
+> **Bottom line.** Passing the SAFE MLO test is necessary but not enough. Your state regulator issues the license and may ask for more than the national test.
+
+## Sources
+
+[12 U.S.C. 5104](https://uscode.house.gov/us/usc/t12/s5104/), [12 CFR 1008.103](https://www.ecfr.gov/current/title-12/chapter-X/part-1008/subpart-B/section-1008.103), the [NMLS SAFE MLO testing handbook](https://mortgage.nationwidelicensingsystem.org/knowledge/Products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_intro.html) and the NMLS [testing FAQ](https://mortgage.nationwidelicensingsystem.org/knowledge/Products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_faq/mlo_testing_hbk_FAQ.html). Checked December 2026.

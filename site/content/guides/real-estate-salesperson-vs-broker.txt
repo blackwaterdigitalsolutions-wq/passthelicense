@@ -1,0 +1,56 @@
+title: Real Estate Salesperson vs Broker License | Pass the License
+h1: Real Estate Salesperson vs Broker: Which License Do You Need?
+mark: Which License Do You Need?
+stage: Getting started
+order: 15
+updated: 2026-12-19
+summary: How a real estate salesperson license differs from a broker license, why most people start as a salesperson, and where your state sets the details.
+description: Real estate salesperson or broker? See what each license allows, why most people start as a salesperson, and how California and Texas show the gap.
+quick: A salesperson (called a sales agent or associate in some states) works under a sponsoring broker. A broker can work independently and run a brokerage. Most states require extra education, plus experience as a licensee, before you can sit for the broker exam. Almost everyone starts as a salesperson. Your state real estate commission sets the exact hours, so check it.
+cover: compare
+track: real-estate
+short: Salesperson vs broker license
+---
+Real estate licensing is set by each state. The two main levels are the salesperson license and the broker license. This guide explains the difference in general terms and uses two states as examples. For your own state, read your real estate commission's page.
+
+## The short version
+
+- **A salesperson** cannot work alone. Texas states it directly: a sales agent must be sponsored by a licensed broker to perform any act of real estate services. New York says its salespeople work under the supervision of a licensed broker and cannot operate independently.
+- **A broker** can run a brokerage and sponsor salespeople. Brokers usually have more education and a stretch of experience behind them.
+- **Names vary.** Some states say sales agent or sales associate instead of salesperson, and a few use "broker" for the entry-level license.
+- **Start as a salesperson.** That is the usual route, and it is the exam our site covers.
+
+::: rail box | Two examples
+@@html
+<table>
+<tr><th></th><th>Texas</th><th>California</th></tr>
+<tr><td>Salesperson education</td><td>180 classroom hours</td><td>3 college-level courses</td></tr>
+<tr><td>Broker experience</td><td>4 years active, 720 points</td><td>2 years full-time as a licensee, within 5 years</td></tr>
+<tr><td>Broker education</td><td>270 hours of qualifying courses plus 630 related hours</td><td>8 college-level courses</td></tr>
+<tr><td>Exam</td><td>State and national, by Pearson</td><td>Written broker exam</td></tr>
+</table>
+@@
+From the Texas Real Estate Commission and the California Department of Real Estate, checked December 2026. Other states differ. These are examples, not a rule.
+:::
+
+## What changes at the broker level
+
+The broker license asks for more of you before you can test. In Texas that is 4 years of active experience and 900 classroom hours in total. In California it is 2 years of full-time experience as a licensee and 8 college-level courses. The broker is also the one who sponsors salespeople, so the license carries responsibility for the people working under it.
+
+## Which one you need
+
+- **You are new to real estate.** Get the salesperson license first. A broker license needs time as a licensee in most states.
+- **You want to open your own brokerage.** Plan on the broker license after the required experience and courses.
+- **You already hold a salesperson license and have the experience.** Ask your commission whether you are ready for the broker exam.
+- **You are not sure what your state calls the entry-level license.** Check the commission page for that state before you pay for courses.
+
+> **Bottom line.** Start as a salesperson, work under a broker, and move up to a broker license when your state's experience and education rules are met.
+
+## Next steps
+
+- Try the free [national real estate practice test](/real-estate-practice-test) or pick your state on the [real estate hub](/real-estate#states).
+- Our practice tests cover the entry-level salesperson exam. We do not cover broker exams yet.
+
+## Sources
+
+[Texas Real Estate Commission: sales agent](https://www.trec.texas.gov/become-licensed/sales-agent), [TREC: individual broker](https://www.trec.texas.gov/become-licensed/individual-real-estate-broker), [California DRE: salesperson requirements](https://www.dre.ca.gov/examinees/requirementssales.html), [California DRE: broker requirements](https://dre.ca.gov/requirementsbroker.html) and [New York Department of State: real estate salesperson](https://dos.ny.gov/real-estate-salesperson). Checked December 2026.
