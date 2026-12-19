@@ -52,11 +52,11 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       assert.equal(await reachable(await r.getAttribute('href')),200,label+': row '+i+' link');
     }
     // Issue #1158: one section per field, in registry order, each keeping the exam timeline inside it
-    assert.deepEqual(await page.locator('.gf-main .hub-field-h').allTextContents(),['Insurance','Securities'],label+': field sections');
+    assert.deepEqual(await page.locator('.gf-main .hub-field-h').allTextContents(),['Insurance','Securities','Real Estate','Transportation','Mortgage','Healthcare'],label+': field sections');
     const order=['Getting started','Studying','Exam week','After the exam','How to get licensed, by state'];
     for(const sec of await page.locator('.gf-main .hub-field').all()){
       const st=await sec.locator('.gf-stage').allTextContents();
-      assert.ok(st.length>=3,label+': field keeps its timeline');
+      assert.ok(st.length>=(['field-insurance','field-securities'].includes(await sec.getAttribute('id'))?3:1),label+': field keeps its timeline');  // #1749: new fields start with one stage
       assert.deepEqual(st,order.filter(x=>st.includes(x)),label+': timeline in order inside the field');
       assert.equal(await sec.locator('.field-icon').count(),1,label+': field icon heading');
     }
@@ -84,7 +84,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   await page.evaluate(()=>{try{localStorage.removeItem('ptl-guides-track')}catch(e){}});
   await page.reload();
   const toggle=page.locator('.gf-tracks button');
-  assert.deepEqual(await toggle.allTextContents(),['All','Insurance','Securities'],'track buttons');
+  assert.deepEqual(await toggle.allTextContents(),['All','Insurance','Securities','Real estate','Transportation','Mortgage','Healthcare'],'track buttons');
   assert.equal(await page.locator('.gf-tracks button[aria-pressed="true"]').textContent(),'All','All pressed by default');
   const allRows=await page.locator('.gf-main li[data-track]:visible').count();
   const visTracks=()=>page.locator('.gf-main li[data-track]:visible').evaluateAll(els=>[...new Set(els.map(e=>e.dataset.track))].sort());
