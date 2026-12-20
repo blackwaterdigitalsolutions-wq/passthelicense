@@ -3,15 +3,15 @@ h1: Series 63 vs Series 65 vs Series 66: Which Do You Need?
 mark: Which Do You Need?
 stage: Getting started
 order: 11
-updated: 2026-12-18
-summary: The three NASAA state exams side by side on questions, time, passing score, fees and requirements, with links to the deeper comparisons.
+updated: 2026-12-19
+summary: The three NASAA state exams side by side on questions, time, passing score, fees and requirements, plus the Series 66 or Series 63 and 65 question.
 description: Series 63, 65 or 66? Compare the three NASAA state exams on questions, time, passing score, fees and corequisites, and see which fits your role.
 quick: The Series 63 covers state law for broker-dealer agents. The Series 65 covers investment adviser representatives. The Series 66 covers both in one exam, but FINRA lists the Series 7 as a corequisite. Which path fits depends on your job, your firm and your state, so confirm with your state regulator before you pay for an exam.
 cover: compare
 short: Series 63 vs 65 vs 66
-related: series-65-vs-series-66, series-57-vs-series-7, which-securities-exam
+related: which-securities-exam, how-to-get-securities-registered, series-57-vs-series-7
 ---
-Three exams cover state securities law: the Series 63, the Series 65 and the Series 66. They overlap, and the one you need depends on the job. This guide puts the three side by side. For the longer discussion of the one-exam or two-exam question, see [Series 66, or Series 63 and Series 65](/series-66-or-63-and-65).
+Three exams cover state securities law: the Series 63, the Series 65 and the Series 66. They overlap, and the one you need depends on the job. This guide puts the three side by side, then answers the most common question: one Series 66, or the Series 63 and Series 65?
 
 ## The short version
 
@@ -45,6 +45,12 @@ The Series 65 and Series 66 share four sections but weigh them differently. Ques
 - Client recommendations and strategies: 39 and 30
 - Laws, regulations and guidelines, including unethical practices: 39 and 45
 
+Notice the shape. The Series 65 spends about 70 percent of its questions on investments, portfolios and client advice, and 30 percent on law. The Series 66 flips that toward law: 45 of its 100 questions are about laws, regulations and ethics, because it covers broker-dealer rules as well. If numbers and portfolio math are your weak spot, the 65 asks for more of it. If rules and definitions are your weak spot, the 66 asks for more of those.
+
+## How hard are they?
+
+NASAA and FINRA do not list pass rates on their exam pages, so we will not quote one. Here is what you can compare. The Series 63 is the shortest, with 60 scored questions and 43 right to pass, about 72 percent. The Series 65 is the longest, with 130 scored questions over three hours, and you need 92 right, about 71 percent. The Series 66 has 100 scored questions over two and a half hours, and you need 73 right, which is 73 percent. A shorter exam with a slightly higher bar is not automatically easier. And do not forget the Series 7 that comes with the 66.
+
 ## Combining the exams
 
 NASAA's exam FAQ says the Series 66 counts as passing both the Series 63 and the Series 65 for registration purposes. The two-exam route and the one-exam route compare like this:
@@ -54,12 +60,23 @@ NASAA's exam FAQ says the Series 66 counts as passing both the Series 63 and the
 
 Question counts and fees say nothing about difficulty, and the Series 66 path adds exams. Individual states can differ, so ask your state regulator which exams it accepts.
 
+### What the Series 7 corequisite means
+
+FINRA's Series 66 page lists the Series 7 as a corequisite, with the SIE. NASAA's FAQ says you can take the exams in any order, but you must have passed both when you seek state registration, and a valid SIE and Series 7 are required when you register through the Series 66.
+
+NASAA's FAQ also says no sponsor is needed to sit for the Series 63, 65 or 66. The Series 7 is different: FINRA requires association with and sponsorship by a member firm. If you are not with a firm, the Series 66 path may not be open to you yet, while the Series 63 and Series 65 are.
+
+### Passing an exam is not the same as being registered
+
+Exams are one requirement. States register the people and firms, and each state sets its own conditions and exemptions. NASAA's model rule on adviser representative exams accepts the Series 65, or the Series 66 together with the Series 7 and the SIE. It also waives the Series 65 for applicants who hold certain professional designations in good standing, such as the CFP or CFA. That waiver is for the Series 65 only; NASAA's FAQ says it does not waive the Series 66. Individual states can differ from the model rule.
+
 ## Who needs which
 
 - **You will sell securities as a broker-dealer agent.** Ask about the Series 63 (state law) together with a FINRA exam such as the Series 7.
 - **You will give investment advice and not sell through a broker-dealer.** The Series 65 is the exam built for that role.
 - **You will do both jobs and the Series 7 is already part of your plan.** The Series 66 covers both capacities in one exam.
 - **You are not with a firm.** The Series 63 and Series 65 do not need a Series 7, and NASAA's exam FAQ says no sponsor is needed to sit for them.
+- **You hold a current CFP or CFA.** NASAA's model rule may waive the Series 65 for you. Check how your state adopted it.
 - **You are not sure.** Your firm or state regulator can tell you which exams your registration needs.
 
 > **Bottom line.** The 63 is the broker-dealer agent state law exam, the 65 is the investment adviser exam, and the 66 combines them but comes with the Series 7. Confirm with your state before you commit.
@@ -67,7 +84,7 @@ Question counts and fees say nothing about difficulty, and the Series 66 path ad
 ## Next steps
 
 - Try a free [Series 63 practice test](/series-63-practice-test), [Series 65 practice test](/series-65-practice-test) or [Series 66 practice test](/series-66-practice-test).
-- Read the two-exam comparison in [Series 65 vs Series 66](/guides/series-65-vs-series-66).
+- See [which securities exam you need](/guides/which-securities-exam) if you are still choosing a path.
 - If you also need a FINRA exam, read [SIE vs Series 7](/guides/sie-vs-series-7).
 
 ## Sources

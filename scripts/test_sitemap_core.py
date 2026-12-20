@@ -55,6 +55,15 @@ class SitemapCore(unittest.TestCase):
             m = re.search(r'<link rel="canonical" href="https://[^/"]+/([^"]*)"', t)
             self.assertTrue(m and m.group(1) == u, f'{u} canonical {m and m.group(1)}')
 
+    def test_merged_63_65_66_pages_redirect(self):
+        # #1760 phase 4: one comparison page for the 63/65/66 question; the two old pages 301 to it.
+        red = open(os.path.join(DIST, '_redirects')).read()
+        for old in ('/series-66-or-63-and-65', '/guides/series-65-vs-series-66'):
+            self.assertIn(f'{old} /guides/series-63-vs-series-65-vs-series-66 301', red)
+            self.assertFalse(os.path.exists(os.path.join(DIST, old.lstrip('/') + '.html')), old)
+            self.assertNotIn(old + '<', open(os.path.join(DIST, 'sitemap-all.xml')).read())
+        self.assertIn('guides/series-63-vs-series-65-vs-series-66', self.core)
+
     def test_robots_points_at_core_sitemap_only(self):
         robots = open(os.path.join(DIST, 'robots.txt')).read()
         self.assertIn('/sitemap.xml', robots)

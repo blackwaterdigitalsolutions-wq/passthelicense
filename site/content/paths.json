@@ -49,7 +49,7 @@
          "exams": ["series-63", "series-66"],
          "guides": ["@nasaa"]}
       ],
-      "guides": ["how-to-get-securities-registered", "which-securities-exam", "sie-vs-series-6", "series-65-vs-series-66", "@nasaa", "securities-exam-week-before"],
+      "guides": ["how-to-get-securities-registered", "which-securities-exam", "sie-vs-series-6", "@nasaa", "securities-exam-week-before"],
       "cross": ["Many advisors hold insurance licenses too. Selling annuities or life insurance needs a state Life and Health license.", "insurance-agent"]
     },
     {
@@ -67,7 +67,7 @@
         {"title": "Series 65",
          "body": "The usual exam for investment adviser representatives. You can take it without a sponsoring firm.",
          "exams": ["series-65"],
-         "guides": ["series-65-vs-series-66"]},
+         "guides": ["@nasaa"]},
         {"title": "Or the Series 66, if you hold the Series 7",
          "body": "The Series 66 covers the Series 63 and 65 in one exam, but it only counts for adviser work alongside a Series 7.",
          "exams": ["series-66", "series-7"],
