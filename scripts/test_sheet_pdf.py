@@ -13,7 +13,7 @@ SHEET = ('<p>x</p><article class="cs" aria-label="A cheat sheet"><img src="/asse
 
 
 def jpeg_size(path):
-    data = open(path, 'rb').read()
+    data = Path(path).read_bytes()
     i = 2
     while i < len(data):
         if data[i] != 0xFF: i += 1; continue
