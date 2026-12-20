@@ -275,6 +275,7 @@ COMPARE_GUIDES = [('sie-vs-series-6', 'SIE vs Series 6', {'SIE', 'S6'}),
                   ('series-57-vs-series-7', 'Series 57 vs Series 7', {'S57', 'S7'}),  # #1345, linked at launch #1346
                   ('sie-vs-series-7', 'SIE vs Series 7', {'SIE', 'S7'}),  # #1748
                   ('series-6-vs-series-7', 'Series 6 vs Series 7', {'S6', 'S7'}),
+                  ('series-24-vs-series-9-and-10', 'Series 24 vs Series 9 and 10', {'S24', 'S9', 'S10', 'S7'}),  # #1219, linked at launch #1698
                   ('series-63-vs-series-65-vs-series-66', 'Series 63 vs 65 vs 66', {'S63', 'S65', 'S66'}),
                   # #1749 (comparison pages batch 2): keys are exam slugs, registry family slugs or 'real-estate'
                   ('real-estate-salesperson-vs-broker', 'Real estate salesperson vs broker', {'real-estate'}),
@@ -3272,7 +3273,8 @@ for _f in FIELDS + PREVIEW_FIELDS:
         exam_cards=exam_cards('', only=_f['slug'], heading=False, fields=[_f]), picker=field_picker(_f), states=field_states(_f), guides=field_guides(_f))
     _noun = _h1[len(_f['name']) + 1:] if _h1.startswith(_f['name'] + ' ') else 'license practice exams'
     FILES[_pg] = page(_pg, ttl(f"Free {_f['name']} {_noun.title()}"),
-        (lambda d: d if len(d) <= DESC_MAX else f"Free {_f['name']} {_noun} with explanations and sources.")(
+        (lambda d: d if len(d) <= DESC_MAX else (lambda f: f if len(f) >= 70 else f[:-1] + ", plus flashcards and cheat sheets for each exam.")(
+            f"Free {_f['name']} {_noun} with explanations and sources."))(
             f"Free {_f['name']} {_noun}: {_names}, with explanations and sources."),
         _body, 'exams.html', [crumb_schema([(_pg, _f['name'])])], noindex=_pv)
     if _pv: HIDDEN_PAGES.add(_pg)
