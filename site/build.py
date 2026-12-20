@@ -1983,7 +1983,9 @@ for d in LIVE_SECURITIES:
     _quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{d["slug"]}" data-lines="{_nm}" data-securities="{e(json.dumps(spec, separators=(",", ":")))}" '
              f'data-title="Build your {_nm} test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
              '<noscript><p class="note">Turn on JavaScript to take the practice test.</p></noscript></div>')
-    _blocks = (f'<section class="block narrow" id="exam-facts"><h2>The {_nm} exam at a glance</h2><dl class="facts">{securities_facts(d)}</dl>'
+    # #1760 phase 4: an exam with an `intro` in exams.json answers "what is this exam" directly, above the facts table.
+    _blocks = (f'<section class="block narrow" id="exam-facts"><h2>The {_nm} exam at a glance</h2>'
+               + (f'<p class="lead">{e(d["intro"])}</p>' if d.get('intro') else '') + f'<dl class="facts">{securities_facts(d)}</dl>'
                f'<p class="note">Exam facts checked on <time datetime="{vd_iso}">{vd_label}</time> against the <a href="{e(d["source_url"])}" target="_blank" rel="noopener">official exam page</a> '
                f'and <a href="{e(d["outline_url"])}" target="_blank" rel="noopener">content outline</a>. {_enroll}</p>{_path_guide}</section>'
                f'<section class="block narrow" id="sections"><h2>What the exam covers</h2><p class="sub">The exam is split into {len(d["functions"])} {_sd}. '
@@ -1999,8 +2001,6 @@ for d in LIVE_SECURITIES:
     _pass = round(d['passing_score']) if isinstance(d.get('passing_score'), (int, float)) else ''
     body = exam_shell('', field_crumb('securities') + [(None, d['name'])],
         field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'securities')), f"{d['name']} practice test",
-        # #1760 phase 4: an exam with an `intro` in exams.json opens by answering "what is this exam" directly.
-        (d['intro'] + ' ' if d.get('intro') else '') +
         f"{len(d['qs'])} independent practice questions with explanations and sources. Take a full exam weighted like the real one, or a short set to warm up.",
         field_byline('securities'), d['slug'], _pass, _topics, _quiz, _blocks, rail=securities_rail(d),
         hero_side=hero_side([(d['questions'], 'questions on the exam'), (d['minutes'], 'minutes'), (len(d['qs']), 'practice questions')]))
