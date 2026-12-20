@@ -17,6 +17,7 @@ C = os.path.join(ROOT, 'site', 'content')
 D = os.path.join(ROOT, 'site', 'data')
 OUT = os.path.join(ROOT, 'docs', 'fee-audit.md')
 LINES = ['Exam fee', 'License fee', 'Fingerprints', 'Pre-license education']
+CELL = {'Y': 'Y', '-': 'no field', '': 'missing'}
 MONEY = re.compile(r'\$\s?\d')
 
 
@@ -36,8 +37,8 @@ def insurance(fname):
         def find(*labels, money=True):
             return 'Y' if any(f['label'] in labels and ok(f.get('value'), f.get('url'), money) for f in facts) else ''
         rows[code] = {'Exam fee': find('Exam fee'),
-                      'License fee': find('License fee', 'Application fee', 'License filing fee'),
-                      'Fingerprints': find('Fingerprints'),
+                      'License fee': find('License fee', 'Application fee', 'License filing fee', 'Application processing fee'),
+                      'Fingerprints': find('Fingerprints', 'Background check'),
                       'Pre-license education': find('Pre-licensing education', money=False)}
     return rows
 
@@ -67,13 +68,17 @@ def per_state(fname, fields):
 
 
 def national():
-    """Exams with one national fee (no state exam fee)."""
+    """Exams with one national fee (no state exam fee). A fee counts only with an https source URL:
+    for securities exams the exam's own source_url (the FINRA or NASAA page that states the fee), for
+    NCLEX the fee block's source_url. PTCE and SAFE test fees have no field in the data yet."""
     out = []
     ex = load(os.path.join(C, 'exams.json'))
     for x in ex['securities_defs']:
-        out.append((x['name'] if 'name' in x else x['slug'], 'Y' if x.get('fee') and MONEY.search(x['fee']) else ''))
-    n = load(os.path.join(C, 'nclex_exams.json'))
-    out.append(('NCLEX-RN and NCLEX-PN', 'Y' if MONEY.search(json.dumps(n.get('fee', ''))) else ''))
+        out.append((x.get('name') or x['slug'], ok(x.get('fee'), x.get('source_url'))))
+    n = load(os.path.join(C, 'nclex_exams.json')).get('fee') or {}
+    out.append(('NCLEX-RN and NCLEX-PN', ok(n.get('now'), n.get('source_url'))))
+    out.append(('PTCB PTCE (national exam fee)', '-'))
+    out.append(('NMLS SAFE MLO test (national test fee)', '-'))
     return out
 
 
@@ -84,6 +89,7 @@ EXAMS = [
     ('Pharmacy technician (state registration)', lambda: per_state('ptcb_exams.json', {'Exam fee': None, 'License fee': 'fee', 'Fingerprints': None, 'Pre-license education': None})),
     ('Mortgage loan originator (state license)', lambda: per_state('mlo_exams.json', {'Exam fee': None, 'License fee': None, 'Fingerprints': None, 'Pre-license education': 'total_pe_hours'})),
     ('CDL learner permit', lambda: per_state('cdl_exams.json', {'Exam fee': None, 'License fee': 'clp_fee', 'Fingerprints': None, 'Pre-license education': None})),
+    ('Driver permit', lambda: per_state('permit_exams.json', {'Exam fee': None, 'License fee': None, 'Fingerprints': None, 'Pre-license education': None})),
 ]
 
 
@@ -113,9 +119,17 @@ def main(argv):
            'for that exam has no place for this line yet; "missing" means the field exists but this state has no sourced value.',
            '', '## Coverage by exam (number of states with a sourced value)', ''] + summary + [
            '', '## Exams with one national fee', '', '| Exam | National exam fee sourced |', '|---|---|'] + [
-           f'| {a} | {"Y" if b else "missing"} |' for a, b in nat] + [
+           f'| {a} | {CELL[b]} |' for a, b in nat] + [
            '', 'National exams still have state costs (state registration or board licensing fees, fingerprints); those are not',
-           'in the data yet.', '', '## By state'] + detail
+           'in the data yet.', '',
+           '## How to read the counts', '',
+           '- Insurance facts are checked one by one: each counted fact has its own https source URL.',
+           '- For the other per-state files, a state counts when its value is present and the state record cites at least one',
+           '  https source. That is an approximation: the cited page is not checked line by line against the fee.',
+           '- Pre-license education counts any sourced statement, including "Not required" (about 15 insurance states say so).',
+           '  For mortgage loan originators it is the required hours, not a course price.',
+           '- Pharmacy technician fees include capped amounts and several-part fees (for example registration plus background',
+           '  check), so a "Y" there does not always mean one simple number.', '', '## By state'] + detail
     open(OUT, 'w', encoding='ascii').write('\n'.join(out) + '\n')
     print('\n'.join(summary)); print('wrote', os.path.relpath(OUT, ROOT))
     return 0

@@ -8,12 +8,13 @@ for that exam has no place for this line yet; "missing" means the field exists b
 
 | Exam | States | Exam fee | License fee | Fingerprints | Pre-license education | All four |
 |---|---|---|---|---|---|---|
-| Life and health insurance | 51 | 47 | 12 | 4 | 34 | 1 |
-| Property and casualty insurance | 51 | 47 | 13 | 6 | 35 | 1 |
+| Life and health insurance | 51 | 47 | 13 | 5 | 34 | 2 |
+| Property and casualty insurance | 51 | 47 | 14 | 7 | 35 | 3 |
 | Real estate salesperson | 51 | 48 | no field | no field | no field | 0 |
 | Pharmacy technician (state registration) | 51 | no field | 27 | no field | no field | 0 |
 | Mortgage loan originator (state license) | 51 | no field | no field | no field | 51 | 0 |
 | CDL learner permit | 51 | no field | 13 | no field | no field | 0 |
+| Driver permit | 51 | no field | no field | no field | no field | 0 |
 
 ## Exams with one national fee
 
@@ -30,9 +31,21 @@ for that exam has no place for this line yet; "missing" means the field exists b
 | Series 9 | Y |
 | Series 10 | Y |
 | NCLEX-RN and NCLEX-PN | Y |
+| PTCB PTCE (national exam fee) | no field |
+| NMLS SAFE MLO test (national test fee) | no field |
 
 National exams still have state costs (state registration or board licensing fees, fingerprints); those are not
 in the data yet.
+
+## How to read the counts
+
+- Insurance facts are checked one by one: each counted fact has its own https source URL.
+- For the other per-state files, a state counts when its value is present and the state record cites at least one
+  https source. That is an approximation: the cited page is not checked line by line against the fee.
+- Pre-license education counts any sourced statement, including "Not required" (about 15 insurance states say so).
+  For mortgage loan originators it is the required hours, not a course price.
+- Pharmacy technician fees include capped amounts and several-part fees (for example registration plus background
+  check), so a "Y" there does not always mean one simple number.
 
 ## By state
 
@@ -67,7 +80,7 @@ in the data yet.
 | MO | missing | missing | missing | Y |
 | MS | Y | missing | missing | Y |
 | MT | Y | missing | missing | missing |
-| NC | Y | missing | missing | Y |
+| NC | Y | Y | missing | Y |
 | ND | Y | missing | missing | missing |
 | NE | Y | missing | missing | missing |
 | NH | Y | missing | missing | Y |
@@ -75,7 +88,7 @@ in the data yet.
 | NM | Y | missing | missing | Y |
 | NV | Y | missing | missing | Y |
 | NY | Y | Y | missing | Y |
-| OH | Y | Y | missing | Y |
+| OH | Y | Y | Y | Y |
 | OK | Y | missing | missing | Y |
 | OR | Y | missing | Y | Y |
 | PA | Y | Y | missing | missing |
@@ -123,7 +136,7 @@ in the data yet.
 | MO | Y | Y | missing | Y |
 | MS | Y | missing | missing | Y |
 | MT | Y | missing | missing | missing |
-| NC | Y | missing | Y | Y |
+| NC | Y | Y | Y | Y |
 | ND | Y | missing | missing | missing |
 | NE | Y | missing | missing | missing |
 | NH | Y | missing | missing | Y |
@@ -131,7 +144,7 @@ in the data yet.
 | NM | Y | missing | missing | Y |
 | NV | Y | missing | missing | missing |
 | NY | Y | Y | missing | Y |
-| OH | Y | Y | missing | Y |
+| OH | Y | Y | Y | Y |
 | OK | Y | missing | missing | missing |
 | OR | Y | missing | Y | Y |
 | PA | Y | Y | missing | missing |
@@ -371,3 +384,59 @@ in the data yet.
 | WI | no field | missing | no field | no field |
 | WV | no field | missing | no field | no field |
 | WY | no field | missing | no field | no field |
+
+### Driver permit
+
+| State | Exam fee | License fee | Fingerprints | Pre-license education |
+|---|---|---|---|---|
+| AK | no field | no field | no field | no field |
+| AL | no field | no field | no field | no field |
+| AR | no field | no field | no field | no field |
+| AZ | no field | no field | no field | no field |
+| CA | no field | no field | no field | no field |
+| CO | no field | no field | no field | no field |
+| CT | no field | no field | no field | no field |
+| DC | no field | no field | no field | no field |
+| DE | no field | no field | no field | no field |
+| FL | no field | no field | no field | no field |
+| GA | no field | no field | no field | no field |
+| HI | no field | no field | no field | no field |
+| IA | no field | no field | no field | no field |
+| ID | no field | no field | no field | no field |
+| IL | no field | no field | no field | no field |
+| IN | no field | no field | no field | no field |
+| KS | no field | no field | no field | no field |
+| KY | no field | no field | no field | no field |
+| LA | no field | no field | no field | no field |
+| MA | no field | no field | no field | no field |
+| MD | no field | no field | no field | no field |
+| ME | no field | no field | no field | no field |
+| MI | no field | no field | no field | no field |
+| MN | no field | no field | no field | no field |
+| MO | no field | no field | no field | no field |
+| MS | no field | no field | no field | no field |
+| MT | no field | no field | no field | no field |
+| NC | no field | no field | no field | no field |
+| ND | no field | no field | no field | no field |
+| NE | no field | no field | no field | no field |
+| NH | no field | no field | no field | no field |
+| NJ | no field | no field | no field | no field |
+| NM | no field | no field | no field | no field |
+| NV | no field | no field | no field | no field |
+| NY | no field | no field | no field | no field |
+| OH | no field | no field | no field | no field |
+| OK | no field | no field | no field | no field |
+| OR | no field | no field | no field | no field |
+| PA | no field | no field | no field | no field |
+| RI | no field | no field | no field | no field |
+| SC | no field | no field | no field | no field |
+| SD | no field | no field | no field | no field |
+| TN | no field | no field | no field | no field |
+| TX | no field | no field | no field | no field |
+| UT | no field | no field | no field | no field |
+| VA | no field | no field | no field | no field |
+| VT | no field | no field | no field | no field |
+| WA | no field | no field | no field | no field |
+| WI | no field | no field | no field | no field |
+| WV | no field | no field | no field | no field |
+| WY | no field | no field | no field | no field |
