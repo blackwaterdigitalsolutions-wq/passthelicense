@@ -131,6 +131,37 @@ class Build(unittest.TestCase):
         sm = (self.dist / 'sitemap-all.xml').read_text()
         self.assertIn('cheat-sheets/series-7-options', sm)
 
+    def test_sheet_pdfs(self):
+        # #1750: a Download PDF button only where the PDF was copied, and never on a hidden sheet
+        sheets = self.dist / 'cheat-sheets'
+        offered = 0
+        for f in sheets.glob('*.html'):
+            doc = f.read_text()
+            m = re.findall(r'<a class="btn ghost" href="/assets/sheets/([a-z0-9-]+)\.pdf" download>Download PDF</a>', doc)
+            if 'name="robots" content="noindex' in doc:
+                self.assertEqual(m, [], f.name + ' is hidden but offers a PDF')
+                self.assertFalse((self.dist / 'assets/sheets' / (f.stem + '.pdf')).exists(), f.name)
+                continue
+            if m:
+                self.assertEqual(m, [f.stem])
+                self.assertTrue((self.dist / 'assets/sheets' / (f.stem + '.pdf')).exists(), f.name)
+                offered += 1
+        self.assertGreater(offered, 0)
+        self.assertEqual(offered, len(list((self.dist / 'assets/sheets').glob('*.pdf'))))
+        self.assertIn('/assets/sheets/*\n  X-Robots-Tag: noindex', (self.dist / '_headers').read_text())
+
+    def test_stale_sheet_pdf_not_offered(self):
+        def edit(target):
+            (target / 'site/src/sheet-pdfs/sie.pdf.src').write_text('0' * 64 + '\n')
+        with tempfile.TemporaryDirectory() as t:
+            res = build(Path(t), edit)
+            self.assertEqual(res.returncode, 0, res.stderr[-800:])
+            self.assertIn('cheat sheet PDF sie.pdf is out of date', res.stdout)
+            dist = Path(t) / 'site/dist'
+            self.assertNotIn('Download PDF', (dist / 'cheat-sheets/sie.html').read_text())
+            self.assertFalse((dist / 'assets/sheets/sie.pdf').exists())
+            self.assertIn('Download PDF', (dist / 'cheat-sheets/series-7.html').read_text())
+
     def test_bad_card_stops_build(self):
         def edit(target):
             p = target / 'site/content/cheat_topics.json'

@@ -2708,6 +2708,8 @@ legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'The rule
 # not linked from anywhere.
 GUIDE_STAGES = guide_format.STAGES
 GUIDE_DIR = os.path.join(CONTENT, 'guides')
+SHEET_PDF_DIR = os.path.join(SRC, 'sheet-pdfs')  # <slug>.pdf + .pdf.src + -pin.jpg, made by scripts/sheet_pdf.py (#1750)
+SHEET_PDF_FILES = []  # (slug, has_pin) copied to /assets/sheets/
 GUIDE_PDF_DIR = os.path.join(SRC, 'guides')  # <slug>.pdf + <slug>.pdf.src, made by scripts/guide_pdf.py (#206)
 HIDDEN_PAGES = set()  # built but noindex and kept out of the sitemap (guides, retake rules) until GUIDES_LIVE
 if not REAL_ESTATE_LIVE: HIDDEN_PAGES.update(RE_PAGES)  # real estate preview pages (#918)
@@ -3550,6 +3552,23 @@ def _cs_regulator(fd):
     if fd.get('field') == 'transportation': return ' or any state driver licensing agency'  # driver permit (#1204)
     if fd.get('registry'): return ' or any licensing agency'
     return ', any state insurance department or any insurer'
+import sheet_pdf  # noqa: E402
+def _cs_pdf(slug, body, hidden):
+    """#1750 (runs on the finished page, so the hash sees exactly what is served): add the Download PDF button when a current PDF of this exact sheet is committed. A hidden sheet's
+    PDF is never offered; a PDF made from an older version of the sheet is left off with a warning."""
+    if hidden: return body
+    pdf = os.path.join(SHEET_PDF_DIR, slug + '.pdf')
+    if not os.path.exists(pdf): return body
+    try: made_from = open(pdf + '.src').read().strip()
+    except OSError: made_from = ''
+    if made_from != sheet_pdf.source_hash(body):
+        print(f'Warning: cheat sheet PDF {slug}.pdf is out of date; run python3 scripts/sheet_pdf.py {slug} (Download button left off)')
+        return body
+    SHEET_PDF_FILES.append((slug, os.path.exists(os.path.join(SHEET_PDF_DIR, slug + '-pin.jpg'))))
+    btn = f' <a class="btn ghost" href="/assets/sheets/{slug}.pdf" download>Download PDF</a>'
+    _b = '<button type="button" class="btn" data-print-sheet>Print cheat sheet</button>'
+    assert body.count(_b) == 1, 'cheat sheet print button changed: update _cs_pdf'
+    return body.replace(_b, _b + btn, 1)
 def _cs_secs_html(sections):
     return ''.join(
         f'<section class="cs-sec"><h2>{e(h)}</h2><dl>' + ''.join(
@@ -3610,6 +3629,7 @@ for _slug, cs in CHEAT_SHEETS.items():
          if len(fd['name']) <= 30 else  # a long exam name (PTCB, #1535) would push the description past 160 characters
          f"Free printable {fd['name']} cheat sheet: {n} must-know terms, numbers and rules on one page, from our flashcards."),
         body, '', [crumb_schema([(cs['exam_page'], fd['name']), (pth, 'Cheat sheet')])], noindex=_hide)
+    FILES[pth] = _cs_pdf(_slug, FILES[pth], _hide)
     if _hide: HIDDEN_PAGES.add(pth)
 
 # Topic cheat sheet pages (#1014): the main sheet's design with a band of charts above the entries.
@@ -3631,6 +3651,7 @@ for _slug, t in CHEAT_TOPICS.items():
                                      f"{fd['name']} {t['title']} Cheat Sheet", f"{fd['name']} {t['title']}"),
         f"Free printable {fd['name']} {t['title'].lower()} cheat sheet: {n} must-know terms plus {len(t['figs'])} charts and worked examples on one page.",
         body, '', [crumb_schema([(t['exam_page'], fd['name']), (main['page'], 'Cheat sheet'), (pth, t['title'])])], noindex=_hide)
+    FILES[pth] = _cs_pdf(_slug, FILES[pth], _hide)
     if _hide: HIDDEN_PAGES.add(pth)
 
 # Cheat sheet hub: one page listing every printable sheet. Before this, each sheet was only linked from
@@ -4082,6 +4103,12 @@ if OG_PIN_FILES:  # issue #1074: tall 2:3 Pinterest images, listed in docs/pinte
     for f in OG_PIN_FILES: shutil.copy(os.path.join(OG_DIR, 'pin', f), os.path.join(DIST, 'assets', 'og', 'pin', f))
 for f in BRAND_FILES:
     shutil.copy(os.path.join(SRC, 'img', f), os.path.join(DIST, 'assets', f))
+if SHEET_PDF_FILES:  # #1750: current cheat sheet PDFs, and the pin image of each main sheet
+    os.makedirs(os.path.join(DIST, 'assets', 'sheets'))
+    for _s, _pin in SHEET_PDF_FILES:
+        shutil.copy(os.path.join(SHEET_PDF_DIR, _s + '.pdf'), os.path.join(DIST, 'assets', 'sheets', _s + '.pdf'))
+        if _pin: shutil.copy(os.path.join(SHEET_PDF_DIR, _s + '-pin.jpg'), os.path.join(DIST, 'assets', 'sheets', _s + '-pin.jpg'))
+print(f'Cheat sheet PDFs: {len(SHEET_PDF_FILES)} offered')
 # Installable web app (issue #803): manifest, offline page, service worker and its registration script.
 open(os.path.join(DIST, 'site.webmanifest'), 'w').write(json.dumps({
     'id': '/', 'name': 'Pass the License', 'short_name': 'Pass the License',
@@ -4357,7 +4384,9 @@ headers_content = (
     "  ! Link\n"
     "  Cache-Control: public, max-age=31536000, immutable\n"
     + "".join(f"\n{path}\n  ! Cache-Control\n  Cache-Control: public, max-age=86400\n"
-              for path in ('/assets/og/*', '/assets/og-image.png', '/assets/guides/*')) +
+              for path in ('/assets/og/*', '/assets/og-image.png', '/assets/guides/*', '/assets/sheets/*')) +
+    # #1750: sheet PDFs and pin images stay out of search results, so the HTML sheet is the page that ranks.
+    ("\n/assets/sheets/*\n  X-Robots-Tag: noindex\n" if SHEET_PDF_FILES else '') +
     "\n/sw.js\n"
     "  Cache-Control: no-cache\n"
     "\n/site.webmanifest\n"
