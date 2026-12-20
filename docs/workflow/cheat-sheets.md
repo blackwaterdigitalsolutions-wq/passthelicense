@@ -46,3 +46,25 @@ the exam page automatically.
 A hidden registry exam (`live: false`) still gets its sheets, built as hidden previews: noindex, off the hub and the
 sitemap, and reachable only from the hidden exam page. `test_cheat_sheets_browser.cjs` lists the NCLEX previews by
 name, because the hub doesn't show them until launch.
+
+## Downloadable PDFs and pin images (#1750)
+
+Every public main sheet and topic sheet can have a one-page PDF, offered as a "Download PDF" button next to
+"Print cheat sheet". The Cloudflare build has no browser, so the PDFs are made ahead of time and committed
+in `site/src/sheet-pdfs/`, like the guide PDFs:
+
+- `python3 scripts/sheet_pdf.py` builds the site and prints every sheet in the sitemap with headless Chromium,
+  using the sheet's own print layout plus a small Blackwater logo in the footer. It writes `<slug>.pdf`,
+  `<slug>.pdf.src` (a hash of the sheet it printed) and, for each main sheet, a 1000x1500 Pinterest image
+  `<slug>-pin.jpg`, and rewrites `docs/pinterest/sheet-pins.csv` for Pinterest's bulk upload.
+  `python3 scripts/sheet_pdf.py <slug> ...` redoes just those sheets; `--check` lists any that are missing or
+  out of date; `--prune` also deletes the files of sheets that are no longer public.
+- `build.py` offers a PDF only while its hash still matches the sheet being built. When a sheet's entries
+  change (a card edit, a new topic entry), its button is left off with a build warning until the PDF is made
+  again, so a visitor never downloads an old version. Content PRs don't need to touch the PDFs: refresh them
+  in a separate small PR after content lands.
+- Hidden sheets (exams not live yet) are not in the sitemap, so they are never printed or offered.
+- PDFs and pins are served from `/assets/sheets/` with `X-Robots-Tag: noindex`, so the HTML sheet is the page
+  that shows in search.
+- Checks: `python3 scripts/test_sheet_pdf.py` (the committed files) and `python3 scripts/test_cheat_topics.py`
+  (the build offers current PDFs only, never on a hidden sheet).
