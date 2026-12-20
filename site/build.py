@@ -260,6 +260,7 @@ AUTHOR_LIVE = True  # compliance clearance confirmed by Trevor 2026-10-24, recor
 GUIDE_FAILED = 'failed-insurance-exam-score-report'  # quiz results screen, under a score below passing
 GUIDE_FAILED_SEC = 'failed-securities-exam-score-report'  # the same line on securities exams (#1624)
 GUIDE_RETAKE = 'pass-insurance-exam-second-try'      # state pages, next to the retake rule
+PASS_RATES_PAGE = 'exam-pass-rates.html'  # official pass rates (#1751)
 RETAKE_PAGE = 'exam-retake-rules.html'  # retake rules: insurance by state (#210) and securities (#1052); old insurance URL 301s here
 OLD_RETAKE_URL = '/insurance-exam-retake-rules'
 LICENSED_PAGE = 'get-licensed.html'  # Get licensed hub (#1051): insurance by state and securities registration
@@ -738,7 +739,7 @@ def study_nav():
             ([('flashcards/index.html', 'Flashcards'), ('glossary/index.html', 'Glossary')] if FC_LIVE else []) +
             ([('cheat-sheets/index.html', 'Cheat sheets')] if CHEAT_SHEETS else []) +
             ([('guides/index.html', 'Guides'), (LICENSED_PAGE, 'Get licensed'),
-              (RETAKE_PAGE, 'Retake rules')] if GUIDES_LIVE else []))
+              (RETAKE_PAGE, 'Retake rules'), (PASS_RATES_PAGE, 'Pass rates')] if GUIDES_LIVE else []))
 MAIN = EXAMS[0]
 
 def bw_credit(p, big=False, on_dark=False):
@@ -832,7 +833,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     # Issue #1414: Exams, Career paths, Study tools, Guides (plus the state button); States lives in the footer.
     _sn = [(h, t) for h, t in study_nav() if h != 'guides/index.html']
     guides_current = path.startswith('guides/') and path != LICENSED_PAGE
-    study_current = (active in dict(_sn) or path == RETAKE_PAGE or path == LICENSED_PAGE
+    study_current = (active in dict(_sn) or path in (RETAKE_PAGE, PASS_RATES_PAGE) or path == LICENSED_PAGE
                      or path.startswith(('flashcards/', 'glossary/', 'cheat-sheets/')))
     nav = nav_link('exams.html', 'Exams') + (nav_link(PATHS_INDEX, 'Career paths') if PATHS else '')
     nav += ('<details class="nav-group study-nav"><summary' + (' class="section-current"' if study_current else '') +
@@ -3474,6 +3475,7 @@ if GUIDES_LIVE:
     _tools = ('<section class="gf-block" aria-labelledby="tools-h"><h2 class="gf-rh" id="tools-h">Tools</h2><ul class="gf-tools">'
         f'<li><a href="../{LICENSED_PAGE}">Get licensed</a><span>Insurance by state, and how securities registration works.</span></li>'
         f'<li><a href="../{RETAKE_PAGE}">Retake rules</a><span>How long you wait to retest, for insurance by state and for securities exams, with sources.</span></li>'
+        f'<li><a href="../{PASS_RATES_PAGE}">Pass rates</a><span>Official pass rates, including the NCLEX for every state, with sources.</span></li>'
         '<li><a href="../exams.html">Take a practice test</a><span>Free questions with an explanation for every answer.</span></li>'
         '</ul></section>')
 body = body_template('guides_index.html', crumbs=crumbs('../', [(None, 'Guides')]), stages=_toggle + _stages, fields_text=FIELDS_TEXT,
@@ -3857,6 +3859,101 @@ rbody = body_template('retake_rules.html', crumbs=crumbs('', [(None, 'Retake rul
 FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Exam Retake Rules: Insurance by State, FINRA and NASAA',
     'How soon you can retake a failed insurance exam in every state, plus FINRA and NASAA waiting periods for securities exams, with sources.',
     rbody, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules')])], noindex=RETAKE_PAGE in HIDDEN_PAGES)
+
+# ---------------------------------------------------------------- official pass rates (issue #1751)
+# One page of pass rates that an official body publishes (exam owner or regulator), each with its period, source
+# and the date we last checked it. NCLEX national rates come from nclex_exams.json (the exam pages show the same
+# numbers); everything else is in content/pass_rates.json. An exam that is not live is left off. No estimates.
+PASS_RATES = load_json('pass_rates.json')
+def _pr_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f'<time datetime="{d.isoformat()}">{d.strftime("%B")} {d.day}, {d.year}</time>'
+def _pr_src(url, source, verified):
+    return (f'<p class="note">Source: <a href="{e(url)}" target="_blank" rel="nofollow noopener">{e(source)}</a>. '
+            f'Last verified {_pr_date(verified)}.</p>')
+def _pr_sections():
+    reg = {x['slug']: x for x in REGISTRY_EXAMS if x.get('live')}
+    out, jump = [], []
+    nf = NCLEX_FACTS
+    nx = [(k, reg[f'nclex-{k.lower()}']) for k in ('RN', 'PN') if f'nclex-{k.lower()}' in reg]
+    if nx:
+        prs = {k: nf['exams'][k]['pass_rates'] for k, _ in nx}
+        hdr = ''.join(f'<th scope="col">NCLEX-{k}</th>' for k, _ in nx)
+        body = ''.join(f'<tr><th scope="row">{lab}</th>' + ''.join(f'<td data-label="NCLEX-{k}">{e(prs[k][key])}</td>' for k, _ in nx) + '</tr>'
+                       for key, lab in (('first_us', 'First time, educated in the U.S.'), ('repeat_us', 'Repeat takers, educated in the U.S.'),
+                                        ('first_intl', 'First time, educated outside the U.S.')))
+        bs = PASS_RATES['nclex_by_state']
+        deg = ''.join(f'{e(n)} {e(v[2])} ({v[0]:,} takers)' + ('; ' if i == 0 else '') for i, (n, v) in enumerate(bs['RN_degree'].items()))
+        prac = ' and '.join(f'<a href="{x["page"]}">NCLEX-{k} practice</a>' for k, x in nx)
+        jump.append(('nclex', 'NCLEX-RN and PN'))
+        out.append(
+            '<section class="block" id="nclex"><h2>NCLEX-RN and NCLEX-PN pass rates</h2>'
+            f'<table class="rtable prt"><caption>Pass rates for U.S. licensure, {e(bs["period"])}.</caption>'
+            f'<thead><tr><th scope="col">Candidates</th>{hdr}</tr></thead><tbody>{body}</tbody></table>'
+            '<h3>What moves the rate</h3><ul>'
+            '<li><b>First try or not.</b> Repeat takers pass far less often than first-time takers, on both exams.</li>'
+            '<li><b>Where you trained.</b> Candidates educated outside the U.S. pass less often the first time.</li>'
+            f'<li><b>Degree type matters less.</b> First-time NCLEX-RN rates by degree in 2025: {deg}.</li>'
+            '<li><b>Your state.</b> Rates by the state of the nursing program are in the next table.</li></ul>'
+            f'<p>Practice under the same rules: {prac}.</p>'
+            + _pr_src(nf['pass_rates_url'], nf['pass_rates_source'], bs['verified']) + '</section>')
+        states = sorted(set(bs['RN']) | set(bs['PN']))
+        def cell(k, n):
+            v = bs[k].get(n)
+            return (f'<td data-label="{k} takers">{v[0]:,}</td><td data-label="{k} rate">{e(v[2])}</td>'
+                    if v else f'<td data-label="{k} takers">-</td><td data-label="{k} rate">-</td>')
+        ks = [k for k, _ in nx]
+        rows = ''.join(f'<tr><th scope="row">{e(n)}</th>' + ''.join(cell(k, n) for k in ks) + '</tr>' for n in states)
+        tot = '<tr><th scope="row">All U.S. programs</th>' + ''.join(
+            f'<td data-label="{k} takers">{bs[k + "_total"][0]:,}</td><td data-label="{k} rate">{e(bs[k + "_total"][2])}</td>' for k in ks) + '</tr>'
+        th = ''.join(f'<th scope="col">NCLEX-{k} takers</th><th scope="col">NCLEX-{k} pass rate</th>' for k in ks)
+        jump.append(('nclex-states', 'NCLEX by state'))
+        out.append(
+            '<section class="block" id="nclex-states"><h2>NCLEX pass rates by state</h2>'
+            '<p class="sub">First-time candidates educated in the U.S., grouped by the state or territory where their nursing program is. '
+            'Where you take the test or get licensed does not change the row. Small programs swing from year to year, so read a rate next to its number of takers.</p>'
+            f'<table class="rtable prt prtable"><caption>First-time NCLEX pass rates by state, {e(bs["period"])}.</caption>'
+            f'<thead><tr><th scope="col">State or territory</th>{th}</tr></thead><tbody>{rows}{tot}</tbody></table>'
+            + _pr_src(bs['url'], bs['source'], bs['verified']) + '</section>')
+    names = {'nmls-safe-mlo': ('mlo', 'SAFE MLO Test (NMLS) pass rate'), 'ptcb-ptce': ('ptce', 'PTCE pass rate (pharmacy technician)')}
+    for g in PASS_RATES['exams']:
+        x = reg.get(g['exam'])
+        if not x: continue
+        aid, h2 = names.get(g['exam'], (g['exam'], f'{x["name"]} pass rate'))
+        jump.append((aid, x['name']))
+        rows = ''.join(f'<tr><th scope="row">{e(lab)}</th><td data-label="Pass rate">{e(rate)}</td>'
+                       f'<td data-label="Takers">{f"{n:,}" if n else "Not published"}</td></tr>' for lab, rate, n in g['rows'])
+        out.append(
+            f'<section class="block" id="{aid}"><h2>{e(h2)}</h2>'
+            f'<table class="rtable prt"><caption>Published by {e(g["publisher"])}, {e(g["period"])}.</caption>'
+            f'<thead><tr><th scope="col">Candidates</th><th scope="col">Pass rate</th><th scope="col">Exams taken</th></tr></thead><tbody>{rows}</tbody></table>'
+            + ''.join(f'<p>{e(t)}</p>' for t in g.get('notes', []))
+            + f'<p><a href="{x["page"]}">Take the free {e(x["name"])} practice test</a>.</p>'
+            + _pr_src(g['url'], g['source'], g['verified']) + '</section>')
+    sc = PASS_RATES['securities']
+    live = {d['prefix']: d for d in LIVE_SECURITIES}
+    if live:
+        prac = ', '.join(f'<a href="{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES)
+        jump.append(('securities', 'Securities'))
+        out.append(
+            '<section class="block" id="securities"><h2>Securities exam pass rates (SIE, Series 6, 7, 63, 65, 66 and more)</h2>'
+            f'<p>{e(sc["none"])} The closest official figure is one combined number for {e(sc["covers"])}, '
+            f'from {e(sc["period"])}: FINRA wrote, &quot;{e(sc["statement"])}&quot;</p>'
+            '<p>Any single Series 7 or Series 65 pass rate you see elsewhere is an estimate or a prep company&#39;s own figure.</p>'
+            f'<p>Free practice: {prac}.</p>' + _pr_src(sc['url'], sc['source'], sc['verified']) + '</section>')
+    out.append('<section class="block narrow prose" id="not-listed"><h2>Exams not on this page</h2>'
+               '<p>Insurance and real estate exams are run state by state, and only some states publish their pass rates. '
+               'They are not on this page yet. Driver&#39;s permit and CDL tests have no national pass rate.</p></section>')
+    jump.append(('not-listed', 'Not listed'))
+    return out, jump
+_pr_out, _pr_jump = _pr_sections()
+_pr_ver = max([PASS_RATES['nclex_by_state']['verified'], PASS_RATES['securities']['verified']] + [g['verified'] for g in PASS_RATES['exams']])
+prbody = body_template('pass_rates.html', crumbs=crumbs('', [(None, 'Pass rates')]),
+    jump=''.join(f'<a href="#{a}">{e(t)}</a>' for a, t in _pr_jump), verified=_pr_date(_pr_ver),
+    sections='<div class="ad-slot" data-ad="passrates-mid"></div>'.join(_pr_out[:2]) + ''.join(_pr_out[2:]))
+FILES[PASS_RATES_PAGE] = page(PASS_RATES_PAGE, 'Licensing Exam Pass Rates: NCLEX by State, NMLS, PTCB, FINRA',
+    'Official pass rates for the NCLEX-RN and NCLEX-PN (with every state), the SAFE MLO Test and the PTCE, plus what FINRA says about securities exams. Sources and dates.',
+    prbody, '', [crumb_schema([(PASS_RATES_PAGE, 'Pass rates')])])
 
 # ---------------------------------------------------------------- get licensed hub (issue #1051)
 # One place for "how do I get licensed": insurance is state by state (links to the 51 state guides), securities
