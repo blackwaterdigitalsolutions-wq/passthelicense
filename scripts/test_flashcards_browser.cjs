@@ -175,7 +175,7 @@ const DECK=origin+'/flashcards/life-health.html';
   const robots=async u=>{await page.goto(origin+u);return page.locator('meta[name=robots]').count();};
   assert.equal(await robots('/flashcards/life-health.html'),0,'live deck is indexable');
   assert.equal(await robots('/flashcards/series-6.html'),1,'a deck that is not live yet is noindex');
-  const sm=await (await page.request.get(origin+'/sitemap.xml')).text();
+  const sm=await (await page.request.get(origin+'/sitemap-all.xml')).text();
   assert.ok(sm.includes('/flashcards/life-health')&&!sm.includes('/flashcards/series-6'),'sitemap lists only live decks');
   await page.goto(origin+'/flashcards/index.html');
   assert.deepEqual(await page.locator('.exam h3').allInnerTexts(),['Life and Health','Property and Casualty','Real Estate',"Driver's Permit",'CDL General Knowledge','CDL Air Brakes','CDL Combination','CDL Doubles/Triples','CDL Tank','CDL HazMat','CDL Passenger','CDL School Bus','NMLS SAFE MLO','PTCB Pharmacy Technician (PTCE)','NCLEX-RN','NCLEX-PN'],'hub lists only live decks (real estate #919, driver permit #1205, CDL launches #1365, #1377, NMLS #1481, PTCB #1535, NCLEX #1605, #1606)');

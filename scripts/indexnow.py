@@ -50,7 +50,9 @@ def page_file(dist, url):
 
 
 def page_hashes(dist):
-    urls = LOC.findall(open(os.path.join(dist, 'sitemap.xml')).read())
+    # #1760: sitemap.xml is Google's core list; sitemap-all.xml has every published page, which Bing gets.
+    name = 'sitemap-all.xml' if os.path.exists(os.path.join(dist, 'sitemap-all.xml')) else 'sitemap.xml'
+    urls = LOC.findall(open(os.path.join(dist, name)).read())
     if not urls:
         sys.exit('sitemap.xml lists no URLs')
     out = {}

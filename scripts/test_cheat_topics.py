@@ -128,7 +128,7 @@ class Build(unittest.TestCase):
                 self.assertIn(f'cheat-sheets/{slug}', hub, slug)
             main = (self.dist / f"cheat-sheets/{t['exam']}.html").read_text()
             self.assertIn(f'cheat-sheets/{slug}', main, slug)
-        sm = (self.dist / 'sitemap.xml').read_text()
+        sm = (self.dist / 'sitemap-all.xml').read_text()
         self.assertIn('cheat-sheets/series-7-options', sm)
 
     def test_bad_card_stops_build(self):

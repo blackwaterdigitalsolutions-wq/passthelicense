@@ -235,7 +235,7 @@ class RealEstate(unittest.TestCase):
         for files, dist in ((real_files, real), (fix_files, fix)):
             self.assertIn('real-estate.html', files)
             self.assertIn('real-estate-practice-test.html', files)
-            self.assertIn('real-estate-practice-test', (dist / 'sitemap.xml').read_text())
+            self.assertIn('real-estate-practice-test', (dist / 'sitemap-all.xml').read_text())
             self.assertIn('"/real-estate-practice-test":["real-estate"', (dist / 'assets' / 'q-resume-index.js').read_text())
         self.assertIn('"RE-001":["real-estate",4,""]', (fix / 'assets' / 'q-resume-index.js').read_text())
         self.assertEqual({f for f in real_files if 'real-estate' not in f and 'q-fc-real' not in f},
@@ -277,7 +277,7 @@ class RealEstateSite(unittest.TestCase):
         self.assertIn('REAL_ESTATE_LIVE = True', src)
 
     def test_pages_indexed_and_in_sitemap(self):
-        sm = (self.dist / 'sitemap.xml').read_text()
+        sm = (self.dist / 'sitemap-all.xml').read_text()
         pages = ['real-estate.html', 'real-estate-practice-test.html', 'flashcards/real-estate.html', 'glossary/real-estate.html',
                  'cheat-sheets/real-estate.html', 'cheat-sheets/real-estate-math.html']  # sheets: #1019
         pages += [f'real-estate/{realestate_slug(self.names[c])}.html' for c in self.done]

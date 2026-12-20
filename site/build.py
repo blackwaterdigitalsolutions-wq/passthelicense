@@ -11,7 +11,7 @@ Rules (from claude/HANDOFF-question-data-for-site.md):
   - New Line values and new State codes get filters and pages automatically.
 Run: python3 build.py
 """
-import collections, csv, json, os, re, shutil, html, datetime, glob, posixpath
+import collections, csv, json, os, re, shutil, html, datetime, glob, posixpath, sys
 from state_applicability import validate as validate_applicability, coverage as applicability_coverage
 import lastmod
 import guide_format
@@ -4253,10 +4253,42 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
 def sitemap_path(u):
     # "guides/index.html" -> "guides/" (the first non-root index page, issue #214)
     return '' if u == 'index.html' else u[:-len('index.html')] if u.endswith('/index.html') else u[:-5]
+# Issue #1760 (phase 1): Google keeps a shrinking share of what we submit (79 indexed of 291 known, Dec 13), so
+# sitemap.xml now lists only a core set: home, hubs, practice tests, the main state practice pages, non-state
+# guides and the main cheat sheets. The pages below stay live, linked and indexable; they are only left out of
+# Google's sitemap. sitemap-all.xml keeps every published page for IndexNow and Bing (ChatGPT search uses Bing)
+# and for the launch-gate tests. Move a family back by deleting its rule here.
+SITEMAP_UTILITY = {'privacy.html', 'terms.html', 'disclaimer.html', 'contact.html', 'progress.html', 'nclex-corrections.html', 'topics.html'}
+SITEMAP_DEFER = [
+    ('legal and utility pages', lambda u: u in SITEMAP_UTILITY),
+    ('topic pages', lambda u: u.startswith('topics/')),
+    ('flashcard decks', lambda u: u.startswith('flashcards/')),
+    ('glossaries', lambda u: u.startswith('glossary/')),
+    ('topic cheat sheets', lambda u: u.startswith('cheat-sheets/') and u != 'cheat-sheets/index.html'
+                                     and u[len('cheat-sheets/'):-5] + '-practice-test.html' not in FILES),
+    ('how-to-get-licensed state guides', lambda u: u.startswith('guides/how-to-get-licensed-in-')),
+    ('state requirements pages', lambda u: u.startswith('states/') and u.endswith('-requirements.html')),
+    ('career path pages', lambda u: u.startswith('paths/')),
+]
+def sitemap_family(u):
+    return next((name for name, rule in SITEMAP_DEFER if rule(u)), None)
+core_urls = [u for u in urls if sitemap_family(u) is None]
+_noindexed = [u for u in core_urls if '<meta name="robots" content="noindex' in FILES[u]]
+if _noindexed:
+    sys.exit(f'sitemap.xml would list noindex pages: {_noindexed[:5]}')
+def sitemap_xml(pages):
+    out = sm
+    for u in pages:
+        lm = page_lastmod(u)
+        out += f'  <url><loc>{SITE}/{sitemap_path(u)}</loc>{f"<lastmod>{lm.isoformat()}</lastmod>" if lm else ""}</url>\n'
+    return out + '</urlset>\n'
+open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sitemap_xml(core_urls))
+open(os.path.join(DIST, 'sitemap-all.xml'), 'w').write(sitemap_xml(urls))
+_deferred = {}
 for u in urls:
-    lm = page_lastmod(u)
-    sm += f'  <url><loc>{SITE}/{sitemap_path(u)}</loc>{f"<lastmod>{lm.isoformat()}</lastmod>" if lm else ""}</url>\n'
-open(os.path.join(DIST, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
+    if sitemap_family(u): _deferred[sitemap_family(u)] = _deferred.get(sitemap_family(u), 0) + 1
+print(f'sitemap.xml: {len(core_urls)} core URLs; sitemap-all.xml: {len(urls)} (left out of sitemap.xml: '
+      + ', '.join(f'{n} {k}' for k, n in _deferred.items()) + ')')
 open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 open(os.path.join(DIST, '_redirects'), 'w').write(f'{OLD_RETAKE_URL} /{RETAKE_PAGE[:-5]} 301\n{OLD_RETAKE_URL}.html /{RETAKE_PAGE[:-5]} 301\n')  # #1052: old insurance-only URL (guide PDFs link it)

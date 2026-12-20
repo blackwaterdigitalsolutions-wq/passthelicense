@@ -206,7 +206,7 @@ class Series910(unittest.TestCase):
                     self.assertEqual((dist / f'{slug}-practice-test.html').exists(), shown)
                     self.assertEqual((dist / f'flashcards/{slug}.html').exists(), shown)
                     self.assertEqual(bool(list((dist / 'topics').glob(f'{slug}-*'))), shown)
-                    sitemap = (dist / 'sitemap.xml').read_text()
+                    sitemap = (dist / 'sitemap-all.xml').read_text()
                     for route in [f'{slug}-practice-test', f'flashcards/{slug}', f'topics/{slug}-']:
                         self.assertEqual(route in sitemap, shown, route)
                     link = re.compile(r'["/]' + slug + r'(-practice-test)?["#?/]')  # never matches series-24-vs-series-9-and-10

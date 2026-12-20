@@ -50,7 +50,7 @@ class Series7Site(unittest.TestCase):
                          'not an equivalent official score', 'unscored pretest']:
             self.assertIn(expected, hub)
         self.assertEqual(len(self.exam['faqs']), 6)
-        self.assertIn('series-7-practice-test', (dist / 'sitemap.xml').read_text())
+        self.assertIn('series-7-practice-test', (dist / 'sitemap-all.xml').read_text())
         self.assertIn('data-ad="test-below"', hub)
         self.assertIn('not affiliated with FINRA', hub)
         for name in ['sie', 'series-6']:
@@ -72,13 +72,13 @@ class Series7Site(unittest.TestCase):
             expected = {str(int(q['ID'][3:])) for q in self.sample if q['Section'] == key}
             self.assertEqual(set(re.findall(r'Test fixture (\d+)\?', html)), expected)
             self.assertEqual(html.count('FINRA fixture citation'), function['count'])
-            for name in ['series-7-practice-test.html', 'topics.html', 'sitemap.xml', 'assets/q-resume-index.js']:
+            for name in ['series-7-practice-test.html', 'topics.html', 'sitemap-all.xml', 'assets/q-resume-index.js']:
                 self.assertIn(route[:-5], (dist / name).read_text())
         # A Secondary row cannot satisfy the verified-row page threshold.
         self.sample[-1]['Source Type'] = 'Secondary - fixture only'
         dist = self.build()
         self.assertFalse((dist / routes['F4']).exists())
-        for name in ['series-7-practice-test.html', 'topics.html', 'sitemap.xml', 'assets/q-resume-index.js', routes['F3']]:
+        for name in ['series-7-practice-test.html', 'topics.html', 'sitemap-all.xml', 'assets/q-resume-index.js', routes['F3']]:
             self.assertNotIn(routes['F4'][:-5], (dist / name).read_text())
         self.exam['live'] = self.exam['flashcards_live'] = False
         dist = self.build()
@@ -96,7 +96,7 @@ class Series7Site(unittest.TestCase):
                           'assets/q-fc-series-7.js', 'assets/q-series-7.js']:
                 self.assertEqual((dist / route).exists(), published)
             for name in ['index.html', 'exams.html', 'topics.html', 'progress.html',
-                         'flashcards/index.html', 'sitemap.xml', 'assets/q-resume-index.js']:
+                         'flashcards/index.html', 'sitemap-all.xml', 'assets/q-resume-index.js']:
                 html = (dist / name).read_text()
                 if not published:
                     self.assertNotIn('series-7-practice-test', html)

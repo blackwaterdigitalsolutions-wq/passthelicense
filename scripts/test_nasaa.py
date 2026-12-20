@@ -190,7 +190,7 @@ class NASAA(unittest.TestCase):
         self.assertNotIn('>Next:', remaining.read_text())
         hub = (dist / (d['slug'] + '-practice-test.html')).read_text()
         self.assertIn('Section practice opens at', hub)
-        for path in ('assets/q-resume-index.js', 'sitemap.xml', 'assets/q-meta.js'):
+        for path in ('assets/q-resume-index.js', 'sitemap-all.xml', 'assets/q-meta.js'):
             self.assertIn(remaining.stem, (dist / path).read_text())
 
     def test_hidden_and_independent_coupled_flags(self):
@@ -208,7 +208,7 @@ class NASAA(unittest.TestCase):
                 for route in [d['slug'] + '-practice-test.html', 'assets/q-' + d['slug'] + '.js',
                               'flashcards/' + d['slug'] + '.html', 'assets/q-fc-' + d['slug'] + '.js']:
                     self.assertEqual((dist / route).exists(), published, route)
-                for route in ['sitemap.xml', 'assets/q-resume-index.js', 'index.html', 'exams.html', 'topics.html']:
+                for route in ['sitemap-all.xml', 'assets/q-resume-index.js', 'index.html', 'exams.html', 'topics.html']:
                     self.assertEqual(d['slug'] + '-practice-test' in (dist / route).read_text(), published)
                 self.assertEqual('&quot;t&quot;:&quot;' + d['prefix'] + '&quot;' in (dist / 'glossary/securities.html').read_text(), published)
             for slug in ['sie', 'series-6', 'series-7']:

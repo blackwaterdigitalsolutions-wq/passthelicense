@@ -145,7 +145,7 @@ class Series24(unittest.TestCase):
             self.assertEqual((dist / 'series-24-practice-test.html').exists(), shown)
             self.assertEqual((dist / 'flashcards/series-24.html').exists(), shown)
             self.assertEqual(bool(list((dist / 'topics').glob('series-24-*'))), shown)
-            sitemap = (dist / 'sitemap.xml').read_text()
+            sitemap = (dist / 'sitemap-all.xml').read_text()
             for route in ['series-24-practice-test', 'flashcards/series-24', 'topics/series-24-']:
                 self.assertEqual(route in sitemap, shown, route)
             for filename in ['index.html', 'exams.html', 'topics.html', 'flashcards/index.html']:

@@ -264,7 +264,7 @@ class DriversPermit(unittest.TestCase):
         for page in (hub, fl, ca):
             self.assertTrue(page.exists(), page)
             self.assertNotIn('noindex', page.read_text())  # live since launch #1205
-        sitemap = (dist / 'sitemap.xml').read_text()
+        sitemap = (dist / 'sitemap-all.xml').read_text()
         for page in ('drivers-permit-practice-test', 'states/florida-drivers-permit-practice-exam', 'transportation'):
             self.assertIn(f'https://passthelicense.com/{page}<', sitemap)
         self.assertIn('drivers-permit-practice-test', (dist / 'exams.html').read_text())

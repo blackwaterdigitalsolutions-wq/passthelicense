@@ -253,7 +253,7 @@ class CDL(unittest.TestCase):
 
     def test_hidden_build(self):
         dist = fixture_build('b')
-        sitemap = (dist / 'sitemap.xml').read_text()
+        sitemap = (dist / 'sitemap-all.xml').read_text()
         for i, (sec, slug) in enumerate(SLUGS.items()):
             page = dist / f'{slug}-practice-test.html'
             self.assertTrue(page.exists(), page)
@@ -294,7 +294,7 @@ class CDL(unittest.TestCase):
 
     def test_live_family(self):
         dist = fixture_build('b', live=True)
-        sitemap = (dist / 'sitemap.xml').read_text()
+        sitemap = (dist / 'sitemap-all.xml').read_text()
         self.assertIn('cdl-practice-tests', sitemap)
         self.assertIn('texas-cdl-requirements', sitemap)
         self.assertNotIn('noindex', (dist / 'cdl-practice-tests.html').read_text())

@@ -121,7 +121,7 @@ class Series7(unittest.TestCase):
             self.assertFalse((dist/'series-7-practice-test.html').exists())
             self.assertFalse((dist/'assets/q-series-7.js').exists())
             self.assertFalse(list((dist/'topics').glob('series-7-*')))
-            for filename in ['sitemap.xml','assets/q-resume-index.js','index.html','exams.html','topics.html','progress.html','flashcards/index.html']:
+            for filename in ['sitemap-all.xml','assets/q-resume-index.js','index.html','exams.html','topics.html','progress.html','flashcards/index.html']:
                 html=(dist/filename).read_text()
                 self.assertNotIn('series-7-practice-test',html)
                 self.assertNotIn('href="/flashcards/series-7"',html)

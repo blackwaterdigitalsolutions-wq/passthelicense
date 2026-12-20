@@ -28,7 +28,7 @@ const LH=origin+'/glossary/life-health.html',SEC=origin+'/glossary/securities.ht
   assert.equal((raw.match(/"@type": ?"DefinedTerm"/g)||[]).length,15,'one DefinedTerm per term');
   assert.ok(!/<meta name="robots"/.test(raw),'live glossary is indexable');
   assert.ok(raw.includes('data-ad="glossary-mid"'),'one ad placeholder');
-  const sm=await (await page.request.get(origin+'/sitemap.xml')).text();
+  const sm=await (await page.request.get(origin+'/sitemap-all.xml')).text();
   assert.ok(sm.includes('/glossary/life-health')&&!sm.includes('/glossary/securities'),'sitemap lists only live glossaries');
   assert.ok(/<meta name="robots" content="noindex">/.test(await (await page.request.get(SEC)).text()),'a preview glossary is noindex');
 

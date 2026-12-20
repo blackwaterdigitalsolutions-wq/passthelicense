@@ -256,7 +256,7 @@ class MLO(unittest.TestCase):
               reviewed=False)
         subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
         dist = target / 'site/dist'
-        sitemap = (dist / 'sitemap.xml').read_text()
+        sitemap = (dist / 'sitemap-all.xml').read_text()
         self.assertNotIn('nmls', sitemap)  # hidden exam stays out of the sitemap
         hidden = [p for p in dist.rglob('*.html') if 'nmls' in p.name]
         for p in hidden:

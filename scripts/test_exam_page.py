@@ -94,7 +94,7 @@ class ExamPage(unittest.TestCase):
     def test_hidden_until_live(self):
         nat = self.page(self.hidden, 'part-107-practice-test.html')
         self.assertIn('noindex', nat)
-        sitemap = (self.hidden / 'sitemap.xml').read_text()
+        sitemap = (self.hidden / 'sitemap-all.xml').read_text()
         self.assertNotIn('part-107', sitemap)
         self.assertNotIn('cdl-general', sitemap)
         self.assertNotIn('part-107-practice-test', self.page(self.hidden, 'index.html'))
@@ -102,7 +102,7 @@ class ExamPage(unittest.TestCase):
 
     def test_live_exam_is_listed(self):
         self.assertNotIn('noindex', self.page(self.live, 'part-107-practice-test.html'))
-        self.assertIn('part-107-practice-test', (self.live / 'sitemap.xml').read_text())
+        self.assertIn('part-107-practice-test', (self.live / 'sitemap-all.xml').read_text())
         self.assertIn('part-107-practice-test', self.page(self.live, 'exams.html'))
         idx = (self.live / 'assets/q-resume-index.js').read_text()
         self.assertIn('"/part-107-practice-test":["part-107"', idx)
