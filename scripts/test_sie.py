@@ -128,14 +128,14 @@ class SIE(unittest.TestCase):
         dist=target/'site/dist'
         self.assertFalse((dist/'sie-practice-test.html').exists())
         self.assertFalse((dist/'assets/q-sie.js').exists())
-        self.assertNotIn('sie-practice-test',(dist/'sitemap.xml').read_text())
+        self.assertNotIn('sie-practice-test',(dist/'sitemap-all.xml').read_text())
         self.assertNotIn('"sie"',(dist/'assets/q-resume-index.js').read_text())
         gl=(dist/'glossary/securities.html').read_text()  # no SIE tag or filter; a live card's text may still name the SIE (#1220)
         self.assertNotIn('<span>SIE</span>',gl)
         self.assertIsNone(re.search(r'data-exams="[^"]*\bSIE\b',gl))
         preview=dist/'flashcards/sie.html'
         self.assertIn('noindex',preview.read_text())
-        self.assertNotIn('/flashcards/sie<',(dist/'sitemap.xml').read_text())
+        self.assertNotIn('/flashcards/sie<',(dist/'sitemap-all.xml').read_text())
 
     def test_live_flags_publish_sie_practice_cards_and_glossary(self):
         # #584 launch state: both flags on publishes the hub, sitemap entries, the glossary filter and an indexable deck.
@@ -144,7 +144,7 @@ class SIE(unittest.TestCase):
         dist=target/'site/dist'
         hub=(dist/'sie-practice-test.html').read_text()
         self.assertNotIn('noindex',hub)
-        sitemap=(dist/'sitemap.xml').read_text()
+        sitemap=(dist/'sitemap-all.xml').read_text()
         self.assertIn('sie-practice-test',sitemap)
         self.assertIn('/flashcards/sie',sitemap)
         self.assertNotIn('noindex',(dist/'flashcards/sie.html').read_text())
@@ -181,14 +181,14 @@ class SIE(unittest.TestCase):
             self.assertEqual(set(questions), {str(int(q['ID'][4:])) for q in sample if q['Section'] == key})
             self.assertIn(route[:-5], (dist/'sie-practice-test.html').read_text())
             self.assertIn(route[:-5], (dist/'topics.html').read_text())
-            self.assertIn(route[:-5], (dist/'sitemap.xml').read_text())
+            self.assertIn(route[:-5], (dist/'sitemap-all.xml').read_text())
             self.assertIn(route, (dist/'assets/q-resume-index.js').read_text())
         # One unverified row makes section 4 thin; no empty route or dangling links.
         sample[-1]['Source Type'] = 'Secondary - fixture gap'
         write_csv(target/'site/data/SIE_Bank.csv', sample)
         dist = build()
         self.assertFalse((dist/routes['4']).exists())
-        for filename in ['sie-practice-test.html','topics.html','sitemap.xml','assets/q-resume-index.js',routes['3']]:
+        for filename in ['sie-practice-test.html','topics.html','sitemap-all.xml','assets/q-resume-index.js',routes['3']]:
             self.assertNotIn(routes['4'][:-5], (dist/filename).read_text())
         self.assertIn(routes['1'][:-5], (dist/routes['3']).read_text())
         # Hidden launch state removes every SIE question route even with enough content.
@@ -227,7 +227,7 @@ class SIE(unittest.TestCase):
                 subprocess.run([sys.executable, str(target/'site/build.py')], check=True, stdout=subprocess.DEVNULL)
                 dist = target/'site/dist'
                 published = practice and cards_live
-                sitemap = (dist/'sitemap.xml').read_text()
+                sitemap = (dist/'sitemap-all.xml').read_text()
                 for filename in ['index.html','exams.html','topics.html','progress.html','flashcards/index.html']:
                     html = (dist/filename).read_text()
                     if not practice:

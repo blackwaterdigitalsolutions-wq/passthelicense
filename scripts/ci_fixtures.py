@@ -34,7 +34,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 FAST = [
-    'test_securities.py', 'test_flashcards.py', 'test_seo_lengths.py', 'test_securities.cjs',
+    'test_securities.py', 'test_flashcards.py', 'test_seo_lengths.py', 'test_sitemap_core.py', 'test_securities.cjs',
     'test_applicability.py', 'test_official_pass.py', 'test_stale_facts.py',
     'test_applicability.cjs', 'test_history.cjs', 'test_results_copy.cjs', 'test_planner.cjs',
     'test_subscribe_sync.mjs', 'test_api_handlers.mjs', 'test_api_responses.mjs', 'test_nclex_responses.py', 'test_api_schema.py', 'test_ci_fixtures.py', 'test_fields.py', 'test_check_pr_scope.py',

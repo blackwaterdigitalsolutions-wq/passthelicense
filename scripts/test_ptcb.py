@@ -283,7 +283,7 @@ class PTCB(unittest.TestCase):
         set_ptcb_live(target, False)  # the hidden preview (launched #1535; test_live_build covers the live site)
         subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
         dist = target / 'site/dist'
-        self.assertNotIn('ptcb', (dist / 'sitemap.xml').read_text())  # hidden exam stays out of the sitemap
+        self.assertNotIn('ptcb', (dist / 'sitemap-all.xml').read_text())  # hidden exam stays out of the sitemap
         hidden = [p for p in dist.rglob('*.html') if 'ptcb' in p.name]
         self.assertTrue(hidden)
         for p in hidden:
@@ -300,7 +300,7 @@ class PTCB(unittest.TestCase):
         shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
         subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
         dist = target / 'site/dist'
-        sm = (dist / 'sitemap.xml').read_text()
+        sm = (dist / 'sitemap-all.xml').read_text()
         pages = ['ptcb-ptce-practice-test', 'paths/pharmacy-technician', 'cheat-sheets/ptcb-ptce',
                  'cheat-sheets/ptcb-ptce-top-drugs', 'cheat-sheets/ptcb-ptce-controlled-substances',
                  'cheat-sheets/ptcb-ptce-math', 'cheat-sheets/ptcb-ptce-sig-codes']
@@ -339,7 +339,7 @@ class PTCB(unittest.TestCase):
         shutil.copytree(ROOT / 'site', target / 'site', ignore=shutil.ignore_patterns('dist', '__pycache__'))
         subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
         dist = target / 'site/dist'
-        sm = (dist / 'sitemap.xml').read_text()
+        sm = (dist / 'sitemap-all.xml').read_text()
         self.assertIn('/pharmacy-technician-practice-tests<', sm)
         pages = sorted((dist / 'states').glob('*-pharmacy-technician-requirements.html'))
         self.assertEqual(len(pages), 51)

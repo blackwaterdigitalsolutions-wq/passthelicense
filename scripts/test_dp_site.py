@@ -83,7 +83,7 @@ class Preview(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.dist, cls.log = build(cls.tmp.name)
-        cls.sitemap = read(cls.dist, 'sitemap.xml')
+        cls.sitemap = read(cls.dist, 'sitemap-all.xml')
 
     @classmethod
     def tearDownClass(cls):
@@ -178,7 +178,7 @@ class Launch(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_pages_index_and_hubs_link(self):
-        sitemap = read(self.dist, 'sitemap.xml')
+        sitemap = read(self.dist, 'sitemap-all.xml')
         for pg in PREVIEW:
             self.assertNotIn('content="noindex"', read(self.dist, pg), pg)
             self.assertIn(pg[:-5], sitemap, pg)
