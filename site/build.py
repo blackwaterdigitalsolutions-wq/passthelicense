@@ -263,7 +263,7 @@ GUIDE_RETAKE = 'pass-insurance-exam-second-try'      # state pages, next to the 
 RETAKE_PAGE = 'exam-retake-rules.html'  # retake rules: insurance by state (#210) and securities (#1052); old insurance URL 301s here
 OLD_RETAKE_URL = '/insurance-exam-retake-rules'
 LICENSED_PAGE = 'get-licensed.html'  # Get licensed hub (#1051): insurance by state and securities registration
-NASAA_PATHS_PAGE = 'series-66-or-63-and-65.html'  # built further down once all three NASAA exams are live (issue #770)
+NASAA_PATHS_PAGE = 'series-66-or-63-and-65.html'  # #1760: no longer built; 301s to the 63/65/66 guide (see _redirects)
 def guide_page(slug):
     """'guides/<slug>.html' when the guides are live and that guide exists, else ''."""
     return f'guides/{slug}.html' if GUIDES_LIVE and os.path.exists(os.path.join(CONTENT, 'guides', slug + '.txt')) else ''
@@ -271,7 +271,6 @@ def guide_page(slug):
 # Comparison guides (issue #852), linked from the exam pages they compare. Keys are securities
 # prefixes or insurance exam slugs.
 COMPARE_GUIDES = [('sie-vs-series-6', 'SIE vs Series 6', {'SIE', 'S6'}),
-                  ('series-65-vs-series-66', 'Series 65 vs Series 66', {'S65', 'S66'}),
                   ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty', {'life-health', 'property-casualty'}),
                   ('series-57-vs-series-7', 'Series 57 vs Series 7', {'S57', 'S7'}),  # #1345, linked at launch #1346
                   ('sie-vs-series-7', 'SIE vs Series 7', {'SIE', 'S7'}),  # #1748
@@ -1455,8 +1454,7 @@ HOME_GUIDES = [
     ('Securities', [('how-to-get-securities-registered', 'How to get registered for securities, step by step'),  # #1058
                     ('which-securities-exam', 'Which securities exam do you need?'),                          # #1059
                     ('sie-vs-series-6', 'SIE vs Series 6'),
-                    ('series-65-vs-series-66', 'Series 65 vs Series 66'),
-                    ('@nasaa', 'Series 66, or Series 63 and 65?'),
+                    ('series-63-vs-series-65-vs-series-66', 'Series 63 vs 65 vs 66'),  # #1760: merged the 65 vs 66 guide and the 66-or-63-and-65 page
                     ('securities-exam-week-before', 'The week before your securities exam')]),             # #1060
 ]
 def _family_by_slug(slug): return next((fam for fam in REGISTRY_FAMILIES if fam['slug'] == slug), None)
@@ -1466,8 +1464,8 @@ def _home_guide_href(sl):
         return _fam_hub(fam) + '#states' if fam and fam['live'] else ''
     if sl == '@states': return LICENSED_PAGE + '#insurance' if GUIDES_LIVE else ''
     if sl == '@retake': return RETAKE_PAGE + '#insurance' if GUIDES_LIVE else ''
-    if sl == '@nasaa':  # built later in this file, only once all three NASAA exams are live (issue #770)
-        return NASAA_PATHS_PAGE if len({d['prefix'] for d in LIVE_SECURITIES} & {'S63', 'S65', 'S66'}) == 3 else ''
+    if sl == '@nasaa':  # #1760: the 63/65/66 comparison guide replaced the separate paths page
+        return guide_page('series-63-vs-series-65-vs-series-66')
     return guide_page(sl)
 def home_guides_block():
     groups = [(g, [(h, t) for sl, t in items for h in [_home_guide_href(sl)] if h][:HOME_GUIDES_PER]) for g, items in HOME_GUIDES]
@@ -1960,9 +1958,7 @@ for d in LIVE_SECURITIES:
                    else "Our raw percentage is not the same as FINRA's scaled score.")
     _enroll = ('Check the official enrollment instructions before registering.' if d.get('section_label') == 'section'
                else 'Confirm with your firm before you register.')
-    _path_guide = ((f'<p class="note">Not sure whether to take the Series 66 or the Series 63 and Series 65? <a href="{NASAA_PATHS_PAGE}">Compare the paths</a>.</p>'
-                    if d['prefix'] in ('S63', 'S65', 'S66') and {'S63', 'S65', 'S66'} <= {x['prefix'] for x in LIVE_SECURITIES} else '') +
-                   compare_note(d['prefix']))
+    _path_guide = compare_note(d['prefix'])  # #1760: the 63/65/66 guide covers the old paths page
     _s24 = next((x for x in LIVE_SECURITIES if x['prefix'] == 'S24'), None)
     if d['prefix'] == 'S7' and _s24:  # #1220: the next step for reps moving into supervision
         _path_guide += (f'<p class="note">Moving into supervision? The <a href="{_s24["page"]}">Series 24</a> general securities principal exam '
@@ -2007,30 +2003,7 @@ for d in LIVE_SECURITIES:
         f"scores by {d.get('section_label', 'function')} and an explanation for every answer.",
         body, 'exams.html', [crumb_schema(field_crumb('securities') + [(d['page'], d['name'])]), faq_schema(faqs)])
 
-# NASAA paths guide (issue #770): "Series 66 or Series 63 + 65?". Built only once all three NASAA exams are live,
-# so nothing about it exists while they are hidden. Exam numbers come from exams.json.
-_nasaa_live = {d['prefix']: d for d in LIVE_SECURITIES if d['prefix'] in ('S63', 'S65', 'S66')}
-if len(_nasaa_live) == 3:
-    _n63, _n65, _n66 = (_nasaa_live[k] for k in ('S63', 'S65', 'S66'))
-    _s7 = next(d for d in SECURITIES if d['prefix'] == 'S7')
-    _mins = lambda m: f"{m // 60} hours {m % 60} minutes" if m % 60 else f"{m // 60} hours"
-    _also = {'S63': 'No corequisite exam', 'S65': 'No corequisite exam',
-             'S66': 'Series 7 corequisite; valid SIE and Series 7 at registration'}
-    _rows = ''.join(
-        f"<tr><th scope=\"row\">{e(d['name'])}</th><td>{d['questions']}</td><td>{_mins(d['minutes'])}</td>"
-        f"<td>{d['passing_count']} correct</td><td>{e(d['fee'])}</td><td>{e(_also[d['prefix']])}</td></tr>"
-        for d in (_n63, _n65, _n66))
-    _fee = lambda d: int(d['fee'].lstrip('$').replace(',', ''))
-    _vd = min(datetime.date.fromisoformat(d['verified']) for d in (_n63, _n65, _n66))
-    _practice = ''.join(f'<a class="btn ghost" href="{d["page"]}">{e(d["name"])} practice test</a>' for d in (_n63, _n65, _n66))
-    body = content('nasaa_paths.html', crumbs=crumbs('', field_crumb('securities') + [(None, 'Series 66 or Series 63 and 65?')]),
-        table_rows=_rows, verified_label=f"{_vd.strftime('%B')} {_vd.day}, {_vd.year}",
-        combined_questions=_n63['questions'] + _n65['questions'], combined_time=_mins(_n63['minutes'] + _n65['minutes']),
-        combined_fee=f"${_fee(_n63) + _fee(_n65)}", q66=_n66['questions'], t66=_mins(_n66['minutes']), fee66=e(_n66['fee']),
-        practice_links=_practice, s7_url=e(_s7['source_url']))
-    FILES[NASAA_PATHS_PAGE] = page(NASAA_PATHS_PAGE, ttl('Series 66 or Series 63 and 65? How the Exam Paths Compare'),
-        'Series 66, or the Series 63 and 65? Compare scored questions, time, fees, the Series 7 corequisite and what passing does and does not mean.',
-        body, 'exams.html', [crumb_schema(field_crumb('securities') + [(NASAA_PATHS_PAGE, 'Series 66 or Series 63 and 65?')])])
+# NASAA paths page (issue #770) merged into guides/series-63-vs-series-65-vs-series-66 by #1760; the old URL 301s there.
 
 # Securities function pages (issue #437) reuse the topic-page layout with sources shown on every question.
 for d in LIVE_SECURITIES:
@@ -3871,12 +3844,10 @@ _lic_sec_guides = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in
     [(guide_page('how-to-get-securities-registered'), 'How to get registered for securities, step by step'),  # #1058
      (guide_page('which-securities-exam'), 'Which securities exam do you need?'),                          # #1059
      (guide_page('sie-vs-series-6'), 'SIE vs Series 6'),
-     (guide_page('series-65-vs-series-66'), 'Series 65 vs Series 66'),
      (guide_page('sie-vs-series-7'), 'SIE vs Series 7'),
      (guide_page('series-6-vs-series-7'), 'Series 6 vs Series 7'),
      (guide_page('series-63-vs-series-65-vs-series-66'), 'Series 63 vs 65 vs 66'),
      (guide_page('series-24-vs-series-9-and-10'), 'Series 24 vs Series 9 and 10'),  # #1219, linked from the list in #1749
-     (NASAA_PATHS_PAGE if len({d['prefix'] for d in LIVE_SECURITIES} & {'S63', 'S65', 'S66'}) == 3 else '', 'Series 66, or Series 63 and 65?'),
      (RETAKE_PAGE + '#securities', 'FINRA and NASAA retake rules')] if h)
 lbody = body_template('get_licensed.html', crumbs=crumbs('', [(None, 'Get licensed')]),
     states=''.join(f'<li><a href="{g["page"]}">{e(g["mark"])}</a></li>' for g in _lic_states),
@@ -4318,7 +4289,9 @@ print(f'sitemap.xml: {len(core_urls)} core URLs; sitemap-all.xml: {len(urls)} (l
       + ', '.join(f'{n} {k}' for k, n in _deferred.items()) + ')')
 open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-open(os.path.join(DIST, '_redirects'), 'w').write(f'{OLD_RETAKE_URL} /{RETAKE_PAGE[:-5]} 301\n{OLD_RETAKE_URL}.html /{RETAKE_PAGE[:-5]} 301\n')  # #1052: old insurance-only URL (guide PDFs link it)
+open(os.path.join(DIST, '_redirects'), 'w').write(f'{OLD_RETAKE_URL} /{RETAKE_PAGE[:-5]} 301\n{OLD_RETAKE_URL}.html /{RETAKE_PAGE[:-5]} 301\n'
+    + ''.join(f'{o} /guides/series-63-vs-series-65-vs-series-66 301\n' for o in ('/series-66-or-63-and-65', '/series-66-or-63-and-65.html',  # #1760
+                                                     '/guides/series-65-vs-series-66', '/guides/series-65-vs-series-66.html')))  # #1052: old insurance-only URL (guide PDFs link it)
 open(os.path.join(DIST, 'ads.txt'), 'w').write(f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
 # IndexNow (#1742): Bing, Yandex and the other IndexNow engines fetch this file to confirm the key
 # that scripts/indexnow.py submits with. The key is public by design (it only proves site ownership).
