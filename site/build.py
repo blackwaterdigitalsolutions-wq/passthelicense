@@ -1401,7 +1401,7 @@ def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, h
             cards += (f'<div class="xrow"><div class="xrow-main"><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
                       f'<p class="xrow-desc">{e(_short_desc(x["desc"]))}</p><p class="exam-meta">{e(x["sub"])}.</p>{parts}</div>'
                       f'<div class="exam-links">{links}</div>'
-                      f'<a class="btn small" href="{p}{x["page"]}">Practice test</a></div>')
+                      f'<a class="btn small" href="{p}{x["page"]}">Practice test<span class="sr-only"> for the {e(x["name"])}</span></a></div>')  # #1760: descriptive anchor
         if include_soon and compact_soon and f['soon']:
             soon = f'<p class="xsoon"><span class="pill soon">Coming soon</span> {e(', '.join(n for n, _ in f["soon"]))}</p>'
         else: soon = ''
@@ -1477,7 +1477,7 @@ def home_guides_block():
             'to getting licensed, and what to do after.</p>' +
             ''.join(f'<h3 class="home-guides-h">{e(g)}</h3><ul class="home-guides">' +
                     ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in items) + '</ul>' for g, items in groups) +
-            '<p class="note"><a href="guides/index.html">See all guides</a></p></section>')
+            '<p class="note"><a href="guides/index.html">See all licensing exam guides</a></p></section>')
 
 # ---------------------------------------------------------------- home
 # Issue #612: the home page covers every field (insurance, securities, and fields added later). The hero
@@ -1763,7 +1763,7 @@ def home_guides_list():
     return ('<div class="home-guides-col"><h2>Guides</h2><p class="sub">Plain-English help from picking an exam to getting licensed.</p>'
             '<ul class="hguides">' + ''.join(f'<li><a href="{h}"><span class="hguide-f">{e(g)}</span><span class="hguide-t">{e(t)}</span></a></li>'
                                              for g, h, t in rows) +
-            '</ul><p class="hsec-foot"><a class="hsec-more" href="guides/index.html">See all guides</a></p></div>')
+            '</ul><p class="hsec-foot"><a class="hsec-more" href="guides/index.html">See all licensing exam guides</a></p></div>')
 HOME_FAQS_SHOWN = 6
 _faq_top, _faq_rest = home_faqs[:HOME_FAQS_SHOWN], home_faqs[HOME_FAQS_SHOWN:]
 body = body_template('home.html',
@@ -1999,6 +1999,8 @@ for d in LIVE_SECURITIES:
     _pass = round(d['passing_score']) if isinstance(d.get('passing_score'), (int, float)) else ''
     body = exam_shell('', field_crumb('securities') + [(None, d['name'])],
         field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'securities')), f"{d['name']} practice test",
+        # #1760 phase 4: an exam with an `intro` in exams.json opens by answering "what is this exam" directly.
+        (d['intro'] + ' ' if d.get('intro') else '') +
         f"{len(d['qs'])} independent practice questions with explanations and sources. Take a full exam weighted like the real one, or a short set to warm up.",
         field_byline('securities'), d['slug'], _pass, _topics, _quiz, _blocks, rail=securities_rail(d),
         hero_side=hero_side([(d['questions'], 'questions on the exam'), (d['minutes'], 'minutes'), (len(d['qs']), 'practice questions')]))
@@ -3239,7 +3241,7 @@ def field_guides(f, p=''):
     return (f'<section class="block field-guides" id="guides"><h2>{e(f["name"])} guides</h2>'
             '<p class="sub">Plain-English help for this field, from picking an exam to getting licensed.</p><ul class="home-guides">' +
             ''.join(f'<li><a href="{p}{g["page"]}">{e(g.get("short") or g["h1"])}</a></li>' for g in gl[:FIELD_GUIDES_MAX]) +
-            f'</ul><p class="note"><a href="{p}guides/index.html">See all guides</a></p></section>')
+            f'</ul><p class="note"><a href="{p}guides/index.html">See all licensing exam guides</a></p></section>')
 FIELD_GUIDES_MAX = 8
 def field_picker(f):
     """Quick-start picker (pick an exam, then a state) for a field whose exams all have state routes."""

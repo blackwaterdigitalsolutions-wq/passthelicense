@@ -39,6 +39,13 @@ class SeoLengths(unittest.TestCase):
         dup = {t: ps for t, ps in seen.items() if len(ps) > 1}
         self.assertFalse(dup, f'duplicate titles: {dup}')
 
+    def test_descriptions_unique(self):
+        # #1760 phase 4: no two indexable pages share a meta description.
+        seen = {}
+        for p, _, d in self.pages: seen.setdefault(d, []).append(p)
+        dup = {d: ps for d, ps in seen.items() if len(ps) > 1}
+        self.assertFalse(dup, f'duplicate descriptions: {dup}')
+
 
 if __name__ == '__main__':
     unittest.main()
