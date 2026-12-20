@@ -15,7 +15,7 @@ EXPECT = {
     'exams.html': ['page-top', 'exams-mid', 'page-end'],  # page-end once the CDL row made the page long enough (#1365)
     'about.html': ['page-top', 'about-below'],
     'study-plan.html': ['plan-below', 'page-end'],
-    'guides/index.html': ['page-top', 'guides-hub-mid', 'page-end'],
+    'guides/index.html': ['page-top', 'guides-hub-mid', 'page-mid-1', 'page-end'],  # #1749: six field sections, so a third-section slot
     'paths/index.html': ['paths-below'],
     'paths/insurance-agent.html': ['path-below'],
     'cheat-sheets/index.html': ['page-top', 'cheats-hub-below'],  # page-top once the CDL endorsement sheets made the hub long enough (#1377)

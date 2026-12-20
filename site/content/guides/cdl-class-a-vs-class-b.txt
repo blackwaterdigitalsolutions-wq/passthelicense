@@ -1,0 +1,64 @@
+title: CDL Class A vs Class B: Which License Do You Need? | Pass the License
+h1: CDL Class A vs Class B: Which License Do You Need?
+mark: Which License Do You Need?
+stage: Getting started
+order: 12
+updated: 2026-12-19
+summary: How a Class A and a Class B commercial driver's license differ on the vehicles you can drive, the knowledge tests you take and what the federal rules require.
+description: CDL Class A or Class B? Compare the vehicles each license covers, the knowledge tests you take, and the federal training and age rules, with official sources.
+quick: A Class A CDL covers a combination of vehicles with a combined weight rating of 26,001 pounds or more, where the trailer weighs over 10,000 pounds, such as a tractor-trailer. A Class B covers a single heavy vehicle of 26,001 pounds or more, such as a dump truck or city bus. Class A holders can also drive Class B and C vehicles with the right endorsements. Both need the General Knowledge test.
+cover: compare
+track: transportation
+short: CDL Class A vs Class B
+---
+Your CDL class comes from the vehicle you will drive, not from the job title. This guide compares Class A and Class B using the federal definitions, so you can pick the right knowledge tests. Each state issues the license and may add its own rules, so use your state's CDL manual too.
+
+## The short version
+
+- **Class A** is any combination of vehicles with a gross combination weight rating (GCWR) of 26,001 pounds or more, as long as the vehicle being towed has a gross vehicle weight rating (GVWR) over 10,000 pounds. A tractor-trailer is the usual example.
+- **Class B** is any single vehicle with a GVWR of 26,001 pounds or more. It also covers such a vehicle towing something that is 10,000 pounds GVWR or less. A dump truck, a straight box truck or a city bus are the usual examples.
+- **A Class A license can do more.** Under the federal rule, a Class A holder may drive Class B and Class C vehicles, and a Class B holder may drive Class C vehicles, as long as they hold the endorsements those vehicles need.
+- **Class C** is the group for smaller vehicles that carry 16 or more people, including the driver, or that carry hazardous materials.
+
+::: rail box | At a glance
+@@html
+<table>
+<tr><th></th><th>Class A</th><th>Class B</th></tr>
+<tr><td>Vehicle</td><td>Combination, such as a tractor-trailer</td><td>Single heavy vehicle, such as a dump truck or bus</td></tr>
+<tr><td>Weight rule</td><td>GCWR 26,001 lb or more, towed unit over 10,000 lb</td><td>GVWR 26,001 lb or more</td></tr>
+<tr><td>Knowledge tests</td><td>General Knowledge, Combination, plus Air Brakes if the vehicle has them</td><td>General Knowledge, plus Air Brakes if the vehicle has them</td></tr>
+<tr><td>Passing score</td><td>80% on each test</td><td>80% on each test</td></tr>
+</table>
+@@
+From 49 CFR 383.91 and 383.135. Your state may add rules. Confirm with your state licensing agency.
+:::
+
+## Which knowledge tests you take
+
+Every CDL applicant takes the General Knowledge test. The Combination Vehicles test is added for Class A. Air Brakes is added for either class when the vehicle you will drive has air brakes. Without it, your CDL carries the L restriction, which bars you from driving air brake vehicles. Endorsements such as Tank, HazMat, Doubles/Triples, Passenger and School Bus add their own tests.
+
+## Rules that apply to both
+
+- **Age.** The federal minimum is 18 for driving inside your state, where the state allows it, and 21 for interstate commerce.
+- **Permit first.** A commercial learner permit (CLP) must be held for at least 14 days before the skills test.
+- **Entry-level driver training.** You must finish training from a provider on FMCSA's Training Provider Registry before your first Class A or B skills test, or before upgrading from Class B to Class A.
+- **Medical certificate.** A medical examiner's certificate is valid for up to 24 months.
+- **State rules.** Fees, forms and testing sites differ by state. See our [CDL rules by state](/cdl-practice-tests#states).
+
+## Which one fits you
+
+- **You want to drive a tractor-trailer.** You need a Class A.
+- **You want to drive a dump truck, a straight truck or a city bus.** A Class B is enough.
+- **You are not sure what you will drive next.** A Class A keeps more doors open, but it is a harder skills test. Ask your employer which class the job needs.
+- **You hold a Class B and want to move up.** You can upgrade to Class A. The entry-level training rule applies to the upgrade.
+
+> **Bottom line.** Your class depends on the vehicle you drive. A Class A covers combination vehicles and can also cover B and C vehicles. A Class B covers single heavy vehicles. Both start with the General Knowledge test.
+
+## Next steps
+
+- Try the free [CDL General Knowledge practice test](/cdl-general-knowledge-practice-test), then [Combination Vehicles](/cdl-combination-practice-test) for Class A or [Air Brakes](/cdl-air-brakes-practice-test) if your vehicle has them.
+- See every test on the [CDL practice tests](/cdl-practice-tests) page.
+
+## Sources
+
+Vehicle groups are from [49 CFR 383.91](https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-383/subpart-F/section-383.91). Other federal rules are from [49 CFR Part 383](https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-383), [Part 380](https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-380) and [Part 391](https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-391). Checked December 2026.
