@@ -8,8 +8,8 @@ for that exam has no place for this line yet; "missing" means the field exists b
 
 | Exam | States | Exam fee | License fee | Fingerprints | Pre-license education | All four |
 |---|---|---|---|---|---|---|
-| Life and health insurance | 51 | 47 | 13 | 5 | 34 | 2 |
-| Property and casualty insurance | 51 | 47 | 14 | 7 | 35 | 3 |
+| Life and health insurance | 51 | 47 | 15 | 6 | 34 | 2 |
+| Property and casualty insurance | 51 | 47 | 16 | 8 | 35 | 3 |
 | Real estate salesperson | 51 | 48 | no field | no field | no field | 0 |
 | Pharmacy technician (state registration) | 51 | no field | 27 | no field | no field | 0 |
 | Mortgage loan originator (state license) | 51 | no field | no field | no field | 51 | 0 |
@@ -65,12 +65,12 @@ in the data yet.
 | FL | Y | Y | Y | Y |
 | GA | Y | Y | missing | Y |
 | HI | Y | missing | missing | Y |
-| IA | Y | missing | missing | missing |
+| IA | Y | Y | Y | missing |
 | ID | Y | missing | missing | Y |
 | IL | Y | missing | missing | Y |
 | IN | Y | missing | missing | Y |
 | KS | missing | missing | missing | Y |
-| KY | Y | missing | missing | Y |
+| KY | Y | Y | missing | Y |
 | LA | Y | missing | missing | Y |
 | MA | Y | missing | missing | missing |
 | MD | Y | Y | missing | missing |
@@ -121,12 +121,12 @@ in the data yet.
 | FL | Y | Y | Y | Y |
 | GA | Y | Y | missing | Y |
 | HI | Y | missing | missing | Y |
-| IA | Y | missing | missing | missing |
+| IA | Y | Y | Y | missing |
 | ID | Y | missing | missing | Y |
 | IL | Y | missing | missing | Y |
 | IN | Y | missing | missing | Y |
 | KS | missing | missing | missing | Y |
-| KY | missing | missing | missing | Y |
+| KY | missing | Y | missing | Y |
 | LA | Y | missing | missing | Y |
 | MA | Y | missing | missing | Y |
 | MD | Y | Y | missing | missing |
