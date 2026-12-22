@@ -1630,6 +1630,19 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .prog-weak{margin-top:20px;padding:18px 20px;background:#fff;border:1px solid #f0dd7a;border-radius:12px}
 .prog-weak h3{margin:0 0 4px;font-size:17px}
 .prog-weak>p{margin:0 0 12px;font-size:14px}
+/* Practice check (#1753) */
+.check-tiles{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}
+.check-tiles>div{flex:1 1 180px;padding:10px 14px;border:1px solid #d9dcea;border-radius:10px}
+.check-tiles dt{font-size:14px;font-weight:700}
+.check-tiles dd{margin:0;font-size:14px}
+.check-tiles .val{font-family:var(--head);font-size:24px;font-weight:800}
+.prog-check .check-next{font-size:15px}
+.prog-check a{color:#2a43c0;font-weight:700}
+.prog-check summary{cursor:pointer;color:#2a43c0;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.check-topics,.check-how{margin:0 0 10px;font-size:14px}
+.check-topics{list-style:none;padding:0}
+.check-topics li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:7px 0;border-top:1px solid #e4e6f0}
+.check-how{padding-left:20px}
 .prog-weak-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
 .prog-weak-list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px}
 .prog-topic{flex:0 0 220px}

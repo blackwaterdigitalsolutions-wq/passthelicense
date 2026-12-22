@@ -134,6 +134,22 @@ class ExamPage(unittest.TestCase):
         self.assertIn('Licensed in securities', sie)
         self.assertNotIn('insurance', sie.split('path-byline', 1)[1].split('</p>', 1)[0])
 
+    def test_practice_check_outlines(self):
+        # Issue #1753: the practice check weighs topics by the exam outline, and only by topics the page names.
+        import html as H, json, re
+        def read(name):
+            m = re.search(r'data-topics="([^"]*)" data-outline="([^"]*)"', self.page(self.live, name))
+            return json.loads(H.unescape(m[1])), json.loads(H.unescape(m[2]))
+        names, outs = read('sie-practice-test.html')
+        self.assertEqual([sum(o.values()) for o in outs], [75])  # scored SIE questions
+        names, outs = read('real-estate-practice-test.html')
+        self.assertEqual([sum(o.values()) for o in outs], [80, 80])  # Pearson VUE, then PSI
+        for page in ('sie-practice-test.html', 'real-estate-practice-test.html', 'real-estate/texas.html', 'life-health-practice-test.html'):
+            names, outs = read(page)
+            for o in outs: self.assertLessEqual(set(o), set(names), page)
+        st = next(p for p in sorted((self.live / 'states').glob('*-life-and-health-practice-exam.html')))
+        self.assertIn('state law questions are not part of the topic numbers', st.read_text())
+
     def test_real_estate_on_the_shared_page(self):
         # Issue #1138: real estate's national and state pages build through the shared exam page.
         nat = self.page(self.live, 'real-estate-practice-test.html')

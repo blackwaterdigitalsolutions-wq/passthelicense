@@ -3,10 +3,43 @@
    - a test in progress: localStorage ptl-run:<this page> (saved by quiz.js)
    - recent scores: ptl-history entries for this exam
    - weak spots: ptl-topics[exam][section] = [right, seen] (tallied by quiz.js as questions are answered)
-   Mount: <section data-progress data-exam="slug" data-pass="70" data-topics='{"F1":"Name"}' hidden>
+   - practice check (#1753): how much of the outline has been practiced and the share right, weighted by the outline.
+     It reports what was measured here. It is never a readiness verdict, an official score or a prediction (#233, #297).
+   Mount: <section data-progress data-exam="slug" data-pass="70" data-topics='{"F1":"Name"}' data-outline='[{"F1":9}]' hidden>
+   data-outline lists one or more outlines (topic -> weight); real estate has one per exam vendor.
    ?topic=<section code or name> practices one weak topic: this runs before quiz.js and sets data-sec on the quiz, so
    the quiz builds from that topic only. First-time visitors see nothing here. */
 (function(){
+  var MIN=10;     // answers in a topic before it counts as practiced
+  var HALF=0.5;   // share of the outline practiced before a combined figure is shown
+  var REVISIT=70; // below this a topic is worth another look; the same study cue as WEAK_TOPIC in quiz.js, not a pass mark
+
+  // Pure: outlines + right/seen counts + saved scores -> what the card shows. scripts/test_practice_check.cjs covers it.
+  function check(outlines,names,tally,hist){
+    function count(k){var c=tally&&tally[k];return Array.isArray(c)&&c[1]>0&&c[0]>=0?[Math.min(c[0],c[1]),c[1]]:[0,0];}
+    var best=null,most=-1;
+    (Array.isArray(outlines)?outlines:[]).forEach(function(o){  // the outline this visitor has practiced most
+      var keys=Object.keys(o||{}).filter(function(k){return names.hasOwnProperty(k)&&o[k]>0;});
+      var seen=keys.reduce(function(n,k){return n+count(k)[1];},0);
+      if(keys.length&&seen>most){most=seen;best=keys.map(function(k){var c=count(k);return {k:k,name:names[k],w:+o[k],r:c[0],n:c[1]};});}
+    });
+    if(!best)return null;
+    var all=0,done=0,sum=0,ready=0,right=0;
+    best.forEach(function(t){all+=t.w;right+=t.r;t.pct=t.n?Math.round(100*t.r/t.n):null;t.enough=t.n>=MIN;
+      if(t.enough){ready++;done+=t.w;sum+=t.w*t.r/t.n;}});
+    var covered=Math.round(100*done/all);if(ready<best.length)covered=Math.min(covered,99);
+    var out={topics:best,answered:most,right:right,practiced:ready,covered:covered,
+      weighted:best.some(function(t){return t.w!==best[0].w;}),
+      score:done/all>=HALF?Math.round(100*sum/done):null,recent:[],next:null};
+    // One-section quizzes are left out: they are not a score for the whole exam.
+    out.recent=(hist||[]).filter(function(x){return !x.section;}).slice(-3).map(function(x){return {pct:x.pct,n:x.n>0?x.n:0};});
+    var open=best.filter(function(t){return !t.enough;}).sort(function(a,b){return b.w-a.w||b.n-a.n;});
+    var low=best.filter(function(t){return t.enough&&100*t.r/t.n<REVISIT;}).sort(function(a,b){return a.r/a.n-b.r/b.n||b.w-a.w;});
+    out.next=open.length?{type:'cover',topic:open[0]}:low.length?{type:'revisit',topic:low[0]}:{type:'test'};
+    return out;
+  }
+  if(typeof module!=='undefined'&&module.exports){module.exports={check:check,MIN:MIN,REVISIT:REVISIT};return;}
+
   var box=document.querySelector('[data-progress]');
   if(!box)return;
   var exam=box.getAttribute('data-exam')||'',pass=parseFloat(box.getAttribute('data-pass'))||0,names={};
@@ -41,7 +74,10 @@
     if(names.hasOwnProperty(k)&&Array.isArray(c)&&c[1]>=3&&c[0]<c[1])weak.push({k:k,r:c[0],n:c[1],p:c[0]/c[1]});});
   weak.sort(function(a,b){return a.p-b.p||b.n-a.n;});weak=weak.slice(0,3);
 
-  if(!total&&last===null&&!weak.length)return;  // first visit: nothing to show
+  var outlines=[];try{outlines=JSON.parse(box.getAttribute('data-outline')||'[]')||[];}catch(e){outlines=[];}
+  var chk=check(outlines,names,tally,hist);if(chk&&!chk.answered)chk=null;
+
+  if(!total&&last===null&&!weak.length&&!chk)return;  // first visit: nothing to show
 
   var top=el('div','prog-top'),main=el('div','prog-main');
   main.appendChild(el('h2','prog-h','Your progress'));
@@ -60,6 +96,55 @@
   if(stats.childNodes.length)top.appendChild(stats);
   var go=el('a','btn',total?'Keep going':'Take another test');go.href='#practice';top.appendChild(go);
   box.appendChild(top);
+
+  // Practice check (#1753)
+  if(chk){
+    var c=el('div','prog-weak prog-check'),one=chk.topics.length===1;
+    c.appendChild(el('h3',null,'Your practice check'));
+    c.appendChild(el('p','muted','What your answers on this device show so far. It is not an official score and does not predict your exam result.'));
+    var tiles=el('dl','check-tiles');
+    var tile=function(lbl,val,sub){var d=el('div');d.appendChild(el('dt',null,lbl));d.appendChild(el('dd','val',val));if(sub)d.appendChild(el('dd','muted',sub));tiles.appendChild(d);};
+    if(one){
+      tile('Questions answered',nf(chk.answered));
+      tile('Answered right',chk.score===null?'-':chk.score+'%',chk.score===null?'Shown after '+MIN+' answers':nf(chk.right)+' of '+nf(chk.answered));
+    } else {
+      tile('Outline practiced',chk.covered+'%',chk.practiced+' of '+chk.topics.length+' topics with '+MIN+' or more answers');
+      tile('Answered right',chk.score===null?'-':chk.score+'%',chk.score===null?'Shown once half the outline is practiced':'Across the topics you have practiced');
+    }
+    if(chk.recent.length)tile('Recent scores',chk.recent.map(function(x){return x.pct+'%';}).join(', '),
+      (chk.recent.length>1?'Oldest first':'Latest')+(chk.recent.every(function(x){return x.n;})?': '+chk.recent.map(function(x){return nf(x.n);}).join(', ')+' questions':''));
+    c.appendChild(tiles);
+    var nx=chk.next,p=el('p','check-next'),link=el('a');p.appendChild(el('b',null,'Next: '));
+    if(nx.type==='test'||one){link.href='#practice';link.textContent=nx.type==='revisit'?'practice more questions':'take a full practice test';
+      p.appendChild(link);p.appendChild(document.createTextNode(nx.type==='test'?one?'. You have '+chk.score+'% right so far.':'. Every topic has '+MIN+' or more answers and '+REVISIT+'% or more right.':nx.type==='cover'?'.':'. You have '+nx.topic.pct+'% right so far.'));
+      if(nx.type==='cover')link.textContent='answer '+(MIN-nx.topic.n)+' more '+(MIN-nx.topic.n===1?'question':'questions');
+    } else {
+      link.href=location.pathname+'?topic='+encodeURIComponent(nx.topic.k)+'#practice';link.textContent='practice '+nx.topic.name;p.appendChild(link);
+      p.appendChild(document.createTextNode(nx.type==='cover'?(nx.topic.n?'. You have answered '+nx.topic.n+' of the first '+MIN+' questions there.':'. You have not answered any questions there yet.')
+        :'. You have '+nx.topic.pct+'% right there, your lowest topic.'));
+    }
+    c.appendChild(p);
+    if(!one){
+      var dt=el('details'),ul=el('ul','check-topics');dt.appendChild(el('summary',null,'See every topic'));
+      chk.topics.forEach(function(t){var li=el('li');li.appendChild(el('span',null,t.name));
+        li.appendChild(el('span','muted',t.n?nf(t.r)+' of '+nf(t.n)+' right'+(t.enough?' ('+t.pct+'%)':', '+(MIN-t.n)+' more to count'):'Not practiced yet'));ul.appendChild(li);});
+      dt.appendChild(ul);c.appendChild(dt);
+    }
+    var how=el('details'),hu=el('ul','check-how');how.appendChild(el('summary',null,'How this is worked out'));
+    var say=function(t){hu.appendChild(el('li',null,t));};
+    if(one)say('Answered right is the share of your answers on this exam that were right. It shows after '+MIN+' answers.');
+    else {
+      say('A topic counts as practiced once you have answered '+MIN+' questions in it.');
+      say(chk.weighted?'Topics count by their share of the exam outline, so a bigger topic moves both numbers more.':'Every topic counts the same in both numbers.');
+      say('Answered right covers practiced topics only, and shows once they make up half the outline.');
+    }
+    say('Every answer counts, including questions you repeat, so repeats can raise the number.');
+    if(chk.recent.length)say('Recent scores are your last '+(chk.recent.length>1?chk.recent.length+' finished tests':'finished test')+'. Tests of different lengths or settings are not directly comparable.');
+    if(box.getAttribute('data-outline-note'))say(box.getAttribute('data-outline-note'));
+    say('It all stays on this device. Nothing is sent to us.');
+    how.appendChild(hu);c.appendChild(how);
+    box.appendChild(c);
+  }
 
   if(weak.length){
     var w=el('div','prog-weak');
