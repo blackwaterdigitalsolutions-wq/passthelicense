@@ -40,7 +40,7 @@ r = run({Z: [5, 10], A: 'x', B: [3], C: [12, 10]});
 assert.equal(r.answered, 10); assert.equal(r.topics[2].pct, 100, 'right can never exceed seen');
 assert.equal(check([], names, {}, []), null); assert.equal(check(null, names, null, null), null);
 // Last three whole-exam scores, oldest first; one-section quizzes stay out
-r = run({}, [{pct: 40, n: 10}, {pct: 50, n: 20}, {pct: 90, n: 10, section: 'A'}, {pct: 60, n: 75}, {pct: 70}]);
+r = run({}, [{pct: 40, n: 10}, {pct: 50, n: 20}, {pct: 90, n: 10, section: 'A'}, {pct: 60, n: 75, mode: 'sim-85'}, {pct: 88, n: 10, mode: 'quiz'}, {pct: 77, n: 6, mode: 'cases'}, {pct: 70}]);
 assert.deepEqual(r.recent, [{pct: 50, n: 20}, {pct: 60, n: 75}, {pct: 70, n: 0}]);
 
 // Wording (#233, #297): no readiness, pass or fail claim in anything the card says
@@ -48,5 +48,6 @@ const src = fs.readFileSync(__dirname + '/../site/src/progress.js', 'utf8');
 const card = src.slice(src.indexOf('// Practice check (#1753)'), src.indexOf('  if(weak.length){'));
 const said = (card.match(/'(?:[^'\\]|\\.)*'/g) || []).join(' ');
 assert.match(said, /not an official score and does not predict your exam result/);
+assert.doesNotMatch(said, /nothing is sent/i, 'NCLEX pages do collect anonymous answers');
 assert.doesNotMatch(said, /\bready\b|readiness|\bpass(ed|ing)?\b|\bfail|on track|guarantee|likely/i);
 console.log('practice check fixtures passed');

@@ -31,8 +31,8 @@
     var out={topics:best,answered:most,right:right,practiced:ready,covered:covered,
       weighted:best.some(function(t){return t.w!==best[0].w;}),
       score:done/all>=HALF?Math.round(100*sum/done):null,recent:[],next:null};
-    // One-section quizzes are left out: they are not a score for the whole exam.
-    out.recent=(hist||[]).filter(function(x){return !x.section;}).slice(-3).map(function(x){return {pct:x.pct,n:x.n>0?x.n:0};});
+    // One-section quizzes, and NCLEX topic quizzes and case sets, are left out: they are not a score for the whole exam.
+    out.recent=(hist||[]).filter(function(x){return !x.section&&x.mode!=='quiz'&&x.mode!=='cases';}).slice(-3).map(function(x){return {pct:x.pct,n:x.n>0?x.n:0};});
     var open=best.filter(function(t){return !t.enough;}).sort(function(a,b){return b.w-a.w||b.n-a.n;});
     var low=best.filter(function(t){return t.enough&&100*t.r/t.n<REVISIT;}).sort(function(a,b){return a.r/a.n-b.r/b.n||b.w-a.w;});
     out.next=open.length?{type:'cover',topic:open[0]}:low.length?{type:'revisit',topic:low[0]}:{type:'test'};
@@ -141,7 +141,7 @@
     say('Every answer counts, including questions you repeat, so repeats can raise the number.');
     if(chk.recent.length)say('Recent scores are your last '+(chk.recent.length>1?chk.recent.length+' finished tests':'finished test')+'. Tests of different lengths or settings are not directly comparable.');
     if(box.getAttribute('data-outline-note'))say(box.getAttribute('data-outline-note'));
-    say('It all stays on this device. Nothing is sent to us.');
+    say('This check is worked out on your device and is not sent to us.');
     how.appendChild(hu);c.appendChild(how);
     box.appendChild(c);
   }
