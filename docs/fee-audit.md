@@ -8,8 +8,8 @@ for that exam has no place for this line yet; "missing" means the field exists b
 
 | Exam | States | Exam fee | License fee | Fingerprints | Pre-license education | All four |
 |---|---|---|---|---|---|---|
-| Life and health insurance | 51 | 47 | 13 | 5 | 34 | 2 |
-| Property and casualty insurance | 51 | 47 | 14 | 7 | 35 | 3 |
+| Life and health insurance | 51 | 47 | 17 | 11 | 34 | 3 |
+| Property and casualty insurance | 51 | 47 | 18 | 11 | 35 | 3 |
 | Real estate salesperson | 51 | 48 | no field | no field | no field | 0 |
 | Pharmacy technician (state registration) | 51 | no field | 27 | no field | no field | 0 |
 | Mortgage loan originator (state license) | 51 | no field | no field | no field | 51 | 0 |
@@ -53,20 +53,20 @@ in the data yet.
 
 | State | Exam fee | License fee | Fingerprints | Pre-license education |
 |---|---|---|---|---|
-| AK | Y | missing | missing | missing |
+| AK | Y | missing | Y | missing |
 | AL | Y | missing | missing | Y |
 | AR | Y | Y | missing | Y |
-| AZ | Y | Y | missing | missing |
+| AZ | Y | Y | Y | missing |
 | CA | Y | Y | missing | Y |
 | CO | Y | missing | missing | Y |
 | CT | Y | missing | missing | Y |
 | DC | Y | missing | missing | missing |
-| DE | Y | missing | missing | Y |
+| DE | Y | Y | missing | Y |
 | FL | Y | Y | Y | Y |
 | GA | Y | Y | missing | Y |
 | HI | Y | missing | missing | Y |
 | IA | Y | missing | missing | missing |
-| ID | Y | missing | missing | Y |
+| ID | Y | missing | Y | Y |
 | IL | Y | missing | missing | Y |
 | IN | Y | missing | missing | Y |
 | KS | missing | missing | missing | Y |
@@ -78,10 +78,10 @@ in the data yet.
 | MI | Y | Y | missing | Y |
 | MN | Y | missing | Y | Y |
 | MO | missing | missing | missing | Y |
-| MS | Y | missing | missing | Y |
+| MS | Y | Y | missing | Y |
 | MT | Y | missing | missing | missing |
-| NC | Y | Y | missing | Y |
-| ND | Y | missing | missing | missing |
+| NC | Y | Y | Y | Y |
+| ND | Y | missing | Y | missing |
 | NE | Y | missing | missing | missing |
 | NH | Y | missing | missing | Y |
 | NJ | Y | Y | missing | Y |
@@ -95,34 +95,34 @@ in the data yet.
 | RI | Y | missing | missing | Y |
 | SC | Y | missing | missing | missing |
 | SD | Y | missing | missing | missing |
-| TN | Y | missing | missing | missing |
+| TN | Y | Y | missing | missing |
 | TX | Y | Y | missing | Y |
 | UT | Y | missing | Y | Y |
 | VA | Y | missing | missing | missing |
 | VT | missing | missing | missing | missing |
 | WA | Y | missing | missing | Y |
-| WI | Y | missing | missing | Y |
-| WV | Y | missing | missing | Y |
+| WI | Y | missing | Y | Y |
+| WV | Y | Y | missing | Y |
 | WY | Y | missing | missing | missing |
 
 ### Property and casualty insurance
 
 | State | Exam fee | License fee | Fingerprints | Pre-license education |
 |---|---|---|---|---|
-| AK | Y | missing | missing | missing |
+| AK | Y | missing | Y | missing |
 | AL | Y | missing | missing | Y |
 | AR | Y | Y | missing | Y |
-| AZ | Y | Y | missing | missing |
+| AZ | Y | Y | Y | missing |
 | CA | Y | Y | missing | Y |
 | CO | Y | missing | missing | Y |
 | CT | Y | missing | missing | Y |
 | DC | Y | missing | missing | missing |
-| DE | Y | missing | missing | Y |
+| DE | Y | Y | missing | Y |
 | FL | Y | Y | Y | Y |
 | GA | Y | Y | missing | Y |
 | HI | Y | missing | missing | Y |
 | IA | Y | missing | missing | missing |
-| ID | Y | missing | missing | Y |
+| ID | Y | missing | Y | Y |
 | IL | Y | missing | missing | Y |
 | IN | Y | missing | missing | Y |
 | KS | missing | missing | missing | Y |
@@ -134,10 +134,10 @@ in the data yet.
 | MI | Y | Y | missing | Y |
 | MN | Y | missing | Y | Y |
 | MO | Y | Y | missing | Y |
-| MS | Y | missing | missing | Y |
+| MS | Y | Y | missing | Y |
 | MT | Y | missing | missing | missing |
 | NC | Y | Y | Y | Y |
-| ND | Y | missing | missing | missing |
+| ND | Y | missing | Y | missing |
 | NE | Y | missing | missing | missing |
 | NH | Y | missing | missing | Y |
 | NJ | Y | Y | missing | Y |
@@ -151,14 +151,14 @@ in the data yet.
 | RI | Y | missing | missing | Y |
 | SC | Y | missing | missing | Y |
 | SD | Y | missing | missing | missing |
-| TN | Y | missing | missing | missing |
+| TN | Y | Y | missing | missing |
 | TX | Y | Y | missing | Y |
 | UT | Y | missing | Y | Y |
 | VA | Y | missing | missing | Y |
 | VT | missing | missing | missing | missing |
 | WA | Y | missing | missing | Y |
 | WI | Y | missing | Y | Y |
-| WV | Y | missing | missing | Y |
+| WV | Y | Y | missing | Y |
 | WY | Y | missing | missing | missing |
 
 ### Real estate salesperson
