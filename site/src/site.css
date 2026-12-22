@@ -1638,8 +1638,8 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .check-tiles .val{font-family:var(--head);font-size:24px;font-weight:800}
 .prog-check .check-next{font-size:15px}
 .prog-check a{color:#2a43c0;font-weight:700}
-.prog-check summary{cursor:pointer;color:#2a43c0;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
-.check-topics,.check-how{margin:0 0 10px;font-size:14px}
+.prog-check summary{cursor:pointer;color:#2a43c0;font-weight:700;font-size:15px;padding:11px 0}
+.check-topics,.check-how{margin:6px 0 10px;font-size:14px}
 .check-topics{list-style:none;padding:0}
 .check-topics li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:7px 0;border-top:1px solid #e4e6f0}
 .check-how{padding-left:20px}
