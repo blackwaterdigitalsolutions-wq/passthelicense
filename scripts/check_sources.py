@@ -93,6 +93,15 @@ def collect():
                 dept = (st.get('dept') or {}).get('url', '')
                 if dept.startswith('http'):
                     urls[dept].append(f'{code} {exam} facts: department link')
+    # Official pass rates page (issue #1751): one source per entry.
+    try:
+        with open('site/content/pass_rates.json', encoding='utf-8') as f:
+            pr = json.load(f)
+        for name, g in [('NCLEX by state', pr['nclex_by_state']), ('securities', pr['securities'])] + [(g['exam'], g) for g in pr['exams']]:
+            if g.get('url', '').startswith('http'):
+                urls[g['url']].append(f'pass rates: {name}')
+    except FileNotFoundError:
+        pass
     return urls
 
 
