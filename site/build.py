@@ -537,6 +537,32 @@ for _fp in sorted(glob.glob(os.path.join(DATA, 'state_facts*.json'))):
                 raise SystemExit(f"{os.path.basename(_fp)} {code}: missing https source URL on {i.get('label') or i.get('q')}")
         FACTS[(_fx, code.upper())] = dict(st, facts=keep(st.get('facts', [])), faqs=keep(st.get('faqs', [])))
 
+# #1760: the 51 how-to-get-licensed guides (#844) are merged into the state pages. Their extra sourced facts (how to
+# apply, background check, renewal) join the Life and Health licensing facts, and every state page lists its facts
+# in the order you do them. The old guide URLs 301 to the state page (see _redirects).
+FACT_STEPS = [
+    ['Pre-licensing education'],
+    ['Exam provider', 'Exam fee', 'PSI convenience fee', 'Passing score', 'Exam length', 'Questions', 'Time limit', 'Exam format',
+     'Exam scheduling', 'Exam timing', 'Where you test', 'Test day', 'Missed appointments', 'Retakes', 'After you pass',
+     'Score valid for', 'Result valid for', 'Exam valid for'],
+    ['Fingerprints', 'Background check', 'Background check fee', 'How to get fingerprinted'],
+    ['License fee', 'License filing fee', 'Application fee', 'Application processing fee', 'Online application fees', 'How to apply',
+     'Applying after the exam', 'Deadline'],
+    ['License term', 'License term and renewal', 'License expiration', 'Continuing education', 'License renewal', 'How to renew',
+     'License renewal fee', 'Renewal fee', 'Renewal requirement', 'Keeping the license active', 'Late renewal', 'Missed renewal'],
+]
+_FACT_RANK = {lb: i for i, lb in enumerate(lb for step in FACT_STEPS for lb in step)}
+_APPLY_END = _FACT_RANK[FACT_STEPS[3][-1]] + 0.5  # a label not listed above sits with the application step, as in the guides
+def in_step_order(facts): return sorted(facts, key=lambda f: _FACT_RANK.get(f['label'], _APPLY_END))
+for code, _ex in json.load(open(os.path.join(DATA, 'state_license_guides.json'), encoding='utf-8'))['states'].items():
+    _st = FACTS.get(('life-health', code))
+    for f in _ex['extra'] if _st else []:
+        if not f.get('url', '').startswith('https://') or not f.get('source'):
+            raise SystemExit(f"state_license_guides.json {code}: {f['label']} needs a source and an https URL")
+        if any(o['label'] == f['label'] for o in _st['facts']):
+            raise SystemExit(f"state_license_guides.json {code}: '{f['label']}' is already in state_facts.json; merge the two or use another label")
+        if not f.get('status', '').lower().startswith('secondary'): _st['facts'].append(f)
+
 # The state page FAQ "How much of the exam is state law?" uses the state's own numbers when the
 # licensing facts give an exact split (issue #133); otherwise the generic line.
 def state_law_share(x_slug, code, nm):
@@ -804,10 +830,9 @@ def _quiz_scripts(body, p):
 _STATE_SLUGS = sorted(((slugify(n), c) for c, n in STATE_NAMES.items()), key=lambda t: -len(t[0]))
 def page_state(path):
     """Issue #1133: the state a page is about, or ''. State exam pages (states/texas-...), real estate
-    state pages (real-estate/texas.html) and state licensing guides."""
+    state pages (real-estate/texas.html)."""
     for sl, c in _STATE_SLUGS:
-        if (path.startswith(f'states/{sl}-') or path == f'real-estate/{sl}.html'
-                or path == f'guides/how-to-get-licensed-in-{sl}.html'):
+        if (path.startswith(f'states/{sl}-') or path == f'real-estate/{sl}.html'):
             return c
     return ''
 
@@ -2378,7 +2403,20 @@ def nearby_states(p, s):
     lst = names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
     return f'<p class="nearby"><b>Testing in a nearby state?</b> {e(x["name"])} practice exams for {lst}.</p>'
 
+def licensing_links(p, s):
+    """#1760: under the licensing facts, where to read more. Applying and renewing are on the Life and Health page."""
+    if not GUIDES_LIVE: return ''
+    out, lh = [], STATE_PAGE.get(('life-health', s['code']))
+    if lh and s['exam']['slug'] != 'life-health':
+        out.append(f'<a href="{p}{lh["page"]}#licensing">{e(s["name"])} licensing steps</a> on the Life and Health page')
+    g = guide_page('how-to-get-insurance-license')
+    if g: out.append(f'<a href="{p}{g}">How to get your insurance license, step by step</a>')
+    out.append(f'<a href="{p}{LICENSED_PAGE}#securities">how securities registration works</a>')
+    return '<p class="note">Read next: ' + (', '.join(out[:-1]) + ' or ' if len(out) > 1 else '') + out[-1] + '.</p>'
+
 FC_BY_SLUG = {d['slug']: d for d in FC_DECKS}
+# #1760: the state pages that carry the licensing steps, for the hubs and the redirects from the old guides
+LIC_STATES = sorted((STATE_PAGE[(x, c)] for x, c in FACTS if x == 'life-health' and (x, c) in STATE_PAGE), key=lambda s: s['name'])
 
 KEY_TERMS_SHOWN = 5  # issue #700
 
@@ -2433,13 +2471,8 @@ for s in STATES:
         retake_more = ''.join(f'<br><a href="{p}{h}">{t}</a>' for h, t in
                               [(guide_page(GUIDE_RETAKE), 'How to plan your retake'), (RETAKE_PAGE + '#insurance', 'Retake rules by state')]
                               if GUIDES_LIVE and h)
-        # Issue #844: link to the state's how-to-get-licensed guide; it covers Property and Casualty too since #1065
-        _sg = guide_page('how-to-get-licensed-in-' + slugify(nm)) if x['slug'] in ('life-health', 'property-casualty') else ''
-        guide_more = f'<br><a href="{p}{_sg}">How to get licensed in {e(nm)}, step by step</a>' if GUIDES_LIVE and _sg else ''
-        # The guide link sits on the Exam provider row; a state with no such row (KY) gets it on its first row.
-        _gl = 'Exam provider' if any(f['label'] == 'Exam provider' for f in st['facts']) else st['facts'][0]['label']
-        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}{retake_more if f["label"] == "Retakes" else ""}{guide_more if f["label"] == _gl else ""}</dd></div>'
-                       for f in st['facts'])
+        rows = ''.join(f'<div><dt>{e(f["label"])}</dt><dd>{e(f["value"])}{retake_more if f["label"] == "Retakes" else ""}</dd></div>'
+                       for f in in_step_order(st['facts']))
         dept = st.get('dept') or {}
         dept_link = (f'the <a href="{e(dept["url"])}" target="_blank" rel="noopener">{e(dept["name"])}</a>'
                      if dept.get('url') else f'the {e(nm)} insurance department')
@@ -2461,7 +2494,7 @@ for s in STATES:
         dateline = f'<p class="dateline">Licensing facts checked on <time datetime="{d.isoformat()}">{d.strftime("%B")} {d.day}, {d.year}</time></p>'
         facts_block = body_template('state_facts.html', nm=e(nm), exam_name_lower=e(x['name'].lower()),
             summary=e(st.get('summary', '')), rows=rows, olinks=olinks,
-            dept_link=dept_link)
+            dept_link=dept_link, next_steps=licensing_links(p, s))
         faqs = [(f['q'], f['a'], f['source'], f['url']) for f in st['faqs']] + faqs
     pass_attr = (lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))
     # Issue #244: on-page shortcuts. Licensing facts only when the verified facts block is shown.
@@ -3397,24 +3430,21 @@ def _in_field(g, f):
     t = guide_format.track_for(g)
     return t == f or (t == 'general' and f in GUIDE_FIELD_SLUGS) or f in _guide_fields(g)
 def _guide_fields(g): return [x.strip() for x in (g.get('fields') or '').split(',') if x.strip()]
-_flat = [g for g in LISTED_GUIDES if g.get('group') != 'state']
 GUIDE_FIELD_SLUGS = [f['slug'] for f in REGISTRY_FIELDS if f['slug'] in guide_format.TRACKS and
-                     (any(guide_format.track_for(g) == f['slug'] for g in _flat) or
-                      (f['slug'] == 'insurance' and any(g.get('group') == 'state' for g in LISTED_GUIDES)))]
-_state_gs = sorted((g for g in LISTED_GUIDES if g.get('group') == 'state'), key=lambda g: g['mark'])
+                     (any(guide_format.track_for(g) == f['slug'] for g in LISTED_GUIDES) or f['slug'] == 'insurance')]
 _stages = ''
 for f in REGISTRY_FIELDS:
     if f['slug'] not in GUIDE_FIELD_SLUGS: continue
     _fs = f['slug']
     _inner = ''
     for _si, st in enumerate(GUIDE_STAGES):
-        gs = sorted((g for g in _flat if g['stage'] == st and _in_field(g, _fs)), key=lambda g: (g['order'], g['h1']))
+        gs = sorted((g for g in LISTED_GUIDES if g['stage'] == st and _in_field(g, _fs)), key=lambda g: (g['order'], g['h1']))
         if gs:  # stages with no guides stay hidden
             _inner += (f'<div class="gf-step" aria-labelledby="stage-{_fs}-{_si}"><h3 class="gf-stage" id="stage-{_fs}-{_si}">{e(st)}</h3>'
                        '<ul class="gf-list">' + ''.join(_guide_row(g, _fs) for g in gs) + '</ul></div>')
-    if _fs == 'insurance' and _state_gs:
+    if _fs == 'insurance' and LIC_STATES:
         _inner += ('<div class="gf-step" aria-labelledby="stage-states"><h3 class="gf-stage" id="stage-states">How to get licensed, by state</h3>'
-                   '<ul class="gf-states">' + ''.join(f'<li><a href="../{g["page"]}">{e(g["mark"])}</a></li>' for g in _state_gs) + '</ul></div>')
+                   '<ul class="gf-states">' + ''.join(f'<li><a href="../{g["page"]}#licensing">{e(g["name"])}</a></li>' for g in LIC_STATES) + '</ul></div>')
     if _inner:
         _stages += (f'<section class="gf-sec hub-field" id="field-{_fs}" data-track="{_fs}" aria-labelledby="hub-{_fs}">'
                     f'<h2 class="hub-field-h" id="hub-{_fs}">{field_icon(f["icon"], 22)}{e(f["name"])}</h2>{_inner}</section>')
@@ -3847,10 +3877,9 @@ FILES[RETAKE_PAGE] = page(RETAKE_PAGE, 'Exam Retake Rules: Insurance by State, F
     rbody, '', [crumb_schema([(RETAKE_PAGE, 'Retake rules')])], noindex=RETAKE_PAGE in HIDDEN_PAGES)
 
 # ---------------------------------------------------------------- get licensed hub (issue #1051)
-# One place for "how do I get licensed": insurance is state by state (links to the 51 state guides), securities
+# One place for "how do I get licensed": insurance is state by state (links to each state page's licensing steps, #1760), securities
 # is national (a few sourced facts plus the comparison guides). Real estate joins when its state guides exist.
 if not GUIDES_LIVE: HIDDEN_PAGES.add(LICENSED_PAGE)
-_lic_states = sorted((g for g in LISTED_GUIDES if g.get('group') == 'state'), key=lambda g: g['mark'])
 _lic_ins_guides = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in
     [(guide_page('how-to-get-insurance-license'), 'How to get your insurance license, step by step'),
      (guide_page('which-insurance-license-first'), 'Which insurance license should you get first?'),
@@ -3865,8 +3894,8 @@ _lic_sec_guides = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in
      (guide_page('series-24-vs-series-9-and-10'), 'Series 24 vs Series 9 and 10'),  # #1219, linked from the list in #1749
      (RETAKE_PAGE + '#securities', 'FINRA and NASAA retake rules')] if h)
 lbody = body_template('get_licensed.html', crumbs=crumbs('', [(None, 'Get licensed')]),
-    states=''.join(f'<li><a href="{g["page"]}">{e(g["mark"])}</a></li>' for g in _lic_states),
-    n_states=len(_lic_states), ins_guides=_lic_ins_guides, sec_guides=_lic_sec_guides,
+    states=''.join(f'<li><a href="{g["page"]}#licensing">{e(g["name"])}</a></li>' for g in LIC_STATES),
+    n_states=len(LIC_STATES), ins_guides=_lic_ins_guides, sec_guides=_lic_sec_guides,
     sec_practice=', '.join(f'<a href="{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES))
 FILES[LICENSED_PAGE] = page(LICENSED_PAGE, 'How to Get Licensed: Insurance and Securities',
     'How to get your insurance license in your state, and how securities registration works: the SIE, firm sponsorship and the NASAA exams, with sources.',
@@ -4279,7 +4308,6 @@ SITEMAP_DEFER = [
     ('glossaries', lambda u: u.startswith('glossary/')),
     ('topic cheat sheets', lambda u: u.startswith('cheat-sheets/') and u != 'cheat-sheets/index.html'
                                      and u[len('cheat-sheets/'):-5] + '-practice-test.html' not in FILES),
-    ('how-to-get-licensed state guides', lambda u: u.startswith('guides/how-to-get-licensed-in-')),
     ('state requirements pages', lambda u: u.startswith('states/') and u.endswith('-requirements.html')),
     ('career path pages', lambda u: u.startswith('paths/')),
 ]
@@ -4306,7 +4334,11 @@ open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": [
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 open(os.path.join(DIST, '_redirects'), 'w').write(f'{OLD_RETAKE_URL} /{RETAKE_PAGE[:-5]} 301\n{OLD_RETAKE_URL}.html /{RETAKE_PAGE[:-5]} 301\n'
     + ''.join(f'{o} /guides/series-63-vs-series-65-vs-series-66 301\n' for o in ('/series-66-or-63-and-65', '/series-66-or-63-and-65.html',  # #1760
-                                                     '/guides/series-65-vs-series-66', '/guides/series-65-vs-series-66.html')))  # #1052: old insurance-only URL (guide PDFs link it)
+                                                     '/guides/series-65-vs-series-66', '/guides/series-65-vs-series-66.html'))
+    # #1760: state licensing guides (and their PDFs) merged into the state pages
+    + ''.join(f'{o} /{g["page"][:-5]}#licensing 301\n' for g in LIC_STATES for sl in [slugify(g['name'])]
+              for o in (f'/guides/how-to-get-licensed-in-{sl}', f'/guides/how-to-get-licensed-in-{sl}.html',
+                        f'/assets/guides/how-to-get-licensed-in-{sl}.pdf')))  # #1052: old insurance-only URL (guide PDFs link it)
 open(os.path.join(DIST, 'ads.txt'), 'w').write(f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
 # IndexNow (#1742): Bing, Yandex and the other IndexNow engines fetch this file to confirm the key
 # that scripts/indexnow.py submits with. The key is public by design (it only proves site ownership).

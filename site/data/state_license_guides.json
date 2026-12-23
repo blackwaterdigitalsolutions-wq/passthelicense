@@ -1,10 +1,10 @@
 {
-  "_about": "Extra sourced facts for the how-to-get-licensed state guides (issue #844). scripts/gen_state_guides.py combines these with site/data/state_facts.json. Each fact needs a label, a section (fingerprints, apply or renew), a value, a source name and an official source URL. Plain ASCII only. Anything not found on an official page goes in gaps, not in a fact, and is left out of the guide.",
+  "_about": "Extra sourced facts on applying, fingerprints and renewal, shown with site/data/state_facts.json in the licensing section of each Life and Health state page (#1760; they were the how-to-get-licensed guides until then, #844). Each fact needs a label not already used by that state in state_facts.json, a section (fingerprints, apply or renew), a value, a source name and an official source URL. Plain ASCII only. Anything not found on an official page goes in gaps, not in a fact, and is left off the site.",
   "states": {
     "KY": {
       "extra": [
         {"label": "Background check", "section": "fingerprints", "value": "Kentucky asks for a criminal background report instead of fingerprints. Order it online from the Kentucky Administrative Office of the Courts and upload it in your eServices account. The report is valid for 60 days.", "source": "Kentucky Department of Insurance, Checklist: apply for a license", "url": "https://insurance.ky.gov/ppc/Documents/CHECKLIST%20apply%20for%20a%20license%20(1).pdf"},
-        {"label": "License fee", "section": "apply", "value": "$40 per license class, plus $40 for each additional line of authority. The renewal fee is the same amount, and it is $0 while you hold an active insurer appointment.", "source": "Kentucky Department of Insurance, Fee Schedule (revised April 2021)", "url": "https://insurance.ky.gov/ppc/Documents/FeeSchedule.pdf"},
+        {"label": "Renewal fee", "section": "renew", "value": "Same as the license fee, and $0 while you hold an active insurer appointment.", "source": "Kentucky Department of Insurance, Fee Schedule (revised April 2021)", "url": "https://insurance.ky.gov/ppc/Documents/FeeSchedule.pdf"},
         {"label": "License term and renewal", "section": "renew", "value": "Renew by the last day of your birth month, in odd years if you were born in an odd year and in even years if you were born in an even year. Finish your continuing education before that day, because late continuing education ends the license.", "source": "Kentucky Department of Insurance, Agent Licensing FAQ", "url": "https://insurance.ky.gov/PPC/Documents/ALFAQ081419.pdf"}
       ],
       "gaps": ["Fingerprints: Kentucky uses an AOC criminal background report, and no official page we reached mentions fingerprints. Confirm that with the DOI."]
@@ -32,7 +32,6 @@
     },
     "UT": {
       "extra": [
-        {"label": "License fee", "section": "apply", "value": "$70 for a full-line individual producer license, and $25 for each additional line of authority.", "source": "Utah Insurance Department, Fee Schedule (FY2027)", "url": "https://insurance.utah.gov/wp-content/uploads/UIDFeeSchedule.pdf"},
         {"label": "License term and renewal", "section": "renew", "value": "Licenses renew every two years, and the full-line renewal fee is $70, the same as the initial fee.", "source": "Utah Insurance Department, Fee Schedule (FY2027)", "url": "https://insurance.utah.gov/wp-content/uploads/UIDFeeSchedule.pdf"},
         {"label": "Missed renewal", "section": "renew", "value": "If you miss the expiration date, you can reinstate online through Sircon or NIPR for one year. All continuing education must be posted first, and fingerprints are not required.", "source": "Utah Insurance Department, Renewals and reinstatements", "url": "https://insurance.utah.gov/licensee/producers/renewals"}
       ],
@@ -98,8 +97,7 @@
     },
     "IA": {
       "extra": [
-        {"label": "Fingerprints", "section": "fingerprints", "value": "Required for an initial Iowa resident producer license, and again at renewal, reinstatement or reissuance. Apply in NIPR first to get your IID Fieldprint Code, then book at a Fieldprint site. The fee is $37.35 at an Iowa site and $39.35 outside Iowa, and prints taken for any other purpose do not count.", "source": "Iowa Insurance Division, Producer fingerprinting and criminal history checks", "url": "https://iid.iowa.gov/producer-fingerprinting-and-criminal-history-checks"},
-        {"label": "License fee", "section": "apply", "value": "$50 license fee for an individual producer license.", "source": "Iowa Code, Section 522B.5", "url": "https://www.legis.iowa.gov/docs/code/2023/522B.5.pdf"},
+        {"label": "How to get fingerprinted", "section": "fingerprints", "value": "Required for an initial Iowa resident producer license, and again at renewal, reinstatement or reissuance. Apply in NIPR first to get your IID Fieldprint Code, then book at a Fieldprint site. Prints taken for any other purpose do not count.", "source": "Iowa Insurance Division, Producer fingerprinting and criminal history checks", "url": "https://iid.iowa.gov/producer-fingerprinting-and-criminal-history-checks"},
         {"label": "License term and renewal", "section": "renew", "value": "Three-year term. The first term ends on the last day of your birth month in the year the license was issued, and each renewal term is three years. A license ends automatically if you do not renew it.", "source": "Iowa Administrative Code, Rule 191-10.6", "url": "https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.191.10.6.pdf"}
       ],
       "gaps": ["Pre-licensing rule: the IID new-license page and Iowa Code 522B.5 mention only the exam, so we cannot say whether a course is required. Check Iowa Administrative Code chapter 10 or ask IID.", "Renewal fee: not on the IID renewal page. Rule 191-10.8 (renewal) may list it.", "License fee source: the $50 figure is from the 2023 Iowa Code text. Confirm it is current on the IID or NIPR fee page."]
@@ -120,7 +118,7 @@
     },
     "MS": {
       "extra": [
-        {"label": "License fee", "section": "apply", "value": "$100 license fee for a resident producer. Electronic applications through Sircon or NIPR can add their own fees.", "source": "Mississippi Insurance Department, Individual producer application instructions", "url": "https://www.mid.ms.gov/licensing/pdf/instructions/ip_instructions.pdf"},
+        {"label": "Online application fees", "section": "apply", "value": "Electronic applications through Sircon or NIPR can add their own fees.", "source": "Mississippi Insurance Department, Individual producer application instructions", "url": "https://www.mid.ms.gov/licensing/pdf/instructions/ip_instructions.pdf"},
         {"label": "License term and renewal", "section": "renew", "value": "Licenses expire every two years on the last day of your birth month, with a first term of 13 to 24 months. The renewal fee is $100.", "source": "Mississippi Insurance Department, Individual producer application instructions", "url": "https://www.mid.ms.gov/licensing/pdf/instructions/ip_instructions.pdf"}
       ],
       "gaps": ["Fingerprints and background check: not stated in the MID instructions or the Producer Individual Licensing page. Ask licensing@mid.ms.gov or check the application form."]
@@ -191,9 +189,7 @@
       "gaps": ["Pre-licensing rule, license term, renewal timing and renewal fee: the difi.az.gov producers page does not state them and the Renewal Application Requirements PDF returned a fetch error on Nov 27, 2026. Muse can open it in a browser."]
     },
     "TN": {
-      "extra": [
-        {"label": "Application fee", "section": "apply", "value": "$50 application and filing fee, submitted online through NIPR", "source": "Tennessee Department of Commerce and Insurance, Producer licensing procedure with exams", "url": "https://www.tn.gov/commerce/insurance/agent-producer-resources/licensing-packets-instructions-forms/producer-with-exams.html"}
-      ],
+      "extra": [],
       "gaps": ["Pre-licensing rule for life and health: the TN procedure page names a 30-hour course only for the title line and does not say anything about life or health. Confirm with the department.", "License term and renewal fee: not on the TN procedure page."]
     },
     "MA": {
@@ -212,14 +208,14 @@
     },
     "ND": {
       "extra": [
-        {"label": "Fingerprint fees", "section": "fingerprints", "value": "Fingerprinting for the state and national criminal history check takes two payments: $43 to the North Dakota Attorney General (BCI) by check or money order, no credit cards, and $29 to PSI. PSI captures prints digitally at its Bismarck and Fargo centers, including on exam day. You skip this if you already hold a North Dakota insurance license.", "source": "PSI, North Dakota Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
+        {"label": "How to get fingerprinted", "section": "fingerprints", "value": "PSI captures prints digitally at its Bismarck and Fargo centers, including on exam day. The $43 state payment is by check or money order, no credit cards. You skip fingerprinting if you already hold a North Dakota insurance license.", "source": "PSI, North Dakota Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
         {"label": "How to renew", "section": "renew", "value": "You can renew up to 90 days before the license expires. Within one year after expiration you can reinstate through NIPR for $100, with your continuing education complete.", "source": "PSI, North Dakota Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"}
       ],
       "gaps": ["License fee, license term and renewal fee: not stated in the PSI bulletin. Check the North Dakota Insurance Department licensing pages.", "Fingerprint validity: not stated."]
     },
     "AK": {
       "extra": [
-        {"label": "Fingerprints", "section": "fingerprints", "value": "Submit one fingerprint card with your application, taken by a fingerprinter approved by the Department of Public Safety. The fingerprint fee is $48.25, paid with the application fee.", "source": "Alaska Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
+        {"label": "How to get fingerprinted", "section": "fingerprints", "value": "Have the fingerprint card taken by a fingerprinter approved by the Department of Public Safety.", "source": "Alaska Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
         {"label": "License fee", "section": "apply", "value": "$75 for an individual resident producer license, any or all lines. A paper application filed instead of the NIPR form costs an extra $50. All fees are nonrefundable.", "source": "Alaska Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
         {"label": "License term and renewal", "section": "renew", "value": "Licenses are biennial. Renew on your birthday: odd birth years renew in odd-numbered years, even birth years in even-numbered years. The renewal fee is $75, plus $50 for a paper renewal.", "source": "Alaska Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"}
       ],
@@ -317,15 +313,14 @@
     },
     "ID": {
       "extra": [
-        {"label": "Fingerprints", "section": "fingerprints", "value": "Idaho requires all applicants for a resident license to submit fingerprints for a background check. Schedule through Pearson VUE. Electronic fingerprints are taken at Pearson VUE sites in Boise, Pocatello and Spokane Valley, Washington, or you can use a hard card taken at any law enforcement office.", "source": "Idaho Department of Insurance, Testing and Fingerprints", "url": "https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/"},
+        {"label": "How to get fingerprinted", "section": "fingerprints", "value": "Schedule through Pearson VUE. Electronic fingerprints are taken at Pearson VUE sites in Boise, Pocatello and Spokane Valley, Washington, or you can use a hard card taken at any law enforcement office.", "source": "Idaho Department of Insurance, Testing and Fingerprints", "url": "https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/"},
         {"label": "Late renewal", "section": "renew", "value": "An Idaho license stays in force while the renewal fee is paid and continuing education is complete. If it lapses, you can reinstate it within 90 days after expiration by sending proof of education and a late penalty, which runs $100, $200 or $300 depending on how late you are. After one year you must reapply and retest.", "source": "Idaho Code 41-1013", "url": "https://legislature.idaho.gov/statutesrules/idstat/Title41/T41CH10/SECT41-1013/"}
       ],
       "gaps": ["Fingerprint fee: the Department page lists $65 for electronic and $61.25 for the hard card, while the Pearson VUE candidate handbook (https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf) lists $65 for both. Confirm the hard card fee.", "Fingerprint validity: the Department page does not say how long fingerprints stay valid.", "License fee and renewal fee amount, and license term: Idaho Code 41-1008 says the renewal fee is set under section 41-401 and 41-1013 lets the director set expiration dates. The Department license-fees page (doi.idaho.gov/industry/licensing-services/license-fees/) returned an error on Nov 28, 2026. Muse can open it in a browser."]
     },
     "WV": {
       "extra": [
-        {"label": "Fingerprints", "section": "fingerprints", "value": "Resident applicants submit fingerprints through IdentoGo. The fee is $45.75 in total: $12.50 for fingerprinting, $20.00 for the West Virginia State Police and $13.25 for the FBI. Producers who renew do not have to submit fingerprints again.", "source": "West Virginia Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"},
-        {"label": "License fee", "section": "apply", "value": "$50 resident agent license fee, payable to the West Virginia Insurance Commissioner.", "source": "West Virginia Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"}
+        {"label": "Fingerprints", "section": "fingerprints", "value": "Resident applicants submit fingerprints through IdentoGo. The fee is $45.75 in total: $12.50 for fingerprinting, $20.00 for the West Virginia State Police and $13.25 for the FBI. Producers who renew do not have to submit fingerprints again.", "source": "West Virginia Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/124900.pdf"}
       ],
       "gaps": ["Fingerprint validity: the handbook says 60 days in one place and 30 days in another. Confirm with the Offices of the Insurance Commissioner.", "License term and renewal fee: the handbook and the statute pages we reached (W. Va. Code 33-12-37, 33-3-13) do not give a producer license term or renewal amount. Check wvinsurance.gov, which was blocked to the fetch tool by robots rules on Nov 28, 2026."]
     },

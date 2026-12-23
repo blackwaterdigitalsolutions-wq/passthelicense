@@ -34,13 +34,12 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     const n=await rows.count();
     const uniq=new Set(await rows.evaluateAll(els=>els.map(a=>a.getAttribute('href')))).size;  // general guides show under each field (#1158)
     // every guide file not starting with '_' is listed
-    // State guides (header "group: state", issue #844) are one compact list, not cover rows.
+    // Licensing by state (#1760): one compact list, linking each Life and Health state page's licensing steps.
     const fs=require('node:fs'),gdir=require('node:path').join(__dirname,'..','site','content','guides');
-    const files=fs.readdirSync(gdir).filter(f=>f.endsWith('.txt')&&!f.startsWith('_'));
-    const isState=f=>/^group:\s*state\s*$/m.test(fs.readFileSync(require('node:path').join(gdir,f),'utf8').split('\n---')[0]);
-    const want=files.filter(f=>!isState(f)).length,wantStates=files.filter(isState).length;
+    const want=fs.readdirSync(gdir).filter(f=>f.endsWith('.txt')&&!f.startsWith('_')).length;
     assert.equal(uniq,want,label+': all '+want+' guides listed');
-    assert.equal(await page.locator('.gf-states li a').count(),wantStates,label+': all '+wantStates+' state guides in the by-state list');
+    assert.equal(await page.locator('.gf-states li a').count(),51,label+': every state in the by-state list');
+    assert.ok((await page.locator('.gf-states li a').evaluateAll(els=>els.map(a=>a.getAttribute('href')))).every(h=>/^(\.\.)?\/states\/.+-life-and-health-practice-exam(\.html)?#licensing$/.test(h)),label+': by-state links open the licensing steps');
     for(const a of await page.locator('.gf-states li a').all())assert.equal(await reachable(await a.getAttribute('href')),200,label+': state guide link works');
     for(let i=0;i<n;i++){
       const r=rows.nth(i);

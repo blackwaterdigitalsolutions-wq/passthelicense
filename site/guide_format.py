@@ -55,7 +55,7 @@ def track_for(g):
             raise SystemExit(f"Guide {g.get('slug', '?')}: track must be one of {sorted(TRACKS) + ['general']}")
         return t
     slug = g.get('slug', '')
-    if g.get('group') == 'state' or 'insurance' in slug or slug in ('life-health-vs-property-casualty',):
+    if 'insurance' in slug or slug in ('life-health-vs-property-casualty',):
         return 'insurance'
     if 'securit' in slug or slug.startswith(('sie-', 'series-')):
         return 'securities'
@@ -64,10 +64,7 @@ def track_for(g):
     return 'general'
 def credential_key(g):
     """Issue #1130: which of Trevor's credential lines a guide shows (a key in author.json 'credentials'), or None
-    for name only. State guides cover insurance and securities, so they get 'both'; real estate and general guides
-    get none."""
-    if g.get('group') == 'state':
-        return 'both'
+    for name only. Real estate and general guides get none."""
     t = track_for(g)
     return t if t in ('insurance', 'securities') else None
 
