@@ -35,6 +35,12 @@ class PassRates(unittest.TestCase):
                 self.assertRegex(rate, PCT)
                 self.assertTrue(n is None or (isinstance(n, int) and n > 0))
 
+    def test_ptce_count_is_not_tied_to_the_rate(self):
+        # PTCB reports the rate and the number of exams separately and does not link them.
+        g = next(g for g in D['exams'] if g['exam'] == 'ptcb-ptce')
+        self.assertEqual(g['rows'], [['2025 pass rate (CPhT)', '69%', None]])
+        self.assertIn('does not say the pass rate is based on that number', ' '.join(g['notes']))
+
     def test_state_rows_match_their_counts(self):
         bs = D['nclex_by_state']
         for k in ('RN', 'PN'):

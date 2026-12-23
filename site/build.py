@@ -264,7 +264,7 @@ PASS_RATES_PAGE = 'exam-pass-rates.html'  # official pass rates (#1751)
 RETAKE_PAGE = 'exam-retake-rules.html'  # retake rules: insurance by state (#210) and securities (#1052); old insurance URL 301s here
 OLD_RETAKE_URL = '/insurance-exam-retake-rules'
 LICENSED_PAGE = 'get-licensed.html'  # Get licensed hub (#1051): insurance by state and securities registration
-NASAA_PATHS_PAGE = 'series-66-or-63-and-65.html'  # built further down once all three NASAA exams are live (issue #770)
+NASAA_PATHS_PAGE = 'series-66-or-63-and-65.html'  # #1760: no longer built; 301s to the 63/65/66 guide (see _redirects)
 def guide_page(slug):
     """'guides/<slug>.html' when the guides are live and that guide exists, else ''."""
     return f'guides/{slug}.html' if GUIDES_LIVE and os.path.exists(os.path.join(CONTENT, 'guides', slug + '.txt')) else ''
@@ -272,11 +272,11 @@ def guide_page(slug):
 # Comparison guides (issue #852), linked from the exam pages they compare. Keys are securities
 # prefixes or insurance exam slugs.
 COMPARE_GUIDES = [('sie-vs-series-6', 'SIE vs Series 6', {'SIE', 'S6'}),
-                  ('series-65-vs-series-66', 'Series 65 vs Series 66', {'S65', 'S66'}),
                   ('life-health-vs-property-casualty', 'Life and Health vs Property and Casualty', {'life-health', 'property-casualty'}),
                   ('series-57-vs-series-7', 'Series 57 vs Series 7', {'S57', 'S7'}),  # #1345, linked at launch #1346
                   ('sie-vs-series-7', 'SIE vs Series 7', {'SIE', 'S7'}),  # #1748
                   ('series-6-vs-series-7', 'Series 6 vs Series 7', {'S6', 'S7'}),
+                  ('series-24-vs-series-9-and-10', 'Series 24 vs Series 9 and 10', {'S24', 'S9', 'S10', 'S7'}),  # #1219, linked at launch #1698
                   ('series-63-vs-series-65-vs-series-66', 'Series 63 vs 65 vs 66', {'S63', 'S65', 'S66'}),
                   # #1749 (comparison pages batch 2): keys are exam slugs, registry family slugs or 'real-estate'
                   ('real-estate-salesperson-vs-broker', 'Real estate salesperson vs broker', {'real-estate'}),
@@ -1318,16 +1318,19 @@ def field_byline(field_slug, p=''):
 
 
 def exam_shell(p, crumb_items, icon, h1, lede, byline, exam_key, passing, topics, quiz, blocks, rail='', pre_quiz='', ad='test-below',
-               layout='test', empty_rail=False, hero_side=''):
+               layout='test', empty_rail=False, hero_side='', outlines=None, outline_note=''):
     """The shared exam page (templates/exam.html, issues #1132 and #1138): head with the field icon and byline, Your
     progress and Your weak spots (assets/progress.js), the quiz, an ad slot, then the page's own sections and an
-    optional side column. Registry exams and the fields that have moved onto it all build through here."""
+    optional side column. Registry exams and the fields that have moved onto it all build through here.
+    outlines: [{topic key: weight}] for the practice check (#1753), one per exam vendor; without it topics count the same."""
     # empty_rail keeps an empty side column that study-layout.js fills on the page (insurance state pages)
     rail_skip = '<a class="rail-skip" href="#study-shortcuts">Skip to study shortcuts</a>' if rail or empty_rail else ''
     rail = (f'<aside class="study-rail" id="study-shortcuts" tabindex="-1" data-study-rail aria-label="Study shortcuts" hidden>'
             f'<div class="study-rail-inner">{rail}</div></aside>') if rail or empty_rail else ''
     return body_template('exam.html', crumbs=crumbs(p, crumb_items), icon=icon, h1=e(h1), lede=e(lede), byline=byline,
         exam=e(exam_key), passing=e(passing), topics=e(json.dumps(topics, separators=(',', ':'))),
+        outline=e(json.dumps(outlines or [{k: 1 for k in topics}], separators=(',', ':'))),
+        outline_note=f' data-outline-note="{e(outline_note)}"' if outline_note else '',
         pre_quiz=pre_quiz, quiz=quiz, ad=ad, blocks=blocks, rail=rail, rail_skip=rail_skip, layout=layout,
         hero_side=hero_side if rail else '')
 
@@ -1402,7 +1405,7 @@ def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, h
             cards += (f'<div class="xrow"><div class="xrow-main"><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
                       f'<p class="xrow-desc">{e(_short_desc(x["desc"]))}</p><p class="exam-meta">{e(x["sub"])}.</p>{parts}</div>'
                       f'<div class="exam-links">{links}</div>'
-                      f'<a class="btn small" href="{p}{x["page"]}">Practice test</a></div>')
+                      f'<a class="btn small" href="{p}{x["page"]}">Practice test<span class="sr-only"> for the {e(x["name"])}</span></a></div>')  # #1760: descriptive anchor
         if include_soon and compact_soon and f['soon']:
             soon = f'<p class="xsoon"><span class="pill soon">Coming soon</span> {e(', '.join(n for n, _ in f["soon"]))}</p>'
         else: soon = ''
@@ -1456,8 +1459,7 @@ HOME_GUIDES = [
     ('Securities', [('how-to-get-securities-registered', 'How to get registered for securities, step by step'),  # #1058
                     ('which-securities-exam', 'Which securities exam do you need?'),                          # #1059
                     ('sie-vs-series-6', 'SIE vs Series 6'),
-                    ('series-65-vs-series-66', 'Series 65 vs Series 66'),
-                    ('@nasaa', 'Series 66, or Series 63 and 65?'),
+                    ('series-63-vs-series-65-vs-series-66', 'Series 63 vs 65 vs 66'),  # #1760: merged the 65 vs 66 guide and the 66-or-63-and-65 page
                     ('securities-exam-week-before', 'The week before your securities exam')]),             # #1060
 ]
 def _family_by_slug(slug): return next((fam for fam in REGISTRY_FAMILIES if fam['slug'] == slug), None)
@@ -1467,8 +1469,8 @@ def _home_guide_href(sl):
         return _fam_hub(fam) + '#states' if fam and fam['live'] else ''
     if sl == '@states': return LICENSED_PAGE + '#insurance' if GUIDES_LIVE else ''
     if sl == '@retake': return RETAKE_PAGE + '#insurance' if GUIDES_LIVE else ''
-    if sl == '@nasaa':  # built later in this file, only once all three NASAA exams are live (issue #770)
-        return NASAA_PATHS_PAGE if len({d['prefix'] for d in LIVE_SECURITIES} & {'S63', 'S65', 'S66'}) == 3 else ''
+    if sl == '@nasaa':  # #1760: the 63/65/66 comparison guide replaced the separate paths page
+        return guide_page('series-63-vs-series-65-vs-series-66')
     return guide_page(sl)
 def home_guides_block():
     groups = [(g, [(h, t) for sl, t in items for h in [_home_guide_href(sl)] if h][:HOME_GUIDES_PER]) for g, items in HOME_GUIDES]
@@ -1478,7 +1480,7 @@ def home_guides_block():
             'to getting licensed, and what to do after.</p>' +
             ''.join(f'<h3 class="home-guides-h">{e(g)}</h3><ul class="home-guides">' +
                     ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in items) + '</ul>' for g, items in groups) +
-            '<p class="note"><a href="guides/index.html">See all guides</a></p></section>')
+            '<p class="note"><a href="guides/index.html">See all licensing exam guides</a></p></section>')
 
 # ---------------------------------------------------------------- home
 # Issue #612: the home page covers every field (insurance, securities, and fields added later). The hero
@@ -1764,7 +1766,7 @@ def home_guides_list():
     return ('<div class="home-guides-col"><h2>Guides</h2><p class="sub">Plain-English help from picking an exam to getting licensed.</p>'
             '<ul class="hguides">' + ''.join(f'<li><a href="{h}"><span class="hguide-f">{e(g)}</span><span class="hguide-t">{e(t)}</span></a></li>'
                                              for g, h, t in rows) +
-            '</ul><p class="hsec-foot"><a class="hsec-more" href="guides/index.html">See all guides</a></p></div>')
+            '</ul><p class="hsec-foot"><a class="hsec-more" href="guides/index.html">See all licensing exam guides</a></p></div>')
 HOME_FAQS_SHOWN = 6
 _faq_top, _faq_rest = home_faqs[:HOME_FAQS_SHOWN], home_faqs[HOME_FAQS_SHOWN:]
 body = body_template('home.html',
@@ -1961,9 +1963,7 @@ for d in LIVE_SECURITIES:
                    else "Our raw percentage is not the same as FINRA's scaled score.")
     _enroll = ('Check the official enrollment instructions before registering.' if d.get('section_label') == 'section'
                else 'Confirm with your firm before you register.')
-    _path_guide = ((f'<p class="note">Not sure whether to take the Series 66 or the Series 63 and Series 65? <a href="{NASAA_PATHS_PAGE}">Compare the paths</a>.</p>'
-                    if d['prefix'] in ('S63', 'S65', 'S66') and {'S63', 'S65', 'S66'} <= {x['prefix'] for x in LIVE_SECURITIES} else '') +
-                   compare_note(d['prefix']))
+    _path_guide = compare_note(d['prefix'])  # #1760: the 63/65/66 guide covers the old paths page
     _s24 = next((x for x in LIVE_SECURITIES if x['prefix'] == 'S24'), None)
     if d['prefix'] == 'S7' and _s24:  # #1220: the next step for reps moving into supervision
         _path_guide += (f'<p class="note">Moving into supervision? The <a href="{_s24["page"]}">Series 24</a> general securities principal exam '
@@ -1984,7 +1984,9 @@ for d in LIVE_SECURITIES:
     _quiz = (f'<div class="quiz" id="practice" data-quiz data-exam="{d["slug"]}" data-lines="{_nm}" data-securities="{e(json.dumps(spec, separators=(",", ":")))}" '
              f'data-title="Build your {_nm} test"><p class="quiz-loading" role="status">Loading practice test... If it does not open, <a href="">reload this page</a>.</p>'
              '<noscript><p class="note">Turn on JavaScript to take the practice test.</p></noscript></div>')
-    _blocks = (f'<section class="block narrow" id="exam-facts"><h2>The {_nm} exam at a glance</h2><dl class="facts">{securities_facts(d)}</dl>'
+    # #1760 phase 4: an exam with an `intro` in exams.json answers "what is this exam" directly, above the facts table.
+    _blocks = (f'<section class="block narrow" id="exam-facts"><h2>The {_nm} exam at a glance</h2>'
+               + (f'<p class="lead">{e(d["intro"])}</p>' if d.get('intro') else '') + f'<dl class="facts">{securities_facts(d)}</dl>'
                f'<p class="note">Exam facts checked on <time datetime="{vd_iso}">{vd_label}</time> against the <a href="{e(d["source_url"])}" target="_blank" rel="noopener">official exam page</a> '
                f'and <a href="{e(d["outline_url"])}" target="_blank" rel="noopener">content outline</a>. {_enroll}</p>{_path_guide}</section>'
                f'<section class="block narrow" id="sections"><h2>What the exam covers</h2><p class="sub">The exam is split into {len(d["functions"])} {_sd}. '
@@ -2002,36 +2004,14 @@ for d in LIVE_SECURITIES:
         field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'securities')), f"{d['name']} practice test",
         f"{len(d['qs'])} independent practice questions with explanations and sources. Take a full exam weighted like the real one, or a short set to warm up.",
         field_byline('securities'), d['slug'], _pass, _topics, _quiz, _blocks, rail=securities_rail(d),
+        outlines=[{k: v['count'] for k, v in d['functions'].items()}],
         hero_side=hero_side([(d['questions'], 'questions on the exam'), (d['minutes'], 'minutes'), (len(d['qs']), 'practice questions')]))
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
         f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
         f"scores by {d.get('section_label', 'function')} and an explanation for every answer.",
         body, 'exams.html', [crumb_schema(field_crumb('securities') + [(d['page'], d['name'])]), faq_schema(faqs)])
 
-# NASAA paths guide (issue #770): "Series 66 or Series 63 + 65?". Built only once all three NASAA exams are live,
-# so nothing about it exists while they are hidden. Exam numbers come from exams.json.
-_nasaa_live = {d['prefix']: d for d in LIVE_SECURITIES if d['prefix'] in ('S63', 'S65', 'S66')}
-if len(_nasaa_live) == 3:
-    _n63, _n65, _n66 = (_nasaa_live[k] for k in ('S63', 'S65', 'S66'))
-    _s7 = next(d for d in SECURITIES if d['prefix'] == 'S7')
-    _mins = lambda m: f"{m // 60} hours {m % 60} minutes" if m % 60 else f"{m // 60} hours"
-    _also = {'S63': 'No corequisite exam', 'S65': 'No corequisite exam',
-             'S66': 'Series 7 corequisite; valid SIE and Series 7 at registration'}
-    _rows = ''.join(
-        f"<tr><th scope=\"row\">{e(d['name'])}</th><td>{d['questions']}</td><td>{_mins(d['minutes'])}</td>"
-        f"<td>{d['passing_count']} correct</td><td>{e(d['fee'])}</td><td>{e(_also[d['prefix']])}</td></tr>"
-        for d in (_n63, _n65, _n66))
-    _fee = lambda d: int(d['fee'].lstrip('$').replace(',', ''))
-    _vd = min(datetime.date.fromisoformat(d['verified']) for d in (_n63, _n65, _n66))
-    _practice = ''.join(f'<a class="btn ghost" href="{d["page"]}">{e(d["name"])} practice test</a>' for d in (_n63, _n65, _n66))
-    body = content('nasaa_paths.html', crumbs=crumbs('', field_crumb('securities') + [(None, 'Series 66 or Series 63 and 65?')]),
-        table_rows=_rows, verified_label=f"{_vd.strftime('%B')} {_vd.day}, {_vd.year}",
-        combined_questions=_n63['questions'] + _n65['questions'], combined_time=_mins(_n63['minutes'] + _n65['minutes']),
-        combined_fee=f"${_fee(_n63) + _fee(_n65)}", q66=_n66['questions'], t66=_mins(_n66['minutes']), fee66=e(_n66['fee']),
-        practice_links=_practice, s7_url=e(_s7['source_url']))
-    FILES[NASAA_PATHS_PAGE] = page(NASAA_PATHS_PAGE, ttl('Series 66 or Series 63 and 65? How the Exam Paths Compare'),
-        'Series 66, or the Series 63 and 65? Compare scored questions, time, fees, the Series 7 corequisite and what passing does and does not mean.',
-        body, 'exams.html', [crumb_schema(field_crumb('securities') + [(NASAA_PATHS_PAGE, 'Series 66 or Series 63 and 65?')])])
+# NASAA paths page (issue #770) merged into guides/series-63-vs-series-65-vs-series-66 by #1760; the old URL 301s there.
 
 # Securities function pages (issue #437) reuse the topic-page layout with sources shown on every question.
 for d in LIVE_SECURITIES:
@@ -2174,6 +2154,8 @@ if RE_BUILD and RE_NAT:
     # Issue #1138: real estate builds on the shared exam page (templates/exam.html via exam_shell): field icon, byline,
     # Your progress and Your weak spots, then its own sections, unchanged.
     _re_icon = field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'real-estate'))
+    _re_outlines = [{tbl[k][0]: w for k, w in realestate.section_mix(v).items()}
+                    for v, tbl in (('Pearson VUE', realestate.PEARSON), ('PSI', realestate.PSI))]  # practice check (#1753)
     _re_nat_topics = {n: n for tbl in (realestate.PEARSON, realestate.PSI) for (n, _) in tbl.values()}
     _quiz = ('<div class="quiz" id="practice" data-quiz data-re data-exam="real-estate" data-lines="National" '
              f'data-securities="{e(json.dumps(_specs["Pearson VUE"], separators=(",", ":")))}" data-re-specs="{e(json.dumps(_specs, separators=(",", ":")))}" '
@@ -2199,7 +2181,8 @@ if RE_BUILD and RE_NAT:
         'Real estate national practice exam',
         f'{len(RE_NAT)} exam-style questions for the national portion of the entry-level real estate license exam, each with an explanation '
         'and source. Take a full 80-question exam in your vendor\'s section mix, or a short set to warm up.',
-        field_byline('real-estate'), 'real-estate', '', _re_nat_topics, _quiz, _blocks, pre_quiz=_picker)
+        field_byline('real-estate'), 'real-estate', '', _re_nat_topics, _quiz, _blocks, pre_quiz=_picker,
+        outlines=_re_outlines)
     _re_add(RE_TEST, ttl('Free Real Estate National Practice Exam'),
         f'Free real estate national practice exam: {len(RE_NAT)} questions with explanations, full 80-question tests in the Pearson VUE or PSI section mix, and scores by section.',
         body, [(RE_HUB, 'Real Estate'), (RE_TEST, 'National practice exam')], _nat_faqs)
@@ -2282,7 +2265,8 @@ if RE_BUILD and RE_NAT:
         _topics = dict({} if single else _re_nat_topics, **{t: t for t in topics})
         body = exam_shell('../', [(RE_HUB, 'Real Estate'), (None, nm)], _re_icon,
             f'{nm} {lic_l} practice exam', lede, field_byline('real-estate'), f'real-estate-{c.lower()}', _re_pass_pct(d.get('passing', '')),
-            _topics, _quiz, _blocks, ad='state-mid')
+            _topics, _quiz, _blocks, ad='state-mid',
+            outlines=[{t: 1 for t in topics}] if single else [{t: 1 for t in [*o, *topics]} for o in _re_outlines])
         _desc = (f'Free {nm} real estate {lic_l} practice exam: {plural(len(qs), "state law question")}' + ('' if single else ' plus national questions') +
                  ', with answers, explanations and official sources.')
         if len(_desc) > 160: _desc = _desc.replace(', with answers, explanations and official sources.', ', with explanations and official sources.')
@@ -2502,6 +2486,7 @@ for s in STATES:
         f"Free {x['name'].lower()} practice for the {nm} producer exam: {plural(x['n'], 'general question')} plus {plural(s['n'], nm + ' state law question')}, each with an explanation.",
         field_byline('insurance') + dateline + onpage_html, x['slug'], _ps[0] if _ps else '', ins_topics(x['lines']),
         _quiz, _blocks, ad='state-mid', layout='state', empty_rail=True,
+        outline_note=f'{nm} state law questions are not part of the topic numbers.',
         hero_side=hero_side([(x['n'] + s['n'], 'practice questions'), (f'{_ps[0]:g}%' if _ps and isinstance(_ps[0], (int, float)) else None, 'to pass')]))
     title = ttl(f"{nm} {x['name']} Practice Exam")
     desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {plural(x['n'] + s['n'], 'question')} including {plural(s['n'], nm + ' state law question')} with explanations and sources."
@@ -2903,7 +2888,8 @@ def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, s
                       (len(x['qs']) + (len(x['states'][state]) if state else 0), 'practice questions')])
     body = exam_shell(p, crumb_items, field_icon(f['icon']), h1, lede,
         _reg_byline(f) + (f'<p class="note">Not testing in {e(STATE_NAMES[state])}? <a href="{p}{x["page"]}#states">Change state</a></p>' if state else ''),
-        exam_key, spec['passing_score'], topics, quiz, blocks, rail=_reg_study(x, p)[1] + _reg_rail(x, f, p), hero_side=side)
+        exam_key, spec['passing_score'], topics, quiz, blocks,
+        outlines=None if state or x.get('state_facts') else [{k: v['count'] for k, v in x['functions'].items()}], rail=_reg_study(x, p)[1] + _reg_rail(x, f, p), hero_side=side)
     hide = not x['live']
     FILES[path] = page(path, title, desc, body, 'exams.html', [crumb_schema(crumb_items[:-1] + [(path, crumb_items[-1][1])]), faq_schema(faqs)], noindex=hide)
     REG_PAGES.add(path)
@@ -3030,7 +3016,8 @@ def _ngn_page(x, f):
             "and topic quizzes, scored with the same partial-credit rules as the real exam.")
     side = hero_side([(fa['max_questions'], 'items at most'), (n_items + 6 * n_cases, 'practice items')])
     body = exam_shell('', crumb, field_icon(f['icon']), f"{x['name']} practice test", lede, _reg_byline(f), x['slug'], '',
-                      {c: s['name'] for c, s in x['sections'].items()}, quiz, blocks, rail=study_rail + _reg_rail(x, f, ''),
+                      {c: s['name'] for c, s in x['sections'].items()}, quiz, blocks,
+                      outlines=[{c: s['count'] for c, s in x['sections'].items()}], rail=study_rail + _reg_rail(x, f, ''),
                       hero_side=side)
     NGN_DATA_FILES[f"ngn-{x['slug']}.js"] = _ngn_data_js(x)  # written to assets/ with the other NGN scripts
     hide = not x['live']
@@ -3240,7 +3227,7 @@ def field_guides(f, p=''):
     return (f'<section class="block field-guides" id="guides"><h2>{e(f["name"])} guides</h2>'
             '<p class="sub">Plain-English help for this field, from picking an exam to getting licensed.</p><ul class="home-guides">' +
             ''.join(f'<li><a href="{p}{g["page"]}">{e(g.get("short") or g["h1"])}</a></li>' for g in gl[:FIELD_GUIDES_MAX]) +
-            f'</ul><p class="note"><a href="{p}guides/index.html">See all guides</a></p></section>')
+            f'</ul><p class="note"><a href="{p}guides/index.html">See all licensing exam guides</a></p></section>')
 FIELD_GUIDES_MAX = 8
 def field_picker(f):
     """Quick-start picker (pick an exam, then a state) for a field whose exams all have state routes."""
@@ -3300,7 +3287,8 @@ for _f in FIELDS + PREVIEW_FIELDS:
         exam_cards=exam_cards('', only=_f['slug'], heading=False, fields=[_f]), picker=field_picker(_f), states=field_states(_f), guides=field_guides(_f))
     _noun = _h1[len(_f['name']) + 1:] if _h1.startswith(_f['name'] + ' ') else 'license practice exams'
     FILES[_pg] = page(_pg, ttl(f"Free {_f['name']} {_noun.title()}"),
-        (lambda d: d if len(d) <= DESC_MAX else f"Free {_f['name']} {_noun} with explanations and sources.")(
+        (lambda d: d if len(d) <= DESC_MAX else (lambda f: f if len(f) >= 70 else f[:-1] + ", plus flashcards and cheat sheets for each exam.")(
+            f"Free {_f['name']} {_noun} with explanations and sources."))(
             f"Free {_f['name']} {_noun}: {_names}, with explanations and sources."),
         _body, 'exams.html', [crumb_schema([(_pg, _f['name'])])], noindex=_pv)
     if _pv: HIDDEN_PAGES.add(_pg)
@@ -3894,7 +3882,7 @@ def _pr_sections():
             '<li><b>First try or not.</b> Repeat takers pass far less often than first-time takers, on both exams.</li>'
             '<li><b>Where you trained.</b> Candidates educated outside the U.S. pass less often the first time.</li>'
             f'<li><b>Degree type matters less.</b> First-time NCLEX-RN rates by degree in 2025: {deg}.</li>'
-            '<li><b>Your state.</b> Rates by the state of the nursing program are in the next table.</li></ul>'
+            '<li><b>Your state.</b> Rates by state or territory, as NCSBN lists them, are in the next table.</li></ul>'
             f'<p>Practice under the same rules: {prac}.</p>'
             + _pr_src(nf['pass_rates_url'], nf['pass_rates_source'], bs['verified']) + '</section>')
         states = sorted(set(bs['RN']) | set(bs['PN']))
@@ -3910,8 +3898,8 @@ def _pr_sections():
         jump.append(('nclex-states', 'NCLEX by state'))
         out.append(
             '<section class="block" id="nclex-states"><h2>NCLEX pass rates by state</h2>'
-            '<p class="sub">First-time candidates educated in the U.S., grouped by the state or territory where their nursing program is. '
-            'Where you take the test or get licensed does not change the row. Small programs swing from year to year, so read a rate next to its number of takers.</p>'
+            '<p class="sub">First-time candidates educated in the U.S., by jurisdiction (state or territory) as NCSBN lists them. '
+            'Small programs swing from year to year, so read a rate next to its number of takers.</p>'
             f'<table class="rtable prt prtable"><caption>First-time NCLEX pass rates by state, {e(bs["period"])}.</caption>'
             f'<thead><tr><th scope="col">State or territory</th>{th}</tr></thead><tbody>{rows}{tot}</tbody></table>'
             + _pr_src(bs['url'], bs['source'], bs['verified']) + '</section>')
@@ -3921,12 +3909,13 @@ def _pr_sections():
         if not x: continue
         aid, h2 = names.get(g['exam'], (g['exam'], f'{x["name"]} pass rate'))
         jump.append((aid, x['name']))
+        counts = any(n for _, _, n in g['rows'])  # the count column shows only when the publisher ties a count to the rate
         rows = ''.join(f'<tr><th scope="row">{e(lab)}</th><td data-label="Pass rate">{e(rate)}</td>'
-                       f'<td data-label="Takers">{f"{n:,}" if n else "Not published"}</td></tr>' for lab, rate, n in g['rows'])
+                       + (f'<td data-label="Takers">{f"{n:,}" if n else "Not published"}</td>' if counts else '') + '</tr>' for lab, rate, n in g['rows'])
         out.append(
             f'<section class="block" id="{aid}"><h2>{e(h2)}</h2>'
             f'<table class="rtable prt"><caption>Published by {e(g["publisher"])}, {e(g["period"])}.</caption>'
-            f'<thead><tr><th scope="col">Candidates</th><th scope="col">Pass rate</th><th scope="col">Exams taken</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<thead><tr><th scope="col">Candidates</th><th scope="col">Pass rate</th>' + ('<th scope="col">Exams taken</th>' if counts else '') + f'</tr></thead><tbody>{rows}</tbody></table>'
             + ''.join(f'<p>{e(t)}</p>' for t in g.get('notes', []))
             + f'<p><a href="{x["page"]}">Take the free {e(x["name"])} practice test</a>.</p>'
             + _pr_src(g['url'], g['source'], g['verified']) + '</section>')
@@ -3968,12 +3957,10 @@ _lic_sec_guides = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in
     [(guide_page('how-to-get-securities-registered'), 'How to get registered for securities, step by step'),  # #1058
      (guide_page('which-securities-exam'), 'Which securities exam do you need?'),                          # #1059
      (guide_page('sie-vs-series-6'), 'SIE vs Series 6'),
-     (guide_page('series-65-vs-series-66'), 'Series 65 vs Series 66'),
      (guide_page('sie-vs-series-7'), 'SIE vs Series 7'),
      (guide_page('series-6-vs-series-7'), 'Series 6 vs Series 7'),
      (guide_page('series-63-vs-series-65-vs-series-66'), 'Series 63 vs 65 vs 66'),
      (guide_page('series-24-vs-series-9-and-10'), 'Series 24 vs Series 9 and 10'),  # #1219, linked from the list in #1749
-     (NASAA_PATHS_PAGE if len({d['prefix'] for d in LIVE_SECURITIES} & {'S63', 'S65', 'S66'}) == 3 else '', 'Series 66, or Series 63 and 65?'),
      (RETAKE_PAGE + '#securities', 'FINRA and NASAA retake rules')] if h)
 lbody = body_template('get_licensed.html', crumbs=crumbs('', [(None, 'Get licensed')]),
     states=''.join(f'<li><a href="{g["page"]}">{e(g["mark"])}</a></li>' for g in _lic_states),
@@ -4415,7 +4402,9 @@ print(f'sitemap.xml: {len(core_urls)} core URLs; sitemap-all.xml: {len(urls)} (l
       + ', '.join(f'{n} {k}' for k, n in _deferred.items()) + ')')
 open(os.path.join(DIST, '_routes.json'), 'w').write('{"version": 1, "include": ["/api/*"], "exclude": []}\n')
 open(os.path.join(DIST, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
-open(os.path.join(DIST, '_redirects'), 'w').write(f'{OLD_RETAKE_URL} /{RETAKE_PAGE[:-5]} 301\n{OLD_RETAKE_URL}.html /{RETAKE_PAGE[:-5]} 301\n')  # #1052: old insurance-only URL (guide PDFs link it)
+open(os.path.join(DIST, '_redirects'), 'w').write(f'{OLD_RETAKE_URL} /{RETAKE_PAGE[:-5]} 301\n{OLD_RETAKE_URL}.html /{RETAKE_PAGE[:-5]} 301\n'
+    + ''.join(f'{o} /guides/series-63-vs-series-65-vs-series-66 301\n' for o in ('/series-66-or-63-and-65', '/series-66-or-63-and-65.html',  # #1760
+                                                     '/guides/series-65-vs-series-66', '/guides/series-65-vs-series-66.html')))  # #1052: old insurance-only URL (guide PDFs link it)
 open(os.path.join(DIST, 'ads.txt'), 'w').write(f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
 # IndexNow (#1742): Bing, Yandex and the other IndexNow engines fetch this file to confirm the key
 # that scripts/indexnow.py submits with. The key is public by design (it only proves site ownership).

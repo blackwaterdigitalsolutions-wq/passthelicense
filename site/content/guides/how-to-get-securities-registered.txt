@@ -10,7 +10,7 @@ quick: Pass the SIE on your own, get hired by a FINRA member firm that will spon
 cover: steps
 short: How securities registration works
 next: securities-exam-week-before
-related: which-securities-exam, sie-vs-series-6, series-65-vs-series-66
+related: which-securities-exam, sie-vs-series-6, series-63-vs-series-65-vs-series-66
 ---
 Securities registration works differently from insurance. With insurance, you apply to your state yourself. With securities, most of the path runs through a firm. You can start on your own, but at some point a FINRA member firm has to sponsor you and file for you. Here is the whole path, in order.
 
@@ -64,7 +64,7 @@ The Series 63, 65 and 66 are NASAA exams, administered by FINRA. They cover stat
 - **Series 65:** for investment adviser representatives. It stands on its own.
 - **Series 66:** covers both roles in one exam, but the Series 7 is a corequisite.
 
-NASAA says you do not need a firm to enroll for these. Most states follow a two-year rule: after you pass, you have two years to get registered before the result expires. Our guide [Series 65 vs Series 66](/guides/series-65-vs-series-66) compares the two adviser paths.
+NASAA says you do not need a firm to enroll for these. Most states follow a two-year rule: after you pass, you have two years to get registered before the result expires. Our guide [Series 63 vs 65 vs 66](/guides/series-63-vs-series-65-vs-series-66) compares the adviser paths.
 
 ::: rail quote
 The Series 66 was the hardest exam I took, and the law sections were the difficult part.

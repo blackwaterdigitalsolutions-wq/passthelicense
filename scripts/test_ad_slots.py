@@ -28,7 +28,6 @@ EXPECT = {
     'glossary/life-health.html': ['glossary-mid', 'page-mid-1', 'page-mid-2', 'page-mid-3', 'page-mid-4', 'page-mid-5', 'page-mid-6', 'glossary-end'],
     'get-licensed.html': ['licensed-mid', 'page-end'],
     'exam-retake-rules.html': ['page-top', 'retake-mid', 'page-end'],
-    'series-66-or-63-and-65.html': ['page-top', 'nasaa-paths-mid'],
     'real-estate.html': ['page-top', 're-hub-mid', 'page-end'],
     'guides/insurance-exam-week-before.html': ['guide-top', 'guide-mid', 'guide-mid-2', 'guide-end'],
     'states/texas-life-and-health-practice-exam.html': ['state-mid', 'page-mid-1', 'page-mid-2', 'page-mid-3', 'page-mid-4', 'state-below', 'page-end'],

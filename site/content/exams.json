@@ -255,7 +255,8 @@
      "source": "FINRA SIE exam page",
      "url": "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam"
     }
-   ]
+   ],
+   "intro": "The Securities Industry Essentials (SIE) exam is FINRA's entry-level test of basic securities knowledge: how capital markets work, products and their risks, trading and customer accounts, and the regulators. Anyone 18 or older can take it, and no firm has to sponsor you. To register as a representative you pair it with a qualification exam such as the Series 6 or Series 7."
   },
   {
    "slug": "series-7",
@@ -342,7 +343,8 @@
     "Corporate stocks and bonds, government securities and options",
     "Investment company products, variable contracts and direct participation programs",
     "Municipal securities sales to and purchases from customers; new representatives need Series 52 for municipal underwriting activities"
-   ]
+   ],
+   "intro": "The Series 7 is FINRA's General Securities Representative exam. Passing it, along with the SIE, qualifies a registered representative to solicit, buy and sell all securities products, from stocks and bonds to mutual funds, options and municipal securities. A FINRA member firm must sponsor you to sit for it, and FINRA lists the SIE as its corequisite."
   },
   {
    "slug": "series-63",
@@ -677,8 +679,8 @@
    "minutes": 90,
    "unscored": 5,
    "fee": "$175",
-   "flashcards_live": false,
-   "live": false,
+   "flashcards_live": true,
+   "live": true,
    "passing_score": 70,
    "corequisite": "SIE and Series 7",
    "verified": "2026-12-14",
@@ -762,8 +764,8 @@
    "minutes": 240,
    "unscored": 10,
    "fee": "$235",
-   "flashcards_live": false,
-   "live": false,
+   "flashcards_live": true,
+   "live": true,
    "passing_score": 70,
    "corequisite": "SIE and Series 7",
    "verified": "2026-12-14",

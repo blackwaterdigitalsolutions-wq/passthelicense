@@ -75,8 +75,8 @@ class Series910(unittest.TestCase):
                 self.assertIn(prefix, banks.SEC_CARD_EXAMS)
                 self.assertEqual(set(outlines[prefix]['sections']), set(d['functions']))
                 # Setup ships hidden; launch #1698 turns both flags on together for both exams.
-                self.assertFalse(d['live'])
-                self.assertFalse(d['flashcards_live'])
+                self.assertTrue(d['live'])  # launched #1698
+                self.assertTrue(d['flashcards_live'])
 
     def test_file_prefixes_do_not_collide(self):
         self.assertEqual(banks.exam_for_file('S9_Batch_3.csv'), 'S9')
