@@ -59,7 +59,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       assert.deepEqual(st,order.filter(x=>st.includes(x)),label+': timeline in order inside the field');
       assert.equal(await sec.locator('.field-icon').count(),1,label+': field icon heading');
     }
-    assert.equal(await page.locator('.gf-main #field-insurance #stage-states').count(),wantStates?1:0,label+': by-state list sits under insurance');
+    assert.equal(await page.locator('.gf-main #field-insurance #stage-states').count(),1,label+': by-state list sits under insurance');
     // the rail: four path stops that link to guides, the author, and two working tools
     const stops=page.locator('.gf-path:not([hidden]) li');
     assert.equal(await stops.count(),4,label+': exam path stops');
