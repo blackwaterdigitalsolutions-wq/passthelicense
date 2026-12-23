@@ -519,6 +519,8 @@ table.brk .n{text-align:right;white-space:nowrap}
   .rtable tbody th,.rtable td{display:block;padding:2px 0;border:0}
   .rtable tbody th{font-size:17px}
   .rtable .rprac::before{content:attr(data-label) ": ";color:var(--muted);font-size:13px;font-weight:400}
+  .prt td::before{content:attr(data-label) ": ";color:var(--muted);font-size:13px}
+  .prtable td{display:inline-block;width:49%}
 }
 .bar{height:6px;border-radius:99px;background:var(--wash);overflow:hidden;margin-top:5px}
 .bar i{display:block;height:100%}
