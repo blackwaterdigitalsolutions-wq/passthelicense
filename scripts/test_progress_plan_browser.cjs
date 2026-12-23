@@ -84,6 +84,44 @@ const mk = (o = {}) => Object.assign({v: 1, exam: 'sie', date: inDays(20), start
   assert.match(msg, /not loaded/);
   assert.equal(await stored(c), null);
 
+  // Hours a study day (#1752) travel with the plan; a value outside 1 to 6 is dropped.
+  const h = await open();
+  await load(h, fileWith(mk({hours: 4})));
+  assert.equal((await stored(h)).hours, 4);
+  await h.evaluate(() => localStorage.clear());
+  await load(h, fileWith(mk({hours: 40})));
+  assert.equal('hours' in (await stored(h)), false);
+
+  // Topic counts (#1132, #1753): enough on their own to save, carried to the new device, never doubled.
+  const t = await open();
+  const topics = pg => pg.evaluate(() => JSON.parse(localStorage.getItem('ptl-topics') || 'null'));
+  const counts = {'series-7': {F1: [8, 12], F3: [30, 40]}, 'life-health': {'General Concepts': [5, 10]}};
+  await t.evaluate(x => localStorage.setItem('ptl-topics', JSON.stringify(x)), counts);
+  await t.reload();
+  assert.match(await t.locator('[data-pt-count]').innerText(), /answer counts for 3 topics/);
+  const [tdl] = await Promise.all([t.waitForEvent('download'), t.click('[data-pt-save]')]);
+  const tfile = JSON.parse(require('node:fs').readFileSync(await tdl.path(), 'utf8'));
+  assert.deepEqual(tfile.topics, counts);
+  await open();
+  assert.match(await load(t, tfile), /Loaded\. Added .*answer counts for 3 topics/);
+  assert.deepEqual(await topics(t), counts);
+  assert.match(await load(t, tfile), /already had everything/);
+  assert.deepEqual(await topics(t), counts);
+  // Both devices have the topic: the one with more answers is kept, other topics are left alone.
+  await t.evaluate(() => localStorage.setItem('ptl-topics', JSON.stringify({'series-7': {F1: [20, 25], F3: [1, 2], F4: [3, 3]}})));
+  assert.match(await load(t, tfile), /answer counts for 2 topics/);
+  assert.deepEqual(await topics(t), {'series-7': {F1: [20, 25], F3: [30, 40], F4: [3, 3]}, 'life-health': {'General Concepts': [5, 10]}});
+  // The practice check on the exam page picks them up.
+  await t.goto(origin + '/series-7-practice-test.html');
+  await t.locator('.prog-check').waitFor();
+  // Damaged counts, and files saved before topic counts were included, change nothing.
+  await open();
+  for (const bad of [undefined, null, [], 'x', {'series-7': [1, 2]}, {'A B': {F1: [1, 2]}}, {'series-7': {F1: [5, 2], F2: [1.5, 3], F3: ['1', 2], F4: [0, 0], F5: [1, 99999]}}])
+    assert.match(await load(t, Object.assign(fileWith(null), {topics: bad})), /already had everything/);
+  await load(t, JSON.parse(JSON.stringify(fileWith(null)).replace('"plan":null', '"plan":null,"topics":{"__proto__":{"x":[1,2]},"sie":{"__proto__":[1,2],"F1":[1,2]}}')));
+  assert.deepEqual(await topics(t), {sie: {F1: [1, 2]}});
+  assert.equal(await t.evaluate(() => ({}).x), undefined);
+
   // Damaged or hostile plans are dropped without touching anything else.
   const bad = [mk({exam: 'javascript:alert(1)'}), mk({exam: 'A B'}), mk({days: 99}), mk({days: '7'}), mk({date: 'soon'}), mk({start: '2026-02-30'}), mk({v: 2}),
     'nope', 5, [], {}];
