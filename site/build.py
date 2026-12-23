@@ -1317,16 +1317,19 @@ def field_byline(field_slug, p=''):
 
 
 def exam_shell(p, crumb_items, icon, h1, lede, byline, exam_key, passing, topics, quiz, blocks, rail='', pre_quiz='', ad='test-below',
-               layout='test', empty_rail=False, hero_side=''):
+               layout='test', empty_rail=False, hero_side='', outlines=None, outline_note=''):
     """The shared exam page (templates/exam.html, issues #1132 and #1138): head with the field icon and byline, Your
     progress and Your weak spots (assets/progress.js), the quiz, an ad slot, then the page's own sections and an
-    optional side column. Registry exams and the fields that have moved onto it all build through here."""
+    optional side column. Registry exams and the fields that have moved onto it all build through here.
+    outlines: [{topic key: weight}] for the practice check (#1753), one per exam vendor; without it topics count the same."""
     # empty_rail keeps an empty side column that study-layout.js fills on the page (insurance state pages)
     rail_skip = '<a class="rail-skip" href="#study-shortcuts">Skip to study shortcuts</a>' if rail or empty_rail else ''
     rail = (f'<aside class="study-rail" id="study-shortcuts" tabindex="-1" data-study-rail aria-label="Study shortcuts" hidden>'
             f'<div class="study-rail-inner">{rail}</div></aside>') if rail or empty_rail else ''
     return body_template('exam.html', crumbs=crumbs(p, crumb_items), icon=icon, h1=e(h1), lede=e(lede), byline=byline,
         exam=e(exam_key), passing=e(passing), topics=e(json.dumps(topics, separators=(',', ':'))),
+        outline=e(json.dumps(outlines or [{k: 1 for k in topics}], separators=(',', ':'))),
+        outline_note=f' data-outline-note="{e(outline_note)}"' if outline_note else '',
         pre_quiz=pre_quiz, quiz=quiz, ad=ad, blocks=blocks, rail=rail, rail_skip=rail_skip, layout=layout,
         hero_side=hero_side if rail else '')
 
@@ -2000,6 +2003,7 @@ for d in LIVE_SECURITIES:
         field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'securities')), f"{d['name']} practice test",
         f"{len(d['qs'])} independent practice questions with explanations and sources. Take a full exam weighted like the real one, or a short set to warm up.",
         field_byline('securities'), d['slug'], _pass, _topics, _quiz, _blocks, rail=securities_rail(d),
+        outlines=[{k: v['count'] for k, v in d['functions'].items()}],
         hero_side=hero_side([(d['questions'], 'questions on the exam'), (d['minutes'], 'minutes'), (len(d['qs']), 'practice questions')]))
     FILES[d['page']] = page(d['page'], ttl(f"Free {d['name']} Practice Test"),
         f"Free {d['name']} practice test: full {d['questions']}-question exams weighted like the real one, a {d['minutes']}-minute timer, "
@@ -2149,6 +2153,8 @@ if RE_BUILD and RE_NAT:
     # Issue #1138: real estate builds on the shared exam page (templates/exam.html via exam_shell): field icon, byline,
     # Your progress and Your weak spots, then its own sections, unchanged.
     _re_icon = field_icon(next(f['icon'] for f in REGISTRY_FIELDS if f['slug'] == 'real-estate'))
+    _re_outlines = [{tbl[k][0]: w for k, w in realestate.section_mix(v).items()}
+                    for v, tbl in (('Pearson VUE', realestate.PEARSON), ('PSI', realestate.PSI))]  # practice check (#1753)
     _re_nat_topics = {n: n for tbl in (realestate.PEARSON, realestate.PSI) for (n, _) in tbl.values()}
     _quiz = ('<div class="quiz" id="practice" data-quiz data-re data-exam="real-estate" data-lines="National" '
              f'data-securities="{e(json.dumps(_specs["Pearson VUE"], separators=(",", ":")))}" data-re-specs="{e(json.dumps(_specs, separators=(",", ":")))}" '
@@ -2174,7 +2180,8 @@ if RE_BUILD and RE_NAT:
         'Real estate national practice exam',
         f'{len(RE_NAT)} exam-style questions for the national portion of the entry-level real estate license exam, each with an explanation '
         'and source. Take a full 80-question exam in your vendor\'s section mix, or a short set to warm up.',
-        field_byline('real-estate'), 'real-estate', '', _re_nat_topics, _quiz, _blocks, pre_quiz=_picker)
+        field_byline('real-estate'), 'real-estate', '', _re_nat_topics, _quiz, _blocks, pre_quiz=_picker,
+        outlines=_re_outlines)
     _re_add(RE_TEST, ttl('Free Real Estate National Practice Exam'),
         f'Free real estate national practice exam: {len(RE_NAT)} questions with explanations, full 80-question tests in the Pearson VUE or PSI section mix, and scores by section.',
         body, [(RE_HUB, 'Real Estate'), (RE_TEST, 'National practice exam')], _nat_faqs)
@@ -2257,7 +2264,8 @@ if RE_BUILD and RE_NAT:
         _topics = dict({} if single else _re_nat_topics, **{t: t for t in topics})
         body = exam_shell('../', [(RE_HUB, 'Real Estate'), (None, nm)], _re_icon,
             f'{nm} {lic_l} practice exam', lede, field_byline('real-estate'), f'real-estate-{c.lower()}', _re_pass_pct(d.get('passing', '')),
-            _topics, _quiz, _blocks, ad='state-mid')
+            _topics, _quiz, _blocks, ad='state-mid',
+            outlines=[{t: 1 for t in topics}] if single else [{t: 1 for t in [*o, *topics]} for o in _re_outlines])
         _desc = (f'Free {nm} real estate {lic_l} practice exam: {plural(len(qs), "state law question")}' + ('' if single else ' plus national questions') +
                  ', with answers, explanations and official sources.')
         if len(_desc) > 160: _desc = _desc.replace(', with answers, explanations and official sources.', ', with explanations and official sources.')
@@ -2477,6 +2485,7 @@ for s in STATES:
         f"Free {x['name'].lower()} practice for the {nm} producer exam: {plural(x['n'], 'general question')} plus {plural(s['n'], nm + ' state law question')}, each with an explanation.",
         field_byline('insurance') + dateline + onpage_html, x['slug'], _ps[0] if _ps else '', ins_topics(x['lines']),
         _quiz, _blocks, ad='state-mid', layout='state', empty_rail=True,
+        outline_note=f'{nm} state law questions are not part of the topic numbers.',
         hero_side=hero_side([(x['n'] + s['n'], 'practice questions'), (f'{_ps[0]:g}%' if _ps and isinstance(_ps[0], (int, float)) else None, 'to pass')]))
     title = ttl(f"{nm} {x['name']} Practice Exam")
     desc = f"Free {nm} {x['name'].lower()} insurance practice exam. {plural(x['n'] + s['n'], 'question')} including {plural(s['n'], nm + ' state law question')} with explanations and sources."
@@ -2878,7 +2887,8 @@ def _reg_page(x, f, path, h1, lede, crumb_items, exam_key, files, lines, spec, s
                       (len(x['qs']) + (len(x['states'][state]) if state else 0), 'practice questions')])
     body = exam_shell(p, crumb_items, field_icon(f['icon']), h1, lede,
         _reg_byline(f) + (f'<p class="note">Not testing in {e(STATE_NAMES[state])}? <a href="{p}{x["page"]}#states">Change state</a></p>' if state else ''),
-        exam_key, spec['passing_score'], topics, quiz, blocks, rail=_reg_study(x, p)[1] + _reg_rail(x, f, p), hero_side=side)
+        exam_key, spec['passing_score'], topics, quiz, blocks,
+        outlines=None if state or x.get('state_facts') else [{k: v['count'] for k, v in x['functions'].items()}], rail=_reg_study(x, p)[1] + _reg_rail(x, f, p), hero_side=side)
     hide = not x['live']
     FILES[path] = page(path, title, desc, body, 'exams.html', [crumb_schema(crumb_items[:-1] + [(path, crumb_items[-1][1])]), faq_schema(faqs)], noindex=hide)
     REG_PAGES.add(path)
@@ -3005,7 +3015,8 @@ def _ngn_page(x, f):
             "and topic quizzes, scored with the same partial-credit rules as the real exam.")
     side = hero_side([(fa['max_questions'], 'items at most'), (n_items + 6 * n_cases, 'practice items')])
     body = exam_shell('', crumb, field_icon(f['icon']), f"{x['name']} practice test", lede, _reg_byline(f), x['slug'], '',
-                      {c: s['name'] for c, s in x['sections'].items()}, quiz, blocks, rail=study_rail + _reg_rail(x, f, ''),
+                      {c: s['name'] for c, s in x['sections'].items()}, quiz, blocks,
+                      outlines=[{c: s['count'] for c, s in x['sections'].items()}], rail=study_rail + _reg_rail(x, f, ''),
                       hero_side=side)
     NGN_DATA_FILES[f"ngn-{x['slug']}.js"] = _ngn_data_js(x)  # written to assets/ with the other NGN scripts
     hide = not x['live']
