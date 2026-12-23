@@ -1845,6 +1845,50 @@ def ins_topics(lines):
     return {q['sec']: q['sec'] for q in GEN if q['line'] in lines and q.get('sec')}
 
 
+# Issue #1760 phase 3: the life, health, property and casualty pages repeated the combined page almost word for word.
+# Each now has its own intro, exam facts by state (from the sourced state facts) and questions.
+SINGLE_LINE = load_json('single_line_tests.json')
+SINGLE_NOUN = {'Life': 'life', 'Health': 'health', 'Property': 'property', 'Casualty': 'casualty'}
+
+def single_line_parts(x, line, tops):
+    """(lede, blocks before the topic list, blocks after it, faqs) for one single-line insurance test."""
+    d, noun, lp = SINGLE_LINE[line], SINGLE_NOUN[line], x['lp']
+    cnt = {t['sec']: t['n'] for t in tops}
+    big = max(tops, key=lambda t: t['n'])
+    states = {c: v for c, v in d['states'].items() if (x['slug'], c) in FACTS}
+    fk = dict(n=lp[line]['n'], top=big['sec'], topn=big['n'], k=len(states),
+              annuities=cnt.get('Annuities', 0), medicare=cnt.get('Medicare, Medicaid, and LTC', 0),
+              homeowners=cnt.get('Homeowners Policies', 0), endorse=cnt.get('Homeowners Endorsements', 0),
+              auto=sum(cnt.get(s, 0) for s in ('Personal Auto Policy', 'Auto Physical Damage', 'Commercial Auto', 'Uninsured Motorists')))
+    faqs = [(f['q'], f['a'].format(**fk)) for f in d['faqs']]
+    other = next(l for l in x['lines'] if l != line)
+    before = (f'<section class="block narrow prose" id="who-for"><h2>Who this {noun} test is for</h2><p>{e(d["lead"].format(**fk))}</p>'
+              f'<p>Need the other half? Take the <a href="{lp[other]["page"]}">{e(SINGLE_NOUN[other])} practice test</a>, or the '
+              f'<a href="{x["page"]}">combined {e(x["name"].lower())} test</a>.</p></section>')
+    page_of = {s['code']: s for s in STATES if s['exam'] is x}
+    rows = ''
+    for c in sorted(states, key=lambda c: STATE_NAMES[c]):
+        q, t = states[c]
+        srcs = {}  # the fact each column comes from; a few states give questions and time in two facts
+        for col in filter(None, (q, t)):
+            nums = set(re.findall(r'\d+(?:\.\d+)?', col))
+            f = next((f for f in FACTS[(x['slug'], c)]['facts'] if f['label'] in ('Exam length', 'Exam format', 'Questions', 'Passing score')
+                      and nums <= set(re.findall(r'\d+(?:\.\d+)?', f['value']))), None)
+            if not f:
+                raise SystemExit(f'single_line_tests.json {line} {c}: "{col}" is not in the state facts')
+            srcs[f['url']] = f['source']
+        name = f'<a href="{page_of[c]["page"]}">{e(STATE_NAMES[c])}</a>' if c in page_of else e(STATE_NAMES[c])
+        rows += (f'<tr><th scope="row">{name}</th><td data-label="Questions">{e(q or "Not listed")}</td><td data-label="Time">{e(t or "Not listed")}</td>'
+                 f'<td data-label="Source">' + '; '.join(f'<a href="{e(u)}" target="_blank" rel="nofollow noopener">{e(n)}</a>' for u, n in srcs.items()) + '</td></tr>')
+    after = (f'<section class="block" id="exam-length"><h2>How long the {noun} exam is when you take it alone</h2>'
+             f'<p class="sub">{len(states)} states whose official exam pages or handbooks give {noun}-only details. A state that is not listed may still offer '
+             f'a {noun}-only exam: we list only what we could confirm.</p>'
+             f'<table class="rtable prt"><caption>{e(line)}-only producer exam by state.</caption><thead><tr><th scope="col">State</th><th scope="col">Questions</th>'
+             f'<th scope="col">Time</th><th scope="col">Source</th></tr></thead><tbody>{rows}</tbody></table>'
+             '<p class="note">Most exams also add a few unscored questions. Passing scores and fees are on each state page. Confirm with your exam provider before you book.</p></section>')
+    return d['lede'].format(**fk), before, after, faqs
+
+
 def test_page(fname, x, lines, label, h1, title, desc, intro):
     tops = [t for t in TOPICS if t['line'] in lines]
     link = lambda t: f'<a href="topics/{t["slug"]}.html">{e(t["sec"])}<span>{plural(t["n"], "question")}</span></a>'
@@ -1856,7 +1900,9 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
 
     states_block = (f'''<section class="block"><h2>Practice for your state</h2><p class="sub">State pages mix these questions with that state's insurance laws.</p>{state_quick('', x)}</section>''' if x['states'] else
                     f'''<section class="block"><h2>State law</h2>{state_soon('', x)}</section>''')
-    base_faqs = test_faqs(x)
+    base_faqs, _before, _after = test_faqs(x), '', ''
+    if len(lines) == 1 and lines[0] in x['lp']:
+        intro, _before, _after, base_faqs = single_line_parts(x, lines[0], tops)
     fc = _fc_page(x['slug'])  # flashcards from the exam page itself, like the securities hubs
     # #1643: link the exam's own glossary (glossary/<deck slug>), not only the glossary index
     _gl = f"glossary/{fc[len('flashcards/'):]}" if fc else ''
@@ -1879,9 +1925,9 @@ def test_page(fname, x, lines, label, h1, title, desc, intro):
              f'{pace_attr(x)}{pass_map_attr(x)} data-title="Build your {e(label.lower())} test"><p class="quiz-loading" role="status">Loading practice test... '
              'If it does not open, <a href="">reload this page</a>.</p><noscript><p class="note">Turn on JavaScript to take the practice test, or scroll '
              'down to study the questions.</p></noscript></div>')
-    _blocks = (states_block + '<section class="block"><h2>Study one topic at a time</h2><p class="sub">Each topic page has every question with its '
-               f'answer, plus a quiz for just that section.</p>{tlinks}{fc_note}{compare_note(x["slug"])}</section>'
-               f'<section class="block narrow"><h2>About this practice test</h2>{faq_html(base_faqs)}</section>')
+    _blocks = (_before + states_block + '<section class="block"><h2>Study one topic at a time</h2><p class="sub">Each topic page has every question with its '
+               f'answer, plus a quiz for just that section.</p>{tlinks}{fc_note}{compare_note(x["slug"])}</section>' + _after +
+               f'<section class="block narrow"><h2>{"About this practice test" if not _before else e(lines[0]) + " exam questions"}</h2>{faq_html(base_faqs)}</section>')
     body = exam_shell('', field_crumb('insurance') + [(None, label)], INS_ICON, h1, intro, field_byline('insurance'), x['slug'], '',
         ins_topics(lines), _quiz, _blocks, rail=study_rail('', x, lines) + fc_rail + tax_rail(x['slug'] if 'Life' in lines else ''),
         hero_side=hero_side([(sum(t['n'] for t in tops), 'general questions'), (len(x['states']), 'state exams')]))
@@ -1897,7 +1943,7 @@ for x in EXAMS:
         test_page(v['page'], x, [l], v['title'], f"{v['title'].lower().capitalize()} practice test",
                   ttl(f"Free {v['title']} Exam Practice Test"),
                   f"Free {v['title'].lower()} license practice test. {plural(v['n'], 'exam-style question')} with answers and explanations.",
-                  f"{plural(v['n'], 'question')} built for the {l.lower()} portion of your producer exam, each with an explanation.")
+                  '')  # the intro comes from single_line_tests.json
 
 # Securities use the existing quiz engine without insurance-only state and topic flows.
 # NASAA_PATHS_PAGE is defined near RETAKE_PAGE (the home page links to it before it is built).
