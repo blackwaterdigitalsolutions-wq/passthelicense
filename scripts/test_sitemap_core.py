@@ -9,7 +9,7 @@ import os, re, unittest
 DIST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site', 'dist')
 LOC = re.compile(r'<loc>https://[^/<]+/([^<]*)</loc>')
 CORE_MAX = 350
-DEFERRED = [r'^topics(/|$)', r'^flashcards/', r'^glossary/', r'^paths/', r'^guides/how-to-get-licensed-in-',
+DEFERRED = [r'^topics(/|$)', r'^flashcards/', r'^glossary/', r'^paths/',
             r'^states/.+-requirements$', r'^(privacy|terms|disclaimer|contact|progress|nclex-corrections)$']
 
 
