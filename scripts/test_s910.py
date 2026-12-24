@@ -208,7 +208,7 @@ class Series910(unittest.TestCase):
                     self.assertEqual(bool(list((dist / 'topics').glob(f'{slug}-*'))), shown)
                     sitemap = (dist / 'sitemap-all.xml').read_text()
                     for route in [f'{slug}-practice-test', f'flashcards/{slug}', f'topics/{slug}-']:
-                        self.assertEqual(route in sitemap, shown, route)
+                        self.assertEqual(route in sitemap, shown and not route.startswith('flashcards/'), route)  # decks are noindex (#1760)
                     link = re.compile(r'["/]' + slug + r'(-practice-test)?["#?/]')  # never matches series-24-vs-series-9-and-10
                     for filename in ['index.html', 'exams.html', 'topics.html', 'flashcards/index.html']:
                         self.assertEqual(bool(link.search((dist / filename).read_text())), shown, filename)

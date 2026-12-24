@@ -296,7 +296,8 @@ class CDL(unittest.TestCase):
         dist = fixture_build('b', live=True)
         sitemap = (dist / 'sitemap-all.xml').read_text()
         self.assertIn('cdl-practice-tests', sitemap)
-        self.assertIn('texas-cdl-requirements', sitemap)
+        self.assertNotIn('texas-cdl-requirements', sitemap)  # #1760: state requirement pages are noindex, out of the sitemaps
+        self.assertIn('noindex', (dist / 'states/texas-cdl-requirements.html').read_text())
         self.assertNotIn('noindex', (dist / 'cdl-practice-tests.html').read_text())
         field = (dist / 'transportation.html').read_text()
         self.assertIn('href="/cdl-practice-tests"', field)  # one family card on the field page
