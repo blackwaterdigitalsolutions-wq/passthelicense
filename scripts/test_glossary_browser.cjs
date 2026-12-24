@@ -123,6 +123,11 @@ const LH=origin+'/glossary/life-health.html',SEC=origin+'/glossary/securities.ht
   await page.goto(LH);await page.waitForSelector('.gl-tools:not([hidden])');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'no sideways scroll at 360px');
   assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('.gl-jump')).overflowX),'auto','letter links scroll sideways on phones');
+  // #1803: every link under a term is at least 24px tall (WCAG 2.2 target size); they used to be 23.9px.
+  await page.goto(LH);await page.waitForSelector('.gl-tools:not([hidden])');
+  const short=await page.evaluate(()=>[...document.querySelectorAll('.gl-term:not([hidden]) .gl-links a')].filter(a=>a.getBoundingClientRect().height<24).length);
+  assert.ok(await page.locator('.gl-term .gl-links a').count()>0,'the glossary has links to measure');
+  assert.equal(short,0,'links under a term are at least 24px tall');
   await page.evaluate(()=>localStorage.setItem('ptl-theme','dark'));
   await page.setViewportSize({width:1280,height:800});
   await page.goto(LH);await page.waitForSelector('.gl-tools:not([hidden])');
