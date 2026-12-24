@@ -166,9 +166,9 @@
     return out;
   }
   function countLearned(ids){var n=0;for(var i=0;i<ids.length;i++)if(marks[ids[i]]==='g')n++;return n;}
-  function pick(value,label,ids,checked){
+  function pick(value,label,ids,checked,more){
     var learned=countLearned(ids),pct=ids.length?Math.round(100*learned/ids.length):0;
-    return '<label class="fc-pick"><input type="radio" name="fc-topic" value="'+esc(value)+'"'+(checked?' checked':'')+'>'+
+    return '<label class="fc-pick'+(value==='all'||value==='state'||value==='learning'?' fc-wide':'')+'"'+(more?' data-more hidden':'')+'><input type="radio" name="fc-topic" value="'+esc(value)+'"'+(checked?' checked':'')+'>'+
       '<span class="fc-pick-body"><b>'+esc(label)+'</b><small>'+plural(ids.length,'card')+(learned?', '+learned+' learned':'')+'</small>'+
       '<span class="fc-mini" aria-hidden="true"><i style="width:'+pct+'%"></i></span></span></label>';
   }
@@ -186,31 +186,62 @@
         plural(left,'card')+' left, '+run.g.length+' of '+run.ids.length+' learned.</p><p class="fc-resume-btns">'+
         '<button type="button" class="btn go" data-act="resume">Continue</button> <button type="button" class="linkbtn" data-act="discard">Start over</button></p></div>';
     }
-    html+='<h2 class="fc-h" tabindex="-1" id="fc-setup-h">Pick what to study</h2>';
+    /* #1837: one topic picker with Start right under it, on the first phone screen. The tiles below show progress
+       for each topic and pick it too; the picker and the tiles always agree (syncPick). */
+    var allName=opts.st?'General + '+stateInfo(opts.st).n:'All topics',stName=opts.st?'Just '+stateInfo(opts.st).n+' cards':'',learnName='Just my still-learning cards';
+    function opt(v,label,ids){return '<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(label)+' ('+plural(ids.length,'card')+')</option>';}
+    html+='<h2 class="sr-only" tabindex="-1" id="fc-setup-h">Pick what to study</h2><div class="fc-choose"><p class="fc-field"><label for="fc-topic-sel">What to study</label>'+
+      '<select id="fc-topic-sel">'+opt('all',allName,selection('all'));
+    if(opts.st)html+=opt('state',stName,selection('state'));
+    if(learning.length)html+=opt('learning',learnName,learning);
+    for(i=0;i<topics.length;i++){
+      if(topics[i].g!==lastGroup){html+=(lastGroup?'</optgroup>':'')+(topics[i].g?'<optgroup label="'+esc(topics[i].g)+'">':'');lastGroup=topics[i].g;}
+      html+=opt(topics[i].k,topics[i].n,selection(topics[i].k));
+    }
+    html+=(lastGroup?'</optgroup>':'')+'</select></p>';
     if(STATES.length){
-      html+='<p class="fc-state"><label for="fc-st"><b>Add your state</b></label> <select id="fc-st" data-act="state"><option value="">General cards only</option>';
+      html+='<p class="fc-field"><label for="fc-st">Your state\'s cards</label><select id="fc-st" data-act="state"><option value="">General cards only</option>';
       for(i=0;i<STATES.length;i++)html+='<option value="'+esc(STATES[i].c)+'"'+(STATES[i].c===opts.st?' selected':'')+'>'+esc(STATES[i].n)+' ('+STATES[i].c_n+' cards)</option>';
       html+='</select></p>';
     }
-    html+='<fieldset class="fc-picks"><legend class="sr-only">Topic</legend>'+
-      pick('all',opts.st?'General + '+stateInfo(opts.st).n:'All topics',selection('all'),sel==='all');
-    if(opts.st)html+=pick('state','Just '+stateInfo(opts.st).n+' cards',selection('state'),sel==='state');
-    if(learning.length)html+=pick('learning','Just my still-learning cards',learning,sel==='learning');
-    for(i=0;i<topics.length;i++){
-      var t=topics[i];
-      if(t.g&&t.g!==lastGroup){html+='<p class="fc-group">'+esc(t.g)+'</p>';lastGroup=t.g;}
-      html+=pick(t.k,t.n,selection(t.k),sel===t.k);
-    }
-    html+='</fieldset><fieldset class="fc-opts"><legend class="sr-only">Options</legend>'+
-      '<label><input type="checkbox" id="fc-def"'+(opts.def?' checked':'')+'> Show the definition first</label>'+
-      '<label><input type="checkbox" id="fc-sh"'+(opts.sh?' checked':'')+'> Shuffle the cards</label></fieldset>'+
-      '<p><button type="button" class="btn go fc-start" data-act="start">Start studying</button> '+
+    html+='</div><fieldset class="fc-opts"><legend class="sr-only">Options</legend>'+
+      '<label><input type="checkbox" id="fc-sh"'+(opts.sh?' checked':'')+'> Shuffle</label>'+
+      '<label><input type="checkbox" id="fc-def"'+(opts.def?' checked':'')+'> Definition first</label></fieldset>'+
+      '<p class="fc-go"><button type="button" class="btn go fc-start" data-act="start">'+startLabel(sel)+'</button> '+
       '<button type="button" class="linkbtn fc-print-open" data-act="print-open" aria-expanded="false">Print these cards</button></p><div class="fc-print-panel" hidden></div>';
+    /* tiles: the first TILES topics show; the rest wait behind a button, unless the picked topic is one of them */
+    var cut=TILES;
+    for(i=TILES-1;i>=4;i--)if(topics[i]&&topics[i].g&&topics[i].g!==topics[i-1].g)cut=i;  /* do not strand one or two tiles of a new group */
+    var extra=Math.max(0,topics.length-cut),open=extra<2;
+    for(i=cut;i<topics.length;i++)if(topics[i].k===sel)open=true;
+    html+='<h3 class="fc-prog-h">Your progress</h3><fieldset class="fc-picks"><legend class="sr-only">Topic</legend>'+
+      pick('all',allName,selection('all'),sel==='all');
+    if(opts.st)html+=pick('state',stName,selection('state'),sel==='state');
+    if(learning.length)html+=pick('learning',learnName,learning,sel==='learning');
+    for(i=0,lastGroup=null;i<topics.length;i++){
+      var t=topics[i],more=!open&&i>=cut;
+      if(t.g&&t.g!==lastGroup){html+='<p class="fc-group"'+(more?' data-more hidden':'')+'>'+esc(t.g)+'</p>';lastGroup=t.g;}
+      html+=pick(t.k,t.n,selection(t.k),sel===t.k,more);
+    }
+    html+='</fieldset>'+(open?'':'<p><button type="button" class="btn ghost fc-more-topics" data-act="more-topics">Show '+extra+' more topics</button></p>');
     if(Object.keys(marks).length)html+='<p class="fc-reset"><button type="button" class="linkbtn" data-act="reset">Reset my progress on this deck</button></p>';
     root.className='fc fc-setup';
     root.innerHTML=html;
     document.documentElement.classList.add('fc-app'); // #1629: the app shows the topics, so the static deck list steps aside
     if(focus){var h=document.getElementById('fc-setup-h');if(h)h.focus();}
+  }
+  var TILES=8;
+  function startLabel(sel){return sel==='all'||sel==='state'||sel==='learning'?'Start studying':'Start this topic';}
+  function showMore(){
+    [].forEach.call(root.querySelectorAll('[data-more]'),function(n){n.hidden=false;n.removeAttribute('data-more');});
+    var b=root.querySelector('.fc-more-topics');if(b)b.parentNode.removeChild(b);
+  }
+  /* keeps the picker, the tiles and the Start button on the same topic */
+  function syncPick(v){
+    var s=root.querySelector('#fc-topic-sel'),b=root.querySelector('.fc-start'),i,rs=root.querySelectorAll('input[name="fc-topic"]');
+    if(s)s.value=v;
+    for(i=0;i<rs.length;i++)if(rs[i].value===v){rs[i].checked=true;if(rs[i].parentNode.hidden)showMore();}
+    if(b)b.textContent=startLabel(v);
   }
   function readSetup(){
     var r=root.querySelector('input[name="fc-topic"]:checked');
@@ -498,6 +529,12 @@
   /* ---------- clicks and keys ---------- */
   var resetArmed=false;
   root.addEventListener('click',function(e){
+    /* a tapped tile brings Start back into view, so a topic is two taps away; arrow keys on the tiles do not scroll */
+    if(e.target.name==='fc-topic'&&e.detail>0){
+      var go=root.querySelector('.fc-start'),gr=go&&go.getBoundingClientRect();
+      if(go&&(gr.top<80||gr.bottom>window.innerHeight))go.scrollIntoView({block:'center',behavior:canAnimate?'smooth':'auto'});
+      return;
+    }
     var b=e.target.closest?e.target.closest('[data-act]'):null;
     if(!b)return;
     var act=b.getAttribute('data-act');
@@ -509,6 +546,7 @@
       startRun(opts.sel,ids,labelFor(opts.sel));
     }else if(act==='resume'){opts.def=run.def;opts.sh=run.sh;showStudy(true);}
     else if(act==='print-open')openPrint(b);
+    else if(act==='more-topics'){var fm=root.querySelector('[data-more] input');showMore();if(fm)fm.focus();}
     else if(act==='print-close'){var pp=root.querySelector('.fc-print-panel'),ob=root.querySelector('[data-act="print-open"]');if(pp)pp.hidden=true;if(ob){ob.setAttribute('aria-expanded','false');ob.focus();}}
     else if(act==='print-go')doPrint();
     else if(act==='discard'){run=null;save(K_RUN,null);showSetup(true);}
@@ -529,7 +567,9 @@
   });
   root.addEventListener('change',function(e){
     var t=e.target;
-    if(t&&t.name==='fc-topic'){var pp=root.querySelector('.fc-print-panel'),ob=root.querySelector('[data-act="print-open"]');if(pp&&!pp.hidden){pp.hidden=true;if(ob)ob.setAttribute('aria-expanded','false');}}
+    if(t&&t.id==='fc-topic-sel')syncPick(t.value);
+    else if(t&&t.name==='fc-topic')syncPick(t.value);
+    if(t&&(t.name==='fc-topic'||t.id==='fc-topic-sel')){var pp=root.querySelector('.fc-print-panel'),ob=root.querySelector('[data-act="print-open"]');if(pp&&!pp.hidden){pp.hidden=true;if(ob)ob.setAttribute('aria-expanded','false');}}
     if(!t||t.id!=='fc-st')return;
     var r=root.querySelector('input[name="fc-topic"]:checked'),d=root.querySelector('#fc-def'),h=root.querySelector('#fc-sh');
     if(d)opts.def=d.checked?1:0;if(h)opts.sh=h.checked?1:0;

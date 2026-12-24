@@ -39,6 +39,19 @@ const DECK=origin+'/flashcards/life-health.html';
   assert.equal(await page.locator('input[name="fc-topic"]').count(),4,'all topics plus three topics');
   assert.equal(await text('.fc-pick:has(input[value="all"]) b'),'All topics');
   assert.match(await text('.fc-pick:has(input[value="all"]) small'),/15 cards/);
+  // #1837: Start is on the first phone screen, and the picker, the tiles and Start always agree
+  const vp=page.viewportSize();
+  await page.setViewportSize({width:390,height:664});
+  assert.ok(await page.locator('.fc-start').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight),'Start is on the first screen of a small phone');
+  const topicNow=()=>page.evaluate(()=>[document.querySelector('#fc-topic-sel').value,document.querySelector('input[name="fc-topic"]:checked').value,document.querySelector('.fc-start').textContent]);
+  assert.deepEqual(await topicNow(),['all','all','Start studying']);
+  await page.selectOption('#fc-topic-sel','life-insurance-basics');
+  assert.deepEqual(await topicNow(),['life-insurance-basics','life-insurance-basics','Start this topic'],'the picker moves the tiles');
+  await page.locator('.fc-pick').last().scrollIntoViewIfNeeded();await page.locator('.fc-pick input').last().click();
+  const last=await topicNow();assert.equal(last[0],last[1],'a tile moves the picker');assert.notEqual(last[0],'life-insurance-basics');
+  await page.waitForFunction(()=>{const r=document.querySelector('.fc-start').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;});  // a tapped tile brings Start back into view
+  await page.selectOption('#fc-topic-sel','all');
+  await page.setViewportSize(vp);
   assert.deepEqual(await page.locator('.fc-group').allTextContents(),['Life','Health']);
   assert.ok(await page.locator('.ad-slot[data-ad="cards-below"]').count()===1,'one ad placeholder');
   assert.equal(await page.locator('.ad-slot[data-ad="cards-below"] ins.adsbygoogle[data-ad-slot="7357786153"]').count(),1,'ad slot holds the unit (#1117)');
