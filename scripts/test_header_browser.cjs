@@ -3,6 +3,7 @@
 // "Back to practice" shows only for a returning visitor.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const costLive=require('../site/content/license_costs.json').live;  // calculator launch switch (#1754)
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
 (async()=>{
@@ -15,7 +16,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
   const studyButton=study.locator('summary');
   assert.deepEqual(await nav.locator(':scope > a:not([hidden])').allTextContents(),['Exams','Career paths','Guides']);
   assert.equal(await studyButton.textContent(),'Study tools');
-  assert.deepEqual(await study.locator('a').allTextContents(),['Study topics','Study plan','Flashcards','Glossary','Cheat sheets','Get licensed','Retake rules','Pass rates']);
+  assert.deepEqual(await study.locator('a').allTextContents(),['Study topics','Study plan','Flashcards','Glossary','Cheat sheets','Get licensed','Retake rules','Pass rates',...(costLive?['License costs']:[])]);
   assert.equal(await nav.locator('a.cta').isVisible(),false,'no practice button for a new visitor');
   assert.equal(await nav.locator('#theme-choice, .appearance-nav').count(),0,'theme picker is not in the header');
   assert.equal(await page.locator('footer #theme-choice').count(),1,'theme picker is in the footer');
