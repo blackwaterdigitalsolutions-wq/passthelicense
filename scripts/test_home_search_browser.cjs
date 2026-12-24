@@ -34,8 +34,13 @@ const clean=u=>new URL(u).pathname.replace(/\.html$/,'').replace(/\/(index)?$/,'
   Object.assign(expect,{'hazmat':'/cdl-hazmat-practice-test','tank':'/cdl-tank-practice-test','school bus':'/cdl-school-bus-practice-test',
     'air brakes':'/cdl-air-brakes-practice-test','passenger':'/cdl-passenger-practice-test','doubles triples':'/cdl-doubles-triples-practice-test'});
   for(const [q,want] of Object.entries(expect))assert.equal(clean(await search(q)),want,q);
-  assert.equal(clean(await search('ohio')),'/exams','state name alone');
-  assert.match(await page.locator('.search-note').innerText(),/exams match "Ohio"/);
+  // #1827: a state name alone opens that state's exams on the states page; every state's link has a matching row
+  for(const [q,id] of [['ohio','ohio'],['New York practice test','new-york'],['west virginia','west-virginia'],['district of columbia','district-of-columbia']]){
+    assert.equal(clean(await search(q)),'/states',q);
+    assert.equal(await page.evaluate(()=>location.hash),'#'+id,q);
+    assert.equal(await page.locator('details.st#'+id).evaluate(el=>el.open),true,q+' is open');
+    assert.ok(await page.locator('details.st#'+id+' a').first().isVisible(),q+' shows its exams');
+  }
   // no single page: the exam list, filtered or with a no-match note
   assert.equal(clean(await search('xyzzy nonsense')),'/exams');
   await page.goto(origin+'/exams.html?q=xyzzy%20nonsense');

@@ -757,7 +757,8 @@ STATE_PAGE = {(s['exam']['slug'], s['code']): s for s in STATES}
 # says "N states so far", and the "not listed / more coming" notes show only while something is missing.
 JURISDICTIONS = [c for c in STATE_NAMES if c != 'PR']  # 50 states plus DC
 def complete(x): return set(JURISDICTIONS) <= set(x['states'])
-def states_phrase(x): return 'all 50 states plus DC' if complete(x) else plural(len(x['states']), 'state')
+def states_n(n): return 'all 50 states plus DC' if n == len(JURISDICTIONS) else plural(n, 'state')  # #1828: never "51 states"
+def states_phrase(x): return states_n(len(x['states']))
 ALL_LISTED = set(JURISDICTIONS) <= {s['code'] for s in STATES}  # every state has at least one exam's state law
 INCOMPLETE = [x for x in EXAMS if not complete(x)]
 N_GEN, N_STATE = len(GEN), len(STATEQ)
@@ -1268,7 +1269,7 @@ def _reg_entry(x):  # exam card for a live registry exam (#1132)
                 'pick': plural(_ni + 6 * _nc, 'practice item'), 'state_step': False, 'links': _reg_links(x)}
     n = len(x['qs']) + sum(len(v) for v in x['states'].values())
     return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': n,
-            'sub': (f"{plural(len(x['qs']), 'question')} plus state law for {plural(len(x['states']), 'state')}" if x['kind'] == 'state-run'
+            'sub': (f"{plural(len(x['qs']), 'question')} plus state law for {states_n(len(x['states']))}" if x['kind'] == 'state-run'
                     else f"{plural(n, 'question')}, no state step"),
             'pick': (f"{plural(len(x['qs']), 'general question')} + state law" if x['kind'] == 'state-run' else plural(n, 'question')),
             'state_step': x['kind'] == 'state-run', 'links': _reg_links(x)}
@@ -1312,7 +1313,7 @@ def _fam_entry(fam):
 _RE_LIVE_ENTRIES = [] if not (RE_BUILD and RE_NAT) else [{
         'slug': 'real-estate', 'name': 'Real Estate', 'page': RE_HUB, 'n': len(RE_NAT) + sum(len(v) for v in RE_ST.values()),
         'desc': 'Entry-level real estate license exam: the national portion plus your state\'s law.',
-        'sub': f"{plural(len(RE_NAT), 'national question')} plus state law for " + ('all 50 states plus DC' if len(RE_DONE) == 51 else plural(len(RE_DONE), 'state')),
+        'sub': f"{plural(len(RE_NAT), 'national question')} plus state law for " + states_n(len(RE_DONE)),
         'pick': f"{plural(len(RE_NAT), 'question')} + state law", 'state_step': True,
         'links': [(RE_HUB + '#states', 'By state')] +  # national test: from the hub (#919 keeps the phone row compact)
                  ([('flashcards/real-estate.html', 'Flashcards')] if any(d.get('re') and d['cards'] for d in FC_DECKS) else []) +  # glossary: from the hub (#919 keeps the phone row compact)
@@ -1604,7 +1605,7 @@ def _path_card_note(pd):
         return ('State exam, all 50 states plus DC' if EXAMS and all(complete(x) for x in EXAMS)
                 else 'State exam, state law for ' + plural(len({s['code'] for s in STATES}), 'state'))
     if n == '@re-states':
-        return 'State law for all 50 states plus DC' if len(RE_DONE) == 51 else 'State law for ' + plural(len(RE_DONE), 'state')
+        return 'State law for ' + states_n(len(RE_DONE))
     return n
 _ARROW = '<svg class="path-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 def _path_seq(pd):
@@ -2217,10 +2218,10 @@ if RE_BUILD and RE_NAT:
     _re_f = next(f for f in FIELDS if f['slug'] == 'real-estate')
     body = body_template('re_hub.html', crumbs=crumbs('', [(None, 'Real Estate')]),
         icon=field_icon(_re_f['icon']), byline=_reg_byline(_re_f), state_line=field_state_line(_re_f),
-        n_national=len(RE_NAT), n_states=len(RE_DONE), test=RE_TEST, study_buttons=_re_study_buttons(''),
+        n_national=len(RE_NAT), n_states=states_n(len(RE_DONE)), test=RE_TEST, study_buttons=_re_study_buttons(''),
         state_picker=_state_picker, outlines=_re_outline_lists(), faqs_html=faq_html(_hub_faqs))
     _re_add(RE_HUB, ttl('Free Real Estate License Practice Exams'),
-        f'Free real estate license practice exams: {len(RE_NAT)} national questions plus state law for {len(RE_DONE)} states, with answers, explanations and sources.',
+        f'Free real estate license practice exams: {len(RE_NAT)} national questions plus state law for {states_n(len(RE_DONE))}, with answers, explanations and sources.',
         body, [(RE_HUB, 'Real Estate')], _hub_faqs)
 
     # ---- national practice exam
@@ -2343,7 +2344,7 @@ if RE_BUILD and RE_NAT:
         keep = (f'<a href="../{RE_TEST}">National practice exam<span>{plural(len(RE_NAT), "question")}</span></a>' if not single else '') + \
                (f'<a href="../flashcards/real-estate.html">Real estate flashcards<span>National terms</span></a>'
                 f'<a href="../glossary/real-estate.html">Real estate glossary<span>Plain-English definitions</span></a>' if _fc_ok else '') + \
-               f'<a href="../{RE_HUB}">All real estate states<span>{plural(len(RE_DONE), "state")}</span></a>'
+               f'<a href="../{RE_HUB}">All real estate states<span>{states_n(len(RE_DONE)).capitalize().replace(" dc", " DC")}</span></a>'
         faqs = []
         if spec:
             faqs.append((f'How many questions are on the {nm} {lic_l} exam?',
@@ -4139,7 +4140,7 @@ _lic_sec_guides = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in
      (RETAKE_PAGE + '#securities', 'FINRA and NASAA retake rules')] if h)
 lbody = body_template('get_licensed.html', crumbs=crumbs('', [(None, 'Get licensed')]),
     states=''.join(f'<li><a href="{g["page"]}#licensing">{e(g["name"])}</a></li>' for g in LIC_STATES),
-    n_states=len(LIC_STATES), ins_guides=_lic_ins_guides, sec_guides=_lic_sec_guides,
+    n_states=states_n(len(LIC_STATES)), ins_guides=_lic_ins_guides, sec_guides=_lic_sec_guides,
     sec_practice=', '.join(f'<a href="{d["page"]}">{e(d["name"])}</a>' for d in LIVE_SECURITIES))
 FILES[LICENSED_PAGE] = page(LICENSED_PAGE, 'How to Get Licensed: Insurance and Securities',
     'How to get your insurance license in your state, and how securities registration works: the SIE, firm sponsorship and the NASAA exams, with sources.',

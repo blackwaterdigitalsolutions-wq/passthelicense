@@ -1323,7 +1323,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
   // exam with no state step (securities, issue #612): the state question hides and Start opens its test.
   // Homepage exam search (issue #1135; matching widened in the 2026-12-09 audit): the query is matched against each
   // exam's name and other names, the single-part tests and the field pages (data-search, from build.py). A state
-  // name in the query ("texas real estate") opens that state's page when the exam has one. Anything it cannot
+  // name in the query ("texas real estate") opens that state's page when the exam has one, and a state name alone
+  // opens that state on the states page. Anything it cannot
   // place to one page submits as usual to exams.html?q=, which filters the list (below).
   var SEARCH_STOP=/\b(free|practice|tests?|exams?|quiz(zes)?|questions?|prep|licen[cs](e|es|ing)|online|study|for|the|my|a|an)\b/g;
   function searchNorm(t){return String(t||'').toLowerCase().replace(/['’]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();}
@@ -1348,7 +1349,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       var q=searchKey(raw),code=null,rest=q;
       states.some(function(s){var re=new RegExp('(^| )'+s.n+'( |$)');if(re.test(q)){code=s.c;rest=q.replace(re,' ').replace(/\s+/g,' ').trim();return true;}return false;});
       if(code&&rest){var hit=match(rest);if(hit&&hit.st[code])return hit.st[code];}
-      if(code&&!rest)return '/exams.html?q='+encodeURIComponent(data.st[code]);  // #1792: a state name alone lists its exams
+      // #1827: a state name alone opens that state's row on the states page (its id is the state name with dashes)
+      if(code&&!rest)return '/states.html#'+searchNorm(data.st[code]).replace(/ /g,'-');
       var h=match(q);return h?h.h:null;
     }
     f.addEventListener('submit',function(ev){
