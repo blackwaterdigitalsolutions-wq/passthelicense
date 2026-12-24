@@ -254,7 +254,7 @@ section.block > h2 + .sub{margin-top:8px}
 :root[data-theme="dark"] .page-head{--head-tint:#111946}
 .page-head{padding:30px 0 26px}
 .page-head h1{font-size:clamp(32px,5.6vw,50px);margin:10px 0 12px;max-width:20ch}
-.about-logo img{display:block;height:60px;width:auto;max-width:100%;margin:14px 0 6px}
+.about-logo img{display:block;height:34px;width:auto;max-width:100%;margin:14px 0 6px}
 .lede{color:var(--muted);font-size:19px;margin:0;max-width:60ch}
 .dateline{color:var(--muted);font-size:15px;margin:10px 0 0}
 .crumbs{font-size:14px;color:var(--muted)}

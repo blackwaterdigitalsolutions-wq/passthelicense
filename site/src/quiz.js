@@ -1341,7 +1341,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       var q=searchKey(raw),code=null,rest=q;
       states.some(function(s){var re=new RegExp('(^| )'+s.n+'( |$)');if(re.test(q)){code=s.c;rest=q.replace(re,' ').replace(/\s+/g,' ').trim();return true;}return false;});
       if(code&&rest){var hit=match(rest);if(hit&&hit.st[code])return hit.st[code];}
-      if(code&&!rest)return '/exams?q='+encodeURIComponent(data.st[code]);  // #1792: a state name alone lists its exams
+      if(code&&!rest)return '/exams.html?q='+encodeURIComponent(data.st[code]);  // #1792: a state name alone lists its exams
       var h=match(q);return h?h.h:null;
     }
     f.addEventListener('submit',function(ev){

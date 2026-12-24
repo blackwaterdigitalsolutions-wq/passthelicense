@@ -61,7 +61,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
    await p.evaluate(s=>{if(s)localStorage.setItem('ptl-state',JSON.stringify({c:s,at:Date.now()}));else localStorage.removeItem('ptl-state');},st);
    await p.reload();
    const b=p.locator('[data-state-btn]');await b.waitFor({state:'visible'});
-   assert.equal((await b.innerText()).trim(),st,`phone label at ${w}`);
+   assert.equal((await b.innerText()).trim(),st||'State',`phone label at ${w}`);  // #1804: labeled pin
    const box=await b.boundingBox();assert.ok(box.height>=44&&box.width>=44,'touch target');
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`no sideways scroll at ${w}px`);
   }
