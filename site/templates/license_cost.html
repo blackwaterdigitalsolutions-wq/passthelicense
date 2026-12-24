@@ -1,0 +1,35 @@
+<div class="wrap single-column">
+  <div class="page-head">
+    {crumbs}
+    <h1>What does an insurance license cost?</h1>
+    <p class="lede">Pick your exam and state to see the exam fee, the license fee and the fingerprint cost, each with the official page it came from. Anything we could not confirm is marked as not on file, never guessed.</p>
+  </div>
+  <section class="block narrow" data-license-cost>
+    <p data-cost-nojs>The calculator needs JavaScript. Without it you can use the <a href="#compare">state tables</a> below.</p>
+    <div data-cost-js hidden>
+      <form class="plan-form" data-cost-form novalidate>
+        <div class="plan-field"><label for="cost-exam">Exam</label><select id="cost-exam" data-cost-exam></select></div>
+        <div class="plan-field"><label for="cost-state">State</label><select id="cost-state" data-cost-state></select></div>
+      </form>
+      <p class="sr-only" data-cost-live role="status" aria-live="polite"></p>
+      <div class="cost-out" data-cost-out hidden></div>
+    </div>
+  </section>
+  <div class="ad-slot" data-ad="cost-below"></div>
+  <section class="block narrow" id="compare">
+    <h2>Compare states</h2>
+    <p>Listed costs for one new resident getting both lines. "Not on file" means we have not found an official amount yet, so a total marked "at least" leaves something out.</p>
+    {tables}
+  </section>
+  <section class="block narrow">
+    <h2>How the total is worked out</h2>
+    <ul class="plan-how">
+      <li>It is for a first-time resident agent who gets both lines of the exam you pick: life and health, or property and casualty. If you want only one line, some fees are lower.</li>
+      <li>Where a state gives a separate exam for each line, both exam fees are counted. Where its page does not say whether one exam covers both, the total is a range.</li>
+      <li>It counts passing on the first try. You pay the exam fee again each time you retake it.</li>
+      <li>Pre-licensing courses are not in the total. The state sets the hours, but each school sets its own price.</li>
+      <li>Processing fees charged by the application website, and any charge for a paper application, are not included.</li>
+    </ul>
+    <p class="note">Fees change. Check the linked official page before you pay.</p>
+  </section>
+</div>

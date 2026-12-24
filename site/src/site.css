@@ -1412,6 +1412,28 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
    The site-wide print rules hide every label, and the day's date sits inside the checkbox label, so it is
    shown again here. Hex colors with !important because the global print rules force everything to black. */
 .plan-print-head,.plan-print-foot{display:none}
+/* license cost calculator (#1754) */
+.cost-out h2{font-size:26px;margin:18px 0 6px}
+.cost-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 12px;padding:16px 18px;border:2px solid var(--line);border-radius:14px;background:var(--wash)}
+.cost-total strong{font-family:var(--head);font-size:30px;line-height:1.15}
+.cost-table,.cost-states{width:100%;border-collapse:collapse;font-size:15px}
+.cost-table th,.cost-table td,.cost-states th,.cost-states td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cost-table thead th,.cost-states thead th{font-size:14px;color:var(--muted);border-bottom:2px solid var(--line-strong)}
+.cost-amt{font-weight:700;white-space:nowrap}
+.cost-table p{margin:0 0 4px}
+.cost-table td{overflow-wrap:anywhere}
+.cost-src,.cost-note{font-size:14px;color:var(--muted)}
+.cost-missing .cost-amt{color:var(--muted)}
+.cost-scroll{overflow-x:auto}
+.cost-compare{margin:0 0 12px}
+.cost-compare summary{cursor:pointer;font-weight:700;padding:10px 0}
+.cost-states td,.cost-states th{white-space:nowrap}
+@media (max-width:600px){
+  .cost-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cost-table,.cost-table tbody,.cost-table tr,.cost-table th,.cost-table td{display:block}
+  .cost-table tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .cost-table tbody th,.cost-table td{padding:2px 0;border:0}
+}
 @media print{
   @page{margin:10mm 11mm}
   .single-column .page-head,[data-planner] ~ .block,.plan-form,.plan-weak,.plan-msg,.plan-acts,.plan-how,.plan-check input,.plan-head h2{display:none!important}

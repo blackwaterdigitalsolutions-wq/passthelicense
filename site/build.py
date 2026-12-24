@@ -23,6 +23,7 @@ import guide_thumbs
 import securities
 import realestate
 import cheat_visuals
+import license_cost
 import jsmin
 import asset_version
 
@@ -58,7 +59,7 @@ _AD_SLOT_RE = re.compile(r'<div class="ad-slot" data-ad="([a-z0-9-]+)"></div>')
 AD_FREE = {'contact.html', 'privacy.html', 'terms.html', 'disclaimer.html', 'progress.html', 'resources.html',
            '404.html', 'offline.html', 'ngn-preview.html', 'ngn-practice-preview.html'}
 AD_TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'data-sample', 'data-plan-form',
-            'data-state-pick', 'data-ngn', 'data-ngn-sim')  # any <form> also counts as a tool (_tool_end), so new tools are covered without a listing
+            'data-state-pick', 'data-ngn', 'data-ngn-sim', 'data-license-cost')  # any <form> also counts as a tool (_tool_end), so new tools are covered without a listing
 AD_GAP = 3000     # visible characters between slots: about one 280px unit per 1.5 phone screens keeps mobile ad
                   # density well under the Better Ads 30% line (Chrome filters every ad on sites over it)
 AD_END_GAP = 700  # text after the last slot that earns one more above the footer
@@ -759,13 +760,16 @@ FAVICON = ('<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel=
 MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/>'
         '<circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/>'
         '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+COST = load_json('license_costs.json')  # license cost calculator (#1754): checked amounts and its launch switch
+COST_PAGE = 'license-cost.html'
 def study_nav():
     # built at page time: CHEAT_SHEETS is filled further down the file
     return ([('topics.html', 'Study topics'), ('study-plan.html', 'Study plan')] +
             ([('flashcards/index.html', 'Flashcards'), ('glossary/index.html', 'Glossary')] if FC_LIVE else []) +
             ([('cheat-sheets/index.html', 'Cheat sheets')] if CHEAT_SHEETS else []) +
             ([('guides/index.html', 'Guides'), (LICENSED_PAGE, 'Get licensed'),
-              (RETAKE_PAGE, 'Retake rules'), (PASS_RATES_PAGE, 'Pass rates')] if GUIDES_LIVE else []))
+              (RETAKE_PAGE, 'Retake rules'), (PASS_RATES_PAGE, 'Pass rates')] if GUIDES_LIVE else []) +
+            ([(COST_PAGE, 'License costs')] if COST['live'] else []))
 MAIN = EXAMS[0]
 
 def bw_credit(p, big=False, on_dark=False):
@@ -899,6 +903,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/study-layout.js"></script>\n'
     if 'data-planner' in body:  # study plan generator (issue #848); the plan data loads from the page itself
         qjs += f'<script defer src="{p}assets/plan-data.js"></script>\n<script defer src="{p}assets/planner.js"></script>\n'
+    if 'data-license-cost' in body:  # license cost calculator (#1754)
+        qjs += f'<script defer src="{p}assets/license-cost-data.js"></script>\n<script defer src="{p}assets/license-cost.js"></script>\n'
     if 'data-guides-hub' in body:  # guides hub track toggle (issue #1064)
         qjs += f'<script defer src="{p}assets/guides-hub.js"></script>\n'
     if 'data-glossary' in body:  # search, exam filter and the A-Z / By topic switch (issue #467)
@@ -2692,6 +2698,39 @@ FILES['study-plan.html'] = page('study-plan.html', 'Study Plan and Study Hours C
     'Pick your exam, exam date and hours a day to get a day-by-day study plan, your total study hours and how they split across the exam outline. No account needed.',
     body, 'study-plan.html', [crumb_schema([('study-plan.html', 'Study plan')])])
 
+# ---------------------------------------------------------------- license cost calculator (#1754)
+# Costs come from the same sourced facts as the state pages; license_cost.py does the sums. Hidden (noindex,
+# unlinked, out of the sitemap) until "live" in license_costs.json, which needs min_complete states per exam.
+COST_EXAMS = []
+def _cost_date(iso): d = datetime.date.fromisoformat(iso); return f"{d.strftime('%B')} {d.day}, {d.year}"
+for _slug, _amts in COST['amounts'].items():
+    _x, _rows = next(x for x in EXAMS if x['slug'] == _slug), []
+    for (_fx, _c), _st in FACTS.items():
+        if _fx != _slug: continue
+        _r = license_cost.state(_st['facts'], _amts.get(_c))
+        for _l in _r['lines']: _l['note'] = COST['notes'].get(_slug, {}).get(_c, {}).get(_l['key'], '') if _l['status'] == 'ok' else ''
+        _sp = STATE_PAGE.get((_slug, _c))
+        _rows.append(dict(_r, code=_c, name=STATE_NAMES[_c], verified=_cost_date(_st['verified']), dept={k: _st['dept'][k] for k in ('name', 'url')},
+                          page='/' + _sp['page'].removesuffix('.html') if _sp else ''))
+    COST_EXAMS.append({'slug': _slug, 'name': _x['name'], 'states': sorted(_rows, key=lambda r: r['name'])})
+_cost_done = {x['name']: sum(s['complete'] for s in x['states']) for x in COST_EXAMS}
+print('License cost calculator:', ', '.join(f"{n} {k} of {len(x['states'])} states complete" for (n, k), x in zip(_cost_done.items(), COST_EXAMS)), '' if COST['live'] else '(hidden)')
+if COST['live'] and min(_cost_done.values()) < COST['min_complete']:
+    raise SystemExit(f"license_costs.json: live needs {COST['min_complete']} complete states for each exam, found {_cost_done}")
+def _cost_cell(l): return license_cost.span(l['lo'], l['hi']) if l['status'] == 'ok' else {'none': 'Not required', 'open': 'See state', 'missing': 'Not on file'}[l['status']]
+def _cost_table(x):
+    trs = ''
+    for s in x['states']:
+        tot = 'Not on file' if s['uncounted'] == len(s['lines']) else ('At least ' + license_cost.money(s['lo']) if s['uncounted'] else license_cost.span(s['lo'], s['hi']))
+        nm = f'<a href="{e(s["page"])}">{e(s["name"])}</a>' if s['page'] else e(s['name'])
+        trs += f'<tr><th scope="row">{nm}</th>' + ''.join(f'<td>{_cost_cell(l)}</td>' for l in s['lines']) + f'<td><strong>{tot}</strong></td></tr>'
+    return (f'<details class="cost-compare"><summary>{e(x["name"])}: all {len(x["states"])} jurisdictions</summary><div class="cost-scroll" tabindex="0" role="region" aria-label="{e(x["name"])} costs by state">'
+            f'<table class="cost-states"><thead><tr><th scope="col">State</th><th scope="col">Exam</th><th scope="col">License</th><th scope="col">Fingerprints</th><th scope="col">Total</th></tr></thead><tbody>{trs}</tbody></table></div></details>')
+FILES[COST_PAGE] = page(COST_PAGE, 'Insurance License Cost Calculator by State | Pass the License',
+    'See what an insurance license costs in your state: exam fee, license fee and fingerprints, each with its official source, plus whether a course is required.',
+    body_template('license_cost.html', crumbs=crumbs('', [(None, 'License costs')]), tables=''.join(map(_cost_table, COST_EXAMS))),
+    COST_PAGE, [crumb_schema([(COST_PAGE, 'License costs')])], noindex=not COST['live'])
+
 # ---------------------------------------------------------------- legal
 upd = f"{TODAY.strftime('%B')} {TODAY.day}, {TODAY.year}"
 # Anonymous NCLEX answer data (issue #1607). An NGN exam's collect_responses date in fields.json turns on the
@@ -2791,6 +2830,7 @@ SHEET_PDF_DIR = os.path.join(SRC, 'sheet-pdfs')  # <slug>.pdf + .pdf.src + -pin.
 SHEET_PDF_FILES = []  # (slug, has_pin) copied to /assets/sheets/
 GUIDE_PDF_DIR = os.path.join(SRC, 'guides')  # <slug>.pdf + <slug>.pdf.src, made by scripts/guide_pdf.py (#206)
 HIDDEN_PAGES = set()  # built but noindex and kept out of the sitemap (guides, retake rules) until GUIDES_LIVE
+if not COST['live']: HIDDEN_PAGES.add(COST_PAGE)  # license cost calculator (#1754)
 if not REAL_ESTATE_LIVE: HIDDEN_PAGES.update(RE_PAGES)  # real estate preview pages (#918)
 
 def guide_source_hash(path):
@@ -4236,6 +4276,12 @@ with open(os.path.join(DIST, 'assets', 'planner.js'), 'w', encoding='utf-8') as 
     _fh.write(jsmin.minify(_pl_src))
 with open(os.path.join(DIST, 'assets', 'plan-data.js'), 'w', encoding='ascii') as _fh:
     _fh.write('window.PTL_PLAN=' + json.dumps({'exams': PLAN_EXAMS}, ensure_ascii=True, separators=(',', ':')) + ';\n')
+with open(os.path.join(SRC, 'license-cost.js'), encoding='utf-8') as _fh:  # license cost calculator (#1754)
+    _lc_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'license-cost.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_lc_src))
+with open(os.path.join(DIST, 'assets', 'license-cost-data.js'), 'w', encoding='ascii') as _fh:
+    _fh.write('window.PTL_COST=' + json.dumps({'exams': COST_EXAMS}, ensure_ascii=True, separators=(',', ':')) + ';\n')
 shutil.copy(os.path.join(SRC, 'theme.js'), os.path.join(DIST, 'assets', 'theme.js'))
 # Rollbar error tracking (Trevor's call, 2026-11-10): the documented snippet,
 # copied verbatim (see the header comment in site/src/rollbar.js).
