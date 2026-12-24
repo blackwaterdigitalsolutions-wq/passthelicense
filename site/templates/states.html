@@ -1,12 +1,22 @@
 <div class="wrap">
   <div class="page-head">
     {crumbs}
-    <h1>State practice exams</h1>
-    <p class="lede">Each state page mixes general exam questions with that state's insurance laws, about the same mix as the real test.{states_adding}</p>
+    <h1>Practice exams by state</h1>
+    <p class="lede">Pick your state to see every exam we have for it. Insurance, real estate and driver's permit practice exams include questions on your state's own rules.{states_adding}</p>
     {states_guides}
-    {exam_jump}
   </div>
-  {exam_sections}
+  <section class="block" id="pick" data-states-page><h2>Pick your state</h2>
+    <p class="sub">You also get your state's license requirements for commercial drivers, mortgage loan originators and pharmacy technicians.</p>
+    <div class="st-pick">
+      <div data-st-select hidden><label for="st-sel">State</label><select class="select" id="st-sel"><option value="">Choose a state</option>{state_options}</select></div>
+      <nav class="jump" aria-label="Largest states">{state_popular}</nav>
+      <div data-st-panel role="region" aria-label="Exams for your state" hidden></div>
+      <p class="sr-only" role="status" data-st-status></p>
+    </div>
+  </section>
+  <section class="block" id="all-states">{old_anchors}<h2>Every state</h2><p class="sub">{states_count} Open a state to see its exams.</p>
+    <div class="states">{state_cards}</div>
+  </section>
   <div class="ad-slot" data-ad="states-below"></div>
   {not_listed}
 </div>

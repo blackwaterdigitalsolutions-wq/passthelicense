@@ -136,11 +136,12 @@ class AdSlots(unittest.TestCase):
             n = len(re.findall(r'<div class="ad-slot"', body))
             self.assertGreaterEqual(n, 1, rel)
             # About one slot per 3,000 characters of text that can take them: below the first tool or form, and
-            # outside the printed sheet, tables, and the glossary's term lists (A-Z and the hidden By topic copy).
+            # outside the printed sheet, tables, the glossary's term lists (A-Z and the hidden By topic copy), and the
+            # closed state rows on /states (#1791), which show one line each.
             nosides = re.sub(r'<aside\b.*?</aside>', lambda m: ' ' * len(m.group(0)), body, flags=re.S)
             tools = [nosides.index(t) for t in TOOLS if t in nosides]
             start = body.rfind('<', 0, min(tools) + 1) if tools else 0   # from the tool's opening tag, not mid-attribute
-            open_text = self._txt(re.sub(r'<article class="cs".*?</article>|<table\b.*?</table>|<dl\b.*?</dl>|<ul class="gl-tl".*?</ul>', '', body[start:], flags=re.S))  # none inside a table or list
+            open_text = self._txt(re.sub(r'<article class="cs".*?</article>|<table\b.*?</table>|<dl\b.*?</dl>|<ul class="gl-tl".*?</ul>|<details class="st".*?</details>', '', body[start:], flags=re.S))  # none inside a table or list
             self.assertGreaterEqual(n, open_text // 4000, f"{rel}: long pages carry more slots")  # slots only fall between blocks
 
     def test_new_slots_never_above_a_tool_or_too_close(self):
