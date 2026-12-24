@@ -65,7 +65,7 @@
       "extra": [
         {"label": "License term and renewal", "section": "renew", "value": "Two-year term. Renewal is $55 for a resident, or $165 for a lapsed license, and you renew online through Sircon or NIPR. A late renewal starts a one-year lapsed period.", "source": "Pennsylvania Insurance Department, Apply for or Renew Your Producer/Agent License", "url": "https://www.pa.gov/agencies/insurance/licensing/licensees/apply-for-or-renew-your-producer-agent-license"}
       ],
-      "gaps": ["Pre-licensing education: state_facts.json marks the no-course-required fact Secondary (fiscal note only). The guide leaves it off until the enacted Act is confirmed on an official page."]
+      "gaps": []
     },
     "IL": {
       "extra": [
@@ -100,7 +100,7 @@
         {"label": "How to get fingerprinted", "section": "fingerprints", "value": "Required for an initial Iowa resident producer license, and again at renewal, reinstatement or reissuance. Apply in NIPR first to get your IID Fieldprint Code, then book at a Fieldprint site. Prints taken for any other purpose do not count.", "source": "Iowa Insurance Division, Producer fingerprinting and criminal history checks", "url": "https://iid.iowa.gov/producer-fingerprinting-and-criminal-history-checks"},
         {"label": "License term and renewal", "section": "renew", "value": "Three-year term. The first term ends on the last day of your birth month in the year the license was issued, and each renewal term is three years. A license ends automatically if you do not renew it.", "source": "Iowa Administrative Code, Rule 191-10.6", "url": "https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.191.10.6.pdf"}
       ],
-      "gaps": ["Pre-licensing rule: the IID new-license page and Iowa Code 522B.5 mention only the exam, so we cannot say whether a course is required. Check Iowa Administrative Code chapter 10 or ask IID.", "Renewal fee: not on the IID renewal page. Rule 191-10.8 (renewal) may list it.", "License fee source: the $50 figure is from the 2023 Iowa Code text. Confirm it is current on the IID or NIPR fee page."]
+      "gaps": ["Renewal fee: not on the IID renewal page. Rule 191-10.8 (renewal) may list it.", "License fee source: the $50 figure is from the 2023 Iowa Code text. Confirm it is current on the IID or NIPR fee page."]
     },
     "NV": {
       "extra": [
@@ -133,10 +133,10 @@
     },
     "NJ": {
       "extra": [
-        {"label": "Fingerprints", "section": "fingerprints", "value": "The DOBI licensing steps list fingerprinting through Live Scan as part of the process. The page explains the Live Scan rule in detail only for business entity officers and owners, so confirm the individual steps with DOBI.", "source": "New Jersey Department of Banking and Insurance, Producer FAQs", "url": "https://www.nj.gov/dobi/insliced/prodfaqs.htm"},
+        {"label": "Fingerprints", "section": "fingerprints", "value": "$70.73 for the criminal history record check, paid to IDEMIA when you schedule. Resident producer applicants are fingerprinted by Live Scan.", "source": "New Jersey Department of Banking and Insurance, Live Scan Fingerprinting", "url": "https://www.nj.gov/dobi/insliced/livescan.htm"},
         {"label": "Late renewal", "section": "renew", "value": "A late renewal can be filed within one year after the license expires, with proof of your continuing education. If you do not renew within 30 days after expiration, a late fee of $100 applies for a major line license. Paper renewals carry an extra $20 processing fee.", "source": "New Jersey Department of Banking and Insurance, Producer FAQs", "url": "https://www.nj.gov/dobi/insliced/prodfaqs.htm"}
       ],
-      "gaps": ["Fingerprints: the DOBI FAQ lists Live Scan as a step but gives no fee or individual detail. Check the DOBI Live Scan instructions."]
+      "gaps": []
     },
     "NH": {
       "extra": [
@@ -186,7 +186,7 @@
     },
     "AZ": {
       "extra": [],
-      "gaps": ["Pre-licensing rule, license term, renewal timing and renewal fee: the difi.az.gov producers page does not state them and the Renewal Application Requirements PDF returned a fetch error on Nov 27, 2026. Muse can open it in a browser."]
+      "gaps": ["License term, renewal timing and renewal fee: the difi.az.gov producers page does not state them and the Renewal Application Requirements PDF returned a fetch error on Nov 27, 2026. Muse can open it in a browser."]
     },
     "TN": {
       "extra": [],
@@ -194,7 +194,7 @@
     },
     "MA": {
       "extra": [],
-      "gaps": ["Fingerprints, pre-licensing rule, renewal fee and deadline: the mass.gov exams and CE page does not state them (it gives a 60 credit first renewal, then 45 credits per three-year renewal). Check the Division of Insurance producer licensing pages."]
+      "gaps": ["Fingerprints, renewal fee and deadline: the mass.gov exams and CE page does not state them (it gives a 60 credit first renewal, then 45 credits per three-year renewal). Check the Division of Insurance producer licensing pages."]
     },
     "IN": {
       "extra": [],
@@ -225,7 +225,7 @@
       "extra": [
         {"label": "License term and renewal", "section": "renew", "value": "Licenses expire on the last day of your birth month. Finish your continuing education by that date.", "source": "District of Columbia Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"}
       ],
-      "gaps": ["Fingerprints: not mentioned in the handbook or on the DISB producer licensing page.", "Pre-licensing rule: the handbook (dated 2022, rev. 12/24) says a 40-hour course is not required but also says candidates must show proof of a pre-licensing course of study. Confirm with DISB."]
+      "gaps": ["Pre-licensing rule: the handbook (dated 2022, rev. 12/24) says a 40-hour course is not required but also says candidates must show proof of a pre-licensing course of study. Confirm with DISB."]
     },
     "VT": {
       "extra": [
@@ -254,7 +254,7 @@
         {"label": "How to apply", "section": "apply", "value": "Pass the Maryland exam, then pay the $54 fee and submit the NAIC Uniform Individual Application online through NIPR, or mail a paper application. Complete applications are usually verified in 1 to 7 business days, with a final decision in 7 to 10.", "source": "Maryland Insurance Administration, Producer initial and renewal licenses", "url": "https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx"},
         {"label": "How to renew", "section": "renew", "value": "The renewal fee is $69 ($54 plus a $15 fraud prevention fee). Finish continuing education no later than 15 days before the license expires. Within one year after expiration you can reinstate with a $100 reinstatement fee; after that you must reapply.", "source": "Maryland Insurance Administration, Producer initial and renewal licenses", "url": "https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx"}
       ],
-      "gaps": ["Fingerprints and background check, and any pre-licensing rule: the MIA page mentions neither."]
+      "gaps": ["Fingerprints and background check: the MIA page does not mention them. Pre-licensing course: required, but the MIA page gives no hours."]
     },
     "WI": {
       "extra": [
@@ -309,7 +309,7 @@
       "extra": [
         {"label": "License term and renewal", "section": "renew", "value": "Your license expires on the last day of your birth month, in even years if you were born in an even year and in odd years if you were born in an odd year. The first renewal is not prorated.", "source": "Nebraska Department of Insurance, Candidate Information Bulletin", "url": "https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf"}
       ],
-      "gaps": ["Pre-licensing education: the Candidate Information Bulletin does not say whether a course is required. Check the Department's producer licensing page.", "Fingerprints: not mentioned in the bulletin. Confirm with the Department whether a background check is required."]
+      "gaps": ["Fingerprints: not mentioned in the bulletin. Confirm with the Department whether a background check is required."]
     },
     "ID": {
       "extra": [

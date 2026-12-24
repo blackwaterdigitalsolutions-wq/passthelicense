@@ -8,8 +8,8 @@ for that exam has no place for this line yet; "missing" means the field exists b
 
 | Exam | States | Exam fee | License fee | Fingerprints | Pre-license education | All four |
 |---|---|---|---|---|---|---|
-| Life and health insurance | 51 | 47 | 51 | 15 | 35 | 9 |
-| Property and casualty insurance | 51 | 47 | 51 | 15 | 35 | 9 |
+| Life and health insurance | 51 | 49 | 51 | 23 | 44 | 19 |
+| Property and casualty insurance | 51 | 50 | 51 | 23 | 45 | 19 |
 | Real estate salesperson | 51 | 48 | no field | no field | no field | 0 |
 | Pharmacy technician (state registration) | 51 | no field | 27 | no field | no field | 0 |
 | Mortgage loan originator (state license) | 51 | no field | no field | no field | 51 | 0 |
@@ -42,8 +42,9 @@ in the data yet.
 - Insurance facts are checked one by one: each counted fact has its own https source URL.
 - For the other per-state files, a state counts when its value is present and the state record cites at least one
   https source. That is an approximation: the cited page is not checked line by line against the fee.
-- Pre-license education counts any sourced statement, including "Not required" (about 15 insurance states say so).
+- Pre-license education counts any sourced statement, including "Not required".
   For mortgage loan originators it is the required hours, not a course price.
+- Insurance fingerprints count when there is a sourced dollar amount or a sourced "Not required" answer.
 - Pharmacy technician fees include capped amounts and several-part fees (for example registration plus background
   check), so a "Y" there does not always mean one simple number.
 
@@ -55,46 +56,46 @@ in the data yet.
 |---|---|---|---|---|
 | AK | Y | Y | Y | missing |
 | AL | Y | Y | missing | Y |
-| AR | Y | Y | missing | Y |
-| AZ | Y | Y | Y | missing |
-| CA | Y | Y | missing | Y |
+| AR | Y | Y | Y | Y |
+| AZ | Y | Y | Y | Y |
+| CA | Y | Y | Y | Y |
 | CO | Y | Y | missing | Y |
-| CT | Y | Y | missing | Y |
-| DC | Y | Y | missing | missing |
+| CT | Y | Y | Y | Y |
+| DC | Y | Y | Y | missing |
 | DE | Y | Y | missing | Y |
 | FL | Y | Y | Y | Y |
 | GA | Y | Y | missing | Y |
 | HI | Y | Y | missing | Y |
-| IA | Y | Y | Y | missing |
+| IA | Y | Y | Y | Y |
 | ID | Y | Y | Y | Y |
 | IL | Y | Y | missing | Y |
 | IN | Y | Y | missing | Y |
-| KS | missing | Y | missing | Y |
+| KS | Y | Y | Y | Y |
 | KY | Y | Y | missing | Y |
-| LA | Y | Y | missing | Y |
-| MA | Y | Y | missing | missing |
-| MD | Y | Y | missing | missing |
-| ME | missing | Y | missing | missing |
+| LA | Y | Y | Y | Y |
+| MA | Y | Y | missing | Y |
+| MD | Y | Y | missing | Y |
+| ME | Y | Y | missing | Y |
 | MI | Y | Y | missing | Y |
 | MN | Y | Y | Y | Y |
 | MO | missing | Y | missing | Y |
 | MS | Y | Y | missing | Y |
 | MT | Y | Y | Y | missing |
 | NC | Y | Y | Y | Y |
-| ND | Y | Y | Y | missing |
-| NE | Y | Y | missing | missing |
+| ND | Y | Y | Y | Y |
+| NE | Y | Y | missing | Y |
 | NH | Y | Y | missing | Y |
-| NJ | Y | Y | missing | Y |
+| NJ | Y | Y | Y | Y |
 | NM | Y | Y | missing | Y |
 | NV | Y | Y | missing | Y |
 | NY | Y | Y | missing | Y |
 | OH | Y | Y | Y | Y |
 | OK | Y | Y | missing | Y |
 | OR | Y | Y | Y | Y |
-| PA | Y | Y | missing | missing |
+| PA | Y | Y | Y | Y |
 | RI | Y | Y | missing | Y |
 | SC | Y | Y | missing | missing |
-| SD | Y | Y | missing | missing |
+| SD | Y | Y | missing | Y |
 | TN | Y | Y | missing | missing |
 | TX | Y | Y | missing | Y |
 | UT | Y | Y | Y | Y |
@@ -111,46 +112,46 @@ in the data yet.
 |---|---|---|---|---|
 | AK | Y | Y | Y | missing |
 | AL | Y | Y | missing | Y |
-| AR | Y | Y | missing | Y |
-| AZ | Y | Y | Y | missing |
-| CA | Y | Y | missing | Y |
+| AR | Y | Y | Y | Y |
+| AZ | Y | Y | Y | Y |
+| CA | Y | Y | Y | Y |
 | CO | Y | Y | missing | Y |
-| CT | Y | Y | missing | Y |
-| DC | Y | Y | missing | missing |
+| CT | Y | Y | Y | Y |
+| DC | Y | Y | Y | missing |
 | DE | Y | Y | missing | Y |
 | FL | Y | Y | Y | Y |
 | GA | Y | Y | missing | Y |
 | HI | Y | Y | missing | Y |
-| IA | Y | Y | Y | missing |
+| IA | Y | Y | Y | Y |
 | ID | Y | Y | Y | Y |
 | IL | Y | Y | missing | Y |
 | IN | Y | Y | missing | Y |
-| KS | missing | Y | missing | Y |
-| KY | missing | Y | missing | Y |
-| LA | Y | Y | missing | Y |
+| KS | Y | Y | Y | Y |
+| KY | Y | Y | missing | Y |
+| LA | Y | Y | Y | Y |
 | MA | Y | Y | missing | Y |
-| MD | Y | Y | missing | missing |
-| ME | missing | Y | missing | missing |
+| MD | Y | Y | missing | Y |
+| ME | Y | Y | missing | Y |
 | MI | Y | Y | missing | Y |
 | MN | Y | Y | Y | Y |
 | MO | Y | Y | missing | Y |
 | MS | Y | Y | missing | Y |
 | MT | Y | Y | Y | missing |
 | NC | Y | Y | Y | Y |
-| ND | Y | Y | Y | missing |
-| NE | Y | Y | missing | missing |
+| ND | Y | Y | Y | Y |
+| NE | Y | Y | missing | Y |
 | NH | Y | Y | missing | Y |
-| NJ | Y | Y | missing | Y |
+| NJ | Y | Y | Y | Y |
 | NM | Y | Y | missing | Y |
-| NV | Y | Y | missing | missing |
+| NV | Y | Y | missing | Y |
 | NY | Y | Y | missing | Y |
 | OH | Y | Y | Y | Y |
-| OK | Y | Y | missing | missing |
+| OK | Y | Y | missing | Y |
 | OR | Y | Y | Y | Y |
-| PA | Y | Y | missing | missing |
+| PA | Y | Y | Y | Y |
 | RI | Y | Y | missing | Y |
 | SC | Y | Y | missing | Y |
-| SD | Y | Y | missing | missing |
+| SD | Y | Y | missing | Y |
 | TN | Y | Y | missing | missing |
 | TX | Y | Y | missing | Y |
 | UT | Y | Y | Y | Y |
