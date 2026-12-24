@@ -4,8 +4,8 @@
 For every exam and state the site covers, reports which cost lines the site already has from an
 official source: exam fee, license or application fee, fingerprint or background check fee, and
 pre-licensing education. A line counts only when the data holds a dollar amount (or, for education,
-a stated requirement) with an https source URL. Facts marked "Secondary" are unverified and do not
-count. Writes docs/fee-audit.md; run again after fee data is added.
+a stated requirement; for insurance fingerprints, a stated "Not required") with an https source URL.
+Facts marked "Secondary" are unverified and do not count. Writes docs/fee-audit.md; run again after fee data is added.
 
   python3 scripts/fee_audit.py            write docs/fee-audit.md
   python3 scripts/fee_audit.py --summary  print the coverage table only
@@ -18,6 +18,7 @@ D = os.path.join(ROOT, 'site', 'data')
 OUT = os.path.join(ROOT, 'docs', 'fee-audit.md')
 LINES = ['Exam fee', 'License fee', 'Fingerprints', 'Pre-license education']
 CELL = {'Y': 'Y', '-': 'no field', '': 'missing'}
+FP = ('Fingerprints', 'Background check', 'Background check fee')
 MONEY = re.compile(r'\$\s?\d')
 
 
@@ -30,6 +31,11 @@ def ok(v, url, money=True):
     return 'Y' if (not money or MONEY.search(str(v))) else ''
 
 
+def not_required(f):
+    """A sourced "Not required" answers a fingerprint line: the cost is zero, not unknown."""
+    return str(f.get('value', '')).lower().startswith('not required') and f.get('url', '').startswith('https://')
+
+
 def insurance(fname, extras=None):
     """extras: a second file of facts the build shows on the same state pages (the merged licensing guides, #1779)."""
     more = load(os.path.join(D, extras))['states'] if extras else {}
@@ -40,7 +46,7 @@ def insurance(fname, extras=None):
             return 'Y' if any(f['label'] in labels and ok(f.get('value'), f.get('url'), money) for f in facts) else ''
         rows[code] = {'Exam fee': find('Exam fee'),
                       'License fee': find('License fee', 'Application fee', 'License filing fee', 'Application processing fee'),
-                      'Fingerprints': find('Fingerprints', 'Background check', 'Background check fee'),
+                      'Fingerprints': find(*FP) or ('Y' if any(f['label'] in FP and not_required(f) for f in facts) else ''),
                       'Pre-license education': find('Pre-licensing education', money=False)}
     return rows
 
@@ -128,8 +134,9 @@ def main(argv):
            '- Insurance facts are checked one by one: each counted fact has its own https source URL.',
            '- For the other per-state files, a state counts when its value is present and the state record cites at least one',
            '  https source. That is an approximation: the cited page is not checked line by line against the fee.',
-           '- Pre-license education counts any sourced statement, including "Not required" (about 15 insurance states say so).',
+           '- Pre-license education counts any sourced statement, including "Not required".',
            '  For mortgage loan originators it is the required hours, not a course price.',
+           '- Insurance fingerprints count when there is a sourced dollar amount or a sourced "Not required" answer.',
            '- Pharmacy technician fees include capped amounts and several-part fees (for example registration plus background',
            '  check), so a "Y" there does not always mean one simple number.', '', '## By state'] + detail
     open(OUT, 'w', encoding='ascii').write('\n'.join(out) + '\n')
