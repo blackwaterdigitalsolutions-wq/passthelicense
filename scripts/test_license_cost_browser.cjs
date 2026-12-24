@@ -44,6 +44,21 @@ assert.equal(cost.total({lo: 0, hi: 0, lines: [L('A', 'missing')]}).value, 'Not 
       s.lines.concat({facts: s.education}).forEach(l => l.facts.forEach(f => assert.match(f.url, /^https:\/\//)));
     }
   }
+  // State pages link here, opened on their state, with the same total (nothing links while hidden).
+  for (const x of data.exams) for (const s of x.states) {
+    if (!s.page) continue;
+    const html = fs.readFileSync(path.join(DIST, s.page + '.html'), 'utf8'), found = html.match(/<p class="cost-link">.*?<\/p>/g) || [];
+    assert.equal(found.length, hidden ? 0 : 1, s.page);
+    if (hidden) continue;
+    assert.ok(found[0].includes(`license-cost#exam=${x.slug}&amp;state=${s.code}"`), s.page);
+    const t = cost.total(s), want = t.left.length ? '' : s.lo === s.hi ? cost.money(s.lo) : cost.money(s.lo) + ' and ' + cost.money(s.hi);
+    assert.equal((found[0].match(/<strong>(.*?)<\/strong>/) || ['', ''])[1], want, s.page);
+  }
+  await page.goto('about:blank'); await go('#exam=property-casualty&state=GA');
+  assert.equal(await page.locator('[data-cost-exam]').inputValue(), 'property-casualty', 'a # address picks the exam');
+  assert.match(await page.locator('[data-cost-out] h2').textContent(), /^Georgia property and casualty/, 'and the state');
+  await page.goto('about:blank'); await go('');
+
   // Show each distinct kind of state once and compare the page with the data.
   const seen = new Set();
   for (const x of data.exams) for (const s of x.states) {

@@ -73,8 +73,8 @@
     selState.value = keep; if (selState.selectedIndex < 0) selState.value = '';
   }
   DATA.exams.forEach(function (x) { var o = el('option', '', x.name); o.value = x.slug; selExam.appendChild(o); });
-  // ?exam=life-health&state=TX opens on that answer, so a result can be linked. Only listed values are used.
-  var q = {}; root.location.search.slice(1).split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) q[kv.slice(0, i)] = kv.slice(i + 1); });
+  // #exam=life-health&state=TX (or ?exam=...) opens on that answer, so a result can be linked. Only listed values are used.
+  var q = {}; (root.location.search.slice(1) + '&' + root.location.hash.slice(1)).split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) q[kv.slice(0, i)] = kv.slice(i + 1); });
   selExam.value = q.exam || DATA.exams[0].slug; if (selExam.selectedIndex < 0) selExam.selectedIndex = 0;
   fill(); selState.value = (q.state || '').toUpperCase(); if (selState.selectedIndex < 0) selState.value = '';
   selExam.addEventListener('change', function () { fill(); show(); });
