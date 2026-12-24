@@ -1102,7 +1102,7 @@ ul.check li::before{content:"";position:absolute;left:0;top:.3em;width:16px;heig
 .gl-links{display:flex;flex-wrap:wrap;gap:4px 16px}
 .gl-study{font-weight:700}
 /* #1803: these lines were 23.9px tall, just under the 24px minimum tap target. */
-.gl-links a{display:inline-block;padding:3px 0}
+.gl-links a{padding:3px 0}
 .gl-topics{margin:34px 0 0}
 .gl-top{columns:3 220px;column-gap:28px;margin-top:14px}
 .gl-top-letter{break-inside:avoid;margin:0 0 14px}
