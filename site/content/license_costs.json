@@ -1,6 +1,6 @@
 {
  "_note": "Amounts for the license cost calculator (issue #1754), for one person getting both lines of that exam. Read by site/license_cost.py. Write 55+43 to add figures and 100..100+40 for a range; use only dollar figures that appear in the state's facts in site/data (a figure can repeat, once per line). A line counts only while its figures are still in the facts. Leave a line out when the facts do not give a clear total. After changing a fee in site/data, update it here: python3 scripts/test_license_cost.py lists what no longer matches.",
- "live": false,
+ "live": true,
  "min_complete": 40,
  "amounts": {
   "life-health": {
