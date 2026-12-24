@@ -47,3 +47,15 @@ CREATE TABLE IF NOT EXISTS item_responses (
   UNIQUE (attempt_id, item_id)
 );
 CREATE INDEX IF NOT EXISTS item_responses_item ON item_responses (item_id);
+
+CREATE TABLE IF NOT EXISTS exam_attempts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  day TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d','now')),
+  exam TEXT NOT NULL,
+  mode TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  questions INTEGER NOT NULL,
+  answered INTEGER NOT NULL,
+  correct INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS exam_attempts_day ON exam_attempts (day, exam);

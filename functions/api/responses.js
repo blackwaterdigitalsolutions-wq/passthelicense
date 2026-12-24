@@ -3,6 +3,8 @@
 // topic quiz or case study set. Stores the item ID and the points earned out of the maximum, nothing else:
 // no IP address, no IP hash, no answer text. attempt_id is a random value the browser makes for that one
 // attempt; it ties the items of the attempt together (calibration needs that) and nothing more.
+// Also takes {exam, kind, mode, n, answered, correct} (issue #1836): one finished practice test on any other exam,
+// stored in exam_attempts as counts only. No attempt number, question IDs or state, so rows cannot be tied together.
 // Off unless the Pages project sets RESPONSES_ENABLED to "1" (Trevor approves, Muse deploys).
 
 const MAX_BODY = 16384;
@@ -10,6 +12,10 @@ const MAX_ITEMS = 160;  // a 150-item practice exam plus slack
 const LIMIT_PER_HOUR = 30;  // finished attempts per visitor per hour, counted on the daily-salted hash in hits
 const MODES = ["sim85", "sim150", "quiz", "cases"];
 const ITEM_ID = /^(RN|PN)-(?:CS-\d{3}-\d|NGN-\d{4}|\d{4})$/;
+
+const TEST_KINDS = ["test", "topic", "state", "review"];
+const TEST_MODES = ["practice", "exam"];
+const MAX_QUESTIONS = 2000;
 
 function reply(status, body) {
   return new Response(JSON.stringify(body), {
@@ -77,6 +83,16 @@ function cleanAttempt(body) {
   return rows;
 }
 
+// One finished practice test as counts, or null if anything is off. NCLEX is refused: it is counted from its items.
+function cleanTest(body) {
+  const exam = String(body.exam || ""), mode = String(body.mode || ""), kind = String(body.kind || "");
+  if (!/^[a-z][a-z0-9-]{1,39}$/.test(exam) || exam.startsWith("nclex") || !TEST_MODES.includes(mode) || !TEST_KINDS.includes(kind)) return null;
+  const { n, answered, correct } = body;
+  if (![n, answered, correct].every(Number.isInteger)) return null;
+  if (n < 1 || n > MAX_QUESTIONS || answered < 1 || answered > n || correct < 0 || correct > answered) return null;
+  return [exam, mode, kind, n, answered, correct];
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env || env.RESPONSES_ENABLED !== "1") return reply(503, { ok: false, error: "collection_off" });
   if (!env.DB) return reply(503, { ok: false, error: "not_configured" });
@@ -90,7 +106,8 @@ export async function onRequestPost({ request, env }) {
 
   let body;
   try { body = JSON.parse(text); } catch (e) { return reply(400, { ok: false, error: "bad_request" }); }
-  const rows = cleanAttempt(body);
+  const test = body && typeof body === "object" && "kind" in body ? cleanTest(body) : null;
+  const rows = test ? [test] : cleanAttempt(body);
   if (!rows) return reply(400, { ok: false, error: "bad_attempt" });
 
   try {
@@ -100,7 +117,9 @@ export async function onRequestPost({ request, env }) {
     const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM hits WHERE ip_hash = ? AND kind = 'responses' AND at > ?")
       .bind(hash, now - 3600).first();
     if (recent && recent.n >= LIMIT_PER_HOUR) return reply(429, { ok: false, error: "slow_down" });
-    const insert = "INSERT OR IGNORE INTO item_responses (attempt_id, exam, mode, item_id, points, max_points) VALUES (?, ?, ?, ?, ?, ?)";
+    const insert = test
+      ? "INSERT INTO exam_attempts (exam, mode, kind, questions, answered, correct) VALUES (?, ?, ?, ?, ?, ?)"
+      : "INSERT OR IGNORE INTO item_responses (attempt_id, exam, mode, item_id, points, max_points) VALUES (?, ?, ?, ?, ?, ?)";
     await env.DB.batch([
       env.DB.prepare("INSERT INTO hits (ip_hash, kind, at) VALUES (?, 'responses', ?)").bind(hash, now),
       ...rows.map(r => env.DB.prepare(insert).bind(...r)),

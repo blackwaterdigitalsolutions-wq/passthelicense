@@ -253,6 +253,13 @@ GA_SCRIPT = ('<!-- Google tag (gtag.js) -->\n'
 # Pages dashboard). Set either to '' to fall back to a prefilled email to CONTACT.
 EMAIL_ENDPOINT = '/api/subscribe'
 FEEDBACK_ENDPOINT = '/api/feedback'
+# Issue #1836: count finished practice tests on every exam (functions/api/responses.js, table exam_attempts).
+# Empty = off: no page sends anything and the Privacy Policy does not mention it. Set the go-live day (YYYY-MM-DD)
+# only after Trevor approves the policy text in privacy_answer_text and Muse applies the migration
+# (docs/workflow/exam-attempts.md). PTL_ATTEMPTS_SINCE overrides it for previews and tests.
+ATTEMPTS_SINCE = os.environ.get('PTL_ATTEMPTS_SINCE', '')
+if ATTEMPTS_SINCE and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', ATTEMPTS_SINCE):
+    raise SystemExit(f'ATTEMPTS_SINCE must be a YYYY-MM-DD date, got {ATTEMPTS_SINCE!r}')
 TODAY = datetime.date.today()
 BW_LOGO = 'blackwater-logo.webp'        # Blackwater logo for light backgrounds, in src/
 BW_LOGO_DARK = 'blackwater-logo-dark.webp'  # version for dark mode
@@ -959,7 +966,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
                     CONSENT_HEAD=CONSENT_HEAD, GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_exams=col_exams, col_study=col_study,
                     year=TODAY.year,
                     bw_credit_footer='Blackwater Digital Solutions', qjs=qjs,
-                    EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT)
+                    EMAIL_ENDPOINT=EMAIL_ENDPOINT, FEEDBACK_ENDPOINT=FEEDBACK_ENDPOINT,
+                    ATTEMPTS_FLAG='window.PTL_ATTEMPTS=1;' if ATTEMPTS_SINCE else '')
 
 GUIDE_AUTHOR = load_json('guides/author.json')  # one author record for guides, Home and About
 
@@ -2816,6 +2824,32 @@ if RESPONSES_SINCE:
     _rs = datetime.date.fromisoformat(_RESPONSE_DATES[-1])
     _old = datetime.datetime.strptime(LEGAL_UPDATED['privacy.html'], '%B %d, %Y').date()
     if _rs > _old: LEGAL_UPDATED['privacy.html'] = f"{_rs.strftime('%B')} {_rs.day}, {_rs.year}"
+def with_attempts_text(t, since):
+    """Adds the practice test counts (#1836) to the policy text above; without a date it changes nothing."""
+    if not since: return t
+    t = dict(t)
+    t['ANSWERS_SENT'] = ('Your quiz answers are processed in your browser and are not sent to us, except the anonymous '
+                         + ('practice test counts and NCLEX answer data' if t['ANSWERS_SECTION'] else 'practice test counts')
+                         + ' described below.')
+    t['ANSWERS_SECTION'] = (
+        '    <h3>Anonymous practice test counts</h3>\n'
+        '    <p>When you finish a practice test or topic quiz on any exam other than the NCLEX, your browser sends us the '
+        'exam, the type of test (practice or timed; full, topic, state, or review), and how many questions it had, how many '
+        'you answered, and how many you got right. We store these with the date (not the time). We do not receive which '
+        'questions you saw or the answers you chose, and we do not store your name, email address, IP address, or anything '
+        'that links one test to another or to you. To limit abuse, each submission counts against the same daily IP hash '
+        'described under Spam prevention. We use these counts only to see how much each exam is used and to improve the '
+        'Site. They are not sent if your browser has Global Privacy Control or Do Not Track turned on, and in the European '
+        'Economic Area, the United Kingdom, and Switzerland they are sent only if you have accepted analytics in the consent '
+        'message.</p>\n') + t['ANSWERS_SECTION']
+    t['ANSWERS_SPAM'] = ', on practice test counts' + t['ANSWERS_SPAM']
+    t['ANSWERS_RETENTION'] = 'Anonymous practice test counts are kept for as long as we use them to measure use of the Site. ' + t['ANSWERS_RETENTION']
+    t['HISTORY_SENT'] = 'We never receive this saved data; the anonymous counts described below are sent separately when you finish a test.'
+    return t
+if ATTEMPTS_SINCE:
+    _as = datetime.date.fromisoformat(ATTEMPTS_SINCE)
+    if _as > datetime.datetime.strptime(LEGAL_UPDATED['privacy.html'], '%B %d, %Y').date():
+        LEGAL_UPDATED['privacy.html'] = f"{_as.strftime('%B')} {_as.day}, {_as.year}"
 def legal(fname, label, title, desc, inner):
     body = body_template('legal.html', crumbs=crumbs('', [(None, label)]), label=e(label),
                          updated=LEGAL_UPDATED.get(fname, upd), inner=inner)
@@ -2861,7 +2895,8 @@ def nclex_footer():
 legal('disclaimer.html', 'Disclaimer', 'Disclaimer | Pass the License', 'Pass the License is a study aid only and is not affiliated with any testing provider or regulator.',
       content('legal/disclaimer.html', CONTACT=CONTACT, fields_text=FIELDS_TEXT) + (nclex_legal_section() if NCLEX_LIVE else ''))
 legal('privacy.html', 'Privacy policy', 'Privacy Policy | Pass the License', 'What Pass the License collects, how cookies, ads and analytics work, how long data is kept, and your privacy rights and choices.',
-      content('legal/privacy.html', CONTACT=CONTACT, **privacy_answer_text(RESPONSES_SINCE)))
+      content('legal/privacy.html', CONTACT=CONTACT, **{'HISTORY_SENT': 'This data never leaves your device and is never sent to us.',
+         **with_attempts_text(privacy_answer_text(RESPONSES_SINCE), ATTEMPTS_SINCE)}))
 legal('terms.html', 'Terms of use', 'Terms of Use | Pass the License', 'The rules for using Pass the License: personal study use, our content, what is not allowed, no warranty, and limits on liability.',
       content('legal/terms.html', CONTACT=CONTACT) + (nclex_legal_section() if NCLEX_LIVE else ''))
 
