@@ -20,7 +20,7 @@
         {"label": "License fee", "section": "apply", "value": "$60 for a resident producer license. The Department's fee schedule lists the same amount for renewal.", "source": "Oklahoma Insurance Department, Producer License Fees", "url": "https://www.oid.ok.gov/wp-content/uploads/2019/11/102813_New-Fees-11012013.pdf"},
         {"label": "License term and renewal", "section": "renew", "value": "Licenses renew every two years.", "source": "Oklahoma Insurance Department, Producer License Fees", "url": "https://www.oid.ok.gov/wp-content/uploads/2019/11/102813_New-Fees-11012013.pdf"}
       ],
-      "gaps": ["Fingerprints and background check: not mentioned on the OID pages or the PSI bulletin we reached. Check licensing.oid.ok.gov for the resident application requirements.", "Fee schedule date: the OID fee schedule is marked Rev 11/01/2013. Confirm the $60 resident fee and the two-year term are still current on licensing.oid.ok.gov."]
+      "gaps": ["Fee schedule date: the OID fee schedule is marked Rev 11/01/2013. Confirm the $60 resident fee and the two-year term are still current on licensing.oid.ok.gov."]
     },
     "CT": {
       "extra": [
@@ -72,7 +72,7 @@
         {"label": "How to apply", "section": "apply", "value": "Illinois requires you to submit your license application online through NIPR. Your license expires on the last day of your birth month, and the first fee is prorated to that date.", "source": "Illinois Department of Insurance, Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
         {"label": "How to renew", "section": "renew", "value": "Renew online through the NIPR Licensing Center. You must be continuing education compliant at least 10 business days before your renewal date.", "source": "Illinois Department of Insurance, How to Renew Your Resident Producer License", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/renew-resident-producer-license.html"}
       ],
-      "gaps": ["Fingerprints and background check: not on the IDOI become-a-producer page; it points to Company Bulletin 2022-14 on background questions. Check that bulletin and the IDOI fingerprint instructions.", "Renewal fee: the IDOI renewal page does not list an amount.", "License term length: the IDOI pages give only the birth-month expiration date."]
+      "gaps": ["Renewal fee: the IDOI renewal page does not list an amount.", "License term length: the IDOI pages give only the birth-month expiration date."]
     },
     "OH": {
       "extra": [],
@@ -93,7 +93,7 @@
     },
     "MI": {
       "extra": [],
-      "gaps": ["Fingerprints: the DIFS producer pages say only that DIFS performs several background checks; confirm whether fingerprints are required.", "License term, renewal timing and renewal fee: not on the DIFS how-to-become-licensed or background-question pages. Check the DIFS producer renewal page."]
+      "gaps": ["License term, renewal timing and renewal fee: not on the DIFS how-to-become-licensed or background-question pages. Check the DIFS producer renewal page."]
     },
     "IA": {
       "extra": [
@@ -143,14 +143,14 @@
         {"label": "License fee", "section": "apply", "value": "The Department's licensing fees page lists $210 for an initial license and $150 for a biennial renewal. Adding a line of authority costs $50.", "source": "New Hampshire Insurance Department, Licensing Fees", "url": "https://insurance.nh.gov/producersadjusters/producer-licenses/licensing-fees"},
         {"label": "How to renew", "section": "renew", "value": "Licenses expire on the last day of your birth month. Renew online through NIPR. The renewal period opens 90 days before expiration and ends at midnight on the expiration date. A license that expired within the past two years can be reinstated for $300.", "source": "New Hampshire Insurance Department, Producer Licenses", "url": "https://insurance.nh.gov/producersadjusters/producer-licenses"}
       ],
-      "gaps": ["Fingerprints: neither the producer licenses page nor the Producers/Adjusters FAQ mentions fingerprints or a background check for resident applicants. Confirm with the Department.", "License fee: the fees page lists one schedule for all license types and does not say whether $210 and $150 apply to individual producers. Muse to confirm."]
+      "gaps": ["License fee: the fees page lists one schedule for all license types and does not say whether $210 and $150 apply to individual producers. Muse to confirm."]
     },
     "ME": {
       "extra": [
         {"label": "License fee", "section": "apply", "value": "The resident producer application and license fee is $25. Pass the exam first, then apply electronically or send a paper application to the Bureau of Insurance.", "source": "Maine Bureau of Insurance, Producers FAQs", "url": "https://www.maine.gov/pfr/insurance/frequently-asked-questions/producers"},
         {"label": "How to renew", "section": "renew", "value": "Maine renews resident producer licenses automatically on the first business day after the continuing education due date, as long as your continuing education is complete. There is no separate renewal application to file.", "source": "Maine Bureau of Insurance, Producers FAQs", "url": "https://www.maine.gov/pfr/insurance/frequently-asked-questions/producers"}
       ],
-      "gaps": ["Fingerprints: the Producers FAQ does not mention fingerprints or a background check. Confirm with the Bureau.", "Renewal fee and exact due date: the Bureau's renewal-dates-and-fees page (maine.gov/pfr/insurance/licensees/individuals-business-entities/renewal-dates-and-fees) returned an error on Nov 28, 2026. Muse can open it in a browser."]
+      "gaps": ["Renewal fee and exact due date: the Bureau's renewal-dates-and-fees page (maine.gov/pfr/insurance/licensees/individuals-business-entities/renewal-dates-and-fees) returned an error on Nov 28, 2026. Muse can open it in a browser."]
     },
     "MT": {
       "extra": [
@@ -194,17 +194,17 @@
     },
     "MA": {
       "extra": [],
-      "gaps": ["Fingerprints, renewal fee and deadline: the mass.gov exams and CE page does not state them (it gives a 60 credit first renewal, then 45 credits per three-year renewal). Check the Division of Insurance producer licensing pages."]
+      "gaps": ["Renewal fee and deadline: the mass.gov exams and CE page does not state them (it gives a 60 credit first renewal, then 45 credits per three-year renewal). Check the Division of Insurance producer licensing pages."]
     },
     "IN": {
       "extra": [],
-      "gaps": ["Fingerprints, license term, renewal timing and fee: the IDOI exam page does not state them. Check the IDOI resident licensing pages."]
+      "gaps": ["License term, renewal timing and fee: the IDOI exam page does not state them. Check the IDOI resident licensing pages."]
     },
     "SD": {
       "extra": [
         {"label": "License fee", "section": "apply", "value": "$25 for a resident producer license. Apply electronically through NIPR after you pass the exam.", "source": "South Dakota Division of Insurance, Producer forms", "url": "https://dlr.sd.gov/insurance/producers/forms.aspx"}
       ],
-      "gaps": ["Fingerprints: the Division's producer pages do not list a fingerprint requirement for producers. The Pearson VUE handbook says only that you complete fingerprinting after the exam if required. Confirm with the Division.", "Renewal fee and date: not stated on the Division pages we reached."]
+      "gaps": ["Renewal fee and date: not stated on the Division pages we reached."]
     },
     "ND": {
       "extra": [
@@ -233,7 +233,7 @@
         {"label": "License term and renewal", "section": "renew", "value": "Producer licenses are biennial, running from April 1 (or the date of issue) to March 31 of each odd-numbered year. It is your job to renew even if you get no notice.", "source": "Vermont Licensing Bulletin (Prometric)", "url": "https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf"},
         {"label": "Pre-licensing education", "section": "apply", "value": "Not required. You must pass the exam. Someone licensed for the same lines in another state may skip education and the exam if conditions are met.", "source": "Vermont Licensing Bulletin (Prometric)", "url": "https://www.prometric.com/files/vermont/Vermont-Licensing-Bulletin.pdf"}
       ],
-      "gaps": ["Fingerprints: the bulletin does not mention them. Confirm with the Department.", "The Prometric bulletin (undated) lists a $41.50 application fee for online applications. The statute sets $30 plus a $30 license fee, and NIPR lists $60, so the page uses $60."]
+      "gaps": ["The Prometric bulletin (undated) lists a $41.50 application fee for online applications. The statute sets $30 plus a $30 license fee, and NIPR lists $60, so the page uses $60."]
     },
     "WY": {
       "extra": [
@@ -254,7 +254,7 @@
         {"label": "How to apply", "section": "apply", "value": "Pass the Maryland exam, then pay the $54 fee and submit the NAIC Uniform Individual Application online through NIPR, or mail a paper application. Complete applications are usually verified in 1 to 7 business days, with a final decision in 7 to 10.", "source": "Maryland Insurance Administration, Producer initial and renewal licenses", "url": "https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx"},
         {"label": "How to renew", "section": "renew", "value": "The renewal fee is $69 ($54 plus a $15 fraud prevention fee). Finish continuing education no later than 15 days before the license expires. Within one year after expiration you can reinstate with a $100 reinstatement fee; after that you must reapply.", "source": "Maryland Insurance Administration, Producer initial and renewal licenses", "url": "https://insurance.maryland.gov/Producer/Pages/Producer-Initial-and-Renewal-Licenses.aspx"}
       ],
-      "gaps": ["Fingerprints and background check: the MIA page does not mention them. Pre-licensing course: required, but the MIA page gives no hours."]
+      "gaps": ["Pre-licensing course: required, but the MIA page gives no hours."]
     },
     "WI": {
       "extra": [
@@ -290,7 +290,7 @@
         {"label": "License fee", "section": "apply", "value": "$80 total initial license fee per insurer. The Notice of Appointment fee of $40 is listed separately.", "source": "Alabama Department of Insurance, Producer Requirements (Individuals)", "url": "https://aldoi.gov/Licensing/ProducerReq.aspx"},
         {"label": "License term and renewal", "section": "renew", "value": "Renew every two years based on your birth month. The biennial renewal fee is $70, and there is a 30-day grace period with a $50 late fee plus the renewal fee.", "source": "Alabama Department of Insurance, Producer Requirements (Individuals)", "url": "https://aldoi.gov/Licensing/ProducerReq.aspx"}
       ],
-      "gaps": ["Fingerprint fee amount: the Fingerprinting page says to pay the required fee but gives no amount. Check fieldprintalabama.com."]
+      "gaps": []
     },
     "LA": {
       "extra": [
@@ -309,7 +309,7 @@
       "extra": [
         {"label": "License term and renewal", "section": "renew", "value": "Your license expires on the last day of your birth month, in even years if you were born in an even year and in odd years if you were born in an odd year. The first renewal is not prorated.", "source": "Nebraska Department of Insurance, Candidate Information Bulletin", "url": "https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf"}
       ],
-      "gaps": ["Fingerprints: not mentioned in the bulletin. Confirm with the Department whether a background check is required."]
+      "gaps": []
     },
     "ID": {
       "extra": [
