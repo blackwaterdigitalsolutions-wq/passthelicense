@@ -776,6 +776,16 @@ MARK = ('<svg class="mark" width="32" height="32" viewBox="0 0 64 64" aria-hidde
         '<path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 COST = load_json('license_costs.json')  # license cost calculator (#1754): checked amounts and its launch switch
 COST_PAGE = 'license-cost.html'
+def cost_link(p, x, code, facts):
+    """Link from a state page to the calculator, opened on that state. A # address, not ?, so search engines see one page."""
+    if not COST['live'] or x['slug'] not in COST['amounts']: return ''
+    r, nm = license_cost.state(facts, COST['amounts'][x['slug']].get(code)), STATE_NAMES[code]
+    a = f'<a href="{p}{COST_PAGE}#exam={x["slug"]}&amp;state={code}">'
+    if r['uncounted']: return f'<p class="cost-link">{a}See what a {e(x["name"].lower())} license costs in {e(nm)}, fee by fee</a></p>'
+    lo, hi = license_cost.money(r['lo']), license_cost.money(r['hi'])
+    tot = f'come to <strong>{lo}</strong>' if lo == hi else f'come to between <strong>{lo} and {hi}</strong>'
+    return (f'<p class="cost-link">In {e(nm)}, the exam, license and any fingerprint fees for a {e(x["name"].lower())} license {tot} '
+            f'if you get both lines and pass on the first try. {a}See each cost and its source</a></p>')
 def study_nav():
     # built at page time: CHEAT_SHEETS is filled further down the file
     return ([('topics.html', 'Study topics'), ('study-plan.html', 'Study plan')] +
@@ -2580,7 +2590,7 @@ for s in STATES:
         dateline = f'<p class="dateline">Licensing facts checked on <time datetime="{d.isoformat()}">{d.strftime("%B")} {d.day}, {d.year}</time></p>'
         facts_block = body_template('state_facts.html', nm=e(nm), exam_name_lower=e(x['name'].lower()),
             summary=e(st.get('summary', '')), rows=rows, olinks=olinks,
-            dept_link=dept_link, next_steps=licensing_links(p, s))
+            dept_link=dept_link, next_steps=licensing_links(p, s), cost_link=cost_link(p, x, s['code'], st['facts']))
         faqs = [(f['q'], f['a'], f['source'], f['url']) for f in st['faqs']] + faqs
     pass_attr = (lambda ps: f' data-pass-pct="{ps[0]}" data-pass-src="{e(ps[1])}" data-pass-url="{e(ps[2])}" data-pass-lic="{e(x["name"].lower())}"' if ps else '')(PASS.get((x["slug"], s["code"])))
     # Issue #244: on-page shortcuts. Licensing facts only when the verified facts block is shown.

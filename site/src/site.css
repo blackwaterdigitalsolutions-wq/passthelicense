@@ -366,6 +366,7 @@ details.faq .cite{display:block}
 .facts > div:first-child{border-top:0}
 .facts dt{font-weight:600;font-size:0.875rem;color:var(--muted)}  /* lighter key/value list (#1416) */
 .facts dd{margin:0}
+.cost-link{margin:16px 0 0}  /* state pages: total and link to the calculator (#1754) */
 .facts dd ul{margin:0;padding-left:20px}
 .sources{margin-top:16px}
 .sources h3{font-size:1rem;margin-bottom:6px}
