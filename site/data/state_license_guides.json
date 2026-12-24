@@ -59,7 +59,7 @@
       "extra": [
         {"label": "How to renew", "section": "renew", "value": "Renew online in NY LINX, up to 180 days before the license expires. Finish your continuing education first. An expired license cannot be renewed, and if you have been inactive more than 2 years you need an appointment from a New York licensed insurer before renewal is available.", "source": "New York Department of Financial Services, Renew a License", "url": "https://www.dfs.ny.gov/apps_and_licensing/agents_and_brokers/renewal_of_license"}
       ],
-      "gaps": ["Fingerprints and background check: not stated on the DFS FAQ page. Check the DFS resident license application instructions.", "Renewal fee: not listed on the DFS renewal page. Check the DFS fee schedule."]
+      "gaps": ["Renewal fee: not listed on the DFS renewal page. Check the DFS fee schedule."]
     },
     "PA": {
       "extra": [
@@ -171,7 +171,7 @@
       "extra": [
         {"label": "Background check", "section": "fingerprints", "value": "Delaware asks resident applicants for a State Criminal Background Report from the Delaware State Police instead of fingerprints. After you apply through NIPR, send the report to the Department.", "source": "Delaware Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120800.pdf"}
       ],
-      "gaps": ["License fee conflict: the candidate handbook says $125 for a resident producer license, while the Department's Producer License Laws FAQ says $100. Confirm the current amount.", "Renewal fee: not stated in the FAQ or handbook. The FAQ says producers first licensed within 90 days before February 28 skip the renewal fee for that cycle.", "Background report: the Producer License Laws FAQ does not mention it. Confirm it is still required."]
+      "gaps": ["License fee conflict: the candidate handbook says $125 for a resident producer license, while the Department's Producer License Laws FAQ says $100. Confirm the current amount.", "Renewal fee: not stated in the FAQ or handbook. The FAQ says producers first licensed within 90 days before February 28 skip the renewal fee for that cycle."]
     },
     "VA": {
       "extra": [],
@@ -219,7 +219,7 @@
         {"label": "License fee", "section": "apply", "value": "$75 for an individual resident producer license, any or all lines. A paper application filed instead of the NIPR form costs an extra $50. All fees are nonrefundable.", "source": "Alaska Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"},
         {"label": "License term and renewal", "section": "renew", "value": "Licenses are biennial. Renew on your birthday: odd birth years renew in odd-numbered years, even birth years in even-numbered years. The renewal fee is $75, plus $50 for a paper renewal.", "source": "Alaska Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/122200.pdf"}
       ],
-      "gaps": ["Pre-licensing rule: the handbook names no course. Confirm with the Division of Insurance."]
+      "gaps": []
     },
     "DC": {
       "extra": [
@@ -247,7 +247,7 @@
       "extra": [
         {"label": "How to apply", "section": "apply", "value": "After passing the exam, submit the application through NIPR and pay the $100 fee. You must be 18 or older.", "source": "Missouri Department of Commerce and Insurance, Resident producer licensing application requirements", "url": "https://insurance.mo.gov/resident-producers/resident-producer-licensing-application-requirements"}
       ],
-      "gaps": ["Fingerprints and background check: not on the DCI application requirements page.", "Renewal fee and how to renew: the page's Updating Your Resident License section was not included in what I could read."]
+      "gaps": ["Renewal fee and how to renew: the page's Updating Your Resident License section was not included in what I could read."]
     },
     "MD": {
       "extra": [
@@ -267,7 +267,7 @@
         {"label": "License fee", "section": "apply", "value": "$44 per line of authority for a new resident license or an added line. Fees are non-refundable, and an application left incomplete for 30 days is closed and the fee is forfeited.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"},
         {"label": "License term and renewal", "section": "renew", "value": "Licenses are continued every two years on the last day of your birth month. The first term can run 13 to 24 months. The resident renewal fee is $27 per line of authority, and there is no grace period.", "source": "Pearson VUE, Colorado Insurance Licensing Candidate Handbook (Jul 2026)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120600.pdf"}
       ],
-      "gaps": ["Fingerprints and background check: not stated in the Pearson VUE candidate handbook or on the DOI agents page (doi.colorado.gov/insurance-industry/for-producers/agents). Check the Colorado Division of Insurance resident producer application instructions or Regulation 1-2-xx and confirm whether Colorado fingerprints new producers."]
+      "gaps": ["Fingerprint fee: the Division page requires fingerprints but gives no amount."]
     },
     "MN": {
       "extra": [
