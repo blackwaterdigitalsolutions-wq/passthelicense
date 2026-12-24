@@ -28,7 +28,7 @@ import subprocess
 import sys
 
 import banks
-from validate_wave import longest_correct_count
+from validate_wave import longest_correct_count, standout_count
 
 REPO = "blackwaterdigitalsolutions-wq/passthelicense"
 OWNERS = [("for-claude", "Claude"), ("claude", "Claude"), ("for-codex", "Codex"),
@@ -90,11 +90,15 @@ def answer_length_report():
     print("\nANSWER LENGTHS (single-longest correct choice)")
     for prefix, kind, path in banks.all_banks():
         with open(path, newline="", encoding="utf-8-sig") as f:
-            longest, total = longest_correct_count(csv.DictReader(f))
+            rows = list(csv.DictReader(f))
+        longest, total = longest_correct_count(rows)
+        right, stand = standout_count(rows)
         share = 100 * longest / total if total else 0
         print(f"  {prefix} {kind}: {longest}/{total} ({share:.1f}%)"
               + (" -- above 35%" if longest * 100 > 35 * total else
-                 " -- above 30%" if longest * 100 > 30 * total else ""))
+                 " -- above 30%" if longest * 100 > 30 * total else "")
+              + (f"; standout choice is right {right}/{stand} ({100 * right / stand:.0f}%)" if stand else "")
+              + (" -- above 40%" if right * 100 > 40 * stand else ""))
 
 
 def card_report():
