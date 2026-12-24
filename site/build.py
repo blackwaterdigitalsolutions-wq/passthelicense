@@ -328,7 +328,7 @@ SAMPLE_ID = 'L-073'  # insurance question shown in the home page hero
 # Issue #612: one hero sample per field, so a securities visitor is not shown an insurance question.
 # A field whose sample ID is missing from its bank falls back to that bank's first question.
 # Issue #1624: the registry fields get their own sample too (they showed a Series 6 question before).
-SAMPLE_IDS = {'Insurance': SAMPLE_ID, 'Securities': 'S6-017', 'Transportation': 'CDL-012', 'Mortgage': 'MLO-042',
+SAMPLE_IDS = {'Insurance': SAMPLE_ID, 'Securities': 'S6-004', 'Transportation': 'CDL-008', 'Real Estate': 'RE-004', 'Mortgage': 'MLO-042',
               'Healthcare': 'PTCB-002'}
 # Date shown at the top of each legal page. Change it only when that page's text changes.
 LEGAL_UPDATED = {'disclaimer.html': 'December 2, 2026', 'privacy.html': 'November 28, 2026', 'terms.html': 'October 14, 2026'}
@@ -1712,7 +1712,8 @@ def _sample_for(field):
         q = next((q for q in GEN if q['id'] == SAMPLE_IDS['Insurance']), GEN[0] if GEN else None)
         return q and (q['id'], next((x['page'] for x in EXAMS if q['line'] in x['lines']), MAIN['page']))
     if field == 'Real Estate':
-        return RE_NAT[0]['id'], RE_TEST
+        q = next((q for q in RE_NAT if q['id'] == SAMPLE_IDS['Real Estate']), RE_NAT[0])
+        return q['id'], RE_TEST
     slug = next((f['slug'] for f in REGISTRY_FIELDS if f['name'] == field and not f['legacy']), None)
     reg = [x for x in REGISTRY_EXAMS if x['live'] and x['qs'] and x['field'] == slug]
     if reg:  # a registry field (#1624): its own sample, else its first live exam's first question
@@ -3574,7 +3575,7 @@ for g in GUIDES:
     article = guide_format.article(g, link, toc=toc, show_placeholders=True, h2_hook=_slot)
     if n_h2[0] < 3: article += '\n<div class="ad-slot" data-ad="guide-mid"></div>'
     toc_html = ('<aside class="rail plain toc" aria-label="On this page"><p class="rh">On this page</p><ol>' +
-                ''.join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc) + '</ol></aside>') if len(toc) >= 4 else ''
+                ''.join(f'<li><a href="#{i}">{e(re.sub(r"^\d+[.)]\s+", "", t))}</a></li>' for i, t in toc) + '</ol></aside>') if len(toc) >= 4 else ''
     nxt = _gby.get(g.get('next', ''))
     next_box = (f'<div class="next-guide"><span class="muted">Next in this series</span>{_guide_card(p, nxt)}</div>' if nxt else '')
     rel = [_gby[r] for r in g['related']]

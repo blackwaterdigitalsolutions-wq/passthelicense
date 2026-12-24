@@ -726,9 +726,10 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       r('availability').textContent=msg;
       var start=$('[data-act="start"]');
       start.disabled=!pending&&!n;
-      start.textContent='Start '+(n?(/^(8|11$|18$)/.test(String(n))?'an ':'a ')+n+'-question ':'')+
+      start.textContent='Start '+(n?n+' questions':(opts.mode==='exam'?'exam-mode test':'practice test'));
+      start.setAttribute('aria-label','Start '+(n?(/^(8|11$|18$)/.test(String(n))?'an ':'a ')+n+'-question ':'')+
         (fixedState?((STATES[fixedState]||fixedState)+' '):'')+
-        (opts.mode==='exam'?'exam-mode test':'practice test');
+        (opts.mode==='exam'?'exam-mode test':'practice test'));
       var c=$('.seg[data-key="content"] [data-val="state"] small');if(c)c.textContent=nf(s.length)+' eligible questions';
       c=$('.seg[data-key="content"] [data-val="general"] small');if(c)c.textContent=nf(g.length)+' questions';
       var all=$('.seg[data-key="count"] [data-val="all"]');if(all)all.textContent='All ('+(pending?'...':nf(selectedPool(g,s,'all').length))+')';

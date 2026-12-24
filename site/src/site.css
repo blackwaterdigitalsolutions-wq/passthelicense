@@ -1858,6 +1858,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .dir-note{margin:16px 0 0;font-size:0.9375rem;color:var(--muted)}
 .dir-note .linklike{color:var(--link)}
 .hpath-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+@media (min-width:56.25em){.hpath-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}  /* six paths: two rows of three (#1843); a seventh wraps to a third row */
 .hpath{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line-strong);border-radius:16px;color:var(--ink);text-decoration:none;background:var(--paper)}
 .hpath:hover,.tool-tile:hover{border-color:var(--ink)}
 .hpath-h{font-weight:700;font-size:1.0625rem}

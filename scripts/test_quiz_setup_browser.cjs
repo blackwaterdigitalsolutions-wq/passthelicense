@@ -55,7 +55,8 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
       await details.locator('summary').focus();await page.keyboard.press('Enter');
       assert.notEqual(await details.getAttribute('open'),null);
       await seg('count','10');
-      assert.match(await start.innerText(),/10-question/);
+      assert.match(await start.innerText(),/Start 10 questions/);  // #1844 short label
+      assert.match(await start.getAttribute('aria-label'),/10-question/);
       await details.locator('summary').click();
       await start.click();await page.locator('[data-v=quiz]').waitFor({state:'visible'});
       assert.equal((await saved()).qs.length,10);
