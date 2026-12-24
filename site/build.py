@@ -3184,7 +3184,8 @@ def _ngn_page(x, f):
         '<p>Independent study material. NCLEX, NCLEX-RN and NCLEX-PN are registered trademarks of NCSBN, which is not affiliated '
         'with Pass the License.</p></section>'
         f'<section class="block narrow" id="faqs"><h2>{nm} FAQs</h2>{faq_html(faqs)}</section>'
-        '<section class="block narrow prose">' + nclex_legal_section() + nclex_footer() + '</section>')  # #1571
+        f'<section class="block narrow prose"><p>{NCLEX_POLICY}</p><p><a href="/disclaimer.html#nclex">Full NCLEX disclaimer</a></p>'
+        + nclex_footer() + '</section>')  # #1571; #1793: the full text shows once (the Before you start card) and opens from the banner
     quiz = (nclex_notices() +  # #1571: banner and one-time acknowledgement before the practice tool
             f'<div class="ngn-sim-host" id="practice" data-ngn-sim="@{e(x["slug"])}" data-ngn-src="ngn-{e(x["slug"])}.js"'
             + (' data-ngn-collect="1"' if x.get('collect_responses') else '') + '>'

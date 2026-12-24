@@ -1984,6 +1984,10 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .ngn-sim-start h2,.ngn-quiz-start h2{margin-top:0}
 .ngn-form-pick{border:0;margin:0 0 8px;padding:0}
 .ngn-form-pick legend{font-weight:700;margin-bottom:6px}
+.ngn-form-pick{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:16px}
+.ngn-short:empty{display:none}
+.ngn-form-note{margin:16px 0 0;color:var(--muted);font-size:.9375rem}
+@media (max-width:480px){.ngn-sim-start h2,.ngn-quiz-start h2{font-size:1.375rem}}
 .ngn-radio{display:flex;align-items:center;gap:8px;margin:4px 0}
 .ngn-radio input,.ngn-check-row input{width:24px;height:24px;margin:0;flex:none}
 .ngn-short,.ngn-count-note{font-size:0.875rem;color:var(--muted);min-height:1em}
