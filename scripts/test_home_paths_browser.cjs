@@ -49,6 +49,10 @@ const tab=p=>p.evaluate(()=>(document.querySelector('[data-sample-tab][aria-pres
   await page.setViewportSize({width:390,height:844});await page.goto(origin+'/');
   const xs=await page.$$eval('.home-paths .hpath',as=>as.map(a=>Math.round(a.getBoundingClientRect().left)));
   assert.equal(new Set(xs).size,1,'one column on phones');
+  // #1839: compact rows, still full tap targets that read and link the same
+  const rows=await page.$$eval('.home-paths .hpath',as=>as.map(a=>({h:a.getBoundingClientRect().height,t:a.textContent,href:a.getAttribute('href')})));
+  rows.forEach((r,i)=>{assert.ok(r.h>=44&&r.h<=90,'compact row: '+JSON.stringify(r));assert.match(r.t,/See the path/);assert.equal(r.href,cards[i].href);});
+  assert.ok(await page.locator('.home-paths').evaluate(e=>e.offsetHeight)<=620,'section is about half its old 1138px');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no sideways scroll');
 
   assert.deepEqual(errors,[]);

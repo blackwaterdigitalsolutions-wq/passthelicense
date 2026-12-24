@@ -1862,6 +1862,16 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .hpath-h{font-weight:700;font-size:1.0625rem}
 .hpath-seq{font-size:0.875rem;color:var(--muted)}
 .hpath-go{margin-top:auto;padding-top:6px;font-size:0.9375rem;font-weight:700;color:var(--link)}
+/* #1839: compact rows below tablet width: job, exam order, arrow */
+@media (max-width:47.5em){
+  .hpath-grid{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line-strong)}
+  .hpath{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:1px;align-items:center;min-height:44px;padding:10px 2px;border:0;border-bottom:1px solid var(--line-strong);border-radius:0;background:none}
+  .hpath:hover{background:var(--wash)}
+  .hpath-h,.hpath-seq{grid-column:1}
+  .hpath-seq{line-height:1.35}
+  .hpath-go{grid-column:2;grid-row:1/3;margin:0;padding:0;font-size:1.25rem}
+  .hpath-gt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
 .tool-tile{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px solid var(--line-strong);border-radius:14px;color:var(--ink);text-decoration:none;background:var(--paper)}
 .tool-tile svg{color:var(--navy);margin-bottom:8px}
