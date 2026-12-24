@@ -47,6 +47,17 @@ const sample = {exam: 'RN', slug: 'nclex-rn', needs: NEEDS, items: prev.items.co
     assert.deepStrictEqual(srcs, ['ngn-legal.js', 'ngn-score.js', 'ngn-render.js', 'ngn-case.js', `ngn-${slug}.js`, 'ngn-sim.js'], `${slug} script order`);
     assert.strictEqual(await page.locator('.nclex-banner').count(), 1, `${slug} disclaimer banner (#1571)`);
     assert.strictEqual(await page.locator('.nclex-tm').count(), 1, `${slug} trademark footer (#1571)`);
+    // #1793: the full text is in the banner's fold-out and the Before you start card, and not repeated down the page.
+    const full = 'have not been reviewed by a licensed nurse or other clinician';
+    assert.ok((await page.locator('.nclex-banner details').textContent()).includes(full), `${slug} banner opens the full text`);
+    assert.ok((await page.locator('#ngn-ack').textContent()).includes(full), `${slug} Before you start has the full text`);
+    assert.strictEqual((await page.content()).split(full).length - 1, 2, `${slug} full disclaimer is not repeated`);
+    assert.strictEqual(await page.locator('.nclex-tm').locator('xpath=..').locator('a[href*="disclaimer"]').count(), 1, `${slug} links the full disclaimer`);
+    await page.setViewportSize({width: 390, height: 844});
+    await page.evaluate(() => scrollTo(0, 0));
+    const start = await page.locator('.ngn-sim-go').boundingBox();
+    assert.ok(start.y + start.height <= 844, `${slug} Start is on a phone's first screen: ${start.y + start.height}`);
+    await page.setViewportSize({width: 1280, height: 900});
     assert.strictEqual(await page.locator('h1').innerText(), `${name} practice test`);
     assert.strictEqual(await page.locator('.quiz-loading').count(), 0, 'loading note replaced');
     const facts = await page.locator('#exam-facts').innerText();

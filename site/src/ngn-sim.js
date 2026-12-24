@@ -349,9 +349,7 @@
       wrap.textContent = '';
       var simBox = el('section', {className: 'ngn-sim-start', 'aria-labelledby': 'ngn-sim-h'});
       add(simBox, el('h2', {id: 'ngn-sim-h', tabindex: '-1'}, 'Full-length practice exam'),
-          el('p', null, 'A fixed form built from the NCLEX test plan: content items in each client need category, ' +
-             '3 case studies and 15 pretest-style items. Like the real exam there is a 5-hour clock, an on-screen ' +
-             'calculator, no going back, and every item must be answered before Next. Rationales wait until the end.'));
+          el('p', null, 'A 5-hour clock and no going back, like the real exam. Rationales wait until the end.'));
       var saved = loadRun();
       if (saved) {
         var done = countDone(saved);
@@ -380,6 +378,10 @@
           track('practice_test_start', {exam_id: slug, test_mode: 'exam', test_kind: 'sim-' + f.id, question_count: built.items});
           runSim(run);
         }));
+        // The details sit under Start so the button is on a phone's first screen (#1793).
+        add(simBox, el('p', {className: 'ngn-form-note'}, 'A fixed form built from the NCLEX test plan: content items in each ' +
+          'client need category, 3 case studies and 15 pretest-style items. There is an on-screen calculator, and every item ' +
+          'must be answered before Next.'));
         showShort();
       }
       var quiz = quizBox();

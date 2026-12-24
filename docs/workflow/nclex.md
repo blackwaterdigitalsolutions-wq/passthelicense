@@ -567,6 +567,9 @@ not clinical advice; never use for patient care; may contain errors; no pass gua
 end with a short practice-only line. Content must never read as clinical instructions to a real
 patient's care: write it as exam reasoning about a fictional client.
 
+Placement on the exam pages (#1793): the full text shows once, in the "Before you start" card, and opens from the
+short banner at the top. The foot of the page links to it instead of repeating it. The wording is Trevor's: do not edit it.
+
 ## 11. Answer data for calibration (#1607)
 
 How the anonymous answer data for the adaptive exam is collected, switched on and read: `docs/workflow/nclex-responses.md`.
