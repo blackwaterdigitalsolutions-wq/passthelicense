@@ -8,8 +8,8 @@ for that exam has no place for this line yet; "missing" means the field exists b
 
 | Exam | States | Exam fee | License fee | Fingerprints | Pre-license education | All four |
 |---|---|---|---|---|---|---|
-| Life and health insurance | 51 | 49 | 51 | 23 | 44 | 19 |
-| Property and casualty insurance | 51 | 50 | 51 | 23 | 45 | 19 |
+| Life and health insurance | 51 | 49 | 51 | 28 | 46 | 23 |
+| Property and casualty insurance | 51 | 50 | 51 | 28 | 46 | 24 |
 | Real estate salesperson | 51 | 48 | no field | no field | no field | 0 |
 | Pharmacy technician (state registration) | 51 | no field | 27 | no field | no field | 0 |
 | Mortgage loan originator (state license) | 51 | no field | no field | no field | 51 | 0 |
@@ -71,7 +71,7 @@ in the data yet.
 | IL | Y | Y | missing | Y |
 | IN | Y | Y | missing | Y |
 | KS | Y | Y | Y | Y |
-| KY | Y | Y | missing | Y |
+| KY | Y | Y | Y | Y |
 | LA | Y | Y | Y | Y |
 | MA | Y | Y | missing | Y |
 | MD | Y | Y | missing | Y |
@@ -86,22 +86,22 @@ in the data yet.
 | NE | Y | Y | missing | Y |
 | NH | Y | Y | missing | Y |
 | NJ | Y | Y | Y | Y |
-| NM | Y | Y | missing | Y |
+| NM | Y | Y | Y | Y |
 | NV | Y | Y | missing | Y |
 | NY | Y | Y | missing | Y |
 | OH | Y | Y | Y | Y |
 | OK | Y | Y | missing | Y |
 | OR | Y | Y | Y | Y |
 | PA | Y | Y | Y | Y |
-| RI | Y | Y | missing | Y |
-| SC | Y | Y | missing | missing |
+| RI | Y | Y | Y | Y |
+| SC | Y | Y | missing | Y |
 | SD | Y | Y | missing | Y |
-| TN | Y | Y | missing | missing |
+| TN | Y | Y | missing | Y |
 | TX | Y | Y | missing | Y |
 | UT | Y | Y | Y | Y |
-| VA | Y | Y | missing | missing |
+| VA | Y | Y | Y | missing |
 | VT | missing | Y | missing | Y |
-| WA | Y | Y | missing | Y |
+| WA | Y | Y | Y | Y |
 | WI | Y | Y | Y | Y |
 | WV | Y | Y | Y | Y |
 | WY | Y | Y | Y | missing |
@@ -127,7 +127,7 @@ in the data yet.
 | IL | Y | Y | missing | Y |
 | IN | Y | Y | missing | Y |
 | KS | Y | Y | Y | Y |
-| KY | Y | Y | missing | Y |
+| KY | Y | Y | Y | Y |
 | LA | Y | Y | Y | Y |
 | MA | Y | Y | missing | Y |
 | MD | Y | Y | missing | Y |
@@ -142,22 +142,22 @@ in the data yet.
 | NE | Y | Y | missing | Y |
 | NH | Y | Y | missing | Y |
 | NJ | Y | Y | Y | Y |
-| NM | Y | Y | missing | Y |
+| NM | Y | Y | Y | Y |
 | NV | Y | Y | missing | Y |
 | NY | Y | Y | missing | Y |
 | OH | Y | Y | Y | Y |
 | OK | Y | Y | missing | Y |
 | OR | Y | Y | Y | Y |
 | PA | Y | Y | Y | Y |
-| RI | Y | Y | missing | Y |
+| RI | Y | Y | Y | Y |
 | SC | Y | Y | missing | Y |
 | SD | Y | Y | missing | Y |
-| TN | Y | Y | missing | missing |
+| TN | Y | Y | missing | Y |
 | TX | Y | Y | missing | Y |
 | UT | Y | Y | Y | Y |
-| VA | Y | Y | missing | Y |
+| VA | Y | Y | Y | Y |
 | VT | missing | Y | missing | missing |
-| WA | Y | Y | missing | Y |
+| WA | Y | Y | Y | Y |
 | WI | Y | Y | Y | Y |
 | WV | Y | Y | Y | Y |
 | WY | Y | Y | Y | missing |

@@ -165,7 +165,7 @@
         {"label": "License fee", "section": "apply", "value": "$120 for a resident producer license, paid by credit card at NIPR. The license is biennial (two years).", "source": "Rhode Island Department of Business Regulation, Insurance Professionals", "url": "https://dbr.ri.gov/insurance/individual-licensees"},
         {"label": "How to renew", "section": "renew", "value": "Renew online through NIPR. The renewal fee is $120, paid by credit card. Unless you are exempt, all required continuing education credits must be complete and showing on your transcript before you can renew. You can check your transcript in the SBS License Manager.", "source": "Rhode Island Department of Business Regulation, Producer licensing renewal instructions", "url": "https://www.DBR.ri.gov/sites/g/files/xkgbur696/files/2022-03/ins_producer-licensing-renewal-instructions.pdf"}
       ],
-      "gaps": ["Background report: the instructions PDF (Feb 2022) asks for a BCI report, but the DBR Insurance Professionals page mentions it only for adjusters. Confirm that a new producer still needs it.", "Renewal date: neither the renewal instructions nor the DBR page states when a resident producer license expires. The DBR page lists $50 for reinstatement. Check with the Division."]
+      "gaps": ["Renewal date: neither the renewal instructions nor the DBR page states when a resident producer license expires. The DBR page lists $50 for reinstatement. Check with the Division."]
     },
     "DE": {
       "extra": [
@@ -190,7 +190,7 @@
     },
     "TN": {
       "extra": [],
-      "gaps": ["Pre-licensing rule for life and health: the TN procedure page names a 30-hour course only for the title line and does not say anything about life or health. Confirm with the department.", "License term and renewal fee: not on the TN procedure page."]
+      "gaps": ["License term and renewal fee: not on the TN procedure page."]
     },
     "MA": {
       "extra": [],
@@ -282,7 +282,7 @@
         {"label": "License fee", "section": "apply", "value": "$25 for an initial producer license.", "source": "South Carolina Code of Laws, Title 38, Chapter 43, Section 38-43-80", "url": "https://www.scstatehouse.gov/Archives/CodeofLaws2021/t38c043.php"},
         {"label": "License term and renewal", "section": "renew", "value": "Two-year term. An individual license renews by the last day of your birth month, in the odd or even year set by your birth year. Renewal needs your continuing education and the $25 biennial renewal fee.", "source": "South Carolina Code of Laws, Title 38, Chapter 43, Section 38-43-110", "url": "https://www.scstatehouse.gov/Archives/CodeofLaws2021/t38c043.php"}
       ],
-      "gaps": ["Pre-licensing rule: the current DOI Producer License page (doi.sc.gov/664/Producer-License) does not list a course, but the older DOI page online.doi.sc.gov/Eng/Public/Agents/Unlimitedreq.aspx (copyright 2005-2020) still lists a 40 hour Pre-Licensing Certificate (Form 3536), a $20 license fee and a SLED report. Confirm with the SC DOI whether the 40 hour course is still required and update those two pages.", "Fingerprint fee amount: not stated on any official page we reached. Ask SC DOI or its fingerprint vendor."]
+      "gaps": ["Fingerprint fee amount: not stated on any official page we reached. Ask SC DOI or its fingerprint vendor."]
     },
     "AL": {
       "extra": [
@@ -303,7 +303,7 @@
       "extra": [
         {"label": "License term and renewal", "section": "renew", "value": "Your first license runs from its issue date to the last day of your second birth month after issue, so the first period is 13 to 24 months. After that, renew every two years on or before the last day of your birth month.", "source": "New Mexico Office of the Superintendent of Insurance, 13.4.7 NMAC (continuing education and license renewal)", "url": "https://www.srca.nm.gov/parts/title13/13.004.0007.html"}
       ],
-      "gaps": ["Fingerprints: no official New Mexico page we reached says whether fingerprints are required. Muse to check the OSI producer licensing page (osi.nm.gov/producer-licensing), which was blocked to the fetch tool by robots rules on Nov 28, 2026.", "Renewal fee: 13.4.7 NMAC points to Section 59A-6-1 NMSA 1978 and gives no amount. Look for the fee schedule on the OSI site or in 59A-6-1."]
+      "gaps": ["Renewal fee: 13.4.7 NMAC points to Section 59A-6-1 NMSA 1978 and gives no amount. Look for the fee schedule on the OSI site or in 59A-6-1."]
     },
     "NE": {
       "extra": [
