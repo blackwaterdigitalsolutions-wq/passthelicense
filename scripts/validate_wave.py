@@ -23,6 +23,9 @@ Checks:
   7. Reviewed column left empty
   8. Correct choice is the single longest option in at most 35% of rows
      (warn above 30%)
+  9. When one choice stands out (over 25 characters and at least 40% longer than every
+     other), it is the correct one in at most 40% of those rows (#1796). Fails from 5
+     correct standouts up, warns from 2, so a short file is not failed by chance.
 
 Flashcard files (FC_...) are checked by scripts/cards.py, same run.
 NCLEX batches (incoming/NCLEX_*.json) are checked by scripts/nclex.py, same run.
@@ -76,7 +79,29 @@ def longest_correct_count(rows):
     return sum(longest_correct(q) for q in valid), len(valid)
 
 
+def standout(q):
+    """The letter of a choice that clearly stands out (over 25 characters and at least 40% longer than every
+    other), or None. Test-wise readers pick it without knowing the answer (#1796)."""
+    (top, letter), (second, _) = sorted(((len(q.get('Choice ' + k, '').strip()), k) for k in 'ABCD'), reverse=True)[:2]
+    return letter if top > 25 and top * 10 >= second * 14 else None
+
+
+def standout_count(rows):
+    """Return (standouts that are correct, rows with a standout) for parsed question dicts."""
+    found = [(standout(q), q['Answer'].strip()) for q in rows if q.get('Answer', '').strip() in ('A', 'B', 'C', 'D')
+             and all(q.get('Choice ' + letter, '').strip() for letter in ('A', 'B', 'C', 'D')) and standout(q)]
+    return sum(letter == answer for letter, answer in found), len(found)
+
+
 def check_answer_lengths(path, rows):
+    right, stand = standout_count(rows)
+    if right * 100 > 40 * stand and right >= 2:
+        msg = (f'a choice much longer than the others is the correct one in {right} of {stand} rows that have one '
+               f'({100 * right / stand:.0f}%)')
+        if right >= 5:
+            err(path, msg + '; maximum is 40%')
+        else:
+            print(f'WARNING {path}: {msg}; target is at most 40%')
     longest, total = longest_correct_count(rows)
     if not total:
         return
