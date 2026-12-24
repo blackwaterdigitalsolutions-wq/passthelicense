@@ -1,6 +1,8 @@
 // Build and serve site/dist at localhost:8765, then run with Playwright.
 // Issue #347: buttons keep readable text and a clear primary/secondary
 // hierarchy in manual Dark and System-dark, in normal, hover and focus states.
+// Issue #1841: the main button is yellow in dark mode and navy in light mode, with no hard shadow; the footer
+// button is yellow in both because the footer is navy.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
@@ -27,7 +29,7 @@ async function colors(loc){
 const CASES=[
   {page:'/insurance.html',sel:'.state-pick button.btn.go',name:'Start practicing',kind:'go'},
   {page:'/index.html',sel:'footer button.btn.go',name:'footer Subscribe',kind:'go'},
-  {page:'/404.html',sel:'.actions a.btn:not(.ghost):not(.go)',name:'404 primary',kind:'primary'},
+  {page:'/404.html',sel:'.actions a.btn:not(.ghost):not(.go)',name:'404 primary',kind:'go'},
   {page:'/404.html',sel:'.actions a.btn.ghost',name:'404 secondary',kind:'ghost'},
   {page:'/topics/property-causes-of-loss.html',sel:'a.btn.ghost',name:'topic secondary',kind:'ghost'},
 ];
@@ -55,13 +57,21 @@ const CASES=[
         assert.ok(r>=4.5,`${mode} ${t.name} ${st}: ${r.toFixed(2)}:1 ${JSON.stringify(c)}`);
         const own=parse(c.own);
         if(t.kind==='go') assert.ok(own.a===1&&own.c[0]>200&&own.c[1]>180&&own.c[2]<150,`${mode} ${t.name} ${st} keeps the yellow primary fill: ${c.own}`);
-        if(t.kind==='primary') assert.ok(own.a===1&&own.c[2]>own.c[0]+60,`${mode} ${t.name} ${st} keeps a filled blue button: ${c.own}`);
         if(t.kind==='ghost'){
           const body=parse(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor)).c;
           assert.ok(own.a===0||luminance(own.c)<luminance(body)+.03,`${mode} ${t.name} ${st} stays outlined, not filled: ${c.own}`);
         }
       }
     }
+  }
+  await page.goto(origin+'/index.html');await page.evaluate(()=>localStorage.setItem('ptl-theme','light'));await page.emulateMedia({colorScheme:'light'});
+  for(const t of CASES.filter(x=>x.kind==='go')){
+    await page.goto(origin+t.page);await page.mouse.move(0,0);
+    const btn=page.locator(t.sel).first(),c=await colors(btn),own=parse(c.own),r=ratio(parse(c.fg).c,parse(c.bg).c);
+    assert.ok(r>=4.5,`light ${t.name}: ${r.toFixed(2)}:1`);
+    if(t.page==='/index.html')assert.ok(own.c[0]>200&&own.c[2]<150,`light ${t.name} stays yellow on the navy footer: ${c.own}`);
+    else assert.ok(own.a===1&&own.c[2]>own.c[0]+60,`light ${t.name} is navy: ${c.own}`);
+    assert.equal(await btn.evaluate(el=>getComputedStyle(el).boxShadow),'none',`light ${t.name} has no hard shadow`);
   }
   await browser.close();
   assert.deepEqual(errors,[]);

@@ -95,20 +95,19 @@ nav.main .nav-panel a{display:block;padding:10px 12px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;line-height:1.2}
 .btn:hover{background:var(--navy-2);border-color:var(--navy-2);color:#fff;text-decoration:none}
-.btn.go{background:var(--hl);color:#141b3d;border-color:#141b3d;box-shadow:3px 3px 0 #141b3d}
-.btn.go:hover{background:var(--hl-2);color:#141b3d}
-.btn.go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141b3d}
+/* #1841: one main button everywhere. Navy in light mode, yellow in dark mode, no hard shadow (Trevor, 2026-12-24).
+   .btn.go is the same button; it stays as a hook for size and layout rules. On the navy footer it is yellow in both. */
+footer.site .btn.go{background:var(--hl);color:#141b3d;border-color:var(--hl)}
+footer.site .btn.go:hover{background:var(--hl-2);border-color:var(--hl-2);color:#141b3d}
 .btn.sm{font-size:0.8125rem;padding:6px 12px}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
 .btn.block{width:100%}
 .btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-:root[data-theme="dark"] .btn{background:#2f44b0;border-color:#2f44b0}
-:root[data-theme="dark"] .btn:hover{background:#3b52c8;border-color:#3b52c8}
+:root[data-theme="dark"] .btn{background:var(--hl);border-color:var(--hl);color:#141b3d}
+:root[data-theme="dark"] .btn:hover{background:var(--hl-2);border-color:var(--hl-2);color:#141b3d}
 :root[data-theme="dark"] .btn.ghost{background:transparent;color:var(--ink);border-color:#4b568f}
 :root[data-theme="dark"] .btn.ghost:hover{background:var(--wash);border-color:var(--ink);color:var(--ink)}
-:root[data-theme="dark"] .btn.go{background:var(--hl);border-color:#141b3d;color:#141b3d}
-:root[data-theme="dark"] .btn.go:hover{background:var(--hl-2);border-color:#141b3d;color:#141b3d}
 /* issue #401: dark cards sit on a lifted surface with a thin border, not a heavy white outline */
 :root[data-theme="dark"] .hero{background:linear-gradient(165deg,#233392 0%,#18235a 62%);border-bottom:2px solid var(--line-strong)}
 :root[data-theme="dark"] footer.site{background:#080d26;border-top:2px solid var(--line-strong)}
@@ -1678,6 +1677,9 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .prog .btn{background:#1d2b6b;border-color:#1d2b6b;color:#fff}
 .prog .btn.ghost{background:transparent;color:#1d2b6b}
 /* #1625: the dark theme's light ghost text vanished on the yellow progress and welcome boxes, which stay yellow */
+/* #1841: these boxes stay yellow in dark mode, so their main button stays navy */
+:root[data-theme="dark"] .prog .btn,:root[data-theme="dark"] .home-welcome .btn{background:#1d2b6b;border-color:#1d2b6b;color:#fff}
+:root[data-theme="dark"] .prog .btn:hover,:root[data-theme="dark"] .home-welcome .btn:hover{background:#2a3c8f;border-color:#2a3c8f;color:#fff}
 :root[data-theme="dark"] .prog .btn.ghost,:root[data-theme="dark"] .home-welcome .btn.ghost{background:transparent;color:#1d2b6b;border-color:#1d2b6b}
 :root[data-theme="dark"] .prog .btn.ghost:hover,:root[data-theme="dark"] .home-welcome .btn.ghost:hover{background:#fff;color:#1d2b6b;border-color:#1d2b6b}
 .prog-weak{margin-top:20px;padding:18px 20px;background:#fff;border:1px solid #f0dd7a;border-radius:12px}
