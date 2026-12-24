@@ -147,7 +147,7 @@ class Series57(unittest.TestCase):
             self.assertEqual(bool(list((dist / 'topics').glob('series-57-*'))), shown)
             sitemap = (dist / 'sitemap-all.xml').read_text()
             for route in ['series-57-practice-test', 'flashcards/series-57', 'topics/series-57-']:
-                self.assertEqual(route in sitemap, shown, route)
+                self.assertEqual(route in sitemap, shown and not route.startswith('flashcards/'), route)  # decks are noindex (#1760)
             for filename in ['index.html', 'exams.html', 'topics.html', 'flashcards/index.html']:
                 self.assertEqual('series-57' in (dist / filename).read_text(), shown, (filename, practice, flashcards))
             self.assertEqual('Zz fixture trader term' in (dist / 'glossary/securities.html').read_text(), shown)

@@ -55,6 +55,26 @@ class SitemapCore(unittest.TestCase):
             m = re.search(r'<link rel="canonical" href="https://[^/"]+/([^"]*)"', t)
             self.assertTrue(m and m.group(1) == u, f'{u} canonical {m and m.group(1)}')
 
+    def test_thin_families_are_noindex_and_out_of_both_sitemaps(self):
+        # #1760 phase 3 step 3: flashcard decks, CDL/NMLS/PTCB state pages and career paths are noindex, except the
+        # pages GA4 showed real entrances on (hub pages, 7 decks, the MLO path).
+        keep = {'flashcards/', 'paths/', 'paths/mortgage-loan-originator', 'flashcards/property-casualty',
+                'flashcards/life-health', 'flashcards/series-66', 'flashcards/series-63', 'flashcards/series-7',
+                'flashcards/series-6', 'flashcards/sie'}
+        fams = [r'^flashcards/', r'^paths/', r'^states/.+-requirements$']
+        for u in keep:
+            self.assertIn(u, self.all, u)
+            t = open(os.path.join(DIST, page_file(u)), encoding='utf-8').read()
+            self.assertNotIn('<meta name="robots" content="noindex', t, u)
+        for u in self.all:
+            self.assertFalse(any(re.search(p, u) for p in fams) and u not in keep, f'noindex family in sitemap-all: {u}')
+        for f in ('flashcards/series-65.html', 'flashcards/real-estate.html', 'paths/insurance-agent.html',
+                  'states/alabama-cdl-requirements.html', 'states/alabama-nmls-requirements.html',
+                  'states/alabama-pharmacy-technician-requirements.html'):
+            t = open(os.path.join(DIST, f), encoding='utf-8').read()
+            self.assertIn('<meta name="robots" content="noindex">', t, f)
+            self.assertNotIn('rel="canonical"', t, f)
+
     def test_merged_63_65_66_pages_redirect(self):
         # #1760 phase 4: one comparison page for the 63/65/66 question; the two old pages 301 to it.
         red = open(os.path.join(DIST, '_redirects')).read()

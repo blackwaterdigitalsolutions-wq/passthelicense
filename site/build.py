@@ -842,6 +842,20 @@ def page_state(path):
     return ''
 
 
+# Issue #1760 (phase 3, step 3): thin templated families stay live and linked for visitors but leave Google's index.
+# GA4 (Oct 23-Dec 22, 2026) showed real entrances on a few pages, so those are exempt: the flashcards hub and the decks
+# with 3+ landing sessions, the career paths hub and the mortgage loan originator path. Undo a family by deleting its rule.
+THIN_KEEP_INDEXED = {'flashcards/index.html', 'paths/index.html', 'paths/mortgage-loan-originator.html'} | {
+    f'flashcards/{s}.html' for s in ('property-casualty', 'life-health', 'series-66', 'series-63', 'series-7', 'series-6', 'sie')}
+THIN_NOINDEX = [
+    ('flashcard decks', lambda u: u.startswith('flashcards/') and u.endswith('.html')),
+    ('CDL, NMLS and PTCB state requirements', lambda u: u.startswith('states/') and u.endswith('-requirements.html')),
+    ('career paths', lambda u: u.startswith('paths/')),
+]
+def thin_family(u):
+    return None if u in THIN_KEEP_INDEXED else next((n for n, rule in THIN_NOINDEX if rule(u)), None)
+
+
 def page(path, title, desc, body, active='', schema=None, noindex=False):
     p = '../' * path.count('/')
     # Issue #970: drop the site name from any title it would push past what search results show in full.
@@ -924,7 +938,7 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
     body = fill_ad_slots(place_ad_slots(body, path))
     pst = page_state(path)  # issue #1133: a state's page remembers that state for the visitor
     return template('page.html', title=e(title), desc=e(desc), body_attr=f' data-page-state="{pst}"' if pst else '',
-                    robots_or_canonical='<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{canon}">',
+                    robots_or_canonical='<meta name="robots" content="noindex">' if noindex or thin_family(path) else f'<link rel="canonical" href="{canon}">',
                     canon=canon, SITE=SITE, FAVICON=FAVICON, FONTS=FONTS, p=p, ld=ld, ADSENSE_SCRIPT=ADSENSE_SCRIPT,
                     CONSENT_HEAD=CONSENT_HEAD, GA_SCRIPT=GA_SCRIPT, POSTHOG_SCRIPT=POSTHOG_SCRIPT, MARK=MARK, nav=nav, og_image=og_image, body=body, col_exams=col_exams, col_study=col_study,
                     year=TODAY.year,
@@ -4458,7 +4472,8 @@ RESUME_PASS.update({x['slug']: round(x['facts']['passing_score']) for x in REGIS
 open(os.path.join(DIST, 'assets', 'q-resume-index.js'), 'w', encoding='ascii').write(
     'window.PTL_RESUME_INDEX=' + json.dumps({'routes': resume_routes, 'ids': resume_ids, 'states': states_js, 'pass': RESUME_PASS},
                                              ensure_ascii=True, separators=(',', ':')) + ';\n')
-urls = [u for u in FILES if u != '404.html' and u not in HIDDEN_PAGES]
+# #1760: thin families are noindex, so they leave sitemap-all.xml too (Search Console reads it; noindex URLs there are errors)
+urls = [u for u in FILES if u != '404.html' and u not in HIDDEN_PAGES and not thin_family(u)]
 # Issue #280: lastmod comes from the git history of each page's own inputs, so unchanged pages keep a
 # stable date. With no usable history (shallow clone, no git) lastmod is left out; see site/lastmod.py.
 LM = lastmod.LastMod(ROOT, DATA)

@@ -180,6 +180,10 @@ class Launch(unittest.TestCase):
     def test_pages_index_and_hubs_link(self):
         sitemap = read(self.dist, 'sitemap-all.xml')
         for pg in PREVIEW:
+            if pg.startswith('flashcards/'):  # #1760: thin decks are noindex and out of the sitemaps
+                self.assertIn('content="noindex"', read(self.dist, pg), pg)
+                self.assertNotIn(pg[:-5], sitemap, pg)
+                continue
             self.assertNotIn('content="noindex"', read(self.dist, pg), pg)
             self.assertIn(pg[:-5], sitemap, pg)
         self.assertIn('transportation', read(self.dist, 'exams.html'))
