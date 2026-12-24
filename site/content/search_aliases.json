@@ -20,5 +20,15 @@
   "nmls": ["nmls", "safe mlo", "mlo", "mortgage loan originator", "loan officer", "mortgage license"],
   "pharmacy-technician": ["ptcb", "ptce", "cpht", "pharmacy tech", "pharmacy technician", "pharm tech", "pharmacy technician certification", "pharmacy technician license", "pharmacy technician registration"],
   "nmls-safe-mlo": ["nmls", "safe mlo", "mlo", "mortgage loan originator", "loan officer", "mortgage license"],
-  "mortgage": ["mortgage", "home loans"]
+  "mortgage": ["mortgage", "home loans"],
+  "cdl-general-knowledge": ["general knowledge", "cdl general knowledge"],
+  "cdl-air-brakes": ["air brakes", "cdl air brakes"],
+  "cdl-combination": ["combination vehicles", "cdl combination"],
+  "cdl-doubles-triples": ["doubles triples", "doubles and triples", "double triple"],
+  "cdl-tank": ["tank", "tanker", "tank vehicles"],
+  "cdl-hazmat": ["hazmat", "hazardous materials"],
+  "cdl-passenger": ["passenger"],
+  "cdl-school-bus": ["school bus"],
+  "nclex-rn": ["nclex", "nclex rn", "nursing"],
+  "nclex-pn": ["nclex pn", "lpn", "lvn"]
 }
