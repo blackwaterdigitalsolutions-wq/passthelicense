@@ -31,7 +31,11 @@ const clean=u=>new URL(u).pathname.replace(/\.html$/,'').replace(/\/(index)?$/,'
   if(routes['life-health']&&routes['life-health'].states.FL)expect['florida life and health']=routes['life-health'].states.FL;
   const hasDp=await page.locator('#exam-list option[data-href*="drivers-permit"]').count();
   if(hasDp){expect['dmv']='/drivers-permit-practice-test';expect['permit test']='/drivers-permit-practice-test';expect["driver's license"]='/drivers-permit-practice-test';}
+  Object.assign(expect,{'hazmat':'/cdl-hazmat-practice-test','tank':'/cdl-tank-practice-test','school bus':'/cdl-school-bus-practice-test',
+    'air brakes':'/cdl-air-brakes-practice-test','passenger':'/cdl-passenger-practice-test','doubles triples':'/cdl-doubles-triples-practice-test'});
   for(const [q,want] of Object.entries(expect))assert.equal(clean(await search(q)),want,q);
+  assert.equal(clean(await search('ohio')),'/exams','state name alone');
+  assert.match(await page.locator('.search-note').innerText(),/exams match "Ohio"/);
   // no single page: the exam list, filtered or with a no-match note
   assert.equal(clean(await search('xyzzy nonsense')),'/exams');
   await page.goto(origin+'/exams.html?q=xyzzy%20nonsense');

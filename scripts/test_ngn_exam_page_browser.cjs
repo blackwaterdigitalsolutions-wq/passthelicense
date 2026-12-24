@@ -22,6 +22,9 @@ const LIVE = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, 
 const sample = {exam: 'RN', slug: 'nclex-rn', needs: NEEDS, items: prev.items.concat(prev.case_items), cases: [prev.case]};
 
 (async () => {
+  const pnItems = sample.items.map(it => Object.assign({}, it, {exam: 'PN', client_need: {MOC: 'CC', PPT: 'PT'}[it.client_need] || it.client_need}));
+  const pnSample = Object.assign({}, sample, {exam: 'PN', slug: 'nclex-pn', items: pnItems,
+    needs: Object.assign({CC: 'Coordinated Care', PT: 'Pharmacological Therapies'}, NEEDS)});
   const browser = await chromium.launch({
     executablePath: process.env.PTL_TEST_BROWSER_PATH || chromium.executablePath(), headless: true,
     args: ['--no-sandbox', '--disable-gpu', '--no-zygote', '--single-process'],
@@ -93,6 +96,35 @@ const sample = {exam: 'RN', slug: 'nclex-rn', needs: NEEDS, items: prev.items.co
   await page.goto(`${origin}/nclex-rn-practice-test.html`);
   await page.locator('.ngn-sim-start').waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, 'fits 360px');
+
+  // 5. #1788: starting any mode puts its counter just under the sticky header (and a top anchor ad) and focuses it.
+  await page.route('**/assets/ngn-nclex-pn.js*', r => r.fulfill({contentType: 'application/javascript',
+    body: 'window.PTL_NGN_DATA={"nclex-pn":' + JSON.stringify(pnSample) + '};'}));
+  for (const [w, h] of [[390, 844], [1280, 800]]) {
+    await page.setViewportSize({width: w, height: h});
+    for (const slug of ['nclex-rn', 'nclex-pn']) {
+      for (const [mode, go] of [['practice exam', '.ngn-sim-go'], ['topic quiz', '.ngn-quiz-go'], ['case studies', '.ngn-cases-go']]) {
+        for (const ad of [0, 100]) {
+          await page.goto(`${origin}/404.html`);  // leaving a running exam saves it, so clear storage from another page
+          await page.evaluate(() => localStorage.clear());
+          await page.goto(`${origin}/${slug}-practice-test.html`);
+          await page.locator(go).waitFor();
+          if (ad) {
+            await page.evaluate(px => { const i = document.createElement('ins'); i.className = 'adsbygoogle';
+              i.style.cssText = `display:block;position:fixed;left:0;right:0;top:0;height:${px}px`; document.body.appendChild(i); }, ad);
+            await page.waitForFunction(px => getComputedStyle(document.documentElement).getPropertyValue('--ad-top').trim() === px + 'px', ad);
+          }
+          await page.locator(go).click();
+          await page.locator('.ngn-counter').waitFor();
+          const g = await page.evaluate(() => ({top: document.querySelector('.ngn-counter').getBoundingClientRect().top,
+            head: document.querySelector('header.top').getBoundingClientRect().bottom, focus: document.activeElement.className}));
+          const tag = `${slug} ${mode} at ${w}px${ad ? ' with a top ad' : ''}: ${JSON.stringify(g)}`;
+          assert.ok(g.top >= g.head && g.top <= g.head + 40, 'counter just under the header, ' + tag);
+          assert.strictEqual(g.focus, 'ngn-counter', 'focus on the counter, ' + tag);
+        }
+      }
+    }
+  }
 
   assert.deepStrictEqual(errors, [], 'no page errors');
   await browser.close();

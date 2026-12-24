@@ -63,6 +63,10 @@ AD_TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'da
 AD_GAP = 3000     # visible characters between slots: about one 280px unit per 1.5 phone screens keeps mobile ad
                   # density well under the Better Ads 30% line (Chrome filters every ad on sites over it)
 AD_END_GAP = 700  # text after the last slot that earns one more above the footer
+# Hub pages (#1790): a visitor came for the list, so the first slot goes below the first real section, not above it.
+AD_HUBS = {'exams.html', 'states.html', 'flashcards/index.html', 'cheat-sheets/index.html', 'real-estate.html',
+           'cdl-practice-tests.html'}
+AD_HUB_TEXT = 200  # visible characters that make a real section (a row of buttons alone does not)
 AD_MIN_GAP = 800  # a new slot closer than this to the one before it is dropped
 _AD_NEW = re.compile(r'(?:page-(?:top|mid-\d+|end)|guide-top|guide-mid-\d+)$')
 _AD_ANY = re.compile(r'<div class="ad-slot" data-ad="[a-z0-9-]+"></div>')
@@ -107,12 +111,21 @@ def place_ad_slots(body, path):
     tool_end = _tool_end(body)
     has_tool = tool_end > 0
     slot = lambda name: f'<div class="ad-slot" data-ad="{name}"></div>'
-    # 1. Under the page head, on pages with no practice tool and no slot of their own close below.
+    # 1. Under the page head (on hub pages, below the first section), on pages with no practice tool and no slot of
+    # their own close below.
     m = re.search(r'<div class="page-head[^"]*"', body)
     end = _block_end(body, m.start()) if m else None
     if not m:  # no page head (the guides hub): before the first section, when only a short intro sits above it
         f = re.search(r'<section\b', body)
         end = f.start() if f and _txt_len(body[:f.start()]) < 600 else None
+    if end is not None and not has_tool and path in AD_HUBS:
+        top = end
+        while _txt_len(body[top:end]) < AD_HUB_TEXT:
+            s = re.search(r'<section\b', body[end:])
+            if not s:
+                end = None
+                break
+            end = _block_end(body, end + s.start(), 'section')
     if end is not None and not has_tool:
         nxt = _AD_ANY.search(body, end)
         if not nxt or _txt_len(body[end:nxt.start()]) >= AD_GAP // 2:
@@ -1265,7 +1278,8 @@ def _reg_entry(x):  # exam card for a live registry exam (#1132)
     return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': n,
             'sub': (f"{plural(len(x['qs']), 'question')} plus state law for {plural(len(x['states']), 'state')}" if x['kind'] == 'state-run'
                     else f"{plural(n, 'question')}, no state step"),
-            'pick': plural(n, 'question'), 'state_step': x['kind'] == 'state-run', 'links': _reg_links(x)}
+            'pick': (f"{plural(len(x['qs']), 'general question')} + state law" if x['kind'] == 'state-run' else plural(n, 'question')),
+            'state_step': x['kind'] == 'state-run', 'links': _reg_links(x)}
 def _reg_links(x):
     """Exam card links for a registry exam (#1204): its states, flashcards and cheat sheet. A deck and sheet go
     live with their exam, so a preview card links only preview pages."""
@@ -1447,7 +1461,8 @@ def exam_cards(p, include_soon=True, field_h='h3', h='h4', compact_soon=False, h
             links = ''.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['links'])
             parts = (f'<p class="exam-parts">Just one part: ' + ' '.join(f'<a href="{p}{u}">{t}</a>' for u, t in x['parts']) + '</p>'
                      if x.get('parts') else '')
-            cards += (f'<div class="xrow"><div class="xrow-main"><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
+            _st = ' '.join(STATE_NAMES[c] for c in _entry_state_urls(f, x))  # #1792: state-name search matches
+            cards += (f'<div class="xrow" data-states="{e(_st)}"><div class="xrow-main"><{h}><a href="{p}{x["page"]}">{e(x["name"])}</a></{h}>'
                       f'<p class="xrow-desc">{e(_short_desc(x["desc"]))}</p><p class="exam-meta">{e(x["sub"])}.</p>{parts}</div>'
                       f'<div class="exam-links">{links}</div>'
                       f'<a class="btn small" href="{p}{x["page"]}">Practice test<span class="sr-only"> for the {e(x["name"])}</span></a></div>')  # #1760: descriptive anchor
@@ -1703,7 +1718,10 @@ sample_tabs = ('<div class="sample-tabs" role="group" aria-label="Sample questio
                        for i, (n, _) in enumerate(_samples)) + '</div>') if len(_samples) > 1 else ''
 samples_html = ''.join(f'<div class="sample" data-sample="{sid}" data-next="{nxt}"{" hidden" if i else ""}></div>'
                        for i, (_, (sid, nxt)) in enumerate(_samples))
-_n_questions = N_GEN + N_STATE + sum(len(d['qs']) for d in LIVE_SECURITIES)
+_sec_ids = {q['id'] for d in LIVE_SECURITIES for q in d['qs']}  # 63/65/66 share rows: count each once (#1800)
+_reg_n = sum((sum(1 for it in x['ngn']['items'] if not it['case_id']) + 6 * len(x['ngn']['cases'])) if x.get('engine') == 'ngn'
+             else len(x['qs']) + sum(len(v) for v in x['states'].values()) for x in REGISTRY_EXAMS if x['live'])
+_n_questions = N_GEN + N_STATE + len(_sec_ids) + _reg_n
 if RE_BUILD: _n_questions += len(RE_NAT) + sum(len(v) for v in RE_ST.values())
 hero_stats = (f'<ul class="hero-stats"><li><b>{_n_questions:,}</b> practice questions</li>'
               f'<li><b>{len(LIVE_ENTRIES)}</b> {noun(len(LIVE_ENTRIES), "exam")}</li>' +
@@ -1729,6 +1747,11 @@ for _x in _all_live:
     for _u, _t in _x.get('parts') or []:
         _b = _t[:-5].lower() if _t.endswith(' only') else _t.lower()
         _search.append({'h': _clean(_u), 'k': [f'{_b} insurance', f'{_b} only', f'{_b} insurance only']})
+for _fam in REGISTRY_FAMILIES:  # #1792: endorsement tests (hazmat, tank...) are searchable by name
+    if _fam['live']:
+        for _x in _fam_members(_fam):
+            if _fam_ready(_fam, _x):
+                _search.append({'h': _clean(_x['page']), 'e': 1, 'k': [_x['name']] + _SEARCH_ALIASES.get(_x['slug'], []), 'st': {}})
 for _f in FIELDS:
     if _f['slug'] in FIELD_PAGES and _f['slug'] in _SEARCH_ALIASES:
         _search.append({'h': _clean(FIELD_PAGES[_f['slug']]), 'k': [_f['name']] + _SEARCH_ALIASES[_f['slug']]})
@@ -1794,11 +1817,13 @@ _TOOL_SVG = {
     'sheet': '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
     'plan': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     'book': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
-    'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}
+    'clock': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    'chart': '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'}
 _tools = ([('flashcards/index.html', 'cards', 'Flashcards', 'Key terms for every exam')] if FC_LIVE else []) + \
          ([('cheat-sheets/index.html', 'sheet', 'Cheat sheets', 'One printable page each')] if CHEAT_SHEETS else []) + \
          [('study-plan.html', 'plan', 'Study plan', 'Day by day to your test date')] + \
          ([('glossary/index.html', 'book', 'Glossary', 'Look up any term')] if FC_LIVE else []) + \
+         ([(PASS_RATES_PAGE, 'chart', 'Pass rates', 'How many people pass each exam')] if GUIDES_LIVE else []) + \
          ([(RETAKE_PAGE, 'clock', 'Retake rules', 'Wait times if you need a second try')] if GUIDES_LIVE else [])
 _tool_tiles = ''.join(
     f'<a class="tool-tile" href="{h}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
@@ -2425,7 +2450,7 @@ def securities_topics(p):
 
 _TOPIC_EXAMS = EXAMS + [d for d in LIVE_SECURITIES if d['function_pages']]  # every exam with a section on the page (#1415)
 body = body_template('topics.html', crumbs=crumbs('', [(None, 'Study topics')]),
-    scope='each exam' if len(EXAMS) > 1 else 'the exam', exam_jump=exam_jump(_TOPIC_EXAMS), topic_filter=topic_filter(_TOPIC_EXAMS),
+    scope='the insurance and securities exams. For real estate, driver permit, CDL, NMLS, pharmacy and NCLEX topics, start from <a href="exams.html">the exam list</a>', exam_jump=exam_jump(_TOPIC_EXAMS), topic_filter=topic_filter(_TOPIC_EXAMS),
     exam_sections=''.join(exam_section('', x) for x in EXAMS) + securities_topics(''))
 FILES['topics.html'] = page('topics.html', 'Licensing Exam Study Topics | Pass the License',
     'Study every topic on the insurance and securities licensing exams, with free practice questions, answers, and explanations.',

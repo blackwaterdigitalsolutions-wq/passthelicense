@@ -27,7 +27,7 @@
     var c=get();
     if(btn){
       btn.querySelector('[data-state-name]').textContent=c?NAMES[c]:'Pick your state';
-      btn.querySelector('[data-state-abbr]').textContent=c||'';  // phones: just the pin until a state is picked
+      btn.querySelector('[data-state-abbr]').textContent=c||'State';  // #1804: label the pin on phones
       btn.setAttribute('aria-label',c?'Your state: '+NAMES[c]+'. Change state':'Pick your state');
     }
     document.querySelectorAll('a[data-state-href]').forEach(function(a){
