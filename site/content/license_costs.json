@@ -10,7 +10,7 @@
    "AZ": {"exam": "59", "license": "120..120+120", "prints": "8.25+22.44"},
    "CA": {"exam": "55+43", "license": "188", "prints": "74"},
    "CO": {"exam": "41..41+41", "license": "44+44"},
-   "CT": {"exam": "105", "license": "140+50"},
+   "CT": {"exam": "105", "license": "140"},
    "DC": {"exam": "75+75", "license": "100", "prints": "31.50"},
    "DE": {"exam": "90..90+90", "license": "125"},
    "FL": {"exam": "44", "license": "50+5", "prints": "52.50"},
@@ -35,25 +35,26 @@
    "ND": {"exam": "67+67", "license": "100", "prints": "43..43+29"},
    "NE": {"exam": "47", "license": "50"},
    "NH": {"exam": "72", "license": "210"},
-   "NJ": {"exam": "38..38+38", "license": "150+150", "prints": "70.73"},
+   "NJ": {"exam": "38..38+38", "license": "150+20", "prints": "70.73"},
    "NM": {"exam": "75..75+75", "license": "30"},
    "NV": {"exam": "47", "license": "185"},
    "NY": {"exam": "40", "license": "80"},
    "OH": {"exam": "49", "license": "10+10", "prints": "72.25"},
    "OK": {"exam": "38", "license": "60"},
-   "OR": {"exam": "55", "license": "105", "prints": "61.25"},
+   "OR": {"exam": "55", "license": "40+60", "prints": "61.25"},
    "PA": {"exam": "45+45", "license": "55", "prints": "26.20"},
    "RI": {"exam": "80..80+80", "license": "120"},
    "SC": {"exam": "59", "license": "25"},
    "SD": {"exam": "95", "license": "25"},
    "TN": {"exam": "55+55", "license": "50"},
    "TX": {"exam": "49", "license": "50"},
-   "UT": {"exam": "44", "license": "70..70+25", "prints": "15.00+13.25+6"},
+   "UT": {"exam": "44", "license": "70+5..70+5+25", "prints": "15.00+13.25+6"},
    "VA": {"exam": "35", "license": "15+15"},
    "WA": {"exam": "55", "license": "55"},
    "WI": {"exam": "75..75+75", "license": "75+75+10", "prints": "34.75"},
    "WV": {"exam": "84+84", "license": "50", "prints": "45.75"},
-   "WY": {"exam": "113", "license": "100", "prints": "39"}
+   "WY": {"exam": "113", "license": "100", "prints": "39"},
+   "VT": {"license": "30+30"}
   },
   "property-casualty": {
    "AK": {"exam": "89", "license": "75", "prints": "48.25"},
@@ -62,7 +63,7 @@
    "AZ": {"exam": "59", "license": "120..120+120", "prints": "8.25+22.44"},
    "CA": {"exam": "55+43", "license": "188", "prints": "74"},
    "CO": {"exam": "41+41", "license": "44+44"},
-   "CT": {"exam": "105", "license": "140+50"},
+   "CT": {"exam": "105", "license": "140"},
    "DC": {"exam": "75+75", "license": "100", "prints": "31.50"},
    "DE": {"exam": "90..90+90", "license": "125"},
    "FL": {"exam": "44", "license": "50+5", "prints": "52.50"},
@@ -87,25 +88,26 @@
    "ND": {"exam": "67+67", "license": "100", "prints": "43..43+29"},
    "NE": {"exam": "47", "license": "50"},
    "NH": {"exam": "72", "license": "210"},
-   "NJ": {"exam": "38..38+38", "license": "150+150", "prints": "70.73"},
+   "NJ": {"exam": "38..38+38", "license": "150+20", "prints": "70.73"},
    "NM": {"exam": "75..75+75", "license": "30"},
    "NV": {"exam": "47", "license": "185"},
    "NY": {"exam": "40", "license": "80"},
    "OH": {"exam": "49", "license": "10+10", "prints": "72.25"},
    "OK": {"exam": "38", "license": "60"},
-   "OR": {"exam": "55", "license": "105", "prints": "61.25"},
+   "OR": {"exam": "55", "license": "40+60", "prints": "61.25"},
    "PA": {"exam": "55", "license": "55", "prints": "26.20"},
    "RI": {"exam": "80..80+80", "license": "120"},
    "SC": {"exam": "59", "license": "25"},
    "SD": {"exam": "95", "license": "25"},
    "TN": {"exam": "55+55", "license": "50"},
    "TX": {"exam": "49", "license": "50"},
-   "UT": {"exam": "44", "license": "70..70+25", "prints": "15.00+13.25+6"},
+   "UT": {"exam": "44", "license": "70+5..70+5+25", "prints": "15.00+13.25+6"},
    "VA": {"exam": "35..35+35", "license": "15+15"},
    "WA": {"exam": "55", "license": "55"},
    "WI": {"exam": "75+75", "license": "75+75+10", "prints": "34.75"},
    "WV": {"exam": "84", "license": "50", "prints": "45.75"},
-   "WY": {"exam": "113", "license": "100", "prints": "39"}
+   "WY": {"exam": "113", "license": "100", "prints": "39"},
+   "VT": {"license": "30+30"}
   }
  },
  "notes": {
@@ -113,15 +115,13 @@
    "IL": {"exam": "Illinois splits each exam into General and State parts. This counts each pair booked on one order."},
    "OH": {"prints": "Ohio caps the combined checks at this amount, so you may pay less."},
    "AK": {"exam": "Counts both exams taken in one session."},
-   "RI": {"exam": "The low figure is both exams booked back to back."},
-   "NJ": {"license": "Counts the fee once for each major line."}
+   "RI": {"exam": "The low figure is both exams booked back to back."}
   },
   "property-casualty": {
    "IL": {"exam": "Illinois splits each exam into General and State parts. This counts each pair booked on one order."},
    "OH": {"prints": "Ohio caps the combined checks at this amount, so you may pay less."},
    "AK": {"exam": "Counts both exams taken in one session."},
-   "RI": {"exam": "The low figure is both exams booked back to back."},
-   "NJ": {"license": "Counts the fee once for each major line."}
+   "RI": {"exam": "The low figure is both exams booked back to back."}
   }
  }
 }
