@@ -534,23 +534,23 @@
    "questions": null,
    "passing": "80% or higher",
    "passing_pct": 80,
-   "time_limit": "30 minutes (online test)",
+   "time_limit": "No time limit at a state exam station; 30 or 40 minutes with a third-party proctor",
    "min_permit_age": "15",
    "gdl_summary": "Hold permit 6 months (under 18); 50 hours supervised incl. 15 at night, or 40 hours incl. 15 at night if parent attends the supplemental parent class.",
    "manual_title": "Minnesota Driver's Manual",
    "manual_url": "https://assets.dps.mn.gov/files/dvs/dvs-class-d-drivers-manual-english.pdf",
    "manual_edition": "June 2026",
-   "languages": "Online: English and Spanish. Exam stations also offer Hmong, Vietnamese, Somali, Russian, Karen, and ASL",
-   "online_test": "Yes, with a proctor 21+ holding a valid MN license; 30-minute limit; must start within 48 hours of registering; two online attempts",
-   "retake_rules": "One test per day; first two attempts free; after two failures, third and later tests cost $10 and must be at an exam station",
-   "official_page": "https://dps.mn.gov/divisions/ooc/news-releases/Pages/minnesotans-will-have-new-option-to-take-class-d-knowledge-test-online.aspx",
+   "languages": "English, ASL, Somali, Hmong, Russian, Vietnamese, Karen, and Spanish",
+   "online_test": "At approved third-party proctor sites, which may charge up to $10; the state gives a 30-minute limit on its 18 and older page and 40 minutes on its under 18 page",
+   "retake_rules": "One test per day; the first two tests are free at a state exam station; after two failed tests each retest costs $10",
+   "official_page": "https://dps.mn.gov/divisions/dvs/license-and-id/regular-class-d-dl/class-d-dl-new-driver-age-18-and-older",
    "sources": [
     "https://assets.dps.mn.gov/files/dvs/dvs-class-d-drivers-manual-english.pdf",
     "https://www.revisor.mn.gov/rules/7410.4760/",
-    "https://dps.mn.gov/divisions/ooc/news-releases/Pages/minnesotans-will-have-new-option-to-take-class-d-knowledge-test-online.aspx",
+    "https://dps.mn.gov/divisions/dvs/license-and-id/regular-class-d-dl/class-d-dl-new-driver-age-18-and-older",
     "https://dps.mn.gov/divisions/dvs/license-and-id/regular-class-d-dl/class-d-dl-new-driver-under-age-18"
    ],
-   "gaps": "Question count not stated on any official page found (check https://dps.mn.gov/divisions/dvs/license-and-id/regular-class-d-dl/class-d-dl-new-driver-under-age-18 and the manual testing section). Time limit verified only for the online test."
+   "gaps": "Question count not stated on any official page found (check https://dps.mn.gov/divisions/dvs/license-and-id/regular-class-d-dl/class-d-dl-new-driver-under-age-18 and the manual testing section). The state's 18 and older page and under 18 page disagree on the proctored time limit (30 or 40 minutes; checked 2026-12-24)."
   },
   "SC": {
    "name": "South Carolina",

@@ -906,7 +906,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       t.hidden=!exam; t.classList.toggle('low',run.warned);
       r('tools').hidden=!exam;
       r('hint').hidden=true;r('kbdbtn').setAttribute('aria-expanded','false'); // shortcuts stay behind the toggle; hidden text still feeds aria-describedby (issue #702)
-      r('hint').textContent='Choose one answer. Tab enters or leaves the answers; arrow keys move and select. A-D or 1-4 answer only while the question or an answer has focus'+(exam?'; F flags for review':'')+'. Enter on the question moves next; Enter or Space on a control activates it.';
+      r('hint').textContent='Choose one answer. Tab enters or leaves the answers; arrow keys move and select. A-D or 1-4 answer only while the question or an answer has focus'+(exam?'; F flags for review':'')+'. Enter on the question or your picked answer moves next; Enter or Space on a control activates it.';
       r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
       if(exam){tick();if(run.done)return;timer=setInterval(tick,1000);}
       if(!fixedSec&&!root.hasAttribute('data-topic'))rememberExam(true); // a full test, not a topic drill (#1430)
@@ -1231,6 +1231,11 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     }
     root.addEventListener('input',function(e){if(e.target===r('report-note')){reportRevision++;reportMail();}});
     var api={choose:choose,next:next,flag:toggleFlag,isOn:function(){return !$('[data-v="quiz"]').hidden;}};
+    // Practice locks the whole question after a pick; in exam mode only the picked answer moves on.
+    function picked(radio){
+      var pick=run.qs[run.i].pick;
+      return !!radio&&pick!==null&&(run.mode==='practice'||+radio.getAttribute('data-k')===pick);
+    }
     // Character shortcuts belong only to the focused question/answer component.
     // Links, editing, other controls, the grid and the leave panel keep their native keys.
     root.addEventListener('keydown',function(e){
@@ -1248,7 +1253,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       if(k<0)k=['1','2','3','4'].indexOf(e.key);
       if(k>-1){choose(k,true);e.preventDefault();}
       else if(key==='F'&&run.mode==='exam'){toggleFlag();e.preventDefault();}
-      else if(e.key==='Enter'&&heading){next();e.preventDefault();}
+      // #1805: focus stays on the answer after a keyboard pick, so Enter there moves on too. An answer that is
+      // not picked yet keeps the native Enter, which picks it.
+      else if(e.key==='Enter'&&(heading||picked(radio))){next();e.preventDefault();}
     });
     function stash(){if(run&&!run.done&&api.isOn())saveRun();}
     window.addEventListener('pagehide',stash);

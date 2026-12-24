@@ -76,7 +76,10 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   await focused('[data-r=text]');assert.equal(await qIndex(),0);
   // Finish practice entirely with keys, including existing locked selections.
   for(let i=0;i<10;i++){
-    await question.focus();await page.keyboard.press('a');await question.focus();await page.keyboard.press('Enter');
+    // #1805: Enter on the answer just picked moves on, so nobody has to go back to the question first.
+    // An answer locked in earlier is not picked again by A, so its question still has the focus; Enter works there too.
+    await question.focus();await page.keyboard.press('a');await page.keyboard.press('Enter');
+    if(i<9)assert.equal(await qIndex(),i+1,'Answer then Enter moves on');
   }
   await focused('[data-r=rtitle]');
   await root.locator('[data-act=retry]').focus();await page.keyboard.press('Enter');
@@ -95,6 +98,10 @@ if(evidence)fs.mkdirSync(evidence,{recursive:true});
   assert.equal(await radios.nth(3).getAttribute('aria-checked'),'true');
   assert.equal(await radios.nth(0).getAttribute('aria-checked'),'false');
   await page.keyboard.press('1');await focused('[role=radio][data-k="0"]');
+  // #1805: in exam mode Enter on the picked answer moves on; coming back, the pick is still there.
+  await page.keyboard.press('Enter');await focused('[data-r=text]');assert.equal(await qIndex(),1);
+  await root.locator('[data-act=prev]').focus();await page.keyboard.press('Enter');assert.equal(await qIndex(),0);
+  await page.keyboard.press('Tab');await focused('[role=radio][data-k="0"]');
   await page.keyboard.press('f');
   assert.equal(await root.locator('[data-act=flag]').getAttribute('aria-pressed'),'true');
   await focused('[role=radio][data-k="0"]');

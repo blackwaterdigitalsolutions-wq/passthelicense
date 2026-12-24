@@ -53,4 +53,4 @@ The broker license asks for more of you before you can test. In Texas that is 4 
 
 ## Sources
 
-[Texas Real Estate Commission: sales agent](https://www.trec.texas.gov/become-licensed/sales-agent), [TREC: individual broker](https://www.trec.texas.gov/become-licensed/individual-real-estate-broker), [California DRE: salesperson requirements](https://www.dre.ca.gov/examinees/requirementssales.html), [California DRE: broker requirements](https://dre.ca.gov/requirementsbroker.html) and [New York Department of State: real estate salesperson](https://dos.ny.gov/real-estate-salesperson). Checked December 2026.
+[Texas Real Estate Commission: sales agent](https://www.trec.texas.gov/become-licensed/sales-agent), [TREC: individual broker](https://www.trec.texas.gov/become-licensed/individual-real-estate-broker), [California DRE: salesperson requirements](https://www.dre.ca.gov/examinees/requirementssales.html), [California DRE: broker requirements](https://www.dre.ca.gov/examinees/requirementsbroker.html) and [New York Department of State: real estate salesperson](https://dos.ny.gov/real-estate-salesperson). Checked December 2026.

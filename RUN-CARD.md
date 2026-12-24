@@ -52,6 +52,8 @@ headers and ID letters are in `docs/workflow/pc.md`.
   Avoid making the correct choice the only detailed sentence or list;
   the wave validator warns above 30% and fails above 35% single-longest
   correct choices per file. Ties do not count as single longest.
+  It also fails a file where a choice that stands out (over 25 characters
+  and 40% longer than every other) is usually the right one (#1796).
 - IDs continue the state's sequence (next after `GA-012` is `GA-013`).
 - Each state-law fact needs an official page in Source URL. If you can only
   read a mirror (Justia, Onecle, FindLaw), set Source Type to
