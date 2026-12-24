@@ -30,15 +30,17 @@ def ok(v, url, money=True):
     return 'Y' if (not money or MONEY.search(str(v))) else ''
 
 
-def insurance(fname):
+def insurance(fname, extras=None):
+    """extras: a second file of facts the build shows on the same state pages (the merged licensing guides, #1779)."""
+    more = load(os.path.join(D, extras))['states'] if extras else {}
     rows = {}
     for code, st in load(os.path.join(D, fname))['states'].items():
-        facts = [f for f in st.get('facts', []) if not f.get('status', '').lower().startswith('secondary')]
+        facts = [f for f in st.get('facts', []) + more.get(code, {}).get('extra', []) if not f.get('status', '').lower().startswith('secondary')]
         def find(*labels, money=True):
             return 'Y' if any(f['label'] in labels and ok(f.get('value'), f.get('url'), money) for f in facts) else ''
         rows[code] = {'Exam fee': find('Exam fee'),
                       'License fee': find('License fee', 'Application fee', 'License filing fee', 'Application processing fee'),
-                      'Fingerprints': find('Fingerprints', 'Background check'),
+                      'Fingerprints': find('Fingerprints', 'Background check', 'Background check fee'),
                       'Pre-license education': find('Pre-licensing education', money=False)}
     return rows
 
@@ -83,7 +85,7 @@ def national():
 
 
 EXAMS = [
-    ('Life and health insurance', lambda: insurance('state_facts.json')),
+    ('Life and health insurance', lambda: insurance('state_facts.json', 'state_license_guides.json')),
     ('Property and casualty insurance', lambda: insurance('state_facts_property-casualty.json')),
     ('Real estate salesperson', lambda: per_state('real_estate_exams.json', {'Exam fee': 'fee', 'License fee': None, 'Fingerprints': None, 'Pre-license education': None})),
     ('Pharmacy technician (state registration)', lambda: per_state('ptcb_exams.json', {'Exam fee': None, 'License fee': 'fee', 'Fingerprints': None, 'Pre-license education': None})),

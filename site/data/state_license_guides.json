@@ -72,7 +72,7 @@
         {"label": "How to apply", "section": "apply", "value": "Illinois requires you to submit your license application online through NIPR. Your license expires on the last day of your birth month, and the first fee is prorated to that date.", "source": "Illinois Department of Insurance, Become a Resident Producer", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/become-resident-producer.html"},
         {"label": "How to renew", "section": "renew", "value": "Renew online through the NIPR Licensing Center. You must be continuing education compliant at least 10 business days before your renewal date.", "source": "Illinois Department of Insurance, How to Renew Your Resident Producer License", "url": "https://idoi.illinois.gov/producers/licensescertificationsfaqs/renew-resident-producer-license.html"}
       ],
-      "gaps": ["Fingerprints and background check: not on the IDOI become-a-producer page; it points to Company Bulletin 2022-14 on background questions. Check that bulletin and the IDOI fingerprint instructions.", "Application fee amount and renewal fee: not listed on the IDOI pages (paid through NIPR). Check the NIPR Illinois fee schedule or the IDOI Fee Schedule page.", "License term length: the IDOI pages give only the birth-month expiration date."]
+      "gaps": ["Fingerprints and background check: not on the IDOI become-a-producer page; it points to Company Bulletin 2022-14 on background questions. Check that bulletin and the IDOI fingerprint instructions.", "Renewal fee: the IDOI renewal page does not list an amount.", "License term length: the IDOI pages give only the birth-month expiration date."]
     },
     "OH": {
       "extra": [],
@@ -157,7 +157,7 @@
         {"label": "Fingerprints", "section": "fingerprints", "value": "All resident applicants must be fingerprinted. Mail a completed fingerprint card and a $30 payment to the Montana Criminal Records Division, not to the Commissioner of Securities and Insurance. Also email the signed Applicant Rights and Consent to Fingerprint Form to CSI. Fingerprints are valid for one year.", "source": "Montana Commissioner of Securities and Insurance, Fingerprinting information", "url": "https://csimt.gov/wp-content/uploads/2026/07/Fingerprinting-Form-07.26-1.pdf"},
         {"label": "How to renew", "section": "renew", "value": "Producer licenses renew every two years. Your renewal date is printed in the upper right corner of your license. Continuing education is required every two years.", "source": "Montana Commissioner of Securities and Insurance, Licensing", "url": "https://csimt.gov/insurance/licensing/"}
       ],
-      "gaps": ["License fee and renewal fee for a resident producer: neither the candidate handbook nor the licensing page lists an amount. Check the fee information on NIPR or ask the Department."]
+      "gaps": ["Renewal fee for a resident producer: neither the candidate handbook nor the licensing page lists an amount."]
     },
     "RI": {
       "extra": [
@@ -194,11 +194,11 @@
     },
     "MA": {
       "extra": [],
-      "gaps": ["Fingerprints, pre-licensing rule, application fee, renewal fee and deadline: the mass.gov exams and CE page does not state them (it gives a 60 credit first renewal, then 45 credits per three-year renewal). Check the Division of Insurance producer licensing pages."]
+      "gaps": ["Fingerprints, pre-licensing rule, renewal fee and deadline: the mass.gov exams and CE page does not state them (it gives a 60 credit first renewal, then 45 credits per three-year renewal). Check the Division of Insurance producer licensing pages."]
     },
     "IN": {
       "extra": [],
-      "gaps": ["Fingerprints, application fee, license term, renewal timing and fee: the IDOI exam page does not state them. It links to a Waiver of Pre-Licensing Education Requirements page under resident licensing guidelines; check the IDOI resident licensing pages."]
+      "gaps": ["Fingerprints, license term, renewal timing and fee: the IDOI exam page does not state them. Check the IDOI resident licensing pages."]
     },
     "SD": {
       "extra": [
@@ -211,7 +211,7 @@
         {"label": "How to get fingerprinted", "section": "fingerprints", "value": "PSI captures prints digitally at its Bismarck and Fargo centers, including on exam day. The $43 state payment is by check or money order, no credit cards. You skip fingerprinting if you already hold a North Dakota insurance license.", "source": "PSI, North Dakota Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"},
         {"label": "How to renew", "section": "renew", "value": "You can renew up to 90 days before the license expires. Within one year after expiration you can reinstate through NIPR for $100, with your continuing education complete.", "source": "PSI, North Dakota Candidate Information Bulletin", "url": "https://test-takers.psiexams.com/api/content/bulletin/8286"}
       ],
-      "gaps": ["License fee, license term and renewal fee: not stated in the PSI bulletin. Check the North Dakota Insurance Department licensing pages.", "Fingerprint validity: not stated."]
+      "gaps": ["License term and renewal fee: not stated in the PSI bulletin. Check the North Dakota Insurance Department licensing pages.", "Fingerprint validity: not stated."]
     },
     "AK": {
       "extra": [
@@ -225,7 +225,7 @@
       "extra": [
         {"label": "License term and renewal", "section": "renew", "value": "Licenses expire on the last day of your birth month. Finish your continuing education by that date.", "source": "District of Columbia Insurance Candidate Handbook (Pearson VUE)", "url": "https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/120900.pdf"}
       ],
-      "gaps": ["Fingerprints: not mentioned in the handbook or on the DISB producer licensing page.", "License fee and renewal fee: the DISB page links to a License Fees PDF without stating amounts. Muse to open it.", "Pre-licensing rule: the handbook (dated 2022, rev. 12/24) says a 40-hour course is not required but also says candidates must show proof of a pre-licensing course of study. Confirm with DISB."]
+      "gaps": ["Fingerprints: not mentioned in the handbook or on the DISB producer licensing page.", "Pre-licensing rule: the handbook (dated 2022, rev. 12/24) says a 40-hour course is not required but also says candidates must show proof of a pre-licensing course of study. Confirm with DISB."]
     },
     "VT": {
       "extra": [
@@ -260,7 +260,7 @@
       "extra": [
         {"label": "How to apply", "section": "apply", "value": "After you pass, wait 48 to 72 hours and apply through NIPR. You must disclose administrative actions in any state, child support or tax delinquencies, and criminal charges or convictions. An application missing its required documents after 90 days is closed as expired.", "source": "Wisconsin Office of the Commissioner of Insurance, Apply for a license", "url": "https://oci.wi.gov/Pages/Agents/ApplyForALicense.aspx"}
       ],
-      "gaps": ["License fee, license term, renewal timing and renewal fee: the OCI page points to an Insurance License Types and Fees page that was not included in what I could read."]
+      "gaps": ["License term, renewal timing and renewal fee: check the OCI Insurance License Types and Fees page."]
     },
     "CO": {
       "extra": [
@@ -303,20 +303,20 @@
       "extra": [
         {"label": "License term and renewal", "section": "renew", "value": "Your first license runs from its issue date to the last day of your second birth month after issue, so the first period is 13 to 24 months. After that, renew every two years on or before the last day of your birth month.", "source": "New Mexico Office of the Superintendent of Insurance, 13.4.7 NMAC (continuing education and license renewal)", "url": "https://www.srca.nm.gov/parts/title13/13.004.0007.html"}
       ],
-      "gaps": ["Fingerprints: no official New Mexico page we reached says whether fingerprints are required. Muse to check the OSI producer licensing page (osi.nm.gov/producer-licensing), which was blocked to the fetch tool by robots rules on Nov 28, 2026.", "License fee and renewal fee: 13.4.7 NMAC points to Section 59A-6-1 NMSA 1978 and gives no amount, and the statute pages were not reachable. Look for the fee schedule on the OSI site or in 59A-6-1."]
+      "gaps": ["Fingerprints: no official New Mexico page we reached says whether fingerprints are required. Muse to check the OSI producer licensing page (osi.nm.gov/producer-licensing), which was blocked to the fetch tool by robots rules on Nov 28, 2026.", "Renewal fee: 13.4.7 NMAC points to Section 59A-6-1 NMSA 1978 and gives no amount. Look for the fee schedule on the OSI site or in 59A-6-1."]
     },
     "NE": {
       "extra": [
         {"label": "License term and renewal", "section": "renew", "value": "Your license expires on the last day of your birth month, in even years if you were born in an even year and in odd years if you were born in an odd year. The first renewal is not prorated.", "source": "Nebraska Department of Insurance, Candidate Information Bulletin", "url": "https://doi.nebraska.gov/sites/default/files/doc/CandidateInfoBulletin.pdf"}
       ],
-      "gaps": ["Pre-licensing education: the Candidate Information Bulletin does not say whether a course is required. Check the Department's producer licensing page.", "Fingerprints: not mentioned in the bulletin. Confirm with the Department whether a background check is required.", "License fee and renewal fee: not stated in the bulletin. Check the Department fee schedule."]
+      "gaps": ["Pre-licensing education: the Candidate Information Bulletin does not say whether a course is required. Check the Department's producer licensing page.", "Fingerprints: not mentioned in the bulletin. Confirm with the Department whether a background check is required."]
     },
     "ID": {
       "extra": [
         {"label": "How to get fingerprinted", "section": "fingerprints", "value": "Schedule through Pearson VUE. Electronic fingerprints are taken at Pearson VUE sites in Boise, Pocatello and Spokane Valley, Washington, or you can use a hard card taken at any law enforcement office.", "source": "Idaho Department of Insurance, Testing and Fingerprints", "url": "https://doi.idaho.gov/industry/licensing-services/testing-and-fingerprints/"},
         {"label": "Late renewal", "section": "renew", "value": "An Idaho license stays in force while the renewal fee is paid and continuing education is complete. If it lapses, you can reinstate it within 90 days after expiration by sending proof of education and a late penalty, which runs $100, $200 or $300 depending on how late you are. After one year you must reapply and retest.", "source": "Idaho Code 41-1013", "url": "https://legislature.idaho.gov/statutesrules/idstat/Title41/T41CH10/SECT41-1013/"}
       ],
-      "gaps": ["Fingerprint fee: the Department page lists $65 for electronic and $61.25 for the hard card, while the Pearson VUE candidate handbook (https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf) lists $65 for both. Confirm the hard card fee.", "Fingerprint validity: the Department page does not say how long fingerprints stay valid.", "License fee and renewal fee amount, and license term: Idaho Code 41-1008 says the renewal fee is set under section 41-401 and 41-1013 lets the director set expiration dates. The Department license-fees page (doi.idaho.gov/industry/licensing-services/license-fees/) returned an error on Nov 28, 2026. Muse can open it in a browser."]
+      "gaps": ["Fingerprint fee: the Department page lists $65 for electronic and $61.25 for the hard card, while the Pearson VUE candidate handbook (https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/121300.pdf) lists $65 for both. Confirm the hard card fee.", "Fingerprint validity: the Department page does not say how long fingerprints stay valid.", "License term: Idaho Code 41-1013 lets the director set expiration dates."]
     },
     "WV": {
       "extra": [
