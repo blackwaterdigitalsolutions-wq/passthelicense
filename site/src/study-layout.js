@@ -2,7 +2,7 @@
    for narrow screens and print; no second mobile navigation or hidden ad changes. */
 (function(){
   'use strict';
-  var wide=window.matchMedia('(min-width:1080px)'),print=window.matchMedia('print');
+  var wide=window.matchMedia('(min-width:67.5em)'),print=window.matchMedia('print');
   document.querySelectorAll('[data-study-layout]').forEach(function(layout){
     var rail=layout.querySelector('[data-study-rail]'),inner=rail&&rail.querySelector('.study-rail-inner');
     if(!inner)return;

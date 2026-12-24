@@ -1009,7 +1009,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       saveRun(); render();
       if(moveFocus)focus($('[data-k="'+k+'"]'));
       // Pointer/touch practice reveals the teaching text; keyboard users keep their focus in view.
-      if(run.mode==='practice'&&window.matchMedia('(max-width:640px)').matches&&
+      if(run.mode==='practice'&&window.matchMedia('(max-width:40em)').matches&&
           !document.activeElement.matches(':focus-visible')){
         // #1628: scroll only as far as it takes to show the whole explanation above the Back/Next bar
         // (so the marked answers stay in view when they fit), and never past the explanation's top.
