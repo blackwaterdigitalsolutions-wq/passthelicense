@@ -296,7 +296,8 @@ Applies to question waves, state facts batches, and any other sourced content.
 - Ad slots (issue #1117; hybrid since #1437, Trevor 2026-12-08). Auto ads keep only the overlay
   formats (anchor, vignette); manual slots cover every in-page position, with no per-page cap.
   New pages get this automatically: `page()` in `site/build.py` runs `place_ad_slots()` on every page
-  it builds, which adds a slot under the page head (pages with no tool), between sections, FAQ dropdowns
+  it builds, which adds a slot under the page head (pages with no tool; on the
+  hub pages in `AD_HUBS`, below the first real section, #1790), between sections, FAQ dropdowns
   or sample questions every `AD_GAP` (3,000) characters of text, and above the footer. Guides add their
   own: under the intro, before every third section, and `guide-end`. Rules for a new page or tool:
   - Build it through `page()`. A page that should carry no ads goes in `AD_FREE` (contact, legal,
