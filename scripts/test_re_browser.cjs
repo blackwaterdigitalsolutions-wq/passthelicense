@@ -76,8 +76,11 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
 
     // Hub and every state page load cleanly.
     await page.goto(origin+'/real-estate.html');
-    const links=await page.locator('#states .rprac a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+    const links=await page.locator('#states .az a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
     assert.ok(links.length>=15,'hub lists every state with a page (count grows with each wave, #1011)');
+    // #1794: about half its old phone height (15,300px)
+    const tall=await page.evaluate(()=>document.documentElement.scrollHeight);
+    assert.ok(tall<8500,'hub height on a phone: '+tall);
     for(const l of links){
       await page.goto(origin+l+'.html');
       await page.locator('[data-act=start]').waitFor();

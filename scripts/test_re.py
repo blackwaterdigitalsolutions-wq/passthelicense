@@ -301,7 +301,9 @@ class RealEstateSite(unittest.TestCase):
         built = sorted(p.name for p in (self.dist / 'real-estate').glob('*.html'))
         self.assertEqual(built, sorted(f'{realestate_slug(self.names[c])}.html' for c in self.done))
         hub = (self.dist / 'real-estate.html').read_text()
-        self.assertEqual(hub.count('class="rprac"'), len(self.done))
+        states = hub[hub.index('id="states"'):hub.index('id="how-it-works"')]
+        for c in self.done:  # #1794: compact picker, but every state page keeps a plain link
+            self.assertIn(f'href="/real-estate/{realestate_slug(self.names[c])}"', states)
 
     def test_cheat_sheet_ready_for_launch(self):
         # #1009: every live exam needs its cheat sheet; the preview builds real estate as if live.

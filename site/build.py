@@ -2200,13 +2200,14 @@ if RE_BUILD and RE_NAT:
         RE_PAGES.append(path)
 
     # ---- hub
-    _rows = ''
-    for c in RE_DONE:
-        d = RE_DEFS['states'][c]
-        nq = len(RE_ST[c])
-        _rows += (f'<tr><th scope="row">{e(STATE_NAMES[c])}</th><td>{e(d["license_name"])}</td><td>{e(_re_exam_line(d))}</td>'
-                  f'<td class="rprac" data-label="Practice"><a href="{re_state_page(c)}">{e(STATE_NAMES[c])} practice exam</a>'
-                  f'<span class="muted">{plural(nq, "state question")}</span></td></tr>')
+    # Issue #1794: big-state cards and one-tap A-Z buttons, like the insurance test pages. The license title and test
+    # vendor that used to sit here in a 51-row table are on each state page.
+    _re_nm = sorted(RE_DONE, key=STATE_NAMES.get)
+    _re_cards = ''.join(f'<a href="{re_state_page(c)}"><b>{e(STATE_NAMES[c])}</b><span>{plural(len(RE_ST[c]), "state question")}</span></a>'
+                        for c in POPULAR if c in RE_DONE)
+    _re_az = ''.join(f'<a href="{re_state_page(c)}" title="{e(STATE_NAMES[c])}" aria-label="{e(STATE_NAMES[c])} real estate practice exam">{c}</a>' for c in _re_nm)
+    _state_picker = (f'<div class="spop">{_re_cards}</div><p class="az-label">'
+                     f'{"All 50 states plus DC" if len(RE_DONE) == 51 else plural(len(RE_DONE), "state")}, A-Z</p><div class="az">{_re_az}</div>')
     _hub_faqs = [
         ('Are these practice exams free?', 'Yes. Every question, explanation and practice exam is free, with no account. Your progress saves on your device.', '', ''),
         ('Is this the broker exam?', 'No. These exams cover the entry-level license, which most states call a salesperson license. Some states license brokers only, and their pages cover the entry-level broker exam those states give new licensees.', '', ''),
@@ -2217,7 +2218,7 @@ if RE_BUILD and RE_NAT:
     body = body_template('re_hub.html', crumbs=crumbs('', [(None, 'Real Estate')]),
         icon=field_icon(_re_f['icon']), byline=_reg_byline(_re_f), state_line=field_state_line(_re_f),
         n_national=len(RE_NAT), n_states=len(RE_DONE), test=RE_TEST, study_buttons=_re_study_buttons(''),
-        state_rows=_rows, outlines=_re_outline_lists(), faqs_html=faq_html(_hub_faqs))
+        state_picker=_state_picker, outlines=_re_outline_lists(), faqs_html=faq_html(_hub_faqs))
     _re_add(RE_HUB, ttl('Free Real Estate License Practice Exams'),
         f'Free real estate license practice exams: {len(RE_NAT)} national questions plus state law for {len(RE_DONE)} states, with answers, explanations and sources.',
         body, [(RE_HUB, 'Real Estate')], _hub_faqs)
