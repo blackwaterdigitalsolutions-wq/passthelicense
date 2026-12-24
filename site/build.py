@@ -905,6 +905,8 @@ def page(path, title, desc, body, active='', schema=None, noindex=False):
         qjs += f'<script defer src="{p}assets/plan-data.js"></script>\n<script defer src="{p}assets/planner.js"></script>\n'
     if 'data-license-cost' in body:  # license cost calculator (#1754)
         qjs += f'<script defer src="{p}assets/license-cost-data.js"></script>\n<script defer src="{p}assets/license-cost.js"></script>\n'
+    if 'data-states-page' in body:  # state picker on /states (issue #1791)
+        qjs += f'<script defer src="{p}assets/states.js"></script>\n'
     if 'data-guides-hub' in body:  # guides hub track toggle (issue #1064)
         qjs += f'<script defer src="{p}assets/guides-hub.js"></script>\n'
     if 'data-glossary' in body:  # search, exam filter and the A-Z / By topic switch (issue #467)
@@ -1023,16 +1025,6 @@ def state_law(p, x, az=True):
 
 POPULAR = ['CA', 'TX', 'FL', 'NY', 'PA', 'IL', 'OH', 'GA']  # largest states first
 
-def state_grid(p, exam=None):
-    """Full A-Z list (States page): light rows grouped by first letter."""
-    ss = sorted([s for s in STATES if not exam or s['exam'] is exam], key=lambda s: s['name'])
-    out = ''
-    for letter in sorted({s['name'][0] for s in ss}):
-        rows = ''.join(f'<a href="{p}{s["page"]}"><span class="nm">{e(s["name"])}</span>'
-                       f'<span class="ct">{plural(s["n"], "state question")}</span></a>' for s in ss if s['name'][0] == letter)
-        out += f'<div class="sgroup"><h3>{letter}</h3>{rows}</div>'
-    return f'<div class="states">{out}</div>'
-
 def state_quick(p, exam=None, az=True):
     """Compact picker (test and topic pages): big-state cards, then one-tap A-Z state buttons.
     az=False (home) keeps only the big-state cards and a link to the full list, to keep the page short."""
@@ -1044,10 +1036,10 @@ def state_quick(p, exam=None, az=True):
     if not az:
         label = 'all 50 states plus DC' if exam and complete(exam) else f'all {plural(len(ss), "state")}'
         return (f'<div class="spop">{cards}</div>'
-                f'<p class="note"><a href="{p}states.html{"#" + exam["slug"] if exam else ""}">See {label}</a></p>')
+                f'<p class="note"><a href="{p}states.html">See {label}</a></p>')
     return (f'<div class="spop">{cards}</div>'
             f'<p class="az-label">{"All 50 states plus DC" if exam and complete(exam) else plural(len(ss), "state")}, A-Z</p><div class="az">{btns}</div>'
-            f'<p class="note"><a href="{p}states.html{"#" + exam["slug"] if exam else ""}">See every state with question counts</a></p>')
+            f'<p class="note"><a href="{p}states.html">See every state with question counts</a></p>')
 
 HOME_STATE_CHIPS = 5  # big states shown per exam on the home page; the rest are one click away
 def home_state_strip(p=''):
@@ -1063,7 +1055,7 @@ def home_state_strip(p=''):
         chips = ''.join(f'<a href="{p}{ss[c]["page"]}">{e(ss[c]["name"])}</a>' for c in POPULAR[:HOME_STATE_CHIPS] if c in ss)
         label = 'All 50 states plus DC' if complete(x) else f'All {plural(len(ss), "state")}'
         rows += (f'<div class="hstate"><b>{e(x["name"])}</b><div class="hstate-links">{chips}'
-                 f'<a class="hstate-all" href="{p}states.html#{x["slug"]}">{label}</a></div></div>')
+                 f'<a class="hstate-all" href="{p}states.html">{label}</a></div></div>')
     return f'<div class="hstates">{rows}</div>'
 
 # ---------------------------------------------------------------- exam fields (issue #612)
@@ -1237,7 +1229,7 @@ def cheat_print_cols(sections):
 def cheat_page(slug): return CHEAT_SHEETS[slug]['page'] if slug in CHEAT_SHEETS else ''
 def _ins_entry(x):
     links = [('topics.html#' + x['slug'], 'Topics')]
-    if x['states']: links.append(('states.html#' + x['slug'], 'By state'))
+    if x['states']: links.append(('states.html', 'By state'))
     if _fc_page(x['slug']): links.append((_fc_page(x['slug']), 'Flashcards'))
     if cheat_page(x['slug']): links.append((cheat_page(x['slug']), 'Cheat sheet'))
     return {'slug': x['slug'], 'name': x['name'], 'desc': x['desc'], 'page': x['page'], 'n': x['n'],
@@ -2612,16 +2604,44 @@ general_links_short = (f'<a href="{MAIN["page"]}">practice test</a>' if len(EXAM
 # box shows only while some jurisdiction has no state law page for any exam.
 states_adding = (' ' + _and([x['name'] for x in INCOMPLETE]) + ' state law questions are being added.') if INCOMPLETE else ''
 not_listed = '' if ALL_LISTED else template('states_not_listed.html', general_links_short=general_links_short, CONTACT=CONTACT)
-exam_sections = ''.join(f'<section class="block exam-sec" id="{x["slug"]}"><h2>{e(x["name"])}</h2>' +
-           (f'<p class="sub">{"All 50 states plus DC." if complete(x) else str(len(x["states"])) + " states so far."}</p>{state_grid("", x)}' if x['states'] else state_soon('', x)) +
-           '</section>' for x in EXAMS)
+# Issue #1791: state first. Pick a state, then see every live exam with a page for it: practice exams with that
+# state's questions, then the requirements pages of national exams a state licenses (CDL, NMLS, pharmacy technician).
+_STATE_N = {(s['exam']['slug'], s['code']): s['n'] for s in STATES}
+_STATE_N.update({('real-estate', c): len(RE_ST[c]) for c in (RE_DONE if RE_BUILD and RE_NAT else [])})
+_STATE_N.update({(x['slug'], c): len(v) for x in REGISTRY_EXAMS if x['kind'] == 'state-run' for c, v in x['states'].items()})
+def state_exam_links(c):
+    """([(name, url, state questions)], [(name, url)]) for one state: practice exams, requirements pages."""
+    tests, reqs = [], []
+    for f in FIELDS:
+        for x in f['live']:
+            u = _entry_state_urls(f, x).get(c)
+            if u: tests.append((x['name'], u, _STATE_N[(x['slug'], c)]))
+            fam = next((m for m in REGISTRY_FAMILIES if m['live'] and m['slug'] == x['slug']), None)
+            if fam and c in fam['state_facts']: reqs.append((x['name'], '/' + _fam_state_page(fam, c)[:-5]))
+    return tests, reqs
+def state_card(c):
+    tests, reqs = state_exam_links(c)
+    nm = e(STATE_NAMES[c])
+    out = '<h4>Practice exams</h4><ul>' + ''.join(
+        f'<li><a href="{u}"><span class="nm">{e(n)}</span><span class="ct">{plural(k, "state question")}</span></a></li>' for n, u, k in tests) + '</ul>'
+    if reqs:
+        out += '<h4>License requirements</h4><ul>' + ''.join(f'<li><a href="{u}"><span class="nm">{e(n)}</span></a></li>' for n, u in reqs) + '</ul>'
+    # the wrapping div keeps place_ad_slots() from treating the rows as a list it may put ads inside
+    return (f'<div><details class="st" id="{slugify(STATE_NAMES[c])}" data-st="{c}"><summary><h3>{nm}</h3></summary>'
+            f'<div class="st-links">{out}</div></details></div>')
+_st_codes = sorted((c for c in STATE_NAMES if any(state_exam_links(c))), key=STATE_NAMES.get)
+state_popular = ''.join(f'<a href="#{slugify(STATE_NAMES[c])}">{e(STATE_NAMES[c])}</a>' for c in POPULAR if c in _st_codes)
 body = body_template('states.html', crumbs=crumbs('', [(None, 'States')]), states_adding=states_adding,
-    exam_jump=exam_jump(EXAMS), exam_sections=exam_sections, not_listed=not_listed,
+    state_options=''.join(f'<option value="{c}">{e(STATE_NAMES[c])}</option>' for c in _st_codes),
+    state_popular=state_popular, state_cards=''.join(state_card(c) for c in _st_codes), not_listed=not_listed,
+    # the page used to be split by exam: old /states#life-health links land on the full list
+    old_anchors=''.join(f'<span id="{x["slug"]}"></span>' for x in EXAMS),
+    states_count='All 50 states plus DC.' if len(_st_codes) == 51 else plural(len(_st_codes), 'state') + ' so far.',
     states_guides=('<p class="note">Getting licensed? Read <a href="' + LICENSED_PAGE + '#insurance">how to get licensed in your state</a> '
-                   f'or check the <a href="{RETAKE_PAGE}#insurance">retake rules by state</a>. Securities exams (SIE, Series 6, 7, 63, 65 and 66) '
-                   f'are national, so they have no state version: see <a href="{LICENSED_PAGE}#securities">how securities registration works</a>.</p>') if GUIDES_LIVE else '')
-FILES['states.html'] = page('states.html', 'State Insurance Exam Practice Tests | Pass the License',
-    'Free state-specific insurance licensing practice exams with state law questions, explanations, and sources.',
+                   f'or check the <a href="{RETAKE_PAGE}#insurance">retake rules by state</a>. Securities exams are national, so they have '
+                   f'no state version: see <a href="{LICENSED_PAGE}#securities">how securities registration works</a>.</p>') if GUIDES_LIVE else '')
+FILES['states.html'] = page('states.html', 'State Practice Exams: Insurance, Real Estate and Permit',
+    "Pick your state to see every free practice exam we have for it: life and health, property and casualty, real estate and driver's permit.",
     body, 'states.html', [crumb_schema([('states.html', 'States')])])
 
 # ---------------------------------------------------------------- exams
@@ -4262,6 +4282,10 @@ with open(os.path.join(SRC, 'termlinks.js'), encoding='utf-8') as _fh:  # flashc
     _tl_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'termlinks.js'), 'w', encoding='utf-8') as _fh:
     _fh.write(jsmin.minify(_tl_src))
+with open(os.path.join(SRC, 'states.js'), encoding='utf-8') as _fh:  # state picker on /states (issue #1791)
+    _st_src = _fh.read()
+with open(os.path.join(DIST, 'assets', 'states.js'), 'w', encoding='utf-8') as _fh:
+    _fh.write(jsmin.minify(_st_src))
 with open(os.path.join(SRC, 'glossary.js'), encoding='utf-8') as _fh:  # glossary search and views (issue #467)
     _gl_src = _fh.read()
 with open(os.path.join(DIST, 'assets', 'glossary.js'), 'w', encoding='utf-8') as _fh:
