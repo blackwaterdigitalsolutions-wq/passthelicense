@@ -68,4 +68,18 @@ res=await run(good,{...ON,DB:{prepare(){throw new Error('D1_ERROR: no such table
 assert.equal(res.status,503);assert.deepEqual(await res.json(),{ok:false,error:'db_not_ready'});
 res=await run(good,{...ON,DB:{prepare(){throw new Error('boom');}}});
 assert.equal(res.status,500);
+
+// Finished practice tests on every other exam (issue #1836): one row of counts, nothing that ties rows together.
+const test={exam:'series-7',mode:'exam',kind:'test',n:125,answered:120,correct:90};
+db=database();res=await run(test,{...ON,DB:db});
+assert.equal(res.status,200);assert.deepEqual(await res.json(),{ok:true,saved:1});
+assert.equal(db.writes.length,2);assert.match(db.writes[0].sql,/INSERT INTO hits/);
+assert.match(db.writes[1].sql,/^INSERT INTO exam_attempts \(exam, mode, kind, questions, answered, correct\)/);
+assert.deepEqual(db.writes[1].values,['series-7','exam','test',125,120,90]);
+for (const kind of ['topic','state','review']) assert.equal((await run({...test,kind,mode:'practice',exam:'drivers-permit-ca'})).status,200);
+for (const b of [{...test,exam:'nclex-rn'},{...test,exam:'RN'},{...test,exam:"x'; DROP"},{...test,mode:'quiz'},{...test,kind:'other'},{...test,kind:undefined},
+  {...test,n:0},{...test,n:2001},{...test,answered:0},{...test,answered:126},{...test,correct:121},{...test,correct:-1},{...test,correct:'90'},{...test,n:1.5}]){
+  db=database();res=await run(b,{...ON,DB:db});assert.equal(res.status,400,JSON.stringify(b));assert.equal(db.writes.length,0);}
+assert.equal((await onRequestPost({request:request(test),env:{DB:database()}})).status,503); // same off switch
+assert.equal((await run(test,{...ON,DB:database(30)})).status,429);
 console.log('responses endpoint checks passed');

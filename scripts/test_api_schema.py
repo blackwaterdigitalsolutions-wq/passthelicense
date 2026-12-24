@@ -33,4 +33,13 @@ for script in (schema, "CREATE TABLE hits (ip_hash TEXT, kind TEXT, at INTEGER);
         assert rows == [("a" * 32, "RN", "quiz", "RN-0201", 1, 1, 10)], rows
         cols = [r[1] for r in db.execute("PRAGMA table_info(item_responses)")]
         assert cols == ["id", "day", "attempt_id", "exam", "mode", "item_id", "points", "max_points"], cols
+# Issue #1836: practice test counts. Same table from the fresh schema and the migration, which can run twice.
+attempts = (root / "db/migrations/2026-12-24-exam-attempts.sql").read_text()
+for script in (schema, attempts):
+    with sqlite3.connect(":memory:") as db:
+        db.executescript(script)
+        db.executescript(attempts)
+        db.execute("INSERT INTO exam_attempts (exam, mode, kind, questions, answered, correct) VALUES (?, ?, ?, ?, ?, ?)", ("sie", "exam", "test", 75, 70, 50))
+        cols = [r[1] for r in db.execute("PRAGMA table_info(exam_attempts)")]
+        assert cols == ["id", "day", "exam", "mode", "kind", "questions", "answered", "correct"], cols
 print("Fresh D1 schema, subscriber migration and item_responses migration passed.")

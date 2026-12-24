@@ -17,6 +17,20 @@
     return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
       .then(function(res){return res.json().catch(function(){return {};}).then(function(j){if(!res.ok)throw (j&&j.error)||'server_error';return j;});});
   }
+  /* attempt-log:start -- one anonymous row per finished test (issue #1836): exam, mode, kind and three counts. Off unless
+     build.py sets window.PTL_ATTEMPTS (its ATTEMPTS_SINCE date) and the server's RESPONSES_ENABLED switch is on. Same
+     opt-outs as the NCLEX answer data in ngn-sim.js; automated browsers are left out so the counts are people. */
+  function attemptKind(kind,topic,state){return /^(drill|retry|saved)$/.test(kind||'')?'review':topic?'topic':state?'state':'test';}
+  function attemptAllowed(w){
+    var n=w.navigator||{};
+    if(!w.PTL_ATTEMPTS||n.webdriver===true||n.globalPrivacyControl===true||n.doNotTrack==='1'||w.doNotTrack==='1')return false;
+    return !(w.ptlConsentRegion&&w.ptlAnalyticsConsent!==true);
+  }
+  function sendAttempt(w,row){  // fire and forget: never blocks or changes the results screen
+    if(!row.exam||!row.answered||typeof w.fetch!=='function'||!attemptAllowed(w))return;
+    try{w.fetch('/api/responses',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',keepalive:true,body:JSON.stringify(row)})['catch'](function(){});}catch(e){}
+  }
+  /* attempt-log:end */
   var STATE_SHARE=0.25; // share of a mixed exam that comes from state law (real exams run about 20-30%)
   var STATES=window.STATES||{};
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -1060,6 +1074,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       var qs=run.qs,n=qs.length,correct=qs.filter(function(x){return x.pick===x.answer;}).length;
       var pct=Math.round(correct/n*100);
       track('practice_test_complete',{exam_id:exam,test_mode:run.mode,test_kind:run.kind||(fixedSec?'topic':'full'),question_count:n,score_band:band(pct),timed_out:!!timeup,exam_state:run.savedState||''});
+      sendAttempt(window,{exam:exam,mode:run.mode,kind:attemptKind(run.kind,fixedSec||root.hasAttribute('data-topic'),fixedState),n:n,
+        answered:qs.filter(function(x){return x.pick!==null&&x.pick!==undefined;}).length,correct:correct});
       // Scope is captured at start and survives resume, rather than using today's setup selections.
       if(run.mode==='exam'&&(!fixedSec||outlineSection)){
         var entry=histKey(run.history)?Object.assign({},run.history):{exam:exam,st:(qs.filter(function(x){return x.src.st;})[0]||{src:{}}).src.st||''};
