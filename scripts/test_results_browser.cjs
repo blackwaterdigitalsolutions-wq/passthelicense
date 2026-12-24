@@ -33,7 +33,7 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   assert.equal(await page.locator('[data-r=seal]').isVisible().catch(()=>false),false);
   await shot('short-practice-set-unanswered');
   // 1a. issue #245: review action and answers come before topic scores, history and feedback; secondary parts are closed disclosures
-  assert.equal((await page.locator('[data-act=review-go]').innerText()).trim(),'Review 10 missed answers');
+  assert.equal((await page.locator('[data-act=review-go]').innerText()).trim(),'Missed (10)');
   const order=await page.evaluate(()=>{const q=s=>document.querySelector('[data-v=results] '+s);const at=el=>el.compareDocumentPosition.bind(el);
     const before=(a,b)=>!!(q(a).compareDocumentPosition(q(b))&Node.DOCUMENT_POSITION_FOLLOWING);
     return {rg_rev:before('[data-act=review-go]','[data-r=revcard]'),rev_brk:before('[data-r=revcard]','[data-r=brkcard]'),rev_hist:before('[data-r=revcard]','[data-r=histcard]'),rev_fb:before('[data-r=revcard]','[data-r=fbcard]'),
@@ -106,7 +106,7 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   assert.match(t.rtarget,/study target is 80%.*not an official passing score/,t.all);
   // issue #292: compact strip, plain numbers in reading order, nothing focusable added
   const marks=async()=>page.locator('[data-r=rmarks] > div').evaluateAll(ds=>ds.map(d=>d.querySelector('dt').textContent+'='+d.querySelector('dd').firstChild.textContent));
-  assert.deepEqual(await marks(),['Your score=0%','Official pass mark=60%','Our study target=80%']);
+  assert.deepEqual(await marks(),['Official pass mark=60%','Our study target=80%']);
   assert.equal(await page.locator('[data-r=rmarks] a,[data-r=rmarks] button,[data-r=rmarks] [tabindex]').count(),0);
   await shot('california-full-mix');
   // 3b. issue #297: with the clipboard allowed the line is copied and the fallback box stays hidden
@@ -123,7 +123,8 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   assert.match(t.rofficial,/60%\. Short, narrow, and review sets are not comparable/,t.all);
   assert.ok(!/below that mark|at or above/.test(t.rofficial),t.all);
   assert.match(t.rscope,/California law questions?\. No general questions were included\./,t.all);
-  assert.deepEqual(await marks(),['Your score=0%','Our study target=80%'],'short narrow set: strip without the official mark (#706, #233)');
+  assert.deepEqual(await marks(),[],'short narrow set: no strip, so no official mark (#233, #1838)');
+  assert.match(await page.locator('[data-r=rkey]').innerText(),/our 80% study target for longer tests, not an official score/);
   await shot('california-state-only');
   // Issue #354: a state chosen on the general route retains the same sourced
   // pass mark across save/resume; short and single-line sets stay non-comparable.
@@ -156,14 +157,18 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   await seg('mode','exam');await seg('count','100');await seg('timer','off');
   await page.locator('[data-act=start]').click();await submit();t=await text();
   assert.match(t.rofficial,/Passing scores differ by state and license/,t.all);assert.ok(!bad.test(t.all),t.all);
-  assert.deepEqual(await marks(),['Your score=0%','Our study target=80%']);
+  assert.deepEqual(await marks(),[]);
+  assert.match(await page.locator('[data-r=rkey]').innerText(),/our 80% study target, not an official score/);
   await shot('unknown-threshold');
   // #706: on a 390px phone the first screen of results shows the score and the Review button
   await page.setViewportSize({width:390,height:844});
   await page.locator('[data-act=again]').click();await seg('mode','exam');await seg('count','10');await seg('timer','off');
   await page.locator('[data-act=start]').click();await submit();
   await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-v=results]').getBoundingClientRect().top+scrollY-8));
-  for(const sel of ['[data-r=ring]','[data-act=review-go]']){const b=await page.locator(sel).boundingBox();assert.ok(b&&b.y>=0&&b.y+b.height<=844,sel+' in the first 390x844 screen: '+JSON.stringify(b));}
+  assert.match(await page.locator('[data-r=nextstep]').innerText(),/^Drill your weakest topic: \S/);assert.match(await page.locator('[data-act=retry]').innerText(),/^Retry 10 missed questions$/);
+  // #1838: the next step, retry and the tabs all sit in the first screen, and the weakest topics in the second
+  {const b=await page.locator('table.brk tbody tr').first().boundingBox();assert.ok(b&&b.y+b.height<=1688,'weakest topic within two screens: '+JSON.stringify(b));}
+  for(const sel of ['[data-r=ring]','[data-r=nextstep]','[data-act=retry]','[data-act=review-go]']){const b=await page.locator(sel).boundingBox();assert.ok(b&&b.y>=0&&b.y+b.height<=844,sel+' in the first 390x844 screen: '+JSON.stringify(b));}
   // 6. layout at 320 and 1280: no horizontal overflow on results
   for(const w of [320,1280]){await page.setViewportSize({width:w,height:900});
     const d=await page.evaluate(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth}));assert.ok(d.s<=d.c,JSON.stringify(d)+' at '+w);}

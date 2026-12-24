@@ -742,7 +742,43 @@ button.report{border:0;background:none;padding:0;text-align:left;cursor:pointer;
 
 /* Results: review first, secondary history and feedback as disclosures; honest progress label (issue #245) */
 .progress-label{margin:0 0 6px;font-size:0.875rem;color:var(--muted)}
-.results-jump{margin:10px 0 0;font-size:0.9375rem}
+/* #1838: navy score panel, one next step, then tabs on phones and tablets */
+.results-hero{background:#1d2b6b;border-color:#1d2b6b;color:#fff}
+:root[data-theme="dark"] .results-hero{border-color:var(--line-strong)}
+.results-hero .score{flex-wrap:nowrap;gap:18px}
+.results-hero .score>[role=status]{min-width:0}
+.results-hero .ring{width:108px;height:108px;border:0;background:conic-gradient(var(--hl) calc(var(--p)*1%),#4a5a9e 0)}
+.results-hero .ring div{width:84px;height:84px;border:0;background:#1d2b6b;color:#fff;font-size:1.625rem}
+.results-hero .ring::after{top:-6px;height:22px;background:#fff;box-shadow:0 0 0 1.5px #1d2b6b;transform-origin:50% 60px}
+.results-hero h2{font-size:1.5rem;color:#fff}
+.results-hero .score p{color:#d3daf4;font-size:0.9375rem}
+.results-hero .score p.ringkey{display:block;margin-top:6px;font-size:0.8125rem;white-space:normal}
+.results-hero .marks div,.results-hero .marks div:first-child{background:transparent;border:1px solid #6f7fc4}
+.results-hero .marks dt,.results-hero .marks dd small{color:#d3daf4}
+.results-hero .marks dd{color:#fff}
+.results-hero .results-actions{margin-top:18px;gap:10px}
+.results-hero .results-actions[hidden]{display:none}
+.results-hero .results-actions .btn{min-height:50px;text-align:center}
+.results-hero .btn,:root[data-theme="dark"] .results-hero .btn{background:var(--hl);border-color:var(--hl);color:#141b3d}
+.results-hero .btn:hover,:root[data-theme="dark"] .results-hero .btn:hover{background:var(--hl-2);border-color:var(--hl-2);color:#141b3d}
+.results-hero .btn.ghost,:root[data-theme="dark"] .results-hero .btn.ghost{background:transparent;border-color:#a9b5e2;color:#fff}
+.results-hero .btn.ghost:hover,:root[data-theme="dark"] .results-hero .btn.ghost:hover{background:#2a3c8f;border-color:#fff;color:#fff}
+.results-tabs{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 0;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.results-tabs button{min-height:46px;padding:8px;border:0;background:var(--paper);color:var(--ink);font:inherit;font-size:0.9375rem;font-weight:700;cursor:pointer}
+.results-tabs button+button{border-left:2px solid var(--ink)}
+.results-tabs button[aria-pressed=true]{background:var(--hl);color:#141b3d}
+.results-tabs button:focus-visible{outline-offset:-5px;box-shadow:none}
+table.brk td.d{width:1%;padding-right:0;text-align:right}
+table.brk td.d .btn{min-height:44px;padding:6px 14px}
+.review-more{margin:14px 0 0}
+.results-more{margin-top:18px}
+.results-more>.results-notes{margin-top:0;border-bottom:1.5px solid var(--line)}
+@media screen{.rlater{display:none}}
+@media (max-width:37.5em){.quiz .review-views{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quiz .review-views button{min-width:0;padding-inline:6px;font-size:0.875rem}}
+@media screen and (max-width:67.4375em){.tab-off{display:none}}
+@media screen and (min-width:67.5em){.results-tabs{display:none}}
+@media (max-width:40em){.results-hero{margin-inline:-18px;border-radius:0;border-width:0;padding:22px 18px}.results-hero .results-actions .btn{flex:1 1 100%}}
+@media print{.results-hero{background:none!important;color:#000!important;border-color:#000}.results-hero *{color:#000!important}.results-hero .ring div{background:#fff}.results-tabs,.review-more{display:none!important}}
 /* #703: one primary (Review), one secondary (Retry), then Copy and Start over as quiet text links on their own line */
 /* #706: caveats folded under the strip, quiet summary that still meets 44px tap height */
 .results-notes{margin:12px 0 0;border-top:1.5px solid var(--line)}
@@ -1330,7 +1366,7 @@ body{overflow-wrap:break-word}
   /* #1625: the key-numbers card sits over the side column, so it goes when the column does (test and results) */
   .study-layout:has([data-v=quiz]:not([hidden])) .exam-head .hero-side,.study-layout:has([data-v=results]:not([hidden])) .exam-head .hero-side{display:none}
   .study-layout:has([data-v=results]:not([hidden])) .quiz{max-width:none}
-  .results-layout:has([data-r=brkcard]:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;align-items:start}
+  .results-layout:has([data-r=brkcard]:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
   .results-main{display:block;min-width:0}
   .results-rail{display:block;position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto;overscroll-behavior:contain}
   .results-rail:has([data-r=brkcard][hidden]){display:none}
