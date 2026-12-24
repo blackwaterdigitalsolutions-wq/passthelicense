@@ -10,12 +10,12 @@ const ALLOWED=['exam_id','test_mode','test_kind','question_count','score_band','
 (async()=>{
   const browser=await chromium.launch(process.env.PTL_TEST_BROWSER_PATH?{executablePath:process.env.PTL_TEST_BROWSER_PATH}:{});
   // Same page in a European timezone with no consent given: no row may be sent (consent.js rules).
-  for(const [timezoneId,rows] of [['America/Chicago',1],['Europe/Paris',0]])await run(browser,timezoneId,rows);
+  await Promise.all([['America/Chicago',1],['Europe/Paris',0]].map(([timezoneId,rows])=>run(browser,timezoneId,rows)));
   await browser.close();
   console.log('GA4 practice_test_start and practice_test_complete fire with a score band and no answer data; one anonymous count row is sent, none without consent.');
 })().catch(e=>{console.error(e);process.exit(1);});
 async function run(browser,timezoneId,rows){
-  const page=await browser.newPage({timezoneId}),errors=[];
+  const page=await browser.newPage({timezoneId,reducedMotion:'reduce'}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   const sent=[];
@@ -41,8 +41,9 @@ async function run(browser,timezoneId,rows){
   await page.waitForTimeout(200);
   assert.equal(sent.length,rows,timezoneId+': rows sent for one finished test');
   if(rows){
-  assert.deepEqual(Object.keys(sent[0]).sort(),['answered','correct','exam','kind','mode','n']);
-  assert.deepEqual([sent[0].exam,sent[0].mode,sent[0].kind,sent[0].n,sent[0].answered],['sie','practice','test',st.question_count,st.question_count]);
-  assert.ok(sent[0].correct>=0&&sent[0].correct<=sent[0].n);}
+    assert.deepEqual(Object.keys(sent[0]).sort(),['answered','correct','exam','kind','mode','n']);
+    assert.deepEqual([sent[0].exam,sent[0].mode,sent[0].kind,sent[0].n,sent[0].answered],['sie','practice','test',st.question_count,st.question_count]);
+    assert.ok(sent[0].correct>=0&&sent[0].correct<=sent[0].n);
+  }
   assert.deepEqual(errors,[]);await page.close();
 }
