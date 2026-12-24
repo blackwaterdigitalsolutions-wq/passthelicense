@@ -13,6 +13,13 @@ const pin=([edge,h])=>{const i=document.createElement('ins');i.className='adsbyg
 const pinDiv=([edge,h])=>{const d=document.createElement('div');d.className='zz-shopping-anchor';
  d.style.cssText='position:fixed;left:0;right:0;'+edge+':0;height:'+h+'px;z-index:2147483647;background:#0ff';
  d.innerHTML='<iframe style="width:100%;height:100%;border:0" srcdoc="ad"></iframe>';document.body.appendChild(d);};
+// #1787: the Ad intents strip is a fixed div attached to <html>, not <body>, floating 16px off the bottom. On desktop it is
+// narrower than half the screen. late=true slides it in, so its first measured position is off the screen.
+const pinStrip=([w,late])=>{const d=document.createElement('div');d.id='google-anno-sa';
+ d.style.cssText='position:fixed;left:50%;margin-left:'+(-w/2)+'px;width:'+w+'px;bottom:16px;height:50px;z-index:2147483647;background:#ff0;'+
+  (late?'transform:translateY(200px);transition:transform .2s':'');
+ document.documentElement.appendChild(d);
+ if(late){d.getBoundingClientRect();d.style.transform='none';}};
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.PTL_TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox','--single-process','--no-zygote']});
  const page=await browser.newPage({viewport:{width:540,height:900}});
@@ -111,6 +118,29 @@ const pinDiv=([edge,h])=>{const d=document.createElement('div');d.className='zz-
  await page.click('[data-v="quiz"] button.choice[data-k="1"]');await page.waitForTimeout(800);
  const nb=await page.evaluate(()=>document.querySelector('[data-act="next"]').getBoundingClientRect().bottom);
  assert.ok(nb<=900-120,'Next above the bottom anchor: '+nb);
+ // #1787: Next can be tapped with the strip showing, before and after answering, on each size the audit used
+ for(const [vw,vh,w,late] of [[390,844,358,false],[390,664,358,true],[360,740,328,false],[1280,800,420,false],[1280,800,420,true]]){
+  const tag=vw+'x'+vh+(late?' sliding in':'');
+  await page.setViewportSize({width:vw,height:vh});
+  await page.evaluate(()=>{try{localStorage.clear();sessionStorage.clear();}catch(e){}});
+  await page.goto(origin+'/cdl-school-bus-practice-test.html');
+  await page.click('[data-act="start"]');
+  await page.evaluate(pinStrip,[w,late]);
+  await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ad-bottom').trim()==='66px',null,{timeout:5000})
+   .catch(()=>{throw new Error(tag+': the strip on <html> was not measured');});
+  for(let q=1;q<=3;q++){
+   await page.click('[data-v="quiz"] button.choice[data-k="1"]');await page.waitForTimeout(700);
+   const hit=await page.evaluate(()=>{const b=document.querySelector('[data-act="next"]'),r=b.getBoundingClientRect();
+    const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {ok:!!e&&b.contains(e),on:e&&(e.id||e.className),top:r.top,bottom:r.bottom};});
+   assert.ok(hit.ok,tag+' Q'+q+': the center of Next is not covered: '+JSON.stringify(hit));
+   await page.click('[data-act="next"]');await page.waitForTimeout(150);
+  }
+  assert.ok((await page.evaluate(()=>document.querySelector('[data-r="count"]').textContent)).includes('4'),tag+': three taps on Next moved three questions');
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.getElementById('google-anno-sa')).display),'block',tag+': the ad itself is untouched');
+ }
+ // a small floating widget away from the Back/Next bar is still ignored
+ await page.evaluate(()=>{const d=document.getElementById('google-anno-sa');d.style.cssText='position:fixed;right:0;bottom:16px;width:50px;height:50px';});
+ await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--ad-bottom').trim()==='0px');
  assert.deepStrictEqual(errors,[]);
  await browser.close();console.log('Anchor ads keep clear of the header and question card.');
 })().catch(e=>{console.error(e);process.exit(1);});
