@@ -63,6 +63,10 @@ AD_TOOLS = ('data-quiz', 'data-flashcards', 'data-planner', 'data-glossary', 'da
 AD_GAP = 3000     # visible characters between slots: about one 280px unit per 1.5 phone screens keeps mobile ad
                   # density well under the Better Ads 30% line (Chrome filters every ad on sites over it)
 AD_END_GAP = 700  # text after the last slot that earns one more above the footer
+# Hub pages (#1790): a visitor came for the list, so the first slot goes below the first real section, not above it.
+AD_HUBS = {'exams.html', 'states.html', 'flashcards/index.html', 'cheat-sheets/index.html', 'real-estate.html',
+           'cdl-practice-tests.html'}
+AD_HUB_TEXT = 200  # visible characters that make a real section (a row of buttons alone does not)
 AD_MIN_GAP = 800  # a new slot closer than this to the one before it is dropped
 _AD_NEW = re.compile(r'(?:page-(?:top|mid-\d+|end)|guide-top|guide-mid-\d+)$')
 _AD_ANY = re.compile(r'<div class="ad-slot" data-ad="[a-z0-9-]+"></div>')
@@ -107,12 +111,21 @@ def place_ad_slots(body, path):
     tool_end = _tool_end(body)
     has_tool = tool_end > 0
     slot = lambda name: f'<div class="ad-slot" data-ad="{name}"></div>'
-    # 1. Under the page head, on pages with no practice tool and no slot of their own close below.
+    # 1. Under the page head (on hub pages, below the first section), on pages with no practice tool and no slot of
+    # their own close below.
     m = re.search(r'<div class="page-head[^"]*"', body)
     end = _block_end(body, m.start()) if m else None
     if not m:  # no page head (the guides hub): before the first section, when only a short intro sits above it
         f = re.search(r'<section\b', body)
         end = f.start() if f and _txt_len(body[:f.start()]) < 600 else None
+    if end is not None and not has_tool and path in AD_HUBS:
+        top = end
+        while _txt_len(body[top:end]) < AD_HUB_TEXT:
+            s = re.search(r'<section\b', body[end:])
+            if not s:
+                end = None
+                break
+            end = _block_end(body, end + s.start(), 'section')
     if end is not None and not has_tool:
         nxt = _AD_ANY.search(body, end)
         if not nxt or _txt_len(body[end:nxt.start()]) >= AD_GAP // 2:

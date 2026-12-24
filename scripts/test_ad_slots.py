@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # slots come from place_ad_slots() and the guide builder, spaced by text length.
 EXPECT = {
     'index.html': ['home-top', 'home-lower', 'page-end'],
-    'exams.html': ['page-top', 'exams-mid', 'page-end'],  # page-end once the CDL row made the page long enough (#1365)
+    'exams.html': ['exams-mid', 'page-end'],  # no page-top: the exam list is the first section, and exams-mid follows it (#1790)
     'about.html': ['page-top', 'about-below'],
     'study-plan.html': ['plan-below', 'page-end'],
     'license-cost.html': ['cost-below', 'page-end'],
@@ -29,6 +29,7 @@ EXPECT = {
     'glossary/life-health.html': ['glossary-mid', 'page-mid-1', 'page-mid-2', 'page-mid-3', 'page-mid-4', 'page-mid-5', 'page-mid-6', 'glossary-end'],
     'get-licensed.html': ['licensed-mid', 'page-end'],
     'exam-retake-rules.html': ['page-top', 'retake-mid', 'page-end'],
+    'cdl-practice-tests.html': ['page-top', 'page-end'],
     'real-estate.html': ['page-top', 're-hub-mid', 'page-end'],
     'guides/insurance-exam-week-before.html': ['guide-top', 'guide-mid', 'guide-mid-2', 'guide-end'],
     'states/texas-life-and-health-practice-exam.html': ['state-mid', 'page-mid-1', 'page-mid-2', 'page-mid-3', 'page-mid-4', 'state-below', 'page-end'],
@@ -88,6 +89,15 @@ class AdSlots(unittest.TestCase):
             if not (self.dist / page).exists():
                 continue  # a section that is switched off (for example real estate before launch)
             self.assertEqual(self.slots(page), want, page)
+
+    def test_hub_pages_show_content_before_the_first_slot(self):  # #1790
+        for page in ('exams.html', 'states.html', 'flashcards/index.html', 'cheat-sheets/index.html', 'real-estate.html',
+                     'cdl-practice-tests.html'):
+            body = self._main((self.dist / page).read_text())
+            above = body[:body.index('<div class="ad-slot"')]
+            sections = re.findall(r'<section\b.*?</section>', above, flags=re.S)
+            self.assertTrue(sections, f'{page}: no whole section above the first slot')
+            self.assertGreaterEqual(sum(self._txt(s) for s in sections), 200, page)
 
     def test_utility_pages_stay_clean(self):
         for page in NO_ADS:

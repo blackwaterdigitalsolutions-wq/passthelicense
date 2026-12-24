@@ -273,6 +273,10 @@ section.block > .sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
 .muted{color:var(--muted)}
 .ad-slot{display:block;margin:24px 0;overflow:hidden;clear:both}
 .ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none}
+/* #1795: the slot near the top holds its height before the ad arrives, so the page does not jump. ad-clear.js drops the
+   space (.no-ads) when the ad script did not load: ad blockers, offline and preview builds. */
+.ad-slot[data-ad="page-top"]{min-height:280px}
+.no-ads .ad-slot[data-ad="page-top"]{min-height:0}
 /* #1436: the ad frame is a light document. In dark mode a frame whose color scheme differs from the page gets an
    opaque white backdrop, the white box seen before (or instead of) the unfilled signal. Matching it keeps it clear. */
 .ad-slot,.ad-slot ins,.ad-slot iframe{color-scheme:light;background:transparent}
