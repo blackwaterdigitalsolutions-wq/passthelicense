@@ -42,9 +42,6 @@
     });
   }
   window.addEventListener('resize', queue);
-  // #1795: no ad script (blocked, offline or a preview build), so give back the space held for the top slot.
-  function noAds() { root.classList.toggle('no-ads', !(window.adsbygoogle && window.adsbygoogle.loaded)); }
-  if (document.readyState === 'complete') noAds(); else window.addEventListener('load', noAds);
   // Printing: hide every Google ad unit and Ad intents pill, including ones whose inline style uses !important (which beats the
   // print stylesheet), then put them back exactly as they were.
   var hidden = [];
@@ -68,4 +65,7 @@
     hidden = [];
   });
   queue();
+  // #1795: no ad script (blocked, offline or a preview build), so give back the space held for the top slot.
+  function noAds() { root.classList.toggle('no-ads', !(window.adsbygoogle && window.adsbygoogle.loaded)); }
+  if (document.readyState === 'complete') noAds(); else window.addEventListener('load', noAds);
 })();
