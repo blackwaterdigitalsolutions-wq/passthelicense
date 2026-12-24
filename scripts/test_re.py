@@ -283,6 +283,10 @@ class RealEstateSite(unittest.TestCase):
         pages += [f'real-estate/{realestate_slug(self.names[c])}.html' for c in self.done]
         for pg in pages:
             text = (self.dist / pg).read_text()
+            if pg.startswith('flashcards/'):  # #1760: thin decks are noindex and out of the sitemaps
+                self.assertIn('<meta name="robots" content="noindex">', text, pg)
+                self.assertNotIn(pg.removesuffix('.html'), sm, pg)
+                continue
             self.assertNotIn('<meta name="robots" content="noindex">', text, pg)
             self.assertIn('<link rel="canonical"', text, pg)
             self.assertIn(pg.removesuffix('.html').removesuffix('/index'), sm, pg)

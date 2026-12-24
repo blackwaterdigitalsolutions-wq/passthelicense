@@ -301,15 +301,18 @@ class PTCB(unittest.TestCase):
         subprocess.run([sys.executable, str(target / 'site/build.py')], check=True, stdout=subprocess.DEVNULL)
         dist = target / 'site/dist'
         sm = (dist / 'sitemap-all.xml').read_text()
-        pages = ['ptcb-ptce-practice-test', 'paths/pharmacy-technician', 'cheat-sheets/ptcb-ptce',
+        pages = ['ptcb-ptce-practice-test', 'cheat-sheets/ptcb-ptce',
                  'cheat-sheets/ptcb-ptce-top-drugs', 'cheat-sheets/ptcb-ptce-controlled-substances',
                  'cheat-sheets/ptcb-ptce-math', 'cheat-sheets/ptcb-ptce-sig-codes']
         fc = [p for p in dist.glob('flashcards/*.html') if 'ptcb' in p.name]
         self.assertTrue(fc)
-        pages.append('flashcards/' + fc[0].stem)
         for slug in pages:
             self.assertIn('/' + slug + '<', sm, slug)
             self.assertNotIn('name="robots" content="noindex', (dist / f'{slug}.html').read_text(), slug)
+        # #1760: thin families are noindex and out of the sitemaps (the deck, the path page, the state pages)
+        for thin in ('flashcards/' + fc[0].stem, 'paths/pharmacy-technician'):
+            self.assertNotIn('/' + thin + '<', sm)
+            self.assertIn('name="robots" content="noindex', (dist / f'{thin}.html').read_text())
         hub = (dist / 'cheat-sheets/index.html').read_text()
         self.assertIn('cheat-sheets/ptcb-ptce-math', hub)
         self.assertIn('Healthcare', (dist / 'index.html').read_text())
@@ -345,7 +348,8 @@ class PTCB(unittest.TestCase):
         self.assertEqual(len(pages), 51)
         for p in pages:
             html = p.read_text()
-            self.assertIn('/states/' + p.stem + '<', sm, p.name)
+            self.assertNotIn('/states/' + p.stem + '<', sm, p.name)  # #1760: noindex, out of the sitemaps
+            self.assertIn('name="robots" content="noindex', html, p.name)
             self.assertNotIn('federal rules below', html, p.name)
             self.assertIn('href="/ptcb-ptce-practice-test"', html, p.name)
         tx = (dist / 'states/texas-pharmacy-technician-requirements.html').read_text()
