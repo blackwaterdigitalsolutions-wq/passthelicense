@@ -88,7 +88,7 @@ next to the rule, since the two PTCB pages disagree.
 
 - PTCE content outline v1.4, effective January 6, 2026: https://ptcb.org/wp-content/uploads/2025/07/PTCE-Content-Outline.pdf
 - PTCE job analysis (what changed): https://ptcb.org/news/ptce-job-analysis-study/
-- Guidebook, CPhT program (format, scoring, eligibility, delivery): https://myaccount.ptcb.org/guidebook/ptcb-certified-pharmacy-technician-cpht-program
+- Guidebook, CPhT program (format, scoring, eligibility, delivery): https://myaccount.ptcb.org/guidebook/guidebook_sections/view/ptcb-certified-pharmacy-technician-cpht-program
 - CPhT page (fee, delivery incl. online proctoring, results timing, 500 hours): https://myaccount.ptcb.org/credentials/certified-pharmacy-technician
 - Fees (incl. $50 administrative fee on withdrawn applications): https://ptcb.zendesk.com/hc/en-us/articles/37186944783501-Certification-and-Certificate-Program-Fees
 - Extensions: https://www.ptcb.org/get-certified/apply/special-accomodations

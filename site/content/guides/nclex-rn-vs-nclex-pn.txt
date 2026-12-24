@@ -70,4 +70,4 @@ The question formats match, including the Next Generation NCLEX case studies. Th
 
 ## Sources
 
-All exam facts are from NCSBN: the [2026 NCLEX-RN test plan](https://www.nclex.com/files/2026_rn_test-plan.pdf), the [2026 NCLEX-PN test plan](https://www.nclex.com/files/2026_pn_test-plan.pdf), the [April 2026 Candidate Bulletin](https://nclex.com/files/NCLEX_Examination_Candidate_Bulletin_April_2026.pdf), the [fee change notice](https://ncsbn.org/news/nclex-fee-changes-feb1) and the [2025 NCLEX Examination Statistics](https://ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf). Checked December 2026.
+All exam facts are from NCSBN: the [2026 NCLEX-RN test plan](https://www.nclex.com/files/2026_rn_test-plan.pdf), the [2026 NCLEX-PN test plan](https://www.nclex.com/files/2026_pn_test-plan.pdf), the [April 2026 Candidate Bulletin](https://www.nclex.com/files/2026_NCLEX_Candidate_Bulletin_English.pdf), the [fee change notice](https://ncsbn.org/news/nclex-fee-changes-feb1) and the [2025 NCLEX Examination Statistics](https://ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf). Checked December 2026.

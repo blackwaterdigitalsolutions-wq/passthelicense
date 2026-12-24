@@ -407,7 +407,7 @@ Still open. None of these may be used in content until verified:
 - NCSBN test plans page: https://www.nclex.com/test-plans.page
 - 2026 NCLEX-RN Test Plan: https://www.nclex.com/files/2026_rn_test-plan.pdf
 - 2026 NCLEX-PN Test Plan: https://www.nclex.com/files/2026_pn_test-plan.pdf
-- NCLEX Candidate Bulletin (April 2026): https://nclex.com/files/NCLEX_Examination_Candidate_Bulletin_April_2026.pdf
+- NCLEX Candidate Bulletin (April 2026): https://www.nclex.com/files/2026_NCLEX_Candidate_Bulletin_English.pdf
 - Candidate Performance Report sample (RN, March 2026): https://www.nclex.com/files/2026_CPR_Sample_RN_March%202026.pdf
 - NCSBN scoring models FAQ: https://ncsbn.zendesk.com/hc/en-us/articles/14690447982359-What-are-the-current-scoring-models
 - NGN News, Summer 2021 (scoring examples): https://campaignforaction.org/wp-content/uploads/2023/03/NGN_Summer21_ENG.pdf
