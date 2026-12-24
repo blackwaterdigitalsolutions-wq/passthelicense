@@ -373,7 +373,7 @@ details.faq .cite{display:block}
 details.sect{border-top:2px solid var(--ink);margin-top:22px}
 details.sect>summary{display:flex;align-items:baseline;gap:12px;padding:14px 0;cursor:pointer;list-style:none}
 details.sect>summary::-webkit-details-marker{display:none}
-details.sect>summary h3{font-size:21px;margin:0}
+details.sect>summary h3{font-size:21px;margin:0;overflow-wrap:anywhere}  /* #1799 */
 details.sect>summary span{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
 details.sect>summary::after{content:"+";content:"+" / "";font-family:var(--head);font-size:24px;line-height:1;margin-left:4px}
 details.sect[open]>summary::after{content:"\2212";content:"\2212" / ""}
@@ -2046,3 +2046,7 @@ table.compare tbody th{font-weight:700;white-space:nowrap}
 .share-row .share-link{display:inline-block;padding:9px 0;min-height:24px;color:var(--ink)}
 .share-row .share-status{flex-basis:100%;margin:0}
 .ngn-share{margin:12px 0}
+
+/* #1799: no sideways scroll on phones */
+.printable,.schedule{overflow-wrap:anywhere}
+@media (max-width:480px){table{display:block;overflow-x:auto}}

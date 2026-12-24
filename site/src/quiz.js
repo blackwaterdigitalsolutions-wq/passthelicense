@@ -1341,6 +1341,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       var q=searchKey(raw),code=null,rest=q;
       states.some(function(s){var re=new RegExp('(^| )'+s.n+'( |$)');if(re.test(q)){code=s.c;rest=q.replace(re,' ').replace(/\s+/g,' ').trim();return true;}return false;});
       if(code&&rest){var hit=match(rest);if(hit&&hit.st[code])return hit.st[code];}
+      if(code&&!rest)return '/exams?q='+encodeURIComponent(data.st[code]);  // #1792: a state name alone lists its exams
       var h=match(q);return h?h.h:null;
     }
     f.addEventListener('submit',function(ev){
@@ -1356,14 +1357,21 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     var key=searchKey(q),first=document.querySelector('.xfield');if(!key||!first)return;
     var words=key.split(' ');
     function has(t){t=searchNorm(t);return words.every(function(w){return t.indexOf(w)>-1;});}
+    function rowHas(r){return has(r.textContent+' '+(r.getAttribute('data-states')||''));}
     var hits=rows.filter(function(r){var h=r.querySelector('h2,h3,h4');return h&&hasWords(searchNorm(h.textContent),key);});  // exam names first
-    if(!hits.length)hits=rows.filter(function(r){return has(r.textContent);});
+    if(!hits.length)hits=rows.filter(rowHas);
     var note=document.createElement('div');note.className='search-note';note.setAttribute('role','status');
     var p=document.createElement('p');note.appendChild(p);
-    function showAll(){document.querySelectorAll('.xfield,.xfield .xrow').forEach(function(el){el.hidden=false;});}
+    var fcSec=[].slice.call(document.querySelectorAll('section.block')).filter(function(s){return s.querySelector('.fc-links');})[0];
+    function showAll(){document.querySelectorAll('.xfield,.xfield .xrow').forEach(function(el){el.hidden=false;});
+      if(fcSec){fcSec.hidden=false;fcSec.querySelectorAll('.fc-links li').forEach(function(li){li.hidden=false;});}}
     if(hits.length&&hits.length<rows.length){
       rows.forEach(function(r){r.hidden=hits.indexOf(r)<0;});
       document.querySelectorAll('.xfield').forEach(function(fl){fl.hidden=!fl.querySelector('.xrow:not(.dim):not([hidden])');});
+      if(fcSec){var names=hits.map(function(r){var h=r.querySelector('h2,h3,h4');return h?searchNorm(h.textContent):'';});
+        var shown=0;fcSec.querySelectorAll('.fc-links li').forEach(function(li){var t=searchNorm(li.textContent);
+          li.hidden=!names.some(function(n){return n&&t.indexOf(n)>-1;});if(!li.hidden)shown++;});
+        fcSec.hidden=!shown;}  // #1802: decks follow the search
       p.textContent=(hits.length===1?'1 exam matches':hits.length+' exams match')+' "'+q+'".';
       var b=document.createElement('button');b.type='button';b.className='linkbtn';b.textContent='Show every exam';
       b.addEventListener('click',function(){showAll();note.remove();});p.appendChild(document.createTextNode(' '));p.appendChild(b);
