@@ -244,6 +244,15 @@
   }
   function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
   function option(value, text) { var o = el('option', {value: value}, text); return o; }
+  // #1788: put a run's top line just under the sticky header (and any top anchor ad, --ad-top) and move focus to its
+  // counter. Starting used to keep the old scroll position, so people landed partway down the item or past it.
+  function toTop(line, counter) {
+    var head = document.querySelector('header.top');
+    var ad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-top')) || 0;
+    var gap = line.getBoundingClientRect().top - (ad + (head ? head.getBoundingClientRect().height : 0) + 8);
+    if (Math.abs(gap) > 4) window.scrollTo({top: Math.max(0, window.scrollY + gap), behavior: 'instant'});
+    counter.focus({preventScroll: true});
+  }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 
   /* #1747: the score line a visitor can share. Says what was measured, never pass, fail or readiness (#297).
@@ -528,7 +537,7 @@
       }
       function showCounter(focus) {
         counter.textContent = 'Item ' + itemNumber() + ' of ' + run.items;
-        if (focus) counter.focus();
+        if (focus) toTop(bar, counter);
       }
       function next() {
         run.pos++;
@@ -592,6 +601,7 @@
         showSimResults(rep, run, timedOut);
       }
       draw(false);
+      toTop(bar, counter);
     }
 
     function shareRow(text) {  // #1747: share buttons from share.js; nothing when it is not loaded
@@ -688,7 +698,7 @@
         checkBtn.hidden = false;
         nextBtn.hidden = true;
         gate();
-        if (focus) counter.focus();
+        if (focus) toTop(counter, counter);
       }
       function gate() {
         var r = view.ready();
@@ -719,7 +729,7 @@
         sendResearch('quiz', res);
         quizResults(rep, 'Topic quiz results', 'items');
       }
-      draw(false);
+      draw(true);
     }
 
     function runCases(list) {
@@ -750,9 +760,9 @@
             }));
           }
         });
-        if (focus) counter.focus();
+        if (focus) toTop(counter, counter);
       }
-      draw(false);
+      draw(true);
     }
 
     function quizResults(rep, title) {
