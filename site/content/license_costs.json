@@ -5,7 +5,7 @@
  "amounts": {
   "life-health": {
    "AK": {"exam": "89", "license": "75", "prints": "48.25"},
-   "AL": {"exam": "75"},
+   "AL": {"exam": "75", "license": "80", "prints": "49.20"},
    "AR": {"exam": "50+50", "license": "20"},
    "AZ": {"exam": "59", "license": "120..120+120", "prints": "8.25+22.44"},
    "CA": {"exam": "55+43", "license": "188", "prints": "74"},
@@ -14,7 +14,7 @@
    "DC": {"exam": "75+75", "license": "100", "prints": "31.50"},
    "DE": {"exam": "90..90+90", "license": "125", "prints": "85"},
    "FL": {"exam": "44", "license": "50+5", "prints": "52.50"},
-   "GA": {"exam": "67", "license": "120"},
+   "GA": {"exam": "67", "license": "120", "prints": "54.99"},
    "HI": {"exam": "75..75+75", "license": "150"},
    "IA": {"exam": "44+44", "license": "50", "prints": "37.35..39.35"},
    "ID": {"exam": "65+65", "license": "80", "prints": "65"},
@@ -54,11 +54,11 @@
    "WI": {"exam": "75..75+75", "license": "75+75+10", "prints": "34.75"},
    "WV": {"exam": "84+84", "license": "50", "prints": "45.75"},
    "WY": {"exam": "113", "license": "100", "prints": "39"},
-   "VT": {"license": "30+30"}
+   "VT": {"exam": "67.60", "license": "30+30"}
   },
   "property-casualty": {
    "AK": {"exam": "89", "license": "75", "prints": "48.25"},
-   "AL": {"exam": "75", "license": "80"},
+   "AL": {"exam": "75", "license": "80", "prints": "49.20"},
    "AR": {"exam": "50", "license": "20"},
    "AZ": {"exam": "59", "license": "120..120+120", "prints": "8.25+22.44"},
    "CA": {"exam": "55+43", "license": "188", "prints": "74"},
@@ -67,7 +67,7 @@
    "DC": {"exam": "75+75", "license": "100", "prints": "31.50"},
    "DE": {"exam": "90..90+90", "license": "125", "prints": "85"},
    "FL": {"exam": "44", "license": "50+5", "prints": "52.50"},
-   "GA": {"exam": "67", "license": "120"},
+   "GA": {"exam": "67", "license": "120", "prints": "54.99"},
    "HI": {"exam": "75..75+75", "license": "150"},
    "IA": {"exam": "44+44", "license": "50", "prints": "37.35..39.35"},
    "ID": {"exam": "65+65", "license": "80", "prints": "65"},
@@ -107,7 +107,7 @@
    "WI": {"exam": "75+75", "license": "75+75+10", "prints": "34.75"},
    "WV": {"exam": "84", "license": "50", "prints": "45.75"},
    "WY": {"exam": "113", "license": "100", "prints": "39"},
-   "VT": {"license": "30+30"}
+   "VT": {"exam": "67.60", "license": "30+30"}
   }
  },
  "notes": {

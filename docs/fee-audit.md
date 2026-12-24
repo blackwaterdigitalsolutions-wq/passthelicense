@@ -8,8 +8,8 @@ for that exam has no place for this line yet; "missing" means the field exists b
 
 | Exam | States | Exam fee | License fee | Fingerprints | Pre-license education | All four |
 |---|---|---|---|---|---|---|
-| Life and health insurance | 51 | 50 | 51 | 33 | 48 | 30 |
-| Property and casualty insurance | 51 | 50 | 51 | 33 | 48 | 31 |
+| Life and health insurance | 51 | 51 | 51 | 46 | 49 | 44 |
+| Property and casualty insurance | 51 | 51 | 51 | 46 | 50 | 45 |
 | Real estate salesperson | 51 | 48 | no field | no field | no field | 0 |
 | Pharmacy technician (state registration) | 51 | no field | 27 | no field | no field | 0 |
 | Mortgage loan originator (state license) | 51 | no field | no field | no field | 51 | 0 |
@@ -55,7 +55,7 @@ in the data yet.
 | State | Exam fee | License fee | Fingerprints | Pre-license education |
 |---|---|---|---|---|
 | AK | Y | Y | Y | Y |
-| AL | Y | Y | missing | Y |
+| AL | Y | Y | Y | Y |
 | AR | Y | Y | Y | Y |
 | AZ | Y | Y | Y | Y |
 | CA | Y | Y | Y | Y |
@@ -64,43 +64,43 @@ in the data yet.
 | DC | Y | Y | Y | missing |
 | DE | Y | Y | Y | Y |
 | FL | Y | Y | Y | Y |
-| GA | Y | Y | missing | Y |
+| GA | Y | Y | Y | Y |
 | HI | Y | Y | missing | Y |
 | IA | Y | Y | Y | Y |
 | ID | Y | Y | Y | Y |
-| IL | Y | Y | missing | Y |
-| IN | Y | Y | missing | Y |
+| IL | Y | Y | Y | Y |
+| IN | Y | Y | Y | Y |
 | KS | Y | Y | Y | Y |
 | KY | Y | Y | Y | Y |
 | LA | Y | Y | Y | Y |
-| MA | Y | Y | missing | Y |
-| MD | Y | Y | missing | Y |
-| ME | Y | Y | missing | Y |
-| MI | Y | Y | missing | Y |
+| MA | Y | Y | Y | Y |
+| MD | Y | Y | Y | Y |
+| ME | Y | Y | Y | Y |
+| MI | Y | Y | Y | Y |
 | MN | Y | Y | Y | Y |
 | MO | Y | Y | Y | Y |
 | MS | Y | Y | missing | Y |
-| MT | Y | Y | Y | missing |
+| MT | Y | Y | Y | Y |
 | NC | Y | Y | Y | Y |
 | ND | Y | Y | Y | Y |
-| NE | Y | Y | missing | Y |
-| NH | Y | Y | missing | Y |
+| NE | Y | Y | Y | Y |
+| NH | Y | Y | Y | Y |
 | NJ | Y | Y | Y | Y |
 | NM | Y | Y | Y | Y |
 | NV | Y | Y | Y | Y |
 | NY | Y | Y | Y | Y |
 | OH | Y | Y | Y | Y |
-| OK | Y | Y | missing | Y |
+| OK | Y | Y | Y | Y |
 | OR | Y | Y | Y | Y |
 | PA | Y | Y | Y | Y |
 | RI | Y | Y | Y | Y |
 | SC | Y | Y | missing | Y |
-| SD | Y | Y | missing | Y |
+| SD | Y | Y | Y | Y |
 | TN | Y | Y | Y | Y |
 | TX | Y | Y | missing | Y |
 | UT | Y | Y | Y | Y |
 | VA | Y | Y | Y | missing |
-| VT | missing | Y | missing | Y |
+| VT | Y | Y | Y | Y |
 | WA | Y | Y | Y | Y |
 | WI | Y | Y | Y | Y |
 | WV | Y | Y | Y | Y |
@@ -111,7 +111,7 @@ in the data yet.
 | State | Exam fee | License fee | Fingerprints | Pre-license education |
 |---|---|---|---|---|
 | AK | Y | Y | Y | Y |
-| AL | Y | Y | missing | Y |
+| AL | Y | Y | Y | Y |
 | AR | Y | Y | Y | Y |
 | AZ | Y | Y | Y | Y |
 | CA | Y | Y | Y | Y |
@@ -120,43 +120,43 @@ in the data yet.
 | DC | Y | Y | Y | missing |
 | DE | Y | Y | Y | Y |
 | FL | Y | Y | Y | Y |
-| GA | Y | Y | missing | Y |
+| GA | Y | Y | Y | Y |
 | HI | Y | Y | missing | Y |
 | IA | Y | Y | Y | Y |
 | ID | Y | Y | Y | Y |
-| IL | Y | Y | missing | Y |
-| IN | Y | Y | missing | Y |
+| IL | Y | Y | Y | Y |
+| IN | Y | Y | Y | Y |
 | KS | Y | Y | Y | Y |
 | KY | Y | Y | Y | Y |
 | LA | Y | Y | Y | Y |
-| MA | Y | Y | missing | Y |
-| MD | Y | Y | missing | Y |
-| ME | Y | Y | missing | Y |
-| MI | Y | Y | missing | Y |
+| MA | Y | Y | Y | Y |
+| MD | Y | Y | Y | Y |
+| ME | Y | Y | Y | Y |
+| MI | Y | Y | Y | Y |
 | MN | Y | Y | Y | Y |
 | MO | Y | Y | Y | Y |
 | MS | Y | Y | missing | Y |
-| MT | Y | Y | Y | missing |
+| MT | Y | Y | Y | Y |
 | NC | Y | Y | Y | Y |
 | ND | Y | Y | Y | Y |
-| NE | Y | Y | missing | Y |
-| NH | Y | Y | missing | Y |
+| NE | Y | Y | Y | Y |
+| NH | Y | Y | Y | Y |
 | NJ | Y | Y | Y | Y |
 | NM | Y | Y | Y | Y |
 | NV | Y | Y | Y | Y |
 | NY | Y | Y | Y | Y |
 | OH | Y | Y | Y | Y |
-| OK | Y | Y | missing | Y |
+| OK | Y | Y | Y | Y |
 | OR | Y | Y | Y | Y |
 | PA | Y | Y | Y | Y |
 | RI | Y | Y | Y | Y |
 | SC | Y | Y | missing | Y |
-| SD | Y | Y | missing | Y |
+| SD | Y | Y | Y | Y |
 | TN | Y | Y | Y | Y |
 | TX | Y | Y | missing | Y |
 | UT | Y | Y | Y | Y |
 | VA | Y | Y | Y | Y |
-| VT | missing | Y | missing | missing |
+| VT | Y | Y | Y | Y |
 | WA | Y | Y | Y | Y |
 | WI | Y | Y | Y | Y |
 | WV | Y | Y | Y | Y |
