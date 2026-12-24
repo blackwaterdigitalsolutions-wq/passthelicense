@@ -1822,7 +1822,7 @@ def _path_line(pd):
     return ' '.join(words.get(c, c) for row in pd.get('chips', [])[:1] for c in row).replace(' :', ':')
 _path_tiles = ''.join(
     f'<a class="hpath" href="{pd["page"]}"><span class="hpath-h">{e(pd["title"])}</span>'
-    f'<span class="hpath-seq">{e(_path_line(pd))}</span><span class="hpath-go">See the path &#8594;</span></a>' for pd in PATHS)
+    f'<span class="hpath-seq">{e(_path_line(pd))}</span><span class="hpath-go"><span class="hpath-gt">See the path </span>&#8594;</span></a>' for pd in PATHS)
 _paths_soon = (('<p class="dir-note">' + ' '.join(f'{e(sp["title"])}: path coming later.' for sp in PATHS_SOON) + '</p>') if PATHS_SOON else '')
 _TOOL_SVG = {
     'cards': '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',
