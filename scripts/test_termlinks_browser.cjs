@@ -7,6 +7,8 @@ const {customize}=require('./test_quiz_controls.cjs');
 // The cards are synthetic but their terms (peril, deductible, ...) are real words in the real question bank.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+// #1838: the Missed tab shows on phones and tablets when a set has two or more topics; otherwise the answers are already open
+const openReview=async p=>{const b=p.locator('[data-act=review-go]');if(await b.isVisible())await b.click();assert.equal(await p.locator('[data-r=revcard]').isVisible(),true);};
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8767';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
 const TOPIC=origin+'/topics/property-insurance-basics.html';
@@ -99,7 +101,7 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   assert.equal(await line.getAttribute('class'),'fine','it is a quiet one-liner');
   assert.ok(await page.evaluate(()=>{const a=document.querySelector('[data-v=results] .results-actions'),l=document.querySelector('[data-r=rcards]');return !!(a&&l&&a.compareDocumentPosition(l)&Node.DOCUMENT_POSITION_FOLLOWING);}),'the line sits below the results buttons (#473)');
   // ---------- and the review list is underlined too ----------
-  await page.locator('[data-act=review-go]').click();
+  await openReview(page);
   // The whole topic contains known terms; randomized misses need not contain one.
   await page.locator('[data-review="all"]').click();
   await page.waitForSelector('.ritem .re .ptl-term',{timeout:5000});

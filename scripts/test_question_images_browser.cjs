@@ -66,6 +66,8 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       await page.locator('[data-act=grid]').click();
       await page.locator('[data-act=submit]').click();
       await page.locator('[data-v=results]').waitFor({state:'visible'});
+      // #1838: the answers sit behind the second results tab on phones and tablets when a set has two or more topics
+      const tab=page.locator('[data-act=review-go]');if(await tab.isVisible())await tab.click();
       const review=page.locator('[data-review="all"]');
       if(await review.count())await review.first().click();
       const rimg=page.locator('.ritem .qimg img');

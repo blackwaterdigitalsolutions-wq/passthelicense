@@ -309,9 +309,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     // Issue #292, widened by #706: a scannable strip of plain numbers on every set. The official mark appears
     // in it only when it is comparable (#233); on short or narrow sets the target says it is for longer tests.
     // The folded "About this score" notes keep the full caveats.
-    var marks=[{k:'Your score',v:o.pct+'%',d:o.correct+' of '+o.n+' on this set'}];
-    if(broad&&comparable) marks.push({k:'Official pass mark',v:o.official.pct+'%',d:o.official.name});
-    marks.push({k:'Our study target',v:STUDY_TARGET+'%',d:broad?'Our benchmark, not official':'On longer practice tests'});
+    // #1838: the ring already shows the score and the target, so the strip appears only with a comparable official mark.
+    var marks=broad&&comparable?[{k:'Official pass mark',v:o.official.pct+'%',d:o.official.name},
+      {k:'Our study target',v:STUDY_TARGET+'%',d:'Our benchmark, not official'}]:[];
     return {tone:tone,noun:noun,broad:broad,comparable:comparable,marks:marks,
       headline:{strong:'Strong score on this ',building:'Building momentum on this ',review:'More review will help on this '}[tone]+noun,
       color:{strong:'var(--ok)',building:'var(--link)',review:'var(--muted)'}[tone],
@@ -547,23 +547,27 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         '</div>'+
       '</div>'+
       '<div data-v="results" hidden><div class="results-layout"><div class="results-main">'+
-        '<div class="card"><div class="score"><div class="ringwrap"><div class="ring" data-r="ring"><div data-r="pct"></div></div><span class="ringkey" aria-hidden="true"><i></i>'+STUDY_TARGET+'% study target</span></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl>'+
-          '<details class="secondary results-notes" data-r="rnotes"><summary>About this score</summary><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></details></div></div></div>'+
-        '<div class="actions gap results-actions"><button type="button" class="btn" data-act="review-go" data-r="reviewgo"></button><button type="button" class="btn ghost" data-act="retry">Retry missed questions</button>'+
-          '<p class="results-links"><button type="button" class="linkbtn" data-act="copyscore">Copy my score</button><button type="button" class="linkbtn" data-act="again">Start over</button></p>'+
-          // #1747: share buttons, filled by share.js once the score line exists
-          '<div class="results-links share-row" data-r="sharerow"></div></div>'+
-        // #1624: the ad sits below Review missed / Retry missed, so the next step is right under the score
+        // #1838: score once, one next step, then By topic and Missed tabs (Trevor's pick, 2026-12-24)
+        '<div class="card results-hero"><div class="score"><div class="ring" data-r="ring"><div data-r="pct"></div></div><div role="status"><span class="pass-seal" data-r="seal" hidden><svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="30" fill="#1d2b6b"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ffe14d" stroke-width="1.6"/><path d="M19.5 33l8.5 8.5 16.5-17.5" stroke="#ffe14d" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 data-r="rtitle" tabindex="-1" aria-describedby="'+qid+'-result"></h2><p data-r="rsub" id="'+qid+'-result"></p><dl class="marks" data-r="rmarks" hidden></dl>'+
+          '<p class="ringkey" data-r="rkey"></p></div></div>'+
+          '<div class="actions results-actions"><button type="button" class="btn" data-act="drill" data-r="nextstep" hidden></button><button type="button" class="btn ghost" data-act="retry"></button></div></div>'+
+        // #1624: the ad sits below the next step, so what to do next is right under the score
         '<div class="ad-slot" data-ad="results"></div>'+
-        '<p class="results-jump" data-r="topicjump"><button type="button" class="linkbtn" data-act="topics-go">Jump to topic scores and drills</button></p>'+
-        '<div class="gap" data-r="sharewrap"><p class="fine" data-r="copystatus" role="status"></p><input type="text" class="share-box" data-r="sharebox" readonly hidden aria-label="Score line to copy"></div>'+
+        '<div class="results-tabs" data-r="rtabs" role="group" aria-label="Show results by"><button type="button" data-act="topics-go" data-r="topictab" aria-pressed="true">By topic</button>'+
+          '<button type="button" data-act="review-go" data-r="reviewgo" aria-pressed="false"></button></div>'+
         '<div class="card gap" data-r="revcard"><h3 class="h-gap" data-r="revhead" tabindex="-1">Review your answers</h3>'+
         '<div class="review-views seg" role="group" aria-label="Answer review view">'+
           '<button type="button" data-review="missed" aria-pressed="false" aria-controls="'+qid+'-review-list"></button>'+
           '<button type="button" data-review="all" aria-pressed="false" aria-controls="'+qid+'-review-list"></button></div>'+
         '<p class="review-summary muted" data-r="review-summary" role="status"></p>'+
-        '<ol class="review-list" id="'+qid+'-review-list" data-r="review"></ol></div>'+
-        '</div><aside class="results-rail" aria-label="Topic scores"><div class="card gap" data-r="brkcard"><h3 class="h-gap" data-r="brkhead" tabindex="-1">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th></tr></thead><tbody data-r="brk"></tbody></table></div></aside></div>'+
+        '<ol class="review-list" id="'+qid+'-review-list" data-r="review"></ol>'+
+        '<p class="review-more" data-r="revmore" hidden><button type="button" class="btn ghost" data-act="review-all"></button></p></div>'+
+        '</div><aside class="results-rail" aria-label="Topic scores"><div class="card gap" data-r="brkcard"><h3 class="h-gap" data-r="brkhead" tabindex="-1">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th><th><span class="sr-only">Practice</span></th></tr></thead><tbody data-r="brk"></tbody></table></div></aside></div>'+
+        '<div class="results-more"><details class="secondary results-notes" data-r="rnotes"><summary>About this score</summary><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></details>'+
+          '<p class="results-links"><button type="button" class="linkbtn" data-act="again">Start over</button><button type="button" class="linkbtn" data-act="copyscore">Copy my score</button></p>'+
+          // #1747: share buttons, filled by share.js once the score line exists
+          '<div class="results-links share-row" data-r="sharerow"></div>'+
+          '<div data-r="sharewrap"><p class="fine" data-r="copystatus" role="status"></p><input type="text" class="share-box" data-r="sharebox" readonly hidden aria-label="Score line to copy"></div></div>'+
         '<details class="card gap secondary" data-r="histcard" hidden><summary>Score history on this device</summary><div data-r="histbody"></div></details>'+
         '<details class="card gap secondary" data-r="fbcard" hidden><summary>How was this test? (optional)</summary>'+
         '<div class="fb-row" data-r="fbbuttons"><button type="button" class="btn ghost" data-act="fb-good">Good</button>'+
@@ -872,8 +876,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       else if(act==='grid') showGrid(true);
       else if(act==='backq') showGrid(false);
       else if(act==='submit') finish(false);
-      else if(act==='review-go'){if(run&&run.done){run.reviewView=run.missed.length?'missed':'all';renderReview();r('revcard').scrollIntoView({block:'start'});focus(r('revhead'));}}
-      else if(act==='topics-go'){r('brkcard').scrollIntoView({block:'start'});focus(r('brkhead'));}
+      else if(act==='review-go'){if(run&&run.done){run.reviewView=run.missed.length?'missed':'all';renderReview();resultsTab('review');r('revhead').scrollIntoView({block:'nearest'});focus(r('revhead'));}}
+      else if(act==='topics-go'){resultsTab('topics');r('brkhead').scrollIntoView({block:'nearest'});focus(r('brkhead'));}
+      else if(act==='review-all'){var nx1=r('review').querySelector('.rlater');showAllReview();if(nx1){nx1.setAttribute('tabindex','-1');focus(nx1);}}
       else if(act==='retry') start(shuffle(run.missed),'practice','retry',run.scope,run.scopeNote);
       else if(act==='copyscore') copyScore();
       else if(act==='again') view('setup');
@@ -1048,6 +1053,18 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       else if(run.mode==='exam') showGrid(true);
       else finish(false);
     }
+    // Phones and tablets show one results panel at a time. Wide screens show both side by side, so the
+    // hidden panel is a class (site.css), not the hidden attribute, and print shows both.
+    function resultsTab(which){
+      var topics=which==='topics';
+      r('brkcard').classList.toggle('tab-off',!topics);r('revcard').classList.toggle('tab-off',topics);
+      r('topictab').setAttribute('aria-pressed',topics?'true':'false');r('reviewgo').setAttribute('aria-pressed',topics?'false':'true');
+    }
+    var REVIEW_FIRST=5,reviewSummary='';
+    function showAllReview(){
+      [].forEach.call(r('review').querySelectorAll('.rlater'),function(li){li.classList.remove('rlater');});
+      r('revmore').hidden=true;r('review-summary').textContent=reviewSummary;
+    }
     function renderReview(){
       var qs=run.qs,missed=qs.filter(function(x){return x.pick!==x.answer;});
       var showAll=run.reviewView==='all',items=showAll?qs:missed;
@@ -1056,10 +1073,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         b.textContent=(kind==='all'?'All questions ('+qs.length+')':'Missed questions ('+missed.length+')');
         b.setAttribute('aria-pressed',kind===run.reviewView?'true':'false');
       });
-      r('review-summary').textContent='Showing '+nf(items.length)+' of '+nf(qs.length)+' questions'+(showAll?' in the order you took them.':' you missed or left unanswered.');
-      r('review').innerHTML=items.map(function(x){
+      var later=items.length>REVIEW_FIRST+1; // the first few show; the rest wait behind a button and always print
+      reviewSummary='Showing '+nf(items.length)+' of '+nf(qs.length)+' questions'+(showAll?' in the order you took them.':' you missed or left unanswered.');
+      r('review-summary').textContent=later?'First '+REVIEW_FIRST+' of '+nf(items.length)+' questions'+(showAll?', in the order you took them.':' you missed or left unanswered.'):reviewSummary;
+      r('review').innerHTML=items.map(function(x,ix){
         var q=x.src,position=qs.indexOf(x)+1;
-        return '<li class="ritem" value="'+position+'"><h4 class="rq">Question '+position+': '+esc(q.q)+'</h4>'+imgHtml(q)+
+        return '<li class="ritem'+(later&&ix>=REVIEW_FIRST?' rlater':'')+'" value="'+position+'"><h4 class="rq">Question '+position+': '+esc(q.q)+'</h4>'+imgHtml(q)+
           '<div class="ra'+(x.pick===x.answer?' correct':'')+'">Your answer: '+(x.pick===null?'No answer':L[x.pick]+'. '+esc(x.choices[x.pick]))+'</div>'+
           '<div class="rc">Correct answer: '+L[x.answer]+'. '+esc(x.choices[x.answer])+'</div>'+
           '<p class="re">'+esc(q.e)+'</p>'+
@@ -1067,6 +1086,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
           '<button type="button" class="report linkbtn" data-report="'+esc(q.id)+'">Report a problem with this question ('+esc(q.id)+')</button></li>';
       }).join('');
       if(window.PTL_TERMS)[].forEach.call(r('review').querySelectorAll('.re'),window.PTL_TERMS.decorate);
+      r('revmore').hidden=!later;r('revmore').firstChild.textContent='Show '+nf(items.length-REVIEW_FIRST)+' more';
     }
     function finish(timeup){
       clearInterval(timer); run.done=true; clearRun();
@@ -1124,6 +1144,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       r('rsub').textContent=sub;
       r('rscope').textContent=res.scope+' License scope: '+run.scope.join(' and ')+'.'+(run.scopeNote?' '+run.scopeNote:'');
       r('rtarget').textContent=res.target;
+      r('rkey').textContent='The mark is our '+STUDY_TARGET+'% study target'+(res.broad?'':' for longer tests')+', not an official score.';
       var rm=r('rmarks');rm.textContent='';rm.hidden=!res.marks.length;
       res.marks.forEach(function(m){
         var div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd'),sm=document.createElement('small');
@@ -1150,22 +1171,29 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       var secs={};
       qs.forEach(function(x){var k=label(x.src);secs[k]=secs[k]||{c:0,t:0,sec:x.src.sec,line:x.src.line||'',st:x.src.st||''};secs[k].t++;if(x.pick===x.answer)secs[k].c++;});
       var keys=Object.keys(secs);
+      function drillAttrs(x){return ' data-sec="'+esc(x.sec)+'" data-line="'+esc(x.line)+'" data-st="'+esc(x.st)+'"';}
       r('brkcard').hidden=keys.length<2;
-      r('brk').innerHTML=keys.sort(function(a,b){return secs[a].c/secs[a].t-secs[b].c/secs[b].t;}).map(function(k){
+      r('brk').innerHTML=keys.sort(function(a,b){return secs[a].c/secs[a].t-secs[b].c/secs[b].t||secs[b].t-secs[a].t;}).map(function(k){
         // 70 here is a study cue for which topics to revisit, not a pass mark (issue #233)
         var s=secs[k],p=Math.round(s.c/s.t*100),col=p>=WEAK_TOPIC?'ok':'bad';
         var tu=(window.TOPIC_URLS||{})[k];
         var name=tu?'<a href="'+esc(safeHref(tu))+'">'+esc(k)+'</a>':esc(k);
-        var drill=(p<WEAK_TOPIC&&s.t>1)?'<div class="drill"><button type="button" class="btn ghost sm" data-act="drill" data-sec="'+esc(s.sec)+'" data-line="'+esc(s.line)+'" data-st="'+esc(s.st)+'">Drill this topic</button></div>':'';
-        return '<tr><td>'+name+'<div class="bar"><i class="'+col+'" data-w="'+p+'"></i></div>'+drill+'</td><td class="n">'+s.c+' / '+s.t+'</td></tr>';
+        var drill=(p<WEAK_TOPIC&&s.t>1)?'<button type="button" class="btn ghost sm" data-act="drill"'+drillAttrs(s)+'>Drill<span class="sr-only"> this topic: '+esc(k)+'</span></button>':'';
+        return '<tr><td>'+name+'<div class="bar"><i class="'+col+'" data-w="'+p+'"></i></div></td><td class="n">'+s.c+' / '+s.t+'</td><td class="d">'+drill+'</td></tr>';
       }).join('');
       // widths are set through the style object (not a style attribute) so a strict style-src still allows them
       [].forEach.call(r('brk').querySelectorAll('.bar i[data-w]'),function(i){i.style.width=i.getAttribute('data-w')+'%';});
       var missed=qs.filter(function(x){return x.pick!==x.answer;});
-      $('[data-act="retry"]').hidden=!missed.length;
+      var rt=$('[data-act="retry"]');rt.hidden=!missed.length;rt.textContent='Retry '+plural(missed.length,'missed question');
+      // The one next step: drill the weakest topic when there is a clear one, else retry what was missed.
+      var weak=keys.length>1?keys.filter(function(k){return secs[k].t>1&&Math.round(secs[k].c/secs[k].t*100)<WEAK_TOPIC;})[0]:null,ns=r('nextstep');
+      ns.hidden=!weak;rt.classList.toggle('ghost',!!weak);
+      if(weak){ns.textContent='Drill your weakest topic: '+secs[weak].sec;
+        ns.setAttribute('data-sec',secs[weak].sec);ns.setAttribute('data-line',secs[weak].line);ns.setAttribute('data-st',secs[weak].st);}
+      ns.parentNode.hidden=!weak&&!missed.length;
       if(window.PTL_TERMS)window.PTL_TERMS.results(missed.map(function(x){return x.src;}),ro); // one quiet line to flashcards for missed topics (issue #468)
-      r('reviewgo').textContent=missed.length?'Review '+plural(missed.length,'missed answer'):'Review all '+n+' answers';
-      r('topicjump').hidden=keys.length<2;
+      r('reviewgo').textContent=missed.length?'Missed ('+nf(missed.length)+')':'All answers ('+nf(n)+')';
+      r('rtabs').hidden=keys.length<2;resultsTab(keys.length<2?'review':'topics');
       run.missed=missed.map(function(x){return x.src;});
       run.reviewView=missed.length?'missed':'all';
       renderReview();

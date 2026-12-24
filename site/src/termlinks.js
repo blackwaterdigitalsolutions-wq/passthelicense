@@ -156,10 +156,11 @@
     p.innerHTML='Want to go over what you missed? Review the flashcards for '+top.map(function(k){
       return '<a href="'+esc(safeHref(CFG.study))+'#topic='+encodeURIComponent(k)+'">'+esc(keys[k])+'</a>';
     }).join(', ')+'.';
-    /* right under the results buttons, so the review action stays in the first phone screen (#473);
+    /* first thing under the results panels, below the topic list (#1838);
        falls back to after the guide line or the official pass mark */
     var res=anchor.closest?anchor.closest('[data-v="results"]'):null;
-    var after=(res&&res.querySelector('.results-actions'))||document.querySelector('[data-r="rguide"]')||anchor;
+    var more=res&&res.querySelector('.results-more');if(more){more.insertBefore(p,more.firstChild);return;}
+    var after=document.querySelector('[data-r="rguide"]')||anchor;
     after.parentNode.insertBefore(p,after.nextSibling);
   }
   function results(questions,anchor){

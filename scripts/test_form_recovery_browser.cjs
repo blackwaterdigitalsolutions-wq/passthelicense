@@ -99,6 +99,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   feedbackMode='ok';await p.locator('[data-act=fb-good]').click();
   await p.locator('[data-r=fbthanks]').waitFor({state:'visible'});
   assert.equal(await p.evaluate(()=>localStorage.getItem('ptl-feedback')),'1');
+  await p.locator('[data-act=review-go]').click(); // #1838: the answers are behind the second results tab on phones
   const report=p.locator('[data-r=review] [data-report]').first();
   const id=await report.getAttribute('data-report');await report.click();
   await p.locator('[data-r=report-id]').filter({hasText:id}).waitFor();

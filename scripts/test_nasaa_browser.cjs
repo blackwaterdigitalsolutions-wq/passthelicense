@@ -1,5 +1,7 @@
 // Run against scripts/test_nasaa.py --browser-fixture DIR, never production.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
+// #1838: the Missed tab shows on phones and tablets when a set has two or more topics; otherwise the answers are already open
+const openReview=async p=>{const b=p.locator('[data-act=review-go]');if(await b.isVisible())await b.click();assert.equal(await p.locator('[data-r=revcard]').isVisible(),true);};
 const {customize}=require('./test_quiz_controls.cjs');
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8768';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
@@ -63,7 +65,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
    assert.equal(await page.locator('[data-r=brk] a').count(),Object.keys(spec.functions).length);
    const history=await page.evaluate(()=>JSON.parse(localStorage.getItem('ptl-history')));
    assert.equal(history.at(-1).exam,spec.slug);assert.deepEqual(history.at(-1).lines,[spec.name]);
-   await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
+   await openReview(page);assert.ok(await page.locator('.cite a').count()>0);
    // Section practice remains scoped to this exam, with proportional timing.
    await page.goto(origin+route);
    const sectionLinks=page.locator('.fnlist a');

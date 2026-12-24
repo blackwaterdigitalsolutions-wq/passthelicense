@@ -1,6 +1,8 @@
 const {customize}=require('./test_quiz_controls.cjs');
 // Use test_securities.py --browser-fixture DIR and serve DIR/site/dist locally.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
+// #1838: the Missed tab shows on phones and tablets when a set has two or more topics; otherwise the answers are already open
+const openReview=async p=>{const b=p.locator('[data-act=review-go]');if(await b.isVisible())await b.click();assert.equal(await p.locator('[data-r=revcard]').isVisible(),true);};
 const origin=process.env.PTL_TEST_ORIGIN||'http://127.0.0.1:8765';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
 (async()=>{
@@ -31,7 +33,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     assert.match(result,/not an equivalent scaled score/);
     assert.ok(!result.includes('Passing scores differ by state'));
     assert.ok(!result.includes('Official pass mark'));
-    await page.locator('[data-act=review-go]').click();
+    await openReview(page);
     assert.ok(await page.locator('.cite a').count()>0,'Citations remain in review');
     assert.ok((await page.locator('[data-r=brkcard]').innerText()).includes('F1'));
     // A thin function disables full sets, while shorter practice remains usable.
@@ -75,7 +77,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
     await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
     await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
     for(const section of ['1','2','3','4'])assert.ok((await page.locator('[data-r=brkcard]').innerText()).includes('SIE / '+section));
-    await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
+    await openReview(page);assert.ok(await page.locator('.cite a').count()>0);
     await page.evaluate(()=>localStorage.clear());
     await page.route('**/q-sie.js{,?*}',async route=>{
       const response=await route.fetch(),text=await response.text();
@@ -170,7 +172,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
       await page.locator('[data-r=rnotes] > summary').click(); // #706 fold
       assert.match(await page.locator('[data-v=results]').innerText(),/not an equivalent scaled score/);
       assert.match(await page.locator('[data-r=brkcard]').innerText(),/Series 7 \/ F4/);
-      await page.locator('[data-act=review-go]').click();assert.ok(await page.locator('.cite a').count()>0);
+      await openReview(page);assert.ok(await page.locator('.cite a').count()>0);
     }
     await page.evaluate(()=>localStorage.clear());
     await page.route('**/q-series-7.js{,?*}',async route=>{
@@ -207,7 +209,7 @@ assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
         assert.deepEqual((await saved()).qs,scoped.qs);
         await page.locator('[data-act=grid]').click();await page.locator('[data-act=submit]').click();
         await page.locator('[data-r=rtitle]').waitFor({state:'visible'});
-        await page.locator('[data-act=review-go]').click();
+        await openReview(page);
         assert.ok(await page.locator('.cite a').count()>0);
       }
     }

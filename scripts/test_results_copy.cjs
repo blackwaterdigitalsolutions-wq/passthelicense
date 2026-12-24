@@ -67,13 +67,12 @@ ok(r.comparable && /60%/.test(r.official) && /at or above/.test(r.official) && !
 ok(/study target is 80%/.test(r.target) && /not an official passing score/.test(r.target), 'study target distinct from official');
 // Issue #292: side-by-side strip, plain numbers only
 const keys = x => x.marks.map(m => m.k).join('|');
-ok(keys(r) === 'Your score|Official pass mark|Our study target' && r.marks[0].v === '65%' && r.marks[1].v === '60%' && r.marks[2].v === '80%', 'comparable strip: ' + JSON.stringify(r.marks));
+// #1838: the ring shows the score and the target, so the strip appears only beside a comparable official mark
+ok(keys(r) === 'Official pass mark|Our study target' && r.marks[0].v === '60%' && r.marks[1].v === '80%' && /not official/.test(r.marks[1].d), 'comparable strip: ' + JSON.stringify(r.marks));
 ok(!r.marks.some(m => bad.test(m.k + ' ' + m.v + ' ' + m.d) || /below|above|pass(ed)?$|fail/i.test(m.d)), 'strip has no verdict words');
-ok(keys(d(broad)) === 'Your score|Our study target', 'no official mark in strip when none is verified');
-ok(keys(d(Object.assign({}, broad, { scopeOk: false, official: { pct: 60, name: 'California life and health' } }))) === 'Your score|Our study target', 'narrow scope keeps the official mark out of the strip');
-// #706: every set gets the strip; short sets show score and target only, and the target says it is for longer tests
-ok(keys(d(base)) === 'Your score|Our study target' && d(base).marks[1].d === 'On longer practice tests', 'short sets get score and target, no official mark: ' + JSON.stringify(d(base).marks));
-ok(!d(base).marks.some(m => bad.test(m.k + ' ' + m.v + ' ' + m.d) || /below|above|pass(ed)?$|fail/i.test(m.d)), 'short-set strip has no verdict words');
+ok(keys(d(broad)) === '', 'no strip when no official mark is verified');
+ok(keys(d(Object.assign({}, broad, { scopeOk: false, official: { pct: 60, name: 'California life and health' } }))) === '', 'narrow scope keeps the official mark out of the strip');
+ok(keys(d(base)) === '', 'short sets get no strip: ' + JSON.stringify(d(base).marks));
 ok(/does not predict a real exam result/.test(r.official), 'no guarantee implied');
 r = d(Object.assign({}, broad, { pct: 55, correct: 55, official: { pct: 60, name: 'California life and health' } }));
 ok(/below that mark/.test(r.official), 'below official');
