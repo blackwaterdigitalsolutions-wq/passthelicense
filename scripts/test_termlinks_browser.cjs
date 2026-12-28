@@ -104,6 +104,8 @@ const TOPIC=origin+'/topics/property-insurance-basics.html';
   await openReview(page);
   // The whole topic contains known terms; randomized misses need not contain one.
   await page.locator('[data-review="all"]').click();
+  // #1838: a long list shows its first five; question order is random, so the terms can be behind Show more.
+  const more=page.locator('[data-act=review-all]');if(await more.isVisible())await more.click();
   await page.waitForSelector('.ritem .re .ptl-term',{timeout:5000});
   assert.ok(await page.locator('.ritem .re .ptl-term').count()>=1,'review explanations carry the terms');
   // a deep link from the results lands on that topic

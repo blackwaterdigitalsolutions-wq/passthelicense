@@ -162,10 +162,10 @@ const bad=/exam[- ]ready|you passed|you failed|not passing|about 70/i;
   await shot('unknown-threshold');
   // #706: on a 390px phone the first screen of results shows the score and the Review button
   await page.setViewportSize({width:390,height:844});
-  await page.locator('[data-act=again]').click();await seg('mode','exam');await seg('count','10');await seg('timer','off');
+  await page.locator('[data-act=again]').click();await seg('mode','exam');await seg('count','25');await seg('timer','off'); // 25, not 10: the next step needs a topic with two questions, and 10 random ones can all differ
   await page.locator('[data-act=start]').click();await submit();
   await page.evaluate(()=>window.scrollTo(0,document.querySelector('[data-v=results]').getBoundingClientRect().top+scrollY-8));
-  assert.match(await page.locator('[data-r=nextstep]').innerText(),/^Drill your weakest topic: \S/);assert.match(await page.locator('[data-act=retry]').innerText(),/^Retry 10 missed questions$/);
+  assert.match(await page.locator('[data-r=nextstep]').innerText(),/^Drill your weakest topic: \S/);assert.match(await page.locator('[data-act=retry]').innerText(),/^Retry 25 missed questions$/);
   // #1838: the next step, retry and the tabs all sit in the first screen, and the weakest topics in the second
   {const b=await page.locator('table.brk tbody tr').first().boundingBox();assert.ok(b&&b.y+b.height<=1688,'weakest topic within two screens: '+JSON.stringify(b));}
   for(const sel of ['[data-r=ring]','[data-r=nextstep]','[data-act=retry]','[data-act=review-go]']){const b=await page.locator(sel).boundingBox();assert.ok(b&&b.y>=0&&b.y+b.height<=844,sel+' in the first 390x844 screen: '+JSON.stringify(b));}
