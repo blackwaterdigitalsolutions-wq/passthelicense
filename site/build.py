@@ -257,7 +257,7 @@ FEEDBACK_ENDPOINT = '/api/feedback'
 # Empty = off: no page sends anything and the Privacy Policy does not mention it. Set the go-live day (YYYY-MM-DD)
 # only after Trevor approves the policy text in privacy_answer_text and Muse applies the migration
 # (docs/workflow/exam-attempts.md). PTL_ATTEMPTS_SINCE overrides it for previews and tests.
-ATTEMPTS_SINCE = os.environ.get('PTL_ATTEMPTS_SINCE', '')
+ATTEMPTS_SINCE = os.environ.get('PTL_ATTEMPTS_SINCE', '2026-12-28')
 if ATTEMPTS_SINCE and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', ATTEMPTS_SINCE):
     raise SystemExit(f'ATTEMPTS_SINCE must be a YYYY-MM-DD date, got {ATTEMPTS_SINCE!r}')
 TODAY = datetime.date.today()
