@@ -4,9 +4,9 @@
  "min_complete": 40,
  "amounts": {
   "life-health": {
-   "AK": {"exam": "89", "license": "75", "prints": "48.25"},
+   "AK": {"exam": "89", "license": "75", "prints": "50"},
    "AL": {"exam": "75", "license": "80", "prints": "49.20"},
-   "AR": {"exam": "50+50", "license": "20"},
+   "AR": {"exam": "50+50", "license": "15"},
    "AZ": {"exam": "59", "license": "120..120+120", "prints": "8.25+22.44"},
    "CA": {"exam": "55+43", "license": "188", "prints": "74"},
    "CO": {"exam": "41..41+41", "license": "44+44"},
@@ -48,7 +48,7 @@
    "SD": {"exam": "95", "license": "25"},
    "TN": {"exam": "55+55", "license": "50", "prints": "37.15"},
    "TX": {"exam": "49", "license": "50"},
-   "UT": {"exam": "44", "license": "70+5..70+5+25", "prints": "15.00+13.25+6"},
+   "UT": {"exam": "44", "license": "70+5..70+5+25", "prints": "32+6"},
    "VA": {"exam": "35", "license": "15+15", "prints": "37.95"},
    "WA": {"exam": "55", "license": "55", "prints": "52"},
    "WI": {"exam": "75..75+75", "license": "75+75+10", "prints": "34.75"},
@@ -57,9 +57,9 @@
    "VT": {"exam": "67.60", "license": "30+30"}
   },
   "property-casualty": {
-   "AK": {"exam": "89", "license": "75", "prints": "48.25"},
+   "AK": {"exam": "89", "license": "75", "prints": "50"},
    "AL": {"exam": "75", "license": "80", "prints": "49.20"},
-   "AR": {"exam": "50", "license": "20"},
+   "AR": {"exam": "50", "license": "15"},
    "AZ": {"exam": "59", "license": "120..120+120", "prints": "8.25+22.44"},
    "CA": {"exam": "55+43", "license": "188", "prints": "74"},
    "CO": {"exam": "41+41", "license": "44+44"},
@@ -101,7 +101,7 @@
    "SD": {"exam": "95", "license": "25"},
    "TN": {"exam": "55+55", "license": "50", "prints": "37.15"},
    "TX": {"exam": "49", "license": "50"},
-   "UT": {"exam": "44", "license": "70+5..70+5+25", "prints": "15.00+13.25+6"},
+   "UT": {"exam": "44", "license": "70+5..70+5+25", "prints": "32+6"},
    "VA": {"exam": "35..35+35", "license": "15+15", "prints": "37.95"},
    "WA": {"exam": "55", "license": "55", "prints": "52"},
    "WI": {"exam": "75+75", "license": "75+75+10", "prints": "34.75"},
