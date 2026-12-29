@@ -952,7 +952,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       r('tools').hidden=!exam;
       r('hint').hidden=true;r('kbdbtn').setAttribute('aria-expanded','false'); // shortcuts stay behind the toggle; hidden text still feeds aria-describedby (issue #702)
       r('hint').textContent='Choose one answer. Tab enters or leaves the answers; arrow keys move and select. A-D or 1-4 answer only while the question or an answer has focus'+(exam?'; F flags for review':'')+'. Enter on the question or your picked answer moves next; Enter or Space on a control activates it.';
-      r('leave').hidden=true; r('gridpane').hidden=true; r('pause').hidden=true; r('pause').querySelector('.ad-slot').innerHTML=''; r('qpane').hidden=false;
+      r('leave').hidden=true; r('gridpane').hidden=true; r('pause').hidden=true; r('qpane').hidden=false;
       if(exam){tick();if(run.done)return;timer=setInterval(tick,1000);}
       if(!fixedSec&&!root.hasAttribute('data-topic'))rememberExam(true); // a full test, not a topic drill (#1430)
       saveRun(); view('quiz'); render(true); quizToTop(); // again once the question is drawn (#933)
@@ -1088,12 +1088,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       $('[data-act="continue"]').textContent='Continue to question '+(run.i+1);
       r('qpane').hidden=true;r('pause').hidden=false;
       quizToTop();focus($('[data-act="continue"]'));
-      fillAd(r('pause').querySelector('.ad-slot'));
+      var slot=r('pause').querySelector('.ad-slot');slot.innerHTML='';fillAd(slot); // each break is a new screen with its own ad
     }
     function endBreak(){
       if(!run||!run.paused)return;
       run.paused=false;r('pause').hidden=true;r('qpane').hidden=false;
-      r('pause').querySelector('.ad-slot').innerHTML=''; // the next break is a new screen with its own ad
+      r('pause').querySelector('.ad-slot').innerHTML='';
       render(true);landQuestion();
     }
     function next(){
