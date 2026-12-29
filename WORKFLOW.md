@@ -307,7 +307,7 @@ Applies to question waves, state facts batches, and any other sourced content.
   - Hand-placed slots still work: an empty `<div class="ad-slot" data-ad="...">` anywhere; the
     automatic pass spaces itself around them and never puts two slots within 800 characters.
   `page()` fills every empty slot with the one responsive unit (`ADSENSE_UNIT` 7357786153) and its
-  push script; the quiz `results` slot is filled by `quiz.js`. Slots never sit above a practice tool or
+  push script; the slots inside the quiz (`results`, `results-end`, `break`, `quiz-rail`) are filled by `quiz.js`. Slots never sit above a practice tool or
   inside an `<article>` (the printed sheet), print CSS hides them, an unfilled unit collapses, and in
   dark mode the slot uses a light color scheme so an empty frame stays clear (#1436). The
   `adsbygoogle.js` loader stays once in the page head; never add anchor, vignette or interstitial
@@ -315,6 +315,12 @@ Applies to question waves, state facts batches, and any other sourced content.
   `--ad-top` / `--ad-bottom`; the sticky header sits below a top anchor, the page ends above a bottom one, and
   `quiz.js` scrolls the question below both. It never moves or hides an ad. Test: `test_ad_clearance_browser.cjs`. `scripts/test_ad_slots.py` checks every built page, so a new
   page with no slots or a slot above a tool fails the build checks.
+- Ads in long sittings (#1855, Trevor 2026-12-29), all in `quiz.js`. Practice mode pauses every 25 questions (`BREAK_EVERY`,
+  not with fewer than 10 left) on a card with the running score, a Continue button and one ad; exam mode never pauses. Wide
+  desktop screens get one ad beside the question (`fillRail`). Google's rules it has to keep: sticky ads on desktop only,
+  300px wide at most, one on screen at a time (it stops sticking while a bottom anchor is open), never cut off or
+  covering anything; ads well clear of buttons; and no ad reloaded unless the visitor asked for a new screen, so the side
+  ad loads once per page. The NCLEX exams have none of these. Test: `test_ad_sittings_browser.cjs`.
 - Standing agent notes for Claude live in `NOTES-FROM-MUSE.md` (repo root).
   Read it at the start of every work session; reply there per the
   instructions in that file.
