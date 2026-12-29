@@ -21,7 +21,7 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
   for(const route of ['/states/ohio-life-and-health-practice-exam.html','/states/ohio-property-and-casualty-practice-exam.html','/life-health-practice-test.html','/topics/life-general-concepts.html','/sie-practice-test.html','/topics/sie-knowledge-of-capital-markets.html']){
     await page.goto(origin+route);await root.locator('[data-act=start]').waitFor();
     await state(false);
-    const ads=await page.locator('.ad-slot:not([data-ad=results])').evaluateAll(els=>els.map(el=>el.outerHTML));
+    const ads=await page.locator('.ad-slot:not([data-quiz] .ad-slot)').evaluateAll(els=>els.map(el=>el.outerHTML));
     await start();await state(true);
     if(route.includes('/states/')){
       await page.locator('a[href="#state-law"]').first().click();
@@ -48,12 +48,12 @@ assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
     await root.locator('[data-k="0"]').click();await root.locator('[data-act=next]').click();
     const left=await page.evaluate(()=>{
       const r=document.querySelector('[data-quiz]'),quiz=()=>{const v=r.querySelector('[data-v=quiz]');return v&&!v.hidden&&v.offsetParent;};
-      let n=0;while(quiz()&&n<1000){r.querySelector('[data-k="0"]').click();r.querySelector('[data-act=next]').click();n++;}
+      let n=0;while(quiz()&&n<1000){const p=r.querySelector('[data-r=pause]');if(!p.hidden)p.querySelector('[data-act=continue]').click();r.querySelector('[data-k="0"]').click();r.querySelector('[data-act=next]').click();n++;}
       return quiz()?-1:n;
     });
     assert.ok(left>=0,'Practice run reaches results');
     await state(false);
-    assert.deepEqual(await page.locator('.ad-slot:not([data-ad=results])').evaluateAll(els=>els.map(el=>el.outerHTML)),ads,'Ad markup preserved');
+    assert.deepEqual(await page.locator('.ad-slot:not([data-quiz] .ad-slot)').evaluateAll(els=>els.map(el=>el.outerHTML)),ads,'Ad markup preserved');
     // Issue #1117: the results slot gets its unit when the results screen opens, once.
     assert.equal(await page.locator('[data-ad=results] ins.adsbygoogle[data-ad-slot="7357786153"]').count(),1,'Results ad unit filled once');
     await page.evaluate(()=>localStorage.clear());

@@ -2,7 +2,7 @@
 // Chrome's own font-size setting is used (not zoom, not a style override), so em breakpoints are tested too.
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const { chromium } = require('playwright');
-const origin = process.env.PTL_TEST_ORIGIN || 'http://127.0.0.1:8769';
+const origin = process.env.PTL_TEST_ORIGIN || 'http://127.0.0.1:8765';
 const pages = ['index', 'exams', 'states', 'insurance', 'securities', 'real-estate', 'life-health-practice-test', 'real-estate/texas',
   'states/ohio-life-and-health-practice-exam', 'nclex-rn-practice-test', 'cdl-practice-tests', 'flashcards/index', 'flashcards/series-7',
   'glossary/securities', 'cheat-sheets/index', 'cheat-sheets/series-7', 'study-plan', 'guides/index', 'about'];

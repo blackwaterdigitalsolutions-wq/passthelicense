@@ -26,6 +26,7 @@ async function run(browser,timezoneId,rows){
   await page.locator('[data-k="0"]').waitFor();
   for(let i=0;i<300;i++){
     if(await page.evaluate(()=>(window.dataLayer||[]).some(a=>a&&a[0]==='event'&&a[1]==='practice_test_complete')))break;
+    const go=page.locator('[data-act=continue]');if(await go.isVisible())await go.click(); // practice break every 25 questions (#1855)
     await page.locator('[data-k="0"]:visible').click();
     await page.locator('[data-act=next]:visible').click();
   }

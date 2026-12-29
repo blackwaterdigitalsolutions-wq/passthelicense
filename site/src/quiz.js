@@ -545,6 +545,12 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
           '<div class="hintwrap"><button type="button" class="linkbtn hintbtn" data-act="kbd" data-r="kbdbtn" aria-expanded="false" aria-controls="'+qid+'-help">Keyboard shortcuts</button>'+
           '<div class="hint" data-r="hint" id="'+qid+'-help" hidden></div></div></div>'+
         '</div>'+
+        // #1855: practice mode pauses every BREAK_EVERY questions. Continue comes first, well clear of the ad.
+        '<div class="card qbreak" data-r="pause" hidden><h2 data-r="pausehead"></h2><dl class="marks" id="'+qid+'-break" data-r="pausesum"></dl>'+
+          '<div class="actions"><button type="button" class="btn" data-act="continue" aria-describedby="'+qid+'-break"></button></div>'+
+          '<div class="ad-slot" data-ad="break"></div></div>'+
+        // #1855: one ad beside the question on wide desktop screens (fillRail)
+        '<div class="quiz-rail"><div class="ad-slot" data-ad="quiz-rail"></div></div>'+
       '</div>'+
       '<div data-v="results" hidden><div class="results-layout"><div class="results-main">'+
         // #1838: score once, one next step, then By topic and Missed tabs (Trevor's pick, 2026-12-24)
@@ -563,6 +569,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         '<ol class="review-list" id="'+qid+'-review-list" data-r="review"></ol>'+
         '<p class="review-more" data-r="revmore" hidden><button type="button" class="btn ghost" data-act="review-all"></button></p></div>'+
         '</div><aside class="results-rail" aria-label="Topic scores"><div class="card gap" data-r="brkcard"><h3 class="h-gap" data-r="brkhead" tabindex="-1">Score by topic</h3><table class="brk"><thead><tr><th>Topic</th><th class="n">Score</th><th><span class="sr-only">Practice</span></th></tr></thead><tbody data-r="brk"></tbody></table></div></aside></div>'+
+        // #1855: second results ad, below the topic table and answer review, well away from the first
+        '<div class="ad-slot" data-ad="results-end"></div>'+
         '<div class="results-more"><details class="secondary results-notes" data-r="rnotes"><summary>About this score</summary><p class="fine" data-r="rscope"></p><p class="fine" data-r="rtarget"></p><p class="fine" data-r="rofficial"></p></details>'+
           '<p class="results-links"><button type="button" class="linkbtn" data-act="again">Start over</button><button type="button" class="linkbtn" data-act="copyscore">Copy my score</button></p>'+
           // #1747: share buttons, filled by share.js once the score line exists
@@ -627,7 +635,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     function landQuestion(){quizToTop();revealNav('instant',r('text'));}
     // #1488: an anchor ad that shows (or changes size) mid-test moves the question back into view.
     document.addEventListener('ptl-ad-clearance',function(){
-      if(document.body.classList.contains('quiz-active')&&run&&!run.grid)landQuestion();
+      if(document.body.classList.contains('quiz-active')&&run&&!run.grid){if(run.paused)quizToTop();else landQuestion();}
     });
     var customize=r('customize');
     try{customize.open=localStorage.getItem('ptl-setup-more')==='1';}catch(e){}
@@ -676,18 +684,34 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       if(v==='quiz')quizToTop(); else if(top<0||top>window.innerHeight*0.5) root.scrollIntoView({block:'start'});
       if(v==='setup')focus($('[data-act="resume"]')||$('[data-act="start"]'));
       else if(v==='results')focus(r('rtitle'));
-      if(v==='results')fillResultsAd();
+      if(v==='results')fillResultsAds();
+      if(v==='quiz')fillRail();
     }
-    // Issue #1117: the results ad unit goes in only once the results screen is showing, so it has a width.
-    function fillResultsAd(){
-      var slot=$('[data-v="results"] .ad-slot'),cfg=window.PTL_AD;
+    // Issue #1117: a unit goes in only once its screen is showing, so it has a width. size: a fixed 'WxH', else responsive.
+    function fillAd(slot,size){
+      var cfg=window.PTL_AD;
       if(!slot||!cfg||slot.querySelector('ins'))return;
-      var ins=document.createElement('ins');
+      var ins=document.createElement('ins'),wh=size&&size.split('x');
       ins.className='adsbygoogle';ins.style.display='block';
       ins.setAttribute('data-ad-client',cfg.client);ins.setAttribute('data-ad-slot',cfg.slot);
-      ins.setAttribute('data-ad-format','auto');ins.setAttribute('data-full-width-responsive','true');
+      if(wh){ins.style.width=wh[0]+'px';ins.style.height=wh[1]+'px';}
+      else{ins.setAttribute('data-ad-format','auto');ins.setAttribute('data-full-width-responsive','true');}
       slot.appendChild(ins);
       try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+    }
+    function fillResultsAds(){root.querySelectorAll('[data-v="results"] .ad-slot').forEach(function(s){fillAd(s);});}
+    // #1855: the ad beside the question. Google's sticky ad rules: desktop only, at most 300px wide, never cut off or
+    // covered. So it needs a mouse, a free side column, and a window tall enough for the whole ad plus a bottom
+    // anchor. The same limits in site.css take it off if the window is made smaller. One ad per page, never reloaded.
+    function fillRail(){
+      var rail=$('.quiz-rail'),size='',extra=Math.max(0,adEdge('bottom')-100)+adEdge('top'); // the limits already allow a 100px anchor
+      if(!rail||rail.hasAttribute('data-size')||!window.PTL_AD||document.documentElement.classList.contains('no-ads')||!root.closest('.study-layout'))return;
+      function mm(w,h){return window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:'+w+'em) and (min-height:'+(h+extra)+'px)').matches;}
+      if(mm(84,788))size='300x600';
+      else if(mm(84,438))size='300x250';
+      else if(mm(67.5,788))size='160x600';
+      if(!size)return;
+      rail.setAttribute('data-size',size);fillAd(rail.firstChild,size);
     }
     // questions on this page that are in the saved missed list
     function savedPool(){
@@ -864,6 +888,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         if(pool.length){clearRun();start(shuffle(pool),'practice','drill',run.scope,run.scopeNote);}
       }
       else if(act==='next') next();
+      else if(act==='continue') endBreak();
       else if(act==='prev'){if(run.i>0){run.i--;saveRun();render(true);landQuestion();}}
       else if(act==='kbd'){var kh=r('hint'),ko=kh.hidden;kh.hidden=!ko;r('kbdbtn').setAttribute('aria-expanded',ko?'true':'false');}
       else if(act==='quit'){if(run.qs.some(function(x){return x.pick!==null;}))showLeave(true);else{clearRun();clearInterval(timer);view('setup');}}
@@ -919,7 +944,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
     }
     // runs a fresh or resumed test; a resumed one restarts the clock from the time already used
     function begin(st){
-      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,savedState:st.st===undefined?opts.state||'':st.st,history:st.history||null,kind:st.kind||'',scope:st.scope,scopeNote:st.scopeNote||'',grid:false,warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
+      run={qs:st.qs,i:st.i,mode:st.mode,lim:st.lim,t0:Date.now()-st.el,savedState:st.st===undefined?opts.state||'':st.st,history:st.history||null,kind:st.kind||'',scope:st.scope,scopeNote:st.scopeNote||'',grid:false,paused:false,breaks:{},warned:!!(st.lim&&st.lim*1000-st.el<=300000)};
       clearInterval(timer);
       r('scope-note').hidden=!run.scopeNote;r('scope-note').textContent=run.scopeNote;
       var exam=run.mode==='exam',t=r('timer');
@@ -927,7 +952,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       r('tools').hidden=!exam;
       r('hint').hidden=true;r('kbdbtn').setAttribute('aria-expanded','false'); // shortcuts stay behind the toggle; hidden text still feeds aria-describedby (issue #702)
       r('hint').textContent='Choose one answer. Tab enters or leaves the answers; arrow keys move and select. A-D or 1-4 answer only while the question or an answer has focus'+(exam?'; F flags for review':'')+'. Enter on the question or your picked answer moves next; Enter or Space on a control activates it.';
-      r('leave').hidden=true; r('gridpane').hidden=true; r('qpane').hidden=false;
+      r('leave').hidden=true; r('gridpane').hidden=true; r('pause').hidden=true; r('qpane').hidden=false;
       if(exam){tick();if(run.done)return;timer=setInterval(tick,1000);}
       if(!fixedSec&&!root.hasAttribute('data-topic'))rememberExam(true); // a full test, not a topic drill (#1430)
       saveRun(); view('quiz'); render(true); quizToTop(); // again once the question is drawn (#933)
@@ -948,10 +973,11 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
       if(on)r('leave-note').textContent=run.persisted?
         'Your answers are saved on this device, so you can pick up where you left off.':
         'This browser could not save your answers. Keep going or try saving again; leaving or refreshing may lose this attempt.';
-      r('leave').hidden=!on; r('qpane').hidden=on||run.grid; r('gridpane').hidden=on||!run.grid;
+      r('leave').hidden=!on; r('qpane').hidden=on||run.grid||run.paused; r('gridpane').hidden=on||!run.grid; r('pause').hidden=on||!run.paused;
       if(on){var b=$('[data-act="leave-save"]');if(b)b.focus();}
       else if(leaveFocus&&leaveFocus.isConnected&&!leaveFocus.closest('[hidden]'))focus(leaveFocus);
       else if(run.grid)focus($('.cell.cur'));
+      else if(run.paused)focus($('[data-act="continue"]'));
       else focusQuestion();
     }
     function toggleFlag(){
@@ -1046,10 +1072,34 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
         revealNav(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth');
       }
     }
+    // #1855: a pause in long practice tests (Trevor, 2026-12-29). Never in exam mode, never twice at the same point, and
+    // not when the test is nearly over. The move to the next question is already saved, so leaving here loses nothing.
+    var BREAK_EVERY=25,BREAK_MIN_LEFT=10;
+    function breakDue(){
+      return run.mode==='practice'&&run.i%BREAK_EVERY===0&&run.qs.length-run.i>=BREAK_MIN_LEFT&&
+        run.qs[run.i].pick===null&&!run.breaks[run.i];
+    }
+    function showBreak(){
+      var done=run.qs.filter(function(x){return x.pick!==null;}),right=done.filter(function(x){return x.pick===x.answer;}).length;
+      run.paused=true;run.breaks[run.i]=true;
+      r('pausehead').textContent=done.length+' questions done';
+      r('pausesum').innerHTML=[['Answered',nf(done.length)],['Correct so far',nf(right)+' <small>('+Math.round(right/done.length*100)+'%)</small>'],['Remaining',nf(run.qs.length-done.length)]]
+        .map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join('');
+      $('[data-act="continue"]').textContent='Continue to question '+(run.i+1);
+      r('qpane').hidden=true;r('pause').hidden=false;
+      quizToTop();focus($('[data-act="continue"]'));
+      var slot=r('pause').querySelector('.ad-slot');slot.innerHTML='';fillAd(slot); // each break is a new screen with its own ad
+    }
+    function endBreak(){
+      if(!run||!run.paused)return;
+      run.paused=false;r('pause').hidden=true;r('qpane').hidden=false;
+      r('pause').querySelector('.ad-slot').innerHTML='';
+      render(true);landQuestion();
+    }
     function next(){
-      if(!run||run.grid||!r('leave').hidden) return;
+      if(!run||run.grid||run.paused||!r('leave').hidden) return;
       var it=run.qs[run.i];if(it.pick===null&&run.mode!=='exam')return;
-      if(run.i<run.qs.length-1){run.i++;saveRun();render(true);landQuestion();}
+      if(run.i<run.qs.length-1){run.i++;saveRun();if(breakDue()){showBreak();return;}render(true);landQuestion();}
       else if(run.mode==='exam') showGrid(true);
       else finish(false);
     }
