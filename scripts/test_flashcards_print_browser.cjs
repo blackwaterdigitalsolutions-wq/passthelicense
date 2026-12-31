@@ -36,6 +36,8 @@ const pages=pdf=>(pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).leng
         front:terms(sheets[0]),cells:sheets[0].querySelectorAll('.pc-card').length,backCells:sheets[1].querySelectorAll('.pc-card').length};
     });
     assert.match(info.cls,new RegExp('print-cards.*pc-'+size));
+    // issue #1857: an unnamed @page rule (browsers without named pages) keeps margins small enough for a 10 in sheet
+    assert.match(await page.evaluate(()=>{const e=document.getElementById('fc-print-page');return e?e.textContent:'';}),/@page\{margin:\.25in\}/,'unnamed page rule while printing');
     assert.equal(info.sheets,2*Math.ceil(n/size),'a front and a back sheet per block of '+size);
     assert.equal(info.cells,size);assert.equal(info.backCells,size);
     // mirrored backs: with two columns, the definition for front cell 1 sits in back cell 2 of the same row
@@ -50,6 +52,7 @@ const pages=pdf=>(pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)||[]).leng
     assert.equal(await page.locator('#fc-print').isVisible(),false,'sheets never show on screen');
     await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
     assert.equal(await page.locator('#fc-print').count(),0,'afterprint clears the sheets');
+    assert.equal(await page.locator('#fc-print-page').count(),0,'afterprint removes the page rule');
     assert.doesNotMatch(await page.evaluate(()=>document.documentElement.className),/print-cards/);
   }
   assert.equal(await page.evaluate(()=>window.__prints),3);

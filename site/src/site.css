@@ -1311,7 +1311,7 @@ div.exam.dim:hover{background:transparent}
   .pc-aka{font-size:calc(var(--pc-def) * .82);color:#525b78!important}
   .pc-foot{font-size:var(--pc-small);letter-spacing:.06em;text-transform:uppercase;color:#7d88aa!important}
 }
-@page pcards{size:letter;margin:.4in}
+@page pcards{size:letter;margin:.25in}
 
 /* Issue #1806: large default text. A long word or address breaks instead of widening the page, and count labels wrap
    (the px and em pair means a wide window whose text is large; em alone would also match ordinary phones). */
