@@ -511,6 +511,7 @@
   function clearPrint(){
     document.documentElement.classList.remove('print-cards','pc-2','pc-4','pc-8');
     var old=document.getElementById('fc-print');if(old&&old.parentNode)old.parentNode.removeChild(old);
+    var pg=document.getElementById('fc-print-page');if(pg&&pg.parentNode)pg.parentNode.removeChild(pg);
   }
   function doPrint(){
     var panel=root.querySelector('.fc-print-panel'),r=root.querySelector('input[name="fc-psize"]:checked');
@@ -521,6 +522,11 @@
     var box=document.createElement('div');box.id='fc-print';box.className='pc-print';box.setAttribute('aria-hidden','true');
     box.innerHTML=buildSheets(panel._ids,size);
     document.body.appendChild(box);
+    /* Issue #1857: the site-wide print rule sets 16mm page margins, which leave less than the 10in a 3 x 5 in sheet
+       needs. Browsers without named-page support (Safari, older Firefox) ignore the pcards page, so spilled cards ran
+       onto a second sheet. An unnamed page rule that lives only while printing works in every browser. */
+    var st=document.createElement('style');st.id='fc-print-page';st.textContent='@page{margin:.25in}';
+    document.head.appendChild(st);
     document.documentElement.classList.add('print-cards','pc-'+size);
     try{window.print();}catch(e){}
   }
